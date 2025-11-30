@@ -36,7 +36,7 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-      - name: Run FREE job scraper
+            - name: Run FREE job scraper
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
@@ -46,6 +46,8 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
           PROCESS_CONTINENT: ${{ secrets.PROCESS_CONTINENT }}
+        run: python job_scraper.py
+
           
                 run: python job_scraper.py
 
