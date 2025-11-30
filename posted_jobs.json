@@ -4396,5 +4396,53 @@
     "location": "TF33BH",
     "url": "https://www.reed.co.uk/jobs/machine-operator/56095504",
     "first_seen": 1764521619
+  },
+  {
+    "hash": "b5813396d9430ec1915db338fd4d9e0bbc53901b",
+    "title": "Java Developer - Newcastle",
+    "company": "Accenture",
+    "location": "Newcastle Upon Tyne",
+    "url": "https://www.reed.co.uk/jobs/java-developer-newcastle/55921679",
+    "first_seen": 1764522805
+  },
+  {
+    "hash": "17c3eb4094bc862133126cd2adaf50adf11d5589",
+    "title": "Data Analyst",
+    "company": "Marley Risk Consultants Limited",
+    "location": "GL528YQ",
+    "url": "https://www.reed.co.uk/jobs/data-analyst/56094030",
+    "first_seen": 1764522848
+  },
+  {
+    "hash": "1edea96c6a63ed53c17954d34fb7bca4b05c3c90",
+    "title": "Cloud Engineer",
+    "company": "Sterling Bridge Limited",
+    "location": "EC1A1BB",
+    "url": "https://www.reed.co.uk/jobs/cloud-engineer/56035032",
+    "first_seen": 1764522881
+  },
+  {
+    "hash": "544b49ce8999660d65aa1560175d455b5e4a9718",
+    "title": "Pflichtpraktikum Applied AI/Machine Learning (m/w/d)",
+    "company": "TOOLPLACE GmbH",
+    "location": "Leinefelde-Worbis",
+    "url": "https://www.arbeitnow.com/jobs/companies/toolplace-gmbh/pflichtpraktikum-applied-ai-machine-learning-leinefelde-worbis-465555",
+    "first_seen": 1764523235
+  },
+  {
+    "hash": "5d32534f9df838176d63115de66279b521443115",
+    "title": "Cloud Architect AWS / Microsoft",
+    "company": "Ernest Gordon Recruitment Limited",
+    "location": "Oldbury",
+    "url": "https://www.reed.co.uk/jobs/cloud-architect-aws-microsoft/55998655",
+    "first_seen": 1764523251
+  },
+  {
+    "hash": "ab7bce50c81e0fb4d44ad33e97301698387788be",
+    "title": "Salesforce Marketing Cloud Architect",
+    "company": "Morson Edge",
+    "location": "Milton Keynes",
+    "url": "https://www.reed.co.uk/jobs/salesforce-marketing-cloud-architect/56037396",
+    "first_seen": 1764523253
   }
 ]
