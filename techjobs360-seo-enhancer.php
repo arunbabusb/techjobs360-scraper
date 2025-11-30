@@ -38,6 +38,12 @@ function techjobs360_add_job_schema() {
         $valid_through = date('c', strtotime($valid_through));
     }
 
+    // Get company logo (featured image) for hiringOrganization
+    $company_logo = get_the_post_thumbnail_url($post, 'large');
+    if (!$company_logo) {
+        $company_logo = get_site_url() . '/wp-content/uploads/default-company-logo.png';
+    }
+
     $schema = [
         '@context' => 'https://schema.org/',
         '@type' => 'JobPosting',
@@ -49,7 +55,8 @@ function techjobs360_add_job_schema() {
         'hiringOrganization' => [
             '@type' => 'Organization',
             'name' => $company,
-            'sameAs' => get_site_url()
+            'sameAs' => get_site_url(),
+            'logo' => $company_logo
         ],
         'jobLocation' => [
             '@type' => 'Place',
