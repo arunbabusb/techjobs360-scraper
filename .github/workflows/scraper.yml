@@ -8,7 +8,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC (every 6 hours)
+    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC
 
 concurrency:
   group: techjobs360-scrape
@@ -36,7 +36,7 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
-            - name: Run FREE job scraper
+      - name: Run FREE job scraper
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
@@ -46,10 +46,8 @@ jobs:
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
           PROCESS_CONTINENT: ${{ secrets.PROCESS_CONTINENT }}
+          # AUTO_ROTATE not set here → job_scraper.py will use its own default / config.yaml
         run: python job_scraper.py
-
-          
-                run: python job_scraper.py
 
       - name: Commit and push dedup file if changed
         run: |
