@@ -9,7 +9,7 @@ dedup:
 posting:
   enabled: true
   status: publish
-  max_results_per_run: 100
+  max_results_per_run: 150
 
 # ============================================================================
 # JOB SOURCES CONFIGURATION
