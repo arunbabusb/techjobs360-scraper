@@ -819,9 +819,6 @@ def main():
     # AUTO_ROTATE setting:
     # - From environment (AUTO_ROTATE_ENV)
     # - Or from config.yaml: auto_rotate: true/false
-    auto_rotate_cfg = bool(global_cfg.get("auto_rotate", False))
-
-    # Only auto‑rotate if enabled AND no explicit PROCESS_CONTINENT override
     auto_rotate_cfg = config.get("auto_rotate", False)
     if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
         # pick_continent_by_weekday expects a list of ids, returns one like "asia"
