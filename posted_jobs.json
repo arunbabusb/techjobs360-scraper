@@ -4444,5 +4444,101 @@
     "location": "Milton Keynes",
     "url": "https://www.reed.co.uk/jobs/salesforce-marketing-cloud-architect/56037396",
     "first_seen": 1764523253
+  },
+  {
+    "hash": "ce22fb7aa0bbf9ad52509bb4dd0bfa441024fc33",
+    "title": ".NET Developer",
+    "company": "Noir",
+    "location": "EC3R8EE",
+    "url": "https://www.reed.co.uk/jobs/net-developer/56128282",
+    "first_seen": 1764528711
+  },
+  {
+    "hash": "29e15d3e2ab903d438c67cc471deda29eedb9fdf",
+    "title": "Senior Java Developer",
+    "company": "Jonothan Bosworth",
+    "location": "GU14UT",
+    "url": "https://www.reed.co.uk/jobs/senior-java-developer/56029216",
+    "first_seen": 1764528728
+  },
+  {
+    "hash": "56cdc0939d89b76d5d88646d57ba87c879ab23dd",
+    "title": "Senior Java Developer",
+    "company": "Oscar Technology",
+    "location": "LS28BH",
+    "url": "https://www.reed.co.uk/jobs/senior-java-developer/55887575",
+    "first_seen": 1764528731
+  },
+  {
+    "hash": "663858436c23310e22bcd17490888bd98088bf00",
+    "title": "Structured Cabling Data Engineer",
+    "company": "NG Bailey",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/structured-cabling-data-engineer/56105797",
+    "first_seen": 1764528764
+  },
+  {
+    "hash": "702aadf502df2031bfcbd2d2dfc9b3d9e8f951d1",
+    "title": "Senior Data Engineer",
+    "company": "Thoughtworks",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/137158-senior-data-engineer-2",
+    "first_seen": 1764528766
+  },
+  {
+    "hash": "aa6ffcef057321da48be324f28f8f65fee757243",
+    "title": "Working Student Data Engineering (m/f/d)",
+    "company": "1KOMMA5°",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/137145-working-student-data-engineering-m-f-d",
+    "first_seen": 1764528767
+  },
+  {
+    "hash": "0ff590a107884626d034bcb6294f5e2789f88fd8",
+    "title": "DataOps Engineer",
+    "company": "Nagarro",
+    "location": "Portugal",
+    "url": "https://jobicy.com/jobs/137146-dataops-engineer",
+    "first_seen": 1764528769
+  },
+  {
+    "hash": "4f82bdcd6256b9d4e02f10fc91bcde1c9e84ecb6",
+    "title": "SAP BTP Business Technology Platform Architect - Gen AI",
+    "company": "Accenture",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/sap-btp-business-technology-platform-architect-gen-ai/56098636",
+    "first_seen": 1764528785
+  },
+  {
+    "hash": "20df65cf4295681326df0472af1be4377e4c7207",
+    "title": "DevSecOps Engineer",
+    "company": "InterSystems",
+    "location": "SL41HB",
+    "url": "https://www.reed.co.uk/jobs/devsecops-engineer/55784278",
+    "first_seen": 1764528816
+  },
+  {
+    "hash": "370e3003897adf422421f4eb73f1205fc72a8390",
+    "title": "Performance Test Engineer - Newcastle",
+    "company": "Accenture",
+    "location": "Newcastle Upon Tyne",
+    "url": "https://www.reed.co.uk/jobs/performance-test-engineer-newcastle/56128132",
+    "first_seen": 1764528849
+  },
+  {
+    "hash": "867fee79dee9b48b8bda18cb301249360aec2aca",
+    "title": "(UP078) Senior Software Test Engineer",
+    "company": "Nearsure",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/137168-up078-senior-software-test-engineer",
+    "first_seen": 1764528851
+  },
+  {
+    "hash": "97dbe5399318e4cc35bb54b306dea3bbb11940fc",
+    "title": "Software Developer",
+    "company": "Butler Rose",
+    "location": "Altrincham",
+    "url": "https://www.reed.co.uk/jobs/software-developer/56080879",
+    "first_seen": 1764529215
   }
 ]
