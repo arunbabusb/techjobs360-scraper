@@ -805,13 +805,20 @@ def main():
             logger.warning("PROCESS_CONTINENT set but no matching continent found: %s", PROCESS_CONTINENT)
             return
 
-    # AUTO_ROTATE
-    auto_rotate_cfg = global_cfg.get("auto_rotate", True)
-    if AUTO_ROTATE_ENV or auto_rotate_cfg:
-        pick = pick_continent_by_weekday(continents)
-        if pick:
-            continents = [c for c in continents if c.get("id") == pick] or continents[:1]
+     # AUTO_ROTATE
+    auto_rotate_cfg = bool(global_cfg.get("auto_rotate", False))
+
+    if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
+        pick = pick_continent_by_weekday(continents)  # e.g. "asia"
+        if pick and pick in continents:
+            continents = [pick]
             logger.info("AUTO_ROTATE enabled -> processing continent: %s", pick)
+        else:
+            logger.info(
+                "AUTO_ROTATE pick %r not in configured continents; processing all continents",
+                pick,
+            )
+
 
     total_new = 0
     for cont in continents:
