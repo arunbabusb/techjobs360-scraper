@@ -1,17 +1,15 @@
 # TechJobs360 Scraper Configuration
-# Optimized for maximum job discovery from FREE sources + optional paid APIs
+# Auto-rotate disabled: all enabled continents run every time
 
-# ============================================================================
-# GLOBAL SETTINGS
-# ============================================================================
-auto_rotate: true  # Rotate continents by weekday (Mon=Asia, Tue=Europe, etc.)
+auto_rotate: false  # process ALL enabled continents on every run
+
 dedup:
-  max_age_days: 60  # Remove jobs older than 60 days from dedup file
+  max_age_days: 60
 
 posting:
   enabled: true
-  status: publish  # Jobs go live immediately (use "draft" for testing)
-  max_results_per_run: 100  # Maximum jobs to post per run
+  status: publish
+  max_results_per_run: 100
 
 # ============================================================================
 # JOB SOURCES CONFIGURATION
