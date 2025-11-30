@@ -8,7 +8,7 @@ on:
     branches: ["main"]
   workflow_dispatch:
   schedule:
-    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC (every 6 hours)
+    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC
 
 concurrency:
   group: techjobs360-scrape
@@ -45,8 +45,8 @@ jobs:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
-          PROCESS_CONTINENT: ${{ secrets.PROCESS_CONTINENT }}
-          AUTO_ROTATE: "true"
+          AUTO_ROTATE: "false"  # FORCE all continents, no rotation
+          # PROCESS_CONTINENT not set - process ALL continents
         run: python job_scraper.py
 
       - name: Commit and push dedup file if changed

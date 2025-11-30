@@ -48,7 +48,7 @@ ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 REED_API_KEY = os.environ.get("REED_API_KEY")
 PROCESS_CONTINENT = os.environ.get("PROCESS_CONTINENT")
-AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "true").lower() in ("1", "true", "yes")
+AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
 
 REQUESTS_TIMEOUT = 20
 USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
@@ -798,20 +798,38 @@ def main():
     posting_cfg = config.get("posting", {}) or {}
     global_cfg = config.get("global", {}) or {}
 
-    # PROCESS_CONTINENT env filter
-    if PROCESS_CONTINENT:
-        continents = [c for c in continents if c.get("id") == PROCESS_CONTINENT]
-        if not continents:
-            logger.warning("PROCESS_CONTINENT set but no matching continent found: %s", PROCESS_CONTINENT)
-            return
+        # -------------------------
+    # Determine which continents to process
+    # -------------------------
+    cfg_continents = global_cfg.get("continents", {}) or {}
 
-    # AUTO_ROTATE
-    auto_rotate_cfg = global_cfg.get("auto_rotate", True)
-    if AUTO_ROTATE_ENV or auto_rotate_cfg:
+    # Start from list of continent IDs (keys like "asia", "europe", ...)
+    continents = list(cfg_continents.keys())
+
+    # If PROCESS_CONTINENT is set (GitHub secret), restrict to that one name
+    if PROCESS_CONTINENT:
+        continents = [c for c in continents if c == PROCESS_CONTINENT]
+
+    # AUTO_ROTATE setting:
+    # - From environment (AUTO_ROTATE_ENV)
+    # - Or from config.yaml: auto_rotate: true/false
+    auto_rotate_cfg = bool(global_cfg.get("auto_rotate", False))
+
+    # Only auto‑rotate if enabled AND no explicit PROCESS_CONTINENT override
+    if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
+        # pick_continent_by_weekday expects a list of ids, returns one like "asia"
         pick = pick_continent_by_weekday(continents)
-        if pick:
-            continents = [c for c in continents if c.get("id") == pick] or continents[:1]
+        if pick and pick in continents:
+            continents = [pick]
             logger.info("AUTO_ROTATE enabled -> processing continent: %s", pick)
+        else:
+            logger.info(
+                "AUTO_ROTATE pick %r not in configured continents; processing all continents",
+                pick,
+            )
+
+    logger.info("Will process continents: %s", ", ".join(continents) or "none")
+
 
     total_new = 0
     for cont in continents:
