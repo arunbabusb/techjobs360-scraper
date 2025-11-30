@@ -8,7 +8,7 @@ dedup:
 
 posting:
   enabled: true
-  status: publish
+  post_status: publish  # Changed from "status" to "post_status" to match scraper code
   max_results_per_run: 100
 
 # ============================================================================
