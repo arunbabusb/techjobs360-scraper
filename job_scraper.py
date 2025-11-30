@@ -48,7 +48,7 @@ ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 REED_API_KEY = os.environ.get("REED_API_KEY")
 PROCESS_CONTINENT = os.environ.get("PROCESS_CONTINENT")
-AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "true").lower() in ("1", "true", "yes")
+AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
 
 REQUESTS_TIMEOUT = 20
 USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
