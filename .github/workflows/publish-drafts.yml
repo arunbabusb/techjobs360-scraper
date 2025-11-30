@@ -1,0 +1,39 @@
+name: Publish Draft Jobs
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:  # Manual trigger only
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests PyYAML beautifulsoup4 python-slugify Pillow tqdm
+
+      - name: Publish all draft jobs
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          echo "yes" | python publish_and_index.py
+
+      - name: Summary
+        run: |
+          echo "✅ All draft jobs have been published!"
+          echo "🌐 Check your website: https://techjobs360.com"
