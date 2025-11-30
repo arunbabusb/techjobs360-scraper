@@ -798,18 +798,27 @@ def main():
     posting_cfg = config.get("posting", {}) or {}
     global_cfg = config.get("global", {}) or {}
 
-    # PROCESS_CONTINENT env filter
-    if PROCESS_CONTINENT:
-        continents = [c for c in continents if c.get("id") == PROCESS_CONTINENT]
-        if not continents:
-            logger.warning("PROCESS_CONTINENT set but no matching continent found: %s", PROCESS_CONTINENT)
-            return
+        # -------------------------
+    # Determine which continents to process
+    # -------------------------
+    cfg_continents = global_cfg.get("continents", {}) or {}
 
-     # AUTO_ROTATE
+    # Start from list of continent IDs (keys like "asia", "europe", ...)
+    continents = list(cfg_continents.keys())
+
+    # If PROCESS_CONTINENT is set (GitHub secret), restrict to that one name
+    if PROCESS_CONTINENT:
+        continents = [c for c in continents if c == PROCESS_CONTINENT]
+
+    # AUTO_ROTATE setting:
+    # - From environment (AUTO_ROTATE_ENV)
+    # - Or from config.yaml: auto_rotate: true/false
     auto_rotate_cfg = bool(global_cfg.get("auto_rotate", False))
 
+    # Only auto‑rotate if enabled AND no explicit PROCESS_CONTINENT override
     if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
-        pick = pick_continent_by_weekday(continents)  # e.g. "asia"
+        # pick_continent_by_weekday expects a list of ids, returns one like "asia"
+        pick = pick_continent_by_weekday(continents)
         if pick and pick in continents:
             continents = [pick]
             logger.info("AUTO_ROTATE enabled -> processing continent: %s", pick)
@@ -818,6 +827,8 @@ def main():
                 "AUTO_ROTATE pick %r not in configured continents; processing all continents",
                 pick,
             )
+
+    logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
 
     total_new = 0
