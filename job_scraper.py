@@ -793,18 +793,24 @@ def main():
     dedup = prune_dedup(dedup, max_age)
     orig_len = len(dedup)
 
-    sources_cfg = config.get("sources", []) or []
-    continents = config.get("continents", []) or []
+    sources_cfg = config.get("sources", {}) or {}
+    continents_cfg = config.get("continents", {}) or {}
     posting_cfg = config.get("posting", {}) or {}
-    global_cfg = config.get("global", {}) or {}
 
-        # -------------------------
+    # Convert sources dict to list format for compatibility
+    sources_list = []
+    for source_name, source_config in sources_cfg.items():
+        if isinstance(source_config, dict) and source_config.get("enabled", False):
+            source_config["type"] = source_name
+            sources_list.append(source_config)
+    sources_cfg = sources_list
+
+    # -------------------------
     # Determine which continents to process
     # -------------------------
-    cfg_continents = global_cfg.get("continents", {}) or {}
-
-    # Start from list of continent IDs (keys like "asia", "europe", ...)
-    continents = list(cfg_continents.keys())
+    # Get list of continent IDs (keys like "asia", "europe", ...)
+    continents = [cid for cid, cdata in continents_cfg.items()
+                  if isinstance(cdata, dict) and cdata.get("enabled", False)]
 
     # If PROCESS_CONTINENT is set (GitHub secret), restrict to that one name
     if PROCESS_CONTINENT:
@@ -816,6 +822,7 @@ def main():
     auto_rotate_cfg = bool(global_cfg.get("auto_rotate", False))
 
     # Only auto‑rotate if enabled AND no explicit PROCESS_CONTINENT override
+    auto_rotate_cfg = config.get("auto_rotate", False)
     if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
         # pick_continent_by_weekday expects a list of ids, returns one like "asia"
         pick = pick_continent_by_weekday(continents)
@@ -830,142 +837,112 @@ def main():
 
     logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
-
     total_new = 0
-    for cont in continents:
-        cont_id = cont.get("id")
-        cont_name = cont.get("name")
-        base_pause = float(cont.get("pause_seconds", 2))
+    for cont_id in continents:
+        cont_data = continents_cfg.get(cont_id, {})
+        cont_name = cont_id.replace("_", " ").title()
+        queries = cont_data.get("queries", [])
+
         logger.info("== Continent: %s (%s) ==", cont_name, cont_id)
 
-        for country in cont.get("countries", []):
-            country_code = country.get("code")
-            country_name = country.get("name")
-            for loc in country.get("locales", []):
-                city = loc.get("city")
-                query = loc.get("query")
-                qtext = " ".join([s for s in [query, city, country_name] if s]).strip()
-                logger.info("Searching: %s", qtext)
+        # Process each query for this continent
+        for query in queries:
+            logger.info("Searching: %s", query)
 
-                candidate_jobs: List[Dict] = []
+            candidate_jobs: List[Dict] = []
 
-                # iterate over configured sources in order
-                for src in sources_cfg:
-                    if not src.get("enabled", True):
-                        continue
-
-                    stype = src.get("type")
-                    try:
-                        if stype == "jsearch":
-                            candidate_jobs += query_jsearch(qtext, location=city or country_name, per_page=global_cfg.get("default_per_page", 20))
-                        elif stype == "remotive":
-                            candidate_jobs += query_remotive(qtext, limit=src.get("limit", 50))
-                        elif stype == "remoteok":
-                            candidate_jobs += query_remoteok(qtext, limit=src.get("limit", 80))
-                        elif stype == "weworkremotely":
-                            candidate_jobs += parse_weworkremotely(qtext, limit=src.get("limit", 40))
-                        elif stype == "arbeitnow":
-                            candidate_jobs += query_arbeitnow(qtext, limit=src.get("limit", 50))
-                        elif stype == "jobicy":
-                            candidate_jobs += query_jobicy(qtext, limit=src.get("limit", 50))
-                        elif stype == "himalayas":
-                            candidate_jobs += query_himalayas(qtext, limit=src.get("limit", 40))
-                        elif stype == "adzuna":
+            # iterate over configured sources in order
+            for src in sources_cfg:
+                stype = src.get("type")
+                try:
+                    if stype == "jsearch":
+                        candidate_jobs += query_jsearch(query, per_page=src.get("limit", 20))
+                    elif stype == "remotive":
+                        candidate_jobs += query_remotive(query, limit=src.get("limit", 60))
+                    elif stype == "remoteok":
+                        candidate_jobs += query_remoteok(query, limit=src.get("limit", 80))
+                    elif stype == "weworkremotely":
+                        candidate_jobs += parse_weworkremotely(query, limit=src.get("limit", 40))
+                    elif stype == "arbeitnow":
+                        candidate_jobs += query_arbeitnow(query, limit=src.get("limit", 50))
+                    elif stype == "jobicy":
+                        candidate_jobs += query_jobicy(query, limit=src.get("limit", 50))
+                    elif stype == "himalayas":
+                        candidate_jobs += query_himalayas(query, limit=src.get("limit", 40))
+                    elif stype == "adzuna":
+                        for country_code in src.get("countries", ["us"]):
                             candidate_jobs += query_adzuna(
-                                qtext,
-                                location=city or country_name,
-                                limit=src.get("limit", 20),
-                                country_code=src.get("country_code", "us"),
-                                max_days_old=src.get("max_days_old"),
-                                sort_by=src.get("sort_by", "relevance"),
-                                full_time=src.get("full_time", False),
-                                permanent=src.get("permanent", False)
+                                query,
+                                limit=src.get("limit", 30),
+                                country_code=country_code,
+                                max_days_old=14,
+                                sort_by="relevance"
                             )
-                        elif stype == "reed":
-                            candidate_jobs += query_reed(qtext, location=city or country_name, limit=src.get("limit", 20))
-                        elif stype == "indeed":
-                            if src.get("enabled_html", False):
-                                candidate_jobs += parse_indeed(query or qtext, city, limit=src.get("limit", 20))
-                        elif stype == "linkedin":
-                            if src.get("enabled_html", False):
-                                candidate_jobs += parse_linkedin(query or qtext, city, limit=src.get("limit", 15))
-                        elif stype == "html":
-                            endpoint = src.get("endpoint")
-                            if endpoint:
-                                try:
-                                    url = endpoint.format(query=requests.utils.quote(query or ""), city=requests.utils.quote(city or ""))
-                                    resp = http_request("GET", url)
-                                    soup = BeautifulSoup(resp.text, "html.parser")
-                                    for a in soup.select("a")[:src.get("limit", 10)]:
-                                        href = a.get("href")
-                                        if not href:
-                                            continue
-                                        title = a.get_text(strip=True)
-                                        candidate_jobs.append({"id": None, "title": title, "company": "", "location": city, "description": "", "url": requests.compat.urljoin(url, href)})
-                                except Exception as e:
-                                    logger.debug("HTML source parse failed: %s", e)
-                        else:
-                            logger.debug("Unknown source type in config: %s", stype)
-                    except Exception as e:
-                        logger.warning("Source %s failed for query=%r: %s", stype, qtext, e)
-    
-                    # polite pause per source
-                    time.sleep(base_pause + random.random() * base_pause)
-
-                # process results
-                for job in candidate_jobs:
-                    hkey = (job.get("id") or job.get("url") or job.get("title") or "")
-                    if not hkey:
-                        continue
-
-                    jhash = hashlib.sha1(str(hkey).encode("utf-8")).hexdigest()
-                    if any(d.get("hash") == jhash for d in dedup):
-                        continue
-
-                    # AI classification
-                    cls = classify_job(job.get("title") or "", job.get("description") or "")
-                    job["_classification"] = cls
-
-                    # Logo
-                    raw = job.get("raw") or {}
-                    domain = raw.get("company_domain") or raw.get("company_website") or (slugify(job.get("company") or "").replace("-", "") + ".com")
-                    logo_bytes = fetch_logo(domain) if domain else None
-                    if logo_bytes:
-                        try:
-                            img = Image.open(BytesIO(logo_bytes))
-                            img.thumbnail((600, 600))
-                            out = BytesIO()
-                            fmt = img.format or "PNG"
-                            img.save(out, format=fmt)
-                            filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{fmt.lower()}"
-                            media_id = upload_media_to_wp(out.getvalue(), filename)
-                            if media_id:
-                                job["_featured_media_id"] = media_id
-                        except Exception as e:
-                            logger.debug("Logo processing error: %s", e)
-
-                    # Merge posting tags with classification
-                    posting_tags = posting_cfg.get("tags", [])[:] if posting_cfg else []
-                    posting_tags += [f"role:{cls.get('role')}", f"seniority:{cls.get('seniority')}", cls.get("work_type")]
-                    posting_cfg["tags"] = posting_tags
-
-                    # Post to WP
-                    post_id = post_to_wp(job, cont_id, country_code, posting_cfg)
-                    if post_id:
-                        total_new += 1
-                        dedup.append({
-                            "hash": jhash,
-                            "title": job.get("title"),
-                            "company": job.get("company"),
-                            "location": job.get("location"),
-                            "url": job.get("url"),
-                            "first_seen": int(time.time())
-                        })
+                    elif stype == "reed":
+                        candidate_jobs += query_reed(query, limit=src.get("limit", 25))
+                    elif stype == "indeed":
+                        if src.get("enabled_html", False):
+                            candidate_jobs += parse_indeed(query, limit=src.get("limit", 30))
+                    elif stype == "linkedin":
+                        if src.get("enabled_html", False):
+                            candidate_jobs += parse_linkedin(query, limit=src.get("limit", 20))
                     else:
-                        logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
+                        logger.debug("Unknown source type in config: %s", stype)
+                except Exception as e:
+                    logger.warning("Source %s failed for query=%r: %s", stype, query, e)
 
-                # pause between locales
-                time.sleep(base_pause + random.random() * base_pause)
+                # polite pause per source
+                time.sleep(0.5 + random.random())
+
+            # process results
+            for job in candidate_jobs:
+                hkey = (job.get("id") or job.get("url") or job.get("title") or "")
+                if not hkey:
+                    continue
+
+                jhash = hashlib.sha1(str(hkey).encode("utf-8")).hexdigest()
+                if any(d.get("hash") == jhash for d in dedup):
+                    continue
+
+                # AI classification
+                cls = classify_job(job.get("title") or "", job.get("description") or "")
+                job["_classification"] = cls
+
+                # Logo
+                raw = job.get("raw") or {}
+                domain = raw.get("company_domain") or raw.get("company_website") or (slugify(job.get("company") or "").replace("-", "") + ".com")
+                logo_bytes = fetch_logo(domain) if domain else None
+                if logo_bytes:
+                    try:
+                        img = Image.open(BytesIO(logo_bytes))
+                        img.thumbnail((600, 600))
+                        out = BytesIO()
+                        fmt = img.format or "PNG"
+                        img.save(out, format=fmt)
+                        filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{fmt.lower()}"
+                        media_id = upload_media_to_wp(out.getvalue(), filename)
+                        if media_id:
+                            job["_featured_media_id"] = media_id
+                    except Exception as e:
+                        logger.debug("Logo processing error: %s", e)
+
+                # Post to WP
+                post_id = post_to_wp(job, cont_id, "", posting_cfg)
+                if post_id:
+                    total_new += 1
+                    dedup.append({
+                        "hash": jhash,
+                        "title": job.get("title"),
+                        "company": job.get("company"),
+                        "location": job.get("location"),
+                        "url": job.get("url"),
+                        "first_seen": int(time.time())
+                    })
+                else:
+                    logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
+
+            # pause between queries
+            time.sleep(1 + random.random())
 
     # persist dedup
     if len(dedup) != orig_len:
