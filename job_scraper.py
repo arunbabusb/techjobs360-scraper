@@ -23,7 +23,8 @@ import logging
 import hashlib
 import random
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
+from urllib.parse import quote, urljoin
 import requests
 import yaml
 from bs4 import BeautifulSoup
@@ -155,9 +156,18 @@ def http_request(method: str, url: str, **kwargs) -> requests.Response:
 # RapidAPI JSearch (kept)
 # -------------------------
 def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20) -> List[Dict]:
-    """Query JSearch with fallback: tries RapidAPI first, then OpenWeb Ninja."""
+    """Query JSearch with fallback: tries RapidAPI first, then OpenWeb Ninja.
+
+    Args:
+        query: Search query string
+        location: Optional location filter
+        per_page: Number of results to fetch (default 20)
+
+    Returns:
+        List of job dictionaries
+    """
     results = []
-    
+
     # 1. Try RapidAPI first
     if JSEARCH_API_KEY:
         try:
@@ -167,7 +177,10 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
                 "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
                 "Accept": "application/json"
             }
-            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": 1}
+            # Use per_page parameter: JSearch returns 10 results per page by default
+            # Calculate number of pages needed to get desired results
+            num_pages = max(1, (per_page + 9) // 10)  # Ceiling division
+            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": num_pages}
             resp = http_request("GET", url, headers=headers, params=params)
             
             if resp.status_code == 200:
@@ -299,7 +312,7 @@ def query_remoteok(query: str, limit: int = 80) -> List[Dict]:
 # -------------------------
 def parse_weworkremotely(query: str, limit: int = 30) -> List[Dict]:
     try:
-        url = f"https://weworkremotely.com/remote-jobs/search?term={requests.utils.quote(query or '')}"
+        url = f"https://weworkremotely.com/remote-jobs/search?term={quote(query or '')}"
         resp = http_request("GET", url)
         if resp.status_code != 200:
             logger.debug("WeWorkRemotely returned %s for %r", resp.status_code, query)
@@ -314,7 +327,7 @@ def parse_weworkremotely(query: str, limit: int = 30) -> List[Dict]:
             company = company_el.get_text(strip=True) if company_el else ""
             if not href:
                 continue
-            full_url = requests.compat.urljoin("https://weworkremotely.com", href)
+            full_url = urljoin("https://weworkremotely.com", href)
             jobs.append({
                 "id": None,
                 "title": title,
@@ -582,7 +595,7 @@ def parse_indeed(query: str, city: Optional[str] = None, limit: int = 20) -> Lis
             location_el = card.select_one(".location")
             href = link.get("href") if link else None
             if href and not href.startswith("http"):
-                href = requests.compat.urljoin("https://www.indeed.com", href)
+                href = urljoin("https://www.indeed.com", href)
             jobs.append({
                 "id": None,
                 "title": title,
@@ -774,16 +787,24 @@ def classify_job(title: str, description: str) -> Dict:
 # -------------------------
 # Main orchestration
 # -------------------------
-def pick_continent_by_weekday(continents: List[Dict]) -> Optional[str]:
+def pick_continent_by_weekday(continents: List[str]) -> Optional[str]:
+    """Pick a continent based on current weekday.
+
+    Args:
+        continents: List of continent IDs (strings like 'asia', 'europe', etc.)
+
+    Returns:
+        Continent ID to process, or None if list is empty
+    """
     weekday = datetime.utcnow().weekday()
     # Updated mapping: Rotate through 6 major continents (skip Antarctica)
     # Sunday (6) now maps to Asia instead of Antarctica for better job coverage
     mapping = {0:"asia",1:"europe",2:"north_america",3:"south_america",4:"africa",5:"oceania",6:"asia"}
     target = mapping.get(weekday)
-    for c in continents:
-        if c.get("id") == target:
-            return target
-    return continents[0].get("id") if continents else None
+    # continents is now a list of strings, not dicts
+    if target in continents:
+        return target
+    return continents[0] if continents else None
 
 def main():
     config = load_config()
@@ -792,6 +813,10 @@ def main():
     max_age = int(dedup_cfg.get("max_age_days") or 0)
     dedup = prune_dedup(dedup, max_age)
     orig_len = len(dedup)
+
+    # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
+    # Instead of O(n) linear search for every job, use O(1) set lookup
+    dedup_hashes: Set[str] = {d.get("hash") for d in dedup if d.get("hash")}
 
     sources_cfg = config.get("sources", {}) or {}
     continents_cfg = config.get("continents", {}) or {}
@@ -898,7 +923,8 @@ def main():
                     continue
 
                 jhash = hashlib.sha1(str(hkey).encode("utf-8")).hexdigest()
-                if any(d.get("hash") == jhash for d in dedup):
+                # PERFORMANCE: O(1) set lookup instead of O(n) linear search
+                if jhash in dedup_hashes:
                     continue
 
                 # AI classification
@@ -935,6 +961,8 @@ def main():
                         "url": job.get("url"),
                         "first_seen": int(time.time())
                     })
+                    # PERFORMANCE: Also add to hash set for future O(1) lookups
+                    dedup_hashes.add(jhash)
                 else:
                     logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
 
