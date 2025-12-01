@@ -4692,5 +4692,125 @@
     "location": "BT16EA",
     "url": "https://www.reed.co.uk/jobs/technical-lead-engineer-lead-belfast/56029278",
     "first_seen": 1764572789
+  },
+  {
+    "hash": "1c6546bf46c31c3bab169ddeff07e7ae445c506f",
+    "title": "Software Engineer",
+    "company": "Iceland",
+    "location": "Wales",
+    "url": "https://www.reed.co.uk/jobs/software-engineer/55433260",
+    "first_seen": 1764594834
+  },
+  {
+    "hash": "869c021195dc9c773402d5da663ce3a610ee5f8f",
+    "title": "Junior Software Engineer",
+    "company": "Iceland",
+    "location": "Wales",
+    "url": "https://www.reed.co.uk/jobs/junior-software-engineer/56139963",
+    "first_seen": 1764594836
+  },
+  {
+    "hash": "01cc47cde8ffcb7a07c8bfc04976ce70c7e3193d",
+    "title": "Frontend Developer - Enfield, London",
+    "company": "Crimson",
+    "location": "Enfield",
+    "url": "https://www.reed.co.uk/jobs/frontend-developer-enfield-london/56141398",
+    "first_seen": 1764594856
+  },
+  {
+    "hash": "1b23eea32af265192e12fb59233dce3c5bdbb672",
+    "title": "PHP Developer",
+    "company": "Addition",
+    "location": "Leicester",
+    "url": "https://www.reed.co.uk/jobs/php-developer/56139848",
+    "first_seen": 1764594858
+  },
+  {
+    "hash": "8801f1912a63b80ecc48f5116401245e57861f16",
+    "title": "Senior Python Backend Developer",
+    "company": "Lorien",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-python-backend-developer/56139992",
+    "first_seen": 1764594878
+  },
+  {
+    "hash": "9a1711b78dfd32de7f893d19110e1bb491acedbc",
+    "title": "Senior Go Backend Developer (Programmatic Supply Services Team) (f/m/d)",
+    "company": "adjoe GmbH",
+    "location": "Hamburg",
+    "url": "https://www.arbeitnow.com/jobs/companies/adjoe-gmbh/senior-go-backend-developer-programmatic-supply-services-team-hamburg-492628",
+    "first_seen": 1764594880
+  },
+  {
+    "hash": "54b50f6e5644f213974fc2db329fd51c56fb3a57",
+    "title": "Full Stack Developer",
+    "company": "recruit121 ",
+    "location": "Cwmbran",
+    "url": "https://www.reed.co.uk/jobs/full-stack-developer/56105093",
+    "first_seen": 1764594898
+  },
+  {
+    "hash": "b32aa043fd807bc4ede41ea9b7b58fbbe1d1337c",
+    "title": ".NET Developer",
+    "company": "Noir",
+    "location": "CT11AF",
+    "url": "https://www.reed.co.uk/jobs/net-developer/56139150",
+    "first_seen": 1764594984
+  },
+  {
+    "hash": "9ab58d4b4fd1913975417c279b5f6a134dce8507",
+    "title": ".NET Developer",
+    "company": "Noir",
+    "location": "EC3R8EE",
+    "url": "https://www.reed.co.uk/jobs/net-developer/56122691",
+    "first_seen": 1764594986
+  },
+  {
+    "hash": "c9a418a2e7218b4a3e5b3a6cd5685f66edc6f434",
+    "title": ".NET Developer",
+    "company": "Noir",
+    "location": "GU101LZ",
+    "url": "https://www.reed.co.uk/jobs/net-developer/56139218",
+    "first_seen": 1764594987
+  },
+  {
+    "hash": "2a3cb0dceea43ef17b0cf0bc48c2bfa27ac5097e",
+    "title": "DevOps Engineer",
+    "company": "Opus Recruitment Solutions Ltd",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/devops-engineer/56139994",
+    "first_seen": 1764595022
+  },
+  {
+    "hash": "ef71aee06e02daed5b3e00c04d90fc7b2892af13",
+    "title": "AWS Cloud Integration Engineer SC Clearance",
+    "company": "Matchtech ",
+    "location": "Malvern",
+    "url": "https://www.reed.co.uk/jobs/aws-cloud-integration-engineer-sc-clearance/56140818",
+    "first_seen": 1764595091
+  },
+  {
+    "hash": "4d1950f5f90097b7e40651852193cddd598ceaf4",
+    "title": "Infrastructure Engineer",
+    "company": "Royal National Institute of Blind People (RNIB)",
+    "location": "PE11YN",
+    "url": "https://www.reed.co.uk/jobs/infrastructure-engineer/56141371",
+    "first_seen": 1764595092
+  },
+  {
+    "hash": "c8eca1d767a3fdae10f2973f9a6aab1e9b8dcb65",
+    "title": "QA Engineer",
+    "company": "Gem Partnership Ltd",
+    "location": "EC2N1AP",
+    "url": "https://www.reed.co.uk/jobs/qa-engineer/56139972",
+    "first_seen": 1764595109
+  },
+  {
+    "hash": "e0cc705874335155ac83a8f9c81ad85f88b2fdad",
+    "title": "Flutter Mobile Developer",
+    "company": "IT Talent Solutions Ltd",
+    "location": "Hemel Hempstead",
+    "url": "https://www.reed.co.uk/jobs/flutter-mobile-developer/56140820",
+    "first_seen": 1764595147
   }
 ]
