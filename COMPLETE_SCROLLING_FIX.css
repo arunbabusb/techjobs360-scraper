@@ -1,0 +1,433 @@
+/* ========================================================================
+   TECHJOBS360.COM - COMPLETE SCROLLING & VISIBILITY FIX
+   ========================================================================
+
+   CRITICAL ISSUES FOUND:
+   1. Header still 250px (previous fixes not strong enough)
+   2. Menu items with line-height: 250px
+   3. Content pushed below fold on page load
+   4. Scrolling issues on individual job pages
+
+   THIS FIX: Super aggressive overrides to force correct behavior
+   ======================================================================== */
+
+/* ========================================================================
+   1. FORCE HEADER TO CORRECT HEIGHT (MOST IMPORTANT!)
+   ======================================================================== */
+
+/* Override 250px header - FORCE 70px on desktop */
+body .site-header,
+body #masthead,
+body .ast-primary-header-bar,
+body .main-header-bar,
+body .ast-mobile-header-wrap .ast-primary-header-bar,
+body.single-job_listing .ast-primary-header-bar,
+body.post-type-archive-job_listing .ast-primary-header-bar,
+.ast-desktop .ast-primary-header-bar {
+    min-height: 70px !important;
+    max-height: 70px !important;
+    height: 70px !important;
+    line-height: 70px !important;
+}
+
+/* Force menu items to correct line-height */
+body .ast-primary-header-bar .main-header-menu > .menu-item,
+body .ast-desktop .ast-primary-header-bar .main-header-menu > .menu-item,
+body .main-header-menu .menu-item,
+.main-header-bar .main-header-menu > .menu-item {
+    line-height: 70px !important;
+    height: 70px !important;
+    max-height: 70px !important;
+}
+
+/* Header container */
+body .site-header .ast-container,
+body #masthead .ast-container {
+    min-height: 70px !important;
+    max-height: 70px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* ========================================================================
+   2. FIX MOBILE HEADER (SAME ISSUE ON MOBILE)
+   ======================================================================== */
+
+@media (max-width: 921px) {
+    body .ast-mobile-header-wrap .ast-primary-header-bar,
+    body.single-job_listing .ast-mobile-header-wrap .ast-primary-header-bar,
+    body .site-header,
+    body #masthead {
+        min-height: 60px !important;
+        max-height: 60px !important;
+        height: 60px !important;
+    }
+
+    body .main-header-menu .menu-item {
+        line-height: normal !important;
+        height: auto !important;
+    }
+}
+
+/* ========================================================================
+   3. FIX CONTENT STARTING POSITION (PREVENT BELOW FOLD)
+   ======================================================================== */
+
+/* Main content must start immediately after header */
+body .site-content,
+body #content,
+body.single-job_listing .site-content,
+body.post-type-archive-job_listing .site-content {
+    margin-top: 0 !important;  /* No extra margin */
+    padding-top: 24px !important;  /* Just breathing room */
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* If header is fixed, add padding to body */
+body.ast-header-break-point {
+    padding-top: 70px !important;
+}
+
+body.ast-header-break-point.single-job_listing {
+    padding-top: 70px !important;
+}
+
+@media (max-width: 921px) {
+    body.ast-header-break-point {
+        padding-top: 60px !important;
+    }
+}
+
+/* ========================================================================
+   4. FIX INDIVIDUAL JOB PAGE SPECIFIC ISSUES
+   ======================================================================== */
+
+/* Single job article should be immediately visible */
+.single-job_listing article,
+.single-job_listing .ast-article-single,
+.single-job_listing .entry-content {
+    margin-top: 24px !important;  /* Not 100px! */
+    padding-top: 24px !important;
+    background: #ffffff !important;
+}
+
+/* Job title should be visible immediately */
+.single-job_listing .entry-title,
+.single-job_listing h1.entry-title {
+    margin-top: 0 !important;
+    padding-top: 24px !important;
+    color: #0F172A !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+}
+
+/* ========================================================================
+   5. FIX SCROLLING BEHAVIOR
+   ======================================================================== */
+
+/* Ensure smooth scrolling without jumps */
+html {
+    scroll-behavior: smooth !important;
+    overflow-y: scroll !important;  /* Always show scrollbar to prevent layout shift */
+}
+
+body {
+    overflow-x: hidden !important;  /* Prevent horizontal scroll */
+    overflow-y: auto !important;  /* Allow vertical scroll */
+    position: relative !important;
+}
+
+/* Prevent content from being pushed around */
+body .site-content,
+body #content {
+    overflow: visible !important;
+    position: relative !important;
+    width: 100% !important;
+}
+
+/* ========================================================================
+   6. FIX AD PLACEMENT TO NOT INTERFERE WITH SCROLLING
+   ======================================================================== */
+
+/* Ads should not be fixed - they scroll with content */
+body ins.adsbygoogle,
+body .advertisement,
+body .ad-container,
+body [id*="google_ads"],
+body [class*="adsbygoogle"] {
+    position: relative !important;  /* NOT fixed */
+    display: block !important;
+    margin: 24px auto !important;
+    clear: both !important;
+    max-width: 100% !important;
+}
+
+/* Ensure ads don't cause layout shift */
+body ins.adsbygoogle {
+    min-height: 250px !important;  /* Reserve space while loading */
+}
+
+/* ========================================================================
+   7. FIX HEADER STICKINESS (IF STICKY HEADER ENABLED)
+   ======================================================================== */
+
+/* If header is sticky, ensure it doesn't overlap content */
+body .site-header.ast-sticky-active,
+body #masthead.ast-sticky-active {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 999 !important;
+    height: 70px !important;
+    min-height: 70px !important;
+    max-height: 70px !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Add spacer when header is sticky */
+body .site-header.ast-sticky-active ~ .site-content,
+body #masthead.ast-sticky-active ~ #content {
+    padding-top: 94px !important;  /* 70px header + 24px gap */
+}
+
+/* ========================================================================
+   8. FIX FLEXBOX MENU LAYOUT ISSUES
+   ======================================================================== */
+
+/* Menu should not expand vertically */
+body .main-header-menu .menu-item {
+    display: inline-flex !important;  /* Not block or flex column */
+    flex-direction: row !important;  /* Horizontal, not vertical */
+    align-items: center !important;
+    height: 70px !important;
+    max-height: 70px !important;
+}
+
+/* Menu container */
+body .main-header-menu,
+body .ast-primary-header-bar .main-header-menu {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    height: 70px !important;
+}
+
+/* ========================================================================
+   9. EMERGENCY FIX - FORCE VISIBILITY ON LOAD
+   ======================================================================== */
+
+/* Ensure content is visible when page loads */
+.single-job_listing .entry-content,
+.single-job_listing article,
+.single-job_listing .ast-article-single {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    transform: none !important;
+}
+
+/* Remove any negative margins that push content up */
+.single-job_listing .entry-content,
+.single-job_listing article {
+    margin-top: 24px !important;  /* Positive margin only */
+}
+
+.single-job_listing .entry-content > * {
+    margin-top: 0 !important;
+}
+
+.single-job_listing .entry-content > *:first-child {
+    margin-top: 0 !important;
+}
+
+/* ========================================================================
+   10. FIX CONTAINER MAX-WIDTH (PREVENT HORIZONTAL SCROLL)
+   ======================================================================== */
+
+/* Container should fit viewport */
+body .ast-container,
+body .site-content .ast-container {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* ========================================================================
+   11. FIX PAGE WRAPPER HEIGHT ISSUES
+   ======================================================================== */
+
+/* Ensure page wrapper doesn't constrain height */
+body #page,
+body .site,
+body .ast-site {
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+}
+
+/* Main content area */
+body #primary,
+body .content-area {
+    min-height: calc(100vh - 200px) !important;  /* Full viewport minus header/footer */
+}
+
+/* ========================================================================
+   12. FIX NAVIGATION SPACING
+   ======================================================================== */
+
+/* Navigation should not take excessive space */
+body .ast-primary-header-bar nav,
+body .main-navigation {
+    height: 70px !important;
+    line-height: 70px !important;
+}
+
+/* Navigation links */
+body .main-navigation a,
+body .ast-primary-header-bar a {
+    line-height: normal !important;
+    padding: 8px 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+/* ========================================================================
+   13. FIX MOBILE MENU (IF HAMBURGER MENU)
+   ======================================================================== */
+
+@media (max-width: 921px) {
+    /* Mobile menu toggle button */
+    body .ast-button-wrap,
+    body .menu-toggle {
+        height: 60px !important;
+        line-height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* Mobile menu dropdown */
+    body .main-header-menu-toggle {
+        position: relative !important;
+        top: 0 !important;
+    }
+
+    /* Mobile menu items */
+    body .ast-mobile-menu-buttons {
+        height: 60px !important;
+    }
+}
+
+/* ========================================================================
+   14. FIX LOGO HEIGHT
+   ======================================================================== */
+
+/* Logo should not exceed header height */
+body .site-branding,
+body .site-logo-img,
+body .custom-logo {
+    max-height: 50px !important;  /* Smaller than header (70px) */
+    width: auto !important;
+}
+
+body .site-branding {
+    display: flex !important;
+    align-items: center !important;
+    height: 70px !important;
+}
+
+/* ========================================================================
+   15. FIX ASTRA SPECIFIC ISSUES
+   ======================================================================== */
+
+/* Astra theme specific fixes */
+body.ast-desktop .ast-primary-header-bar {
+    min-height: 70px !important;
+    max-height: 70px !important;
+}
+
+body .ast-header-break-point .ast-primary-header-bar {
+    min-height: 60px !important;
+    max-height: 60px !important;
+}
+
+/* Astra container spacing */
+body.ast-separate-container .ast-article-single {
+    margin-top: 24px !important;
+    margin-bottom: 24px !important;
+}
+
+/* ========================================================================
+   16. TEST MODE - ADD VISUAL INDICATORS
+   ======================================================================== */
+
+/* Uncomment to see if header is correct height
+body .ast-primary-header-bar {
+    border: 5px solid red !important;
+}
+
+body .site-content {
+    border: 5px solid blue !important;
+}
+
+/* Show measurements
+body .ast-primary-header-bar::after {
+    content: "Header Height: 70px" !important;
+    position: absolute !important;
+    top: 0 !important;
+    right: 0 !important;
+    background: yellow !important;
+    color: black !important;
+    padding: 5px !important;
+    font-size: 12px !important;
+    z-index: 9999 !important;
+}
+*/
+
+/* ========================================================================
+   END OF FIX
+   ======================================================================== */
+
+/* WHAT THIS FIX DOES:
+
+✅ Forces header to 70px (down from 250px) - SAVES 180px!
+✅ Fixes menu item line-height to 70px (was 250px)
+✅ Content starts immediately after header (no extra margin)
+✅ Smooth scrolling without jumps
+✅ Ads scroll with content (not fixed)
+✅ Fixes sticky header behavior
+✅ Fixes flexbox menu layout
+✅ Mobile optimized (60px header)
+✅ Prevents horizontal scroll
+✅ Forces content visibility on load
+
+DEPLOYMENT:
+1. Replace ALL previous CSS in WordPress Additional CSS
+2. Delete everything in Additional CSS
+3. Paste ONLY this file
+4. Click "Publish"
+5. Hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+6. Test on both desktop and mobile
+
+WHAT TO TEST:
+1. Load single job page - can you see job title immediately?
+2. Scroll down - does content stay visible (not jump)?
+3. Check header height - should be ~70px (not 250px)
+4. Test on mobile - header should be ~60px
+5. Check if ads scroll normally (not fixed)
+6. Check if scrolling is smooth
+
+IF STILL HAVING ISSUES:
+1. Uncomment Section 16 (TEST MODE) to see visual indicators
+2. Take screenshot and send to me
+3. Check browser console (F12) for errors
+4. Try in incognito window (bypasses cache)
+
+*/
