@@ -5172,5 +5172,45 @@
     "location": "USA",
     "url": "https://jobicy.com/jobs/137252-junior-machine-learning-engineer-remote",
     "first_seen": 1764690321
+  },
+  {
+    "hash": "e5824da4dbb107ebdda8eb731e24332cdbef152f",
+    "title": "Senior Backend Python Developer",
+    "company": "Avanti",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-backend-python-developer/56149184",
+    "first_seen": 1764695744
+  },
+  {
+    "hash": "7ca02a3d2ccafa55812109dbec0764404d5b55af",
+    "title": "FullStack Developer Liferay",
+    "company": "Lynx Recruitment Ltd",
+    "location": "SW1E5LB",
+    "url": "https://www.reed.co.uk/jobs/fullstack-developer-liferay/56149859",
+    "first_seen": 1764695782
+  },
+  {
+    "hash": "6ba174c079cbdc57fe8fe09dd8c694cc7fddf7e0",
+    "title": "AI & Automations IT Apprentice",
+    "company": "QA",
+    "location": "CT214JB",
+    "url": "https://www.reed.co.uk/jobs/ai-automations-it-apprentice/56149818",
+    "first_seen": 1764695923
+  },
+  {
+    "hash": "3388b0b91c3dfec1539169fedaf5963883c07bfe",
+    "title": "Design Engineer",
+    "company": "Imperial Workforce",
+    "location": "TS213EE",
+    "url": "https://www.reed.co.uk/jobs/design-engineer/56150028",
+    "first_seen": 1764695960
+  },
+  {
+    "hash": "56fcb4a8819f815c0b677690b198e8b85f238bb6",
+    "title": "Software QA & Test Engineer (m/w/d) mit Angular-Erfahrung, Teilzeit",
+    "company": "aurixus GmbH I DigitalCheckIn I SCRIPTOMAT",
+    "location": "Garching",
+    "url": "https://www.arbeitnow.com/jobs/companies/aurixus-gmbh-i-digitalcheckin-i-scriptomat/software-qa-test-engineer-mit-angular-erfahrung-teilzeit-garching-452317",
+    "first_seen": 1764695997
   }
 ]
