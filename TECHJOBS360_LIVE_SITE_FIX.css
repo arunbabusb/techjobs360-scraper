@@ -1,0 +1,498 @@
+/* ========================================================================
+   TECHJOBS360.COM - LIVE SITE IMMEDIATE FIXES
+   ========================================================================
+
+   PURPOSE: Fix visual issues on techjobs360.com
+   - Company name visibility (dark, readable colors)
+   - Logo alignment with job titles
+   - Font color contrast (fix grey/light text)
+   - Job card alignment (centered, proper grid)
+   - Text readability (WCAG AA/AAA compliance)
+
+   DEPLOYMENT: WordPress → Appearance → Customize → Additional CSS
+   TIME: 3 minutes to copy & paste
+   ======================================================================== */
+
+/* ========================================================================
+   1. COMPANY NAMES - DARK & READABLE (FIX GREY TEXT)
+   ======================================================================== */
+
+/* Company names - must be DARK and clearly visible */
+.company,
+.company-name,
+.job-company,
+.feedzy-rss-item .company,
+.wp-block-feedzy-rss-feeds-loop .company,
+.entry-meta .company,
+.job-listing-company,
+h3 .company,
+.company a {
+    color: #0F172A !important;  /* Dark navy - highly readable */
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    opacity: 1 !important;  /* Ensure full opacity */
+}
+
+/* If company names are inside links, ensure they're dark */
+a .company,
+a.company {
+    color: #1e293b !important;  /* Dark slate */
+    text-decoration: none !important;
+}
+
+a .company:hover,
+a.company:hover {
+    color: #0066FF !important;  /* Blue on hover */
+    text-decoration: underline !important;
+}
+
+/* ========================================================================
+   2. JOB TITLES - PROMINENT & BOLD
+   ======================================================================== */
+
+/* Job titles - must stand out */
+.job-title,
+.entry-title,
+.feedzy-rss-item h2,
+.feedzy-rss-item h3,
+.feedzy-rss-item h4,
+.wp-block-feedzy-rss-feeds-loop h2,
+.wp-block-feedzy-rss-feeds-loop h3,
+.job-listing-title,
+.job-listing-title a {
+    color: #0F172A !important;  /* Dark navy */
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+}
+
+/* Job title links */
+.job-title a,
+.entry-title a,
+.job-listing-title a {
+    color: #0F172A !important;
+    text-decoration: none !important;
+}
+
+.job-title a:hover,
+.entry-title a:hover,
+.job-listing-title a:hover {
+    color: #0066FF !important;  /* Blue on hover */
+    text-decoration: underline !important;
+}
+
+/* ========================================================================
+   3. LOGO ALIGNMENT & DISPLAY
+   ======================================================================== */
+
+/* Company logos - ensure they display and align properly */
+.company-logo,
+.auto-fetched-logo,
+.job-logo,
+.feedzy-rss-item img,
+.wp-block-feedzy-rss-feeds-loop img {
+    width: 72px !important;
+    height: 72px !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    background: #f8fafc !important;  /* Light background for logos */
+    padding: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    display: block !important;
+    margin-bottom: 12px !important;
+}
+
+/* If logo is in a flex container with title */
+.job-header,
+.feedzy-rss-item-header {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+}
+
+/* Logo fallback - if image fails to load, show placeholder */
+.company-logo[src=""],
+.company-logo:not([src]) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.company-logo[src=""]::after,
+.company-logo:not([src])::after {
+    content: "🏢" !important;
+    font-size: 36px !important;
+}
+
+/* ========================================================================
+   4. TEXT READABILITY - FIX GREY/MUTED COLORS
+   ======================================================================== */
+
+/* Metadata (location, date, etc.) - must be readable, not grey */
+.entry-meta,
+.job-meta,
+.feedzy-rss-item .meta,
+.job-location,
+.job-date,
+.job-type,
+.post-meta,
+time,
+.published,
+.updated {
+    color: #334155 !important;  /* Dark slate - NOT grey (#9CA3AF) */
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    opacity: 1 !important;
+}
+
+/* Specific fix for AST global color variables that may be too light */
+:root {
+    --ast-global-color-3: #334155 !important;  /* Override muted gray */
+    --ast-global-color-6: #0F172A !important;  /* Override dark color */
+}
+
+/* Job descriptions - readable paragraph text */
+.entry-content,
+.job-description,
+.feedzy-rss-item-description,
+.feedzy-rss-item p,
+.job-excerpt {
+    color: #475569 !important;  /* Medium dark slate */
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+    margin-bottom: 12px !important;
+}
+
+/* Tags and categories - ensure they're visible */
+.job-tag,
+.job-category,
+.tag,
+.category,
+.badge {
+    background: #dbeafe !important;  /* Light blue background */
+    color: #0066FF !important;  /* Blue text */
+    padding: 4px 12px !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    display: inline-block !important;
+    margin-right: 8px !important;
+    margin-bottom: 8px !important;
+}
+
+/* ========================================================================
+   5. JOB CARD LAYOUT - CENTERED & ORGANIZED
+   ======================================================================== */
+
+/* Main job listing container - ensure centered */
+.job-listings,
+.feedzy-rss-feeds,
+.wp-block-feedzy-rss-feeds,
+.entry-content > .wp-block-feedzy-rss-feeds-loop {
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 32px 20px !important;
+}
+
+/* Job grid - responsive columns */
+.wp-block-feedzy-rss-feeds-loop,
+.job-listings ul,
+.feedzy-rss-feeds ul {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
+    gap: 28px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Responsive breakpoints */
+@media (min-width: 768px) {
+    .wp-block-feedzy-rss-feeds-loop,
+    .job-listings ul {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .wp-block-feedzy-rss-feeds-loop,
+    .job-listings ul {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    .wp-block-feedzy-rss-feeds-loop,
+    .job-listings ul {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 32px !important;
+    }
+}
+
+/* Individual job cards - well organized */
+.feedzy-rss-item,
+.job-listing,
+.job-card,
+li.type-job_listing {
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+    transition: all 0.25s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+}
+
+/* Hover effect - subtle lift */
+.feedzy-rss-item:hover,
+.job-listing:hover,
+.job-card:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    border-color: #0066FF !important;
+}
+
+/* ========================================================================
+   6. BUTTONS & CALLS-TO-ACTION
+   ======================================================================== */
+
+/* Apply buttons - prominent and blue */
+.apply-button,
+.job-apply,
+.btn-apply,
+.button,
+.wp-block-button__link,
+a.button {
+    background: #0066FF !important;
+    color: #ffffff !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    display: inline-block !important;
+    margin-top: auto !important;  /* Push to bottom of card */
+}
+
+.apply-button:hover,
+.job-apply:hover,
+.button:hover {
+    background: #0052CC !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3) !important;
+}
+
+/* ========================================================================
+   7. MOBILE OPTIMIZATION
+   ======================================================================== */
+
+@media (max-width: 767px) {
+    /* Reduce logo size on mobile */
+    .company-logo,
+    .auto-fetched-logo,
+    .job-logo {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    /* Smaller titles on mobile */
+    .job-title,
+    .entry-title {
+        font-size: 16px !important;
+    }
+
+    /* Compact card padding */
+    .feedzy-rss-item,
+    .job-listing {
+        padding: 16px !important;
+    }
+
+    /* Single column on mobile */
+    .wp-block-feedzy-rss-feeds-loop,
+    .job-listings ul {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    /* Smaller meta text */
+    .entry-meta,
+    .job-meta {
+        font-size: 13px !important;
+    }
+}
+
+/* ========================================================================
+   8. HEADER & NAVIGATION (IF NEEDED)
+   ======================================================================== */
+
+/* Site header - ensure readable */
+.site-header,
+.main-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 16px 0 !important;
+}
+
+/* Navigation links - dark and readable */
+.main-navigation a,
+.nav-menu a,
+.menu a {
+    color: #0F172A !important;
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+}
+
+.main-navigation a:hover,
+.nav-menu a:hover {
+    color: #0066FF !important;
+}
+
+/* ========================================================================
+   9. SEARCH FORM (IF PRESENT)
+   ======================================================================== */
+
+/* Job search form - ensure it's visible */
+.job-search-form,
+.search-form,
+.wp-block-search {
+    max-width: 800px !important;
+    margin: 0 auto 32px !important;
+    padding: 24px !important;
+    background: #f8fafc !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+}
+
+.job-search-form input,
+.search-form input {
+    border: 1px solid #cbd5e1 !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    border-radius: 8px !important;
+    width: 100% !important;
+}
+
+.job-search-form button,
+.search-form button {
+    background: #0066FF !important;
+    color: #ffffff !important;
+    padding: 12px 24px !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+}
+
+/* ========================================================================
+   10. ACCESSIBILITY & WCAG COMPLIANCE
+   ======================================================================== */
+
+/* Focus states for keyboard navigation */
+a:focus,
+button:focus,
+input:focus {
+    outline: 3px solid #0066FF !important;
+    outline-offset: 2px !important;
+}
+
+/* Ensure sufficient contrast for all text */
+body,
+.site-content,
+.entry-content {
+    color: #1e293b !important;  /* Dark slate - WCAG AAA compliant */
+}
+
+/* Links - underline for accessibility */
+.entry-content a:not(.button) {
+    color: #0066FF !important;
+    text-decoration: underline !important;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================================================
+   11. FOOTER (IF NEEDED)
+   ======================================================================== */
+
+.site-footer {
+    background: #0F172A !important;
+    color: #F1F5F9 !important;
+    padding: 32px 20px !important;
+    margin-top: 64px !important;
+    text-align: center !important;
+}
+
+.site-footer a {
+    color: #60A5FA !important;
+    text-decoration: none !important;
+}
+
+.site-footer a:hover {
+    color: #3B82F6 !important;
+    text-decoration: underline !important;
+}
+
+/* ========================================================================
+   12. FINAL OVERRIDES - ENSURE NOTHING BREAKS THESE FIXES
+   ======================================================================== */
+
+/* Force company names to be dark (highest priority) */
+.company,
+.company-name,
+span.company,
+div.company,
+p.company {
+    color: #0F172A !important;
+    font-weight: 500 !important;
+}
+
+/* Force readable metadata colors */
+.entry-meta *,
+.job-meta * {
+    color: #334155 !important;
+}
+
+/* Force logos to display */
+img.company-logo,
+img.auto-fetched-logo {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Force grid layout (prevent reversion to single column) */
+.wp-block-feedzy-rss-feeds-loop {
+    display: grid !important;
+}
+
+/* ========================================================================
+   END OF FIXES
+   ======================================================================== */
+
+/* DEPLOYMENT INSTRUCTIONS:
+   1. Go to WordPress Dashboard
+   2. Appearance → Customize
+   3. Click "Additional CSS" in left sidebar
+   4. DELETE all old CSS (if any)
+   5. PASTE this entire file
+   6. Click "Publish" (blue button at top)
+   7. Hard refresh your site: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+   8. Check on both desktop and mobile!
+*/

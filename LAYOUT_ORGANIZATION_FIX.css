@@ -1,0 +1,675 @@
+/**
+ * ═══════════════════════════════════════════════════════════
+ *  TECHJOBS360 - LAYOUT & ORGANIZATION FIX
+ *  Fixes the "scattered and disorganized" appearance
+ * ═══════════════════════════════════════════════════════════
+ *
+ * PROBLEM: Website looks scattered because:
+ * ❌ No grid layout (jobs in messy single column)
+ * ❌ Poor spacing (cards too close together)
+ * ❌ No visual grouping (everything looks the same)
+ * ❌ Misaligned content (no consistent structure)
+ * ❌ No hierarchy (can't tell what's important)
+ *
+ * THIS FILE FIXES:
+ * ✅ Grid layout (2-3 columns on desktop)
+ * ✅ Proper spacing (24-32px between cards)
+ * ✅ Visual grouping (clear sections and organization)
+ * ✅ Consistent alignment (everything lines up)
+ * ✅ Visual hierarchy (clear importance levels)
+ * ✅ Container width (not too wide on desktop)
+ * ✅ Enhanced interactivity (rich hover states)
+ *
+ * IMPORTANT: Use this TOGETHER with COMPLETE_FIX_ALL_IN_ONE.css
+ * This file adds LAYOUT/STRUCTURE that was missing!
+ * ═══════════════════════════════════════════════════════════
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   PART 1: JOB LISTINGS CONTAINER - GRID LAYOUT
+   ═══════════════════════════════════════════════════════════ */
+
+/* Main container for all job listings - centered and constrained */
+.job_listings,
+.job_listings_wrap,
+#job-listings {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 32px 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* Grid layout for job cards - FIXES THE SCATTERED APPEARANCE! */
+.job_listings ul.job_listings,
+ul.job_listings,
+.job_listings > ul {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important;
+    gap: 28px !important;  /* Breathing room between cards */
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* On tablets (2 columns) */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .job_listings ul.job_listings,
+    ul.job_listings {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 24px !important;
+    }
+}
+
+/* On mobile (1 column) */
+@media (max-width: 767px) {
+    .job_listings ul.job_listings,
+    ul.job_listings {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+    }
+
+    .job_listings,
+    .job_listings_wrap {
+        padding: 20px 16px !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 2: JOB CARD STRUCTURE - ORGANIZED LAYOUT
+   ═══════════════════════════════════════════════════════════ */
+
+/* Individual job card - well-organized with proper spacing */
+.job_listing,
+li.job_listing {
+    display: flex !important;
+    flex-direction: column !important;  /* Stack content vertically */
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 24px !important;  /* MORE padding - not cramped */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    height: 100% !important;  /* Equal height cards in grid */
+    box-sizing: border-box !important;
+}
+
+/* Card hover effect - lifts and highlights */
+.job_listing:hover {
+    transform: translateY(-4px) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    border-color: #298c07 !important;
+}
+
+/* Featured job - stands out visually */
+.job_listing.featured,
+.job_listing.job-featured {
+    border: 2px solid #298c07 !important;
+    background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 50%) !important;
+    box-shadow: 0 4px 16px rgba(41, 140, 7, 0.15) !important;
+}
+
+.job_listing.featured::before {
+    content: "⭐ Featured" !important;
+    position: absolute !important;
+    top: 12px !important;
+    right: 12px !important;
+    background: #298c07 !important;
+    color: #ffffff !important;
+    padding: 4px 12px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 3: CARD HEADER - LOGO + TITLE SECTION
+   ═══════════════════════════════════════════════════════════ */
+
+/* Header section (logo + title + company) - organized together */
+.job_listing-header,
+.job_listing .position {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 16px !important;
+    border-bottom: 1px solid #f1f5f9 !important;  /* Visual separation */
+}
+
+/* Logo container - consistent sizing */
+.job_listing .company_logo,
+.job_listing img.company_logo {
+    flex-shrink: 0 !important;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 10px !important;
+    object-fit: contain !important;
+    background: #f8fafc !important;
+    padding: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    transition: transform 0.3s ease !important;
+}
+
+.job_listing:hover .company_logo {
+    transform: scale(1.08) !important;
+}
+
+/* Title and company info - grouped and aligned */
+.job_listing-content {
+    flex: 1 !important;
+    min-width: 0 !important;  /* Allows text truncation */
+}
+
+/* Job title - prominent and clear */
+.job_listing h3,
+.job_listing .position h3 {
+    color: #0F172A !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 8px 0 !important;
+    word-wrap: break-word !important;
+}
+
+/* Company name - clear secondary emphasis */
+.job_listing .company,
+.job_listing .company strong {
+    color: #475569 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    display: block !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 4: META INFO SECTION - GROUPED & ORGANIZED
+   ═══════════════════════════════════════════════════════════ */
+
+/* Meta information (location, date, type) - visually grouped */
+.job_listing-meta,
+.job_listing .job-meta,
+.job_listing .meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+    align-items: center !important;
+    margin: 16px 0 !important;
+    padding: 12px 0 !important;
+    border-top: 1px solid #f1f5f9 !important;
+    border-bottom: 1px solid #f1f5f9 !important;
+}
+
+/* Individual meta items - badge style for clarity */
+.job_listing .location,
+.job_listing .date,
+.job_listing .job-type,
+.job_listing-meta > * {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px !important;
+    background: #f8fafc !important;
+    border-radius: 6px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+}
+
+/* Location icon */
+.job_listing .location::before {
+    content: "📍" !important;
+    font-size: 14px !important;
+}
+
+/* Date posted icon */
+.job_listing .date::before,
+.job_listing .posted::before {
+    content: "🕒" !important;
+    font-size: 14px !important;
+}
+
+/* Job type badges - color-coded for quick scanning */
+.job_listing .job-type {
+    font-weight: 600 !important;
+    text-transform: capitalize !important;
+}
+
+.job_listing .job-type.remote,
+.job_listing .job-type[data-type="remote"] {
+    background: #dbeafe !important;
+    color: #075985 !important;
+}
+
+.job_listing .job-type.onsite,
+.job_listing .job-type[data-type="onsite"] {
+    background: #fef3c7 !important;
+    color: #92400e !important;
+}
+
+.job_listing .job-type.hybrid,
+.job_listing .job-type[data-type="hybrid"] {
+    background: #e0e7ff !important;
+    color: #4338ca !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 5: JOB DESCRIPTION - CLEAN EXCERPT
+   ═══════════════════════════════════════════════════════════ */
+
+/* Job description excerpt - readable and contained */
+.job_listing .job-description,
+.job_listing .excerpt,
+.job_listing .entry-summary {
+    color: #475569 !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    margin: 16px 0 !important;
+    flex: 1 !important;  /* Takes available space */
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;  /* Max 3 lines */
+    -webkit-box-orient: vertical !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 6: TAGS/SKILLS - ORGANIZED CHIPS
+   ═══════════════════════════════════════════════════════════ */
+
+/* Tags container - organized horizontal scroll */
+.job_listing .job-tags,
+.job_listing .job_categories {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 12px 0 !important;
+}
+
+/* Individual tags - chip style */
+.job_listing .job-tag,
+.job_listing .tag,
+.job_listing .job-category {
+    display: inline-block !important;
+    padding: 4px 10px !important;
+    background: #f1f5f9 !important;
+    color: #334155 !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+}
+
+.job_listing .job-tag:hover {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 7: ACTION BUTTON - PROMINENT & CLEAR
+   ═══════════════════════════════════════════════════════════ */
+
+/* Button container - always at bottom of card */
+.job_listing .actions,
+.job_listing .application {
+    margin-top: auto !important;  /* Pushes to bottom */
+    padding-top: 20px !important;
+    display: flex !important;
+    gap: 12px !important;
+}
+
+/* Apply button - VERY prominent */
+.job_listing .application_button,
+.job_listing .job-apply-button {
+    flex: 1 !important;
+    background: #298c07 !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 14px 28px !important;
+    border-radius: 8px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 12px rgba(41, 140, 7, 0.25) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    min-height: 48px !important;
+}
+
+.job_listing .application_button::after {
+    content: "→" !important;
+    font-size: 18px !important;
+    transition: transform 0.3s ease !important;
+}
+
+.job_listing .application_button:hover {
+    background: #1f7005 !important;
+    transform: translateX(4px) !important;
+    box-shadow: 0 6px 20px rgba(41, 140, 7, 0.35) !important;
+}
+
+.job_listing .application_button:hover::after {
+    transform: translateX(4px) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 8: SECTION HEADERS - VISUAL ORGANIZATION
+   ═══════════════════════════════════════════════════════════ */
+
+/* Job listings header - clear section start */
+.job-listings-header,
+.job_listings_header {
+    margin-bottom: 32px !important;
+    padding-bottom: 20px !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+/* Job count and filters - organized together */
+.showing_jobs,
+.job-count {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+    margin-bottom: 24px !important;
+    padding: 16px !important;
+    background: #f8fafc !important;
+    border-radius: 8px !important;
+}
+
+.showing_jobs strong {
+    color: #298c07 !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 9: FILTERS/SIDEBAR - ORGANIZED & CLEAR
+   ═══════════════════════════════════════════════════════════ */
+
+/* Filter sidebar (if present) - visually separate */
+.job_filters,
+.job-filters,
+.job-sidebar {
+    background: #f8fafc !important;
+    padding: 24px !important;
+    border-radius: 12px !important;
+    border: 1px solid #e2e8f0 !important;
+    margin-bottom: 32px !important;
+}
+
+/* Filter groups - clearly separated */
+.job_filters .filter-group {
+    margin-bottom: 24px !important;
+    padding-bottom: 24px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.job_filters .filter-group:last-child {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+}
+
+/* Filter labels - clear hierarchy */
+.job_filters label,
+.job_filters .filter-label {
+    color: #1e293b !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    display: block !important;
+    margin-bottom: 12px !important;
+}
+
+/* Filter inputs - clean and accessible */
+.job_filters select,
+.job_filters input[type="text"] {
+    width: 100% !important;
+    padding: 12px !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    background: #ffffff !important;
+    transition: all 0.2s ease !important;
+}
+
+.job_filters select:focus,
+.job_filters input:focus {
+    border-color: #298c07 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(41, 140, 7, 0.1) !important;
+}
+
+/* Active filter indicator */
+.job_filters .active-filters {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+}
+
+.job_filters .active-filter {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px !important;
+    background: #298c07 !important;
+    color: #ffffff !important;
+    border-radius: 16px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+}
+
+.job_filters .active-filter::after {
+    content: "×" !important;
+    cursor: pointer !important;
+    font-size: 16px !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 10: PAGINATION - ORGANIZED & CLEAR
+   ═══════════════════════════════════════════════════════════ */
+
+/* Pagination container - centered and spaced */
+.job-pagination,
+.pagination {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 48px !important;
+    padding-top: 32px !important;
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+/* Pagination links - clear and clickable */
+.job-pagination a,
+.job-pagination span,
+.pagination a,
+.pagination span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 8px 12px !important;
+    background: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    color: #475569 !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.job-pagination a:hover,
+.pagination a:hover {
+    background: #f8fafc !important;
+    border-color: #298c07 !important;
+    color: #298c07 !important;
+}
+
+.job-pagination .current,
+.pagination .current {
+    background: #298c07 !important;
+    color: #ffffff !important;
+    border-color: #298c07 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 11: EMPTY STATES - USER-FRIENDLY MESSAGING
+   ═══════════════════════════════════════════════════════════ */
+
+/* No jobs found message - friendly and clear */
+.no_job_listings_found,
+.no-jobs-message {
+    text-align: center !important;
+    padding: 64px 32px !important;
+    background: #f8fafc !important;
+    border-radius: 12px !important;
+    border: 2px dashed #cbd5e1 !important;
+}
+
+.no_job_listings_found::before {
+    content: "🔍" !important;
+    display: block !important;
+    font-size: 64px !important;
+    margin-bottom: 20px !important;
+}
+
+.no_job_listings_found h3 {
+    color: #1e293b !important;
+    font-size: 24px !important;
+    font-weight: 700 !important;
+    margin-bottom: 12px !important;
+}
+
+.no_job_listings_found p {
+    color: #64748b !important;
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 12: LOADING STATES - SMOOTH UX
+   ═══════════════════════════════════════════════════════════ */
+
+/* Loading skeleton for job cards */
+.job_listing.loading {
+    pointer-events: none !important;
+    opacity: 0.6 !important;
+}
+
+.job_listing.loading * {
+    background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%) !important;
+    background-size: 200% 100% !important;
+    animation: shimmer 1.5s infinite !important;
+    color: transparent !important;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 13: MOBILE OPTIMIZATIONS - CLEAN ON SMALL SCREENS
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+    /* Smaller padding on mobile */
+    .job_listing {
+        padding: 20px !important;
+    }
+
+    /* Stack logo and content */
+    .job_listing-header {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    /* Smaller logo on mobile */
+    .job_listing .company_logo {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    /* Smaller font sizes */
+    .job_listing h3 {
+        font-size: 16px !important;
+    }
+
+    .job_listing .company {
+        font-size: 13px !important;
+    }
+
+    /* Meta items wrap better */
+    .job_listing-meta {
+        justify-content: center !important;
+    }
+
+    /* Full-width button on mobile */
+    .job_listing .application_button {
+        width: 100% !important;
+        padding: 16px !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PART 14: PRINT STYLES - ORGANIZED ON PAPER
+   ═══════════════════════════════════════════════════════════ */
+
+@media print {
+    .job_listings ul.job_listings {
+        display: block !important;
+    }
+
+    .job_listing {
+        page-break-inside: avoid !important;
+        margin-bottom: 20px !important;
+        box-shadow: none !important;
+        border: 1px solid #000 !important;
+    }
+
+    .job_listing .application_button {
+        display: none !important;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   END OF LAYOUT & ORGANIZATION FIX
+   ═══════════════════════════════════════════════════════════ */
+
+/**
+ * DEPLOYMENT INSTRUCTIONS:
+ *
+ * This CSS file FIXES the "scattered and disorganized" appearance by adding:
+ * ✅ Grid layout (2-3 columns on desktop)
+ * ✅ Proper spacing (24-32px gaps)
+ * ✅ Visual grouping (clear sections)
+ * ✅ Consistent alignment (everything lines up)
+ * ✅ Visual hierarchy (clear importance levels)
+ * ✅ Enhanced interactivity (smooth hover effects)
+ *
+ * TO APPLY:
+ * 1. Copy this entire file (Ctrl+A, Ctrl+C)
+ * 2. WordPress → Appearance → Customize → Additional CSS
+ * 3. Paste AFTER the COMPLETE_FIX_ALL_IN_ONE.css content
+ *    (or paste both together in the same text box)
+ * 4. Click "Publish"
+ * 5. Refresh your site
+ * 6. ✅ Site should now look ORGANIZED instead of scattered!
+ *
+ * BEFORE: Messy single-column list with cramped spacing
+ * AFTER: Clean 2-3 column grid with proper spacing and organization
+ */
