@@ -4956,5 +4956,21 @@
     "location": "M23BB",
     "url": "https://www.reed.co.uk/jobs/technical-lead-engineer-lead-manchester/56029267",
     "first_seen": 1764642889
+  },
+  {
+    "hash": "a21474f5d612734ade07de9adf0a4db5795b82f0",
+    "title": ".NET Developer",
+    "company": "Noir",
+    "location": "PO180AB",
+    "url": "https://www.reed.co.uk/jobs/net-developer/56139188",
+    "first_seen": 1764658742
+  },
+  {
+    "hash": "55bfdecd1c403ad17e9562d91709b2a3e15989b1",
+    "title": "React Native Mobile Developer with .NET - Weybridge",
+    "company": "Noir",
+    "location": "Weybridge",
+    "url": "https://www.reed.co.uk/jobs/react-native-mobile-developer-with-net-weybridge/56139203",
+    "first_seen": 1764658890
   }
 ]
