@@ -5212,5 +5212,21 @@
     "location": "Garching",
     "url": "https://www.arbeitnow.com/jobs/companies/aurixus-gmbh-i-digitalcheckin-i-scriptomat/software-qa-test-engineer-mit-angular-erfahrung-teilzeit-garching-452317",
     "first_seen": 1764695997
+  },
+  {
+    "hash": "ad38e11b177120c2215d36c12e4e50f667ed9750",
+    "title": "Data Backend Developer (f/m/d)",
+    "company": "ONCARE GmbH",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/oncare-gmbh/data-backend-developer-munich-454260",
+    "first_seen": 1764701885
+  },
+  {
+    "hash": "a4f4f6e8b438a42014411566ad717b3c830c2c63",
+    "title": "Junior Data Operations Engineer",
+    "company": "The Gym Group",
+    "location": "Clapham Junction",
+    "url": "https://www.reed.co.uk/jobs/junior-data-operations-engineer/56150355",
+    "first_seen": 1764702028
   }
 ]
