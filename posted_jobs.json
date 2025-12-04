@@ -5572,5 +5572,61 @@
     "location": "Munich",
     "url": "https://www.arbeitnow.com/jobs/companies/sqanit-gmbh/backend-developer-munich-124433",
     "first_seen": 1764854816
+  },
+  {
+    "hash": "8b41de777599af68e0352c99bec74f1e30fc7607",
+    "title": "C++ Software Developer - Fully REMOTE",
+    "company": "DMS Computer Recruitment",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/c-software-developer-fully-remote/56161060",
+    "first_seen": 1764867551
+  },
+  {
+    "hash": "d0d6dfbe3bd511c5e58b32305d877657aeb9a44e",
+    "title": "Salesforce Developer - Agentforce - Remote Working",
+    "company": "Lorien",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/salesforce-developer-agentforce-remote-working/56160258",
+    "first_seen": 1764867567
+  },
+  {
+    "hash": "7ae189678a4935a00f86262fcc110ec05c23e05d",
+    "title": "Senior Software Developer  Robot Perception (m/w/d)",
+    "company": "Ubica Robotics GmbH",
+    "location": "Bremen",
+    "url": "https://www.arbeitnow.com/jobs/companies/ubica-robotics-gmbh/senior-software-developer-robot-perception-bremen-369860",
+    "first_seen": 1764867585
+  },
+  {
+    "hash": "7f72698ff0047004634303db7c489eba3da61f54",
+    "title": "Frontend Developer - React/TypeScript (Full-time - On-site - m/f/d)",
+    "company": "AlphaPrompt",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/alphaprompt/frontend-developer-react-typescript-full-time-on-site-munich-370034",
+    "first_seen": 1764867600
+  },
+  {
+    "hash": "73c6777b60c79938c37040172f630dadf3191f06",
+    "title": "Senior Javascript Developer (f/m/d)",
+    "company": "sqanit GmbH",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/sqanit-gmbh/senior-javascript-developer-munich-102328",
+    "first_seen": 1764867679
+  },
+  {
+    "hash": "1fff63caee265bcbcd69bc632bb01c23746c82a1",
+    "title": "Data Engineer",
+    "company": "The Law Society",
+    "location": "WC2A1PL",
+    "url": "https://www.reed.co.uk/jobs/data-engineer/56161395",
+    "first_seen": 1764867773
+  },
+  {
+    "hash": "9ec1fce2364c968b8a65e2d7d01260929f0aef5c",
+    "title": "Commissioning Engineer",
+    "company": "NG Bailey",
+    "location": "Burghfield",
+    "url": "https://www.reed.co.uk/jobs/commissioning-engineer/55534727",
+    "first_seen": 1764867865
   }
 ]
