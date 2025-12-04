@@ -5500,5 +5500,77 @@
     "location": "London",
     "url": "https://www.reed.co.uk/jobs/cloud-solutions-architect/56145863",
     "first_seen": 1764815822
+  },
+  {
+    "hash": "b7caed37835da6aeedbb74bc187505ac8d840b10",
+    "title": "Software Engineer",
+    "company": "Syntech Recruitment Ltd",
+    "location": "Woking",
+    "url": "https://www.reed.co.uk/jobs/software-engineer/56158143",
+    "first_seen": 1764854427
+  },
+  {
+    "hash": "2958fde5ae95a2fdd82a313723acd29e173af267",
+    "title": "Senior Backend Developer PHP",
+    "company": "Tenth Revolution Group",
+    "location": "Fareham",
+    "url": "https://www.reed.co.uk/jobs/senior-backend-developer-php/56155543",
+    "first_seen": 1764854494
+  },
+  {
+    "hash": "612c68ac5f2e91152fb04b9fcca71a0e11e37df7",
+    "title": "Senior Backend Developer PHP",
+    "company": "Tenth Revolution Group",
+    "location": "Fareham",
+    "url": "https://www.reed.co.uk/jobs/senior-backend-developer-php/56156202",
+    "first_seen": 1764854495
+  },
+  {
+    "hash": "164ee51180003636a7f2b84c332d2aaa4d780bb8",
+    "title": "Senior Data Backend Developer (f/m/d)",
+    "company": "ONCARE GmbH",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/oncare-gmbh/senior-data-backend-developer-munich-176595",
+    "first_seen": 1764854497
+  },
+  {
+    "hash": "6835dcff20a541aee1fadd270cf816755562bdb8",
+    "title": "Full Stack Developer",
+    "company": "Reed",
+    "location": "WS107BW",
+    "url": "https://www.reed.co.uk/jobs/full-stack-developer/56159214",
+    "first_seen": 1764854515
+  },
+  {
+    "hash": "bea5593e3b7c033103d3fb77a57d54cc2c8263ce",
+    "title": "Senior Full-Stack Developer (React/Next.js + Node.js)",
+    "company": "Buchan and London Recruitment Ltd",
+    "location": "SS154AH",
+    "url": "https://www.reed.co.uk/jobs/senior-full-stack-developer-react-nextjs--nodejs/56158201",
+    "first_seen": 1764854601
+  },
+  {
+    "hash": "4661a94d864fd54368b8d4317231fffe2a278e1b",
+    "title": "National Data & Analytics - Data Analyst",
+    "company": "Aldi",
+    "location": "Atherstone",
+    "url": "https://www.reed.co.uk/jobs/national-data-analytics-data-analyst/55249121",
+    "first_seen": 1764854652
+  },
+  {
+    "hash": "ab983a62022b81ecb54c60e77d84d095c68d5cf8",
+    "title": "Software QA Engineer",
+    "company": "Spectrum IT Recruitment",
+    "location": "Brighton",
+    "url": "https://www.reed.co.uk/jobs/software-qa-engineer/56159186",
+    "first_seen": 1764854723
+  },
+  {
+    "hash": "67337e0be7ce3611b43a7d20768458fcc41a3d97",
+    "title": "Backend Developer (f/m/d)",
+    "company": "sqanit GmbH",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/sqanit-gmbh/backend-developer-munich-124433",
+    "first_seen": 1764854816
   }
 ]
