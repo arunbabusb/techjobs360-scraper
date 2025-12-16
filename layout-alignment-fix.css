@@ -1,0 +1,610 @@
+/**
+ * TechJobs360 - Layout & Alignment Fix
+ * Fixes ads and content not aligning in straight line
+ * Updated: 2025-12-16
+ *
+ * FIXES:
+ * - Ads/content vertical alignment
+ * - Sidebar width consistency
+ * - Container alignment
+ * - Grid/flexbox alignment
+ * - Spacing consistency
+ */
+
+/* ============================================================================
+   MAIN CONTAINER ALIGNMENT
+   ============================================================================ */
+
+/* Ensure all containers have consistent alignment */
+.site,
+#page,
+.ast-container,
+.site-content {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Fix container max-width consistency */
+.ast-container,
+.entry-content,
+.site-content > .ast-container {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* ============================================================================
+   CONTENT & SIDEBAR ALIGNMENT
+   ============================================================================ */
+
+/* Fix main content and sidebar alignment */
+@media (min-width: 922px) {
+
+    /* Ensure flex container */
+    .site-content .ast-container,
+    .ast-separate-container .site-content .ast-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 30px !important;
+    }
+
+    /* Main content area */
+    #primary,
+    .site-main,
+    #content {
+        flex: 1 1 70% !important;
+        max-width: 70% !important;
+        min-width: 0 !important;
+    }
+
+    /* Sidebar */
+    #secondary,
+    .widget-area,
+    aside {
+        flex: 0 0 28% !important;
+        max-width: 28% !important;
+        width: 28% !important;
+    }
+
+    /* No sidebar layout */
+    .ast-no-sidebar #primary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ============================================================================
+   AD PLACEMENT ALIGNMENT
+   ============================================================================ */
+
+/* Ensure ads align with content */
+.widget,
+.sidebar-widget,
+.ad-widget,
+[class*="ad-"],
+[id*="ad-"] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Ad containers in sidebar */
+#secondary .widget,
+.widget-area .widget {
+    margin-bottom: 30px !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Ad containers in content */
+.entry-content .ad-container,
+.entry-content [class*="ad-"],
+article [class*="ad-"] {
+    margin: 30px 0 !important;
+    padding: 20px !important;
+    text-align: center !important;
+    background: #f9f9f9 !important;
+    border-radius: 8px !important;
+}
+
+/* ============================================================================
+   VERTICAL ALIGNMENT FIX
+   ============================================================================ */
+
+/* Ensure all top-level elements align at the top */
+#primary,
+#secondary,
+.site-main,
+.widget-area {
+    vertical-align: top !important;
+    align-self: flex-start !important;
+}
+
+/* Fix baseline alignment issues */
+.ast-container > * {
+    vertical-align: top !important;
+}
+
+/* ============================================================================
+   ARTICLE & POST ALIGNMENT
+   ============================================================================ */
+
+/* Ensure all articles align consistently */
+article,
+.hentry,
+.post,
+.job_listing {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 30px !important;
+}
+
+/* Article containers */
+.ast-article-single,
+.ast-article-post {
+    padding: 40px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+}
+
+@media (max-width: 768px) {
+    .ast-article-single,
+    .ast-article-post {
+        padding: 20px !important;
+    }
+}
+
+/* ============================================================================
+   GRID LAYOUT FIX
+   ============================================================================ */
+
+/* Fix grid alignment issues */
+.wp-block-columns,
+.ast-grid-common-col,
+[class*="grid"] {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 20px !important;
+    align-items: start !important;
+}
+
+/* Ensure grid items don't overflow */
+.wp-block-column,
+.ast-grid-common-col > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+}
+
+/* ============================================================================
+   WIDGET ALIGNMENT
+   ============================================================================ */
+
+/* Fix widget spacing and alignment */
+.widget {
+    margin-bottom: 30px !important;
+    padding: 20px !important;
+}
+
+.widget-title,
+.widget h2,
+.widget h3 {
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid #f0f0f0 !important;
+}
+
+/* Widget content */
+.widget ul,
+.widget ol {
+    margin: 0 !important;
+    padding: 0 0 0 20px !important;
+}
+
+.widget li {
+    margin-bottom: 10px !important;
+    line-height: 1.6 !important;
+}
+
+/* ============================================================================
+   IMAGE ALIGNMENT FIX
+   ============================================================================ */
+
+/* Ensure images don't break alignment */
+img {
+    max-width: 100% !important;
+    height: auto !important;
+    vertical-align: top !important;
+}
+
+/* Featured images */
+.post-thumbnail,
+.featured-image,
+.entry-image {
+    margin: 0 0 20px 0 !important;
+    width: 100% !important;
+    text-align: center !important;
+}
+
+.post-thumbnail img,
+.featured-image img {
+    width: 100% !important;
+    height: auto !important;
+    border-radius: 8px !important;
+}
+
+/* ============================================================================
+   BUTTON ALIGNMENT
+   ============================================================================ */
+
+/* Fix button alignment in content */
+.entry-content .button,
+.entry-content .btn,
+.entry-content a.button,
+.wp-block-button {
+    display: inline-block !important;
+    margin: 10px 10px 10px 0 !important;
+    vertical-align: middle !important;
+}
+
+/* Button groups */
+.wp-block-buttons,
+.button-group {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    align-items: center !important;
+}
+
+/* ============================================================================
+   HEADER ALIGNMENT
+   ============================================================================ */
+
+/* Fix header elements alignment */
+.site-header,
+.ast-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 20px !important;
+}
+
+.site-branding,
+.site-title {
+    flex: 0 0 auto !important;
+}
+
+.main-navigation,
+.ast-header-navigation {
+    flex: 1 1 auto !important;
+    text-align: right !important;
+}
+
+/* ============================================================================
+   FOOTER ALIGNMENT
+   ============================================================================ */
+
+/* Fix footer alignment */
+.site-footer {
+    padding: 40px 20px !important;
+    text-align: center !important;
+}
+
+.footer-widget-area {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 30px !important;
+    align-items: start !important;
+    text-align: left !important;
+}
+
+/* ============================================================================
+   JOB LISTING ALIGNMENT
+   ============================================================================ */
+
+/* Fix job listing grid alignment */
+.job_listings,
+ul.job_listings {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)) !important;
+    gap: 20px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.job_listing,
+li.job_listing {
+    padding: 20px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+}
+
+/* Single job page alignment */
+.single-job_listing .entry-content {
+    max-width: 100% !important;
+}
+
+/* ============================================================================
+   META INFO ALIGNMENT
+   ============================================================================ */
+
+/* Fix meta information alignment */
+.entry-meta,
+.post-meta,
+.job-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 15px !important;
+    align-items: center !important;
+    margin: 15px 0 !important;
+}
+
+.entry-meta > *,
+.post-meta > *,
+.job-meta > * {
+    margin: 0 !important;
+}
+
+/* ============================================================================
+   BREADCRUMB ALIGNMENT
+   ============================================================================ */
+
+/* Fix breadcrumb alignment */
+.breadcrumb,
+.breadcrumbs,
+nav.breadcrumb {
+    margin: 20px 0 !important;
+    padding: 15px 20px !important;
+    background: #f9f9f9 !important;
+    border-radius: 8px !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+/* ============================================================================
+   FORM ALIGNMENT
+   ============================================================================ */
+
+/* Fix form field alignment */
+.search-form,
+.comment-form,
+.contact-form {
+    max-width: 100% !important;
+}
+
+.search-form input,
+.comment-form input,
+.contact-form input,
+.search-form textarea,
+.comment-form textarea,
+.contact-form textarea {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Form buttons */
+.search-form button,
+.comment-form button,
+.contact-form button {
+    display: inline-block !important;
+    margin-top: 10px !important;
+}
+
+/* ============================================================================
+   RESPONSIVE ALIGNMENT FIXES
+   ============================================================================ */
+
+@media (max-width: 921px) {
+
+    /* Stack content and sidebar on tablet/mobile */
+    .site-content .ast-container {
+        flex-direction: column !important;
+    }
+
+    #primary,
+    #secondary,
+    .site-main,
+    .widget-area {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Fix container padding on mobile */
+    .ast-container {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    /* Reduce article padding on mobile */
+    .ast-article-single,
+    .ast-article-post {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 544px) {
+
+    /* Further reduce spacing on small mobile */
+    .ast-container {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    .ast-article-single,
+    .ast-article-post {
+        padding: 15px !important;
+    }
+
+    .widget {
+        padding: 15px !important;
+    }
+}
+
+/* ============================================================================
+   CLEAR FLOATS (Fix float alignment issues)
+   ============================================================================ */
+
+/* Clearfix for floated elements */
+.site-content::after,
+.entry-content::after,
+.widget::after,
+.ast-container::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+/* Prevent float issues */
+.entry-content::before,
+.entry-content::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+/* ============================================================================
+   TEXT ALIGNMENT FIX
+   ============================================================================ */
+
+/* Ensure proper text alignment */
+.entry-content,
+.post-content,
+article {
+    text-align: left !important;
+}
+
+/* Center-aligned content */
+.has-text-align-center,
+.aligncenter {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* Right-aligned content */
+.has-text-align-right,
+.alignright {
+    text-align: right !important;
+}
+
+/* ============================================================================
+   BOX SIZING FIX
+   ============================================================================ */
+
+/* Ensure consistent box-sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box !important;
+}
+
+/* ============================================================================
+   OVERFLOW FIX
+   ============================================================================ */
+
+/* Prevent horizontal overflow */
+body,
+html {
+    overflow-x: hidden !important;
+}
+
+.site,
+#page {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+
+/* Prevent content from overflowing */
+.entry-content,
+.widget,
+article {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+}
+
+/* ============================================================================
+   Z-INDEX MANAGEMENT (Prevent overlap issues)
+   ============================================================================ */
+
+/* Proper z-index stacking */
+.site-header {
+    z-index: 100 !important;
+}
+
+.site-content {
+    z-index: 10 !important;
+}
+
+#secondary,
+.widget-area {
+    z-index: 10 !important;
+}
+
+.site-footer {
+    z-index: 5 !important;
+}
+
+/* ============================================================================
+   SPECIFIC AD ALIGNMENT FIXES
+   ============================================================================ */
+
+/* Google AdSense alignment */
+.adsbygoogle,
+ins.adsbygoogle {
+    display: block !important;
+    text-align: center !important;
+    margin: 30px auto !important;
+    max-width: 100% !important;
+}
+
+/* Sidebar ads */
+#secondary .adsbygoogle,
+.widget-area .adsbygoogle {
+    margin: 20px 0 !important;
+}
+
+/* In-content ads */
+.entry-content .adsbygoogle {
+    margin: 30px 0 !important;
+}
+
+/* ============================================================================
+   DEBUG MODE (Remove after testing)
+   ============================================================================ */
+
+/*
+.ast-container {
+    outline: 2px solid red !important;
+}
+
+#primary {
+    outline: 2px solid blue !important;
+}
+
+#secondary {
+    outline: 2px solid green !important;
+}
+
+.widget {
+    outline: 1px solid orange !important;
+}
+*/
