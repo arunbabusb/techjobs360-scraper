@@ -11,6 +11,7 @@ Features:
 - Clearbit logo fetch + WP media upload
 - Posts jobs to WordPress via REST API (App Password)
 - Simple keyword-based classification (role, seniority, remote/onsite)
+- Quality filtering (filters out spam and low-quality jobs)
 - Polite rate-limiting, retries, and robust error handling
 - Config driven via config.yaml (continents, sources, posting, dedup)
 """
@@ -32,6 +33,17 @@ from slugify import slugify
 from PIL import Image
 from io import BytesIO
 from datetime import datetime, timedelta
+
+# Import quality filter
+try:
+    from job_quality_filter import is_high_quality_job, filter_jobs, get_quality_stats
+    QUALITY_FILTER_ENABLED = True
+    logger = logging.getLogger("techjobs360")
+    logger.info("Quality filter enabled")
+except ImportError:
+    QUALITY_FILTER_ENABLED = False
+    logger = logging.getLogger("techjobs360")
+    logger.warning("Quality filter not available (job_quality_filter.py not found)")
 
 # -------------------------
 # Paths & environment
@@ -915,6 +927,12 @@ def main():
 
                 # polite pause per source
                 time.sleep(0.5 + random.random())
+
+            # Apply quality filter first
+            if QUALITY_FILTER_ENABLED:
+                quality_jobs, rejected_jobs = filter_jobs(candidate_jobs)
+                logger.info("Quality filter: %d accepted, %d rejected", len(quality_jobs), len(rejected_jobs))
+                candidate_jobs = quality_jobs
 
             # process results
             for job in candidate_jobs:
