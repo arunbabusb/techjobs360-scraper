@@ -1,0 +1,644 @@
+/**
+ * ============================================================================
+ * TECHJOBS360 - COMPLETE MOBILE & LAYOUT FIX
+ * ============================================================================
+ *
+ * One file with ALL fixes:
+ * ✅ Mobile responsive (giant text fix)
+ * ✅ Layout alignment (ads/content straight line)
+ * ✅ Job listing styles (professional fonts/colors)
+ * ✅ Modal ad blocking (popup prevention)
+ *
+ * INSTALLATION:
+ * 1. Copy this ENTIRE file
+ * 2. WordPress → Appearance → Customize → Additional CSS
+ * 3. Scroll to BOTTOM of existing CSS
+ * 4. Paste this ENTIRE file
+ * 5. Click Publish
+ *
+ * Updated: December 16, 2025
+ * ============================================================================
+ */
+
+
+/* ============================================================================
+   PART 1: JOB LISTING PROFESSIONAL STYLES
+   ============================================================================ */
+
+/* Job location styling */
+.job_listing .location,
+.job_listing-location,
+.location,
+li.job_listing .location {
+    color: #1E40AF !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+/* Job date styling */
+.job_listing .date,
+.job_listing-date,
+.job_listing .posted,
+.date,
+li.job_listing .date {
+    color: #4B5563 !important;
+    font-size: 13px !important;
+}
+
+/* Company name styling */
+.job_listing .company,
+.job_listing .company strong,
+.job_listing .company a,
+.job_listing-company,
+.company strong,
+.company a,
+li.job_listing .company,
+li.job_listing .company strong {
+    color: #111827 !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+}
+
+/* Job meta information */
+.job_listing .meta,
+.job_listing-meta,
+.job-meta,
+ul.job_listings .meta {
+    color: #374151 !important;
+    font-size: 14px !important;
+}
+
+/* Job title styling */
+.job_listing h3,
+.job_listing h3 a,
+.job_listing .position h3,
+.job_listing .position h3 a,
+.job_listing-title,
+.job_listing-title a {
+    color: #0F172A !important;
+    font-weight: 700 !important;
+    font-size: 18px !important;
+    line-height: 1.4 !important;
+}
+
+/* Job title hover effect */
+.job_listing h3 a:hover,
+.job_listing-title a:hover {
+    color: #2563EB !important;
+}
+
+/* Job description text */
+.job_listing .job_summary,
+.job_listing .job-description,
+.job_listing p {
+    color: #4B5563 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+}
+
+
+/* ============================================================================
+   PART 2: MODAL AD BLOCKER (CSS)
+   ============================================================================ */
+
+/* Block all modal/popup/overlay elements */
+dialog[open],
+dialog,
+.modal,
+.popup,
+.overlay,
+.lightbox,
+.brainly-modal,
+.unlock-modal,
+.modal-overlay,
+[class*="modal"],
+[class*="popup"],
+[class*="overlay"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* Prevent body scroll locking */
+body,
+html {
+    overflow: auto !important;
+    position: static !important;
+}
+
+
+/* ============================================================================
+   PART 3: MOBILE RESPONSIVE FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* ========== MOBILE JOB TITLE FIX ========== */
+    .entry-title,
+    .job-title,
+    .job_listing-title,
+    h1.entry-title,
+    .single-job_listing .entry-title,
+    body.single h1.entry-title {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        margin: 15px !important;
+        padding: 0 !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+
+    /* ========== MOBILE CONTENT AREA ========== */
+    .entry-content,
+    .job-content,
+    .job_listing-content,
+    article.job_listing .entry-content,
+    body.single .entry-content {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        padding: 15px !important;
+        max-width: 100% !important;
+    }
+
+    /* ========== MOBILE HEADINGS ========== */
+    .entry-content h1,
+    .entry-content h2 {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        margin: 20px 15px 10px 15px !important;
+        padding: 0 !important;
+    }
+
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 22px !important; }
+    h3 { font-size: 20px !important; }
+    h4 { font-size: 18px !important; }
+    h5 { font-size: 16px !important; }
+    h6 { font-size: 14px !important; }
+
+    /* ========== MOBILE TEXT ========== */
+    body {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+    }
+
+    p, span, div {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        word-wrap: break-word !important;
+    }
+
+    /* ========== MOBILE LOCATION/COMPANY/META ========== */
+    .job-location,
+    .location,
+    .job_listing-location,
+    .entry-content .location {
+        font-size: 14px !important;
+        color: #1E40AF !important;
+        margin: 5px 15px !important;
+        padding: 0 !important;
+    }
+
+    .company,
+    .job-company,
+    .job_listing-company,
+    .entry-content .company {
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        margin: 5px 15px !important;
+        padding: 0 !important;
+        color: #111827 !important;
+    }
+
+    .entry-meta,
+    .job-meta,
+    .job_listing-meta {
+        font-size: 14px !important;
+        padding: 10px 15px !important;
+        margin: 10px 0 !important;
+        color: #4B5563 !important;
+    }
+
+    /* ========== MOBILE CONTAINERS ========== */
+    .site-content,
+    #primary,
+    main,
+    .ast-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    article,
+    .job_listing,
+    .post,
+    .hentry {
+        padding: 15px !important;
+        margin: 0 0 20px 0 !important;
+    }
+
+    .ast-separate-container .ast-article-single,
+    .ast-separate-container .ast-article-post {
+        padding: 15px !important;
+    }
+
+    /* ========== MOBILE PREVENT GIANT TEXT ========== */
+    * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    body.single-job_listing *,
+    body.single * {
+        max-width: 100vw !important;
+    }
+
+    /* ========== MOBILE HEADER ========== */
+    .site-header,
+    .ast-header,
+    header {
+        min-height: auto !important;
+        padding: 10px 15px !important;
+    }
+
+    .site-title {
+        font-size: 20px !important;
+    }
+
+    /* ========== MOBILE BUTTONS ========== */
+    .application,
+    .application_button,
+    .job-apply-button,
+    .apply-button,
+    a.button,
+    .btn {
+        display: block !important;
+        width: 100% !important;
+        padding: 15px !important;
+        margin: 20px 0 !important;
+        font-size: 16px !important;
+        text-align: center !important;
+        border-radius: 8px !important;
+    }
+
+    /* ========== MOBILE IMAGES ========== */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* ========== MOBILE SIDEBAR ========== */
+    #secondary,
+    .sidebar,
+    .widget-area {
+        width: 100% !important;
+        padding: 15px !important;
+        margin: 20px 0 !important;
+    }
+
+    .widget {
+        padding: 15px !important;
+        margin: 0 0 20px 0 !important;
+        background: #f9f9f9 !important;
+        border-radius: 8px !important;
+    }
+
+    /* ========== MOBILE JOB LISTING CARDS ========== */
+    .job_listings,
+    .job-listings,
+    ul.job_listings {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .job_listing,
+    .job-listing,
+    li.job_listing {
+        padding: 15px !important;
+        margin: 0 0 15px 0 !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    }
+
+    .job_listing h3,
+    .job_listing-title {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+        margin: 0 0 8px 0 !important;
+    }
+
+    /* ========== MOBILE PERFORMANCE ========== */
+    html {
+        -webkit-text-size-adjust: 100% !important;
+        -ms-text-size-adjust: 100% !important;
+        text-size-adjust: 100% !important;
+        scroll-behavior: smooth !important;
+    }
+
+    body {
+        -webkit-overflow-scrolling: touch !important;
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+    }
+}
+
+/* ========== SMALL MOBILE (iPhone SE) ========== */
+@media screen and (max-width: 375px) {
+    body {
+        font-size: 14px !important;
+    }
+
+    h1, .entry-title {
+        font-size: 20px !important;
+    }
+
+    .job_listing,
+    article {
+        padding: 10px !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 4: LAYOUT ALIGNMENT FIXES
+   ============================================================================ */
+
+/* ========== DESKTOP LAYOUT (Above 768px) ========== */
+@media (min-width: 769px) {
+
+    /* Container alignment */
+    .site,
+    #page,
+    .ast-container {
+        margin-left: auto !important;
+        margin-right: auto !important;
+        max-width: 1200px !important;
+    }
+
+    /* Content and sidebar flexbox */
+    .site-content .ast-container,
+    .ast-separate-container .site-content .ast-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 30px !important;
+    }
+
+    /* Main content area - 70% width */
+    #primary,
+    .site-main {
+        flex: 1 1 70% !important;
+        max-width: 70% !important;
+    }
+
+    /* Sidebar - 28% width */
+    #secondary,
+    .widget-area {
+        flex: 0 0 28% !important;
+        max-width: 28% !important;
+        width: 28% !important;
+    }
+
+    /* No sidebar - full width */
+    .ast-no-sidebar #primary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Vertical alignment */
+    #primary,
+    #secondary {
+        vertical-align: top !important;
+        align-self: flex-start !important;
+    }
+}
+
+/* ========== WIDGET/AD ALIGNMENT ========== */
+.widget,
+.sidebar-widget,
+[class*="ad-"] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+#secondary .widget {
+    margin-bottom: 30px !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ========== ARTICLE ALIGNMENT ========== */
+article,
+.hentry,
+.post {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 30px !important;
+}
+
+/* ========== CLEARFIX ========== */
+.site-content::after,
+.entry-content::after,
+.widget::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+/* ========== PREVENT OVERFLOW ========== */
+body,
+html,
+.site,
+#page {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+.entry-content,
+.widget,
+article {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+}
+
+/* ========== BOX SIZING ========== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box !important;
+}
+
+/* ========== AD ALIGNMENT ========== */
+.adsbygoogle,
+ins.adsbygoogle {
+    display: block !important;
+    text-align: center !important;
+    margin: 30px auto !important;
+    max-width: 100% !important;
+}
+
+#secondary .adsbygoogle {
+    margin: 20px 0 !important;
+}
+
+
+/* ============================================================================
+   PART 5: ADDITIONAL MOBILE TABLET FIXES
+   ============================================================================ */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Tablet adjustments */
+    .entry-title {
+        font-size: 28px !important;
+    }
+
+    .entry-content {
+        font-size: 17px !important;
+        padding: 20px !important;
+    }
+
+    /* Tablet layout - stack on smaller tablets */
+    .site-content .ast-container {
+        flex-direction: column !important;
+    }
+
+    #primary,
+    #secondary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Mobile - force stack */
+    .site-content .ast-container {
+        flex-direction: column !important;
+    }
+
+    #primary,
+    #secondary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 6: BREADCRUMB & NAVIGATION FIXES
+   ============================================================================ */
+
+.breadcrumb,
+.breadcrumbs,
+nav.breadcrumb {
+    margin: 20px 0 !important;
+    padding: 15px 20px !important;
+    background: #f9f9f9 !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+}
+
+@media (max-width: 768px) {
+    .breadcrumb,
+    .breadcrumbs {
+        font-size: 12px !important;
+        padding: 10px 15px !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 7: BUTTON & FORM FIXES
+   ============================================================================ */
+
+.wp-block-button,
+.button,
+.btn,
+a.button {
+    display: inline-block !important;
+    margin: 10px 10px 10px 0 !important;
+}
+
+@media (max-width: 768px) {
+    .button,
+    .btn,
+    a.button {
+        width: 100% !important;
+        margin: 10px 0 !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 8: IMAGE ALIGNMENT
+   ============================================================================ */
+
+img {
+    max-width: 100% !important;
+    height: auto !important;
+    vertical-align: top !important;
+}
+
+.post-thumbnail,
+.featured-image {
+    margin: 0 0 20px 0 !important;
+    width: 100% !important;
+}
+
+
+/* ============================================================================
+   PART 9: FOOTER ALIGNMENT
+   ============================================================================ */
+
+.site-footer {
+    padding: 40px 20px !important;
+    text-align: center !important;
+}
+
+@media (min-width: 769px) {
+    .footer-widget-area {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+        gap: 30px !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 10: PROFESSIONAL SPACING
+   ============================================================================ */
+
+.widget-title,
+.widget h2,
+.widget h3 {
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid #f0f0f0 !important;
+    font-size: 20px !important;
+    font-weight: 600 !important;
+}
+
+@media (max-width: 768px) {
+    .widget-title,
+    .widget h2,
+    .widget h3 {
+        font-size: 18px !important;
+    }
+}
+
+
+/* ============================================================================
+   END OF TECHJOBS360 COMPLETE FIX
+   All fixes applied! Your mobile site should now look professional!
+   ============================================================================ */
