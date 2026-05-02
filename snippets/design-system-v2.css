@@ -1,0 +1,700 @@
+
+/* ============================================================================
+   TECHJOBS360 DESIGN SYSTEM v2.0
+   - Professional job board styling
+   - Inter (body) + Poppins (headings)
+   - Brand: #1a56db blue, #0e9f6e green
+   ============================================================================ */
+
+/* --- Base & Typography ---------------------------------------------------- */
+:root {
+    --tj-blue:       #1a56db;
+    --tj-blue-dark:  #1245b5;
+    --tj-green:      #0e9f6e;
+    --tj-gray-50:    #f8fafc;
+    --tj-gray-100:   #f1f5f9;
+    --tj-gray-200:   #e2e8f0;
+    --tj-gray-400:   #94a3b8;
+    --tj-gray-600:   #475569;
+    --tj-gray-800:   #1e293b;
+    --tj-shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.05);
+    --tj-shadow:     0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -1px rgba(0,0,0,.05);
+    --tj-shadow-lg:  0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -2px rgba(0,0,0,.04);
+    --tj-radius:     10px;
+    --tj-transition: .18s ease;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--tj-gray-800);
+    -webkit-font-smoothing: antialiased;
+    background: var(--tj-gray-50);
+}
+
+h1,h2,h3,h4,h5,h6,
+.entry-title,
+.site-title {
+    font-family: 'Poppins', 'Inter', -apple-system, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    color: var(--tj-gray-800);
+    line-height: 1.3;
+}
+
+a {
+    color: var(--tj-blue);
+    text-decoration: none;
+    transition: color var(--tj-transition);
+}
+a:hover { color: var(--tj-blue-dark); }
+
+/* --- Header --------------------------------------------------------------- */
+.hfg-header,
+.nv-navbar,
+header.site-header {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--tj-gray-200) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1000 !important;
+}
+
+/* Brand/Logo text */
+.site-title a,
+.brand a,
+.nv-title-tagline a {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 1.35rem !important;
+    color: var(--tj-blue) !important;
+    letter-spacing: -0.5px;
+}
+
+/* Nav links */
+.primary-menu-ul > li > a,
+nav.primary-menu-ul a,
+.nv-nav-wrap ul li a {
+    font-size: .875rem !important;
+    font-weight: 500 !important;
+    color: var(--tj-gray-600) !important;
+    padding: 6px 10px !important;
+    border-radius: 6px;
+    transition: all var(--tj-transition) !important;
+}
+.primary-menu-ul > li > a:hover,
+.nv-nav-wrap ul li a:hover {
+    color: var(--tj-blue) !important;
+    background: var(--tj-gray-100) !important;
+}
+
+/* Active/current nav item */
+.current-menu-item > a,
+.current-menu-ancestor > a {
+    color: var(--tj-blue) !important;
+    font-weight: 600 !important;
+}
+
+/* Post-a-Job button in nav */
+.menu-item a[href*="post-a-job"],
+.menu-item a[href*="post_job_form"] {
+    background: var(--tj-blue) !important;
+    color: #fff !important;
+    padding: 7px 16px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+}
+.menu-item a[href*="post-a-job"]:hover,
+.menu-item a[href*="post_job_form"]:hover {
+    background: var(--tj-blue-dark) !important;
+}
+
+/* --- Homepage Hero / Search Bar ------------------------------------------- */
+.nv-page-title-wrap,
+.wp-block-cover.hero,
+section.hero-section {
+    background: linear-gradient(135deg, #0f2c7a 0%, var(--tj-blue) 60%, #2563eb 100%) !important;
+    color: #fff !important;
+    padding: 60px 24px !important;
+    text-align: center;
+}
+
+/* Job search form hero */
+.job_filters,
+.job-filters-form,
+#job-filters {
+    background: linear-gradient(135deg, #0f2c7a 0%, var(--tj-blue) 60%, #2563eb 100%);
+    padding: 40px 32px 48px;
+    border-radius: 0;
+    margin-bottom: 0;
+}
+
+.job_filters .search_jobs,
+.job_filters form {
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+.job_filters label,
+.search_jobs label {
+    color: rgba(255,255,255,.85) !important;
+    font-size: .8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 4px;
+}
+
+.job_filters input[type="text"],
+.job_filters select,
+.search_jobs input[type="text"],
+.search_jobs select {
+    border: 2px solid rgba(255,255,255,.25) !important;
+    border-radius: var(--tj-radius) !important;
+    padding: 13px 16px !important;
+    font-size: 1rem !important;
+    background: rgba(255,255,255,.12) !important;
+    color: #fff !important;
+    backdrop-filter: blur(4px);
+    transition: all var(--tj-transition);
+    width: 100%;
+}
+.job_filters input[type="text"]::placeholder {
+    color: rgba(255,255,255,.6);
+}
+.job_filters input[type="text"]:focus,
+.job_filters select:focus {
+    border-color: rgba(255,255,255,.7) !important;
+    background: rgba(255,255,255,.2) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.15) !important;
+}
+
+.job_filters input[type="submit"],
+.job_filters button[type="submit"],
+.search_jobs input[type="submit"],
+button.submit {
+    background: #ffffff !important;
+    color: var(--tj-blue) !important;
+    border: none !important;
+    border-radius: var(--tj-radius) !important;
+    padding: 13px 32px !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: all var(--tj-transition);
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+.job_filters input[type="submit"]:hover,
+button.submit:hover {
+    background: var(--tj-gray-50) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+/* --- Job Listing Cards (archive list) ------------------------------------- */
+.job_listings {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+}
+
+li.job_listing,
+.job_listing {
+    background: #fff !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    border-radius: var(--tj-radius) !important;
+    box-shadow: var(--tj-shadow-sm) !important;
+    transition: box-shadow var(--tj-transition), transform var(--tj-transition), border-color var(--tj-transition) !important;
+    overflow: hidden;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+li.job_listing:hover,
+.job_listing:hover {
+    box-shadow: var(--tj-shadow-lg) !important;
+    transform: translateY(-2px) !important;
+    border-color: var(--tj-blue) !important;
+}
+
+li.job_listing a,
+.job_listing > a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 16px !important;
+    padding: 18px 22px !important;
+    color: inherit !important;
+    text-decoration: none !important;
+}
+
+/* Company logo in card */
+.job_listing .company_logo,
+li.job_listing img.company_logo {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    background: #fff !important;
+    padding: 4px !important;
+}
+
+/* Job info block */
+.job_listing .job-result-meta,
+.job_listing .job_listing-meta,
+.job_listing .content-inner {
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+
+/* Job title in list */
+.job_listing h3,
+.job_listing .job_listing-title,
+li.job_listing h3 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    color: var(--tj-gray-800) !important;
+    margin: 0 0 4px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4 !important;
+}
+li.job_listing:hover h3,
+li.job_listing:hover .job_listing-title {
+    color: var(--tj-blue) !important;
+}
+
+/* Company + location */
+.job_listing .company strong,
+.job_listing .company-name,
+.job_listing .job-company {
+    font-size: .875rem !important;
+    font-weight: 600 !important;
+    color: var(--tj-gray-600) !important;
+}
+.job_listing .location,
+.job_listing .job-location {
+    font-size: .8rem !important;
+    color: var(--tj-gray-400) !important;
+}
+
+/* Job type badges */
+.job-type,
+.job_listing_type,
+li.job_listing .job_type,
+.job-type.full_time,
+.job-type.remote,
+.job-type.contract,
+.job-type.part_time,
+.job-type.internship,
+.job-type.freelance {
+    display: inline-block !important;
+    font-size: .7rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .5px !important;
+    padding: 3px 9px !important;
+    border-radius: 20px !important;
+    border: none !important;
+    margin: 0 4px 0 0 !important;
+    vertical-align: middle;
+}
+.job-type.full_time, a.job_type.full-time   { background: #dbeafe !important; color: #1d4ed8 !important; }
+.job-type.remote, a.job_type.remote         { background: #d1fae5 !important; color: #065f46 !important; }
+.job-type.contract, a.job_type.contract     { background: #fef3c7 !important; color: #92400e !important; }
+.job-type.part_time, a.job_type.part-time   { background: #ede9fe !important; color: #5b21b6 !important; }
+.job-type.internship, a.job_type.internship { background: #fce7f3 !important; color: #9d174d !important; }
+.job-type.freelance, a.job_type.freelance   { background: #ffedd5 !important; color: #c2410c !important; }
+
+/* Date on card */
+.job_listing .date,
+li.job_listing time {
+    font-size: .75rem !important;
+    color: var(--tj-gray-400) !important;
+    white-space: nowrap;
+    margin-left: auto;
+    padding-left: 12px;
+}
+
+/* --- Single Job Page ------------------------------------------------------ */
+.single-job_listing .entry-header,
+.single-job_listing .job-header {
+    background: #fff;
+    border: 1px solid var(--tj-gray-200);
+    border-radius: var(--tj-radius);
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--tj-shadow-sm);
+}
+
+.single-job_listing h1.entry-title {
+    font-size: clamp(1.4rem, 3vw, 2rem) !important;
+    margin-bottom: 12px !important;
+    line-height: 1.25 !important;
+    color: var(--tj-gray-800) !important;
+}
+
+/* Company info row */
+.single-job_listing .company-info,
+.single-job_listing .job-company,
+.single_job_listing .company {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 16px 0 !important;
+    flex-wrap: wrap;
+}
+
+.single-job_listing .company_logo,
+.single_job_listing img.company_logo {
+    width: 64px !important;
+    height: 64px !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    padding: 6px !important;
+    background: #fff !important;
+}
+
+/* Meta row (location, type, salary) */
+.single-job_listing .job-meta-row,
+.single_job_listing .meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+    margin: 20px 0 !important;
+    padding: 16px 0 !important;
+    border-top: 1px solid var(--tj-gray-200) !important;
+    border-bottom: 1px solid var(--tj-gray-200) !important;
+}
+
+.single-job_listing .meta-item,
+.single_job_listing .meta > li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-size: .875rem !important;
+    color: var(--tj-gray-600) !important;
+}
+
+/* Apply button */
+.single-job_listing .application,
+.single-job_listing a.apply_button,
+.single_job_listing .application_button,
+a.application_button,
+.job-application a {
+    display: inline-block !important;
+    background: var(--tj-blue) !important;
+    color: #fff !important;
+    padding: 14px 36px !important;
+    border-radius: var(--tj-radius) !important;
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .3px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all var(--tj-transition) !important;
+    box-shadow: 0 4px 14px rgba(26,86,219,.3) !important;
+    text-decoration: none !important;
+    margin-top: 20px;
+}
+.single-job_listing .application:hover,
+.single-job_listing a.apply_button:hover,
+a.application_button:hover {
+    background: var(--tj-blue-dark) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(26,86,219,.4) !important;
+}
+
+/* Job description */
+.single-job_listing .entry-content,
+.single_job_listing .job-description {
+    background: #fff !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    border-radius: var(--tj-radius) !important;
+    padding: 32px !important;
+    box-shadow: var(--tj-shadow-sm) !important;
+    font-size: .9375rem !important;
+    line-height: 1.75 !important;
+}
+
+.single-job_listing .entry-content h2,
+.single-job_listing .entry-content h3 {
+    font-size: 1.15rem !important;
+    font-weight: 600 !important;
+    margin: 28px 0 12px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid var(--tj-gray-100) !important;
+    color: var(--tj-gray-800) !important;
+}
+
+.single-job_listing .entry-content ul,
+.single-job_listing .entry-content ol {
+    margin: 12px 0 !important;
+    padding-left: 24px !important;
+}
+.single-job_listing .entry-content li {
+    margin-bottom: 6px !important;
+}
+
+/* Sidebar job details panel */
+.single-job_listing .job_summary,
+.job-summary-box,
+.single_job_listing aside {
+    background: var(--tj-gray-50) !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    border-radius: var(--tj-radius) !important;
+    padding: 24px !important;
+}
+
+/* --- Breadcrumbs ---------------------------------------------------------- */
+.nv-breadcrumbs,
+.rank-math-breadcrumb,
+.breadcrumb-trail {
+    padding: 10px 0 16px !important;
+    font-size: .8rem !important;
+    color: var(--tj-gray-400) !important;
+}
+.rank-math-breadcrumb a,
+.nv-breadcrumbs a {
+    color: var(--tj-gray-400) !important;
+}
+.rank-math-breadcrumb a:hover { color: var(--tj-blue) !important; }
+
+/* --- Main content / page layout ------------------------------------------- */
+.neve-main {
+    background: var(--tj-gray-50);
+    padding-top: 0 !important;
+}
+
+.nv-content-wrap,
+.container.neve-main-container {
+    padding-top: 24px !important;
+}
+
+/* White background for static pages */
+.page .entry-content,
+.page article {
+    background: #fff;
+    border-radius: var(--tj-radius);
+    padding: 32px;
+    box-shadow: var(--tj-shadow-sm);
+}
+
+/* --- Pagination ------------------------------------------------------------ */
+.job-manager-pagination,
+.jobs-pagination,
+nav.pagination,
+.nv-pagination {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin: 40px 0 !important;
+    flex-wrap: wrap;
+}
+.job-manager-pagination a,
+.job-manager-pagination span,
+.nv-pagination a,
+.nv-pagination span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 8px !important;
+    font-size: .875rem !important;
+    font-weight: 600 !important;
+    border: 1px solid var(--tj-gray-200) !important;
+    background: #fff !important;
+    color: var(--tj-gray-600) !important;
+    transition: all var(--tj-transition) !important;
+}
+.job-manager-pagination a:hover,
+.nv-pagination a:hover {
+    background: var(--tj-blue) !important;
+    color: #fff !important;
+    border-color: var(--tj-blue) !important;
+}
+.job-manager-pagination .current,
+.nv-pagination .current {
+    background: var(--tj-blue) !important;
+    color: #fff !important;
+    border-color: var(--tj-blue) !important;
+}
+
+/* --- Related Jobs Section -------------------------------------------------- */
+.tj360-related-jobs {
+    background: var(--tj-gray-50);
+    border: 1px solid var(--tj-gray-200);
+    border-radius: var(--tj-radius);
+    padding: 24px;
+    margin-top: 32px;
+}
+.tj360-related-jobs h3 {
+    font-size: 1rem !important;
+    font-weight: 700 !important;
+    color: var(--tj-gray-800) !important;
+    margin: 0 0 16px !important;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    font-size: .8rem !important;
+}
+.tj360-related-jobs ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.tj360-related-jobs li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid var(--tj-gray-200);
+    border-radius: 8px;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--tj-gray-800) !important;
+    transition: all var(--tj-transition);
+}
+.tj360-related-jobs li a:hover {
+    border-color: var(--tj-blue);
+    color: var(--tj-blue) !important;
+    box-shadow: var(--tj-shadow-sm);
+    transform: translateX(3px);
+}
+
+/* --- Footer --------------------------------------------------------------- */
+.footer-widgets-container,
+footer.site-footer,
+.site-footer {
+    background: var(--tj-gray-800) !important;
+    color: rgba(255,255,255,.7) !important;
+    padding: 48px 0 0 !important;
+    margin-top: 60px;
+}
+
+.footer-widgets-container .widget-title,
+footer h2, footer h3, footer h4 {
+    color: #fff !important;
+    font-size: .8rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .8px !important;
+    margin-bottom: 16px !important;
+}
+
+.footer-widgets-container a,
+footer a {
+    color: rgba(255,255,255,.65) !important;
+    font-size: .875rem !important;
+    transition: color var(--tj-transition) !important;
+    display: block;
+    margin-bottom: 6px;
+}
+footer a:hover,
+.footer-widgets-container a:hover {
+    color: #fff !important;
+}
+
+/* Footer bottom bar */
+.footer-bottom,
+.nv-footer-content,
+.hfg-footer {
+    border-top: 1px solid rgba(255,255,255,.1) !important;
+    padding: 16px 0 !important;
+    margin-top: 40px;
+    font-size: .8rem !important;
+    color: rgba(255,255,255,.45) !important;
+    text-align: center !important;
+}
+
+/* --- Widgets -------------------------------------------------------------- */
+.widget {
+    background: #fff;
+    border: 1px solid var(--tj-gray-200);
+    border-radius: var(--tj-radius);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--tj-shadow-sm);
+}
+.widget-title {
+    font-size: .875rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--tj-gray-800) !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--tj-gray-100);
+}
+
+/* --- Buttons (global) ----------------------------------------------------- */
+.button,
+button,
+input[type="submit"],
+a.button,
+.nv-btn,
+.wp-block-button__link {
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 600 !important;
+    border-radius: var(--tj-radius) !important;
+    transition: all var(--tj-transition) !important;
+    cursor: pointer !important;
+}
+
+/* --- Notices / alerts ------------------------------------------------------ */
+.notice,
+.woocommerce-message,
+.job-manager-message {
+    border-radius: var(--tj-radius) !important;
+    border-left: 4px solid var(--tj-blue) !important;
+    background: #eff6ff !important;
+    padding: 14px 18px !important;
+    color: var(--tj-gray-800) !important;
+}
+
+/* --- Skeleton loader for job cards ---------------------------------------- */
+@keyframes tj-shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+}
+.job-loading-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 800px 100%;
+    animation: tj-shimmer 1.4s infinite linear;
+    border-radius: var(--tj-radius);
+    height: 88px;
+    margin-bottom: 12px;
+}
+
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 768px) {
+    li.job_listing a { gap: 10px !important; padding: 14px 16px !important; }
+    .job_listing .company_logo { width: 40px !important; height: 40px !important; min-width: 40px !important; }
+    .job_listing h3, .job_listing .job_listing-title { font-size: .9rem !important; }
+    .single-job_listing h1.entry-title { font-size: 1.4rem !important; }
+    .single-job_listing .entry-content { padding: 20px !important; }
+    .job_filters { padding: 24px 16px 32px; }
+    .tj360-related-jobs { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+    li.job_listing a { flex-wrap: wrap !important; }
+    .job_listing .date { margin-left: 0 !important; }
+}
+
+/* ============================================================================
+   END DESIGN SYSTEM v2.0
+   ============================================================================ */
