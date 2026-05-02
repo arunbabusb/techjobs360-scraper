@@ -66,23 +66,23 @@ sources:
     comment: "Free remote jobs - modern platform"
 
   weworkremotely:
-    enabled: true
+    enabled: false
     limit: 40
-    comment: "HTML scraper - established remote job board"
+    comment: "Disabled - returns 403 Forbidden, no longer accessible"
 
-  # === HTML SCRAPERS (Best effort, may break) ===
+  # === HTML SCRAPERS (Disabled - fragile selectors produce garbage content) ===
 
   indeed:
-    enabled: true
-    enabled_html: true  # Enable HTML scraping
+    enabled: false
+    enabled_html: false
     limit: 30
-    comment: "World's largest job board - scraping is fragile"
+    comment: "Disabled - HTML scraping picks up wrong page elements"
 
   linkedin:
-    enabled: true
-    enabled_html: true  # Enable HTML scraping
+    enabled: false
+    enabled_html: false
     limit: 20
-    comment: "Professional network - scraping is very fragile"
+    comment: "Disabled - scrapes InMail/comment content instead of job cards"
 
 # ============================================================================
 # CONTINENT & LOCATION CONFIGURATION
