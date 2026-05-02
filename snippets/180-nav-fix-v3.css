@@ -1,12 +1,15 @@
-/* Snippet #180: TJ360 Nav Fix CSS v3
- * Applied via wp_head (snippet scope: php, uses add_action wp_head)
+/* Snippet #180: TJ360 Nav + Footer CSS Fix
+ * Applied via wp_head (add_action priority 5)
  * Fixes:
- *   1. Desktop nav bleeding through on mobile (hide at max-width:959px)
- *   2. Desktop dropdown submenus: hidden by default, show on hover/focus/dropdown-open
- *   3. Sidebar visibility fix: hidden until is-menu-sidebar body class added
+ *   1. Nav top-level link spacing (padding 8px 16px)
+ *   2. Desktop nav hidden on mobile/tablet (max-width: 959px)
+ *   3. Desktop dropdown submenus: hidden by default, show on hover/focus/dropdown-open
+ *   4. Dark footer styling matching design system
  */
 
-/* Hide desktop nav row on mobile/tablet */
+/* ==============================
+   NAV TOP-LEVEL LINK SPACING
+   ============================== */
 @media (max-width: 959px) {
     nav.nv-navbar[data-show-on="desktop"],
     .header--row[data-show-on="desktop"] .nv-navbar {
@@ -14,8 +17,36 @@
     }
 }
 
-/* Desktop dropdown nav (min-width: 960px) */
 @media (min-width: 960px) {
+    #nv-primary-navigation-main {
+        display: flex !important;
+        align-items: center !important;
+        list-style: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+
+    #nv-primary-navigation-main > li {
+        position: relative !important;
+    }
+
+    /* Top-level link: padding creates item spacing */
+    #nv-primary-navigation-main > li > a {
+        display: flex !important;
+        align-items: center !important;
+        padding: 8px 16px !important;
+        white-space: nowrap !important;
+        cursor: pointer !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        gap: 4px !important;
+    }
+
+    #nv-primary-navigation-main > li > a:hover {
+        color: var(--nv-primary-accent, #1a56db) !important;
+    }
+
     /* Submenus hidden by default */
     #nv-primary-navigation-main > li > .sub-menu {
         position: absolute !important;
@@ -36,7 +67,7 @@
         margin: 0 !important;
     }
 
-    /* Show submenu on hover, focus-within, or JS-added dropdown-open class */
+    /* Show submenu on hover, focus, or JS dropdown-open class */
     #nv-primary-navigation-main > li:hover > .sub-menu,
     #nv-primary-navigation-main > li:focus-within > .sub-menu,
     #nv-primary-navigation-main .sub-menu.dropdown-open {
@@ -45,7 +76,6 @@
         pointer-events: auto !important;
     }
 
-    /* Submenu link styles */
     #nv-primary-navigation-main .sub-menu li > a {
         display: block !important;
         padding: 9px 16px !important;
@@ -60,8 +90,71 @@
         color: #1a56db !important;
     }
 
-    /* Position for nested items */
-    #nv-primary-navigation-main > li {
-        position: relative !important;
+    #nv-primary-navigation-main .sub-menu .sub-menu {
+        left: 100% !important;
+        top: -6px !important;
     }
+}
+
+/* ==============================
+   FOOTER DARK STYLING
+   ============================== */
+.site-footer {
+    background: #111827 !important;
+    color: #d1d5db !important;
+    padding: 48px 0 24px !important;
+    margin-top: 48px !important;
+}
+
+.site-footer a {
+    color: #9ca3af !important;
+    text-decoration: none !important;
+    transition: color 0.15s !important;
+}
+
+.site-footer a:hover { color: #fff !important; }
+
+.site-footer .widget-title,
+.site-footer p.widget-title {
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    margin-bottom: 16px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid #374151 !important;
+}
+
+.site-footer .menu {
+    list-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.site-footer .menu li { margin-bottom: 10px !important; }
+
+.site-footer .menu li a {
+    color: #9ca3af !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+}
+
+.site-footer .menu li a:hover { color: #fff !important; }
+
+.site-footer .widget { margin-bottom: 32px !important; }
+
+.site-footer p {
+    color: #9ca3af !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+}
+
+.site-footer strong { color: #e5e7eb !important; }
+
+.footer-bottom,
+.footer--row[data-row-id="bottom"] {
+    border-top: 1px solid #374151 !important;
+    padding-top: 20px !important;
+    margin-top: 24px !important;
 }
