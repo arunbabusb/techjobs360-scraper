@@ -1,19 +1,12 @@
 #!/usr/bin/env python3
 """
-TechJobs360 Combined Global Job Scraper (fixed & formatted)
-
-Features:
-- RapidAPI JSearch (if JSEARCH_API_KEY is provided and source enabled)
-- Free sources: Remotive, RemoteOK, WeWorkRemotely, Arbeitnow, Jobicy, Himalayas
-- API sources (with keys): Adzuna (ADZUNA_APP_ID/KEY), Reed (REED_API_KEY)
-- Optional: Indeed / LinkedIn HTML scrapers (disabled by default in config.yaml)
-- Dedup (legacy list of hashes or list of dicts), pruning, and saving to posted_jobs.json
-- Clearbit logo fetch + WP media upload
-- Posts jobs to WordPress via REST API (App Password)
-- Simple keyword-based classification (role, seniority, remote/onsite)
-- Quality filtering (filters out spam and low-quality jobs)
-- Polite rate-limiting, retries, and robust error handling
-- Config driven via config.yaml (continents, sources, posting, dedup)
+TechJobs360 Job Scraper — v2
+- Bulk sources (RemoteOK, Arbeitnow, Jobicy, Himalayas) fetched ONCE per run, not per query
+- Query sources (Remotive, JSearch, Adzuna, Reed) called per query with rate limiting
+- Quality filter tuned: description optional, short descriptions allowed
+- Within-run dedup prevents same job being posted from multiple queries
+- max_results_per_run enforced
+- Source name tracked on every job post
 """
 
 import os
@@ -28,59 +21,46 @@ from typing import Dict, List, Optional, Set
 from urllib.parse import quote, urljoin
 import requests
 import yaml
-from bs4 import BeautifulSoup
 from slugify import slugify
-from PIL import Image
-from io import BytesIO
 from datetime import datetime, timedelta
 
-# Import quality filter
-try:
-    from job_quality_filter import is_high_quality_job, filter_jobs, get_quality_stats
-    QUALITY_FILTER_ENABLED = True
-    logger = logging.getLogger("techjobs360")
-    logger.info("Quality filter enabled")
-except ImportError:
-    QUALITY_FILTER_ENABLED = False
-    logger = logging.getLogger("techjobs360")
-    logger.warning("Quality filter not available (job_quality_filter.py not found)")
+# -------------------------
+# Logging
+# -------------------------
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logger = logging.getLogger("techjobs360")
 
 # -------------------------
 # Paths & environment
 # -------------------------
-BASE_DIR = Path(__file__).parent
+BASE_DIR   = Path(__file__).parent
 CONFIG_PATH = BASE_DIR / "config.yaml"
-DEDUP_PATH = BASE_DIR / "posted_jobs.json"
+DEDUP_PATH  = BASE_DIR / "posted_jobs.json"
 
-WP_URL = os.environ.get("WP_URL")
-WP_USERNAME = os.environ.get("WP_USERNAME")
-WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
-JSEARCH_API_KEY = os.environ.get("JSEARCH_API_KEY")
+WP_URL                 = os.environ.get("WP_URL")
+WP_USERNAME            = os.environ.get("WP_USERNAME")
+WP_APP_PASSWORD        = os.environ.get("WP_APP_PASSWORD")
+JSEARCH_API_KEY        = os.environ.get("JSEARCH_API_KEY")
 JSEARCH_OPENWEBNINJA_KEY = os.environ.get("JSEARCH_OPENWEBNINJA_KEY")
-ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
-ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
-REED_API_KEY = os.environ.get("REED_API_KEY")
-PROCESS_CONTINENT = os.environ.get("PROCESS_CONTINENT")
-AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
+ADZUNA_APP_ID          = os.environ.get("ADZUNA_APP_ID")
+ADZUNA_APP_KEY         = os.environ.get("ADZUNA_APP_KEY")
+REED_API_KEY           = os.environ.get("REED_API_KEY")
+PROCESS_CONTINENT      = os.environ.get("PROCESS_CONTINENT")
+AUTO_ROTATE_ENV        = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
 
-REQUESTS_TIMEOUT = 20
-USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
+REQUESTS_TIMEOUT = 25
+USER_AGENT = "TechJobs360Scraper/2.0 (+https://techjobs360.com)"
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-logger = logging.getLogger("techjobs360")
-
-# Validate WP_URL has proper scheme
 if WP_URL and not (WP_URL.startswith("http://") or WP_URL.startswith("https://")):
-    logger.warning("WP_URL is set but missing http:// or https:// scheme. Current value: %s", WP_URL)
-    logger.warning("WordPress posting will be disabled. Please set WP_URL to a valid URL like https://techjobs360.com")
-    WP_URL = None  # Disable WordPress posting if URL is invalid
+    logger.warning("WP_URL missing scheme — WordPress posting disabled. Set to https://techjobs360.com")
+    WP_URL = None
 
 # -------------------------
-# Helpers: config & dedup
+# Config & dedup helpers
 # -------------------------
 def load_config() -> Dict:
     if not CONFIG_PATH.exists():
-        logger.error("Missing config.yaml - place it in repo root.")
+        logger.error("Missing config.yaml")
         sys.exit(1)
     with open(CONFIG_PATH, "r", encoding="utf-8") as fh:
         return yaml.safe_load(fh) or {}
@@ -94,29 +74,18 @@ def load_dedup() -> List[Dict]:
     except Exception as e:
         logger.warning("Could not read dedup file, starting fresh: %s", e)
         return []
-    normalized = []
+    out = []
     if isinstance(data, list):
         for item in data:
             if isinstance(item, str):
-                normalized.append({"hash": item, "first_seen": 0})
+                out.append({"hash": item, "first_seen": 0})
             elif isinstance(item, dict):
                 h = item.get("hash")
                 if not h:
                     key = (item.get("url") or "") + (item.get("title") or "")
-                    h = hashlib.sha1(key.encode("utf-8")).hexdigest()
-                normalized.append({
-                    "hash": h,
-                    "title": item.get("title"),
-                    "company": item.get("company"),
-                    "location": item.get("location"),
-                    "url": item.get("url"),
-                    "first_seen": int(item.get("first_seen") or 0)
-                })
-            else:
-                logger.debug("Skipping unknown dedup item type: %r", item)
-    else:
-        logger.warning("Unexpected dedup file format; expected list.")
-    return normalized
+                    h = hashlib.sha1(key.encode()).hexdigest()
+                out.append({"hash": h, "first_seen": int(item.get("first_seen") or 0)})
+    return out
 
 def save_dedup(entries: List[Dict]):
     try:
@@ -125,876 +94,597 @@ def save_dedup(entries: List[Dict]):
     except Exception as e:
         logger.warning("Failed saving dedup file: %s", e)
 
-def prune_dedup(dedup_list: List[Dict], max_age_days: int) -> List[Dict]:
+def prune_dedup(dedup: List[Dict], max_age_days: int) -> List[Dict]:
     if not max_age_days:
-        return dedup_list
+        return dedup
     cutoff = int((datetime.utcnow() - timedelta(days=max_age_days)).timestamp())
-    kept = []
-    removed = 0
-    for e in dedup_list:
-        try:
-            fs = int(e.get("first_seen", 0) or 0)
-            if fs >= cutoff:
-                kept.append(e)
-            else:
-                removed += 1
-        except Exception:
-            removed += 1
+    kept = [e for e in dedup if int(e.get("first_seen") or 0) >= cutoff]
+    removed = len(dedup) - len(kept)
     if removed:
         logger.info("Pruned %d old dedup entries", removed)
     return kept
 
+def job_hash(job: Dict) -> str:
+    key = str(job.get("id") or job.get("url") or f"{job.get('title','')}-{job.get('company','')}")
+    return hashlib.sha1(key.encode()).hexdigest()
+
 # -------------------------
-# HTTP with retries/backoff
+# HTTP with retries
 # -------------------------
-def http_request(method: str, url: str, **kwargs) -> requests.Response:
-    attempts = 4
-    delay = 1.0
-    for attempt in range(1, attempts + 1):
+def http_get(url: str, **kwargs) -> requests.Response:
+    headers = kwargs.pop("headers", {}) or {}
+    headers.setdefault("User-Agent", USER_AGENT)
+    for attempt in range(1, 5):
         try:
-            headers = kwargs.pop("headers", {}) or {}
-            if "User-Agent" not in headers:
-                headers["User-Agent"] = USER_AGENT
-            return requests.request(method, url, timeout=REQUESTS_TIMEOUT, headers=headers, **kwargs)
+            return requests.get(url, timeout=REQUESTS_TIMEOUT, headers=headers, **kwargs)
         except Exception as e:
-            logger.debug("HTTP %s %s failed (%d/%d): %s", method, url, attempt, attempts, e)
-            if attempt == attempts:
+            if attempt == 4:
                 raise
-            time.sleep(delay + random.random())
-            delay *= 2
+            time.sleep(2 ** attempt + random.random())
+    raise RuntimeError("unreachable")
+
+def http_post(url: str, **kwargs) -> requests.Response:
+    headers = kwargs.pop("headers", {}) or {}
+    headers.setdefault("User-Agent", USER_AGENT)
+    for attempt in range(1, 4):
+        try:
+            return requests.post(url, timeout=REQUESTS_TIMEOUT, headers=headers, **kwargs)
+        except Exception as e:
+            if attempt == 3:
+                raise
+            time.sleep(2 ** attempt + random.random())
     raise RuntimeError("unreachable")
 
 # -------------------------
-# RapidAPI JSearch (kept)
+# Job quality check
 # -------------------------
-def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20) -> List[Dict]:
-    """Query JSearch with fallback: tries RapidAPI first, then OpenWeb Ninja.
+GARBAGE_TITLE_PREFIXES = (
+    "hi ", "hi!", "hey ", "hey,", "hello ", "dear ", "dear,",
+    "http://", "https://", "i'd love", "i'd love", "i am a ", "i am an ",
+    "please find", "please see", "thank you", "following up",
+    "just wanted", "sounds good", "great,", "great!", "unfortunately",
+    "interested in applying", "applying for", "looking forward",
+    "i hope", "we noticed", "as discussed", "regarding the",
+)
 
-    Args:
-        query: Search query string
-        location: Optional location filter
-        per_page: Number of results to fetch (default 20)
+LOCATION_ONLY_TITLES = {
+    "berlin", "amsterdam", "london", "paris", "tokyo", "sydney", "mumbai",
+    "bangalore", "bengaluru", "new york", "san francisco", "toronto",
+    "singapore", "dubai", "hong kong", "seoul", "cape town", "nairobi",
+    "lagos", "cairo", "amsterdam, the netherlands", "berlin, germany",
+}
 
-    Returns:
-        List of job dictionaries
-    """
-    results = []
+def is_valid_job(job: Dict) -> tuple:
+    title = (job.get("title") or "").strip()
+    company = (job.get("company") or "").strip()
+    url = (job.get("url") or "").strip()
 
-    # 1. Try RapidAPI first
-    if JSEARCH_API_KEY:
-        try:
-            url = "https://jsearch.p.rapidapi.com/search"
-            headers = {
-                "X-RapidAPI-Key": JSEARCH_API_KEY,
-                "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
-                "Accept": "application/json"
-            }
-            # Use per_page parameter: JSearch returns 10 results per page by default
-            # Calculate number of pages needed to get desired results
-            num_pages = max(1, (per_page + 9) // 10)  # Ceiling division
-            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": num_pages}
-            resp = http_request("GET", url, headers=headers, params=params)
-            
-            if resp.status_code == 200:
-                data = resp.json()
-                for item in data.get("data", []):
-                    results.append({
-                        "id": item.get("job_id") or item.get("id"),
-                        "title": item.get("job_title") or item.get("title"),
-                        "company": item.get("employer_name") or item.get("company"),
-                        "location": item.get("job_city") or item.get("location") or location,
-                        "description": item.get("job_description") or "",
-                        "url": item.get("job_apply_link") or item.get("apply_link") or item.get("url"),
-                        "raw": item
-                    })
-                logger.info("RapidAPI JSearch returned %d jobs", len(results))
-                return results
-            elif resp.status_code == 429:
-                logger.warning("RapidAPI rate limit (429), trying OpenWeb Ninja fallback")
-            else:
-                logger.warning("RapidAPI returned %s, trying OpenWeb Ninja fallback", resp.status_code)
-        except Exception as e:
-            logger.warning("RapidAPI JSearch failed: %s, trying OpenWeb Ninja fallback", e)
-    
-    # 2. Fallback to OpenWeb Ninja
-    if JSEARCH_OPENWEBNINJA_KEY:
-        try:
-            url = "https://api.openwebninja.com/jsearch/search"
-            headers = {
-                "x-api-key": JSEARCH_OPENWEBNINJA_KEY,
-                "Accept": "application/json"
-            }
-            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": 1}
-            resp = http_request("GET", url, headers=headers, params=params)
-            
-            if resp.status_code == 200:
-                data = resp.json()
-                for item in data.get("data", []):
-                    results.append({
-                        "id": item.get("job_id") or item.get("id"),
-                        "title": item.get("job_title") or item.get("title"),
-                        "company": item.get("employer_name") or item.get("company"),
-                        "location": item.get("job_city") or item.get("location") or location,
-                        "description": item.get("job_description") or "",
-                        "url": item.get("job_apply_link") or item.get("apply_link") or item.get("url"),
-                        "raw": item
-                    })
-                logger.info("OpenWeb Ninja JSearch returned %d jobs", len(results))
-                return results
-            else:
-                logger.warning("OpenWeb Ninja returned %s", resp.status_code)
-        except Exception as e:
-            logger.warning("OpenWeb Ninja JSearch failed: %s", e)
-    
-    # If both failed or no keys set
-    if not JSEARCH_API_KEY and not JSEARCH_OPENWEBNINJA_KEY:
-        logger.debug("No JSearch API keys set; skipping jsearch")
+    if not title:
+        return False, "missing title"
+    if len(title) < 8:
+        return False, f"title too short: {title!r}"
 
-    return results
+    tl = title.lower()
+    for prefix in GARBAGE_TITLE_PREFIXES:
+        if tl.startswith(prefix):
+            return False, f"garbage title pattern: {title[:50]}"
+    if tl in LOCATION_ONLY_TITLES:
+        return False, f"title is just a location: {title}"
+
+    if not company:
+        return False, "missing company"
+    if not url:
+        return False, "missing url"
+
+    # Basic spam check
+    spam = ["make money online", "get rich quick", "mlm", "pyramid scheme",
+            "click here", "$$$", "easy money", "passive income scam"]
+    combined = f"{title} {company}".lower()
+    for kw in spam:
+        if kw in combined:
+            return False, f"spam keyword: {kw}"
+
+    return True, "ok"
 
 # -------------------------
-# Remotive (free JSON)
+# Source functions
 # -------------------------
-def query_remotive(query: str, limit: int = 50) -> List[Dict]:
+
+def fetch_remotive(query: str, limit: int = 60) -> List[Dict]:
     try:
-        url = "https://remotive.com/api/remote-jobs"
-        params = {"search": query or ""}
-        resp = http_request("GET", url, params=params)
+        resp = http_get("https://remotive.com/api/remote-jobs", params={"search": query, "limit": limit})
         if resp.status_code != 200:
-            logger.debug("Remotive returned %s for %r", resp.status_code, query)
             return []
-        data = resp.json()
-        jobs = []
-        for item in data.get("jobs", [])[:limit]:
-            jobs.append({
-                "id": item.get("id"),
-                "title": item.get("title"),
-                "company": item.get("company_name") or item.get("company"),
-                "location": item.get("candidate_required_location"),
-                "description": item.get("description") or "",
-                "url": item.get("url") or item.get("job_apply_url"),
-                "raw": item
-            })
-        return jobs
+        return [
+            {"id": j.get("id"), "title": j.get("title", ""), "company": j.get("company_name", ""),
+             "location": j.get("candidate_required_location", "Remote"),
+             "description": j.get("description", ""), "url": j.get("url", ""), "_source": "remotive"}
+            for j in resp.json().get("jobs", [])[:limit]
+        ]
     except Exception as e:
-        logger.warning("Remotive query failed for %r: %s", query, e)
+        logger.warning("Remotive error for %r: %s", query, e)
         return []
 
-# -------------------------
-# RemoteOK (free JSON)
-# -------------------------
-def query_remoteok(query: str, limit: int = 80) -> List[Dict]:
+def fetch_remoteok(limit: int = 100) -> List[Dict]:
+    """Fetch all RemoteOK jobs once — caller filters by keyword."""
     try:
-        url = "https://remoteok.com/api"
-        resp = http_request("GET", url)
+        resp = http_get("https://remoteok.com/api")
         if resp.status_code != 200:
-            logger.debug("RemoteOK returned %s", resp.status_code)
             return []
         data = resp.json()
         if not isinstance(data, list):
             return []
-        qlow = (query or "").lower()
         jobs = []
         for item in data:
             if not item.get("id"):
                 continue
-            title = item.get("position") or item.get("title") or ""
-            company = item.get("company") or ""
-            combined = f"{title} {company} {' '.join(item.get('tags') or [])}".lower()
-            if qlow and qlow not in combined:
-                continue
             jobs.append({
-                "id": item.get("id"),
-                "title": title,
-                "company": company,
-                "location": item.get("location") or "",
-                "description": item.get("description") or "",
-                "url": item.get("url") or item.get("apply_url") or f"https://remoteok.com/remote-jobs/{item.get('id')}",
-                "raw": item
-            })
-            if len(jobs) >= limit:
-                break
-        return jobs
-    except Exception as e:
-        logger.warning("RemoteOK query failed: %s", e)
-        return []
-
-# -------------------------
-# WeWorkRemotely HTML parse
-# -------------------------
-def parse_weworkremotely(query: str, limit: int = 30) -> List[Dict]:
-    try:
-        url = f"https://weworkremotely.com/remote-jobs/search?term={quote(query or '')}"
-        resp = http_request("GET", url)
-        if resp.status_code != 200:
-            logger.debug("WeWorkRemotely returned %s for %r", resp.status_code, query)
-            return []
-        soup = BeautifulSoup(resp.text, "html.parser")
-        jobs = []
-        for a in soup.select("section.jobs article a, section.jobs ul li a")[:limit]:
-            href = a.get("href")
-            title_el = a.select_one(".title") or a.select_one("span.title") or a.select_one("h2") or a
-            company_el = a.select_one(".company") or a.select_one("span.company")
-            title = title_el.get_text(strip=True) if title_el else a.get_text(strip=True)
-            company = company_el.get_text(strip=True) if company_el else ""
-            if not href:
-                continue
-            full_url = urljoin("https://weworkremotely.com", href)
-            jobs.append({
-                "id": None,
-                "title": title,
-                "company": company,
-                "location": "",
-                "description": "",
-                "url": full_url,
-                "raw": {}
-            })
-        return jobs
-    except Exception as e:
-        logger.warning("WeWorkRemotely parse failed for %r: %s", query, e)
-        return []
-
-
-# ---------------------------
-# Arbeitnow (free JSON API)
-# ---------------------------
-def query_arbeitnow(query: str, limit: int = 50) -> List[Dict]:
-    try:
-        url = "https://arbeitnow.com/api/job-board-api"
-        resp = http_request("GET", url)
-        if resp.status_code != 200:
-            logger.debug("Arbeitnow returned %s", resp.status_code)
-            return []
-        data = resp.json()
-        jobs = []
-        qlow = (query or "").lower()
-        for item in data.get("data", []):
-            title = item.get("title", "")
-            if qlow and qlow not in title.lower():
-                continue
-            jobs.append({
-                "id": item.get("slug"),
-                "title": title,
-                "company": item.get("company_name", ""),
-                "location": item.get("location", ""),
+                "id": item.get("id"), "title": item.get("position", ""),
+                "company": item.get("company", ""),
+                "location": item.get("location", "Remote"),
                 "description": item.get("description", ""),
-                "url": item.get("url", ""),
-                "raw": item
+                "url": item.get("url") or f"https://remoteok.com/remote-jobs/{item.get('id')}",
+                "_source": "remoteok"
             })
             if len(jobs) >= limit:
                 break
         return jobs
     except Exception as e:
-        logger.warning("Arbeitnow query failed: %s", e)
+        logger.warning("RemoteOK error: %s", e)
         return []
 
-# ---------------------------
-# Jobicy (free JSON API)
-# ---------------------------
-def query_jobicy(query: str, limit: int = 50) -> List[Dict]:
+def fetch_arbeitnow(limit: int = 100) -> List[Dict]:
+    """Fetch all Arbeitnow jobs once — caller filters by keyword."""
     try:
-        url = "https://jobicy.com/api/v2/remote-jobs"
-        params = {"count": limit}
-        if query:
-            params["tag"] = query
-        resp = http_request("GET", url, params=params)
+        resp = http_get("https://arbeitnow.com/api/job-board-api")
         if resp.status_code != 200:
-            logger.debug("Jobicy returned %s", resp.status_code)
             return []
-        data = resp.json()
-        jobs = []
-        for item in data.get("jobs", []):
-            jobs.append({
-                "id": item.get("id"),
-                "title": item.get("jobTitle", ""),
-                "company": item.get("companyName", ""),
-                "location": item.get("jobGeo", "Remote"),
-                "description": item.get("jobDescription", ""),
-                "url": item.get("url", ""),
-                "raw": item
-            })
-        return jobs
+        return [
+            {"id": j.get("slug"), "title": j.get("title", ""), "company": j.get("company_name", ""),
+             "location": j.get("location", "Remote"), "description": j.get("description", ""),
+             "url": j.get("url", ""), "_source": "arbeitnow"}
+            for j in resp.json().get("data", [])[:limit]
+        ]
     except Exception as e:
-        logger.warning("Jobicy query failed: %s", e)
+        logger.warning("Arbeitnow error: %s", e)
         return []
 
-# ---------------------------
-# Himalayas (free JSON API)
-# ---------------------------
-def query_himalayas(query: str, limit: int = 40) -> List[Dict]:
+def fetch_jobicy(limit: int = 50) -> List[Dict]:
+    """Fetch Jobicy jobs once — caller filters by keyword."""
     try:
-        url = "https://himalayas.app/jobs/api"
+        resp = http_get("https://jobicy.com/api/v2/remote-jobs", params={"count": limit})
+        if resp.status_code != 200:
+            return []
+        return [
+            {"id": j.get("id"), "title": j.get("jobTitle", ""), "company": j.get("companyName", ""),
+             "location": j.get("jobGeo", "Remote"), "description": j.get("jobDescription", ""),
+             "url": j.get("url", ""), "_source": "jobicy"}
+            for j in resp.json().get("jobs", [])
+        ]
+    except Exception as e:
+        logger.warning("Jobicy error: %s", e)
+        return []
+
+def fetch_himalayas(query: str, limit: int = 40) -> List[Dict]:
+    try:
         params = {"limit": limit}
         if query:
             params["q"] = query
-        resp = http_request("GET", url, params=params)
+        resp = http_get("https://himalayas.app/jobs/api", params=params)
         if resp.status_code != 200:
-            logger.debug("Himalayas returned %s", resp.status_code)
             return []
-        data = resp.json()
-        jobs = []
-        for item in data.get("jobs", []):
-            jobs.append({
-                "id": item.get("id"),
-                "title": item.get("title", ""),
-                "company": item.get("companyName", ""),
-                "location": item.get("locationRestrictions", "Remote"),
-                "description": item.get("description", ""),
-                "url": f"https://himalayas.app/jobs/{item.get('slug', '')}",
-                "raw": item
-            })
-        return jobs
+        return [
+            {"id": j.get("id"), "title": j.get("title", ""),
+             "company": j.get("companyName") or (j.get("company") or {}).get("name", ""),
+             "location": j.get("locationRestrictions") or "Remote",
+             "description": j.get("description", ""),
+             "url": f"https://himalayas.app/jobs/{j.get('slug', j.get('id', ''))}",
+             "_source": "himalayas"}
+            for j in resp.json().get("jobs", [])[:limit]
+        ]
     except Exception as e:
-        logger.warning("Himalayas query failed: %s", e)
+        logger.warning("Himalayas error for %r: %s", query, e)
         return []
 
-# ---------------------------
-# Adzuna API (requires app_id & app_key)
-# Docs: https://developer.adzuna.com/docs/search
-# ---------------------------
-def query_adzuna(query: str, location: Optional[str] = None, limit: int = 20,
-                 country_code: str = "us", max_days_old: Optional[int] = None,
-                 sort_by: str = "relevance", full_time: bool = False,
-                 permanent: bool = False) -> List[Dict]:
-    """
-    Query Adzuna API for jobs.
+def fetch_jsearch(query: str, limit: int = 20) -> List[Dict]:
+    if not JSEARCH_API_KEY and not JSEARCH_OPENWEBNINJA_KEY:
+        return []
+    endpoints = []
+    if JSEARCH_API_KEY:
+        endpoints.append(("https://jsearch.p.rapidapi.com/search",
+                          {"X-RapidAPI-Key": JSEARCH_API_KEY, "X-RapidAPI-Host": "jsearch.p.rapidapi.com"}))
+    if JSEARCH_OPENWEBNINJA_KEY:
+        endpoints.append(("https://api.openwebninja.com/jsearch/search",
+                          {"x-api-key": JSEARCH_OPENWEBNINJA_KEY}))
+    for url, headers in endpoints:
+        try:
+            num_pages = max(1, (limit + 9) // 10)
+            resp = http_get(url, headers=headers, params={"query": query, "page": 1, "num_pages": num_pages})
+            if resp.status_code == 200:
+                return [
+                    {"id": j.get("job_id"), "title": j.get("job_title", ""),
+                     "company": j.get("employer_name", ""),
+                     "location": j.get("job_city") or j.get("job_country", ""),
+                     "description": j.get("job_description", ""),
+                     "url": j.get("job_apply_link") or j.get("job_google_link", ""),
+                     "_source": "jsearch"}
+                    for j in resp.json().get("data", [])[:limit]
+                ]
+            elif resp.status_code == 429:
+                logger.warning("JSearch rate limited")
+        except Exception as e:
+            logger.warning("JSearch error: %s", e)
+    return []
 
-    Args:
-        query: Job title/keywords to search
-        location: Location filter (city, region, etc.)
-        limit: Number of results to return
-        country_code: ISO country code (us, gb, ca, au, etc.) - default: us
-        max_days_old: Only show jobs posted within last N days
-        sort_by: Sort order - 'relevance', 'date', or 'salary'
-        full_time: Filter for full-time positions only
-        permanent: Filter for permanent contracts only
-
-    Returns:
-        List of job dictionaries
-    """
+def fetch_adzuna(query: str, countries: List[str], limit: int = 20) -> List[Dict]:
     if not ADZUNA_APP_ID or not ADZUNA_APP_KEY:
-        logger.debug("No ADZUNA_APP_ID or ADZUNA_APP_KEY set; skipping adzuna")
         return []
+    jobs = []
+    for country in countries:
+        try:
+            resp = http_get(
+                f"https://api.adzuna.com/v1/api/jobs/{country}/search/1",
+                params={"app_id": ADZUNA_APP_ID, "app_key": ADZUNA_APP_KEY,
+                        "results_per_page": limit, "what": query, "max_days_old": 14,
+                        "content-type": "application/json"}
+            )
+            if resp.status_code != 200:
+                logger.debug("Adzuna %s returned %s", country, resp.status_code)
+                continue
+            for j in resp.json().get("results", []):
+                co = j.get("company", {})
+                loc = j.get("location", {})
+                jobs.append({
+                    "id": j.get("id"),
+                    "title": j.get("title", ""),
+                    "company": co.get("display_name", "") if isinstance(co, dict) else str(co),
+                    "location": loc.get("display_name", "") if isinstance(loc, dict) else str(loc),
+                    "description": j.get("description", ""),
+                    "url": j.get("redirect_url", ""),
+                    "_source": f"adzuna_{country}"
+                })
+        except Exception as e:
+            logger.warning("Adzuna %s error: %s", country, e)
+        time.sleep(0.3)
+    return jobs
 
-    try:
-        # Adzuna uses country-specific endpoints
-        # Format: https://api.adzuna.com/v1/api/jobs/{country}/search/1
-        url = f"https://api.adzuna.com/v1/api/jobs/{country_code}/search/1"
-
-        # Build parameters according to official API docs
-        params = {
-            "app_id": ADZUNA_APP_ID,
-            "app_key": ADZUNA_APP_KEY,
-            "results_per_page": limit,
-            "what": query or "",
-            "content-type": "application/json"
-        }
-
-        # Optional parameters
-        if location:
-            params["where"] = location
-
-        if max_days_old:
-            params["max_days_old"] = max_days_old
-
-        if sort_by and sort_by != "relevance":
-            params["sort_by"] = sort_by
-
-        if full_time:
-            params["full_time"] = 1
-
-        if permanent:
-            params["permanent"] = 1
-
-        resp = http_request("GET", url, params=params)
-        if resp.status_code != 200:
-            logger.warning("Adzuna returned %s for %r/%r (country=%s): %s",
-                          resp.status_code, query, location, country_code, (resp.text or "")[:300])
-            return []
-
-        data = resp.json()
-        jobs = []
-
-        for item in data.get("results", []):
-            # Extract company name (can be dict or string)
-            company = item.get("company", {})
-            company_name = company.get("display_name") if isinstance(company, dict) else company
-
-            # Extract location (can be dict or string)
-            loc = item.get("location", {})
-            location_name = loc.get("display_name") if isinstance(loc, dict) else location or ""
-
-            jobs.append({
-                "id": item.get("id"),
-                "title": item.get("title"),
-                "company": company_name,
-                "location": location_name,
-                "description": item.get("description") or "",
-                "url": item.get("redirect_url") or "",
-                "raw": item
-            })
-
-        logger.info("Adzuna returned %d jobs for %r in %s", len(jobs), query, country_code)
-        return jobs
-    except Exception as e:
-        logger.warning("Adzuna request exception for %r/%r (country=%s): %s", query, location, country_code, e)
-        return []
-
-# ---------------------------
-# Reed API (UK jobs, requires API key)
-# ---------------------------
-def query_reed(query: str, location: Optional[str] = None, limit: int = 20) -> List[Dict]:
+def fetch_reed(query: str, limit: int = 25) -> List[Dict]:
     if not REED_API_KEY:
-        logger.debug("No REED_API_KEY set; skipping reed")
         return []
-
     try:
-        url = "https://www.reed.co.uk/api/1.0/search"
-
-        params = {
-            "keywords": query or "",
-            "resultsToTake": min(limit, 100)  # Reed max is 100
-        }
-
-        if location:
-            params["locationName"] = location
-
-        # Reed uses Basic Auth with API key as username and empty password
-        resp = http_request("GET", url, params=params, auth=(REED_API_KEY, ""))
-
+        resp = http_get("https://www.reed.co.uk/api/1.0/search",
+                        params={"keywords": query, "resultsToTake": min(limit, 100)},
+                        auth=(REED_API_KEY, ""))
         if resp.status_code != 200:
-            logger.warning("Reed returned %s for %r/%r: %s", resp.status_code, query, location, (resp.text or "")[:300])
             return []
-
-        data = resp.json()
-        jobs = []
-
-        for item in data.get("results", []):
-            jobs.append({
-                "id": item.get("jobId"),
-                "title": item.get("jobTitle"),
-                "company": item.get("employerName"),
-                "location": item.get("locationName") or location or "",
-                "description": item.get("jobDescription") or "",
-                "url": item.get("jobUrl") or "",
-                "raw": item
-            })
-
-        return jobs
+        return [
+            {"id": j.get("jobId"), "title": j.get("jobTitle", ""),
+             "company": j.get("employerName", ""),
+             "location": j.get("locationName", ""),
+             "description": j.get("jobDescription") or j.get("jobExcerpt", ""),
+             "url": j.get("jobUrl", ""), "_source": "reed"}
+            for j in resp.json().get("results", [])[:limit]
+        ]
     except Exception as e:
-        logger.warning("Reed request exception for %r/%r: %s", query, location, e)
-        return []
-
-
-# -------------------------
-# Indeed HTML parse (careful)
-# -------------------------
-def parse_indeed(query: str, city: Optional[str] = None, limit: int = 20) -> List[Dict]:
-    try:
-        base = "https://www.indeed.com/jobs"
-        params = {"q": query or "", "l": city or ""}
-        resp = http_request("GET", base, params=params, headers={"User-Agent": USER_AGENT})
-        if resp.status_code != 200:
-            logger.debug("Indeed returned %s", resp.status_code)
-            return []
-        soup = BeautifulSoup(resp.text, "html.parser")
-        jobs = []
-        for card in soup.select(".result, .jobsearch-SerpJobCard")[:limit]:
-            title_el = card.select_one("h2.jobTitle, .jobTitle a, a.jobtitle")
-            link = title_el.select_one("a") if title_el else card.select_one("a")
-            title = title_el.get_text(strip=True) if title_el else (link.get_text(strip=True) if link else "")
-            company_el = card.select_one(".company")
-            location_el = card.select_one(".location")
-            href = link.get("href") if link else None
-            if href and not href.startswith("http"):
-                href = urljoin("https://www.indeed.com", href)
-            jobs.append({
-                "id": None,
-                "title": title,
-                "company": company_el.get_text(strip=True) if company_el else "",
-                "location": location_el.get_text(strip=True) if location_el else city or "",
-                "description": "",
-                "url": href
-            })
-        return jobs
-    except Exception as e:
-        logger.warning("Indeed parse failed: %s", e)
+        logger.warning("Reed error: %s", e)
         return []
 
 # -------------------------
-# LinkedIn HTML parse (BEST EFFORT)
+# Filter bulk jobs by query keyword
 # -------------------------
-def parse_linkedin(query: str, location: Optional[str] = None, limit: int = 15) -> List[Dict]:
-    try:
-        url = "https://www.linkedin.com/jobs/search/"
-        params = {"keywords": query or "", "location": location or ""}
-        resp = http_request("GET", url, params=params)
-        if resp.status_code != 200:
-            logger.debug("LinkedIn returned %s", resp.status_code)
-            return []
-        soup = BeautifulSoup(resp.text, "html.parser")
-        jobs = []
-        for card in soup.select(".result-card.job-result-card")[:limit]:
-            title_el = card.select_one(".result-card__title") or card.select_one("h3")
-            company_el = card.select_one(".result-card__subtitle") or card.select_one(".result-card__company")
-            link_el = card.select_one("a.result-card__full-card-link") or card.select_one("a")
-            href = link_el.get("href") if link_el else None
-            title = title_el.get_text(strip=True) if title_el else ""
-            company = company_el.get_text(strip=True) if company_el else ""
-            jobs.append({
-                "id": None,
-                "title": title,
-                "company": company,
-                "location": location or "",
-                "description": "",
-                "url": href
-            })
-        return jobs
-    except Exception as e:
-        logger.warning("LinkedIn parse failed: %s", e)
-        return []
+def keyword_matches(job: Dict, query: str) -> bool:
+    if not query:
+        return True
+    q = query.lower()
+    haystack = f"{job.get('title','')} {job.get('company','')} {job.get('description','')[:200]}".lower()
+    # Match any word in the query
+    words = [w for w in q.split() if len(w) > 2]
+    return any(w in haystack for w in words) if words else True
 
 # -------------------------
-# Logo fetch & WP media
+# Logo fetch
 # -------------------------
-def fetch_logo(domain: str) -> Optional[bytes]:
-    if not domain:
+def fetch_logo_media_id(company: str) -> Optional[int]:
+    if not company or not WP_URL:
         return None
+    domain = slugify(company).replace("-", "") + ".com"
     try:
-        url = f"https://logo.clearbit.com/{domain}"
-        resp = http_request("GET", url)
-        if resp.status_code == 200 and "image" in (resp.headers.get("content-type") or ""):
-            return resp.content
+        resp = http_get(f"https://logo.clearbit.com/{domain}")
+        if resp.status_code != 200 or "image" not in resp.headers.get("content-type", ""):
+            return None
+        from PIL import Image
+        from io import BytesIO
+        img = Image.open(BytesIO(resp.content))
+        img.thumbnail((300, 300))
+        out = BytesIO()
+        img.save(out, format="PNG")
+        filename = f"{slugify(company)}-logo.png"
+        r2 = http_post(
+            WP_URL.rstrip("/") + "/wp-json/wp/v2/media",
+            auth=(WP_USERNAME, WP_APP_PASSWORD),
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+            data=out.getvalue()
+        )
+        if r2.status_code == 201:
+            return r2.json().get("id")
     except Exception:
         pass
     return None
 
-def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
-    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
-        return None
-    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/media"
-    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
-    try:
-        resp = http_request("POST", endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), headers=headers, data=image_bytes)
-        resp.raise_for_status()
-        return resp.json().get("id")
-    except Exception as e:
-        logger.warning("WP media upload failed: %s", e)
-        return None
-
 # -------------------------
 # Post to WordPress
 # -------------------------
-def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
+def post_to_wp(job: Dict, continent_id: str, posting_cfg: Dict) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
-        logger.error("Missing WP credentials; cannot post.")
         return None
 
-    # Try WP Job Manager endpoint first, fallback to regular posts
-    # IMPORTANT: Use /job_listing (singular, underscore) not /job-listings (plural, hyphen)
-    job_manager_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing"
-    posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
+    title    = (job.get("title") or "Job").strip()
+    company  = (job.get("company") or "").strip()
+    location = (job.get("location") or "Remote").strip()
+    apply_url = (job.get("url") or "").strip()
+    source   = job.get("_source", "unknown")
+    desc     = job.get("description") or ""
 
-    title = job.get("title") or "Job"
-    company = job.get("company") or ""
-    location = job.get("location") or ""
-    apply_url = job.get("url") or ""
-    slug = slugify(f"{title}-{company}-{location}")[:200]
-
-    # Add continent and country to content instead of tags
     content = f"<p><strong>Company:</strong> {company}</p>"
-    content += f"<p><strong>Location:</strong> {location}</p>"
+    if location:
+        content += f"<p><strong>Location:</strong> {location}</p>"
     if continent_id:
-        content += f"<p><strong>Region:</strong> {continent_id.replace('_', ' ').title()}</p>"
+        content += f"<p><strong>Region:</strong> {continent_id.replace('_',' ').title()}</p>"
+    content += f"<p><strong>Source:</strong> {source}</p>"
     if apply_url:
-        content += f'<p><strong>Apply:</strong> <a href="{apply_url}" target="_blank" rel="noopener">{apply_url}</a></p>'
-    content += "<hr/>" + (job.get("description") or "")
+        content += f'<p><a href="{apply_url}" target="_blank" rel="noopener noreferrer"><strong>Apply Now →</strong></a></p>'
+    content += "<hr/>" + desc
 
-    # WP Job Manager payload
-    job_manager_payload = {
+    payload = {
         "title": title,
         "content": content,
-        "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft",
+        "slug": slugify(f"{title}-{company}")[:180],
+        "status": posting_cfg.get("post_status", "publish"),
         "meta": {
             "_company_name": company,
             "_job_location": location,
             "_application": apply_url,
             "_job_expires": "",
-            "_filled": "0"
+            "_filled": "0",
         }
     }
-
-    # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
-    posts_payload = {
-        "title": title,
-        "content": content,
-        "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
-    }
-
     if job.get("_featured_media_id"):
-        job_manager_payload["featured_media"] = job.get("_featured_media_id")
-        posts_payload["featured_media"] = job.get("_featured_media_id")
+        payload["featured_media"] = job["_featured_media_id"]
 
-    # Try WP Job Manager first
+    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing"
     try:
-        resp = http_request("POST", job_manager_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=job_manager_payload)
+        resp = http_post(endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=payload)
         if resp.status_code == 201:
-            logger.info("Posted to WP Job Manager: %s", title)
             return resp.json().get("id")
-        else:
-            logger.debug("WP Job Manager endpoint returned %s, trying regular posts", resp.status_code)
+        # Fallback to regular posts
+        if resp.status_code not in (200, 201):
+            logger.debug("job_listing endpoint returned %s, trying posts fallback", resp.status_code)
+            fallback = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
+            r2 = http_post(fallback, auth=(WP_USERNAME, WP_APP_PASSWORD),
+                           json={k: v for k, v in payload.items() if k != "meta"})
+            if r2.status_code == 201:
+                return r2.json().get("id")
     except Exception as e:
-        logger.debug("WP Job Manager post failed: %s, trying regular posts", e)
-
-    # Fallback to regular posts
-    try:
-        resp = http_request("POST", posts_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=posts_payload)
-        resp.raise_for_status()
-        logger.info("Posted to regular WP posts: %s", title)
-        return resp.json().get("id")
-    except Exception as e:
-        logger.error("Failed to post job to WP: %s", e)
-        return None
+        logger.error("WP post failed for %r: %s", title, e)
+    return None
 
 # -------------------------
-# Simple AI classification
+# Classification
 # -------------------------
-SENIORITY_KEYWORDS = {
-    "senior": ["senior", "lead", "principal", "sr.", "staff"],
-    "mid": ["mid", "experienced"],
-    "junior": ["junior", "jr.", "entry", "associate", "graduate"]
-}
-ROLE_KEYWORDS = {
-    "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
-    "frontend": ["frontend", "react", "angular", "vue", "javascript", "css", "html"],
-    "fullstack": ["full stack", "full-stack", "fullstack"],
-    "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
-    "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
-    "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"]
-}
+_SENIORITY = {"senior": ["senior","sr.","lead","principal","staff","architect"],
+               "junior": ["junior","jr.","entry","associate","graduate","intern"],
+               "mid": ["mid","midlevel","mid-level"]}
+_ROLES = {"backend": ["backend","java","golang","python","ruby","php","node","django","spring"],
+           "frontend": ["frontend","react","angular","vue","javascript","typescript","css","nextjs"],
+           "fullstack": ["fullstack","full stack","full-stack"],
+           "data": ["data scientist","data engineer","machine learning","ml","ai","analytics","spark"],
+           "devops": ["devops","sre","infrastructure","kubernetes","k8s","docker","terraform","aws","azure","gcp"],
+           "mobile": ["ios","android","mobile","flutter","react native","swift","kotlin"],
+           "qa": ["qa","quality assurance","test engineer","selenium","cypress","automation"]}
 
-def classify_job(title: str, description: str) -> Dict:
-    txt = (" ".join([title or "", description or ""])).lower()
-    seniority = "unspecified"
-    for level, kws in SENIORITY_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            seniority = level
-            break
-    role = "other"
-    for r, kws in ROLE_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            role = r
-            break
-    remote = "remote" if "remote" in txt or "work from home" in txt else "onsite"
-    skills = []
-    for r, kws in ROLE_KEYWORDS.items():
-        for k in kws:
-            if k in txt and k not in skills:
-                skills.append(k)
-    return {"seniority": seniority, "role": role, "work_type": remote, "skills": skills[:6]}
+def classify_job(title: str, desc: str) -> Dict:
+    txt = f"{title} {desc[:500]}".lower()
+    seniority = next((lvl for lvl, kws in _SENIORITY.items() if any(k in txt for k in kws)), "mid")
+    role = next((r for r, kws in _ROLES.items() if any(k in txt for k in kws)), "engineering")
+    remote = "remote" if ("remote" in txt or "work from home" in txt) else "onsite"
+    return {"seniority": seniority, "role": role, "work_type": remote}
 
 # -------------------------
-# Main orchestration
+# Continent rotation
 # -------------------------
-def pick_continent_by_weekday(continents: List[str]) -> Optional[str]:
-    """Pick a continent based on current weekday.
-
-    Args:
-        continents: List of continent IDs (strings like 'asia', 'europe', etc.)
-
-    Returns:
-        Continent ID to process, or None if list is empty
-    """
-    weekday = datetime.utcnow().weekday()
-    # Updated mapping: Rotate through 6 major continents (skip Antarctica)
-    # Sunday (6) now maps to Asia instead of Antarctica for better job coverage
+def pick_continent(continents: List[str]) -> Optional[str]:
+    day = datetime.utcnow().weekday()
     mapping = {0:"asia",1:"europe",2:"north_america",3:"south_america",4:"africa",5:"oceania",6:"asia"}
-    target = mapping.get(weekday)
-    # continents is now a list of strings, not dicts
-    if target in continents:
-        return target
-    return continents[0] if continents else None
+    target = mapping.get(day)
+    return target if target in continents else (continents[0] if continents else None)
 
+# -------------------------
+# Main
+# -------------------------
 def main():
-    config = load_config()
-    dedup = load_dedup()
-    dedup_cfg = config.get("dedup", {}) or {}
-    max_age = int(dedup_cfg.get("max_age_days") or 0)
+    config       = load_config()
+    dedup        = load_dedup()
+    dedup_cfg    = config.get("dedup", {}) or {}
+    posting_cfg  = config.get("posting", {}) or {}
+    sources_cfg  = config.get("sources", {}) or {}
+    continents_cfg = config.get("continents", {}) or {}
+
+    max_results  = int(posting_cfg.get("max_results_per_run") or 100)
+    max_age      = int(dedup_cfg.get("max_age_days") or 60)
+
     dedup = prune_dedup(dedup, max_age)
+    dedup_hashes: Set[str] = {d["hash"] for d in dedup if d.get("hash")}
     orig_len = len(dedup)
 
-    # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
-    # Instead of O(n) linear search for every job, use O(1) set lookup
-    dedup_hashes: Set[str] = {d.get("hash") for d in dedup if d.get("hash")}
+    def src_enabled(name: str) -> bool:
+        return bool((sources_cfg.get(name) or {}).get("enabled", False))
 
-    sources_cfg = config.get("sources", {}) or {}
-    continents_cfg = config.get("continents", {}) or {}
-    posting_cfg = config.get("posting", {}) or {}
-
-    # Convert sources dict to list format for compatibility
-    sources_list = []
-    for source_name, source_config in sources_cfg.items():
-        if isinstance(source_config, dict) and source_config.get("enabled", False):
-            source_config["type"] = source_name
-            sources_list.append(source_config)
-    sources_cfg = sources_list
+    def src_limit(name: str, default: int) -> int:
+        return int((sources_cfg.get(name) or {}).get("limit", default))
 
     # -------------------------
-    # Determine which continents to process
+    # Determine continents
     # -------------------------
-    # Get list of continent IDs (keys like "asia", "europe", ...)
-    continents = [cid for cid, cdata in continents_cfg.items()
-                  if isinstance(cdata, dict) and cdata.get("enabled", False)]
+    continents = [c for c, d in continents_cfg.items()
+                  if isinstance(d, dict) and d.get("enabled", False)]
 
-    # If PROCESS_CONTINENT is set (GitHub secret), restrict to that one name
     if PROCESS_CONTINENT:
         continents = [c for c in continents if c == PROCESS_CONTINENT]
 
-    # AUTO_ROTATE setting:
-    # - From environment (AUTO_ROTATE_ENV)
-    # - Or from config.yaml: auto_rotate: true/false
-    auto_rotate_cfg = config.get("auto_rotate", False)
-    if (AUTO_ROTATE_ENV or auto_rotate_cfg) and not PROCESS_CONTINENT:
-        # pick_continent_by_weekday expects a list of ids, returns one like "asia"
-        pick = pick_continent_by_weekday(continents)
-        if pick and pick in continents:
+    auto_rotate = AUTO_ROTATE_ENV or config.get("auto_rotate", False)
+    if auto_rotate and not PROCESS_CONTINENT:
+        pick = pick_continent(continents)
+        if pick:
             continents = [pick]
-            logger.info("AUTO_ROTATE enabled -> processing continent: %s", pick)
-        else:
-            logger.info(
-                "AUTO_ROTATE pick %r not in configured continents; processing all continents",
-                pick,
-            )
+            logger.info("AUTO_ROTATE → continent: %s", pick)
 
-    logger.info("Will process continents: %s", ", ".join(continents) or "none")
+    logger.info("Processing continents: %s", ", ".join(continents) or "none")
+    logger.info("Max results this run: %d", max_results)
 
     total_new = 0
+
     for cont_id in continents:
+        if total_new >= max_results:
+            logger.info("Reached max_results_per_run (%d), stopping.", max_results)
+            break
+
         cont_data = continents_cfg.get(cont_id, {})
-        cont_name = cont_id.replace("_", " ").title()
-        queries = cont_data.get("queries", [])
+        queries   = cont_data.get("queries", [])
+        logger.info("=== Continent: %s | %d queries ===", cont_id.upper(), len(queries))
 
-        logger.info("== Continent: %s (%s) ==", cont_name, cont_id)
+        # ----------------------------------------
+        # STEP 1: Fetch bulk sources ONCE per continent
+        # ----------------------------------------
+        bulk_cache: Dict[str, List[Dict]] = {}
 
-        # Process each query for this continent
+        if src_enabled("remoteok"):
+            logger.info("Fetching RemoteOK (bulk)...")
+            bulk_cache["remoteok"] = fetch_remoteok(limit=src_limit("remoteok", 100))
+            logger.info("  RemoteOK: %d jobs cached", len(bulk_cache["remoteok"]))
+            time.sleep(1)
+
+        if src_enabled("arbeitnow"):
+            logger.info("Fetching Arbeitnow (bulk)...")
+            bulk_cache["arbeitnow"] = fetch_arbeitnow(limit=src_limit("arbeitnow", 100))
+            logger.info("  Arbeitnow: %d jobs cached", len(bulk_cache["arbeitnow"]))
+            time.sleep(1)
+
+        if src_enabled("jobicy"):
+            logger.info("Fetching Jobicy (bulk)...")
+            bulk_cache["jobicy"] = fetch_jobicy(limit=src_limit("jobicy", 100))
+            logger.info("  Jobicy: %d jobs cached", len(bulk_cache["jobicy"]))
+            time.sleep(1)
+
+        # ----------------------------------------
+        # STEP 2: Per-query processing
+        # ----------------------------------------
         for query in queries:
-            logger.info("Searching: %s", query)
+            if total_new >= max_results:
+                break
 
-            candidate_jobs: List[Dict] = []
+            logger.info("--- Query: %r ---", query)
+            candidates: List[Dict] = []
 
-            # iterate over configured sources in order
-            for src in sources_cfg:
-                stype = src.get("type")
+            # Query-based sources
+            if src_enabled("remotive"):
+                jobs = fetch_remotive(query, limit=src_limit("remotive", 60))
+                candidates += jobs
+                logger.debug("  remotive: %d", len(jobs))
+                time.sleep(0.5 + random.random() * 0.5)
+
+            if src_enabled("himalayas"):
+                jobs = fetch_himalayas(query, limit=src_limit("himalayas", 40))
+                candidates += jobs
+                logger.debug("  himalayas: %d", len(jobs))
+                time.sleep(0.5 + random.random() * 0.5)
+
+            if src_enabled("jsearch"):
+                jobs = fetch_jsearch(query, limit=src_limit("jsearch", 20))
+                candidates += jobs
+                logger.debug("  jsearch: %d", len(jobs))
+                time.sleep(1 + random.random())
+
+            if src_enabled("adzuna"):
+                az_cfg = sources_cfg.get("adzuna", {})
+                countries = az_cfg.get("countries", ["us"])
+                jobs = fetch_adzuna(query, countries=countries, limit=src_limit("adzuna", 20))
+                candidates += jobs
+                logger.debug("  adzuna: %d", len(jobs))
+                time.sleep(1)
+
+            if src_enabled("reed"):
+                jobs = fetch_reed(query, limit=src_limit("reed", 25))
+                candidates += jobs
+                logger.debug("  reed: %d", len(jobs))
+                time.sleep(0.5)
+
+            # Filter bulk cache by this query's keywords
+            for src_name, bulk_jobs in bulk_cache.items():
+                matched = [j for j in bulk_jobs if keyword_matches(j, query)]
+                candidates += matched
+                logger.debug("  %s (bulk filter): %d/%d", src_name, len(matched), len(bulk_jobs))
+
+            logger.info("  Total candidates: %d", len(candidates))
+
+            # ----------------------------------------
+            # STEP 3: Validate, dedup, post
+            # ----------------------------------------
+            accepted = rejected = skipped = 0
+            for job in candidates:
+                if total_new >= max_results:
+                    break
+
+                valid, reason = is_valid_job(job)
+                if not valid:
+                    rejected += 1
+                    logger.debug("  REJECT [%s]: %s", reason, job.get("title", "")[:50])
+                    continue
+
+                h = job_hash(job)
+                if h in dedup_hashes:
+                    skipped += 1
+                    continue
+
+                # Try logo upload (non-blocking)
                 try:
-                    if stype == "jsearch":
-                        candidate_jobs += query_jsearch(query, per_page=src.get("limit", 20))
-                    elif stype == "remotive":
-                        candidate_jobs += query_remotive(query, limit=src.get("limit", 60))
-                    elif stype == "remoteok":
-                        candidate_jobs += query_remoteok(query, limit=src.get("limit", 80))
-                    elif stype == "weworkremotely":
-                        candidate_jobs += parse_weworkremotely(query, limit=src.get("limit", 40))
-                    elif stype == "arbeitnow":
-                        candidate_jobs += query_arbeitnow(query, limit=src.get("limit", 50))
-                    elif stype == "jobicy":
-                        candidate_jobs += query_jobicy(query, limit=src.get("limit", 50))
-                    elif stype == "himalayas":
-                        candidate_jobs += query_himalayas(query, limit=src.get("limit", 40))
-                    elif stype == "adzuna":
-                        for country_code in src.get("countries", ["us"]):
-                            candidate_jobs += query_adzuna(
-                                query,
-                                limit=src.get("limit", 30),
-                                country_code=country_code,
-                                max_days_old=14,
-                                sort_by="relevance"
-                            )
-                    elif stype == "reed":
-                        candidate_jobs += query_reed(query, limit=src.get("limit", 25))
-                    elif stype == "indeed":
-                        if src.get("enabled_html", False):
-                            candidate_jobs += parse_indeed(query, limit=src.get("limit", 30))
-                    elif stype == "linkedin":
-                        if src.get("enabled_html", False):
-                            candidate_jobs += parse_linkedin(query, limit=src.get("limit", 20))
-                    else:
-                        logger.debug("Unknown source type in config: %s", stype)
-                except Exception as e:
-                    logger.warning("Source %s failed for query=%r: %s", stype, query, e)
+                    media_id = fetch_logo_media_id(job.get("company", ""))
+                    if media_id:
+                        job["_featured_media_id"] = media_id
+                except Exception:
+                    pass
 
-                # polite pause per source
-                time.sleep(0.5 + random.random())
-
-            # Apply quality filter first
-            if QUALITY_FILTER_ENABLED:
-                quality_jobs, rejected_jobs = filter_jobs(candidate_jobs)
-                logger.info("Quality filter: %d accepted, %d rejected", len(quality_jobs), len(rejected_jobs))
-                candidate_jobs = quality_jobs
-
-            # process results
-            for job in candidate_jobs:
-                hkey = (job.get("id") or job.get("url") or job.get("title") or "")
-                if not hkey:
-                    continue
-
-                jhash = hashlib.sha1(str(hkey).encode("utf-8")).hexdigest()
-                # PERFORMANCE: O(1) set lookup instead of O(n) linear search
-                if jhash in dedup_hashes:
-                    continue
-
-                # AI classification
-                cls = classify_job(job.get("title") or "", job.get("description") or "")
-                job["_classification"] = cls
-
-                # Logo
-                raw = job.get("raw") or {}
-                domain = raw.get("company_domain") or raw.get("company_website") or (slugify(job.get("company") or "").replace("-", "") + ".com")
-                logo_bytes = fetch_logo(domain) if domain else None
-                if logo_bytes:
-                    try:
-                        img = Image.open(BytesIO(logo_bytes))
-                        img.thumbnail((600, 600))
-                        out = BytesIO()
-                        fmt = img.format or "PNG"
-                        img.save(out, format=fmt)
-                        filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{fmt.lower()}"
-                        media_id = upload_media_to_wp(out.getvalue(), filename)
-                        if media_id:
-                            job["_featured_media_id"] = media_id
-                    except Exception as e:
-                        logger.debug("Logo processing error: %s", e)
-
-                # Post to WP
-                post_id = post_to_wp(job, cont_id, "", posting_cfg)
+                post_id = post_to_wp(job, cont_id, posting_cfg)
                 if post_id:
                     total_new += 1
+                    accepted += 1
+                    dedup_hashes.add(h)
                     dedup.append({
-                        "hash": jhash,
+                        "hash": h,
                         "title": job.get("title"),
                         "company": job.get("company"),
-                        "location": job.get("location"),
                         "url": job.get("url"),
+                        "source": job.get("_source"),
                         "first_seen": int(time.time())
                     })
-                    # PERFORMANCE: Also add to hash set for future O(1) lookups
-                    dedup_hashes.add(jhash)
+                    logger.info("  POSTED [%s] %s @ %s", job.get("_source","?"),
+                                job.get("title","")[:50], job.get("company","")[:30])
                 else:
-                    logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
+                    logger.debug("  WP post failed: %s", job.get("title","")[:50])
 
-            # pause between queries
+            logger.info("  Query done: +%d posted | %d rejected | %d already seen",
+                        accepted, rejected, skipped)
             time.sleep(1 + random.random())
 
-    # persist dedup
+    # ----------------------------------------
+    # Save dedup
+    # ----------------------------------------
     if len(dedup) != orig_len:
         save_dedup(dedup)
-        logger.info("Saved dedup file with %d entries.", len(dedup))
-    else:
-        logger.info("No changes to dedup file.")
+        logger.info("Saved dedup with %d entries (+%d new)", len(dedup), len(dedup) - orig_len)
 
-    logger.info("Run complete. New jobs posted: %d", total_new)
+    logger.info("=" * 50)
+    logger.info("RUN COMPLETE — Total new jobs posted: %d / %d max", total_new, max_results)
+    logger.info("=" * 50)
 
 
 if __name__ == "__main__":
