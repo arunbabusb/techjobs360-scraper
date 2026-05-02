@@ -47,7 +47,25 @@ LOW_QUALITY_TITLE_PATTERNS = [
     r'^hiring now$',  # Just "hiring now"
     r'^\w{1,3}$',  # Very short titles (1-3 chars)
     r'^[^a-zA-Z]+$',  # No letters (just numbers/symbols)
+    r'^https?://',  # Title is a URL
+    r'^hi[\s,!]',  # Greeting messages ("Hi!", "Hi there", "Hi,")
+    r'^hey[\s,!]',  # Greeting messages ("Hey,", "Hey!")
+    r'^dear[\s,]',  # Greeting messages ("Dear sir", "Dear hiring")
+    r'^hello[\s,!]',  # Greeting messages
+    r"^i'?d love to",  # Application messages
+    r'^i am (a |an |interested)',  # Application messages
+    r'^please (find|see|check)',  # Cover letter style
+    r'^thank you',  # Thank you messages
+    r'^following up',  # Follow-up messages
 ]
+
+# City/location-only titles that aren't job titles
+LOCATION_ONLY_TITLES = {
+    'berlin', 'amsterdam', 'london', 'paris', 'tokyo', 'sydney', 'mumbai',
+    'bangalore', 'bengaluru', 'new york', 'san francisco', 'toronto',
+    'singapore', 'dubai', 'hong kong', 'seoul', 'beijing', 'shanghai',
+    'amsterdam, the netherlands', 'berlin, germany', 'london, uk',
+}
 
 # Invalid company names
 INVALID_COMPANIES = [
@@ -111,6 +129,8 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     for pattern in LOW_QUALITY_TITLE_PATTERNS:
         if re.match(pattern, title_lower):
             return False, f"Low quality title pattern: {title}", 0
+    if title_lower in LOCATION_ONLY_TITLES:
+        return False, f"Title is just a location: {title}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
