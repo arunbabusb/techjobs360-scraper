@@ -1,6 +1,85 @@
 
 /* ============================================================
-   NAV TOP-LEVEL LINK SPACING (DESKTOP)
+   §1  DARK MODE BRIDGE — Neve CSS variables
+   When [data-theme="dark"] is on <html>, TJ360's --tj-* vars
+   switch automatically, but Neve's --nv-* vars stay white.
+   This block syncs Neve's variable system to the active theme.
+   ============================================================ */
+
+/* --- Light mode defaults (matches Neve :root already, explicit for clarity) --- */
+:root {
+    --tj-footer-bg:      #0f172a;   /* dark footer on light page */
+    --tj-footer-bg-deep: #070d19;   /* bottom-bar slightly deeper */
+    --tj-footer-text:    #cbd5e1;
+    --tj-footer-link:    #94a3b8;
+    --tj-footer-link-h:  #f1f5f9;
+    --tj-footer-title:   #f8fafc;
+    --tj-footer-border:  #1e293b;
+}
+
+/* --- Dark mode: bridge Neve vars + adjust footer depth --- */
+[data-theme="dark"] {
+    /* Neve CSS variable overrides — cascade to all Neve components */
+    --nv-site-bg:        #0f172a !important;
+    --nv-light-bg:       #1e293b !important;
+    --nv-dark-bg:        #020617 !important;
+    --nv-text-color:     #e2e8f0 !important;
+    --nv-text-dark-bg:   #f1f5f9 !important;
+
+    /* Footer gets deeper shade than the dark page body */
+    --tj-footer-bg:      #020617;
+    --tj-footer-bg-deep: #000308;
+    --tj-footer-text:    #94a3b8;
+    --tj-footer-link:    #64748b;
+    --tj-footer-link-h:  #cbd5e1;
+    --tj-footer-title:   #e2e8f0;
+    --tj-footer-border:  #0f172a;
+}
+
+/* Dark mode: page body and base content */
+[data-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* Dark mode: Neve header rows — use card bg, not site-bg */
+[data-theme="dark"] .hfg_header .header--row,
+[data-theme="dark"] #page-header-grid .header--row {
+    background: #1e293b !important;
+    --bgcolor: #1e293b !important;
+    --color:   #e2e8f0 !important;
+}
+[data-theme="dark"] .hfg_header .header--row a,
+[data-theme="dark"] .header--row .nav-ul a {
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .hfg_header .header--row a:hover {
+    color: #60a5fa !important;
+}
+
+/* Dark mode: desktop dropdown menus */
+[data-theme="dark"] #nv-primary-navigation-main > li > .sub-menu {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] #nv-primary-navigation-main .sub-menu li > a {
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] #nv-primary-navigation-main .sub-menu li > a:hover {
+    background: #334155 !important;
+    color: #60a5fa !important;
+}
+
+/* Dark mode: general page content areas */
+[data-theme="dark"] .neve-main,
+[data-theme="dark"] .entry-content,
+[data-theme="dark"] article {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+/* ============================================================
+   §2  DESKTOP NAV — TOP-LEVEL LINK SPACING + DROPDOWNS
    ============================================================ */
 @media (max-width: 959px) {
     nav.nv-navbar[data-show-on="desktop"],
@@ -8,6 +87,7 @@
         display: none !important;
     }
 }
+
 @media (min-width: 960px) {
     #nv-primary-navigation-main {
         display: flex !important;
@@ -17,7 +97,9 @@
         padding: 0 !important;
         gap: 0 !important;
     }
-    #nv-primary-navigation-main > li { position: relative !important; }
+    #nv-primary-navigation-main > li {
+        position: relative !important;
+    }
     #nv-primary-navigation-main > li > a {
         display: flex !important;
         align-items: center !important;
@@ -31,6 +113,8 @@
     #nv-primary-navigation-main > li > a:hover {
         color: var(--nv-primary-accent, #1a56db) !important;
     }
+
+    /* Dropdown panel */
     #nv-primary-navigation-main > li > .sub-menu {
         position: absolute !important;
         top: 100% !important;
@@ -39,8 +123,8 @@
         min-width: 200px !important;
         background: #fff !important;
         border: 1px solid #e2e8f0 !important;
-        border-radius: 6px !important;
-        box-shadow: 0 4px 20px rgba(0,0,0,.12) !important;
+        border-radius: 8px !important;
+        box-shadow: 0 8px 24px rgba(0,0,0,.10) !important;
         opacity: 0 !important;
         visibility: hidden !important;
         pointer-events: none !important;
@@ -75,10 +159,10 @@
 }
 
 /* ============================================================
-   MOBILE SIDEBAR (hamburger slide-out menu)
+   §3  MOBILE SIDEBAR — hamburger slide-out panel
    ============================================================ */
 
-/* Sidebar visibility guard - hidden until is-menu-sidebar class on body */
+/* Show/hide guard via body class */
 .menu_sidebar_slide_left .header-menu-sidebar {
     visibility: hidden !important;
     pointer-events: none !important;
@@ -87,43 +171,55 @@
     visibility: visible !important;
     pointer-events: auto !important;
 }
-
-/* Sidebar background and base */
-.header-menu-sidebar {
-    background: #1e293b !important;
-    z-index: 99999 !important;
+.is-menu-sidebar .header-menu-sidebar-overlay {
+    visibility: visible !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
 }
+
+/* Sidebar panel base */
+.header-menu-sidebar,
 .header-menu-sidebar-bg {
     background: #1e293b !important;
+    --bgcolor: #1e293b !important;
+}
+.header-menu-sidebar {
+    z-index: 99999 !important;
+    width: 320px !important;
+    max-width: 85vw !important;
 }
 
-/* Hamburger close button in sidebar */
-.header-menu-sidebar .hamburger .icon-bar {
+/* Close button + hamburger bars */
+.header-menu-sidebar .icon-bar {
     background: #e2e8f0 !important;
 }
 .header-menu-sidebar .navbar-toggle {
     color: #e2e8f0 !important;
 }
 
-/* Top-level items in sidebar */
+/* ── Top-level nav items ── */
 .header-menu-sidebar .nav-menu-primary > li > a,
 .header-menu-sidebar #nv-primary-navigation-main > li > a {
     display: block !important;
-    padding: 14px 20px !important;
-    color: #e2e8f0 !important;
-    font-size: 16px !important;
+    padding: 13px 20px !important;
+    color: #f1f5f9 !important;
+    font-size: 15px !important;
     font-weight: 500 !important;
     border-bottom: 1px solid #334155 !important;
     white-space: normal !important;
     text-decoration: none !important;
+    letter-spacing: 0.01em !important;
+    transition: background .15s, color .15s !important;
 }
 .header-menu-sidebar .nav-menu-primary > li > a:hover,
 .header-menu-sidebar #nv-primary-navigation-main > li > a:hover {
     color: #60a5fa !important;
-    background: rgba(255,255,255,0.05) !important;
+    background: rgba(96,165,250,0.08) !important;
 }
 
-/* Sub-menus in sidebar: always visible as nested indented list */
+/* ── Sub-menus: industry best practice ──
+   Left border accent + modest indent (NOT large padding push).
+   Items stay inside the 320px panel comfortably. */
 .header-menu-sidebar .sub-menu {
     display: block !important;
     position: static !important;
@@ -132,128 +228,185 @@
     box-shadow: none !important;
     border: none !important;
     border-radius: 0 !important;
-    background: rgba(0,0,0,0.25) !important;
-    padding: 0 !important;
-    margin: 0 !important;
+    border-left: 3px solid #3b82f6 !important;
+    background: rgba(0,0,0,0.20) !important;
+    padding: 4px 0 !important;
+    margin: 0 0 0 20px !important;
     pointer-events: auto !important;
     max-height: none !important;
+    overflow: visible !important;
 }
 .header-menu-sidebar .sub-menu li a {
     display: block !important;
-    padding: 10px 20px 10px 32px !important;
+    padding: 9px 16px !important;   /* compact, no excess left push */
     color: #94a3b8 !important;
-    font-size: 14px !important;
-    border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+    font-size: 13.5px !important;
+    border-bottom: 1px solid rgba(255,255,255,0.04) !important;
     text-decoration: none !important;
     white-space: normal !important;
+    transition: color .12s, background .12s !important;
 }
 .header-menu-sidebar .sub-menu li a:hover {
     color: #60a5fa !important;
-    background: rgba(255,255,255,0.05) !important;
+    background: rgba(96,165,250,0.08) !important;
 }
 
-/* Section headers in sub-menu (e.g., "— Engineering & Data —") */
-.header-menu-sidebar .sub-menu .menu-header > a,
-.header-menu-sidebar .sub-menu li.menu-header > a {
+/* Section dividers (e.g. "— Engineering & Data —") */
+.header-menu-sidebar .sub-menu li.menu-header > a,
+.header-menu-sidebar .sub-menu .menu-header > a {
     color: #475569 !important;
-    font-size: 11px !important;
+    font-size: 10px !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.10em !important;
     pointer-events: none !important;
-    padding-top: 12px !important;
+    padding: 12px 16px 4px !important;
+    cursor: default !important;
+}
+
+/* Sidebar overlay (dim background) */
+.header-menu-sidebar-overlay {
+    background: rgba(0,0,0,0.55) !important;
+}
+
+/* Dark mode sidebar: slightly different tones to stay visible */
+[data-theme="dark"] .header-menu-sidebar,
+[data-theme="dark"] .header-menu-sidebar-bg {
+    background: #0f172a !important;
+    --bgcolor: #0f172a !important;
+}
+[data-theme="dark"] .header-menu-sidebar .sub-menu {
+    background: rgba(0,0,0,0.35) !important;
+    border-left-color: #2563eb !important;
 }
 
 /* ============================================================
-   FOOTER - IMPROVED VISIBILITY (desktop + mobile)
+   §4  FOOTER — Industry-standard dark footer
+   Light mode: deep navy (#0f172a) contrasting the white page.
+   Dark mode: near-black (#020617) distinguishes footer from
+   the dark page body (#0f172a). Both pass WCAG AA at 4.5:1.
    ============================================================ */
 
-/* Neve's [data-row-id]{background:var(--bgcolor)} applies white on footer rows.
-   Override --bgcolor variable AND set explicit backgrounds to defeat it. */
+/* Override Neve's [data-row-id]{background:var(--bgcolor)} white rows */
 .site-footer,
 .site-footer .footer--row,
 .site-footer [data-row-id],
 .site-footer .footer--row-inner,
 .site-footer [class*="row-inner"],
 .site-footer .footer-top,
-.site-footer .footer-main,
-.site-footer .footer-bottom {
-    background: #1e293b !important;
-    --bgcolor: #1e293b !important;
-    --color: #cbd5e1 !important;
+.site-footer .footer-main {
+    background: var(--tj-footer-bg, #0f172a) !important;
+    --bgcolor:  var(--tj-footer-bg, #0f172a) !important;
+    --color:    var(--tj-footer-text, #cbd5e1) !important;
 }
 .site-footer {
-    color: #cbd5e1 !important;
-    padding: 48px 0 24px !important;
-    margin-top: 48px !important;
+    color:       var(--tj-footer-text, #cbd5e1) !important;
+    padding:     56px 0 32px !important;
+    margin-top:  48px !important;
 }
 .site-footer a {
-    color: #94a3b8 !important;
+    color:           var(--tj-footer-link, #94a3b8) !important;
     text-decoration: none !important;
-    transition: color .15s !important;
+    transition:      color .15s !important;
 }
-.site-footer a:hover { color: #e2e8f0 !important; }
+.site-footer a:hover {
+    color: var(--tj-footer-link-h, #f1f5f9) !important;
+}
+
+/* Column headings */
 .site-footer .widget-title,
 .site-footer p.widget-title {
-    color: #f1f5f9 !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: .1em !important;
-    margin-bottom: 16px !important;
-    padding-bottom: 10px !important;
-    border-bottom: 2px solid #3b82f6 !important;
+    color:           var(--tj-footer-title, #f8fafc) !important;
+    font-size:       11px !important;
+    font-weight:     700 !important;
+    text-transform:  uppercase !important;
+    letter-spacing:  .12em !important;
+    margin-bottom:   14px !important;
+    padding-bottom:  10px !important;
+    border-bottom:   2px solid #3b82f6 !important;
 }
+
+/* Footer nav menu lists */
 .site-footer .menu {
     list-style: none !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    margin:     0 !important;
+    padding:    0 !important;
 }
-.site-footer .menu li { margin-bottom: 10px !important; }
+.site-footer .menu li {
+    margin-bottom: 8px !important;
+}
 .site-footer .menu li a {
-    color: #cbd5e1 !important;
-    font-size: 14px !important;
+    color:       var(--tj-footer-link, #94a3b8) !important;
+    font-size:   14px !important;
     line-height: 1.5 !important;
+    display:     inline-flex !important;
+    align-items: center !important;
+    gap:         4px !important;
 }
-.site-footer .menu li a:hover { color: #fff !important; }
+.site-footer .menu li a:hover {
+    color: var(--tj-footer-link-h, #f1f5f9) !important;
+}
+
+/* Body text in footer widgets */
 .site-footer p {
-    color: #94a3b8 !important;
-    font-size: 14px !important;
+    color:       var(--tj-footer-text, #cbd5e1) !important;
+    font-size:   14px !important;
     line-height: 1.7 !important;
 }
-.site-footer strong { color: #e2e8f0 !important; }
+.site-footer strong {
+    color: var(--tj-footer-title, #f8fafc) !important;
+}
 
-/* Mobile footer — full width columns, larger tap targets */
+/* Footer bottom bar — slightly deeper shade */
+.site-footer .footer--row[data-row-id="bottom"],
+.site-footer .footer-bottom {
+    background:   var(--tj-footer-bg-deep, #070d19) !important;
+    --bgcolor:    var(--tj-footer-bg-deep, #070d19) !important;
+    border-top:   1px solid var(--tj-footer-border, #1e293b) !important;
+    padding-top:  20px !important;
+    margin-top:   0 !important;
+}
+.site-footer .footer--row[data-row-id="bottom"] a {
+    color: #4b6075 !important;
+}
+.site-footer .footer--row[data-row-id="bottom"] a:hover {
+    color: #94a3b8 !important;
+}
+
+/* ── Mobile footer ── */
 @media (max-width: 767px) {
-    .site-footer,
+    .site-footer {
+        padding:    40px 0 24px !important;
+        margin-top: 32px !important;
+    }
     .site-footer .footer--row,
     .site-footer [data-row-id],
     .site-footer .footer--row-inner {
-        padding-left: 16px !important;
+        padding-left:  16px !important;
         padding-right: 16px !important;
     }
-    .site-footer { margin-top: 32px !important; }
-    .site-footer .menu li a {
-        color: #e2e8f0 !important;
-        font-size: 15px !important;
-        display: block !important;
-        padding: 6px 0 !important;
-    }
-    .site-footer p { color: #cbd5e1 !important; font-size: 14px !important; }
+    /* Stacked columns on mobile */
     .site-footer .hfg-slot,
     .site-footer .builder-item {
-        width: 100% !important;
-        margin-bottom: 24px !important;
+        width:         100% !important;
+        margin-bottom: 28px !important;
+    }
+    /* Larger tap targets for footer links on mobile */
+    .site-footer .menu li {
+        margin-bottom: 0 !important;
+    }
+    .site-footer .menu li a {
+        color:     var(--tj-footer-link-h, #e2e8f0) !important; /* brighter on mobile */
+        font-size: 15px !important;
+        display:   block !important;
+        padding:   8px 0 !important;
+        border-bottom: 1px solid rgba(255,255,255,0.06) !important;
+    }
+    .site-footer .menu li:last-child a {
+        border-bottom: none !important;
+    }
+    .site-footer p {
+        color:     #a8b8cc !important;
+        font-size: 14px !important;
     }
 }
-
-/* Footer bottom bar */
-.footer--row[data-row-id="bottom"] {
-    border-top: 1px solid #334155 !important;
-    padding-top: 20px !important;
-    margin-top: 24px !important;
-    background: #111827 !important;
-    --bgcolor: #111827 !important;
-}
-.footer--row[data-row-id="bottom"] a { color: #64748b !important; }
-.footer--row[data-row-id="bottom"] a:hover { color: #94a3b8 !important; }
