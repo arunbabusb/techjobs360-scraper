@@ -42,19 +42,29 @@
     color: #e2e8f0 !important;
 }
 
-/* Dark mode: Neve header rows — use card bg, not site-bg */
+/* Dark mode: Neve header rows — including sticky variant */
 [data-theme="dark"] .hfg_header .header--row,
-[data-theme="dark"] #page-header-grid .header--row {
+[data-theme="dark"] #page-header-grid .header--row,
+[data-theme="dark"] .hfg_header.is-stuck .header--row,
+[data-theme="dark"] .hfg_header .header--row.is-sticky,
+[data-theme="dark"] #page-header-grid {
     background: #1e293b !important;
-    --bgcolor: #1e293b !important;
-    --color:   #e2e8f0 !important;
+    --bgcolor:  #1e293b !important;
+    --color:    #e2e8f0 !important;
+    border-bottom: 1px solid #334155 !important;
 }
 [data-theme="dark"] .hfg_header .header--row a,
-[data-theme="dark"] .header--row .nav-ul a {
+[data-theme="dark"] .header--row .nav-ul a,
+[data-theme="dark"] .hfg_header .site-logo a {
     color: #e2e8f0 !important;
 }
 [data-theme="dark"] .hfg_header .header--row a:hover {
     color: #60a5fa !important;
+}
+/* Dark mode hamburger icon bars */
+[data-theme="dark"] .hfg_header .icon-bar,
+[data-theme="dark"] .hfg_header .navbar-toggle .icon-bar {
+    background: #e2e8f0 !important;
 }
 
 /* Dark mode: desktop dropdown menus */
@@ -76,6 +86,12 @@
 [data-theme="dark"] article {
     background: transparent !important;
     color: #e2e8f0 !important;
+}
+
+/* Light mode: sticky header gets a shadow to separate from content */
+.hfg_header.is-stuck .header--row,
+.hfg_header .header--row.is-sticky {
+    box-shadow: 0 2px 12px rgba(0,0,0,.08) !important;
 }
 
 /* ============================================================
@@ -282,6 +298,10 @@
 
 /* ============================================================
    §4  FOOTER — Industry-standard dark footer
+   Widget white cards: snippet #178 applies
+     .widget { background:#f9f9f9!important; border-radius:8px }
+   to ALL widgets. We strip that back to transparent inside footer
+   so the dark footer background shows through directly.
    Light mode: deep navy (#0f172a) contrasting the white page.
    Dark mode: near-black (#020617) distinguishes footer from
    the dark page body (#0f172a). Both pass WCAG AA at 4.5:1.
@@ -298,6 +318,27 @@
     background: var(--tj-footer-bg, #0f172a) !important;
     --bgcolor:  var(--tj-footer-bg, #0f172a) !important;
     --color:    var(--tj-footer-text, #cbd5e1) !important;
+}
+
+/* Strip the white card style from ALL widget containers inside footer.
+   Snippet #178 applies background:#f9f9f9 + border-radius:8px to .widget —
+   this defeats it so the dark footer background is visible. */
+.site-footer .widget,
+.site-footer .widget-area,
+.site-footer .item--inner,
+.site-footer .nv-is-boxed,
+.site-footer .builder-item,
+.site-footer .widget_block,
+.site-footer .widget_nav_menu,
+.site-footer .widget_text,
+.site-footer .widget_media_image {
+    background:    transparent !important;
+    --bgcolor:     transparent !important;
+    border-radius: 0 !important;
+    box-shadow:    none !important;
+    border:        none !important;
+    padding:       0 !important;
+    margin-bottom: 28px !important;
 }
 .site-footer {
     color:       var(--tj-footer-text, #cbd5e1) !important;
