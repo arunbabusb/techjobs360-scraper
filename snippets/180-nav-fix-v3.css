@@ -167,8 +167,22 @@
 /* ============================================================
    FOOTER - IMPROVED VISIBILITY (desktop + mobile)
    ============================================================ */
-.site-footer {
+
+/* Neve's [data-row-id]{background:var(--bgcolor)} applies white on footer rows.
+   Override --bgcolor variable AND set explicit backgrounds to defeat it. */
+.site-footer,
+.site-footer .footer--row,
+.site-footer [data-row-id],
+.site-footer .footer--row-inner,
+.site-footer [class*="row-inner"],
+.site-footer .footer-top,
+.site-footer .footer-main,
+.site-footer .footer-bottom {
     background: #1e293b !important;
+    --bgcolor: #1e293b !important;
+    --color: #cbd5e1 !important;
+}
+.site-footer {
     color: #cbd5e1 !important;
     padding: 48px 0 24px !important;
     margin-top: 48px !important;
@@ -211,10 +225,14 @@
 
 /* Mobile footer — full width columns, larger tap targets */
 @media (max-width: 767px) {
-    .site-footer {
-        padding: 32px 16px 20px !important;
-        margin-top: 32px !important;
+    .site-footer,
+    .site-footer .footer--row,
+    .site-footer [data-row-id],
+    .site-footer .footer--row-inner {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
     }
+    .site-footer { margin-top: 32px !important; }
     .site-footer .menu li a {
         color: #e2e8f0 !important;
         font-size: 15px !important;
@@ -230,13 +248,12 @@
 }
 
 /* Footer bottom bar */
-.footer-bottom,
 .footer--row[data-row-id="bottom"] {
     border-top: 1px solid #334155 !important;
     padding-top: 20px !important;
     margin-top: 24px !important;
+    background: #111827 !important;
+    --bgcolor: #111827 !important;
 }
-.footer-bottom a,
 .footer--row[data-row-id="bottom"] a { color: #64748b !important; }
-.footer-bottom a:hover,
 .footer--row[data-row-id="bottom"] a:hover { color: #94a3b8 !important; }
