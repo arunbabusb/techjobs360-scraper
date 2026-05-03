@@ -53,6 +53,6 @@ add_action('wp_enqueue_scripts', function() {
         'tj360-fixes',
         content_url('mu-plugins/tj360-styles.css'),
         [],
-        '1.1'
+        '1.2'
     );
 });
