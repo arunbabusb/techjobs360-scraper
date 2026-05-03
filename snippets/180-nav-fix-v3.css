@@ -96,50 +96,54 @@
    Dark mode: card switches to dark panel so text is readable.
    ============================================================ */
 
-/* Light mode — strong, readable title */
-.tj-jcard__title {
+/* Light mode — strong, readable title.
+   Use html prefix for (1,1,0) specificity — beats Neve's
+   'a{color:var(--nv-primary-accent)}' which is only (0,0,1). */
+html .tj-jcard__title {
     color: #0f172a !important;
     font-weight: 700 !important;
 }
-.tj-jcard__company {
+html .tj-jcard__company {
     color: #475569 !important;
 }
-.tj-jcard__apply {
+html .tj-jcard__apply {
     color: #0a66c2 !important;
 }
 
-/* Dark mode — dark card, light text */
-[data-theme="dark"] .tj-jcard {
-    background:   var(--tj-bg-card, #1e293b) !important;
-    border-color: var(--tj-border, #334155) !important;
-    color:        var(--tj-text, #f1f5f9) !important;
+/* Dark mode — full card adaptation.
+   html[data-theme="dark"] gives specificity (1,1,0)+(1,0,0) = beats everything.
+   Set immediately on <html> by snippet #191 before first paint (no FOUC). */
+html[data-theme="dark"] .tj-jcard {
+    background:   #1e293b !important;
+    border-color: #334155 !important;
+    color:        #f1f5f9 !important;
 }
-[data-theme="dark"] .tj-jcard__title {
-    color: var(--tj-text, #f1f5f9) !important;
+html[data-theme="dark"] .tj-jcard__title {
+    color: #f1f5f9 !important;
 }
-[data-theme="dark"] .tj-jcard__company {
-    color: var(--tj-text-secondary, #94a3b8) !important;
+html[data-theme="dark"] .tj-jcard__company {
+    color: #94a3b8 !important;
 }
-[data-theme="dark"] .tj-jcard__time {
-    color: var(--tj-text-muted, #64748b) !important;
+html[data-theme="dark"] .tj-jcard__time {
+    color: #64748b !important;
 }
-[data-theme="dark"] .tj-jcard__apply {
+html[data-theme="dark"] .tj-jcard__apply {
     color: #60a5fa !important;
 }
-[data-theme="dark"] .tj-jcard__tag {
+html[data-theme="dark"] .tj-jcard__tag {
     background: #1e3a5f !important;
     color:      #93c5fd !important;
 }
-[data-theme="dark"] .tj-jcard__tag--remote {
+html[data-theme="dark"] .tj-jcard__tag--remote {
     background: #064e3b !important;
     color:      #6ee7b7 !important;
 }
-[data-theme="dark"] .tj-jcard__logo {
+html[data-theme="dark"] .tj-jcard__logo {
     background:   #334155 !important;
     border-color: #475569 !important;
 }
-[data-theme="dark"] .tj-jcard:hover {
-    background:   var(--tj-bg-card-hover, #334155) !important;
+html[data-theme="dark"] .tj-jcard:hover {
+    background:   #334155 !important;
     border-color: #60a5fa !important;
     box-shadow:   0 4px 16px rgba(96,165,250,.15) !important;
 }
