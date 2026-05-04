@@ -1,0 +1,431 @@
+/* =============================================================
+   TJ360 Design System v2 — Light + Dark Mode
+   Targets BOTH [data-theme="dark"] (our toggle) and 
+   [data-neve-theme="dark"] (Neve Pro toggle) for full compat.
+   ============================================================= */
+
+/* ── §1  CSS VARIABLES ─────────────────────────────────────── */
+:root {
+    --tj-footer-bg:       #0f172a;
+    --tj-footer-bg-deep:  #070d19;
+    --tj-footer-text:     #cbd5e1;
+    --tj-footer-link:     #94a3b8;
+    --tj-footer-link-h:   #f1f5f9;
+    --tj-footer-title:    #f8fafc;
+    --tj-footer-border:   #1e293b;
+
+    /* Light mode header */
+    --tj-header-bg:       #ffffff;
+    --tj-header-text:     #1f2937;
+    --tj-header-link:     #1f2937;
+    --tj-header-link-h:   #1a56db;
+    --tj-header-border:   #e5e7eb;
+
+    /* Submenu light mode */
+    --tj-sub-bg:          #ffffff;
+    --tj-sub-text:        #1f2937;
+    --tj-sub-hover:       #f3f4f6;
+    --tj-sub-border:      #e5e7eb;
+
+    /* Dark mode toggle button */
+    --tj-toggle-bg:       #f3f4f6;
+    --tj-toggle-border:   #d1d5db;
+    --tj-toggle-color:    #1f2937;
+}
+
+[data-theme="dark"],
+[data-neve-theme="dark"] {
+    --nv-site-bg:         #0f172a !important;
+    --nv-light-bg:        #1e293b !important;
+    --nv-dark-bg:         #020617 !important;
+    --nv-text-color:      #e2e8f0 !important;
+    --nv-text-dark-bg:    #f1f5f9 !important;
+
+    --tj-footer-bg:       #020617;
+    --tj-footer-bg-deep:  #000308;
+    --tj-footer-text:     #94a3b8;
+    --tj-footer-link:     #64748b;
+    --tj-footer-link-h:   #cbd5e1;
+    --tj-footer-title:    #e2e8f0;
+    --tj-footer-border:   #0f172a;
+
+    --tj-header-bg:       #1e293b;
+    --tj-header-text:     #e2e8f0;
+    --tj-header-link:     #e2e8f0;
+    --tj-header-link-h:   #60a5fa;
+    --tj-header-border:   #334155;
+
+    --tj-sub-bg:          #1e293b;
+    --tj-sub-text:        #cbd5e1;
+    --tj-sub-hover:       #334155;
+    --tj-sub-border:      #334155;
+
+    --tj-toggle-bg:       #334155;
+    --tj-toggle-border:   #475569;
+    --tj-toggle-color:    #e2e8f0;
+}
+
+/* ── §2  LIGHT MODE — explicit base (prevent bleed-through) ── */
+body {
+    background: var(--nv-site-bg, #ffffff);
+    color: var(--nv-text-color, #1f2937);
+}
+
+/* ── §3  DARK MODE — body & page ────────────────────────────── */
+[data-theme="dark"] body,
+[data-neve-theme="dark"] body {
+    background: #0f172a !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── §4  HEADER ─────────────────────────────────────────────── */
+
+/* Light mode header */
+.hfg_header .header--row {
+    background: var(--tj-header-bg, #ffffff) !important;
+    border-bottom: 1px solid var(--tj-header-border, #e5e7eb) !important;
+}
+
+/* Dark mode header */
+[data-theme="dark"] .hfg_header .header--row,
+[data-neve-theme="dark"] .hfg_header .header--row,
+[data-theme="dark"] .hfg_header.is-stuck .header--row,
+[data-neve-theme="dark"] .hfg_header.is-stuck .header--row,
+[data-theme="dark"] .hfg_header .header--row.is-sticky,
+[data-neve-theme="dark"] .hfg_header .header--row.is-sticky {
+    background: #1e293b !important;
+    --bgcolor: #1e293b !important;
+    border-bottom: 1px solid #334155 !important;
+}
+
+/* Nav links — light mode */
+.hfg_header .header--row .nav-ul a,
+.hfg_header .primary-menu-ul a {
+    color: #1f2937 !important;
+}
+.hfg_header .header--row .nav-ul a:hover,
+.hfg_header .primary-menu-ul a:hover {
+    color: #1a56db !important;
+}
+
+/* Nav links — dark mode */
+[data-theme="dark"] .hfg_header .header--row a,
+[data-neve-theme="dark"] .hfg_header .header--row a,
+[data-theme="dark"] .header--row .nav-ul a,
+[data-neve-theme="dark"] .header--row .nav-ul a {
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .header--row .nav-ul a:hover,
+[data-neve-theme="dark"] .header--row .nav-ul a:hover {
+    color: #60a5fa !important;
+}
+
+/* Hamburger icon bars */
+[data-theme="dark"] .hfg_header .icon-bar,
+[data-neve-theme="dark"] .hfg_header .icon-bar {
+    background: #e2e8f0 !important;
+}
+
+/* Search icon color */
+[data-theme="dark"] .hfg_header .nv-icon svg,
+[data-neve-theme="dark"] .hfg_header .nv-icon svg {
+    fill: #e2e8f0 !important;
+}
+[data-theme="dark"] .hfg_header .nv-search,
+[data-neve-theme="dark"] .hfg_header .nv-search {
+    color: #e2e8f0 !important;
+}
+
+/* ── §5  DESKTOP DROPDOWN SUBMENUS ──────────────────────────── */
+
+/* Light mode submenu */
+.nav-ul .sub-menu {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-top: 2px solid #1a56db !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12) !important;
+}
+.nav-ul .sub-menu li a {
+    color: #1f2937 !important;
+}
+.nav-ul .sub-menu li a:hover,
+.nav-ul .sub-menu li:hover > a {
+    color: #1a56db !important;
+    background: #f3f4f6 !important;
+}
+
+/* Dark mode submenu */
+[data-theme="dark"] .nav-ul .sub-menu,
+[data-neve-theme="dark"] .nav-ul .sub-menu,
+[data-theme="dark"] #nv-primary-navigation-main > li > .sub-menu,
+[data-neve-theme="dark"] #nv-primary-navigation-main > li > .sub-menu {
+    background: #1e293b !important;
+    border: 1px solid #334155 !important;
+    border-top: 2px solid #3b82f6 !important;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4) !important;
+}
+[data-theme="dark"] .nav-ul .sub-menu li a,
+[data-neve-theme="dark"] .nav-ul .sub-menu li a,
+[data-theme="dark"] #nv-primary-navigation-main .sub-menu li > a,
+[data-neve-theme="dark"] #nv-primary-navigation-main .sub-menu li > a {
+    color: #cbd5e1 !important;
+}
+[data-theme="dark"] .nav-ul .sub-menu li a:hover,
+[data-neve-theme="dark"] .nav-ul .sub-menu li a:hover,
+[data-theme="dark"] #nv-primary-navigation-main .sub-menu li > a:hover,
+[data-neve-theme="dark"] #nv-primary-navigation-main .sub-menu li > a:hover {
+    background: #334155 !important;
+    color: #60a5fa !important;
+}
+
+/* Submenu caret (arrow icon) */
+[data-theme="dark"] .caret svg,
+[data-neve-theme="dark"] .caret svg {
+    fill: #94a3b8 !important;
+    stroke: #94a3b8 !important;
+}
+
+/* ── §6  DARK MODE TOGGLE BUTTON ────────────────────────────── */
+#tj360-dm-toggle {
+    background: var(--tj-toggle-bg, #f3f4f6) !important;
+    border: 1.5px solid var(--tj-toggle-border, #d1d5db) !important;
+    border-radius: 20px !important;
+    color: var(--tj-toggle-color, #1f2937) !important;
+    cursor: pointer;
+    padding: 5px 12px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    transition: all 0.2s !important;
+    white-space: nowrap !important;
+}
+#tj360-dm-toggle:hover {
+    border-color: #1a56db !important;
+    color: #1a56db !important;
+}
+[data-theme="dark"] #tj360-dm-toggle:hover,
+[data-neve-theme="dark"] #tj360-dm-toggle:hover {
+    border-color: #60a5fa !important;
+    color: #60a5fa !important;
+}
+/* Show moon in light mode, sun in dark mode */
+#tj360-dm-toggle .tj360-sun { display: none; }
+#tj360-dm-toggle .tj360-moon { display: inline; }
+[data-theme="dark"] #tj360-dm-toggle .tj360-sun,
+[data-neve-theme="dark"] #tj360-dm-toggle .tj360-sun { display: inline; }
+[data-theme="dark"] #tj360-dm-toggle .tj360-moon,
+[data-neve-theme="dark"] #tj360-dm-toggle .tj360-moon { display: none; }
+
+/* Toggle button wrapper */
+.tj360-dm-wrap {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 6px !important;
+}
+
+/* ── §7  JOB CARDS ──────────────────────────────────────────── */
+html .tj-jcard__title { color: #0f172a !important; font-weight: 700 !important; }
+html .tj-jcard__company { color: #475569 !important; }
+html .tj-jcard__apply { color: #0a66c2 !important; }
+
+html[data-theme="dark"] .tj-jcard,
+html[data-neve-theme="dark"] .tj-jcard {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+}
+html[data-theme="dark"] .tj-jcard__title,
+html[data-neve-theme="dark"] .tj-jcard__title { color: #f1f5f9 !important; }
+html[data-theme="dark"] .tj-jcard__company,
+html[data-neve-theme="dark"] .tj-jcard__company { color: #94a3b8 !important; }
+html[data-theme="dark"] .tj-jcard__tag,
+html[data-neve-theme="dark"] .tj-jcard__tag {
+    background: #1e3a5f !important;
+    color: #93c5fd !important;
+}
+
+/* ── §8  DARK MODE — CONTENT AREAS ──────────────────────────── */
+[data-theme="dark"] .neve-main,
+[data-neve-theme="dark"] .neve-main,
+[data-theme="dark"] .entry-content,
+[data-neve-theme="dark"] .entry-content,
+[data-theme="dark"] article,
+[data-neve-theme="dark"] article {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+
+[data-theme="dark"] .nv-content-wrap,
+[data-neve-theme="dark"] .nv-content-wrap,
+[data-theme="dark"] .container,
+[data-neve-theme="dark"] .container {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] h1, [data-neve-theme="dark"] h1,
+[data-theme="dark"] h2, [data-neve-theme="dark"] h2,
+[data-theme="dark"] h3, [data-neve-theme="dark"] h3,
+[data-theme="dark"] h4, [data-neve-theme="dark"] h4 {
+    color: #f1f5f9 !important;
+}
+
+[data-theme="dark"] p, [data-neve-theme="dark"] p,
+[data-theme="dark"] li, [data-neve-theme="dark"] li,
+[data-theme="dark"] span, [data-neve-theme="dark"] span {
+    color: inherit;
+}
+
+/* Cards / boxes dark */
+[data-theme="dark"] .card,
+[data-neve-theme="dark"] .card,
+[data-theme="dark"] .nv-card,
+[data-neve-theme="dark"] .nv-card,
+[data-theme="dark"] .entry-summary,
+[data-neve-theme="dark"] .entry-summary {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── §9  FOOTER ─────────────────────────────────────────────── */
+.site-footer,
+.site-footer .footer--row,
+.site-footer [data-row-id],
+.site-footer .footer--row-inner {
+    background: var(--tj-footer-bg, #0f172a) !important;
+    --bgcolor: var(--tj-footer-bg, #0f172a) !important;
+}
+.site-footer .widget,
+.site-footer .widget-area,
+.site-footer .item--inner,
+.site-footer .nv-is-boxed,
+.site-footer .builder-item,
+.site-footer .widget_block {
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+.site-footer,
+.site-footer p,
+.site-footer li,
+.site-footer span {
+    color: var(--tj-footer-text, #cbd5e1) !important;
+}
+.site-footer a {
+    color: var(--tj-footer-link, #94a3b8) !important;
+    text-decoration: none !important;
+}
+.site-footer a:hover {
+    color: var(--tj-footer-link-h, #f1f5f9) !important;
+    text-decoration: underline !important;
+}
+.site-footer .widget-title {
+    color: var(--tj-footer-title, #f8fafc) !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    border-bottom: 2px solid #3b82f6 !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 12px !important;
+}
+.site-footer .footer--row[data-row-id="bottom"] {
+    background: var(--tj-footer-bg-deep, #070d19) !important;
+    border-top: 1px solid var(--tj-footer-border, #1e293b) !important;
+}
+
+/* ── §10  MOBILE SIDEBAR MENU ───────────────────────────────── */
+.header-menu-sidebar,
+.header-menu-sidebar-bg {
+    background: #1e293b !important;
+}
+.header-menu-sidebar {
+    width: 300px !important;
+    max-width: 88vw !important;
+    z-index: 99999 !important;
+}
+.header-menu-sidebar .nav-ul > li > a,
+.header-menu-sidebar .nav-ul > li > .wrap a {
+    color: #e2e8f0 !important;
+    font-size: 15px !important;
+    padding: 12px 20px !important;
+    border-bottom: 1px solid #334155 !important;
+}
+.header-menu-sidebar .nav-ul > li > a:hover {
+    color: #60a5fa !important;
+    background: #334155 !important;
+}
+.header-menu-sidebar .sub-menu {
+    border-left: 3px solid #3b82f6 !important;
+    margin: 0 0 0 20px !important;
+    padding: 4px 0 !important;
+    background: rgba(0,0,0,0.20) !important;
+}
+.header-menu-sidebar .sub-menu li a {
+    padding: 9px 16px !important;
+    color: #94a3b8 !important;
+    font-size: 13.5px !important;
+}
+.header-menu-sidebar .sub-menu li a:hover {
+    color: #93c5fd !important;
+}
+
+/* ── §11  DARK MODE — WIDGETS & MISC ────────────────────────── */
+[data-theme="dark"] .widget,
+[data-neve-theme="dark"] .widget {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .widget-title,
+[data-neve-theme="dark"] .widget-title {
+    color: #f1f5f9 !important;
+}
+[data-theme="dark"] input,
+[data-neve-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-neve-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-neve-theme="dark"] select {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .nv-sidebar-wrap,
+[data-neve-theme="dark"] .nv-sidebar-wrap {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+
+/* ── §12  BLOG / ARCHIVE CARDS ──────────────────────────────── */
+[data-theme="dark"] .posts-wrapper article,
+[data-neve-theme="dark"] .posts-wrapper article,
+[data-theme="dark"] .nv-post-thumbnail-wrap + .content,
+[data-neve-theme="dark"] .nv-post-thumbnail-wrap + .content {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .posts-wrapper .entry-title a,
+[data-neve-theme="dark"] .posts-wrapper .entry-title a {
+    color: #93c5fd !important;
+}
+[data-theme="dark"] .posts-wrapper p,
+[data-neve-theme="dark"] .posts-wrapper p {
+    color: #a8b8cc !important;
+    font-size: 14px !important;
+}
+
+/* ── §13  SCROLL & BODY LOCK FIX ────────────────────────────── */
+body.is-menu-sidebar {
+    overflow: hidden !important;
+}
+
+/* ── §14  MOBILE RESPONSIVE ─────────────────────────────────── */
+@media (max-width: 960px) {
+    #tj360-dm-toggle {
+        padding: 5px 8px !important;
+        font-size: 12px !important;
+    }
+    .tj360-dm-label { display: none !important; }
+}
