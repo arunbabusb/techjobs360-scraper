@@ -429,3 +429,170 @@ body.is-menu-sidebar {
     }
     .tj360-dm-label { display: none !important; }
 }
+
+/* ── §15  MOBILE AD FIXES (restore ad revenue) ──────────────── */
+/* Override the max-height:100px restriction on mobile ads */
+@media (max-width: 768px) {
+    ins.adsbygoogle,
+    .adsbygoogle,
+    .ad-container ins,
+    .code-block ins {
+        max-height: none !important;
+        overflow: visible !important;
+        height: auto !important;
+    }
+    /* Allow responsive banner ads full height */
+    ins.adsbygoogle[data-ad-format="auto"],
+    ins.adsbygoogle[data-full-width-responsive="true"] {
+        display: block !important;
+        max-height: none !important;
+    }
+}
+/* Allow multiple ads in job listings */
+.tj-jobs-list .adsbygoogle:nth-child(n+2) {
+    display: block !important;
+}
+
+/* ── §16  MOBILE WIDGET DARK MODE FIX ───────────────────────── */
+@media screen and (max-width: 768px) {
+    [data-theme="dark"] .widget,
+    [data-neve-theme="dark"] .widget {
+        background: #1e293b !important;
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .widget-title,
+    [data-neve-theme="dark"] .widget-title {
+        color: #f1f5f9 !important;
+    }
+    [data-theme="dark"] #secondary,
+    [data-neve-theme="dark"] #secondary,
+    [data-theme="dark"] .sidebar,
+    [data-neve-theme="dark"] .sidebar,
+    [data-theme="dark"] .widget-area,
+    [data-neve-theme="dark"] .widget-area {
+        background: transparent !important;
+    }
+}
+
+/* ── §17  MOBILE DARK MODE TOGGLE BUTTON ────────────────────── */
+@media (max-width: 960px) {
+    .tj360-dm-wrap {
+        padding: 0 4px !important;
+    }
+    #tj360-dm-toggle {
+        padding: 6px 8px !important;
+        font-size: 12px !important;
+        border-radius: 50% !important;
+        min-width: 34px !important;
+        min-height: 34px !important;
+        justify-content: center !important;
+    }
+    .tj360-dm-label {
+        display: none !important;
+    }
+}
+
+/* ── §18  MOBILE HERO SECTION ───────────────────────────────── */
+@media (max-width: 768px) {
+    .tj-hero {
+        min-height: 360px !important;
+    }
+    .tj-hero__title {
+        font-size: clamp(1.6rem, 7vw, 2.2rem) !important;
+    }
+    .tj-hero__subtitle {
+        font-size: 0.95rem !important;
+    }
+    /* Stats bar wraps nicely */
+    .tj-stat-item {
+        padding: 8px 16px !important;
+    }
+}
+
+/* ── §19  MOBILE JOB LISTINGS ───────────────────────────────── */
+@media (max-width: 768px) {
+    /* Job cards full width on mobile */
+    .tj-jcard {
+        width: 100% !important;
+        margin: 0 0 12px !important;
+    }
+    /* Apply button full width on mobile */
+    .tj-jcard__apply,
+    .application_button,
+    a.button.job-apply-button {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 12px !important;
+    }
+}
+
+/* ── §20  MOBILE STATS BAR DARK MODE ────────────────────────── */
+[data-theme="dark"] .tj-stats-bar,
+[data-neve-theme="dark"] .tj-stats-bar {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tj-stat-number,
+[data-neve-theme="dark"] .tj-stat-number {
+    color: #60a5fa !important;
+}
+[data-theme="dark"] .tj-stat-label,
+[data-neve-theme="dark"] .tj-stat-label {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] .tj-stat-item,
+[data-neve-theme="dark"] .tj-stat-item {
+    border-color: #334155 !important;
+}
+
+/* ── §21  DARK MODE CATEGORY CARDS ──────────────────────────── */
+[data-theme="dark"] .tj-cat-card,
+[data-neve-theme="dark"] .tj-cat-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .tj-cat-card:hover,
+[data-neve-theme="dark"] .tj-cat-card:hover {
+    background: #334155 !important;
+    border-color: #3b82f6 !important;
+}
+[data-theme="dark"] .tj-cat-name,
+[data-neve-theme="dark"] .tj-cat-name {
+    color: #f1f5f9 !important;
+}
+[data-theme="dark"] .tj-cat-count,
+[data-neve-theme="dark"] .tj-cat-count {
+    color: #94a3b8 !important;
+}
+
+/* ── §22  DARK MODE SECTION TITLES ──────────────────────────── */
+[data-theme="dark"] .tj-section-title,
+[data-neve-theme="dark"] .tj-section-title {
+    color: #f1f5f9 !important;
+}
+[data-theme="dark"] .tj-section-sub,
+[data-neve-theme="dark"] .tj-section-sub {
+    color: #94a3b8 !important;
+}
+[data-theme="dark"] .tj-section,
+[data-neve-theme="dark"] .tj-section {
+    background: #0f172a !important;
+}
+
+/* ── §23  DARK MODE SEARCH BOX ──────────────────────────────── */
+[data-theme="dark"] .tj-search-box,
+[data-neve-theme="dark"] .tj-search-box {
+    background: rgba(30,41,59,0.9) !important;
+    border-color: #334155 !important;
+}
+[data-theme="dark"] .tj-search-box input,
+[data-neve-theme="dark"] .tj-search-box input {
+    background: transparent !important;
+    color: #e2e8f0 !important;
+}
+[data-theme="dark"] .tj-search-box input::placeholder,
+[data-neve-theme="dark"] .tj-search-box input::placeholder {
+    color: #64748b !important;
+}
