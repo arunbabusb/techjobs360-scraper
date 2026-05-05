@@ -979,6 +979,258 @@ footer .widget ul li {
 }
 
 /* ============================================================================
+   17B. NEVE HEADER — CRITICAL CLICK / OVERLAY / SLIDE-PANEL FIXES
+   ────────────────────────────────────────────────────────────────────────────
+   These fix the actual live-site issues found on techjobs360.com:
+     • Slide-from-left menu sidebar leaving a sliver/line on screen edge
+     • Invisible overlay covering header, blocking clicks
+     • Duplicate desktop/mobile headers stacking on top of each other
+     • Header glued to top of browser with no breathing room
+   ============================================================================ */
+
+/* ── 1. HIDE the slide-out menu sidebar overlay completely when closed ── */
+/* The .header-menu-sidebar-overlay is a fullscreen layer that intercepts clicks
+   even when its panel is closed. Force-hide unless body has .is-menu-sidebar */
+.header-menu-sidebar-overlay,
+.hfg-ov.hfg-pe {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+body.is-menu-sidebar .header-menu-sidebar-overlay {
+  display: block !important;
+  pointer-events: auto !important;
+}
+
+/* ── 2. Hide the slide-left/right panel container when not active ── */
+.header-menu-sidebar.menu-sidebar-panel,
+.header-menu-sidebar.slide_left,
+.header-menu-sidebar.slide_right {
+  visibility: hidden !important;
+  transform: translateX(-100%) !important;
+  pointer-events: none !important;
+  transition: transform 0.3s ease, visibility 0s linear 0.3s !important;
+}
+
+.header-menu-sidebar.slide_right {
+  transform: translateX(100%) !important;
+}
+
+body.is-menu-sidebar .header-menu-sidebar {
+  visibility: visible !important;
+  transform: translateX(0) !important;
+  pointer-events: auto !important;
+  transition: transform 0.3s ease, visibility 0s !important;
+}
+
+/* ── 3. Header itself — ensure clickable, not hidden behind overlay ── */
+header.header,
+header.hfg_header,
+.hfg_header.site-header {
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+  background: var(--tj-navy) !important;
+}
+
+/* All header inner elements must remain clickable */
+.hfg_header *,
+header.header * {
+  pointer-events: auto;
+}
+
+/* ── 4. Remove duplicate desktop/mobile header rendering ── */
+/* Neve outputs TWO header rows: hide-on-mobile + hide-on-desktop.
+   Make sure the right one shows for each viewport */
+@media (min-width: 961px) {
+  .header--row.hide-on-desktop {
+    display: none !important;
+  }
+  .header--row.hide-on-mobile.hide-on-tablet {
+    display: flex !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .header--row.hide-on-mobile,
+  .header--row.hide-on-tablet {
+    display: none !important;
+  }
+  .header--row.hide-on-desktop {
+    display: flex !important;
+  }
+}
+
+/* ── 5. Prevent the body from sliding when sidebar opens (Neve pushes content) ── */
+body.is-menu-sidebar,
+body.menu_sidebar_slide_left.is-menu-sidebar,
+body.menu_sidebar_slide_right.is-menu-sidebar {
+  transform: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── 6. Fix the close button on slide panel — must always be tappable ── */
+.close-sidebar-panel,
+.navbar-toggle-wrapper .close-sidebar-panel {
+  position: absolute !important;
+  top: var(--tj-s4) !important;
+  right: var(--tj-s4) !important;
+  z-index: 10 !important;
+  background: rgba(255,255,255,0.1) !important;
+  color: var(--tj-white) !important;
+  border: 1px solid rgba(255,255,255,0.25) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50% !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ── 7. The slide panel itself — proper styling ── */
+.header-menu-sidebar-inner {
+  background: var(--tj-navy) !important;
+  color: var(--tj-white) !important;
+  padding: var(--tj-s8) var(--tj-s4) var(--tj-s4) !important;
+  width: min(320px, 85vw) !important;
+  height: 100vh !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  overflow-y: auto !important;
+  z-index: 99999 !important;
+  box-shadow: 4px 0 24px rgba(0,0,0,0.4) !important;
+}
+
+.header-menu-sidebar-bg {
+  background: var(--tj-navy) !important;
+}
+
+/* ── 8. tj-search-box / tj-filter-sidebar — these are job-board search widgets ── */
+/* Constrain them to their proper place (sidebar on desktop, inline on mobile),
+   prevent them from leaking to the screen edge */
+.tj-filter-sidebar {
+  position: relative !important;   /* not fixed/absolute on edge */
+  width: 100% !important;
+  max-width: 280px !important;
+  background: var(--tj-bg-card) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  padding: var(--tj-s5) !important;
+  margin-bottom: var(--tj-s5) !important;
+}
+
+@media (max-width: 768px) {
+  .tj-filter-sidebar {
+    max-width: 100% !important;
+    margin-bottom: var(--tj-s4) !important;
+  }
+}
+
+.tj-search-box {
+  display: flex !important;
+  align-items: center !important;
+  gap: var(--tj-s2) !important;
+  width: 100% !important;
+  background: var(--tj-bg-card) !important;
+  border: 1.5px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-md) !important;
+  padding: 0 var(--tj-s3) !important;
+}
+
+.tj-search-divider {
+  width: 1px !important;
+  height: 24px !important;
+  background: var(--tj-border) !important;
+  flex-shrink: 0 !important;
+}
+
+.tj-search-btn {
+  background: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  border: none !important;
+  border-radius: var(--tj-r-sm) !important;
+  padding: var(--tj-s2) var(--tj-s4) !important;
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+.tj-search-btn:hover {
+  background: var(--tj-blue-dark) !important;
+}
+
+/* ── 9. Sticky header offset for anchor links ── */
+html {
+  scroll-padding-top: var(--tj-header-h) !important;
+}
+
+@media (max-width: 768px) {
+  html {
+    scroll-padding-top: var(--tj-header-h-mob) !important;
+  }
+}
+
+/* ── 10. Ensure NOTHING covers the header invisibly ── */
+/* Common WordPress quirk: themes/plugins add full-viewport divs with
+   pointer-events:auto that block header clicks */
+body > div[style*="position: fixed"][style*="top: 0"]:not(.header-menu-sidebar):not(.hfg_header):not(#wpadminbar):not(.tj360-dm-wrap),
+body > div[style*="position:fixed"][style*="top:0"]:not(.header-menu-sidebar):not(.hfg_header):not(#wpadminbar) {
+  pointer-events: none !important;
+}
+
+/* But child links/buttons inside those should still work */
+body > div[style*="position: fixed"] a,
+body > div[style*="position: fixed"] button {
+  pointer-events: auto !important;
+}
+
+/* ── 11. Dark mode toggle — keep it inside the header, not floating ── */
+.tj360-dm-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-right: var(--tj-s3) !important;
+}
+
+#tj360-dm-toggle {
+  background: rgba(255,255,255,0.1) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  color: var(--tj-white) !important;
+  padding: var(--tj-s2) var(--tj-s3) !important;
+  border-radius: var(--tj-r-md) !important;
+  font-size: var(--tj-text-xs) !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: var(--tj-s1) !important;
+  min-height: 36px !important;
+}
+
+#tj360-dm-toggle:hover {
+  background: rgba(255,255,255,0.18) !important;
+}
+
+#tj360-dm-toggle .tj360-sun { display: none; }
+[data-theme="dark"] #tj360-dm-toggle .tj360-sun { display: inline-block; }
+[data-theme="dark"] #tj360-dm-toggle .tj360-moon { display: none; }
+
+/* ── 12. WP Admin Bar — don't let it push our sticky header off-screen ── */
+@media screen and (max-width: 782px) {
+  body.admin-bar header.hfg_header {
+    top: 46px !important;
+  }
+}
+
+@media screen and (min-width: 783px) {
+  body.admin-bar header.hfg_header {
+    top: 32px !important;
+  }
+}
+
+/* ============================================================================
    18. PRINT
    ============================================================================ */
 
