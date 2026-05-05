@@ -275,7 +275,11 @@ function tj_add_job_schema() {
     }
 
     if ( $closing_date ) {
-        $schema['validThrough'] = esc_html( $closing_date );
+        // Convert to ISO 8601 — Google requires this format for rich results
+        $timestamp = strtotime( $closing_date );
+        if ( $timestamp ) {
+            $schema['validThrough'] = date( 'c', $timestamp );
+        }
     }
 
     if ( $apply_url ) {
@@ -284,15 +288,19 @@ function tj_add_job_schema() {
     }
 
     if ( $salary ) {
-        $schema['baseSalary'] = array(
-            '@type'    => 'MonetaryAmount',
-            'currency' => 'INR',
-            'value'    => array(
-                '@type'    => 'QuantitativeValue',
-                'value'    => esc_html( $salary ),
-                'unitText' => 'YEAR',
-            ),
-        );
+        // schema.org requires value to be numeric — strip currency symbols, commas, text
+        $numeric_salary = preg_replace( '/[^0-9.]/', '', $salary );
+        if ( is_numeric( $numeric_salary ) && floatval( $numeric_salary ) > 0 ) {
+            $schema['baseSalary'] = array(
+                '@type'    => 'MonetaryAmount',
+                'currency' => 'INR',
+                'value'    => array(
+                    '@type'    => 'QuantitativeValue',
+                    'value'    => floatval( $numeric_salary ),
+                    'unitText' => 'YEAR',
+                ),
+            );
+        }
     }
 
     echo '<script type="application/ld+json">'
@@ -416,11 +424,18 @@ function tj_add_lazy_loading( $attr, $attachment, $size ) {
    10. REMOVE QUERY STRINGS FROM STATIC ASSETS (minor perf boost)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-add_filter( 'style_loader_src',  'tj_remove_query_strings', 10 );
-add_filter( 'script_loader_src', 'tj_remove_query_strings', 10 );
+// Only strip version query strings when not in debug mode and not in admin.
+// Keeping ?ver= intact ensures cache busting works after plugin/theme updates.
+if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
+    add_filter( 'style_loader_src',  'tj_remove_query_strings', 10 );
+    add_filter( 'script_loader_src', 'tj_remove_query_strings', 10 );
+}
 
 function tj_remove_query_strings( $src ) {
-    // Only strip query strings from local assets (not Google Fonts etc.)
+    if ( is_admin() ) {
+        return $src; // never strip in WP admin
+    }
+    // Only strip from local assets (not CDN/Google Fonts)
     if ( strpos( $src, home_url() ) !== false ) {
         $src = preg_replace( '/\?ver=[0-9a-z\.\-]+$/i', '', $src );
     }

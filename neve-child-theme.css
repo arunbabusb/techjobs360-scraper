@@ -1,0 +1,1015 @@
+/* ============================================================================
+   TECHJOBS360 — NEVE CHILD THEME STYLESHEET
+   style.css  (place this file as your child theme's style.css)
+
+   Theme Name:   TechJobs360 Child
+   Template:     neve
+   Version:      1.0.0
+   Description:  Child theme for TechJobs360. Fixes colors, fonts, contrast,
+                 readability, and UI/UX across all pages.
+
+   HOW TO DEPLOY:
+   1. In cPanel → File Manager go to:
+      /public_html/wp-content/themes/
+   2. Create a new folder:  techjobs360-child
+   3. Upload THIS file as:  style.css  (inside that folder)
+   4. Also create a functions.php (see bottom of this file for content)
+   5. WordPress Admin → Appearance → Themes → Activate "TechJobs360 Child"
+   ============================================================================ */
+
+/* ============================================================================
+   1. DESIGN TOKENS — single source of truth
+   ============================================================================ */
+:root {
+  /* ── Brand ── */
+  --tj-blue:          #1a56db;   /* primary blue — links, buttons */
+  --tj-blue-dark:     #1e40af;   /* hover state */
+  --tj-blue-light:    #dbeafe;   /* backgrounds, chips */
+  --tj-green:         #16a34a;   /* CTA, apply, active */
+  --tj-green-dark:    #15803d;
+  --tj-green-light:   #dcfce7;
+
+  /* ── Neutrals ── */
+  --tj-navy:          #0f172a;   /* darkest — header, footer */
+  --tj-ink:           #1e293b;   /* body text */
+  --tj-slate:         #334155;   /* secondary text */
+  --tj-muted:         #64748b;   /* captions, meta */
+  --tj-border:        #e2e8f0;   /* dividers, card borders */
+  --tj-bg-subtle:     #f1f5f9;   /* page background */
+  --tj-bg-card:       #ffffff;   /* card backgrounds */
+  --tj-white:         #ffffff;
+
+  /* ── Semantic ── */
+  --tj-success:       #16a34a;
+  --tj-warning:       #d97706;
+  --tj-danger:        #dc2626;
+  --tj-info:          #0284c7;
+
+  /* ── Typography ── */
+  --tj-font:          'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --tj-font-heading:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+                      Roboto, sans-serif;
+  --tj-font-mono:     'JetBrains Mono', 'Fira Code', 'Cascadia Code',
+                      Consolas, monospace;
+
+  /* Font sizes — fluid scale */
+  --tj-text-xs:    0.75rem;    /* 12px */
+  --tj-text-sm:    0.875rem;   /* 14px */
+  --tj-text-base:  1rem;       /* 16px */
+  --tj-text-lg:    1.125rem;   /* 18px */
+  --tj-text-xl:    1.25rem;    /* 20px */
+  --tj-text-2xl:   1.5rem;     /* 24px */
+  --tj-text-3xl:   1.875rem;   /* 30px */
+  --tj-text-4xl:   2.25rem;    /* 36px */
+
+  /* ── Spacing ── */
+  --tj-s1: 0.25rem;
+  --tj-s2: 0.5rem;
+  --tj-s3: 0.75rem;
+  --tj-s4: 1rem;
+  --tj-s5: 1.25rem;
+  --tj-s6: 1.5rem;
+  --tj-s8: 2rem;
+  --tj-s10: 2.5rem;
+  --tj-s12: 3rem;
+
+  /* ── Radii ── */
+  --tj-r-sm: 4px;
+  --tj-r-md: 8px;
+  --tj-r-lg: 12px;
+  --tj-r-xl: 16px;
+  --tj-r-full: 9999px;
+
+  /* ── Shadows ── */
+  --tj-shadow-xs:  0 1px 2px rgba(0,0,0,0.05);
+  --tj-shadow-sm:  0 2px 8px rgba(0,0,0,0.07);
+  --tj-shadow-md:  0 4px 16px rgba(0,0,0,0.09);
+  --tj-shadow-lg:  0 8px 24px rgba(0,0,0,0.11);
+
+  /* ── Transitions ── */
+  --tj-t-fast:   150ms ease;
+  --tj-t-normal: 250ms ease;
+
+  /* ── Layout ── */
+  --tj-header-h:      70px;
+  --tj-header-h-mob:  60px;
+  --tj-max-w:         1200px;
+}
+
+/* ============================================================================
+   2. GOOGLE FONT IMPORT (Inter — clean, modern, free)
+   ============================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ============================================================================
+   3. GLOBAL FOUNDATION
+   ============================================================================ */
+
+/* Prevent horizontal scroll — common Neve issue */
+html {
+  overflow-x: hidden !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--tj-font) !important;
+  font-size: var(--tj-text-base) !important;
+  line-height: 1.7 !important;
+  color: var(--tj-ink) !important;
+  background-color: var(--tj-bg-subtle) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Accessible focus — visible for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--tj-blue) !important;
+  outline-offset: 2px !important;
+}
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================================
+   4. TYPOGRAPHY  (headings + body — fixes dark/light spots)
+   ============================================================================ */
+
+/* Headings — dark navy for maximum readability */
+h1, h2, h3, h4, h5, h6,
+.nv-title, .wp-block-heading,
+.entry-title {
+  font-family: var(--tj-font-heading) !important;
+  color: var(--tj-navy) !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.015em;
+}
+
+h1, .h1 { font-size: clamp(var(--tj-text-2xl), 4vw, var(--tj-text-4xl)) !important; }
+h2, .h2 { font-size: clamp(var(--tj-text-xl), 3vw, var(--tj-text-3xl)) !important; }
+h3, .h3 { font-size: clamp(var(--tj-text-lg), 2.5vw, var(--tj-text-2xl)) !important; }
+h4, .h4 { font-size: var(--tj-text-xl) !important; }
+h5, .h5 { font-size: var(--tj-text-lg) !important; }
+h6, .h6 { font-size: var(--tj-text-base) !important; }
+
+/* Body copy — slightly muted but highly readable */
+p, li, td, th, label, span:not([class*="icon"]) {
+  color: var(--tj-ink) !important;
+  font-size: var(--tj-text-base) !important;
+  line-height: 1.7 !important;
+}
+
+/* Small/meta text — muted but still passes WCAG AA (4.5:1) */
+small, .small, figcaption,
+.nv-meta, .nv-post-meta,
+.posted-on, .byline, time {
+  font-size: var(--tj-text-sm) !important;
+  color: var(--tj-muted) !important;
+  line-height: 1.5 !important;
+}
+
+/* Links */
+a {
+  color: var(--tj-blue) !important;
+  text-decoration: none !important;
+  transition: color var(--tj-t-fast) !important;
+}
+a:hover {
+  color: var(--tj-blue-dark) !important;
+  text-decoration: underline !important;
+}
+
+/* ============================================================================
+   5. HEADER  (Neve classes: .header, .nv-header, #nv-header)
+   ============================================================================ */
+
+/* Neve header wrapper */
+header.site-header,
+.hfg-header,
+#hfg-header,
+.hfg_header,
+.header--row,
+.nv-nav-header {
+  background: var(--tj-navy) !important;
+  border-bottom: 2px solid var(--tj-green) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18) !important;
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 1000 !important;
+}
+
+/* Header inner rows */
+.header-main-inner,
+.hfg-header .hfg-row,
+.hfg-row--main {
+  min-height: var(--tj-header-h) !important;
+  align-items: center !important;
+  max-width: var(--tj-max-w) !important;
+  margin: 0 auto !important;
+  padding: 0 var(--tj-s6) !important;
+}
+
+/* ── Logo ── */
+.site-logo img,
+.nv-logo img,
+.custom-logo,
+header img.custom-logo,
+.hfg-header img.custom-logo {
+  height: 44px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  max-height: 44px !important;
+  object-fit: contain !important;
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Site title when no logo image */
+.site-title a, .nv-title a {
+  color: var(--tj-white) !important;
+  font-size: var(--tj-text-xl) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+}
+
+/* ── Desktop nav links ── */
+.nv-nav-wrap ul li a,
+.primary-menu-ul > li > a,
+header nav ul > li > a,
+.header-main-inner nav a,
+.hfg-header nav ul li a {
+  color: rgba(255,255,255,0.88) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 500 !important;
+  padding: 0 var(--tj-s4) !important;
+  height: var(--tj-header-h) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  border-bottom: 3px solid transparent !important;
+  transition: color var(--tj-t-fast), border-color var(--tj-t-fast) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+.nv-nav-wrap ul li a:hover,
+.primary-menu-ul > li > a:hover,
+header nav ul > li > a:hover,
+.hfg-header nav ul li a:hover {
+  color: var(--tj-white) !important;
+  border-bottom-color: var(--tj-green) !important;
+  text-decoration: none !important;
+}
+
+.current-menu-item > a,
+.current_page_item > a {
+  color: var(--tj-white) !important;
+  border-bottom-color: var(--tj-green) !important;
+}
+
+/* ── Dropdown menus ── */
+.nv-nav-wrap .sub-menu,
+.primary-menu-ul .sub-menu,
+header nav ul .sub-menu {
+  background: var(--tj-navy) !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-top: 2px solid var(--tj-green) !important;
+  border-radius: 0 0 var(--tj-r-md) var(--tj-r-md) !important;
+  box-shadow: var(--tj-shadow-lg) !important;
+  min-width: 220px !important;
+  padding: var(--tj-s2) 0 !important;
+}
+
+.nv-nav-wrap .sub-menu a,
+.primary-menu-ul .sub-menu a,
+header nav ul .sub-menu a {
+  color: rgba(255,255,255,0.8) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 400 !important;
+  padding: var(--tj-s3) var(--tj-s5) !important;
+  height: auto !important;
+  border-bottom: none !important;
+  transition: background-color var(--tj-t-fast), color var(--tj-t-fast),
+              padding-left var(--tj-t-fast) !important;
+}
+
+.nv-nav-wrap .sub-menu a:hover,
+.primary-menu-ul .sub-menu a:hover {
+  color: var(--tj-white) !important;
+  background: rgba(255,255,255,0.07) !important;
+  padding-left: var(--tj-s6) !important;
+}
+
+/* ── Mobile hamburger ── */
+.nav-toggle-wrapper button,
+.nv-mobile-menu button,
+button.nav-toggle {
+  color: var(--tj-white) !important;
+  background: rgba(255,255,255,0.08) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  border-radius: var(--tj-r-sm) !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+}
+
+/* ============================================================================
+   6. PAGE BACKGROUND & CONTENT AREA
+   ============================================================================ */
+
+/* Neve wraps content in .neve-main, .site-main, #content */
+.neve-main,
+.site-main,
+#content,
+.entry-content-wrap {
+  background: var(--tj-bg-subtle) !important;
+  padding-top: var(--tj-s8) !important;
+  padding-bottom: var(--tj-s12) !important;
+}
+
+/* Inner container */
+.container,
+.nv-container,
+.container-fluid,
+.neve-container {
+  max-width: var(--tj-max-w) !important;
+  margin: 0 auto !important;
+  padding-left: var(--tj-s6) !important;
+  padding-right: var(--tj-s6) !important;
+}
+
+@media (max-width: 768px) {
+  .container,
+  .nv-container,
+  .neve-container {
+    padding-left: var(--tj-s4) !important;
+    padding-right: var(--tj-s4) !important;
+  }
+
+  .neve-main,
+  .site-main {
+    padding-top: var(--tj-s6) !important;
+  }
+}
+
+/* ============================================================================
+   7. JOB LISTING CARDS  (color + font fixes)
+   ============================================================================ */
+
+/* Card grid */
+ul.job_listings,
+.job_listings {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: var(--tj-s4) !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@media (min-width: 640px) {
+  ul.job_listings { grid-template-columns: repeat(2, 1fr) !important; }
+}
+@media (min-width: 1024px) {
+  ul.job_listings { grid-template-columns: repeat(3, 1fr) !important; }
+}
+
+/* Individual card */
+.type-job_listing,
+li.job_listing {
+  background: var(--tj-bg-card) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  padding: var(--tj-s5) !important;
+  box-shadow: var(--tj-shadow-xs) !important;
+  transition: transform var(--tj-t-normal), box-shadow var(--tj-t-normal),
+              border-color var(--tj-t-normal) !important;
+  will-change: transform !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.type-job_listing:hover,
+li.job_listing:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: var(--tj-shadow-md) !important;
+  border-color: var(--tj-blue-light) !important;
+}
+
+/* Job title on card — navy, bold, readable */
+.job_listing h3,
+.job_listing .position h3,
+.job_listing-title,
+h3.job-listing-title,
+.type-job_listing h3 {
+  font-family: var(--tj-font-heading) !important;
+  font-size: var(--tj-text-lg) !important;
+  font-weight: 700 !important;
+  color: var(--tj-navy) !important;
+  line-height: 1.4 !important;
+  margin: 0 0 var(--tj-s2) !important;
+}
+
+.job_listing h3 a,
+.job-listing-title a {
+  color: var(--tj-navy) !important;
+  text-decoration: none !important;
+  transition: color var(--tj-t-fast) !important;
+}
+
+.job_listing h3 a:hover {
+  color: var(--tj-blue) !important;
+}
+
+/* Company name */
+.job_listing .company,
+.company-name,
+.job_listing .company strong {
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 600 !important;
+  color: var(--tj-slate) !important;
+  display: block !important;
+  margin-bottom: var(--tj-s2) !important;
+}
+
+/* Location + meta */
+.job_listing .location,
+.job-listing-location {
+  font-size: var(--tj-text-xs) !important;
+  color: var(--tj-muted) !important;
+  margin-bottom: var(--tj-s3) !important;
+}
+
+/* Company logo */
+.job_listing .company_logo {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: var(--tj-r-md) !important;
+  overflow: hidden !important;
+  border: 1px solid var(--tj-border) !important;
+  background: var(--tj-bg-subtle) !important;
+  margin-bottom: var(--tj-s3) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.job_listing .company_logo img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* ── Job type badges — consistent palette ── */
+.job-type {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  padding: 3px 8px !important;
+  border-radius: var(--tj-r-full) !important;
+  margin: 0 var(--tj-s1) var(--tj-s1) 0 !important;
+}
+
+.job-type.full-time    { background: #dbeafe; color: #1e40af; }
+.job-type.part-time    { background: #fef9c3; color: #92400e; }
+.job-type.remote,
+.job-type.remote-global { background: #dcfce7; color: #166534; }
+.job-type.contract     { background: #f3e8ff; color: #6b21a8; }
+.job-type.internship   { background: #ffedd5; color: #9a3412; }
+.job-type.freelance    { background: #e0f2fe; color: #075985; }
+
+/* Apply button */
+.job_listing .button,
+.job_listing a.button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--tj-green) !important;
+  color: var(--tj-white) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 600 !important;
+  padding: var(--tj-s2) var(--tj-s5) !important;
+  border-radius: var(--tj-r-md) !important;
+  text-decoration: none !important;
+  margin-top: auto !important;
+  min-height: 40px !important;
+  border: none !important;
+  transition: background-color var(--tj-t-fast), transform var(--tj-t-fast) !important;
+}
+
+.job_listing .button:hover,
+.job_listing a.button:hover {
+  background: var(--tj-green-dark) !important;
+  color: var(--tj-white) !important;
+  transform: translateY(-1px) !important;
+  text-decoration: none !important;
+}
+
+/* ============================================================================
+   8. SINGLE JOB PAGE  (fixes large/tiny title on detail view)
+   ============================================================================ */
+
+body.single-job_listing .entry-title,
+body.single-job_listing h1.entry-title {
+  font-size: clamp(var(--tj-text-2xl), 4vw, var(--tj-text-4xl)) !important;
+  font-weight: 800 !important;
+  color: var(--tj-navy) !important;
+  line-height: 1.2 !important;
+  margin-bottom: var(--tj-s4) !important;
+  overflow-wrap: break-word !important;
+}
+
+@media (max-width: 768px) {
+  body.single-job_listing .entry-title {
+    font-size: var(--tj-text-2xl) !important; /* 24px on phone — not 60px */
+  }
+}
+
+/* Job description body */
+.job_description,
+.single-job_listing .entry-content {
+  font-size: var(--tj-text-base) !important;
+  line-height: 1.75 !important;
+  color: var(--tj-ink) !important;
+  max-width: 72ch !important;
+}
+
+.job_description h2, .job_description h3 {
+  font-size: var(--tj-text-xl) !important;
+  font-weight: 700 !important;
+  color: var(--tj-navy) !important;
+  margin: var(--tj-s6) 0 var(--tj-s3) !important;
+}
+
+.job_description ul, .job_description ol {
+  padding-left: var(--tj-s6) !important;
+  margin-bottom: var(--tj-s4) !important;
+}
+
+.job_description li {
+  margin-bottom: var(--tj-s2) !important;
+  color: var(--tj-ink) !important;
+}
+
+/* Job meta info box */
+.job_listing_meta, .job-listing-meta {
+  background: var(--tj-bg-subtle) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  padding: var(--tj-s5) !important;
+  margin-bottom: var(--tj-s6) !important;
+}
+
+.job_listing_meta li {
+  font-size: var(--tj-text-sm) !important;
+  color: var(--tj-ink) !important;
+  padding: var(--tj-s2) 0 !important;
+  border-bottom: 1px solid var(--tj-border) !important;
+}
+
+.job_listing_meta li:last-child {
+  border-bottom: none !important;
+}
+
+.job_listing_meta strong {
+  color: var(--tj-slate) !important;
+  font-weight: 600 !important;
+}
+
+/* ============================================================================
+   9. BUTTONS  (consistent system, no more random colors)
+   ============================================================================ */
+
+/* Primary — blue */
+.button, button, input[type="submit"],
+.wp-block-button__link, .nv-btn,
+a.button:not(.job_listing a.button) {
+  background: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  border: none !important;
+  border-radius: var(--tj-r-md) !important;
+  padding: var(--tj-s3) var(--tj-s6) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  transition: background-color var(--tj-t-fast), transform var(--tj-t-fast),
+              box-shadow var(--tj-t-fast) !important;
+}
+
+.button:hover, button:hover, input[type="submit"]:hover,
+a.button:hover:not(.job_listing a.button:hover) {
+  background: var(--tj-blue-dark) !important;
+  color: var(--tj-white) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(26,86,219,0.25) !important;
+  text-decoration: none !important;
+}
+
+/* Post a Job CTA — green */
+a[href*="post-a-job"], .post-a-job-button {
+  background: var(--tj-green) !important;
+  color: var(--tj-white) !important;
+}
+
+a[href*="post-a-job"]:hover {
+  background: var(--tj-green-dark) !important;
+  color: var(--tj-white) !important;
+}
+
+/* ============================================================================
+   10. SEARCH FORM
+   ============================================================================ */
+
+.job-search-form, form.job-search,
+.job_filters form {
+  background: var(--tj-bg-card) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  box-shadow: var(--tj-shadow-sm) !important;
+  padding: var(--tj-s6) !important;
+  margin-bottom: var(--tj-s6) !important;
+}
+
+.job-search-form input[type="text"],
+.job-search-form input[type="search"],
+.job-search-form select {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 0 var(--tj-s4) !important;
+  border: 1.5px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-md) !important;
+  font-size: var(--tj-text-base) !important;
+  color: var(--tj-ink) !important;
+  background: var(--tj-bg-card) !important;
+  transition: border-color var(--tj-t-fast), box-shadow var(--tj-t-fast) !important;
+  margin-bottom: var(--tj-s3) !important;
+}
+
+.job-search-form input:focus,
+.job-search-form select:focus {
+  border-color: var(--tj-blue) !important;
+  box-shadow: 0 0 0 3px rgba(26,86,219,0.12) !important;
+  outline: none !important;
+}
+
+.job-search-form button[type="submit"],
+.job-search-form .search_submit {
+  background: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  height: 48px !important;
+  width: 100% !important;
+  border: none !important;
+  border-radius: var(--tj-r-md) !important;
+  font-size: var(--tj-text-base) !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color var(--tj-t-fast) !important;
+}
+
+.job-search-form button[type="submit"]:hover,
+.job-search-form .search_submit:hover {
+  background: var(--tj-blue-dark) !important;
+}
+
+/* ============================================================================
+   11. HERO / BANNER SECTION
+   ============================================================================ */
+
+.nv-hero, .wp-block-cover, .hero-section,
+.home .hfg-layout-canvas .neve-main > *:first-child {
+  background: linear-gradient(135deg, var(--tj-navy) 0%, #1e3a5f 100%) !important;
+  color: var(--tj-white) !important;
+}
+
+.nv-hero h1, .wp-block-cover h1,
+.hero-section h1 {
+  color: var(--tj-white) !important;
+  font-size: clamp(var(--tj-text-2xl), 5vw, var(--tj-text-4xl)) !important;
+  font-weight: 900 !important;
+}
+
+.nv-hero p, .wp-block-cover p {
+  color: rgba(255,255,255,0.85) !important;
+  font-size: var(--tj-text-lg) !important;
+}
+
+/* ============================================================================
+   12. PAGINATION
+   ============================================================================ */
+
+.pagination, nav.pagination,
+.job-manager-pagination,
+.nv-pagination {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: var(--tj-s2) !important;
+  justify-content: center !important;
+  margin: var(--tj-s8) 0 !important;
+  list-style: none !important;
+  padding: 0 !important;
+}
+
+.page-numbers a,
+.page-numbers span,
+.pagination a, .pagination span {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: var(--tj-r-md) !important;
+  background: var(--tj-bg-card) !important;
+  border: 1.5px solid var(--tj-border) !important;
+  color: var(--tj-ink) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background-color var(--tj-t-fast), border-color var(--tj-t-fast),
+              color var(--tj-t-fast) !important;
+}
+
+.page-numbers a:hover,
+.pagination a:hover {
+  background: var(--tj-blue) !important;
+  border-color: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  text-decoration: none !important;
+}
+
+.page-numbers.current,
+.pagination .current {
+  background: var(--tj-blue) !important;
+  border-color: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  font-weight: 700 !important;
+}
+
+/* ============================================================================
+   13. SIDEBAR WIDGETS
+   ============================================================================ */
+
+.nv-widget-area .widget,
+#secondary .widget,
+.widget-area .widget {
+  background: var(--tj-bg-card) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  padding: var(--tj-s5) !important;
+  margin-bottom: var(--tj-s5) !important;
+  box-shadow: var(--tj-shadow-xs) !important;
+}
+
+.widget-title, .widgettitle {
+  font-size: var(--tj-text-base) !important;
+  font-weight: 700 !important;
+  color: var(--tj-navy) !important;
+  margin-bottom: var(--tj-s4) !important;
+  padding-bottom: var(--tj-s2) !important;
+  border-bottom: 2px solid var(--tj-green) !important;
+}
+
+/* ============================================================================
+   14. FOOTER
+   ============================================================================ */
+
+footer.site-footer,
+.site-footer,
+.footer-widgets-wrapper {
+  background: var(--tj-navy) !important;
+  color: rgba(255,255,255,0.75) !important;
+  padding: var(--tj-s12) var(--tj-s6) var(--tj-s6) !important;
+  margin-top: var(--tj-s12) !important;
+}
+
+footer a, .site-footer a {
+  color: rgba(255,255,255,0.75) !important;
+  transition: color var(--tj-t-fast) !important;
+  text-decoration: none !important;
+}
+
+footer a:hover, .site-footer a:hover {
+  color: var(--tj-white) !important;
+  text-decoration: none !important;
+}
+
+.footer-widgets {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important;
+  gap: var(--tj-s8) !important;
+  max-width: var(--tj-max-w) !important;
+  margin: 0 auto var(--tj-s8) !important;
+}
+
+.footer-widget-title,
+footer .widget-title {
+  color: var(--tj-white) !important;
+  font-size: var(--tj-text-base) !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid rgba(255,255,255,0.1) !important;
+  padding-bottom: var(--tj-s2) !important;
+  margin-bottom: var(--tj-s4) !important;
+}
+
+footer .widget ul {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+footer .widget ul li {
+  margin-bottom: var(--tj-s2) !important;
+  color: rgba(255,255,255,0.7) !important;
+  font-size: var(--tj-text-sm) !important;
+}
+
+.site-info, .nv-footer-content {
+  text-align: center !important;
+  font-size: var(--tj-text-sm) !important;
+  color: rgba(255,255,255,0.45) !important;
+  border-top: 1px solid rgba(255,255,255,0.08) !important;
+  padding-top: var(--tj-s6) !important;
+  max-width: var(--tj-max-w) !important;
+  margin: 0 auto !important;
+}
+
+/* ============================================================================
+   15. MOBILE RESPONSIVE FIXES
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  /* Typography scale for small screens */
+  body { font-size: 16px !important; }
+  h1   { font-size: var(--tj-text-2xl) !important; }
+  h2   { font-size: var(--tj-text-xl) !important; }
+  h3   { font-size: var(--tj-text-lg) !important; }
+
+  /* Entries — never let title be 60-80px on phones */
+  .entry-title, h1.entry-title,
+  body.single-job_listing .entry-title {
+    font-size: var(--tj-text-2xl) !important;
+    overflow-wrap: break-word !important;
+    hyphens: auto !important;
+  }
+
+  /* Touch targets */
+  a, button, .button,
+  input[type="submit"] {
+    min-height: 44px !important;
+  }
+
+  /* Mobile padding */
+  .site-content, #content,
+  .neve-main, .site-main {
+    padding-left: var(--tj-s4) !important;
+    padding-right: var(--tj-s4) !important;
+  }
+
+  /* Header height */
+  header.site-header,
+  .hfg-header {
+    min-height: var(--tj-header-h-mob) !important;
+  }
+
+  .site-logo img, header img.custom-logo {
+    height: 36px !important;
+    max-height: 36px !important;
+  }
+}
+
+/* ============================================================================
+   16. NEVE-SPECIFIC CLASS OVERRIDES
+   ============================================================================ */
+
+/* Neve page title */
+.nv-page-title, .nv-title-meta-wrap .entry-title {
+  color: var(--tj-navy) !important;
+  font-weight: 800 !important;
+}
+
+/* Neve meta info */
+.nv-meta-list, .nv-meta-list li {
+  color: var(--tj-muted) !important;
+  font-size: var(--tj-text-sm) !important;
+}
+
+/* Neve card components */
+.nv-card, .nv-post-card {
+  background: var(--tj-bg-card) !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-r-lg) !important;
+  box-shadow: var(--tj-shadow-xs) !important;
+}
+
+/* Neve breadcrumbs */
+.nv-breadcrumbs, nav.nv-breadcrumbs {
+  font-size: var(--tj-text-sm) !important;
+  color: var(--tj-muted) !important;
+  margin-bottom: var(--tj-s4) !important;
+}
+
+.nv-breadcrumbs a {
+  color: var(--tj-blue) !important;
+}
+
+/* Neve notices/alerts */
+.nv-notice, .woocommerce-message,
+.woocommerce-info, .woocommerce-error {
+  border-radius: var(--tj-r-md) !important;
+  padding: var(--tj-s4) var(--tj-s5) !important;
+  font-size: var(--tj-text-sm) !important;
+  font-weight: 500 !important;
+}
+
+/* ============================================================================
+   17. ACCESSIBILITY
+   ============================================================================ */
+
+/* Skip link */
+.skip-link {
+  position: absolute !important;
+  top: -120px !important;
+  left: 0 !important;
+  background: var(--tj-blue) !important;
+  color: var(--tj-white) !important;
+  padding: var(--tj-s3) var(--tj-s5) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  z-index: 100000 !important;
+  transition: top var(--tj-t-fast) !important;
+}
+
+.skip-link:focus {
+  top: 0 !important;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ============================================================================
+   18. PRINT
+   ============================================================================ */
+
+@media print {
+  header.site-header, footer.site-footer,
+  .sidebar, .pagination, .job-search-form,
+  nav { display: none !important; }
+
+  body { background: white !important; color: black !important; }
+  a::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+}
+
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ * CHILD THEME functions.php  (create this file alongside style.css)
+ * ─────────────────────────────────────────────────────────────────────────────
+ *
+ * <?php
+ * // Enqueue parent (Neve) + child theme stylesheets
+ * add_action('wp_enqueue_scripts', function() {
+ *     wp_enqueue_style(
+ *         'neve-parent-style',
+ *         get_template_directory_uri() . '/style.css'
+ *     );
+ *     // Child theme CSS loads AFTER parent — overrides with correct specificity
+ *     wp_enqueue_style(
+ *         'neve-child-style',
+ *         get_stylesheet_directory_uri() . '/style.css',
+ *         ['neve-parent-style'],
+ *         wp_get_theme()->get('Version')
+ *     );
+ * });
+ */
+*/

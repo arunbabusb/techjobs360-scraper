@@ -33,16 +33,17 @@
      "Internships" was pointing to cybersecurity category — fix it.
   ───────────────────────────────────────────────────────────────────────── */
   function fixBrokenLinks() {
-    var links = document.querySelectorAll('a[href]');
-    links.forEach(function (link) {
-      var href = link.href || '';
-      var text = (link.textContent || '').trim().toLowerCase();
+    // PHP (tj_fix_internship_menu_link) already corrects this server-side.
+    // This JS runs only as a fallback for static-cached pages where PHP output
+    // may have been frozen before the fix was deployed.
+    var needsFix = document.querySelector('a[href*="job_listing_category=cybersecurity"]');
+    var alreadyFixed = document.querySelector('a[data-tj-fixed="internship-category"]');
+    if (!needsFix || alreadyFixed) return; // server-side fix already applied
 
-      // Fix: Internships link wrongly pointing to cybersecurity
-      if (
-        text === 'internships' &&
-        href.indexOf('cybersecurity') !== -1
-      ) {
+    var links = document.querySelectorAll('a[href*="job_listing_category=cybersecurity"]');
+    links.forEach(function (link) {
+      var text = (link.textContent || '').trim().toLowerCase();
+      if (text === 'internships') {
         link.href = link.href.replace(
           'job_listing_category=cybersecurity',
           'job_listing_category=internships'
@@ -150,14 +151,8 @@
       });
     });
 
-    // Astra's own toggle also triggers our panel
-    var astraToggle = document.querySelector('.ast-mobile-menu-buttons');
-    if (astraToggle) {
-      astraToggle.addEventListener('click', function (e) {
-        e.preventDefault();
-        openMenu();
-      });
-    }
+    // Note: Astra toggle is already wired via the querySelectorAll loop above.
+    // Adding a second listener on the parent container would fire openMenu() twice.
 
     closeBtn.addEventListener('click', closeMenu);
     backdrop.addEventListener('click', closeMenu);
@@ -167,6 +162,13 @@
       if (e.key === 'Escape' && panel.classList.contains('open')) {
         closeMenu();
       }
+    });
+
+    // Clean up body overflow if user navigates away while menu is open
+    // (bfcache can restore the page with body scroll still locked)
+    window.addEventListener('pagehide', function () {
+      document.body.style.overflow = '';
+      if (trigger) trigger.setAttribute('aria-expanded', 'false');
     });
   }
 

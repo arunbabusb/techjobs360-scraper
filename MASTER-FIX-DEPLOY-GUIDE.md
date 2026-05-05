@@ -32,7 +32,7 @@
 ### Option A: Plugin (Recommended — survives theme updates)
 
 1. In cPanel File Manager, create folder:
-   ```
+   ```text
    /public_html/wp-content/plugins/techjobs360-seo-fix/
    ```
 
@@ -81,7 +81,7 @@
 
 **SEO/Schema (requires PHP):**
 Add `techjobs360-seo-fix.php` as a mu-plugin:
-```
+```text
 /wp-content/mu-plugins/techjobs360-seo-fix.php
 ```
 (mu-plugins auto-activate without needing to go to Plugins screen)
