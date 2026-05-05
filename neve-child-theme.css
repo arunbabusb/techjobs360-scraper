@@ -982,6 +982,154 @@ footer .widget ul li {
 }
 
 /* ============================================================================
+   17A. NUCLEAR HEADER LOCK — FORCE HEADER TO TOP, NEVER FOOTER, NEVER BOTTOM
+   ────────────────────────────────────────────────────────────────────────────
+   Fixes the bug where Neve's HFG (Header Footer Grid) builder, combined with
+   stray flex / grid / order / transform rules from the parent theme or
+   LiteSpeed-cached old CSS, moves the main site header into the footer area.
+
+   This block resets EVERY way the header could be visually displaced.
+   ============================================================================ */
+
+/* ── 1. Reset body to block layout — no flex column-reverse / grid hacks ── */
+body,
+body.home,
+body.page,
+body.single {
+  display: block !important;
+  flex-direction: row !important;
+  grid-template-rows: auto !important;
+  grid-template-areas: none !important;
+}
+
+/* ── 2. Lock main site header to the top — sticky, highest z-index ── */
+header.site-header,
+header.hfg_header,
+header.header,
+.hfg_header.site-header,
+#site-header,
+#masthead {
+  /* Position */
+  position: sticky !important;
+  top: 0 !important;
+  bottom: auto !important;
+  left: 0 !important;
+  right: 0 !important;
+  /* Stacking */
+  z-index: 9999 !important;
+  /* Reset any flex / grid order */
+  order: -9999 !important;
+  grid-row: 1 !important;
+  grid-area: header !important;
+  /* No transforms that move it */
+  transform: none !important;
+  -webkit-transform: none !important;
+  /* Layout */
+  width: 100% !important;
+  margin: 0 !important;
+  float: none !important;
+  clear: both !important;
+  /* Visibility */
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  /* Appearance */
+  background: var(--tj-navy) !important;
+  border-bottom: 2px solid var(--tj-green) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18) !important;
+}
+
+/* ── 3. Hide the .hfg_page_header strip (THIS is what was being mistaken
+       for "another header" appearing in the wrong place) ── */
+/* .hfg_page_header is a page-title bar Neve injects in the middle of pages.
+   It looks like a header but is just a title strip. Style it differently so
+   it doesn't get confused with the main site header. */
+.hfg_page_header,
+.page-header.hfg_page_header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: var(--tj-s8) var(--tj-s4) var(--tj-s4) !important;
+  margin: 0 !important;
+  position: static !important;
+  z-index: auto !important;
+}
+
+.hfg_page_header h1,
+.hfg_page_header .entry-title {
+  color: var(--tj-navy) !important;
+  font-size: var(--tj-text-3xl) !important;
+  font-weight: 800 !important;
+  text-align: left !important;
+}
+
+/* ── 4. Lock footer to the BOTTOM — never up at the top ── */
+footer.site-footer,
+.site-footer,
+#colophon {
+  order: 9999 !important;
+  grid-row: -1 !important;
+  position: relative !important;
+  bottom: auto !important;
+  top: auto !important;
+  margin-top: var(--tj-s8) !important;
+  clear: both !important;
+}
+
+/* ── 5. Main content sits between header and footer, no overflow ── */
+#content,
+.neve-main,
+main.site-main,
+.site-content {
+  order: 0 !important;
+  grid-row: 2 !important;
+  position: relative !important;
+  z-index: 1 !important;
+  min-height: 50vh !important;
+}
+
+/* ── 6. If body has any sliding transform from menu sidebar mode, reset ── */
+body:not(.is-menu-sidebar) {
+  transform: none !important;
+  -webkit-transform: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* ── 7. Container wrappers that Neve might use for HFG layout ── */
+.hfg_layout_canvas,
+#wrapper,
+.site,
+#page {
+  display: block !important;
+  flex-direction: row !important;
+  /* If any of these are flex/grid containers misordering children, reset */
+}
+
+/* ── 8. Override any inline style that pushes header down ── */
+header.hfg_header[style*="bottom"],
+header.hfg_header[style*="margin-top"] {
+  bottom: auto !important;
+  margin-top: 0 !important;
+}
+
+/* ── 9. WP Admin Bar offset (do NOT push header to bottom) ── */
+@media screen and (min-width: 783px) {
+  body.admin-bar header.hfg_header,
+  body.admin-bar header.site-header {
+    top: 32px !important;
+  }
+}
+
+@media screen and (max-width: 782px) {
+  body.admin-bar header.hfg_header,
+  body.admin-bar header.site-header {
+    top: 46px !important;
+  }
+}
+
+/* ============================================================================
    17B. NEVE HEADER — CRITICAL CLICK / OVERLAY / SLIDE-PANEL FIXES
    ────────────────────────────────────────────────────────────────────────────
    These fix the actual live-site issues found on techjobs360.com:
