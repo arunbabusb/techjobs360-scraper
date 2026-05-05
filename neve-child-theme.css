@@ -169,8 +169,12 @@ h4, .h4 { font-size: var(--tj-text-xl) !important; }
 h5, .h5 { font-size: var(--tj-text-lg) !important; }
 h6, .h6 { font-size: var(--tj-text-base) !important; }
 
-/* Body copy — slightly muted but highly readable */
-p, li, td, th, label, span:not([class*="icon"]) {
+/* Body copy — slightly muted but highly readable.
+   Span selector scoped to .entry-content / .neve-main only so it doesn't
+   override third-party plugin / widget / UI-library span styling. */
+p, li, td, th, label,
+.entry-content span:not([class*="icon"]),
+.neve-main span:not([class*="icon"]):not([class*="badge"]):not([class*="tag"]) {
   color: var(--tj-ink) !important;
   font-size: var(--tj-text-base) !important;
   line-height: 1.7 !important;
