@@ -212,8 +212,8 @@ header.site-header,
 .header--row,
 .nv-nav-header {
   background: var(--tj-navy) !important;
-  border-bottom: 2px solid var(--tj-green) !important;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.18) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.08) !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12) !important;
   position: sticky !important;
   top: 0 !important;
   z-index: 1000 !important;
@@ -279,14 +279,14 @@ header nav ul > li > a,
 header nav ul > li > a:hover,
 .hfg-header nav ul li a:hover {
   color: var(--tj-white) !important;
-  border-bottom-color: var(--tj-green) !important;
+  border-bottom-color: var(--tj-blue) !important;
   text-decoration: none !important;
 }
 
 .current-menu-item > a,
 .current_page_item > a {
   color: var(--tj-white) !important;
-  border-bottom-color: var(--tj-green) !important;
+  border-bottom-color: var(--tj-blue) !important;
 }
 
 /* ── Dropdown menus ── */
@@ -295,7 +295,7 @@ header nav ul > li > a:hover,
 header nav ul .sub-menu {
   background: var(--tj-navy) !important;
   border: 1px solid rgba(255,255,255,0.08) !important;
-  border-top: 2px solid var(--tj-green) !important;
+  border-top: 2px solid var(--tj-blue) !important;
   border-radius: 0 0 var(--tj-r-md) var(--tj-r-md) !important;
   box-shadow: var(--tj-shadow-lg) !important;
   min-width: 220px !important;
@@ -1329,18 +1329,12 @@ html {
   }
 }
 
-/* ── 10. Ensure NOTHING covers the header invisibly ── */
-/* Common WordPress quirk: themes/plugins add full-viewport divs with
-   pointer-events:auto that block header clicks */
-body > div[style*="position: fixed"][style*="top: 0"]:not(.header-menu-sidebar):not(.hfg_header):not(#wpadminbar):not(.tj360-dm-wrap),
-body > div[style*="position:fixed"][style*="top:0"]:not(.header-menu-sidebar):not(.hfg_header):not(#wpadminbar) {
+/* ── 10. Neutralize ONLY the Neve slide-menu overlay (when closed) ──
+   Previous broad selector was blocking ad slots and cookie bars.
+   Scoped to known theme overlay classes only. Ad networks are NOT touched. */
+.header-menu-sidebar-overlay:not(.is-open),
+.hfg-ov.hfg-pe {
   pointer-events: none !important;
-}
-
-/* But child links/buttons inside those should still work */
-body > div[style*="position: fixed"] a,
-body > div[style*="position: fixed"] button {
-  pointer-events: auto !important;
 }
 
 /* ── 11. Dark mode toggle — keep it inside the header, not floating ── */
