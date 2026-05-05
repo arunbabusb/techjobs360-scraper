@@ -57,6 +57,27 @@
      3. MOBILE MENU — build slide-in panel from existing nav
   ───────────────────────────────────────────────────────────────────────── */
   function buildMobileMenu() {
+    // Only build mobile drawer at viewports where CSS styles it (max-width: 768px).
+    // Above that breakpoint the cloned nav has no styles and would render unstyled.
+    // Use matchMedia + listener so it activates on resize/rotation too.
+    var mq = window.matchMedia('(max-width: 768px)');
+    if (!mq.matches) {
+      mq.addEventListener
+        ? mq.addEventListener('change', function onChange(e) {
+            if (e.matches) {
+              mq.removeEventListener('change', onChange);
+              buildMobileMenu();
+            }
+          })
+        : mq.addListener(function onChange(e) {
+            if (e.matches) buildMobileMenu();
+          });
+      return;
+    }
+
+    // Don't rebuild if already constructed
+    if (document.getElementById('tj-mobile-nav')) return;
+
     var header = document.querySelector('.site-header, .main-header-bar, header.site-header');
     if (!header) return;
 
@@ -236,11 +257,15 @@
       if (!link) return;
 
       link.addEventListener('click', function (e) {
-        // On touch devices (or no href), toggle dropdown instead of navigate
-        if (window.matchMedia('(hover: none)').matches || link.getAttribute('href') === '#') {
+        var href = link.getAttribute('href') || '';
+        var isPlaceholder = href === '' || href === '#' || href.indexOf('javascript:') === 0;
+        var isTouch = window.matchMedia('(hover: none)').matches;
+        var isOpen = li.classList.contains('dropdown-open');
+
+        // Placeholder links: always toggle dropdown (no real URL to follow)
+        // Real-URL links on touch: first tap reveals dropdown, second tap follows link
+        if (isPlaceholder || (isTouch && !isOpen)) {
           e.preventDefault();
-          var isOpen = li.classList.contains('dropdown-open');
-          // Close all others first
           parents.forEach(function (other) {
             other.classList.remove('dropdown-open');
           });

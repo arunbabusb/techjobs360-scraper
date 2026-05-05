@@ -226,21 +226,43 @@ function tj_add_job_schema() {
             : 'FULL_TIME';
     }
 
-    // Build location block
-    $job_location_block = $location ? array(
-        '@type'          => 'Place',
-        'address'        => array(
-            '@type'            => 'PostalAddress',
-            'addressLocality'  => esc_html( $location ),
-        ),
-    ) : null;
+    // Build location block — ONLY for on-site jobs.
+    // Per Google's JobPosting docs, remote jobs must omit jobLocation entirely
+    // and rely on jobLocationType=TELECOMMUTE + applicantLocationRequirements.
+    $job_location_block = null;
+    if ( ! $remote && $location ) {
+        // Try to derive country code from the location string (e.g. "Bengaluru, India")
+        $country_code = 'IN'; // default for India-focused job board
+        $known_countries = array(
+            'india' => 'IN', 'usa' => 'US', 'united states' => 'US',
+            'uk' => 'GB', 'united kingdom' => 'GB',
+            'germany' => 'DE', 'singapore' => 'SG', 'australia' => 'AU',
+            'canada' => 'CA', 'uae' => 'AE', 'remote' => 'IN',
+        );
+        $loc_lower = strtolower( $location );
+        foreach ( $known_countries as $name => $code ) {
+            if ( strpos( $loc_lower, $name ) !== false ) {
+                $country_code = $code;
+                break;
+            }
+        }
 
-    // Build applicant location requirements for remote
+        $job_location_block = array(
+            '@type'   => 'Place',
+            'address' => array(
+                '@type'           => 'PostalAddress',
+                'addressLocality' => esc_html( $location ),
+                'addressCountry'  => $country_code,
+            ),
+        );
+    }
+
+    // Build applicant location requirements for remote roles
     $applicant_location = null;
     if ( $remote ) {
         $applicant_location = array(
-            '@type'           => 'Country',
-            'name'            => 'Worldwide',
+            '@type' => 'Country',
+            'name'  => 'Worldwide',
         );
     }
 
@@ -265,8 +287,8 @@ function tj_add_job_schema() {
         'jobLocationType'   => $remote ? 'TELECOMMUTE' : 'ON_SITE',
     );
 
-    // Optional fields
-    if ( $job_location_block ) {
+    // Optional fields — jobLocation only for on-site (remote excluded above)
+    if ( ! $remote && $job_location_block ) {
         $schema['jobLocation'] = $job_location_block;
     }
 
@@ -303,10 +325,14 @@ function tj_add_job_schema() {
                 break;
             }
         }
-        // Default to INR for this India-focused job board if no symbol found
+        // No defaulting — if currency cannot be confidently inferred from the
+        // raw salary string, $currency stays null and baseSalary is omitted
+        // entirely. Publishing wrong currency = bad structured data.
+
+        // Skip baseSalary entirely if no currency could be determined
         if ( ! $currency ) {
-            $currency = 'INR';
-        }
+            // (don't set $schema['baseSalary'])
+        } else {
 
         // Detect range: "50,000 - 75,000" or "50000-75000" or "50k - 75k"
         $range_pattern = '/([0-9][0-9,\.]*\s*[kK]?)\s*[-–—to]+\s*([0-9][0-9,\.]*\s*[kK]?)/';
@@ -354,6 +380,8 @@ function tj_add_job_schema() {
             }
             // If $numeric_salary === 0 (ambiguous format), baseSalary is simply omitted
         }
+
+        } // end currency-known branch
     }
 
     echo '<script type="application/ld+json">'
@@ -477,15 +505,15 @@ function tj_add_lazy_loading( $attr, $attachment, $size ) {
         return $attr;
     }
 
-    // Only force lazy on company logos inside job listings, not LCP hero images
-    global $post;
-    $is_job_listing = isset( $post->post_type ) && $post->post_type === 'job_listing';
+    // Only force lazy on company logos — never blanket-lazy job listing pages
+    // (those have featured images / hero LCPs that should load eager).
     $is_company_logo = isset( $attr['class'] ) && (
         strpos( $attr['class'], 'company-logo' ) !== false ||
-        strpos( $attr['class'], 'company_logo' ) !== false
+        strpos( $attr['class'], 'company_logo' ) !== false ||
+        strpos( $attr['class'], 'job_listing-logo' ) !== false
     );
 
-    if ( $is_job_listing || $is_company_logo ) {
+    if ( $is_company_logo ) {
         $attr['loading'] = 'lazy';
     }
 
@@ -501,20 +529,7 @@ function tj_add_lazy_loading( $attr, $attachment, $size ) {
    10. REMOVE QUERY STRINGS FROM STATIC ASSETS (minor perf boost)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// Only strip version query strings when not in debug mode and not in admin.
-// Keeping ?ver= intact ensures cache busting works after plugin/theme updates.
-if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
-    add_filter( 'style_loader_src',  'tj_remove_query_strings', 10 );
-    add_filter( 'script_loader_src', 'tj_remove_query_strings', 10 );
-}
-
-function tj_remove_query_strings( $src ) {
-    if ( is_admin() ) {
-        return $src; // never strip in WP admin
-    }
-    // Only strip from local assets (not CDN/Google Fonts)
-    if ( strpos( $src, home_url() ) !== false ) {
-        $src = preg_replace( '/\?ver=[0-9a-z\.\-]+$/i', '', $src );
-    }
-    return $src;
-}
+// Note: WordPress automatic ?ver= cache busting on local CSS/JS is intentionally
+// left intact. Stripping it would force browsers and CDNs to keep serving stale
+// menu-fix / master-fix files after every plugin or theme update.
+// The micro-perf gain isn't worth shipping outdated assets to users.

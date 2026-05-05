@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 /* ============================================================================
    TECHJOBS360 — NEVE CHILD THEME STYLESHEET
    style.css  (place this file as your child theme's style.css)
@@ -98,9 +100,10 @@
 }
 
 /* ============================================================================
-   2. GOOGLE FONT IMPORT (Inter — clean, modern, free)
+   2. GOOGLE FONT IMPORT (Inter)
+   The actual @import is at the very top of this file — CSS spec requires
+   @import to appear before all other rules.
    ============================================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 /* ============================================================================
    3. GLOBAL FOUNDATION
