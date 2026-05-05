@@ -100,22 +100,24 @@
     document.body.appendChild(panel);
 
     // ── Hamburger trigger ──
-    // Look for existing toggle first
-    var trigger = document.querySelector(
-      '.menu-toggle, .ast-mobile-menu-buttons button, button.menu-toggle, [aria-label*="Menu"], [aria-label*="menu"]'
-    );
+    // Use one shared selector for both discovery AND wiring (avoids aria-only controls being inert)
+    var triggerSelector =
+      '.menu-toggle, .ast-mobile-menu-buttons button, button.menu-toggle, ' +
+      '[aria-label*="Menu"], [aria-label*="menu"], #tj-mobile-menu-trigger';
+
+    var trigger = document.querySelector(triggerSelector);
 
     if (!trigger) {
-      // Create one if not found
+      // Create fallback button — no inline display:none so CSS media query controls visibility
       trigger = document.createElement('button');
       trigger.id = 'tj-mobile-menu-trigger';
+      trigger.className = 'menu-toggle'; // CSS already shows .menu-toggle on mobile
       trigger.setAttribute('aria-label', 'Open navigation menu');
       trigger.setAttribute('aria-expanded', 'false');
       trigger.setAttribute('aria-controls', 'tj-mobile-nav');
       trigger.innerHTML = '<span>&#9776;</span>'; // ☰
-      trigger.style.cssText = 'display:none'; // CSS shows it on mobile
       var headerInner = header.querySelector('.ast-main-header-wrap, .main-header-bar-wrap, .site-branding') || header;
-      header.appendChild(trigger);
+      headerInner.appendChild(trigger);
     }
 
     // ── Event listeners ──
@@ -124,7 +126,6 @@
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
       if (trigger) trigger.setAttribute('aria-expanded', 'true');
-      // Focus first link in panel
       var firstLink = panel.querySelector('a');
       if (firstLink) setTimeout(function () { firstLink.focus(); }, 50);
     }
@@ -137,10 +138,8 @@
       if (trigger) trigger.focus();
     }
 
-    // Clicks on all possible hamburger triggers
-    document.querySelectorAll(
-      '.menu-toggle, .ast-mobile-menu-buttons button, #tj-mobile-menu-trigger'
-    ).forEach(function (btn) {
+    // Wire ALL matching triggers with the same selector used for discovery
+    document.querySelectorAll(triggerSelector).forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         if (panel.classList.contains('open')) {
@@ -150,9 +149,6 @@
         }
       });
     });
-
-    // Note: Astra toggle is already wired via the querySelectorAll loop above.
-    // Adding a second listener on the parent container would fire openMenu() twice.
 
     closeBtn.addEventListener('click', closeMenu);
     backdrop.addEventListener('click', closeMenu);
@@ -164,9 +160,10 @@
       }
     });
 
-    // Clean up body overflow if user navigates away while menu is open
-    // (bfcache can restore the page with body scroll still locked)
+    // Clean up ALL open state on navigation (bfcache restore safety)
     window.addEventListener('pagehide', function () {
+      panel.classList.remove('open');
+      backdrop.classList.remove('open');
       document.body.style.overflow = '';
       if (trigger) trigger.setAttribute('aria-expanded', 'false');
     });
@@ -269,7 +266,14 @@
       if (!link) return;
 
       link.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
+        var isPlaceholder = (
+          link.getAttribute('href') === '#' ||
+          link.getAttribute('href') === '' ||
+          (link.getAttribute('href') || '').indexOf('javascript:') === 0 ||
+          link.getAttribute('role') === 'button'
+        );
+        // Space always toggles dropdown; Enter only toggles for placeholder links
+        if (e.key === ' ' || e.key === 'Spacebar' || (e.key === 'Enter' && isPlaceholder)) {
           var sub = li.querySelector('.sub-menu, ul');
           if (sub) {
             e.preventDefault();

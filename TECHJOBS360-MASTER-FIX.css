@@ -528,10 +528,14 @@ ul.main-header-menu .sub-menu li a:hover,
   }
 
   #tj-mobile-nav li {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
     border-bottom: 1px solid rgba(255,255,255,0.06) !important;
   }
 
   #tj-mobile-nav a {
+    flex: 1 1 auto !important;
     color: rgba(255,255,255,0.9) !important;
     font-size: var(--text-base) !important;
     font-weight: 500 !important;
@@ -578,7 +582,7 @@ ul.main-header-menu .sub-menu li a:hover,
     transition: transform var(--transition-fast) !important;
   }
 
-  #tj-mobile-nav li.dropdown-open > a > .tj-sub-toggle {
+  #tj-mobile-nav li.dropdown-open > .tj-sub-toggle {
     transform: rotate(180deg) !important;
   }
 }
@@ -1184,7 +1188,7 @@ footer.site-footer {
 }
 
 .footer-widget-title,
-.widget-title {
+.site-footer .widget-title {
   color: var(--color-white) !important;
   font-size: var(--text-base) !important;
   font-weight: 700 !important;

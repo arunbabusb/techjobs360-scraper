@@ -288,18 +288,71 @@ function tj_add_job_schema() {
     }
 
     if ( $salary ) {
-        // schema.org requires value to be numeric — strip currency symbols, commas, text
-        $numeric_salary = preg_replace( '/[^0-9.]/', '', $salary );
-        if ( is_numeric( $numeric_salary ) && floatval( $numeric_salary ) > 0 ) {
-            $schema['baseSalary'] = array(
-                '@type'    => 'MonetaryAmount',
-                'currency' => 'INR',
-                'value'    => array(
-                    '@type'    => 'QuantitativeValue',
-                    'value'    => floatval( $numeric_salary ),
-                    'unitText' => 'YEAR',
-                ),
-            );
+        // Detect currency symbol from raw salary string
+        $currency_map = array(
+            '₹' => 'INR', 'Rs' => 'INR', 'INR' => 'INR',
+            '$' => 'USD', 'USD' => 'USD',
+            '£' => 'GBP', 'GBP' => 'GBP',
+            '€' => 'EUR', 'EUR' => 'EUR',
+            'AED' => 'AED', 'SGD' => 'SGD', 'AUD' => 'AUD',
+        );
+        $currency = null;
+        foreach ( $currency_map as $symbol => $code ) {
+            if ( mb_strpos( $salary, $symbol ) !== false ) {
+                $currency = $code;
+                break;
+            }
+        }
+        // Default to INR for this India-focused job board if no symbol found
+        if ( ! $currency ) {
+            $currency = 'INR';
+        }
+
+        // Detect range: "50,000 - 75,000" or "50000-75000" or "50k - 75k"
+        $range_pattern = '/([0-9][0-9,\.]*\s*[kK]?)\s*[-–—to]+\s*([0-9][0-9,\.]*\s*[kK]?)/';
+        if ( preg_match( $range_pattern, $salary, $range_matches ) ) {
+            $parse_num = function( $str ) {
+                $str = strtolower( trim( $str ) );
+                $num = floatval( preg_replace( '/[^0-9\.]/', '', $str ) );
+                if ( substr( $str, -1 ) === 'k' ) {
+                    $num *= 1000;
+                }
+                return $num;
+            };
+            $min_val = $parse_num( $range_matches[1] );
+            $max_val = $parse_num( $range_matches[2] );
+            if ( $min_val > 0 && $max_val > 0 && $max_val >= $min_val ) {
+                $schema['baseSalary'] = array(
+                    '@type'    => 'MonetaryAmount',
+                    'currency' => $currency,
+                    'value'    => array(
+                        '@type'    => 'QuantitativeValue',
+                        'minValue' => $min_val,
+                        'maxValue' => $max_val,
+                        'unitText' => 'YEAR',
+                    ),
+                );
+            }
+            // If range parse failed, skip baseSalary entirely — don't publish corrupted data
+        } else {
+            // Single value
+            $numeric_salary = floatval( preg_replace( '/[^0-9\.]/', '', $salary ) );
+            // Handle "k" notation: "50k" → 50000
+            if ( preg_match( '/[0-9]\s*[kK]\b/', $salary ) ) {
+                $numeric_salary *= 1000;
+            }
+            if ( $numeric_salary > 0 ) {
+                $schema['baseSalary'] = array(
+                    '@type'    => 'MonetaryAmount',
+                    'currency' => $currency,
+                    'value'    => array(
+                        '@type'    => 'QuantitativeValue',
+                        'value'    => $numeric_salary,
+                        'unitText' => 'YEAR',
+                    ),
+                );
+            }
+            // If $numeric_salary === 0 (ambiguous format), baseSalary is simply omitted
         }
     }
 
@@ -410,13 +463,37 @@ function tj_add_canonical() {
 add_filter( 'wp_get_attachment_image_attributes', 'tj_add_lazy_loading', 10, 3 );
 
 function tj_add_lazy_loading( $attr, $attachment, $size ) {
-    // Company logos in job listings — lazy load them
-    $attr['loading'] = 'lazy';
-    // Decode blur if placeholder used
+    // Skip admin pages entirely
+    if ( is_admin() ) {
+        return $attr;
+    }
+
+    // Skip if WordPress has already set a loading attribute (eager or lazy)
+    if ( isset( $attr['loading'] ) ) {
+        // Only add data-placeholder if it's a base64 SVG placeholder
+        if ( isset( $attr['src'] ) && strpos( $attr['src'], 'PHN2ZyB4bWxucz' ) !== false ) {
+            $attr['data-placeholder'] = '1';
+        }
+        return $attr;
+    }
+
+    // Only force lazy on company logos inside job listings, not LCP hero images
+    global $post;
+    $is_job_listing = isset( $post->post_type ) && $post->post_type === 'job_listing';
+    $is_company_logo = isset( $attr['class'] ) && (
+        strpos( $attr['class'], 'company-logo' ) !== false ||
+        strpos( $attr['class'], 'company_logo' ) !== false
+    );
+
+    if ( $is_job_listing || $is_company_logo ) {
+        $attr['loading'] = 'lazy';
+    }
+
+    // Tag base64 SVG placeholders for lazy-load plugins regardless
     if ( isset( $attr['src'] ) && strpos( $attr['src'], 'PHN2ZyB4bWxucz' ) !== false ) {
-        // Base64 SVG placeholder — will be replaced by real image; add data-src for lazy plugins
         $attr['data-placeholder'] = '1';
     }
+
     return $attr;
 }
 
