@@ -4,7 +4,7 @@ permissions:
   contents: write
 
 on:
-  workflow_dispatch:  # Manual trigger only
+  workflow_dispatch:
 
 jobs:
   publish:
@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install requests PyYAML beautifulsoup4 python-slugify Pillow tqdm
+          pip install requests PyYAML beautifulsoup4 python-slugify Pillow tqdm google-auth google-auth-oauthlib google-auth-httplib2
 
       - name: Publish all draft jobs
         env:
@@ -33,7 +33,35 @@ jobs:
         run: |
           echo "yes" | python publish_and_index.py
 
+      # ── Google Instant Indexing ─────────────────────────────────────────────
+      - name: Submit published jobs to Google Indexing API
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+        run: |
+          if [ -z "${GOOGLE_CREDENTIALS}" ]; then
+            echo "ℹ️  GOOGLE_CREDENTIALS_JSON not set — skipping Google Indexing API"
+            echo "    To enable: add the secret in Settings → Secrets → Actions"
+            exit 0
+          fi
+          echo "${GOOGLE_CREDENTIALS}" > service-account.json
+          python submit_new_jobs.py --hours 1 --credentials service-account.json || echo "⚠️  Indexing step failed (non-blocking)"
+          rm -f service-account.json
+
+      # ── Sitemap ping (always runs) ──────────────────────────────────────────
+      - name: Ping Google & Bing sitemaps
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+        run: |
+          SITE="${WP_URL:-https://techjobs360.com}"
+          SITEMAP="${SITE%/}/sitemap.xml"
+          curl -s "https://www.google.com/ping?sitemap=$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$SITEMAP")" -o /dev/null -w "Google ping: %{http_code}\n" || true
+          curl -s "https://www.bing.com/ping?sitemap=$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))' "$SITEMAP")" -o /dev/null -w "Bing ping: %{http_code}\n" || true
+
       - name: Summary
         run: |
           echo "✅ All draft jobs have been published!"
-          echo "🌐 Check your website: https://techjobs360.com"
+          echo "🌐 Website: https://techjobs360.com"
+          echo "📊 Search Console: https://search.google.com/search-console"

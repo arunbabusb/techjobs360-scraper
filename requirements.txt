@@ -5,8 +5,9 @@ python-slugify>=8.0
 Pillow>=9.5
 tqdm>=4.65
 
-# Optional: For Google Instant Indexing (publish_and_index.py)
+# Google Indexing API (publish_and_index.py + submit_new_jobs.py)
 google-auth>=2.23.0
 google-auth-oauthlib>=1.1.0
 google-auth-httplib2>=0.1.1
+cryptography>=41.0
 
