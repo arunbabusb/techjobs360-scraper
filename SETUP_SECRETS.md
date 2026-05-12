@@ -27,6 +27,30 @@ Value: xxxx xxxx xxxx xxxx (with spaces)
 4. Click "Add New"
 5. COPY the password (format: xxxx xxxx xxxx xxxx)
 
+## OPTIONAL: Channel Poster Secrets (WordPress Plugin)
+
+The **TechJobs360 Channel Poster** plugin (`techjobs360-channel-poster.php`) sends notifications
+to messaging channels when a new job is published. All settings are configured directly in
+**WordPress Admin → Settings → TJ360 Channels** — no GitHub secrets needed.
+
+Credentials you will enter in the WordPress admin:
+
+| Channel   | What you need |
+|-----------|--------------|
+| Telegram  | Bot token from @BotFather + Channel ID or @username |
+| WhatsApp  | Twilio Account SID, Auth Token, From/To numbers |
+| Slack     | Incoming Webhook URL (api.slack.com/messaging/webhooks) |
+| Discord   | Webhook URL (Channel Settings → Integrations → Webhooks) |
+
+**Installation:**
+1. Upload `techjobs360-channel-poster.php` to `/wp-content/plugins/` on your server.
+2. In WordPress admin → Plugins, activate **TechJobs360 Channel Poster**.
+3. Go to **Settings → TJ360 Channels** and fill in your credentials.
+4. Click **Save Channel Settings**.
+5. Use **Send Test Notification** to verify everything works.
+
+---
+
 ## TRIGGER MANUAL RUN NOW:
 
 1. Go to: https://github.com/arunbabusb/techjobs360-scraper/actions
