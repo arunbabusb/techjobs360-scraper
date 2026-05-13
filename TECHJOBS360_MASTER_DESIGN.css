@@ -559,9 +559,11 @@ body.ast-header-break-point {
    4.  PAGE LAYOUT & CONTAINERS
    ============================================================================ */
 
-/* Main container */
-.ast-container,
-.entry-content > .ast-container {
+/* Main container — exclude header and footer containers */
+body:not(.ast-header-break-point) .ast-container,
+.site-content .ast-container,
+.entry-content > .ast-container,
+#primary > .ast-container {
     max-width: 1280px    !important;
     width: 100%          !important;
     margin: 0 auto       !important;
@@ -569,14 +571,16 @@ body.ast-header-break-point {
 }
 
 @media (min-width: 768px) {
-    .ast-container {
+    body:not(.ast-header-break-point) .ast-container,
+    .site-content .ast-container {
         padding-left:  var(--tj-space-10) !important;
         padding-right: var(--tj-space-10) !important;
     }
 }
 
 @media (min-width: 1280px) {
-    .ast-container {
+    body:not(.ast-header-break-point) .ast-container,
+    .site-content .ast-container {
         padding-left:  var(--tj-space-12) !important;
         padding-right: var(--tj-space-12) !important;
     }
@@ -1426,7 +1430,12 @@ nav.navigation.pagination {
     max-width: 100%      !important;
 }
 
-.widget {
+/* Sidebar widgets only — NOT footer widgets */
+#secondary .widget,
+.sidebar .widget,
+.widget-area:not(.footer-widget-area) .widget,
+.ast-right-sidebar .widget,
+.ast-left-sidebar .widget {
     background: var(--tj-surface) !important;
     border: 1px solid var(--tj-border) !important;
     border-radius: var(--tj-radius-lg) !important;
@@ -1435,9 +1444,14 @@ nav.navigation.pagination {
     box-shadow: var(--tj-shadow-xs) !important;
 }
 
-.widget-title,
-.widget h2,
-.widget h3 {
+/* Sidebar widget titles only */
+#secondary .widget-title,
+#secondary .widget h2,
+#secondary .widget h3,
+.sidebar .widget-title,
+.sidebar .widget h2,
+.widget-area:not(.footer-widget-area) .widget-title,
+.widget-area:not(.footer-widget-area) .widget h2 {
     font-family: var(--tj-font-heading) !important;
     font-size: 16px      !important;
     font-weight: 700     !important;
@@ -1447,30 +1461,36 @@ nav.navigation.pagination {
     border-bottom: 2px solid var(--tj-border) !important;
 }
 
-.widget ul {
+/* Sidebar widget lists */
+#secondary .widget ul,
+.sidebar .widget ul {
     list-style: none     !important;
     padding: 0           !important;
     margin: 0            !important;
 }
 
-.widget li {
+#secondary .widget li,
+.sidebar .widget li {
     padding: var(--tj-space-2) 0 !important;
     border-bottom: 1px solid var(--tj-bg) !important;
     color: var(--tj-text) !important;
     font-size: 14px      !important;
 }
 
-.widget li:last-child {
+#secondary .widget li:last-child,
+.sidebar .widget li:last-child {
     border-bottom: none  !important;
 }
 
-.widget a {
+#secondary .widget a,
+.sidebar .widget a {
     color: var(--tj-text) !important;
     text-decoration: none !important;
     transition: color var(--tj-duration) var(--tj-ease) !important;
 }
 
-.widget a:hover {
+#secondary .widget a:hover,
+.sidebar .widget a:hover {
     color: var(--tj-blue) !important;
 }
 
@@ -1489,7 +1509,8 @@ nav.navigation.pagination {
 }
 
 @media (max-width: 768px) {
-    .widget {
+    #secondary .widget,
+    .sidebar .widget {
         padding: var(--tj-space-5) !important;
     }
 }
@@ -1654,10 +1675,31 @@ textarea {
     border-bottom: none  !important;
 }
 
+/* Undo any global .ast-container padding inside the footer */
+#colophon .ast-container,
+.site-footer .ast-container {
+    max-width: 1280px    !important;
+    margin: 0 auto       !important;
+    padding-left:  var(--tj-space-5) !important;
+    padding-right: var(--tj-space-5) !important;
+    padding-top:   0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Footer widget reset — ensure they are never white-boxed */
+.site-footer .widget,
+#colophon .widget {
+    background: transparent !important;
+    border: none            !important;
+    border-radius: 0        !important;
+    box-shadow: none        !important;
+    padding: 0              !important;
+    margin-bottom: var(--tj-space-6) !important;
+}
+
 /* Footer bottom bar */
 .site-footer .footer-bottom,
-.ast-footer-copyright,
-#colophon .ast-container {
+.ast-footer-copyright {
     border-top: 1px solid rgba(255,255,255,.08) !important;
     padding-top: var(--tj-space-5) !important;
     margin-top: var(--tj-space-8)  !important;
