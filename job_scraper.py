@@ -690,18 +690,18 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         logger.error("Missing WP credentials; cannot post.")
         return None
 
-    # Try WP Job Manager endpoint first, fallback to regular posts
-    # IMPORTANT: Use /job_listing (singular, underscore) not /job-listings (plural, hyphen)
-    job_manager_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing"
-    posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
+    base = WP_URL.rstrip("/")
+    # Correct WP Job Manager REST base is "job-listings" (plural, hyphen) — confirmed from /wp-json/wp/v2/types
+    ingest_endpoint      = base + "/wp-json/tj360/v1/ingest"       # custom TJ360 Pro plugin
+    job_manager_endpoint = base + "/wp-json/wp/v2/job-listings"    # WP Job Manager (was wrong: job_listing)
+    posts_endpoint       = base + "/wp-json/wp/v2/posts"           # last-resort fallback
 
-    title = job.get("title") or "Job"
-    company = job.get("company") or ""
-    location = job.get("location") or ""
+    title     = job.get("title") or "Job"
+    company   = job.get("company") or ""
+    location  = job.get("location") or ""
     apply_url = job.get("url") or ""
-    slug = slugify(f"{title}-{company}-{location}")[:200]
+    slug      = slugify(f"{title}-{company}-{location}")[:200]
 
-    # Add continent and country to content instead of tags
     content = f"<p><strong>Company:</strong> {company}</p>"
     content += f"<p><strong>Location:</strong> {location}</p>"
     if continent_id:
@@ -710,47 +710,74 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         content += f'<p><strong>Apply:</strong> <a href="{apply_url}" target="_blank" rel="noopener">{apply_url}</a></p>'
     content += "<hr/>" + (job.get("description") or "")
 
-    # WP Job Manager payload
+    post_status = posting_cfg.get("post_status", "publish") if posting_cfg else "publish"
+
+    # Payload for tj360/v1/ingest (custom plugin — accepts flat structure)
+    ingest_payload = {
+        "title":       title,
+        "company":     company,
+        "location":    location,
+        "apply_url":   apply_url,
+        "description": job.get("description") or "",
+        "slug":        slug,
+        "status":      post_status,
+        "source":      job.get("source") or "scraper",
+        "salary":      job.get("salary") or "",
+        "tags":        job.get("tags") or [],
+    }
+
+    # Payload for WP Job Manager REST endpoint
     job_manager_payload = {
-        "title": title,
+        "title":   title,
         "content": content,
-        "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft",
+        "slug":    slug,
+        "status":  post_status,
         "meta": {
             "_company_name": company,
             "_job_location": location,
-            "_application": apply_url,
-            "_job_expires": "",
-            "_filled": "0"
-        }
+            "_application":  apply_url,
+            "_job_expires":  "",
+            "_filled":       "0",
+        },
     }
 
-    # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
+    # Fallback regular-post payload
     posts_payload = {
-        "title": title,
+        "title":   title,
         "content": content,
-        "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
+        "slug":    slug,
+        "status":  post_status,
     }
 
     if job.get("_featured_media_id"):
-        job_manager_payload["featured_media"] = job.get("_featured_media_id")
-        posts_payload["featured_media"] = job.get("_featured_media_id")
+        for p in (ingest_payload, job_manager_payload, posts_payload):
+            p["featured_media"] = job["_featured_media_id"]
 
-    # Try WP Job Manager first
+    auth = (WP_USERNAME, WP_APP_PASSWORD)
+
+    # 1. Try custom tj360/v1/ingest endpoint first
     try:
-        resp = http_request("POST", job_manager_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=job_manager_payload)
-        if resp.status_code == 201:
-            logger.info("Posted to WP Job Manager: %s", title)
-            return resp.json().get("id")
-        else:
-            logger.debug("WP Job Manager endpoint returned %s, trying regular posts", resp.status_code)
+        resp = http_request("POST", ingest_endpoint, auth=auth, json=ingest_payload)
+        if resp.status_code in (200, 201):
+            logger.info("Posted via tj360/v1/ingest: %s", title)
+            return resp.json().get("id") or resp.json().get("post_id") or 1
+        logger.debug("tj360/v1/ingest returned %s, trying WP Job Manager", resp.status_code)
     except Exception as e:
-        logger.debug("WP Job Manager post failed: %s, trying regular posts", e)
+        logger.debug("tj360/v1/ingest failed: %s", e)
 
-    # Fallback to regular posts
+    # 2. Try WP Job Manager (job-listings) endpoint
     try:
-        resp = http_request("POST", posts_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=posts_payload)
+        resp = http_request("POST", job_manager_endpoint, auth=auth, json=job_manager_payload)
+        if resp.status_code == 201:
+            logger.info("Posted to WP Job Manager (job-listings): %s", title)
+            return resp.json().get("id")
+        logger.debug("WP Job Manager returned %s, trying regular posts", resp.status_code)
+    except Exception as e:
+        logger.debug("WP Job Manager post failed: %s", e)
+
+    # 3. Last resort: regular posts
+    try:
+        resp = http_request("POST", posts_endpoint, auth=auth, json=posts_payload)
         resp.raise_for_status()
         logger.info("Posted to regular WP posts: %s", title)
         return resp.json().get("id")
