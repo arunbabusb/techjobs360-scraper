@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Scraper Companion
  * Description: Source toggle controls, draft-backlog clearer, capability fixer, and channel notifications (Telegram/WhatsApp/Slack/Discord). Complements (does NOT replace) the TechJobs360 Automation Pro auto-poster.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: TechJobs360
  */
 
@@ -943,33 +943,123 @@ function tj360_handle_publish_drafts() {
     if (!current_user_can('manage_options')) wp_die('Unauthorized');
     check_admin_referer('tj360_publish_drafts', 'tj360_publish_nonce');
 
-    // Make sure admin has the caps (in case plugin was just uploaded but admin_init didn't fire yet)
     tj360_grant_job_listing_caps();
 
-    // Find all draft job_listing posts
-    $drafts = get_posts([
-        'post_type'      => 'job_listing',
-        'post_status'    => 'draft',
-        'posts_per_page' => -1,
-        'fields'         => 'ids',
-    ]);
+    global $wpdb;
 
-    $published = 0;
-    foreach ($drafts as $post_id) {
-        $result = wp_update_post(['ID' => $post_id, 'post_status' => 'publish'], true);
-        if (!is_wp_error($result) && $result > 0) {
-            $published++;
+    // 1. Find all draft job_listings (we need IDs for cache flush + content cleanup)
+    $draft_ids = $wpdb->get_col(
+        "SELECT ID FROM {$wpdb->posts}
+         WHERE post_type = 'job_listing' AND post_status = 'draft'"
+    );
+    $total = count($draft_ids);
+
+    if ($total === 0) {
+        wp_safe_redirect(add_query_arg([
+            'page' => 'tj360-channel-poster', 'tab' => 'sources',
+            'settings-updated' => 'bulk_published', 'count' => 0, 'total' => 0,
+        ], admin_url('options-general.php')));
+        exit;
+    }
+
+    // 2. Strip leading [BLOCKED: ...] lines from each draft's content
+    foreach ($draft_ids as $pid) {
+        $content = $wpdb->get_var($wpdb->prepare(
+            "SELECT post_content FROM {$wpdb->posts} WHERE ID = %d", $pid
+        ));
+        $clean = preg_replace('/^\s*\[BLOCKED:[^\]]*\]\s*\n?/m', '', (string) $content);
+        $clean = ltrim($clean, "\n");
+        if ($clean !== $content) {
+            $wpdb->update($wpdb->posts, ['post_content' => $clean], ['ID' => $pid], ['%s'], ['%d']);
         }
+    }
+
+    // 3. Force-publish via direct SQL — bypasses save_post / transition_post_status hooks
+    $published = $wpdb->query(
+        "UPDATE {$wpdb->posts}
+         SET post_status = 'publish',
+             post_modified = NOW(),
+             post_modified_gmt = UTC_TIMESTAMP()
+         WHERE post_type = 'job_listing' AND post_status = 'draft'"
+    );
+
+    // 4. Clear cache so the published posts show up immediately
+    foreach ($draft_ids as $pid) {
+        clean_post_cache($pid);
+    }
+    wp_cache_flush();
+    if (function_exists('flush_rewrite_rules')) {
+        flush_rewrite_rules(false);
     }
 
     wp_safe_redirect(add_query_arg([
         'page'             => 'tj360-channel-poster',
         'tab'              => 'sources',
         'settings-updated' => 'bulk_published',
-        'count'            => $published,
-        'total'            => count($drafts),
+        'count'            => (int) $published,
+        'total'            => $total,
     ], admin_url('options-general.php')));
     exit;
+}
+
+// ============================================================
+// REST: force-publish all drafts via direct SQL (no hooks)
+// POST /wp-json/tj360/v1/force-publish-drafts
+// ============================================================
+add_action('rest_api_init', function () {
+    register_rest_route('tj360/v1', '/force-publish-drafts', [
+        'methods'  => 'POST',
+        'callback' => 'tj360_rest_force_publish_drafts',
+        'permission_callback' => function () { return current_user_can('manage_options'); },
+    ]);
+});
+
+function tj360_rest_force_publish_drafts(WP_REST_Request $req) {
+    global $wpdb;
+    tj360_grant_job_listing_caps();
+
+    $draft_ids = $wpdb->get_col(
+        "SELECT ID FROM {$wpdb->posts}
+         WHERE post_type = 'job_listing' AND post_status = 'draft'"
+    );
+    $total = count($draft_ids);
+
+    if ($total === 0) {
+        return ['ok' => true, 'total' => 0, 'published' => 0, 'cleaned' => 0];
+    }
+
+    $cleaned = 0;
+    foreach ($draft_ids as $pid) {
+        $content = $wpdb->get_var($wpdb->prepare(
+            "SELECT post_content FROM {$wpdb->posts} WHERE ID = %d", $pid
+        ));
+        $clean = preg_replace('/^\s*\[BLOCKED:[^\]]*\]\s*\n?/m', '', (string) $content);
+        $clean = ltrim($clean, "\n");
+        if ($clean !== $content) {
+            $wpdb->update($wpdb->posts, ['post_content' => $clean], ['ID' => $pid], ['%s'], ['%d']);
+            $cleaned++;
+        }
+    }
+
+    $published = $wpdb->query(
+        "UPDATE {$wpdb->posts}
+         SET post_status = 'publish',
+             post_modified = NOW(),
+             post_modified_gmt = UTC_TIMESTAMP()
+         WHERE post_type = 'job_listing' AND post_status = 'draft'"
+    );
+
+    foreach ($draft_ids as $pid) {
+        clean_post_cache($pid);
+    }
+    wp_cache_flush();
+
+    return [
+        'ok'        => true,
+        'total'     => $total,
+        'published' => (int) $published,
+        'cleaned'   => $cleaned,
+    ];
 }
 
 add_action('admin_post_tj360_test_notification', 'tj360_handle_test_notification');
