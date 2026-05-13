@@ -86,22 +86,23 @@ sources:
 
   weworkremotely:
     enabled: true
-    limit: 40
-    comment: "HTML scraper - established remote job board"
+    limit: 60
+    comment: "RSS feeds (7 categories) — reliable, no HTML scraping"
 
-  # === HTML SCRAPERS (Best effort, may break) ===
-
-  indeed:
+  getonboard:
     enabled: true
-    enabled_html: true  # Enable HTML scraping
-    limit: 30
-    comment: "World's largest job board - scraping is fragile"
-
-  linkedin:
-    enabled: true
-    enabled_html: true  # Enable HTML scraping
     limit: 20
-    comment: "Professional network - scraping is very fragile"
+    comment: "GetOnBoard — free JSON API, global tech jobs"
+
+  landingjobs:
+    enabled: true
+    limit: 20
+    comment: "Landing.jobs — free JSON API, European tech jobs"
+
+  findwork:
+    enabled: true
+    limit: 20
+    comment: "Findwork.dev — free JSON API, requires FINDWORK_API_KEY (free signup at findwork.dev)"
 
 # ============================================================================
 # CONTINENT & LOCATION CONFIGURATION

@@ -744,72 +744,166 @@ def query_themuse(limit: int = 100, categories: Optional[List[str]] = None) -> L
     return jobs
 
 
-# -------------------------
-# Indeed HTML parse (careful)
-# -------------------------
-def parse_indeed(query: str, city: Optional[str] = None, limit: int = 20) -> List[Dict]:
-    try:
-        base = "https://www.indeed.com/jobs"
-        params = {"q": query or "", "l": city or ""}
-        resp = http_request("GET", base, params=params, headers={"User-Agent": USER_AGENT})
-        if resp.status_code != 200:
-            logger.debug("Indeed returned %s", resp.status_code)
-            return []
-        soup = BeautifulSoup(resp.text, "html.parser")
-        jobs = []
-        for card in soup.select(".result, .jobsearch-SerpJobCard")[:limit]:
-            title_el = card.select_one("h2.jobTitle, .jobTitle a, a.jobtitle")
-            link = title_el.select_one("a") if title_el else card.select_one("a")
-            title = title_el.get_text(strip=True) if title_el else (link.get_text(strip=True) if link else "")
-            company_el = card.select_one(".company")
-            location_el = card.select_one(".location")
-            href = link.get("href") if link else None
-            if href and not href.startswith("http"):
-                href = urljoin("https://www.indeed.com", href)
-            jobs.append({
-                "id": None,
-                "title": title,
-                "company": company_el.get_text(strip=True) if company_el else "",
-                "location": location_el.get_text(strip=True) if location_el else city or "",
-                "description": "",
-                "url": href
-            })
-        return jobs
-    except Exception as e:
-        logger.warning("Indeed parse failed: %s", e)
-        return []
+# ---------------------------
+# WeWorkRemotely RSS (replaces fragile HTML scraper)
+# Uses official RSS feeds — stable and reliable
+# ---------------------------
+WWR_RSS_FEEDS = [
+    "https://weworkremotely.com/categories/remote-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-front-end-programming-jobs.rss",
+    "https://weworkremotely.com/categories/remote-devops-sysadmin-jobs.rss",
+    "https://weworkremotely.com/categories/remote-data-science-ai-jobs.rss",
+    "https://weworkremotely.com/categories/remote-design-jobs.rss",
+]
 
-# -------------------------
-# LinkedIn HTML parse (BEST EFFORT)
-# -------------------------
-def parse_linkedin(query: str, location: Optional[str] = None, limit: int = 15) -> List[Dict]:
+def parse_weworkremotely_rss(query: str = "", limit: int = 40) -> List[Dict]:
+    """WeWorkRemotely via RSS feeds — reliable alternative to HTML scraping."""
+    import xml.etree.ElementTree as ET
+    qlow = query.lower()
+    jobs = []
+    seen_urls: Set[str] = set()
+    for feed_url in WWR_RSS_FEEDS:
+        try:
+            resp = http_request("GET", feed_url)
+            if resp.status_code != 200:
+                continue
+            root = ET.fromstring(resp.content)
+            for item in root.findall(".//item"):
+                title = (item.findtext("title") or "").strip()
+                link  = (item.findtext("link")  or "").strip()
+                desc  = (item.findtext("description") or "").strip()
+                region = (item.findtext("{https://weworkremotely.com}region") or "Remote").strip()
+                if not title or not link or link in seen_urls:
+                    continue
+                if qlow and qlow not in title.lower() and qlow not in desc.lower():
+                    continue
+                seen_urls.add(link)
+                # title format is usually "CompanyName: Job Title"
+                parts = title.split(":", 1)
+                if len(parts) == 2:
+                    company, job_title = parts[0].strip(), parts[1].strip()
+                else:
+                    company, job_title = "", title
+                jobs.append({
+                    "id": f"wwr-{hashlib.sha1(link.encode()).hexdigest()[:12]}",
+                    "title": job_title,
+                    "company": company,
+                    "location": region,
+                    "description": BeautifulSoup(desc, "html.parser").get_text(" ", strip=True)[:3000],
+                    "url": link,
+                    "raw": {},
+                })
+                if len(jobs) >= limit:
+                    break
+        except Exception as e:
+            logger.debug("WWR RSS %s failed: %s", feed_url, e)
+        if len(jobs) >= limit:
+            break
+    logger.info("WeWorkRemotely RSS: %d jobs", len(jobs))
+    return jobs
+
+
+# ---------------------------
+# GetOnBoard (free JSON API — LATAM + global tech)
+# ---------------------------
+def query_getonboard(query: str, limit: int = 20) -> List[Dict]:
+    """GetOnBoard — tech-focused job board with free public API."""
     try:
-        url = "https://www.linkedin.com/jobs/search/"
-        params = {"keywords": query or "", "location": location or ""}
+        url = "https://www.getonbrd.com/api/v0/jobs"
+        params = {"query": query or "", "page": 0, "per_page": min(limit, 10)}
         resp = http_request("GET", url, params=params)
         if resp.status_code != 200:
-            logger.debug("LinkedIn returned %s", resp.status_code)
+            logger.debug("GetOnBoard returned %s for %r", resp.status_code, query)
             return []
-        soup = BeautifulSoup(resp.text, "html.parser")
+        data = resp.json()
         jobs = []
-        for card in soup.select(".result-card.job-result-card")[:limit]:
-            title_el = card.select_one(".result-card__title") or card.select_one("h3")
-            company_el = card.select_one(".result-card__subtitle") or card.select_one(".result-card__company")
-            link_el = card.select_one("a.result-card__full-card-link") or card.select_one("a")
-            href = link_el.get("href") if link_el else None
-            title = title_el.get_text(strip=True) if title_el else ""
-            company = company_el.get_text(strip=True) if company_el else ""
+        for item in (data.get("data") or []):
+            attrs = item.get("attributes") or {}
+            company_rel = attrs.get("company") or {}
+            company_data = (company_rel.get("data") or {}).get("attributes") or {}
+            company_name = company_data.get("name") or attrs.get("company_name") or ""
             jobs.append({
-                "id": None,
-                "title": title,
-                "company": company,
-                "location": location or "",
-                "description": "",
-                "url": href
+                "id": f"gob-{item.get('id', '')}",
+                "title": attrs.get("title", ""),
+                "company": company_name,
+                "location": attrs.get("remote_zone") or attrs.get("location") or "Remote",
+                "description": BeautifulSoup(attrs.get("functions") or attrs.get("description") or "", "html.parser").get_text(" ", strip=True)[:3000],
+                "url": attrs.get("applications_url") or f"https://www.getonbrd.com/jobs/{item.get('id','')}",
+                "raw": item,
             })
         return jobs
     except Exception as e:
-        logger.warning("LinkedIn parse failed: %s", e)
+        logger.warning("GetOnBoard failed for %r: %s", query, e)
+        return []
+
+
+# ---------------------------
+# Landing.jobs (free JSON API — European tech jobs)
+# ---------------------------
+def query_landingjobs(query: str, limit: int = 20) -> List[Dict]:
+    """Landing.jobs — European tech job board with free public API."""
+    try:
+        url = "https://landing.jobs/api/v1/jobs"
+        params = {"search": query or "", "num_items": min(limit, 50), "page": 1}
+        resp = http_request("GET", url, params=params)
+        if resp.status_code != 200:
+            logger.debug("Landing.jobs returned %s for %r", resp.status_code, query)
+            return []
+        data = resp.json()
+        jobs = []
+        for item in (data.get("jobs") or []):
+            slug = item.get("slug") or str(item.get("id", ""))
+            jobs.append({
+                "id": f"lj-{item.get('id', slug)}",
+                "title": item.get("title") or "",
+                "company": item.get("company_name") or "",
+                "location": item.get("city") or item.get("country") or "Remote",
+                "description": BeautifulSoup(item.get("description") or "", "html.parser").get_text(" ", strip=True)[:3000],
+                "url": f"https://landing.jobs/jobs/{slug}",
+                "raw": item,
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Landing.jobs failed for %r: %s", query, e)
+        return []
+
+
+# ---------------------------
+# Findwork.dev (free JSON API — requires free API key: FINDWORK_API_KEY)
+# Sign up at: https://findwork.dev/  → free tier, 1000 requests/month
+# ---------------------------
+FINDWORK_API_KEY = os.environ.get("FINDWORK_API_KEY")
+
+def query_findwork(query: str, limit: int = 20) -> List[Dict]:
+    """Findwork.dev — developer-focused job board, requires free API key."""
+    if not FINDWORK_API_KEY:
+        logger.debug("No FINDWORK_API_KEY; skipping findwork")
+        return []
+    try:
+        url = "https://findwork.dev/api/jobs/"
+        params = {"search": query or "", "limit": min(limit, 100)}
+        headers = {"Authorization": f"Token {FINDWORK_API_KEY}"}
+        resp = http_request("GET", url, params=params, headers=headers)
+        if resp.status_code != 200:
+            logger.debug("Findwork returned %s for %r", resp.status_code, query)
+            return []
+        data = resp.json()
+        jobs = []
+        for item in (data.get("results") or []):
+            jobs.append({
+                "id": f"fw-{item.get('id', '')}",
+                "title": item.get("role") or "",
+                "company": item.get("company_name") or "",
+                "location": item.get("location") or "Remote",
+                "description": item.get("text") or "",
+                "url": item.get("url") or "",
+                "raw": item,
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Findwork failed for %r: %s", query, e)
         return []
 
 # -------------------------
@@ -1126,7 +1220,7 @@ def main():
                     elif stype == "remoteok":
                         candidate_jobs += query_remoteok(query, limit=src.get("limit", 80))
                     elif stype == "weworkremotely":
-                        candidate_jobs += parse_weworkremotely(query, limit=src.get("limit", 40))
+                        candidate_jobs += parse_weworkremotely_rss(query, limit=src.get("limit", 40))
                     elif stype == "arbeitnow":
                         candidate_jobs += query_arbeitnow(query, limit=src.get("limit", 50))
                     elif stype == "jobicy":
@@ -1144,12 +1238,12 @@ def main():
                             )
                     elif stype == "reed":
                         candidate_jobs += query_reed(query, limit=src.get("limit", 25))
-                    elif stype == "indeed":
-                        if src.get("enabled_html", False):
-                            candidate_jobs += parse_indeed(query, limit=src.get("limit", 30))
-                    elif stype == "linkedin":
-                        if src.get("enabled_html", False):
-                            candidate_jobs += parse_linkedin(query, limit=src.get("limit", 20))
+                    elif stype == "getonboard":
+                        candidate_jobs += query_getonboard(query, limit=src.get("limit", 20))
+                    elif stype == "landingjobs":
+                        candidate_jobs += query_landingjobs(query, limit=src.get("limit", 20))
+                    elif stype == "findwork":
+                        candidate_jobs += query_findwork(query, limit=src.get("limit", 20))
                     else:
                         logger.debug("Unknown source type in config: %s", stype)
                 except Exception as e:
