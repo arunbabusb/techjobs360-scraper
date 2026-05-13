@@ -270,6 +270,11 @@ def main():
         action="store_true",
         help="Just fetch and display draft jobs without publishing"
     )
+    parser.add_argument(
+        "--yes",
+        action="store_true",
+        help="Skip confirmation prompt (for CI/automated use)"
+    )
 
     args = parser.parse_args()
 
@@ -302,11 +307,14 @@ def main():
         print("🔍 DRY RUN MODE - Not publishing jobs")
         return
 
-    # Confirm before publishing
-    confirm = input(f"❓ Publish all {len(draft_jobs)} draft jobs? (yes/no): ").strip().lower()
-    if confirm not in ["yes", "y"]:
-        print("❌ Aborted by user")
-        return
+    # Confirm before publishing (skip if --yes or stdin is not a tty)
+    if not args.yes and sys.stdin.isatty():
+        confirm = input(f"❓ Publish all {len(draft_jobs)} draft jobs? (yes/no): ").strip().lower()
+        if confirm not in ["yes", "y"]:
+            print("❌ Aborted by user")
+            return
+    else:
+        print(f"✅ Auto-confirming publish of {len(draft_jobs)} draft jobs (--yes / non-interactive mode)")
 
     # Bulk publish all drafts
     published_urls = bulk_publish_jobs(draft_jobs)

@@ -1,0 +1,38 @@
+name: Keep Workflows Alive
+
+permissions:
+  contents: write
+  actions: write
+
+on:
+  schedule:
+    - cron: '0 12 1 * *'  # Runs on the 1st of every month at noon UTC
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Keep scheduled workflows alive
+        # GitHub disables scheduled workflows after 60 days of repo inactivity.
+        # This job runs monthly so scheduled scrapers never get disabled.
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+
+          # Update a timestamp file so there is always a recent commit
+          echo "Last keepalive: $(date -u '+%Y-%m-%d %H:%M UTC')" > .github/keepalive.txt
+          git add .github/keepalive.txt
+
+          if git diff --cached --quiet; then
+            echo "Nothing changed, skipping commit."
+            exit 0
+          fi
+
+          git commit -m "chore: monthly keepalive to preserve scheduled workflows [skip ci]"
+          git push origin HEAD:main

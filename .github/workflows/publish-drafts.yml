@@ -4,7 +4,9 @@ permissions:
   contents: write
 
 on:
-  workflow_dispatch:  # Manual trigger only
+  workflow_dispatch:  # Manual trigger
+  schedule:
+    - cron: '0 1 * * *'  # Daily at 01:00 UTC (after scraper runs at 00:30)
 
 jobs:
   publish:
@@ -30,8 +32,7 @@ jobs:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
-        run: |
-          echo "yes" | python publish_and_index.py
+        run: python publish_and_index.py --yes
 
       - name: Summary
         run: |
