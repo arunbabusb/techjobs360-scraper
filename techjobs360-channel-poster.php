@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: TechJobs360 Automation Pro
- * Description: Job source toggle controls, draft-publish backlog clearer, channel notifications (Telegram, WhatsApp, Slack, Discord), and REST API for the TechJobs360 scraper.
+ * Plugin Name: TechJobs360 Scraper Companion
+ * Description: Source toggle controls, draft-backlog clearer, capability fixer, and channel notifications (Telegram/WhatsApp/Slack/Discord). Complements (does NOT replace) the TechJobs360 Automation Pro auto-poster.
  * Version: 2.1.0
  * Author: TechJobs360
  */
