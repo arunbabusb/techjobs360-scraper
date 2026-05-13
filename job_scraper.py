@@ -755,25 +755,44 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     auth = (WP_USERNAME, WP_APP_PASSWORD)
 
-    # 1. Try custom tj360/v1/ingest endpoint first
-    try:
-        resp = http_request("POST", ingest_endpoint, auth=auth, json=ingest_payload)
-        if resp.status_code in (200, 201):
-            logger.info("Posted via tj360/v1/ingest: %s", title)
-            return resp.json().get("id") or resp.json().get("post_id") or 1
-        logger.debug("tj360/v1/ingest returned %s, trying WP Job Manager", resp.status_code)
-    except Exception as e:
-        logger.debug("tj360/v1/ingest failed: %s", e)
+    def _force_publish(post_id: int):
+        """If a job lands as draft (some endpoints ignore status), force publish."""
+        if post_status != "publish" or not post_id:
+            return
+        try:
+            http_request(
+                "POST",
+                base + f"/wp-json/wp/v2/job-listings/{post_id}",
+                auth=auth, json={"status": "publish"},
+            )
+        except Exception as e:
+            logger.debug("Force-publish failed for %s: %s", post_id, e)
 
-    # 2. Try WP Job Manager (job-listings) endpoint
+    # 1. Try WP Job Manager (job-listings) — respects "status" so jobs go live immediately
     try:
         resp = http_request("POST", job_manager_endpoint, auth=auth, json=job_manager_payload)
         if resp.status_code == 201:
-            logger.info("Posted to WP Job Manager (job-listings): %s", title)
-            return resp.json().get("id")
-        logger.debug("WP Job Manager returned %s, trying regular posts", resp.status_code)
+            data = resp.json()
+            logger.info("Posted (status=%s): %s", data.get("status"), title)
+            if data.get("status") != "publish":
+                _force_publish(data.get("id"))
+            return data.get("id")
+        logger.debug("job-listings returned %s, trying tj360/v1/ingest", resp.status_code)
     except Exception as e:
-        logger.debug("WP Job Manager post failed: %s", e)
+        logger.debug("job-listings post failed: %s", e)
+
+    # 2. Fallback: custom tj360/v1/ingest plugin (may create as draft)
+    try:
+        resp = http_request("POST", ingest_endpoint, auth=auth, json=ingest_payload)
+        if resp.status_code in (200, 201):
+            data = resp.json()
+            post_id = data.get("id") or data.get("post_id")
+            logger.info("Posted via tj360/v1/ingest: %s", title)
+            _force_publish(post_id)
+            return post_id or 1
+        logger.debug("tj360/v1/ingest returned %s, trying regular posts", resp.status_code)
+    except Exception as e:
+        logger.debug("tj360/v1/ingest failed: %s", e)
 
     # 3. Last resort: regular posts
     try:

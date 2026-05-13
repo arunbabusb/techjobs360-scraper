@@ -4,7 +4,7 @@ Bulk Publish Draft Jobs & Submit to Google Instant Indexing
 ============================================================
 
 This script:
-1. Fetches all draft job_listing posts from WordPress
+1. Fetches all draft job-listings posts from WordPress
 2. Publishes them (draft → publish)
 3. Submits URLs to Google Indexing API for instant indexing
 
@@ -57,14 +57,14 @@ def validate_credentials():
 
 
 def get_draft_jobs(per_page=100) -> List[Dict]:
-    """Fetch all draft job_listing posts from WordPress"""
+    """Fetch all draft job-listings posts from WordPress"""
     print("📥 Fetching draft jobs from WordPress...")
 
     all_drafts = []
     page = 1
 
     while True:
-        url = f"{WP_URL}/wp-json/wp/v2/job_listing"
+        url = f"{WP_URL}/wp-json/wp/v2/job-listings"
         params = {
             "status": "draft",
             "per_page": per_page,
@@ -116,7 +116,7 @@ def get_draft_jobs(per_page=100) -> List[Dict]:
     return all_drafts
 
 
-def publish_job(job_id: int, post_type: str = "job_listing") -> bool:
+def publish_job(job_id: int, post_type: str = "job-listings") -> bool:
     """Publish a single job (change status from draft to publish)"""
     url = f"{WP_URL}/wp-json/wp/v2/{post_type}/{job_id}"
 
@@ -159,8 +159,8 @@ def bulk_publish_jobs(jobs: List[Dict]) -> List[str]:
 
         print(f"[{i}/{len(jobs)}] Publishing: {title[:60]}...")
 
-        # Try job_listing endpoint first, then posts
-        if publish_job(job_id, "job_listing"):
+        # Try job-listings endpoint first, then posts
+        if publish_job(job_id, "job-listings"):
             success_count += 1
             published_urls.append(link)
             print(f"   ✅ Published: {link}")

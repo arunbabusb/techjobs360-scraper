@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Automation Pro
- * Description: Job source toggle controls, automatic channel notifications (Telegram, WhatsApp, Slack, Discord), and REST API for the TechJobs360 scraper.
- * Version: 2.0.0
+ * Description: Job source toggle controls, draft-publish backlog clearer, channel notifications (Telegram, WhatsApp, Slack, Discord), and REST API for the TechJobs360 scraper.
+ * Version: 2.1.0
  * Author: TechJobs360
  */
 
@@ -11,9 +11,41 @@ if (!defined('ABSPATH')) exit;
 // ============================================================
 // CONSTANTS
 // ============================================================
-define('TJ360_CHANNEL_POSTER_VERSION', '2.0.0');
+define('TJ360_CHANNEL_POSTER_VERSION', '2.1.0');
 define('TJ360_OPTIONS_KEY', 'tj360_channel_poster_settings');
 define('TJ360_SOURCES_KEY', 'tj360_sources_settings');
+
+// ============================================================
+// CAPABILITIES — ensure admin can publish WP Job Manager listings
+// ============================================================
+// Fixes silent draft-only posting via REST API where the user has
+// publish_posts but not publish_job_listings (WPJM uses custom caps).
+
+register_activation_hook(__FILE__, 'tj360_grant_job_listing_caps');
+add_action('admin_init', 'tj360_grant_job_listing_caps');
+
+function tj360_grant_job_listing_caps() {
+    $role = get_role('administrator');
+    if (!$role) return;
+    $job_caps = [
+        'edit_job_listing', 'read_job_listing', 'delete_job_listing',
+        'edit_job_listings', 'edit_others_job_listings', 'publish_job_listings',
+        'read_private_job_listings', 'delete_job_listings',
+        'delete_private_job_listings', 'delete_published_job_listings',
+        'delete_others_job_listings', 'edit_private_job_listings',
+        'edit_published_job_listings', 'manage_job_listings',
+    ];
+    $changed = false;
+    foreach ($job_caps as $cap) {
+        if (!$role->has_cap($cap)) {
+            $role->add_cap($cap);
+            $changed = true;
+        }
+    }
+    if ($changed) {
+        update_option('tj360_caps_granted_at', current_time('c'));
+    }
+}
 
 // ============================================================
 // JOB SOURCES — definitions, options, REST endpoint
@@ -205,9 +237,18 @@ function tj360_render_settings_page() {
     $opts = tj360_get_settings();
 
     if (isset($_GET['settings-updated'])) {
-        $msg = $_GET['settings-updated'] === 'test_sent' ? 'Test notification sent!' :
-               ($_GET['settings-updated'] === 'no_posts'  ? 'No published jobs found to test with.' :
-               'Settings saved.');
+        $u = sanitize_key($_GET['settings-updated']);
+        if ($u === 'bulk_published') {
+            $count = intval($_GET['count'] ?? 0);
+            $total = intval($_GET['total'] ?? 0);
+            $msg = sprintf('🎉 Published %d of %d draft jobs! Visit your site to see them live.', $count, $total);
+        } elseif ($u === 'test_sent') {
+            $msg = 'Test notification sent!';
+        } elseif ($u === 'no_posts') {
+            $msg = 'No published jobs found to test with.';
+        } else {
+            $msg = 'Settings saved.';
+        }
         echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html($msg) . '</strong></p></div>';
     }
     ?>
@@ -269,6 +310,27 @@ function tj360_render_settings_page() {
         </nav>
 
         <?php if ($tab === 'sources'): ?>
+
+            <?php
+            // Show a banner with draft count + Publish-All button
+            $draft_count = wp_count_posts('job_listing')->draft ?? 0;
+            if ($draft_count > 0):
+            ?>
+            <div style="background:#fff8e1;border-left:4px solid #ff9800;padding:14px 18px;margin:16px 0;border-radius:0 6px 6px 0;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+                <div>
+                    <strong style="font-size:15px;">📋 <?php echo number_format($draft_count); ?> draft job<?php echo $draft_count == 1 ? '' : 's'; ?> waiting to publish</strong>
+                    <p style="margin:4px 0 0;color:#666;">These jobs were scraped but never made it live. Click below to publish them all at once.</p>
+                </div>
+                <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" style="margin:0;">
+                    <?php wp_nonce_field('tj360_publish_drafts', 'tj360_publish_nonce'); ?>
+                    <input type="hidden" name="action" value="tj360_publish_drafts">
+                    <button type="submit" class="button button-primary button-large"
+                            onclick="return confirm('Publish all <?php echo intval($draft_count); ?> draft jobs now?');">
+                        🚀 Publish All <?php echo intval($draft_count); ?> Drafts
+                    </button>
+                </form>
+            </div>
+            <?php endif; ?>
 
             <form method="post" action="options.php">
                 <?php settings_fields('tj360_sources_group'); ?>
@@ -871,6 +933,44 @@ function tj360_send_discord(array $opts, array $vars) {
 // ============================================================
 // TEST NOTIFICATION (admin-post handler)
 // ============================================================
+
+// ============================================================
+// BULK PUBLISH DRAFTS — one-click backlog clearer
+// ============================================================
+
+add_action('admin_post_tj360_publish_drafts', 'tj360_handle_publish_drafts');
+function tj360_handle_publish_drafts() {
+    if (!current_user_can('manage_options')) wp_die('Unauthorized');
+    check_admin_referer('tj360_publish_drafts', 'tj360_publish_nonce');
+
+    // Make sure admin has the caps (in case plugin was just uploaded but admin_init didn't fire yet)
+    tj360_grant_job_listing_caps();
+
+    // Find all draft job_listing posts
+    $drafts = get_posts([
+        'post_type'      => 'job_listing',
+        'post_status'    => 'draft',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+    ]);
+
+    $published = 0;
+    foreach ($drafts as $post_id) {
+        $result = wp_update_post(['ID' => $post_id, 'post_status' => 'publish'], true);
+        if (!is_wp_error($result) && $result > 0) {
+            $published++;
+        }
+    }
+
+    wp_safe_redirect(add_query_arg([
+        'page'             => 'tj360-channel-poster',
+        'tab'              => 'sources',
+        'settings-updated' => 'bulk_published',
+        'count'            => $published,
+        'total'            => count($drafts),
+    ], admin_url('options-general.php')));
+    exit;
+}
 
 add_action('admin_post_tj360_test_notification', 'tj360_handle_test_notification');
 function tj360_handle_test_notification() {
