@@ -15,6 +15,25 @@ posting:
 # JOB SOURCES CONFIGURATION
 # ============================================================================
 sources:
+  # === PREMIUM DIRECT COMPANY SOURCES (No API key needed) ===
+  # These pull directly from company ATS boards — highest quality tech jobs.
+  # Run once per scraper run (not per search query).
+
+  greenhouse:
+    enabled: true
+    limit_per_company: 8
+    comment: "Direct from 50+ top tech company Greenhouse boards (Shopify, Cloudflare, Datadog, etc.)"
+
+  lever:
+    enabled: true
+    limit_per_company: 8
+    comment: "Direct from 40+ tech company Lever boards (Netflix, Reddit, OpenAI, Anthropic, etc.)"
+
+  themuse:
+    enabled: true
+    limit: 160
+    comment: "The Muse — curated tech roles, free public API"
+
   # === PAID/API SOURCES (Requires API Keys) ===
 
   jsearch:

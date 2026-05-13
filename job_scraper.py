@@ -586,6 +586,164 @@ def query_reed(query: str, location: Optional[str] = None, limit: int = 20) -> L
         return []
 
 
+# ---------------------------
+# Greenhouse ATS (no API key — direct company job boards)
+# Pulls real listings from 50+ top tech companies
+# ---------------------------
+GREENHOUSE_COMPANIES = [
+    "shopify", "airbnb", "lyft", "discord", "figma", "notion", "airtable",
+    "brex", "plaid", "chime", "carta", "lattice", "rippling", "gusto",
+    "zendesk", "datadog", "mongodb", "elastic", "hashicorp", "cloudflare",
+    "gitlab", "asana", "miro", "segment", "amplitude", "dropbox", "pinterest",
+    "doordash", "robinhood", "instacart", "faire", "udemy", "duolingo",
+    "bumble", "ramp", "mercury", "deel", "postman", "dbt-labs", "supabase",
+    "netlify", "vercel", "render", "fly-io", "grafana", "sentry",
+    "planetscale", "neon", "hasura", "prisma", "redpanda", "temporal",
+    "cockroachdb", "clickhouse", "materialize", "starburst", "databricks",
+    "confluent", "imply", "airbyte", "fivetran", "dremio", "hightouch",
+    "census-data", "elementary-data", "metabase", "hex", "mode", "preset",
+    "lightdash", "cube", "atlan", "metaphor", "selectstar",
+]
+
+def query_greenhouse(companies: Optional[List[str]] = None, limit_per_company: int = 8) -> List[Dict]:
+    """Pull jobs directly from Greenhouse ATS boards for top tech companies."""
+    companies = companies or GREENHOUSE_COMPANIES
+    jobs = []
+    for company in companies:
+        try:
+            url = f"https://boards-api.greenhouse.io/v1/boards/{company}/jobs"
+            resp = http_request("GET", url)
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            count = 0
+            for item in data.get("jobs", []):
+                if count >= limit_per_company:
+                    break
+                loc = item.get("location", {})
+                location = loc.get("name", "") if isinstance(loc, dict) else str(loc)
+                jobs.append({
+                    "id": f"gh-{company}-{item.get('id')}",
+                    "title": item.get("title", ""),
+                    "company": item.get("company", {}).get("name", company.replace("-", " ").title())
+                              if isinstance(item.get("company"), dict) else company.replace("-", " ").title(),
+                    "location": location,
+                    "description": item.get("content", ""),
+                    "url": item.get("absolute_url", ""),
+                    "raw": item,
+                })
+                count += 1
+            if count:
+                logger.info("Greenhouse %s: %d jobs", company, count)
+            time.sleep(0.2)
+        except Exception as e:
+            logger.debug("Greenhouse %s failed: %s", company, e)
+    logger.info("Greenhouse total: %d jobs from %d companies", len(jobs), len(companies))
+    return jobs
+
+
+# ---------------------------
+# Lever ATS (no API key — direct company job boards)
+# Pulls real listings from 40+ top tech companies / startups
+# ---------------------------
+LEVER_COMPANIES = [
+    "netflix", "reddit", "canva", "openai", "anthropic", "cohere", "mistral",
+    "perplexity", "huggingface", "stability", "together-ai", "modal",
+    "scale-ai", "labelbox", "weights-biases", "determined-ai",
+    "retool", "linear", "loom", "descript", "captions", "superhuman",
+    "coda", "craft", "mem", "reflect", "obsidian", "roam",
+    "stripe", "square", "adyen", "checkout", "bolt", "marqeta", "lithic",
+    "modern-treasury", "column", "unit", "treasury-prime",
+    "figma", "framer", "webflow", "bubble", "glide", "softr",
+    "github", "jetbrains", "sourcegraph", "tabnine", "codeium",
+    "clickup", "height", "plane", "basecamp", "twist",
+    "mattermost", "lark", "pumble", "around", "gather-town",
+]
+
+def query_lever(companies: Optional[List[str]] = None, limit_per_company: int = 8) -> List[Dict]:
+    """Pull jobs directly from Lever ATS boards for top tech companies."""
+    companies = companies or LEVER_COMPANIES
+    jobs = []
+    for company in companies:
+        try:
+            url = f"https://api.lever.co/v0/postings/{company}"
+            params = {"mode": "json", "limit": limit_per_company}
+            resp = http_request("GET", url, params=params)
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            if not isinstance(data, list):
+                continue
+            count = 0
+            for item in data[:limit_per_company]:
+                categories = item.get("categories") or {}
+                description = item.get("descriptionPlain") or item.get("description") or ""
+                if description and len(description) > 5000:
+                    description = description[:5000]
+                jobs.append({
+                    "id": f"lv-{item.get('id', company + '-' + str(count))}",
+                    "title": item.get("text", ""),
+                    "company": item.get("company", company.replace("-", " ").title()),
+                    "location": categories.get("location", "Remote"),
+                    "description": description,
+                    "url": item.get("hostedUrl", ""),
+                    "raw": item,
+                })
+                count += 1
+            if count:
+                logger.info("Lever %s: %d jobs", company, count)
+            time.sleep(0.2)
+        except Exception as e:
+            logger.debug("Lever %s failed: %s", company, e)
+    logger.info("Lever total: %d jobs from %d companies", len(jobs), len(companies))
+    return jobs
+
+
+# ---------------------------
+# The Muse API (free, tech-focused)
+# ---------------------------
+def query_themuse(limit: int = 100, categories: Optional[List[str]] = None) -> List[Dict]:
+    """Query The Muse public jobs API — good quality tech roles, no key required."""
+    categories = categories or [
+        "Software Engineer", "Data Science", "DevOps", "Product", "Design",
+        "Data & Analytics", "IT & Systems", "QA & Testing",
+    ]
+    jobs = []
+    seen: Set[str] = set()
+    for category in categories:
+        try:
+            url = "https://www.themuse.com/api/public/jobs"
+            params = {"category": category, "page": 0, "count": min(limit // len(categories) + 1, 20)}
+            resp = http_request("GET", url, params=params)
+            if resp.status_code != 200:
+                logger.debug("The Muse returned %s for %r", resp.status_code, category)
+                continue
+            data = resp.json()
+            for item in data.get("results", []):
+                job_id = str(item.get("id", ""))
+                if job_id in seen:
+                    continue
+                seen.add(job_id)
+                company = item.get("company", {})
+                company_name = company.get("name", "") if isinstance(company, dict) else str(company)
+                locations = item.get("locations", [])
+                location = locations[0].get("name", "") if locations else "Remote"
+                jobs.append({
+                    "id": f"muse-{job_id}",
+                    "title": item.get("name", ""),
+                    "company": company_name,
+                    "location": location,
+                    "description": item.get("contents", ""),
+                    "url": item.get("refs", {}).get("landing_page", ""),
+                    "raw": item,
+                })
+            time.sleep(0.3)
+        except Exception as e:
+            logger.warning("The Muse query failed for %r: %s", category, e)
+    logger.info("The Muse total: %d jobs", len(jobs))
+    return jobs
+
+
 # -------------------------
 # Indeed HTML parse (careful)
 # -------------------------
@@ -872,6 +1030,78 @@ def main():
     logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
     total_new = 0
+
+    # ---------------------------------------------------------------
+    # DIRECT COMPANY SOURCES — run once per scraper run
+    # Greenhouse + Lever + The Muse pull from company ATS boards.
+    # They don't take search queries; just return all open roles.
+    # ---------------------------------------------------------------
+    direct_candidates: List[Dict] = []
+    for src in sources_cfg:
+        stype = src.get("type")
+        try:
+            if stype == "greenhouse":
+                direct_candidates += query_greenhouse(
+                    companies=src.get("companies") or None,
+                    limit_per_company=src.get("limit_per_company", 8),
+                )
+            elif stype == "lever":
+                direct_candidates += query_lever(
+                    companies=src.get("companies") or None,
+                    limit_per_company=src.get("limit_per_company", 8),
+                )
+            elif stype == "themuse":
+                direct_candidates += query_themuse(
+                    limit=src.get("limit", 100),
+                    categories=src.get("categories") or None,
+                )
+        except Exception as e:
+            logger.warning("Direct source %s failed: %s", stype, e)
+
+    if direct_candidates:
+        logger.info("Direct company sources: %d total candidates", len(direct_candidates))
+        if QUALITY_FILTER_ENABLED:
+            direct_candidates, rejected = filter_jobs(direct_candidates)
+            logger.info("Quality filter (direct): %d accepted, %d rejected", len(direct_candidates), len(rejected))
+
+        for job in direct_candidates:
+            hkey = (job.get("id") or job.get("url") or job.get("title") or "")
+            if not hkey:
+                continue
+            jhash = hashlib.sha1(str(hkey).encode("utf-8")).hexdigest()
+            if jhash in dedup_hashes:
+                continue
+            cls = classify_job(job.get("title") or "", job.get("description") or "")
+            job["_classification"] = cls
+            raw = job.get("raw") or {}
+            domain = raw.get("company_domain") or (slugify(job.get("company") or "").replace("-", "") + ".com")
+            logo_bytes = fetch_logo(domain) if domain else None
+            if logo_bytes:
+                try:
+                    img = Image.open(BytesIO(logo_bytes))
+                    img.thumbnail((600, 600))
+                    out = BytesIO()
+                    fmt = img.format or "PNG"
+                    img.save(out, format=fmt)
+                    filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{fmt.lower()}"
+                    media_id = upload_media_to_wp(out.getvalue(), filename)
+                    if media_id:
+                        job["_featured_media_id"] = media_id
+                except Exception as e:
+                    logger.debug("Logo processing error: %s", e)
+            post_id = post_to_wp(job, "global", "", posting_cfg)
+            if post_id:
+                total_new += 1
+                dedup.append({
+                    "hash": jhash,
+                    "title": job.get("title"),
+                    "company": job.get("company"),
+                    "location": job.get("location"),
+                    "url": job.get("url"),
+                    "first_seen": int(time.time()),
+                })
+                dedup_hashes.add(jhash)
+
     for cont_id in continents:
         cont_data = continents_cfg.get(cont_id, {})
         cont_name = cont_id.replace("_", " ").title()
