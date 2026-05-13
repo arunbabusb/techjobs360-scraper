@@ -81,12 +81,13 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     """
     score = 100  # Start with perfect score, deduct for issues
 
-    # Extract fields
-    title = (job.get('title') or '').strip()
-    company = (job.get('company') or '').strip()
-    description = (job.get('description') or '').strip()
-    url = (job.get('url') or '').strip()
-    location = (job.get('location') or '').strip()
+    # Extract fields — normalise any field that could arrive as a list
+    def _str(v): return (', '.join(v) if isinstance(v, list) else str(v or '')).strip()
+    title       = _str(job.get('title'))
+    company     = _str(job.get('company'))
+    description = _str(job.get('description'))
+    url         = _str(job.get('url'))
+    location    = _str(job.get('location'))
 
     # Check 1: Required fields
     if not title:
