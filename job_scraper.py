@@ -845,6 +845,24 @@ def pick_continent_by_weekday(continents: List[str]) -> Optional[str]:
         return target
     return continents[0] if continents else None
 
+def fetch_wp_enabled_sources() -> Optional[List[str]]:
+    """Query the WordPress tj360/v1/sources REST endpoint for the live source toggle state.
+    Returns a list of enabled source keys, or None if the endpoint is unreachable."""
+    if not WP_URL:
+        return None
+    try:
+        resp = http_request("GET", WP_URL.rstrip("/") + "/wp-json/tj360/v1/sources")
+        if resp.status_code == 200:
+            data = resp.json()
+            enabled = data.get("enabled")
+            if isinstance(enabled, list):
+                logger.info("WP source toggles loaded: %s", ", ".join(enabled) or "none")
+                return enabled
+    except Exception as e:
+        logger.debug("Could not fetch WP source toggles (using config.yaml): %s", e)
+    return None
+
+
 def main():
     config = load_config()
     dedup = load_dedup()
@@ -861,13 +879,27 @@ def main():
     continents_cfg = config.get("continents", {}) or {}
     posting_cfg = config.get("posting", {}) or {}
 
+    # Fetch live source toggle state from WordPress admin (overrides config.yaml).
+    # Falls back to config.yaml when endpoint is unreachable.
+    wp_enabled_sources = fetch_wp_enabled_sources()
+
     # Convert sources dict to list format for compatibility
     sources_list = []
     for source_name, source_config in sources_cfg.items():
-        if isinstance(source_config, dict) and source_config.get("enabled", False):
-            source_config["type"] = source_name
-            sources_list.append(source_config)
+        if not isinstance(source_config, dict):
+            continue
+        if wp_enabled_sources is not None:
+            # WordPress toggle panel is authoritative
+            if source_name not in wp_enabled_sources:
+                logger.debug("Source %s disabled via WP toggle — skipping", source_name)
+                continue
+        elif not source_config.get("enabled", False):
+            continue
+        source_config["type"] = source_name
+        sources_list.append(source_config)
     sources_cfg = sources_list
+
+    logger.info("Active sources: %s", ", ".join(s["type"] for s in sources_cfg) or "none")
 
     # -------------------------
     # Determine which continents to process

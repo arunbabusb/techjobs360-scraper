@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: TechJobs360 Channel Poster
- * Description: Automatically posts new job listings to Telegram, WhatsApp, Slack, and Discord channels when published.
- * Version: 1.0.0
+ * Plugin Name: TechJobs360 Automation Pro
+ * Description: Job source toggle controls, automatic channel notifications (Telegram, WhatsApp, Slack, Discord), and REST API for the TechJobs360 scraper.
+ * Version: 2.0.0
  * Author: TechJobs360
  */
 
@@ -11,8 +11,96 @@ if (!defined('ABSPATH')) exit;
 // ============================================================
 // CONSTANTS
 // ============================================================
-define('TJ360_CHANNEL_POSTER_VERSION', '1.0.0');
+define('TJ360_CHANNEL_POSTER_VERSION', '2.0.0');
 define('TJ360_OPTIONS_KEY', 'tj360_channel_poster_settings');
+define('TJ360_SOURCES_KEY', 'tj360_sources_settings');
+
+// ============================================================
+// JOB SOURCES — definitions, options, REST endpoint
+// ============================================================
+
+function tj360_source_definitions(): array {
+    return [
+        // ── Premium (require API keys) ──────────────────────────
+        'jsearch'        => ['label' => 'JSearch (RapidAPI)',     'badge' => 'premium', 'desc' => 'Requires JSEARCH_API_KEY secret',         'default' => true],
+        'adzuna'         => ['label' => 'Adzuna',                 'badge' => 'premium', 'desc' => 'Global jobs — requires Adzuna API keys',  'default' => true],
+        'reed'           => ['label' => 'Reed UK',                'badge' => 'premium', 'desc' => 'UK jobs — requires REED_API_KEY secret',  'default' => true],
+        // ── Free APIs ───────────────────────────────────────────
+        'remotive'       => ['label' => 'Remotive',               'badge' => 'free',    'desc' => 'Free remote tech jobs API',               'default' => true],
+        'remoteok'       => ['label' => 'RemoteOK',               'badge' => 'free',    'desc' => 'One of the largest free remote boards',   'default' => true],
+        'arbeitnow'      => ['label' => 'Arbeitnow',              'badge' => 'free',    'desc' => 'Free European remote jobs',               'default' => true],
+        'jobicy'         => ['label' => 'Jobicy',                 'badge' => 'free',    'desc' => 'Free remote jobs, good tech coverage',    'default' => true],
+        'himalayas'      => ['label' => 'Himalayas',              'badge' => 'free',    'desc' => 'Modern free remote job board',            'default' => true],
+        'weworkremotely' => ['label' => 'WeWorkRemotely',         'badge' => 'free',    'desc' => 'Established remote-only job board',       'default' => true],
+        // ── India-specific ──────────────────────────────────────
+        'india_naukri'   => ['label' => 'Naukri (India)',         'badge' => 'india',   'desc' => 'India\'s largest job board',             'default' => false],
+        'india_shine'    => ['label' => 'Shine (India)',          'badge' => 'india',   'desc' => 'Indian jobs from Shine.com',              'default' => false],
+        'india_foundit'  => ['label' => 'Foundit / Monster India','badge' => 'india',   'desc' => 'Jobs from Foundit (ex-Monster India)',    'default' => false],
+        'india_iimjobs'  => ['label' => 'IIMJobs (India)',        'badge' => 'india',   'desc' => 'Premium Indian management & tech jobs',   'default' => false],
+        // ── HTML scrapers (fragile) ─────────────────────────────
+        'indeed'         => ['label' => 'Indeed (HTML scraper)',  'badge' => 'scraper', 'desc' => 'Fragile HTML scrape — may break anytime','default' => false],
+        'linkedin'       => ['label' => 'LinkedIn (HTML scraper)','badge' => 'scraper', 'desc' => 'Very fragile — high bot-detection risk',  'default' => false],
+    ];
+}
+
+function tj360_get_source_settings(): array {
+    $defs   = tj360_source_definitions();
+    $saved  = get_option(TJ360_SOURCES_KEY, []);
+    $result = [];
+    foreach ($defs as $key => $def) {
+        $result[$key] = isset($saved[$key]) ? (bool) $saved[$key] : $def['default'];
+    }
+    return $result;
+}
+
+function tj360_sanitize_sources(array $input): array {
+    $clean = [];
+    foreach (array_keys(tj360_source_definitions()) as $key) {
+        $clean[$key] = !empty($input[$key]);
+    }
+    return $clean;
+}
+
+add_action('admin_init', 'tj360_register_sources_settings');
+function tj360_register_sources_settings() {
+    register_setting('tj360_sources_group', TJ360_SOURCES_KEY, ['sanitize_callback' => 'tj360_sanitize_sources']);
+}
+
+// REST endpoint: GET /wp-json/tj360/v1/sources  (public — scraper polls this)
+//               POST /wp-json/tj360/v1/sources  (admin-only — toggle from API)
+add_action('rest_api_init', 'tj360_register_sources_rest_route');
+function tj360_register_sources_rest_route() {
+    register_rest_route('tj360/v1', '/sources', [
+        [
+            'methods'             => 'GET',
+            'callback'            => 'tj360_rest_get_sources',
+            'permission_callback' => '__return_true',
+        ],
+        [
+            'methods'             => 'POST',
+            'callback'            => 'tj360_rest_update_sources',
+            'permission_callback' => fn() => current_user_can('manage_options'),
+            'args'                => ['sources' => ['type' => 'object', 'required' => true]],
+        ],
+    ]);
+}
+
+function tj360_rest_get_sources(WP_REST_Request $request): WP_REST_Response {
+    $enabled = array_keys(array_filter(tj360_get_source_settings()));
+    return new WP_REST_Response([
+        'enabled'  => $enabled,
+        'all'      => tj360_get_source_settings(),
+        'updated'  => get_option(TJ360_SOURCES_KEY . '_updated', 'never'),
+    ], 200);
+}
+
+function tj360_rest_update_sources(WP_REST_Request $request): WP_REST_Response {
+    $sources = $request->get_param('sources');
+    $clean   = tj360_sanitize_sources((array) $sources);
+    update_option(TJ360_SOURCES_KEY, $clean);
+    update_option(TJ360_SOURCES_KEY . '_updated', current_time('c'));
+    return new WP_REST_Response(['success' => true, 'enabled' => array_keys(array_filter($clean))], 200);
+}
 
 // ============================================================
 // ADMIN SETTINGS PAGE
@@ -113,52 +201,187 @@ function tj360_render_settings_page() {
         wp_die(__('You do not have permission to access this page.'));
     }
 
+    $tab  = sanitize_key($_GET['tab'] ?? 'channels');
     $opts = tj360_get_settings();
 
-    // Show save notice
     if (isset($_GET['settings-updated'])) {
-        echo '<div class="notice notice-success is-dismissible"><p><strong>Settings saved.</strong></p></div>';
+        $msg = $_GET['settings-updated'] === 'test_sent' ? 'Test notification sent!' :
+               ($_GET['settings-updated'] === 'no_posts'  ? 'No published jobs found to test with.' :
+               'Settings saved.');
+        echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html($msg) . '</strong></p></div>';
     }
     ?>
     <div class="wrap">
-        <h1>TechJobs360 Channel Poster</h1>
-        <p>Configure which messaging channels receive a notification when a new job is published on your site.</p>
+        <h1>TechJobs360 Automation Pro</h1>
 
-        <form method="post" action="options.php">
-            <?php settings_fields('tj360_channel_poster_group'); ?>
+        <style>
+            .tj360-tabs { display:flex; gap:4px; margin:16px 0; border-bottom:2px solid #ddd; }
+            .tj360-tabs a {
+                padding:8px 18px; text-decoration:none; font-weight:600;
+                border:2px solid transparent; border-bottom:none; border-radius:4px 4px 0 0;
+                color:#555; background:#f5f5f5;
+            }
+            .tj360-tabs a.active { background:#fff; border-color:#ddd; color:#0073aa; margin-bottom:-2px; }
+            /* Toggle switch */
+            .tj360-source-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:12px; margin:16px 0; }
+            .tj360-source-card {
+                display:flex; align-items:center; justify-content:space-between;
+                padding:12px 16px; border:1px solid #e0e0e0; border-radius:8px;
+                background:#fafafa; gap:12px;
+            }
+            .tj360-source-card:hover { border-color:#0073aa; background:#f0f7ff; }
+            .tj360-source-info { flex:1; }
+            .tj360-source-info strong { display:block; font-size:13px; color:#1d2327; }
+            .tj360-source-info small { color:#777; font-size:11px; }
+            .tj360-badge {
+                display:inline-block; font-size:10px; font-weight:700; padding:1px 6px;
+                border-radius:3px; text-transform:uppercase; margin-left:5px; vertical-align:middle;
+            }
+            .badge-free    { background:#d4edda; color:#155724; }
+            .badge-premium { background:#fff3cd; color:#856404; }
+            .badge-india   { background:#cce5ff; color:#004085; }
+            .badge-scraper { background:#f8d7da; color:#721c24; }
+            /* iOS-style toggle */
+            .tj360-toggle { position:relative; display:inline-block; width:46px; height:26px; flex-shrink:0; }
+            .tj360-toggle input { opacity:0; width:0; height:0; }
+            .tj360-slider {
+                position:absolute; cursor:pointer; inset:0;
+                background:#ccc; border-radius:26px; transition:.3s;
+            }
+            .tj360-slider:before {
+                content:''; position:absolute;
+                height:20px; width:20px; left:3px; bottom:3px;
+                background:#fff; border-radius:50%; transition:.3s;
+                box-shadow:0 1px 3px rgba(0,0,0,.3);
+            }
+            .tj360-toggle input:checked + .tj360-slider { background:#0073aa; }
+            .tj360-toggle input:checked + .tj360-slider:before { transform:translateX(20px); }
+            .tj360-source-group-title {
+                font-size:12px; font-weight:700; text-transform:uppercase;
+                color:#888; letter-spacing:.5px; margin:20px 0 8px; grid-column:1/-1;
+            }
+        </style>
 
-            <?php tj360_render_telegram_section($opts); ?>
-            <?php tj360_render_whatsapp_section($opts); ?>
-            <?php tj360_render_slack_section($opts); ?>
-            <?php tj360_render_discord_section($opts); ?>
-            <?php tj360_render_general_section($opts); ?>
+        <nav class="tj360-tabs">
+            <a href="?page=tj360-channel-poster&tab=sources"   class="<?php echo $tab==='sources'  ?'active':''; ?>">🔌 Job Sources</a>
+            <a href="?page=tj360-channel-poster&tab=channels"  class="<?php echo $tab==='channels' ?'active':''; ?>">📢 Channels</a>
+            <a href="?page=tj360-channel-poster&tab=general"   class="<?php echo $tab==='general'  ?'active':''; ?>">⚙️ General</a>
+        </nav>
 
-            <?php submit_button('Save Channel Settings'); ?>
-        </form>
+        <?php if ($tab === 'sources'): ?>
 
-        <hr>
-        <h2>Test Notifications</h2>
-        <p>Send a test message to all <em>enabled</em> channels using the most recently published job.</p>
-        <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
-            <?php wp_nonce_field('tj360_test_notification', 'tj360_test_nonce'); ?>
-            <input type="hidden" name="action" value="tj360_test_notification">
-            <?php submit_button('Send Test Notification', 'secondary'); ?>
-        </form>
+            <form method="post" action="options.php">
+                <?php settings_fields('tj360_sources_group'); ?>
+                <?php tj360_render_sources_section(); ?>
+                <?php submit_button('Save Source Settings'); ?>
+            </form>
 
-        <hr>
-        <h2>Message Template Variables</h2>
-        <table class="widefat" style="max-width:500px">
-            <thead><tr><th>Variable</th><th>Replaced with</th></tr></thead>
-            <tbody>
-                <tr><td><code>{title}</code></td><td>Job title</td></tr>
-                <tr><td><code>{company}</code></td><td>Company name</td></tr>
-                <tr><td><code>{location}</code></td><td>Job location</td></tr>
-                <tr><td><code>{url}</code></td><td>Job URL on your site</td></tr>
-                <tr><td><code>{description}</code></td><td>Truncated job description</td></tr>
-                <tr><td><code>{date}</code></td><td>Publication date</td></tr>
-            </tbody>
-        </table>
+        <?php elseif ($tab === 'channels'): ?>
+
+            <p>Configure which messaging channels receive a notification when a new job is published.</p>
+            <form method="post" action="options.php">
+                <?php settings_fields('tj360_channel_poster_group'); ?>
+                <?php tj360_render_telegram_section($opts); ?>
+                <?php tj360_render_whatsapp_section($opts); ?>
+                <?php tj360_render_slack_section($opts); ?>
+                <?php tj360_render_discord_section($opts); ?>
+                <?php submit_button('Save Channel Settings'); ?>
+            </form>
+
+            <hr>
+            <h2>Test Notifications</h2>
+            <p>Send a test message to all <em>enabled</em> channels using the most recently published job.</p>
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <?php wp_nonce_field('tj360_test_notification', 'tj360_test_nonce'); ?>
+                <input type="hidden" name="action" value="tj360_test_notification">
+                <?php submit_button('Send Test Notification', 'secondary'); ?>
+            </form>
+
+            <hr>
+            <h2>Message Template Variables</h2>
+            <table class="widefat" style="max-width:500px">
+                <thead><tr><th>Variable</th><th>Replaced with</th></tr></thead>
+                <tbody>
+                    <tr><td><code>{title}</code></td><td>Job title</td></tr>
+                    <tr><td><code>{company}</code></td><td>Company name</td></tr>
+                    <tr><td><code>{location}</code></td><td>Job location</td></tr>
+                    <tr><td><code>{url}</code></td><td>Job URL on your site</td></tr>
+                    <tr><td><code>{description}</code></td><td>Truncated job description</td></tr>
+                    <tr><td><code>{date}</code></td><td>Publication date</td></tr>
+                </tbody>
+            </table>
+
+        <?php elseif ($tab === 'general'): ?>
+
+            <form method="post" action="options.php">
+                <?php settings_fields('tj360_channel_poster_group'); ?>
+                <?php tj360_render_general_section($opts); ?>
+                <?php submit_button('Save General Settings'); ?>
+            </form>
+
+        <?php endif; ?>
     </div>
+    <?php
+}
+
+function tj360_render_sources_section() {
+    $defs    = tj360_source_definitions();
+    $current = tj360_get_source_settings();
+    $key     = TJ360_SOURCES_KEY;
+
+    $groups = [
+        'premium' => '⭐ Premium Sources (API keys required)',
+        'free'    => '🆓 Free Sources (no keys needed)',
+        'india'   => '🇮🇳 India-Specific Sources',
+        'scraper' => '⚠️ HTML Scrapers (fragile)',
+    ];
+    ?>
+    <h2 style="background:#0073aa;color:#fff;padding:8px 14px;border-radius:4px;margin-top:24px">
+        Job Source Toggle Control
+    </h2>
+    <p>
+        Turn individual job sources on or off. The scraper queries
+        <code><?php echo esc_url(rest_url('tj360/v1/sources')); ?></code>
+        before each run and respects these settings automatically.
+    </p>
+
+    <div class="tj360-source-grid">
+        <?php foreach ($groups as $badge => $group_label): ?>
+            <div class="tj360-source-group-title"><?php echo esc_html($group_label); ?></div>
+            <?php foreach ($defs as $src_key => $def):
+                if ($def['badge'] !== $badge) continue;
+                $checked = !empty($current[$src_key]);
+            ?>
+            <div class="tj360-source-card">
+                <div class="tj360-source-info">
+                    <strong>
+                        <?php echo esc_html($def['label']); ?>
+                        <span class="tj360-badge badge-<?php echo esc_attr($def['badge']); ?>">
+                            <?php echo esc_html($def['badge']); ?>
+                        </span>
+                    </strong>
+                    <small><?php echo esc_html($def['desc']); ?></small>
+                </div>
+                <label class="tj360-toggle" title="Toggle <?php echo esc_attr($def['label']); ?>">
+                    <input type="checkbox"
+                           name="<?php echo esc_attr($key); ?>[<?php echo esc_attr($src_key); ?>]"
+                           value="1"
+                           <?php checked($checked); ?>>
+                    <span class="tj360-slider"></span>
+                </label>
+            </div>
+            <?php endforeach; ?>
+        <?php endforeach; ?>
+    </div>
+
+    <p style="margin-top:16px;padding:10px 14px;background:#f0f7ff;border-left:4px solid #0073aa;border-radius:0 4px 4px 0">
+        <strong>Scraper REST API:</strong>
+        The Python scraper fetches enabled sources from
+        <a href="<?php echo esc_url(rest_url('tj360/v1/sources')); ?>" target="_blank">
+            <?php echo esc_url(rest_url('tj360/v1/sources')); ?>
+        </a>
+        before each run. No redeploy needed — changes take effect on the next scraper run.
+    </p>
     <?php
 }
 
