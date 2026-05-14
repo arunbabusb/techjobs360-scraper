@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
  * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Includes responsive admin UI with one-click copy templates.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: TechJobs360
  */
 
@@ -23,7 +23,25 @@ define('FSWJM_FIELD_MAP', [
 ]);
 
 // ============================================================
+// REGISTER meta fields as REST-accessible so scraper can set them
+// ============================================================
+add_action('init', 'fswjm_register_meta');
+function fswjm_register_meta(): void {
+    $fields = ['_company_name', '_job_location', '_application', '_job_expires', '_filled'];
+    foreach ($fields as $key) {
+        register_post_meta('job_listing', $key, [
+            'show_in_rest'  => true,
+            'single'        => true,
+            'type'          => 'string',
+            'auth_callback' => function () { return current_user_can('edit_posts'); },
+        ]);
+    }
+}
+
+// ============================================================
 // SYNC: copy hidden fields → public aliases on every job save
+// Also extracts from post content when meta is empty (scraper
+// embeds "Company: X" / "Location: X" in the post body)
 // ============================================================
 
 add_action('save_post_job_listing', 'fswjm_sync_fields', 20, 1);
@@ -32,12 +50,38 @@ function fswjm_sync_fields(int $post_id): void {
     if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
         return;
     }
+
+    // Fill _company_name / _job_location from post content if meta is empty
+    fswjm_backfill_meta_from_content($post_id);
+
     foreach (FSWJM_FIELD_MAP as $alias => $cfg) {
         [$source, $fallback] = $cfg;
         $value = get_post_meta($post_id, $source, true) ?: $fallback;
         update_post_meta($post_id, $alias, $value);
     }
     update_option('fswjm_last_sync', time());
+}
+
+function fswjm_backfill_meta_from_content(int $post_id): void {
+    $post = get_post($post_id);
+    if (!$post) return;
+    $content = wp_strip_all_tags($post->post_content);
+
+    // Extract "Company: CommandLink" pattern the scraper embeds in content
+    if (empty(get_post_meta($post_id, '_company_name', true))) {
+        if (preg_match('/Company[:\s]+([^\n\r📍🌍🚀]+)/u', $content, $m)) {
+            $company = trim(preg_replace('/[\x{1F300}-\x{1FFFF}]/u', '', $m[1]));
+            if ($company) update_post_meta($post_id, '_company_name', $company);
+        }
+    }
+
+    // Extract "Location: Argentina" pattern
+    if (empty(get_post_meta($post_id, '_job_location', true))) {
+        if (preg_match('/Location[:\s]+([^\n\r🌍🚀📋]+)/u', $content, $m)) {
+            $location = trim(preg_replace('/[\x{1F300}-\x{1FFFF}]/u', '', $m[1]));
+            if ($location) update_post_meta($post_id, '_job_location', $location);
+        }
+    }
 }
 
 // Fire when scraper publishes via REST API
