@@ -1079,6 +1079,168 @@ li[class*="remote"] .job-type {
 
 
 /* ============================================================================
+   8B. JOB LISTING CARD — WP JOB MANAGER STRUCTURE FIXES
+   ============================================================================
+
+   WP Job Manager wraps the entire card in <a href="job-url">.
+   That makes every child element inherit blue link colour + underline.
+   We reset colour/decoration on the wrapper, then re-apply per element.
+   ============================================================================ */
+
+/* ── Reset the card anchor so text inside doesn't turn blue ── */
+ul.job_listings li.job_listing > a,
+ul.job_listings li.job_listing a.job_listing-clickbox {
+    display: flex          !important;
+    flex-direction: column !important;
+    gap: var(--tj-space-2) !important;
+    color: inherit         !important;   /* ← kills the blue bleed */
+    text-decoration: none  !important;
+    width: 100%            !important;
+}
+
+/* ── Ensure .position is a single column (not two-col) ── */
+ul.job_listings li.job_listing .position,
+ul.job_listings li.job_listing > a > .position {
+    display: flex          !important;
+    flex-direction: column !important;
+    gap: 4px               !important;
+    width: 100%            !important;
+}
+
+/* ── HIDE full job description / entry content from listing cards ── */
+ul.job_listings li.job_listing .job-description,
+ul.job_listings li.job_listing .job_description,
+ul.job_listings li.job_listing .entry-content,
+ul.job_listings li.job_listing .job-content,
+ul.job_listings li.job_listing .job_content,
+ul.job_listings li.job_listing > a > p,
+ul.job_listings li.job_listing > a > div:not(.position):not(.meta):not(.company-logo-container):not(.job_listing-location):not(.company),
+ul.job_listings li.job_listing .application,
+ul.job_listings li.job_listing .application_button,
+ul.job_listings li.job_listing a[class*="apply"],
+ul.job_listings li.job_listing .job-apply {
+    display: none          !important;
+}
+
+/* ── Fix meta list (location, type, date) — horizontal pill row ── */
+ul.job_listings li.job_listing ul.meta,
+ul.job_listings li.job_listing .meta {
+    display: flex          !important;
+    flex-wrap: wrap        !important;
+    align-items: center    !important;
+    gap: 8px               !important;
+    list-style: none       !important;
+    padding: 0             !important;
+    margin: 4px 0 0        !important;
+}
+
+ul.job_listings li.job_listing ul.meta li,
+ul.job_listings li.job_listing .meta li {
+    padding: 0             !important;
+    border: none           !important;
+    display: inline-flex   !important;
+    align-items: center    !important;
+    font-size: 13px        !important;
+    color: var(--tj-text-muted) !important;
+}
+
+/* ── Fix logo — correct background (gray, not pink) ── */
+ul.job_listings li.job_listing img,
+ul.job_listings li.job_listing .company_logo,
+ul.job_listings li.job_listing .company-logo img,
+ul.job_listings li.job_listing img.company_logo {
+    width: 52px            !important;
+    height: 52px           !important;
+    object-fit: contain    !important;
+    border-radius: var(--tj-radius) !important;
+    background: var(--tj-bg) !important;  /* light gray — not pink */
+    border: 1px solid var(--tj-border) !important;
+    padding: 8px           !important;
+    margin-bottom: var(--tj-space-2) !important;
+    display: block         !important;
+}
+
+/* ── Title re-assertion — dark, not blue ── */
+ul.job_listings li.job_listing h3,
+ul.job_listings li.job_listing h3 a,
+ul.job_listings li.job_listing .position h3 {
+    font-family: var(--tj-font-heading) !important;
+    font-size: 16px        !important;
+    font-weight: 700       !important;
+    color: var(--tj-navy)  !important;
+    text-decoration: none  !important;
+    line-height: 1.35      !important;
+    margin: 0 0 4px        !important;
+}
+
+ul.job_listings li.job_listing:hover h3,
+ul.job_listings li.job_listing:hover h3 a {
+    color: var(--tj-blue)  !important;
+}
+
+/* ── Company name — dark, not blue ── */
+ul.job_listings li.job_listing .company,
+ul.job_listings li.job_listing .company strong,
+ul.job_listings li.job_listing .company a {
+    display: block         !important;
+    font-size: 14px        !important;
+    font-weight: 600       !important;
+    color: var(--tj-navy-mid) !important;
+    text-decoration: none  !important;
+    margin-bottom: 4px     !important;
+}
+
+/* ── Location ── */
+ul.job_listings li.job_listing .location,
+ul.job_listings li.job_listing li.location {
+    color: var(--tj-text-muted) !important;
+    font-size: 13px        !important;
+    font-weight: 500       !important;
+    text-decoration: none  !important;
+}
+
+/* ── Job type badge ── */
+ul.job_listings li.job_listing .job-type,
+ul.job_listings li.job_listing li.job-type,
+ul.job_listings li.job_listing .job_type {
+    display: inline-flex   !important;
+    align-items: center    !important;
+    height: 22px           !important;
+    padding: 0 10px        !important;
+    border-radius: var(--tj-radius-full) !important;
+    font-size: 11px        !important;
+    font-weight: 600       !important;
+    text-transform: uppercase !important;
+    letter-spacing: .4px   !important;
+    background: var(--tj-blue-light) !important;
+    color: var(--tj-blue)  !important;
+    border: 1px solid rgba(37,99,235,.2) !important;
+    text-decoration: none  !important;
+}
+
+ul.job_listings li.job_listing li.freelance,
+ul.job_listings li.job_listing li[class*="remote"] {
+    background: var(--tj-green-light) !important;
+    color: var(--tj-green)            !important;
+    border-color: rgba(30,126,4,.2)   !important;
+}
+
+/* ── Date ── */
+ul.job_listings li.job_listing .date,
+ul.job_listings li.job_listing li.date {
+    font-size: 12px        !important;
+    color: var(--tj-text-xs) !important;
+    text-decoration: none  !important;
+}
+
+/* ── "View job" pill — shown on card hover ── */
+ul.job_listings li.job_listing .view-job,
+ul.job_listings li.job_listing .more-link {
+    display: none          !important;
+}
+
+
+/* ============================================================================
    9.  SINGLE JOB DETAIL PAGE
    ============================================================================ */
 
