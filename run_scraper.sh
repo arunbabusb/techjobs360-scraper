@@ -28,8 +28,14 @@ fi
 # Use localhost (bypasses QUIC.cloud CDN which blocks REST API)
 # This is REQUIRED for WordPress REST API to work on HeroxHost
 export WP_URL="${WP_URL:-http://127.0.0.1}"
-export WP_USERNAME="${WP_USERNAME:-admintech}"
-export WP_APP_PASSWORD="${WP_APP_PASSWORD:-PGtv jIHn sa1D 9X8f Hur0 3wZo}"
+export WP_USERNAME="${WP_USERNAME:-}"
+export WP_APP_PASSWORD="${WP_APP_PASSWORD:-}"
+export WP_HOST="${WP_HOST:-techjobs360.com}"
+
+if [ -z "$WP_USERNAME" ] || [ -z "$WP_APP_PASSWORD" ]; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: WP_USERNAME and WP_APP_PASSWORD must be set in .env" >> "$LOGFILE"
+    exit 1
+fi
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] WP_URL=$WP_URL" >> "$LOGFILE"
 
@@ -60,6 +66,8 @@ if "$PYTHON_BIN" job_scraper.py >> "$LOGFILE" 2>&1; then
 else
     EXIT_CODE=$?
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: Scraper exited with code $EXIT_CODE" >> "$LOGFILE"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Run complete" >> "$LOGFILE"
+    exit "$EXIT_CODE"
 fi
 
 echo "[$(date '+%Y-%m-%d %H:%M:%S')] Run complete" >> "$LOGFILE"

@@ -157,10 +157,15 @@ function techjobs360_serve_og_image(): void {
     $post_id = absint(get_query_var('tj360_og_post'));
     if (!$post_id || !extension_loaded('gd')) return;
 
-    $post     = get_post($post_id);
-    $title    = $post ? get_the_title($post) : 'Tech Job';
-    $company  = $post ? (get_post_meta($post_id, '_company_name', true) ?: '') : '';
-    $location = $post ? (get_post_meta($post_id, '_job_location', true) ?: 'Remote') : 'Remote';
+    $post = get_post($post_id);
+    if (!$post || $post->post_type !== 'job_listing' || $post->post_status !== 'publish') {
+        status_header(404);
+        exit;
+    }
+
+    $title    = get_the_title($post);
+    $company  = get_post_meta($post_id, '_company_name', true) ?: '';
+    $location = get_post_meta($post_id, '_job_location', true) ?: 'Remote';
 
     $W = 1200; $H = 630;
     $img = imagecreatetruecolor($W, $H);

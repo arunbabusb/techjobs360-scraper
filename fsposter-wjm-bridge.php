@@ -235,15 +235,27 @@ function fswjm_admin_styles(): void {
     <script>
     function fswjmCopy(btnEl, textareaId) {
         var ta = document.getElementById(textareaId);
-        ta.select();
-        document.execCommand('copy');
+        var text = ta.value;
         var orig = btnEl.textContent;
-        btnEl.textContent = '✓ Copied!';
-        btnEl.classList.add('copied');
-        setTimeout(function() {
-            btnEl.textContent = orig;
-            btnEl.classList.remove('copied');
-        }, 2000);
+        function showDone() {
+            btnEl.textContent = '✓ Copied!';
+            btnEl.classList.add('copied');
+            setTimeout(function() {
+                btnEl.textContent = orig;
+                btnEl.classList.remove('copied');
+            }, 2000);
+        }
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(showDone).catch(function() {
+                ta.select();
+                document.execCommand('copy');
+                showDone();
+            });
+        } else {
+            ta.select();
+            document.execCommand('copy');
+            showDone();
+        }
     }
     </script>
     <?php
@@ -274,7 +286,6 @@ function fswjm_render_admin_page(): void {
 
     // Stats
     $total_jobs = wp_count_posts('job_listing')->publish ?? 0;
-    $synced     = (int) get_option('fswjm_total_synced', 0);
     $last_sync  = get_option('fswjm_last_sync', 0);
     $last_sync_str = $last_sync ? human_time_diff($last_sync, time()) . ' ago' : 'Never';
 
