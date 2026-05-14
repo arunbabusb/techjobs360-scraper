@@ -1,0 +1,1150 @@
+/**
+ * ============================================================================
+ *  TECHJOBS360 — UNIVERSAL CSS FIX (Theme-Independent)
+ *  Works with ANY WordPress theme — Astra, Themescaliber, GeneratePress, etc.
+ *  Version: 4.0  |  2026-05-14
+ * ============================================================================
+ *
+ *  HOW TO DEPLOY
+ *  1. WordPress Admin → Appearance → Customize → Additional CSS
+ *  2. SELECT ALL existing CSS and DELETE
+ *  3. PASTE this entire file
+ *  4. Click "Publish"
+ *  5. Hard-refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+ *  6. Clear LiteSpeed / WP Rocket / CDN cache if you have one
+ * ============================================================================
+ */
+
+
+/* ============================================================================
+   DESIGN TOKENS
+   ============================================================================ */
+:root {
+    --c-green:      #1e7e04;
+    --c-green-d:    #186803;
+    --c-green-l:    #f0faf0;
+    --c-navy:       #0F172A;
+    --c-navy-2:     #1e293b;
+    --c-blue:       #2563eb;
+    --c-blue-l:     #eff6ff;
+    --c-bg:         #f1f5f9;
+    --c-white:      #ffffff;
+    --c-border:     #e2e8f0;
+    --c-border-d:   #cbd5e1;
+    --c-text:       #1e293b;
+    --c-muted:      #64748b;
+    --c-xs:         #94a3b8;
+    --r:            10px;
+    --r-lg:         14px;
+    --r-full:       9999px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;600&display=swap');
+
+
+/* ============================================================================
+   1. GLOBAL BASE
+   ============================================================================ */
+
+html {
+    scroll-behavior: smooth !important;
+    overflow-x: hidden !important;
+}
+
+body {
+    overflow-x: hidden !important;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+    color: var(--c-text) !important;
+    background: var(--c-bg) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+*, *::before, *::after { box-sizing: border-box !important; }
+
+/* Global link color */
+a { color: var(--c-blue) !important; text-decoration: none !important; }
+a:hover { color: #1d4ed8 !important; text-decoration: none !important; }
+
+/* Focus rings for keyboard users */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--c-blue) !important;
+    outline-offset: 2px !important;
+}
+
+img { max-width: 100% !important; height: auto !important; }
+p, li, span { color: inherit !important; }
+
+
+/* ============================================================================
+   2. HEADER — Works on ANY theme
+   ============================================================================ */
+
+/* Target every common header wrapper */
+header,
+#header,
+#masthead,
+.site-header,
+.main-header,
+.header-wrap,
+.site-header-wrap,
+[id*="header"],
+[class*="main-header"],
+[class*="site-header"],
+[class*="header-bar"] {
+    background: var(--c-navy) !important;
+    border-bottom: 3px solid var(--c-green) !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+    box-shadow: 0 2px 16px rgba(15,23,42,.3) !important;
+    min-height: 70px !important;
+    max-height: 80px !important;
+}
+
+/* Site name / logo text in header */
+header .site-title,
+header .site-title a,
+#header .site-title a,
+.site-header .site-title,
+.site-header .site-title a,
+.site-header .brand,
+.site-header .logo-text {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+/* Logo image */
+header img.logo,
+header .custom-logo,
+.site-header img[class*="logo"],
+.site-header .site-logo img {
+    max-height: 44px !important;
+    width: auto !important;
+}
+
+
+/* ============================================================================
+   3. NAVIGATION — Universal
+   ============================================================================ */
+
+/* Desktop nav links */
+@media (min-width: 769px) {
+    header nav a,
+    .site-header nav a,
+    #header nav a,
+    header .nav-menu a,
+    header .main-navigation a,
+    header .menu-item a,
+    header ul.menu a,
+    header ul.nav a {
+        color: rgba(255,255,255,.85) !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        padding: 8px 14px !important;
+        border-radius: 6px !important;
+        text-decoration: none !important;
+        transition: all .18s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+
+    header nav a:hover,
+    .site-header nav a:hover,
+    header .menu-item a:hover {
+        color: #ffffff !important;
+        background: rgba(255,255,255,.12) !important;
+        text-decoration: none !important;
+    }
+
+    /* Active page */
+    header .current-menu-item > a,
+    header .current_page_item > a {
+        color: #ffffff !important;
+        background: rgba(30,126,4,.35) !important;
+    }
+}
+
+/* Mobile nav */
+@media (max-width: 768px) {
+    header nav a,
+    .site-header nav a,
+    header .menu-item a {
+        color: rgba(255,255,255,.85) !important;
+        padding: 14px 20px !important;
+        display: block !important;
+        font-size: 15px !important;
+        border-bottom: 1px solid rgba(255,255,255,.07) !important;
+        text-decoration: none !important;
+        min-height: 48px !important;
+    }
+
+    header nav a:hover,
+    header .menu-item a:hover {
+        background: rgba(255,255,255,.08) !important;
+        color: #ffffff !important;
+    }
+
+    /* Hamburger toggle */
+    header .menu-toggle,
+    header button[class*="toggle"],
+    header button[class*="menu"],
+    header .mobile-menu-toggle {
+        background: rgba(255,255,255,.1) !important;
+        border: 1px solid rgba(255,255,255,.2) !important;
+        border-radius: 6px !important;
+        color: #ffffff !important;
+        min-width: 44px !important;
+        min-height: 44px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+}
+
+/* Header CTA / Post Job button */
+header a[href*="post"],
+header a[href*="submit"],
+header .header-cta,
+header .btn-primary,
+header a.button,
+header .nav-cta {
+    background: var(--c-green) !important;
+    color: #ffffff !important;
+    border-radius: var(--r-full) !important;
+    padding: 10px 22px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    box-shadow: 0 2px 8px rgba(30,126,4,.35) !important;
+    transition: all .18s ease !important;
+    border: none !important;
+}
+
+header a[href*="post"]:hover,
+header .btn-primary:hover {
+    background: var(--c-green-d) !important;
+    transform: translateY(-1px) !important;
+    color: #ffffff !important;
+}
+
+
+/* ============================================================================
+   4. PAGE BODY / CONTENT AREA
+   ============================================================================ */
+
+/* Compensate for sticky header */
+body { padding-top: 0 !important; }
+
+/* Main content wrapper */
+.site-content,
+#content,
+#main,
+.main-content,
+[class*="site-content"],
+[class*="main-content"] {
+    background: transparent !important;
+    padding-top: 32px !important;
+}
+
+/* Content container max-width */
+.container,
+.site-container,
+.content-area,
+.ast-container,
+[class*="container"]:not([class*="nav"]):not(header):not(footer) {
+    max-width: 1280px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+}
+
+@media (max-width: 768px) {
+    .container,
+    .site-container,
+    .content-area,
+    [class*="container"]:not([class*="nav"]):not(header):not(footer) {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+}
+
+
+/* ============================================================================
+   5. PAGE / ARCHIVE HERO BANNER
+   ============================================================================ */
+
+.page-header,
+.archive-header,
+.ast-archive-description,
+.jobs-page-header,
+.archive-description-wrap {
+    background: linear-gradient(135deg, var(--c-navy) 0%, #163016 100%) !important;
+    padding: 48px 24px !important;
+    text-align: center !important;
+    margin-bottom: 32px !important;
+}
+
+.page-header h1,
+.archive-header h1,
+.ast-archive-title,
+.archive-title,
+.page-title {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: clamp(22px, 4vw, 40px) !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    margin-bottom: 10px !important;
+    line-height: 1.2 !important;
+}
+
+.page-header p,
+.archive-header p,
+.archive-description {
+    color: rgba(255,255,255,.72) !important;
+    font-size: 16px !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+}
+
+
+/* ============================================================================
+   6. SEARCH FORM
+   ============================================================================ */
+
+.job-search-form,
+.job_search_form,
+form.job_filters,
+.search-jobs-form,
+[class*="job-search"],
+[class*="search_jobs"] {
+    background: var(--c-white) !important;
+    border: 1px solid var(--c-border) !important;
+    border-radius: var(--r-lg) !important;
+    padding: 24px !important;
+    margin-bottom: 32px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.07) !important;
+    width: 100% !important;
+}
+
+.job_search_form input[type="text"],
+.job_search_form input[type="search"],
+.job_search_form select,
+.job-search-form input,
+.job-search-form select,
+form.job_filters input,
+form.job_filters select {
+    height: 48px !important;
+    padding: 0 14px !important;
+    border: 1.5px solid var(--c-border) !important;
+    border-radius: var(--r) !important;
+    font-size: 15px !important;
+    color: var(--c-text) !important;
+    background: var(--c-bg) !important;
+    width: 100% !important;
+    transition: border-color .18s, box-shadow .18s !important;
+}
+
+.job_search_form input:focus,
+.job_search_form select:focus,
+.job-search-form input:focus {
+    outline: none !important;
+    border-color: var(--c-blue) !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12) !important;
+}
+
+.job_search_form input[type="submit"],
+.job_search_form button[type="submit"],
+.job-search-form button,
+.job-search-form input[type="submit"],
+form.job_filters [type="submit"] {
+    height: 48px !important;
+    padding: 0 28px !important;
+    background: var(--c-green) !important;
+    color: #ffffff !important;
+    border: none !important;
+    border-radius: var(--r) !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all .18s ease !important;
+    box-shadow: 0 2px 8px rgba(30,126,4,.3) !important;
+}
+
+.job_search_form input[type="submit"]:hover,
+.job-search-form button:hover {
+    background: var(--c-green-d) !important;
+    transform: translateY(-1px) !important;
+}
+
+
+/* ============================================================================
+   7. JOB LISTING GRID
+   ============================================================================ */
+
+/* Outer container */
+.job_listings,
+.jobs-listing,
+.jobs-list,
+[class*="job_listings"],
+[class*="jobs-listing"] {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+}
+
+/* Grid */
+ul.job_listings,
+.job_listings > ul,
+.jobs-listing-grid,
+[class*="job_listings"] > ul {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+@media (min-width: 600px) {
+    ul.job_listings,
+    .job_listings > ul {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    ul.job_listings,
+    .job_listings > ul {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (min-width: 1400px) {
+    ul.job_listings,
+    .job_listings > ul {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+
+/* ============================================================================
+   8. JOB CARDS — CRITICAL SECTION
+   ============================================================================ */
+
+/* Card shell */
+.job_listing,
+li.job_listing,
+.job-listing,
+li.job-listing,
+.jobs-listing-item {
+    background: var(--c-white) !important;
+    border: 1.5px solid var(--c-border) !important;
+    border-radius: var(--r-lg) !important;
+    padding: 20px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.07) !important;
+    transition: box-shadow .25s ease, transform .25s ease, border-color .18s ease !important;
+    cursor: pointer !important;
+    width: 100% !important;
+}
+
+/* Card hover lift */
+.job_listing:hover,
+li.job_listing:hover {
+    box-shadow: 0 12px 32px rgba(15,23,42,.13) !important;
+    transform: translateY(-3px) !important;
+    border-color: var(--c-border-d) !important;
+}
+
+/* Green left-edge bar on hover */
+.job_listing::before,
+li.job_listing::before {
+    content: "" !important;
+    position: absolute !important;
+    left: 0 !important; top: 0 !important; bottom: 0 !important;
+    width: 4px !important;
+    background: var(--c-green) !important;
+    border-radius: var(--r-lg) 0 0 var(--r-lg) !important;
+    transform: scaleY(0) !important;
+    transform-origin: bottom !important;
+    transition: transform .25s ease !important;
+}
+
+.job_listing:hover::before,
+li.job_listing:hover::before {
+    transform: scaleY(1) !important;
+}
+
+/* ── THE MOST IMPORTANT RULE ──
+   WP Job Manager wraps the whole card in <a>.
+   This stops ALL child text turning blue. */
+ul.job_listings li.job_listing > a,
+ul.job_listings li.job_listing a.job_listing-clickbox,
+.job_listings .job_listing > a {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    color: inherit !important;       /* kills blue bleed */
+    text-decoration: none !important;
+    width: 100% !important;
+}
+
+/* ── HIDE full description from cards (only show on single job page) ── */
+ul.job_listings li.job_listing .job-description,
+ul.job_listings li.job_listing .job_description,
+ul.job_listings li.job_listing .entry-content,
+ul.job_listings li.job_listing .job-content,
+ul.job_listings li.job_listing .job_content,
+ul.job_listings li.job_listing .description,
+ul.job_listings li.job_listing > a > p,
+ul.job_listings li.job_listing .application,
+ul.job_listings li.job_listing .application_button,
+ul.job_listings li.job_listing a[class*="apply"],
+ul.job_listings li.job_listing .job-apply,
+.job_listings .job_listing .job-description,
+.job_listings .job_listing .entry-content {
+    display: none !important;
+}
+
+/* ── .position div = single column ── */
+ul.job_listings li.job_listing .position,
+ul.job_listings li.job_listing > a > .position {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    width: 100% !important;
+}
+
+/* ── Company logo — gray background (not pink) ── */
+ul.job_listings li.job_listing img,
+.job_listing .company_logo,
+.job_listing img.company_logo,
+.job_listing .company-logo img {
+    width: 52px !important;
+    height: 52px !important;
+    object-fit: contain !important;
+    border-radius: var(--r) !important;
+    background: var(--c-bg) !important;
+    border: 1px solid var(--c-border) !important;
+    padding: 8px !important;
+    margin-bottom: 8px !important;
+    display: block !important;
+}
+
+/* ── Job title — dark, bold ── */
+.job_listing h3,
+.job_listing h3 a,
+.job_listing .position h3,
+.job_listing .position h3 a,
+ul.job_listings li h3,
+ul.job_listings li h3 a {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--c-navy) !important;
+    text-decoration: none !important;
+    line-height: 1.35 !important;
+    margin: 0 0 4px !important;
+    transition: color .18s !important;
+}
+
+.job_listing:hover h3,
+.job_listing:hover h3 a {
+    color: var(--c-blue) !important;
+}
+
+/* ── Company name ── */
+.job_listing .company,
+.job_listing .company strong,
+.job_listing .company a,
+ul.job_listings li .company {
+    display: block !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--c-navy-2) !important;
+    text-decoration: none !important;
+    margin-bottom: 2px !important;
+}
+
+/* ── Meta list (location, type, date) ── */
+ul.job_listings li .meta,
+.job_listing .meta,
+.job_listing ul.meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 4px 0 0 !important;
+}
+
+ul.job_listings li .meta li,
+.job_listing .meta li {
+    padding: 0 !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 12px !important;
+    color: var(--c-muted) !important;
+    text-decoration: none !important;
+}
+
+/* ── Location ── */
+.job_listing .location,
+ul.job_listings li .location,
+ul.job_listings li li.location {
+    font-size: 12px !important;
+    color: var(--c-muted) !important;
+    text-decoration: none !important;
+}
+
+/* ── Job type badge ── */
+.job_listing .job-type,
+.job_listing li.job-type,
+.job_listing .job_type,
+ul.job_listings li li.job-type,
+ul.job_listings li li[class*="job-type"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 20px !important;
+    padding: 0 9px !important;
+    border-radius: var(--r-full) !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .4px !important;
+    background: var(--c-blue-l) !important;
+    color: var(--c-blue) !important;
+    border: 1px solid rgba(37,99,235,.2) !important;
+    text-decoration: none !important;
+}
+
+/* Remote / freelance = green badge */
+ul.job_listings li li.freelance,
+ul.job_listings li li[class*="remote"],
+.job_listing li.freelance {
+    background: var(--c-green-l) !important;
+    color: var(--c-green) !important;
+    border-color: rgba(30,126,4,.2) !important;
+}
+
+/* ── Date ── */
+.job_listing .date,
+ul.job_listings li li.date,
+ul.job_listings li .date {
+    font-size: 11px !important;
+    color: var(--c-xs) !important;
+    text-decoration: none !important;
+}
+
+/* Mobile cards */
+@media (max-width: 599px) {
+    .job_listing, li.job_listing { padding: 16px !important; }
+}
+
+
+/* ============================================================================
+   9. SINGLE JOB PAGE
+   ============================================================================ */
+
+/* Job title — big and bold */
+@media (max-width: 768px) {
+    body.single-job_listing .entry-title,
+    body.single-job_listing h1.entry-title,
+    body[class*="single"] .entry-title,
+    body[class*="single"] h1[class*="title"],
+    body[class*="single-job"] h1 {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 22px !important;
+        font-weight: 700 !important;
+        color: var(--c-navy) !important;
+        line-height: 1.25 !important;
+        margin: 0 0 16px !important;
+        padding: 0 !important;
+        word-break: break-word !important;
+    }
+}
+
+@media (min-width: 769px) {
+    body.single-job_listing .entry-title,
+    body.single-job_listing h1.entry-title,
+    body[class*="single"] .entry-title,
+    body[class*="single"] h1[class*="title"],
+    body[class*="single-job"] h1 {
+        font-family: 'Poppins', sans-serif !important;
+        font-size: 34px !important;
+        font-weight: 700 !important;
+        color: var(--c-navy) !important;
+        line-height: 1.2 !important;
+        margin: 0 0 24px !important;
+        padding: 0 !important;
+    }
+}
+
+/* Body text on single page */
+body.single-job_listing .entry-content,
+body[class*="single-job"] .entry-content {
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    color: var(--c-text) !important;
+}
+
+body.single-job_listing .entry-content h2 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    color: var(--c-navy) !important;
+    margin: 28px 0 14px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 2px solid var(--c-border) !important;
+}
+
+body.single-job_listing .entry-content h3 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    color: var(--c-navy) !important;
+    margin: 20px 0 10px !important;
+}
+
+body.single-job_listing .entry-content p,
+body.single-job_listing .entry-content li {
+    color: var(--c-text) !important;
+    margin-bottom: 12px !important;
+}
+
+body.single-job_listing .entry-content ul,
+body.single-job_listing .entry-content ol {
+    padding-left: 24px !important;
+    margin: 12px 0 !important;
+}
+
+/* Apply button */
+.single-job_listing .job-apply,
+.single-job_listing a.application_button,
+.single-job_listing .job_apply_button,
+body.single-job_listing a[class*="apply"],
+body[class*="single-job"] a.application_button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 52px !important;
+    padding: 0 36px !important;
+    background: var(--c-green) !important;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    border-radius: var(--r-full) !important;
+    border: none !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all .18s ease !important;
+    box-shadow: 0 4px 14px rgba(30,126,4,.35) !important;
+    margin: 24px 0 !important;
+}
+
+.single-job_listing .job-apply:hover,
+.single-job_listing a.application_button:hover {
+    background: var(--c-green-d) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 24px rgba(30,126,4,.45) !important;
+    color: #ffffff !important;
+}
+
+/* Breadcrumbs */
+.ast-breadcrumbs, .breadcrumb-trail, .rank-math-breadcrumb, [class*="breadcrumb"] {
+    font-size: 13px !important;
+    color: var(--c-muted) !important;
+    margin-bottom: 20px !important;
+}
+.ast-breadcrumbs a, .breadcrumb-trail a, [class*="breadcrumb"] a {
+    color: var(--c-muted) !important;
+}
+.ast-breadcrumbs a:hover, [class*="breadcrumb"] a:hover {
+    color: var(--c-blue) !important;
+}
+
+
+/* ============================================================================
+   10. ADSENSE / ADS
+   ============================================================================ */
+
+ins.adsbygoogle,
+.adsbygoogle {
+    display: block !important;
+    width: 100% !important;
+    max-width: 728px !important;
+    min-height: 90px !important;
+    margin: 0 auto 32px !important;
+    overflow: hidden !important;
+    position: relative !important;
+    clear: both !important;
+}
+
+[id*="google_ads"],
+[class*="adsbygoogle"],
+.google-auto-placed {
+    max-width: 100% !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+
+/* ============================================================================
+   11. PAGINATION
+   ============================================================================ */
+
+.job-manager-pagination,
+.pagination,
+nav.navigation.pagination,
+[class*="pagination"] {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+    margin: 48px auto 32px !important;
+    list-style: none !important;
+    padding: 0 !important;
+}
+
+.job-manager-pagination a,
+.job-manager-pagination span,
+.page-numbers,
+[class*="pagination"] a,
+[class*="pagination"] span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 40px !important;
+    height: 40px !important;
+    padding: 0 12px !important;
+    background: var(--c-white) !important;
+    border: 1.5px solid var(--c-border) !important;
+    border-radius: var(--r) !important;
+    color: var(--c-muted) !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    transition: all .18s ease !important;
+}
+
+.job-manager-pagination a:hover,
+.page-numbers:not(.current):hover {
+    border-color: var(--c-border-d) !important;
+    color: var(--c-blue) !important;
+}
+
+.page-numbers.current,
+.job-manager-pagination .current {
+    background: var(--c-blue) !important;
+    border-color: var(--c-blue) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+}
+
+.page-numbers.dots {
+    border: none !important;
+    background: transparent !important;
+    color: var(--c-xs) !important;
+}
+
+
+/* ============================================================================
+   12. SIDEBAR WIDGETS (not footer)
+   ============================================================================ */
+
+#secondary .widget,
+.sidebar .widget,
+aside.widget-area .widget,
+[id="secondary"] .widget {
+    background: var(--c-white) !important;
+    border: 1px solid var(--c-border) !important;
+    border-radius: var(--r-lg) !important;
+    padding: 24px !important;
+    margin-bottom: 24px !important;
+    box-shadow: 0 1px 3px rgba(15,23,42,.06) !important;
+}
+
+#secondary .widget-title,
+.sidebar .widget-title,
+#secondary .widget h2,
+.sidebar .widget h3 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    color: var(--c-navy) !important;
+    margin: 0 0 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 2px solid var(--c-border) !important;
+}
+
+#secondary .widget ul { list-style: none !important; padding: 0 !important; margin: 0 !important; }
+#secondary .widget li { padding: 7px 0 !important; border-bottom: 1px solid var(--c-bg) !important; font-size: 14px !important; color: var(--c-text) !important; }
+#secondary .widget li:last-child { border-bottom: none !important; }
+#secondary .widget a { color: var(--c-text) !important; text-decoration: none !important; }
+#secondary .widget a:hover { color: var(--c-blue) !important; }
+
+
+/* ============================================================================
+   13. BUTTONS — GLOBAL
+   ============================================================================ */
+
+.button, .btn, a.button, a.btn,
+.wp-block-button__link,
+button[type="submit"],
+input[type="submit"] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 44px !important;
+    padding: 0 24px !important;
+    background: var(--c-green) !important;
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    border-radius: var(--r-full) !important;
+    border: none !important;
+    cursor: pointer !important;
+    text-decoration: none !important;
+    transition: all .18s ease !important;
+    box-shadow: 0 2px 8px rgba(30,126,4,.3) !important;
+}
+
+.button:hover, .btn:hover, a.button:hover,
+.wp-block-button__link:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background: var(--c-green-d) !important;
+    transform: translateY(-1px) !important;
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+
+/* ============================================================================
+   14. FORMS — GLOBAL
+   ============================================================================ */
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+textarea,
+select {
+    border: 1.5px solid var(--c-border) !important;
+    border-radius: var(--r) !important;
+    font-size: 15px !important;
+    color: var(--c-text) !important;
+    background: var(--c-white) !important;
+    padding: 10px 14px !important;
+    transition: border-color .18s, box-shadow .18s !important;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none !important;
+    border-color: var(--c-blue) !important;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.12) !important;
+}
+
+textarea { min-height: 120px !important; resize: vertical !important; }
+
+
+/* ============================================================================
+   15. FOOTER — Universal (safe, won't hide it)
+   ============================================================================ */
+
+footer,
+#footer,
+#colophon,
+.site-footer,
+[id="footer"],
+[class*="site-footer"],
+[class*="footer-wrap"] {
+    background: var(--c-navy) !important;
+    color: #94a3b8 !important;
+    padding: 56px 24px 32px !important;
+    margin-top: 64px !important;
+    border-top: 3px solid var(--c-green) !important;
+    width: 100% !important;
+}
+
+footer h2, footer h3, footer h4,
+.site-footer h2, .site-footer h3, .site-footer h4,
+#colophon h2, #colophon h3, #colophon h4 {
+    color: #ffffff !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: .8px !important;
+    margin-bottom: 16px !important;
+    border-bottom: none !important;
+}
+
+footer p, footer li,
+.site-footer p, .site-footer li,
+#colophon p, #colophon li {
+    color: #94a3b8 !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+}
+
+footer a,
+.site-footer a,
+#colophon a {
+    color: #94a3b8 !important;
+    text-decoration: none !important;
+    transition: color .18s !important;
+}
+
+footer a:hover,
+.site-footer a:hover,
+#colophon a:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+footer ul, .site-footer ul, #colophon ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+footer li, .site-footer li {
+    padding: 5px 0 !important;
+    border-bottom: 1px solid rgba(255,255,255,.05) !important;
+}
+
+footer li:last-child, .site-footer li:last-child { border-bottom: none !important; }
+
+/* Footer widgets — transparent, no white boxes */
+footer .widget,
+.site-footer .widget,
+#colophon .widget {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin-bottom: 24px !important;
+    border-radius: 0 !important;
+}
+
+/* Footer inner container */
+footer .container,
+footer .ast-container,
+footer [class*="container"],
+.site-footer .container,
+#colophon .container {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* Footer grid */
+@media (min-width: 768px) {
+    footer .footer-widgets,
+    footer [class*="footer-widget"],
+    footer [class*="footer-col"] {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+        gap: 32px !important;
+    }
+}
+
+/* Footer bottom bar */
+footer .footer-bottom,
+footer [class*="copyright"],
+.site-footer [class*="copyright"],
+.ast-footer-copyright {
+    border-top: 1px solid rgba(255,255,255,.08) !important;
+    padding-top: 20px !important;
+    margin-top: 32px !important;
+    font-size: 13px !important;
+    text-align: center !important;
+    color: #64748b !important;
+}
+
+
+/* ============================================================================
+   16. MODAL / POPUP BLOCKER
+   ============================================================================ */
+
+.modal-backdrop,
+.modal-overlay,
+.popup-overlay,
+[class*="modal-bg"],
+[class*="popup-overlay"],
+[class*="popup-bg"] {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+
+/* ============================================================================
+   17. MOBILE — PADDING FLOOR
+   ============================================================================ */
+
+@media (max-width: 767px) {
+    body { padding-left: 0 !important; padding-right: 0 !important; }
+
+    .site-content, #content, #main, .main-content,
+    [class*="site-content"], [class*="main-content"] {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    article, .job_listing, li.job_listing {
+        padding: 16px !important;
+    }
+
+    /* 44px minimum touch targets */
+    a, button, [role="button"],
+    input[type="submit"], input[type="button"],
+    .page-numbers {
+        min-height: 44px !important;
+    }
+}
+
+
+/* ============================================================================
+   18. REDUCED MOTION + PRINT
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+@media print {
+    header, #header, .site-header,
+    footer, #footer, .site-footer,
+    .widget-area, .sidebar,
+    .job-manager-pagination,
+    ins.adsbygoogle { display: none !important; }
+
+    body { background: white !important; color: black !important; font-size: 12pt !important; }
+    .entry-title, h1 { font-size: 20pt !important; color: black !important; }
+    a[href]::after { content: " (" attr(href) ")" !important; font-size: 10pt !important; color: #555 !important; }
+}
