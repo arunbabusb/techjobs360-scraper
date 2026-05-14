@@ -1,0 +1,147 @@
+/**
+ * ============================================================================
+ *  TECHJOBS360 — TARGETED FIX CSS
+ *  Paste into: WordPress → Appearance → Customize → Additional CSS
+ *  This is a MINIMAL fix — it only corrects specific broken things.
+ *  It does NOT replace your theme's existing CSS (which is already good).
+ * ============================================================================
+ *
+ *  PROBLEMS FIXED:
+ *  1. Full job description bleeding into homepage job cards (main issue)
+ *  2. Description bleeding into /jobs/ page cards
+ *  3. Cards expanding to full paragraph height
+ *  4. Header not staying sticky while scrolling
+ *  5. Footer widget white boxes
+ * ============================================================================
+ */
+
+
+/* ============================================================================
+   FIX 1 — DESCRIPTION BLEED IN HOMEPAGE JOB CARDS (.tj-job-card)
+   The aggregator imports jobs from Himalayas etc. and stores the full
+   description text in the company/location fields. This clips it to one line.
+   ============================================================================ */
+
+.tj-job-card__company {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.tj-job-card__location {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    max-width: 180px !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+}
+
+/* Meta row — prevent it from wrapping into multiple lines */
+.tj-job-card__meta {
+    overflow: hidden !important;
+    flex-wrap: nowrap !important;
+    max-height: 1.8em !important;
+    align-items: center !important;
+}
+
+/* Card content area — prevent overflow */
+.tj-job-card__content {
+    overflow: hidden !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+}
+
+/* Cap total card height so no card expands to a paragraph */
+a.tj-job-card {
+    max-height: 200px !important;
+    overflow: hidden !important;
+}
+
+
+/* ============================================================================
+   FIX 2 — DESCRIPTION BLEED IN /jobs/ ARCHIVE CARDS (.tj-jcard)
+   Same issue on the jobs listing page
+   ============================================================================ */
+
+.tj-jcard__company {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+}
+
+.tj-jcard__body {
+    overflow: hidden !important;
+    min-width: 0 !important;
+    flex: 1 !important;
+}
+
+a.tj-jcard {
+    overflow: hidden !important;
+}
+
+
+/* ============================================================================
+   FIX 3 — STICKY HEADER
+   Make the header stay at top when scrolling
+   ============================================================================ */
+
+header[role="banner"] {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 9999 !important;
+    width: 100% !important;
+}
+
+
+/* ============================================================================
+   FIX 4 — FOOTER WIDGET WHITE BOXES
+   Prevents sidebar widget styles bleeding into footer widgets
+   ============================================================================ */
+
+footer .widget,
+#footer .widget,
+footer .widget_nav_menu {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+}
+
+
+/* ============================================================================
+   FIX 5 — MOBILE PADDING
+   Ensure content doesn't touch screen edges on small phones
+   ============================================================================ */
+
+@media (max-width: 767px) {
+    .tj-section {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .tj-featured-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .tj-categories-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .tj-steps-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    a.tj-job-card {
+        max-height: none !important;
+        overflow: hidden !important;
+    }
+}
