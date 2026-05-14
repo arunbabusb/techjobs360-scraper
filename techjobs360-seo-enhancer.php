@@ -305,7 +305,8 @@ function techjobs360_optimize_title($title) {
     return $title;
 }
 add_filter('wp_title', 'techjobs360_optimize_title', 10, 1);
-add_filter('document_title_parts', function($parts) {
+add_filter('document_title_parts', function ($parts) {
+    if (defined('RANK_MATH_VERSION')) return $parts;
     if (is_post_type_archive('job_listing') || is_home() || is_front_page()) {
         $job_count = wp_count_posts('job_listing')->publish;
         $parts['title'] = sprintf('Remote Tech Jobs (%d+)', $job_count);
