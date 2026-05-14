@@ -135,10 +135,18 @@ add_filter('query_vars', function (array $vars): array {
     return $vars;
 });
 
-register_activation_hook(__FILE__, function () {
+// Flush rewrite rules once — covers both plugin-installer activation
+// and manual SFTP upload (where the activation hook never fires).
+register_activation_hook(__FILE__, function (): void {
     techjobs360_register_og_image_endpoint();
     flush_rewrite_rules();
 });
+add_action('init', function (): void {
+    if (get_option('tj360_og_rewrite_flushed') !== '1') {
+        flush_rewrite_rules(false);
+        update_option('tj360_og_rewrite_flushed', '1');
+    }
+}, 99);
 
 add_action('template_redirect', 'techjobs360_serve_og_image');
 function techjobs360_serve_og_image(): void {

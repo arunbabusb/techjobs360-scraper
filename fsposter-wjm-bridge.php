@@ -13,13 +13,14 @@ if (!defined('ABSPATH')) exit;
 // WP Job Manager stores these with a leading underscore, which
 // makes them "hidden" and invisible to FSPoster's custom_field
 // template tag. We copy them to plain-name aliases on every save.
+// Fallbacks ensure the template never shows an empty placeholder.
 // ============================================================
 define('FSWJM_FIELD_MAP', [
-    // FSPoster alias  =>  WP Job Manager meta key
-    'fsp_employer'    => '_company_name',
-    'fsp_location'    => '_job_location',
-    'fsp_apply_url'   => '_application',
-    'fsp_deadline'    => '_job_expires',
+    // alias          => [ meta key,          fallback if empty          ]
+    'fsp_employer'    => [ '_company_name',   'A Leading Tech Company'   ],
+    'fsp_location'    => [ '_job_location',   'Remote'                   ],
+    'fsp_apply_url'   => [ '_application',    ''                         ],
+    'fsp_deadline'    => [ '_job_expires',    ''                         ],
 ]);
 
 // ============================================================
@@ -33,9 +34,10 @@ function fswjm_sync_fields(int $post_id): void {
         return;
     }
 
-    foreach (FSWJM_FIELD_MAP as $alias => $source) {
-        $value = get_post_meta($post_id, $source, true);
-        update_post_meta($post_id, $alias, $value ?: '');
+    foreach (FSWJM_FIELD_MAP as $alias => $cfg) {
+        [$source, $fallback] = $cfg;
+        $value = get_post_meta($post_id, $source, true) ?: $fallback;
+        update_post_meta($post_id, $alias, $value);
     }
 }
 
