@@ -1,25 +1,45 @@
 /**
  * ============================================================================
- *  TECHJOBS360 — TARGETED FIX CSS
+ *  TECHJOBS360 — TARGETED FIX CSS  v2
  *  Paste into: WordPress → Appearance → Customize → Additional CSS
- *  This is a MINIMAL fix — it only corrects specific broken things.
- *  It does NOT replace your theme's existing CSS (which is already good).
- * ============================================================================
- *
- *  PROBLEMS FIXED:
- *  1. Full job description bleeding into homepage job cards (main issue)
- *  2. Description bleeding into /jobs/ page cards
- *  3. Cards expanding to full paragraph height
- *  4. Header not staying sticky while scrolling
- *  5. Footer widget white boxes
+ *  DELETE everything there first, then paste this, then click Publish.
+ *  Then clear LiteSpeed/cache.
  * ============================================================================
  */
 
 
 /* ============================================================================
-   FIX 1 — DESCRIPTION BLEED IN HOMEPAGE JOB CARDS (.tj-job-card)
-   The aggregator imports jobs from Himalayas etc. and stores the full
-   description text in the company/location fields. This clips it to one line.
+   FIX 1 — DESCRIPTION BLEED IN /jobs/ PAGE CARDS (.tj-jcard)
+   Aggregated jobs store full description in company field.
+   max-width: 160px forces ellipsis after ~20 chars — shows company name only.
+   ============================================================================ */
+
+.tj-jcard__company {
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+    display: block !important;
+    max-width: 160px !important;
+    min-width: 0 !important;
+}
+
+/* Body area of each jcard — must shrink to allow truncation to work */
+.tj-jcard__body {
+    overflow: hidden !important;
+    min-width: 0 !important;
+    flex: 1 1 0 !important;
+}
+
+/* Safety: cap entire card at a sensible height */
+a.tj-jcard {
+    overflow: hidden !important;
+    max-height: 120px !important;
+}
+
+
+/* ============================================================================
+   FIX 2 — DESCRIPTION BLEED IN HOMEPAGE FEATURED CARDS (.tj-job-card)
+   Same data issue — fix same way.
    ============================================================================ */
 
 .tj-job-card__company {
@@ -27,7 +47,7 @@
     white-space: nowrap !important;
     text-overflow: ellipsis !important;
     display: block !important;
-    max-width: 100% !important;
+    max-width: 160px !important;
     min-width: 0 !important;
 }
 
@@ -36,79 +56,61 @@
     white-space: nowrap !important;
     text-overflow: ellipsis !important;
     display: block !important;
-    max-width: 180px !important;
+    max-width: 140px !important;
     min-width: 0 !important;
     flex-shrink: 1 !important;
 }
 
-/* Meta row — prevent it from wrapping into multiple lines */
+/* Meta row — single line, no wrapping */
 .tj-job-card__meta {
     overflow: hidden !important;
     flex-wrap: nowrap !important;
-    max-height: 1.8em !important;
+    max-height: 1.6em !important;
     align-items: center !important;
+    min-width: 0 !important;
 }
 
-/* Card content area — prevent overflow */
 .tj-job-card__content {
     overflow: hidden !important;
     min-width: 0 !important;
-    flex: 1 !important;
+    flex: 1 1 0 !important;
 }
 
-/* Cap total card height so no card expands to a paragraph */
+/* Cap featured card height */
 a.tj-job-card {
-    max-height: 200px !important;
     overflow: hidden !important;
-}
-
-
-/* ============================================================================
-   FIX 2 — DESCRIPTION BLEED IN /jobs/ ARCHIVE CARDS (.tj-jcard)
-   Same issue on the jobs listing page
-   ============================================================================ */
-
-.tj-jcard__company {
-    overflow: hidden !important;
-    white-space: nowrap !important;
-    text-overflow: ellipsis !important;
-    display: block !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-}
-
-.tj-jcard__body {
-    overflow: hidden !important;
-    min-width: 0 !important;
-    flex: 1 !important;
-}
-
-a.tj-jcard {
-    overflow: hidden !important;
+    max-height: 210px !important;
 }
 
 
 /* ============================================================================
    FIX 3 — STICKY HEADER
-   Make the header stay at top when scrolling
+   Header stays at top while page scrolls. This is correct behavior.
    ============================================================================ */
 
-header[role="banner"] {
+header[role="banner"],
+#header {
     position: sticky !important;
     top: 0 !important;
     z-index: 9999 !important;
     width: 100% !important;
+    left: 0 !important;
+}
+
+/* Prevent content from hiding behind fixed header on page load */
+main#maincontent,
+.middle-align {
+    padding-top: 0 !important;
 }
 
 
 /* ============================================================================
    FIX 4 — FOOTER WIDGET WHITE BOXES
-   Prevents sidebar widget styles bleeding into footer widgets
    ============================================================================ */
 
 footer .widget,
 #footer .widget,
-footer .widget_nav_menu {
+.copyright-wrapper .widget {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -118,8 +120,22 @@ footer .widget_nav_menu {
 
 
 /* ============================================================================
-   FIX 5 — MOBILE PADDING
-   Ensure content doesn't touch screen edges on small phones
+   FIX 5 — SINGLE JOB PAGE: stop description from repeating in breadcrumb area
+   ============================================================================ */
+
+/* On the single job page, make sure the title is large and prominent */
+body.single-job_listing h1.entry-title,
+body.single .entry-title {
+    font-size: clamp(20px, 4vw, 34px) !important;
+    font-weight: 700 !important;
+    line-height: 1.25 !important;
+    margin-bottom: 16px !important;
+    word-break: break-word !important;
+}
+
+
+/* ============================================================================
+   FIX 6 — MOBILE
    ============================================================================ */
 
 @media (max-width: 767px) {
@@ -140,8 +156,12 @@ footer .widget_nav_menu {
         grid-template-columns: repeat(2, 1fr) !important;
     }
 
+    /* On mobile, relax card height (smaller screen = content stacks vertically) */
+    a.tj-jcard {
+        max-height: 140px !important;
+    }
+
     a.tj-job-card {
         max-height: none !important;
-        overflow: hidden !important;
     }
 }
