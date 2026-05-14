@@ -10,8 +10,10 @@ if (!defined('ABSPATH')) exit;
 
 /**
  * Add JobPosting Schema to individual job listings
+ * Skipped when Rank Math is active — rankmath-job-fix.php handles it via rank_math/json_ld.
  */
 function techjobs360_add_job_schema() {
+    if (defined('RANK_MATH_VERSION')) return;
     if (!is_singular('job_listing')) {
         return;
     }
@@ -89,8 +91,10 @@ add_action('wp_head', 'techjobs360_add_job_schema');
 
 /**
  * Add custom meta descriptions for job listings and homepage
+ * Skipped when Rank Math is active — rankmath-job-fix.php handles it via rank_math/frontend/description.
  */
 function techjobs360_add_meta_description() {
+    if (defined('RANK_MATH_VERSION')) return;
     global $post;
 
     if (is_singular('job_listing')) {
@@ -231,8 +235,11 @@ function techjobs360_og_image_url(int $post_id): string {
 
 /**
  * Add Open Graph tags for social sharing
+ * Skipped when Rank Math is active — it outputs OG tags and rankmath-job-fix.php
+ * customises the image/title via rank_math/opengraph/* filters.
  */
 function techjobs360_add_open_graph_tags() {
+    if (defined('RANK_MATH_VERSION')) return;
     global $post;
 
     $site_name = get_bloginfo('name');
@@ -273,8 +280,10 @@ add_action('wp_head', 'techjobs360_add_open_graph_tags', 2);
 
 /**
  * Optimize page titles for SEO
+ * Skipped when Rank Math is active — rankmath-job-fix.php handles via rank_math/frontend/title.
  */
 function techjobs360_optimize_title($title) {
+    if (defined('RANK_MATH_VERSION')) return $title;
     if (is_post_type_archive('job_listing') || is_home() || is_front_page()) {
         $job_count = wp_count_posts('job_listing')->publish;
         return sprintf('Remote Tech Jobs (%d+) | Software Engineer Careers | %s', $job_count, get_bloginfo('name'));
@@ -307,8 +316,10 @@ add_filter('document_title_parts', function($parts) {
 
 /**
  * Add canonical URLs
+ * Skipped when Rank Math is active — it handles canonical via rank_math/frontend/canonical.
  */
 function techjobs360_add_canonical() {
+    if (defined('RANK_MATH_VERSION')) return;
     if (is_singular('job_listing')) {
         echo '<link rel="canonical" href="' . esc_url(get_permalink()) . '">' . "\n";
     } elseif (is_post_type_archive('job_listing') || is_home() || is_front_page()) {
@@ -320,8 +331,10 @@ add_action('wp_head', 'techjobs360_add_canonical', 3);
 
 /**
  * Add BreadcrumbList schema for better navigation
+ * Skipped when Rank Math is active — it generates breadcrumb schema natively.
  */
 function techjobs360_add_breadcrumb_schema() {
+    if (defined('RANK_MATH_VERSION')) return;
     if (!is_singular('job_listing')) {
         return;
     }
