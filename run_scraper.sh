@@ -1,20 +1,65 @@
 #!/bin/bash
 # TechJobs360 Scraper - Cron Runner Script
-# Place this in your hosting at: /home/youruser/techjobs360-scraper/
+# Location on server: /home/techjobs/techjobs360-scraper/run_scraper.sh
 
-# Set WordPress credentials
-export WP_URL="https://www.techjobs360.com"
-export WP_USERNAME="admintech"
-export WP_APP_PASSWORD="PGtv jIHn sa1D 9X8f Hur0 3wZo"
+set -euo pipefail
 
-# Get script directory
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 cd "$SCRIPT_DIR"
 
-# Run the scraper
-python3 job_scraper.py >> scraper.log 2>&1
+# Create logs directory if missing
+mkdir -p "$SCRIPT_DIR/logs"
+LOGFILE="$SCRIPT_DIR/logs/scraper.log"
 
-# Optional: Commit changes back to git (if you have git access)
-# git add posted_jobs.json
-# git commit -m "Update job dedup list"
-# git push origin main
+echo "========================================" >> "$LOGFILE"
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Starting scraper run" >> "$LOGFILE"
+
+# ---------------------------------------------------------------------------
+# Credentials — edit these or place a .env file alongside this script
+# ---------------------------------------------------------------------------
+if [ -f "$SCRIPT_DIR/.env" ]; then
+    set -a
+    # shellcheck disable=SC1091
+    source "$SCRIPT_DIR/.env"
+    set +a
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Loaded credentials from .env" >> "$LOGFILE"
+fi
+
+# Use localhost (bypasses QUIC.cloud CDN which blocks REST API)
+# This is REQUIRED for WordPress REST API to work on HeroxHost
+export WP_URL="${WP_URL:-http://127.0.0.1}"
+export WP_USERNAME="${WP_USERNAME:-admintech}"
+export WP_APP_PASSWORD="${WP_APP_PASSWORD:-PGtv jIHn sa1D 9X8f Hur0 3wZo}"
+
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] WP_URL=$WP_URL" >> "$LOGFILE"
+
+# ---------------------------------------------------------------------------
+# Activate Python virtual environment
+# ---------------------------------------------------------------------------
+if [ -f "$SCRIPT_DIR/venv/bin/activate" ]; then
+    # shellcheck disable=SC1091
+    source "$SCRIPT_DIR/venv/bin/activate"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Activated venv" >> "$LOGFILE"
+elif command -v python3 &>/dev/null; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] No venv found — using system python3" >> "$LOGFILE"
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARNING: Run setup_on_server.sh to create venv with deps" >> "$LOGFILE"
+else
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: python3 not found. Aborting." >> "$LOGFILE"
+    exit 1
+fi
+
+# ---------------------------------------------------------------------------
+# Run the scraper
+# ---------------------------------------------------------------------------
+PYTHON_BIN=$(command -v python3 || command -v python)
+
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Running: $PYTHON_BIN job_scraper.py" >> "$LOGFILE"
+
+if "$PYTHON_BIN" job_scraper.py >> "$LOGFILE" 2>&1; then
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] Scraper finished successfully" >> "$LOGFILE"
+else
+    EXIT_CODE=$?
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] ERROR: Scraper exited with code $EXIT_CODE" >> "$LOGFILE"
+fi
+
+echo "[$(date '+%Y-%m-%d %H:%M:%S')] Run complete" >> "$LOGFILE"

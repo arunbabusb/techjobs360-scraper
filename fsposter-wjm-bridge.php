@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
- * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Also documents the correct LinkedIn and Telegram templates.
- * Version: 1.0.0
+ * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Includes responsive admin UI with one-click copy templates.
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -10,10 +10,9 @@ if (!defined('ABSPATH')) exit;
 
 // ============================================================
 // FIELD MAP
-// WP Job Manager stores these with a leading underscore, which
-// makes them "hidden" and invisible to FSPoster's custom_field
-// template tag. We copy them to plain-name aliases on every save.
-// Fallbacks ensure the template never shows an empty placeholder.
+// WP Job Manager stores these with a leading underscore, making
+// them "hidden" and invisible to FSPoster's {custom_field_*} tags.
+// We copy values to plain-name public aliases on every save.
 // ============================================================
 define('FSWJM_FIELD_MAP', [
     // alias          => [ meta key,          fallback if empty          ]
@@ -33,15 +32,15 @@ function fswjm_sync_fields(int $post_id): void {
     if (wp_is_post_revision($post_id) || wp_is_post_autosave($post_id)) {
         return;
     }
-
     foreach (FSWJM_FIELD_MAP as $alias => $cfg) {
         [$source, $fallback] = $cfg;
         $value = get_post_meta($post_id, $source, true) ?: $fallback;
         update_post_meta($post_id, $alias, $value);
     }
+    update_option('fswjm_last_sync', time());
 }
 
-// Also fire when the scraper publishes via REST API (transition_post_status)
+// Fire when scraper publishes via REST API
 add_action('transition_post_status', 'fswjm_on_status_transition', 20, 3);
 
 function fswjm_on_status_transition(string $new, string $old, WP_Post $post): void {
@@ -51,19 +50,159 @@ function fswjm_on_status_transition(string $new, string $old, WP_Post $post): vo
 }
 
 // ============================================================
-// ADMIN PAGE – bulk-sync existing jobs + template reference
+// ADMIN PAGE
 // ============================================================
 
 add_action('admin_menu', 'fswjm_add_admin_page');
 
 function fswjm_add_admin_page(): void {
     add_options_page(
-        'FSPoster–WJM Bridge',
+        'FSPoster – WP Job Manager Bridge',
         'FSPoster WJM Bridge',
         'manage_options',
         'fswjm-bridge',
         'fswjm_render_admin_page'
     );
+}
+
+add_action('admin_head', 'fswjm_admin_styles');
+
+function fswjm_admin_styles(): void {
+    if (!isset($_GET['page']) || $_GET['page'] !== 'fswjm-bridge') return;
+    ?>
+    <style>
+    /* ---- Page layout ---- */
+    .fswjm-wrap { max-width: 900px; }
+    .fswjm-wrap h1 { font-size: 1.5rem; margin-bottom: 8px; }
+
+    /* ---- Status bar ---- */
+    .fswjm-status-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 16px 0 24px;
+    }
+    .fswjm-stat-card {
+        flex: 1 1 180px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-left: 4px solid #0a66c2;
+        border-radius: 4px;
+        padding: 14px 16px;
+        min-width: 140px;
+    }
+    .fswjm-stat-card.green { border-left-color: #1d8348; }
+    .fswjm-stat-card.orange { border-left-color: #e67e22; }
+    .fswjm-stat-card .stat-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #777;
+        letter-spacing: .5px;
+    }
+    .fswjm-stat-card .stat-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #1d2327;
+        line-height: 1.2;
+    }
+    .fswjm-stat-card .stat-sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+    /* ---- Field alias table ---- */
+    .fswjm-table { border-collapse: collapse; width: 100%; max-width: 560px; }
+    .fswjm-table th { background: #f0f0f1; text-align: left; padding: 9px 12px; font-size: 12px; }
+    .fswjm-table td { padding: 8px 12px; border-top: 1px solid #e2e4e7; font-size: 13px; }
+    .fswjm-table code { background: #f6f7f7; padding: 2px 5px; border-radius: 3px; font-size: 12px; }
+
+    /* ---- Sync card ---- */
+    .fswjm-sync-card {
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 20px 24px;
+        margin: 24px 0;
+        max-width: 560px;
+    }
+    .fswjm-sync-card h2 { margin-top: 0; }
+    .fswjm-sync-btn { font-size: 14px !important; height: 38px !important; }
+
+    /* ---- Template cards ---- */
+    .fswjm-templates { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 16px; }
+    .fswjm-tpl-card {
+        flex: 1 1 360px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        overflow: hidden;
+        min-width: 300px;
+    }
+    .fswjm-tpl-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 14px;
+        color: #fff;
+    }
+    .fswjm-tpl-header.linkedin { background: #0a66c2; }
+    .fswjm-tpl-header.telegram { background: #0088cc; }
+    .fswjm-tpl-header .network-icon { font-size: 18px; }
+    .fswjm-copy-btn {
+        background: rgba(255,255,255,.18);
+        border: 1px solid rgba(255,255,255,.4);
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background .2s;
+    }
+    .fswjm-copy-btn:hover { background: rgba(255,255,255,.32); }
+    .fswjm-copy-btn.copied { background: rgba(255,255,255,.5); }
+    .fswjm-tpl-body { padding: 14px 16px; }
+    .fswjm-tpl-body textarea {
+        width: 100%;
+        box-sizing: border-box;
+        font-family: 'Courier New', monospace;
+        font-size: 12.5px;
+        line-height: 1.6;
+        border: 1px solid #e2e4e7;
+        border-radius: 4px;
+        background: #f9f9f9;
+        padding: 10px 12px;
+        resize: vertical;
+        color: #1d2327;
+    }
+    .fswjm-tpl-body .tpl-note {
+        margin-top: 8px;
+        font-size: 12px;
+        color: #666;
+    }
+    .fswjm-tpl-body .tpl-note code { background: #f0f0f1; padding: 1px 4px; border-radius: 3px; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 600px) {
+        .fswjm-status-bar { flex-direction: column; }
+        .fswjm-templates { flex-direction: column; }
+        .fswjm-tpl-card { min-width: unset; }
+        .fswjm-stat-card { flex: 1 1 auto; }
+    }
+    </style>
+    <script>
+    function fswjmCopy(btnEl, textareaId) {
+        var ta = document.getElementById(textareaId);
+        ta.select();
+        document.execCommand('copy');
+        var orig = btnEl.textContent;
+        btnEl.textContent = '✓ Copied!';
+        btnEl.classList.add('copied');
+        setTimeout(function() {
+            btnEl.textContent = orig;
+            btnEl.classList.remove('copied');
+        }, 2000);
+    }
+    </script>
+    <?php
 }
 
 function fswjm_render_admin_page(): void {
@@ -85,81 +224,142 @@ function fswjm_render_admin_page(): void {
             fswjm_sync_fields($id);
         }
         $count  = count($jobs);
-        $notice = "<div class='notice notice-success is-dismissible'><p>Synced <strong>{$count}</strong> job(s) successfully.</p></div>";
+        update_option('fswjm_total_synced', $count);
+        $notice = "<div class='notice notice-success is-dismissible'><p>Synced <strong>{$count}</strong> job(s) successfully. FSPoster templates are now ready.</p></div>";
     }
+
+    // Stats
+    $total_jobs = wp_count_posts('job_listing')->publish ?? 0;
+    $synced     = (int) get_option('fswjm_total_synced', 0);
+    $last_sync  = get_option('fswjm_last_sync', 0);
+    $last_sync_str = $last_sync ? human_time_diff($last_sync, time()) . ' ago' : 'Never';
+
+    // Check if a recent job has fsp_employer set (confirms sync works)
+    $sample = get_posts(['post_type' => 'job_listing', 'posts_per_page' => 1, 'post_status' => 'publish', 'fields' => 'ids']);
+    $sync_working = !empty($sample) && get_post_meta($sample[0], 'fsp_employer', true) !== '';
+    $status_label = $sync_working ? '✓ Active' : '⚠ Run Sync Below';
+    $status_class = $sync_working ? 'green' : 'orange';
 
     echo $notice;
     ?>
-    <div class="wrap">
-        <h1>FSPoster – WP Job Manager Bridge</h1>
-        <p>
-            WP Job Manager stores its meta fields with a leading underscore (e.g. <code>_company_name</code>),
-            which marks them as "hidden" in WordPress and prevents FSPoster from reading them via
-            <code>{custom_field_*}</code> tags. This plugin automatically copies those values to
-            plain-name public aliases every time a job is saved or published.
+    <div class="wrap fswjm-wrap">
+        <h1>🔗 FSPoster – WP Job Manager Bridge</h1>
+        <p style="color:#666;margin-top:0">
+            Fixes FSPoster showing raw <code>{custom_field_*}</code> text on LinkedIn and Telegram posts.
         </p>
 
-        <h2>Field Aliases Created</h2>
-        <table class="widefat" style="max-width:520px">
+        <!-- STATUS BAR -->
+        <div class="fswjm-status-bar">
+            <div class="fswjm-stat-card <?php echo esc_attr($status_class); ?>">
+                <div class="stat-label">Bridge Status</div>
+                <div class="stat-value" style="font-size:1.1rem;margin-top:4px"><?php echo esc_html($status_label); ?></div>
+            </div>
+            <div class="fswjm-stat-card green">
+                <div class="stat-label">Published Jobs</div>
+                <div class="stat-value"><?php echo esc_html($total_jobs); ?></div>
+                <div class="stat-sub">job_listing posts</div>
+            </div>
+            <div class="fswjm-stat-card">
+                <div class="stat-label">Last Sync</div>
+                <div class="stat-value" style="font-size:1rem;margin-top:4px"><?php echo esc_html($last_sync_str); ?></div>
+            </div>
+        </div>
+
+        <!-- FIELD MAP TABLE -->
+        <h2>How It Works</h2>
+        <p>
+            WP Job Manager saves fields like <code>_company_name</code> with a leading underscore — WordPress hides these
+            from FSPoster. This plugin copies them to public aliases automatically when a job is saved or published.
+        </p>
+        <table class="fswjm-table">
             <thead>
                 <tr>
-                    <th>FSPoster tag to use</th>
-                    <th>Reads from (WP Job Manager)</th>
+                    <th>Use this FSPoster tag</th>
+                    <th>Reads from WP Job Manager</th>
+                    <th>Fallback</th>
                 </tr>
             </thead>
             <tbody>
-                <tr><td><code>{custom_field_fsp_employer}</code></td><td><code>_company_name</code></td></tr>
-                <tr><td><code>{custom_field_fsp_location}</code></td><td><code>_job_location</code></td></tr>
-                <tr><td><code>{custom_field_fsp_apply_url}</code></td><td><code>_application</code></td></tr>
-                <tr><td><code>{custom_field_fsp_deadline}</code></td><td><code>_job_expires</code></td></tr>
+                <tr>
+                    <td><code>{custom_field_fsp_employer}</code></td>
+                    <td><code>_company_name</code></td>
+                    <td>A Leading Tech Company</td>
+                </tr>
+                <tr>
+                    <td><code>{custom_field_fsp_location}</code></td>
+                    <td><code>_job_location</code></td>
+                    <td>Remote</td>
+                </tr>
+                <tr>
+                    <td><code>{custom_field_fsp_apply_url}</code></td>
+                    <td><code>_application</code></td>
+                    <td><em>empty</em></td>
+                </tr>
+                <tr>
+                    <td><code>{custom_field_fsp_deadline}</code></td>
+                    <td><code>_job_expires</code></td>
+                    <td><em>empty</em></td>
+                </tr>
             </tbody>
         </table>
 
-        <h2 style="margin-top:28px">Bulk-Sync Existing Jobs</h2>
-        <p>Run this once after installing the plugin to populate aliases for all previously published jobs.</p>
-        <form method="post">
-            <?php wp_nonce_field('fswjm_bulk_sync_action'); ?>
-            <?php submit_button('Sync All Jobs Now', 'primary', 'fswjm_bulk_sync', false); ?>
-        </form>
+        <!-- BULK SYNC -->
+        <div class="fswjm-sync-card">
+            <h2 style="margin-top:0">Bulk Sync Existing Jobs</h2>
+            <p>Run this <strong>once after installing</strong> the plugin so all existing jobs get their aliases populated.
+               New jobs are synced automatically.</p>
+            <form method="post">
+                <?php wp_nonce_field('fswjm_bulk_sync_action'); ?>
+                <button type="submit" name="fswjm_bulk_sync" class="button button-primary fswjm-sync-btn">
+                    ⚡ Sync All <?php echo esc_html($total_jobs); ?> Jobs Now
+                </button>
+            </form>
+        </div>
 
-        <hr style="margin-top:32px">
+        <hr>
 
-        <h2>Recommended FSPoster Templates</h2>
-        <p>Copy these into <strong>FSPoster → Accounts → LinkedIn (or Telegram) → Post Template</strong>.</p>
+        <!-- TEMPLATES -->
+        <h2>FSPoster Post Templates</h2>
+        <p>
+            Go to <strong>FSPoster → Accounts → [LinkedIn or Telegram account] → Post Template</strong>
+            and paste the template below. Click <strong>Copy</strong> to grab it instantly.
+        </p>
 
-        <?php fswjm_render_linkedin_template_box(); ?>
-        <?php fswjm_render_telegram_template_box(); ?>
-    </div>
-    <?php
-}
+        <div class="fswjm-templates">
 
-function fswjm_render_linkedin_template_box(): void {
-    $tpl = fswjm_linkedin_template();
-    ?>
-    <h3 style="background:#0a66c2;color:#fff;padding:8px 14px;border-radius:4px;margin-top:24px;display:inline-block">
-        LinkedIn Template
-    </h3>
-    <p>Clean, professional layout. Uses only fields that always have a value — no stray placeholders.</p>
-    <textarea class="large-text" rows="16" readonly
-        onclick="this.select()"
-        style="font-family:monospace;font-size:13px;background:#f9f9f9;border:1px solid #ccd0d4;padding:12px"
-    ><?php echo esc_textarea($tpl); ?></textarea>
-    <p class="description">Click the box to select all, then copy.</p>
-    <?php
-}
+            <!-- LinkedIn -->
+            <div class="fswjm-tpl-card">
+                <div class="fswjm-tpl-header linkedin">
+                    <span><span class="network-icon">in</span> &nbsp;LinkedIn Template</span>
+                    <button class="fswjm-copy-btn" onclick="fswjmCopy(this,'tpl-linkedin')">Copy</button>
+                </div>
+                <div class="fswjm-tpl-body">
+                    <textarea id="tpl-linkedin" rows="13" readonly onclick="this.select()"><?php echo esc_textarea(fswjm_linkedin_template()); ?></textarea>
+                    <div class="tpl-note">
+                        Only uses fields that always have a value —
+                        <code>{title}</code>, <code>{excerpt}</code>, <code>{short_link}</code> and the two bridge aliases.
+                        No blank placeholders.
+                    </div>
+                </div>
+            </div>
 
-function fswjm_render_telegram_template_box(): void {
-    $tpl = fswjm_telegram_template();
-    ?>
-    <h3 style="background:#0088cc;color:#fff;padding:8px 14px;border-radius:4px;margin-top:24px;display:inline-block">
-        Telegram Template
-    </h3>
-    <p>Markdown-friendly. Bold title, clean structure, direct apply link.</p>
-    <textarea class="large-text" rows="13" readonly
-        onclick="this.select()"
-        style="font-family:monospace;font-size:13px;background:#f9f9f9;border:1px solid #ccd0d4;padding:12px"
-    ><?php echo esc_textarea($tpl); ?></textarea>
-    <p class="description">Enable <strong>Markdown</strong> parse mode in FSPoster's Telegram account settings.</p>
+            <!-- Telegram -->
+            <div class="fswjm-tpl-card">
+                <div class="fswjm-tpl-header telegram">
+                    <span>✈ &nbsp;Telegram Template</span>
+                    <button class="fswjm-copy-btn" onclick="fswjmCopy(this,'tpl-telegram')">Copy</button>
+                </div>
+                <div class="fswjm-tpl-body">
+                    <textarea id="tpl-telegram" rows="13" readonly onclick="this.select()"><?php echo esc_textarea(fswjm_telegram_template()); ?></textarea>
+                    <div class="tpl-note">
+                        Enable <strong>Markdown</strong> parse mode in FSPoster's Telegram account settings before using.
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- .fswjm-templates -->
+
+    </div><!-- .fswjm-wrap -->
     <?php
 }
 

@@ -55,6 +55,9 @@ DEDUP_PATH = BASE_DIR / "posted_jobs.json"
 WP_URL = os.environ.get("WP_URL")
 WP_USERNAME = os.environ.get("WP_USERNAME")
 WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
+# WP_HOST: real domain used as Host header when WP_URL is localhost/127.0.0.1
+# Set automatically from WP_URL if not provided and WP_URL is a real domain
+WP_HOST = os.environ.get("WP_HOST", "techjobs360.com")
 JSEARCH_API_KEY = os.environ.get("JSEARCH_API_KEY")
 JSEARCH_OPENWEBNINJA_KEY = os.environ.get("JSEARCH_OPENWEBNINJA_KEY")
 ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
@@ -74,6 +77,12 @@ if WP_URL and not (WP_URL.startswith("http://") or WP_URL.startswith("https://")
     logger.warning("WP_URL is set but missing http:// or https:// scheme. Current value: %s", WP_URL)
     logger.warning("WordPress posting will be disabled. Please set WP_URL to a valid URL like https://techjobs360.com")
     WP_URL = None  # Disable WordPress posting if URL is invalid
+
+def _wp_host_header() -> dict:
+    """Return Host header when WP_URL is localhost so cPanel Apache serves the right vhost."""
+    if WP_URL and ("127.0.0.1" in WP_URL or "localhost" in WP_URL):
+        return {"Host": WP_HOST}
+    return {}
 
 # -------------------------
 # Helpers: config & dedup
@@ -673,7 +682,10 @@ def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         return None
     endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/media"
-    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        **_wp_host_header(),
+    }
     try:
         resp = http_request("POST", endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), headers=headers, data=image_bytes)
         resp.raise_for_status()
@@ -737,9 +749,13 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         job_manager_payload["featured_media"] = job.get("_featured_media_id")
         posts_payload["featured_media"] = job.get("_featured_media_id")
 
+    # Host header needed when WP_URL is localhost (bypasses QUIC.cloud CDN on HeroxHost)
+    wp_headers = _wp_host_header()
+
     # Try WP Job Manager first
     try:
-        resp = http_request("POST", job_manager_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=job_manager_payload)
+        resp = http_request("POST", job_manager_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD),
+                            headers=wp_headers, json=job_manager_payload)
         if resp.status_code == 201:
             logger.info("Posted to WP Job Manager: %s", title)
             return resp.json().get("id")
@@ -750,7 +766,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     # Fallback to regular posts
     try:
-        resp = http_request("POST", posts_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=posts_payload)
+        resp = http_request("POST", posts_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD),
+                            headers=wp_headers, json=posts_payload)
         resp.raise_for_status()
         logger.info("Posted to regular WP posts: %s", title)
         return resp.json().get("id")
