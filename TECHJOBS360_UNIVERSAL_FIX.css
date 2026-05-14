@@ -16,6 +16,9 @@
  */
 
 
+/* Google Fonts — MUST be first rule before everything else */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;600&display=swap');
+
 /* ============================================================================
    DESIGN TOKENS
    ============================================================================ */
@@ -38,8 +41,6 @@
     --r-lg:         14px;
     --r-full:       9999px;
 }
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Roboto:wght@400;500;600&display=swap');
 
 
 /* ============================================================================
