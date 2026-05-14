@@ -123,6 +123,104 @@ function techjobs360_add_meta_description() {
 add_action('wp_head', 'techjobs360_add_meta_description', 1);
 
 
+// ── Dynamic OG Image Generator ──────────────────────────────
+
+add_action('init', 'techjobs360_register_og_image_endpoint');
+function techjobs360_register_og_image_endpoint(): void {
+    add_rewrite_rule('^tj360-og/([0-9]+)\.png$', 'index.php?tj360_og_post=$matches[1]', 'top');
+}
+
+add_filter('query_vars', function (array $vars): array {
+    $vars[] = 'tj360_og_post';
+    return $vars;
+});
+
+register_activation_hook(__FILE__, function () {
+    techjobs360_register_og_image_endpoint();
+    flush_rewrite_rules();
+});
+
+add_action('template_redirect', 'techjobs360_serve_og_image');
+function techjobs360_serve_og_image(): void {
+    $post_id = absint(get_query_var('tj360_og_post'));
+    if (!$post_id || !extension_loaded('gd')) return;
+
+    $post     = get_post($post_id);
+    $title    = $post ? get_the_title($post) : 'Tech Job';
+    $company  = $post ? (get_post_meta($post_id, '_company_name', true) ?: '') : '';
+    $location = $post ? (get_post_meta($post_id, '_job_location', true) ?: 'Remote') : 'Remote';
+
+    $W = 1200; $H = 630;
+    $img = imagecreatetruecolor($W, $H);
+
+    // Colour palette
+    $c_navy  = imagecolorallocate($img,  15,  23,  42);  // background
+    $c_blue  = imagecolorallocate($img,  10, 102, 194);  // brand / accent
+    $c_card  = imagecolorallocate($img,  30,  41,  59);  // card bg
+    $c_white = imagecolorallocate($img, 255, 255, 255);  // primary text
+    $c_muted = imagecolorallocate($img, 148, 163, 184);  // secondary text
+    $c_green = imagecolorallocate($img,  34, 197,  94);  // "Now Hiring" badge
+
+    // Background + card
+    imagefilledrectangle($img, 0,  0,  $W,      $H,      $c_navy);
+    imagefilledrectangle($img, 48, 48, $W - 48, $H - 48, $c_card);
+
+    // Blue stripe at top of card
+    imagefilledrectangle($img, 48, 48, $W - 48, 60, $c_blue);
+
+    // Brand name + tagline
+    imagestring($img, 5, 80, 82,  'TECHJOBS360',                          $c_blue);
+    imagestring($img, 3, 80, 112, 'Global Remote & International Tech Jobs', $c_muted);
+
+    // Divider
+    imagefilledrectangle($img, 80, 146, $W - 80, 148, $c_blue);
+
+    // Job title – word-wrap across up to 3 lines
+    $words = explode(' ', $title);
+    $lines = []; $cur = '';
+    foreach ($words as $w) {
+        $test = $cur === '' ? $w : "$cur $w";
+        if (strlen($test) > 44 && $cur !== '') { $lines[] = $cur; $cur = $w; }
+        else { $cur = $test; }
+    }
+    if ($cur !== '') $lines[] = $cur;
+
+    $y = 178;
+    foreach (array_slice($lines, 0, 3) as $line) {
+        imagestring($img, 5, 80, $y, $line, $c_white);
+        $y += 32;
+    }
+
+    // Company · Location
+    $meta = trim(($company ? "$company  ·  " : '') . $location);
+    imagestring($img, 4, 80, $y + 18, $meta, $c_muted);
+
+    // "Now Hiring" badge + CTA
+    imagefilledrectangle($img, 80, $H - 128, 236, $H - 98, $c_green);
+    imagestring($img, 4, 92,  $H - 120, 'NOW HIRING',              $c_navy);
+    imagestring($img, 3, 250, $H - 120, 'Apply at techjobs360.com', $c_muted);
+
+    // Right-side decorative dots
+    for ($i = 0; $i < 5; $i++) {
+        imagefilledellipse($img, $W - 90 - ($i * 28), $H - 110, 14, 14, $c_blue);
+    }
+
+    header('Content-Type: image/png');
+    header('Cache-Control: public, max-age=604800');
+    imagepng($img, null, 6);
+    imagedestroy($img);
+    exit;
+}
+
+function techjobs360_og_image_url(int $post_id): string {
+    $thumb = get_the_post_thumbnail_url($post_id, 'large');
+    if ($thumb) return $thumb;
+    if (extension_loaded('gd')) return get_site_url() . '/tj360-og/' . $post_id . '.png';
+    return get_site_url() . '/wp-content/uploads/techjobs360-og-default.jpg';
+}
+
+// ── Open Graph tags ──────────────────────────────────────────
+
 /**
  * Add Open Graph tags for social sharing
  */
@@ -133,28 +231,20 @@ function techjobs360_add_open_graph_tags() {
     $site_url = get_site_url();
 
     if (is_singular('job_listing')) {
-        // Individual job listing
-        $title = get_the_title($post);
-        $company = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
+        $title    = get_the_title($post);
+        $company  = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
         $location = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
         $description = wp_strip_all_tags(get_the_excerpt());
-        $url = get_permalink($post);
-
-        // Try to get featured image, fallback to default
-        $image = get_the_post_thumbnail_url($post, 'large');
-        if (!$image) {
-            $image = $site_url . '/wp-content/uploads/techjobs360-og-default.jpg';
-        }
-
+        $url      = get_permalink($post);
+        $image    = techjobs360_og_image_url($post->ID);  // branded dynamic image
         $og_title = sprintf('%s at %s - %s', $title, $company, $location);
 
     } else {
-        // Homepage
-        $job_count = wp_count_posts('job_listing')->publish;
-        $og_title = sprintf('%s - %d+ Remote Tech Jobs Worldwide', $site_name, $job_count);
+        $job_count   = wp_count_posts('job_listing')->publish;
+        $og_title    = sprintf('%s - %d+ Remote Tech Jobs Worldwide', $site_name, $job_count);
         $description = sprintf('Discover %d+ remote tech jobs updated daily. Software engineering, data science, DevOps roles from global companies.', $job_count);
-        $url = $site_url;
-        $image = $site_url . '/wp-content/uploads/techjobs360-og-default.jpg';
+        $url         = $site_url;
+        $image       = $site_url . '/wp-content/uploads/techjobs360-og-default.jpg';
     }
 
     echo '<meta property="og:title" content="' . esc_attr($og_title) . '">' . "\n";
