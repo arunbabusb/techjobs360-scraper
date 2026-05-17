@@ -111,11 +111,18 @@ UK_POSTCODE_AREAS: Dict[str, str] = {
 
 _UK_POSTCODE_RE = re.compile(r'^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$')
 
-def resolve_uk_postcode(location: str) -> str:
+def resolve_uk_postcode(location) -> str:
     """Convert a raw UK postcode (e.g. TF11AA) to a readable city name (Telford, UK).
-    Returns the original string unchanged if it is not a recognised postcode."""
+    Returns the original string unchanged if it is not a recognised postcode.
+    Handles list locations from APIs that return location as an array."""
     if not location:
-        return location
+        return ""
+    # Some APIs return location as a list e.g. ["London", "Remote"]
+    if isinstance(location, list):
+        location = ", ".join(str(x) for x in location if x)
+    if not location:
+        return ""
+    location = str(location)
     cleaned = location.strip().upper().replace(' ', '')
     if not _UK_POSTCODE_RE.match(cleaned):
         return location
