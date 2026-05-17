@@ -1139,6 +1139,59 @@ def pick_continent_by_weekday(continents: List[str]) -> Optional[str]:
         return target
     return continents[0] if continents else None
 
+def validate_recent_meta(hours_back: int = 72) -> None:
+    """
+    Scan posts created in the last N hours and fix corrupt _company_name /
+    _job_location meta fields. WP Automation Pro sometimes stores the entire
+    scraped page text in these fields; we extract the real values from the
+    tj360-quick-facts HTML chips instead.
+    """
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return
+    cutoff = (datetime.utcnow() - timedelta(hours=hours_back)).strftime("%Y-%m-%dT%H:%M:%S")
+    sess = wp_session()
+    fixed = 0
+    page = 1
+    while True:
+        resp = sess.get(
+            WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings",
+            params={"per_page": 100, "page": page, "context": "edit",
+                    "status": "publish,draft", "after": cutoff},
+            timeout=30
+        )
+        if resp.status_code != 200 or not resp.json():
+            break
+        posts = resp.json()
+        for p in posts:
+            meta     = p.get("meta") or {}
+            company  = meta.get("_company_name", "") or ""
+            location = meta.get("_job_location", "")  or ""
+            if len(company) <= 100 and len(location) <= 100:
+                continue
+            raw = p["content"].get("raw", "")
+            new_meta: Dict = {}
+            m = re.search(r'Company:\s*</strong>\s*([^<\n]{1,120})', raw)
+            if m and len(company) > 100:
+                new_meta["_company_name"] = m.group(1).strip()
+            m = re.search(r'Location:\s*</strong>\s*([^<\n]{1,120})', raw)
+            if m and len(location) > 100:
+                new_meta["_job_location"] = m.group(1).strip()
+            if not new_meta:
+                continue
+            r = sess.post(
+                WP_URL.rstrip("/") + f"/wp-json/wp/v2/job-listings/{p['id']}",
+                json={"meta": new_meta}, timeout=30
+            )
+            if r.status_code == 200:
+                fixed += 1
+                logger.debug("Meta guard fixed post %d: %s", p["id"], new_meta)
+        if len(posts) < 100:
+            break
+        page += 1
+    if fixed:
+        logger.info("Meta guard: corrected %d posts with corrupt company/location meta", fixed)
+
+
 def main():
     config = load_config()
     dedup = load_dedup()
@@ -1146,6 +1199,9 @@ def main():
     max_age = int(dedup_cfg.get("max_age_days") or 0)
     dedup = prune_dedup(dedup, max_age)
     orig_len = len(dedup)
+
+    # Guard: fix any corrupt _company_name / _job_location added by WP Automation Pro
+    validate_recent_meta(hours_back=72)
 
     # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
     # Instead of O(n) linear search for every job, use O(1) set lookup
