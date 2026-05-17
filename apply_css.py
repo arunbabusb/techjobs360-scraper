@@ -342,13 +342,27 @@ add_filter( 'the_content', function( $content ) {{
 
 def main():
     log.info("Connecting to WordPress: %s", WP_URL)
+    log.info("Using username: %s", WP_USERNAME)
 
-    # Verify auth
+    # Verify auth — show detailed error to help diagnose credential issues
     me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=15)
     if me.status_code != 200:
-        log.error("WordPress auth failed (%s). Check credentials.", me.status_code)
+        log.error("WordPress auth failed (%s).", me.status_code)
+        log.error("Response body: %s", me.text[:500])
+        log.error("---")
+        log.error("HINT: WP_USERNAME must be your WordPress LOGIN name")
+        log.error("(the username you type when logging into wp-admin).")
+        log.error("It is NOT the Application Password name or display name.")
+        log.error("Check: %s/wp-admin → Users → Your Profile → Username field", WP_URL)
+        # Try to probe what's available
+        probe = requests.get(f"{WP_URL}/wp-json/wp/v2/users", timeout=15)
+        if probe.status_code == 200:
+            users = probe.json()
+            slugs = [u.get("slug") for u in users if u.get("slug")]
+            log.error("Public user slugs found on site: %s", slugs)
+            log.error("Try setting WP_USERNAME to one of these slugs.")
         sys.exit(1)
-    log.info("Authenticated as: %s", me.json().get("name"))
+    log.info("Authenticated as: %s (login OK)", me.json().get("name"))
 
     stylesheet = get_active_theme()
     log.info("Active theme stylesheet slug: %s", stylesheet or "(unknown)")
