@@ -1007,10 +1007,16 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
         'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
         '.tjobs-apply-btn:hover{background:#1558b0!important;transform:translateY(-1px)}'
+        # tj360-* flex order fix (WP Automation Pro posts: apply box sits before description in HTML)
+        '.tj360-job-detail{display:flex!important;flex-direction:column!important}'
+        '.tj360-quick-facts{order:1!important}'
+        '.tj360-description{order:2!important}'
+        '.tj360-apply-box{order:3!important;margin:2rem 0 1rem!important}'
         # Mobile
         '@media(max-width:768px){'
         '.tjobs-header-card{padding:.85rem 1rem}'
         '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
+        '.tj360-apply-btn{display:block!important;text-align:center!important;padding:14px!important}'
         '.tjobs-description{font-size:.93rem;line-height:1.75}}'
         '</style>'
     )
