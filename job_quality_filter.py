@@ -49,12 +49,21 @@ LOW_QUALITY_TITLE_PATTERNS = [
     r'^[^a-zA-Z]+$',  # No letters (just numbers/symbols)
 ]
 
-# Invalid company names
+# Invalid company names (exact full-string match after lowercasing)
 INVALID_COMPANIES = [
     'n/a', 'none', 'unknown', 'confidential', '', 'na', 'not available',
     'company', 'test', 'example', 'tbd', 'to be determined',
-    'hiring company', 'recruitment', 'recruiter', 'agency', 'various'
+    'hiring company', 'recruitment', 'recruiter', 'agency', 'various',
+    'undisclosed', 'not disclosed', 'company confidential', 'employer',
+    'anonymous', 'private company', 'private employer', 'client company',
+    'our client', 'leading company', 'top company'
 ]
+
+# Words that on their own (as the entire company name) indicate invalid listings
+INVALID_COMPANY_SOLE_WORDS = {
+    'confidential', 'unknown', 'anonymous', 'undisclosed',
+    'recruiter', 'agency', 'employer', 'company', 'client'
+}
 
 # Suspicious URL patterns
 SUSPICIOUS_URL_PATTERNS = [
@@ -129,8 +138,14 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
             return False, f"Spam keyword detected: {keyword}", 0
 
     # Check 6: Company name validation
-    company_lower = company.lower()
+    company_lower = company.lower().strip()
     if company_lower in INVALID_COMPANIES:
+        return False, f"Invalid company name: {company}", 0
+
+    # Catch cases like "Confidential Employer", "Anonymous Recruiter" where a single
+    # invalid word IS the entire meaningful content of the company field
+    company_words = set(re.split(r'[\s,./()&]+', company_lower)) - {'', 'the', 'a', 'an', 'and'}
+    if company_words and company_words.issubset(INVALID_COMPANY_SOLE_WORDS):
         return False, f"Invalid company name: {company}", 0
 
     if len(company) < MIN_COMPANY_LENGTH:
@@ -193,7 +208,13 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     tech_count = sum(1 for tech in tech_keywords if tech in text_lower)
     score += min(tech_count * 3, 15)  # Max 15 bonus points for tech mentions
 
-    # Check 12: Red flags in description
+    # Check 12: Salary transparency (positive SEO signal, better UX)
+    salary_signals = ['salary', 'compensation', '£', '$', '€', 'per year', 'per annum',
+                      '/year', 'k per', 'annual', 'remuneration', 'package']
+    if any(sig in description.lower() for sig in salary_signals):
+        score += 8
+
+    # Check 13: Red flags in description
     red_flags = [
         'no salary', 'commission only', 'pay to apply', 'fee required',
         'investment required', 'deposit required', 'certification fee'
@@ -204,7 +225,7 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
             score -= 30
             logger.warning(f"Red flag in job: {flag}")
 
-    # Check 13: Excessive repetition (spam indicator)
+    # Check 14: Excessive repetition (spam indicator)
     words = title.split() + description.split()
     if words:
         word_freq = {}

@@ -66,6 +66,68 @@ AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true"
 REQUESTS_TIMEOUT = 20
 USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
 
+# -------------------------
+# UK Postcode → City lookup
+# -------------------------
+UK_POSTCODE_AREAS: Dict[str, str] = {
+    'AB': 'Aberdeen', 'AL': 'St Albans', 'B': 'Birmingham', 'BA': 'Bath',
+    'BB': 'Blackburn', 'BD': 'Bradford', 'BH': 'Bournemouth', 'BL': 'Bolton',
+    'BN': 'Brighton', 'BR': 'Bromley', 'BS': 'Bristol', 'BT': 'Belfast',
+    'CA': 'Carlisle', 'CB': 'Cambridge', 'CF': 'Cardiff', 'CH': 'Chester',
+    'CM': 'Chelmsford', 'CO': 'Colchester', 'CR': 'Croydon', 'CT': 'Canterbury',
+    'CV': 'Coventry', 'CW': 'Crewe', 'DA': 'Dartford', 'DD': 'Dundee',
+    'DE': 'Derby', 'DG': 'Dumfries', 'DH': 'Durham', 'DL': 'Darlington',
+    'DN': 'Doncaster', 'DT': 'Dorchester', 'DY': 'Dudley',
+    'E': 'London', 'EC': 'London', 'EH': 'Edinburgh', 'EN': 'Enfield',
+    'EX': 'Exeter', 'FK': 'Falkirk', 'FY': 'Blackpool',
+    'G': 'Glasgow', 'GL': 'Gloucester', 'GU': 'Guildford',
+    'HA': 'Harrow', 'HD': 'Huddersfield', 'HG': 'Harrogate',
+    'HP': 'Hemel Hempstead', 'HR': 'Hereford', 'HU': 'Hull', 'HX': 'Halifax',
+    'IG': 'Ilford', 'IP': 'Ipswich', 'IV': 'Inverness',
+    'KA': 'Kilmarnock', 'KT': 'Kingston upon Thames', 'KW': 'Wick', 'KY': 'Kirkcaldy',
+    'L': 'Liverpool', 'LA': 'Lancaster', 'LD': 'Llandrindod Wells',
+    'LE': 'Leicester', 'LL': 'Llandudno', 'LN': 'Lincoln',
+    'LS': 'Leeds', 'LU': 'Luton',
+    'M': 'Manchester', 'ME': 'Medway', 'MK': 'Milton Keynes', 'ML': 'Motherwell',
+    'N': 'London', 'NE': 'Newcastle upon Tyne', 'NG': 'Nottingham',
+    'NN': 'Northampton', 'NP': 'Newport', 'NR': 'Norwich', 'NW': 'London',
+    'OL': 'Oldham', 'OX': 'Oxford',
+    'PA': 'Paisley', 'PE': 'Peterborough', 'PH': 'Perth',
+    'PL': 'Plymouth', 'PO': 'Portsmouth', 'PR': 'Preston',
+    'RG': 'Reading', 'RH': 'Redhill', 'RM': 'Romford',
+    'S': 'Sheffield', 'SA': 'Swansea', 'SE': 'London', 'SG': 'Stevenage',
+    'SK': 'Stockport', 'SL': 'Slough', 'SM': 'Sutton', 'SN': 'Swindon',
+    'SO': 'Southampton', 'SP': 'Salisbury', 'SR': 'Sunderland',
+    'SS': 'Southend-on-Sea', 'ST': 'Stoke-on-Trent', 'SW': 'London',
+    'SY': 'Shrewsbury', 'TA': 'Taunton', 'TD': 'Galashiels', 'TF': 'Telford',
+    'TN': 'Tunbridge Wells', 'TQ': 'Torquay', 'TR': 'Truro',
+    'TS': 'Teesside', 'TW': 'Twickenham',
+    'UB': 'Uxbridge',
+    'W': 'London', 'WA': 'Warrington', 'WC': 'London', 'WD': 'Watford',
+    'WF': 'Wakefield', 'WN': 'Wigan', 'WR': 'Worcester', 'WS': 'Walsall',
+    'WV': 'Wolverhampton', 'YO': 'York', 'ZE': 'Lerwick',
+}
+
+_UK_POSTCODE_RE = re.compile(r'^[A-Z]{1,2}\d[A-Z\d]?\d[A-Z]{2}$')
+
+def resolve_uk_postcode(location: str) -> str:
+    """Convert a raw UK postcode (e.g. TF11AA) to a readable city name (Telford, UK).
+    Returns the original string unchanged if it is not a recognised postcode."""
+    if not location:
+        return location
+    cleaned = location.strip().upper().replace(' ', '')
+    if not _UK_POSTCODE_RE.match(cleaned):
+        return location
+    m = re.match(r'^([A-Z]{1,2})', cleaned)
+    if not m:
+        return location
+    area = m.group(1)
+    city = UK_POSTCODE_AREAS.get(area) or UK_POSTCODE_AREAS.get(area[0])
+    if city:
+        logger.debug("Resolved postcode %s -> %s", location, city)
+        return f"{city}, UK"
+    return location
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("techjobs360")
 
@@ -699,23 +761,82 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     company = job.get("company") or ""
     location = job.get("location") or ""
     apply_url = job.get("url") or ""
-    slug = slugify(f"{title}-{company}-{location}")[:200]
+    description_raw = job.get("description") or ""
+    cls = job.get("_classification") or {}
+    skills = cls.get("skills") or []
+    work_type = cls.get("work_type") or ""
+    post_status = posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
 
-    # Add continent and country to content instead of tags
-    content = f"<p><strong>Company:</strong> {company}</p>"
-    content += f"<p><strong>Location:</strong> {location}</p>"
-    if continent_id:
-        content += f"<p><strong>Region:</strong> {continent_id.replace('_', ' ').title()}</p>"
+    # SEO-friendly slug: title + company, no location (avoids duplicate slugs for remote roles)
+    slug = slugify(f"{title}-{company}")[:180]
+
+    # Plain-text excerpt for meta description (160 chars, no HTML)
+    plain_desc = re.sub(r'<[^>]+>', ' ', description_raw)
+    plain_desc = re.sub(r'\s+', ' ', plain_desc).strip()
+    excerpt = plain_desc[:157].rsplit(' ', 1)[0] + '...' if len(plain_desc) > 157 else plain_desc
+
+    # schema.org JobPosting JSON-LD (Google Jobs / rich results)
+    schema: Dict = {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": title,
+        "description": plain_desc,
+        "hiringOrganization": {"@type": "Organization", "name": company},
+        "jobLocation": {
+            "@type": "Place",
+            "address": {"@type": "PostalAddress", "addressLocality": location}
+        },
+        "datePosted": datetime.utcnow().strftime("%Y-%m-%d"),
+        "employmentType": "FULL_TIME",
+        "directApply": True,
+    }
     if apply_url:
-        content += f'<p><strong>Apply:</strong> <a href="{apply_url}" target="_blank" rel="noopener">{apply_url}</a></p>'
-    content += "<hr/>" + (job.get("description") or "")
+        schema["url"] = apply_url
+    if work_type == "remote":
+        schema["jobLocationType"] = "TELECOMMUTE"
+        schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
+
+    # Skill tags HTML
+    skills_html = ""
+    if skills:
+        tags = "".join(f'<span class="tjobs-skill">{s}</span>' for s in skills[:6])
+        skills_html = f'<div class="tjobs-skills">{tags}</div>'
+
+    # Region badge
+    region_html = ""
+    if continent_id:
+        region_label = continent_id.replace("_", " ").title()
+        region_html = f'<span class="tjobs-region-badge">{region_label}</span>'
+
+    # Apply button
+    apply_html = ""
+    if apply_url:
+        apply_html = (
+            f'<div class="tjobs-apply-cta">'
+            f'<a href="{apply_url}" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
+            f'Apply for this Position'
+            f'</a></div>'
+        )
+
+    content = (
+        f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
+        f'<div class="tjobs-job-meta">'
+        f'<div class="tjobs-company-name">{company}</div>'
+        f'<div class="tjobs-location">{location}</div>'
+        f'{region_html}'
+        f'</div>\n'
+        f'{skills_html}\n'
+        f'<div class="tjobs-description">{description_raw}</div>\n'
+        f'{apply_html}'
+    )
 
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
         "content": content,
+        "excerpt": excerpt,
         "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft",
+        "status": post_status,
         "meta": {
             "_company_name": company,
             "_job_location": location,
@@ -729,8 +850,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     posts_payload = {
         "title": title,
         "content": content,
+        "excerpt": excerpt,
         "slug": slug,
-        "status": posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
+        "status": post_status,
     }
 
     if job.get("_featured_media_id"):
@@ -872,6 +994,9 @@ def main():
     logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
     total_new = 0
+    # Semantic dedup: catches same job posted from two different sources in one run
+    semantic_seen: Set[str] = set()
+
     for cont_id in continents:
         cont_data = continents_cfg.get(cont_id, {})
         cont_name = cont_id.replace("_", " ").title()
@@ -928,7 +1053,12 @@ def main():
                 # polite pause per source
                 time.sleep(0.5 + random.random())
 
-            # Apply quality filter first
+            # Resolve UK postcodes to readable city names before quality filter
+            for job in candidate_jobs:
+                if job.get("location"):
+                    job["location"] = resolve_uk_postcode(job["location"])
+
+            # Apply quality filter
             if QUALITY_FILTER_ENABLED:
                 quality_jobs, rejected_jobs = filter_jobs(candidate_jobs)
                 logger.info("Quality filter: %d accepted, %d rejected", len(quality_jobs), len(rejected_jobs))
@@ -945,7 +1075,17 @@ def main():
                 if jhash in dedup_hashes:
                     continue
 
-                # AI classification
+                # Semantic dedup: same title+company from a different source URL
+                title_norm = re.sub(r'[^a-z0-9]', '', (job.get("title") or "").lower())
+                company_norm = re.sub(r'[^a-z0-9]', '', (job.get("company") or "").lower())
+                semantic_key = f"{title_norm}::{company_norm}"
+                if semantic_key and semantic_key in semantic_seen:
+                    logger.debug("Semantic dedup skip: %s @ %s", job.get("title"), job.get("company"))
+                    continue
+                if semantic_key:
+                    semantic_seen.add(semantic_key)
+
+                # Classification
                 cls = classify_job(job.get("title") or "", job.get("description") or "")
                 job["_classification"] = cls
 
@@ -981,6 +1121,8 @@ def main():
                     })
                     # PERFORMANCE: Also add to hash set for future O(1) lookups
                     dedup_hashes.add(jhash)
+                    # Rate-limit WP posts to avoid hammering the server
+                    time.sleep(1.0 + random.random() * 0.5)
                 else:
                     logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
 

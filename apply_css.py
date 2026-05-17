@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""
+Apply TechJobs360 CSS to WordPress via REST API.
+Uses the same WP credentials as the scraper (WP_URL, WP_USERNAME, WP_APP_PASSWORD).
+
+WordPress stores Additional CSS as a 'custom_css' post type.
+This script creates or updates that post so the styles are live immediately.
+"""
+
+import os
+import sys
+import json
+import requests
+import logging
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("apply_css")
+
+WP_URL = (os.environ.get("WP_URL") or "").rstrip("/")
+WP_USERNAME = os.environ.get("WP_USERNAME")
+WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
+
+if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
+    log.error("WP_URL, WP_USERNAME and WP_APP_PASSWORD must all be set.")
+    sys.exit(1)
+
+AUTH = (WP_USERNAME, WP_APP_PASSWORD)
+HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
+
+# ---------------------------------------------------------------------------
+# CSS to apply
+# ---------------------------------------------------------------------------
+CSS = """
+/* ====================================================
+   TechJobs360 – Job listing card styles
+   Applied automatically via apply_css.py
+   ==================================================== */
+
+/* --- Job meta header (company + location + region) --- */
+.tjobs-job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin: 0 0 1.25rem;
+    padding: 1rem 1.25rem;
+    background: #f8faff;
+    border-left: 4px solid #1a73e8;
+    border-radius: 4px;
+}
+.tjobs-company-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+.tjobs-location {
+    font-size: 0.9rem;
+    color: #555;
+}
+.tjobs-location::before { content: "📍 "; }
+.tjobs-region-badge {
+    background: #e8f0fe;
+    color: #1a73e8;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* --- Skill tags --- */
+.tjobs-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 1.5rem;
+}
+.tjobs-skill {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+/* --- Job description body --- */
+.tjobs-description {
+    line-height: 1.8;
+    color: #333;
+    font-size: 0.97rem;
+    margin: 1.25rem 0 2rem;
+}
+.tjobs-description ul,
+.tjobs-description ol {
+    padding-left: 1.4rem;
+    margin: 0.75rem 0;
+}
+.tjobs-description li { margin: 0.3rem 0; }
+
+/* --- Apply CTA button --- */
+.tjobs-apply-cta {
+    margin: 2rem 0 1rem;
+    text-align: left;
+}
+.tjobs-apply-btn {
+    display: inline-block;
+    background: #1a73e8;
+    color: #fff !important;
+    padding: 13px 32px;
+    border-radius: 6px;
+    text-decoration: none !important;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 8px rgba(26,115,232,0.25);
+}
+.tjobs-apply-btn:hover {
+    background: #1558b0;
+    transform: translateY(-1px);
+}
+.tjobs-apply-btn:active { transform: translateY(0); }
+
+/* --- Mobile tweaks --- */
+@media (max-width: 600px) {
+    .tjobs-job-meta { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+    .tjobs-apply-btn { display: block; text-align: center; }
+}
+"""
+
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def get_active_theme() -> str:
+    """Return the stylesheet slug of the currently active theme."""
+    url = f"{WP_URL}/wp-json/wp/v2/themes?status=active"
+    try:
+        r = requests.get(url, auth=AUTH, timeout=15)
+        if r.status_code == 200:
+            themes = r.json()
+            if themes:
+                return themes[0].get("stylesheet", "")
+    except Exception as e:
+        log.warning("Could not fetch active theme: %s", e)
+    return ""
+
+
+def apply_via_custom_css_post(stylesheet: str) -> bool:
+    """
+    WordPress stores Additional CSS as a post_type='custom_css' post
+    whose post_name matches the active theme's stylesheet slug.
+    We create or update it via the REST API.
+    """
+    endpoint = f"{WP_URL}/wp-json/wp/v2/custom_css"
+
+    # Check if endpoint is available
+    probe = requests.get(endpoint, auth=AUTH, timeout=15)
+    if probe.status_code == 404:
+        log.info("custom_css REST endpoint not available (404).")
+        return False
+
+    # Check for existing custom CSS post for this theme
+    search = requests.get(f"{endpoint}?slug={stylesheet}", auth=AUTH, timeout=15)
+    existing_id = None
+    if search.status_code == 200:
+        results = search.json()
+        if results:
+            existing_id = results[0].get("id")
+
+    payload = {
+        "title": f"TechJobs360 Styles ({stylesheet})",
+        "content": CSS,
+        "status": "publish",
+        "slug": stylesheet,
+    }
+
+    if existing_id:
+        r = requests.post(f"{endpoint}/{existing_id}", auth=AUTH, json=payload,
+                          headers=HEADERS, timeout=20)
+        action = "Updated"
+    else:
+        r = requests.post(endpoint, auth=AUTH, json=payload,
+                          headers=HEADERS, timeout=20)
+        action = "Created"
+
+    if r.status_code in (200, 201):
+        log.info("%s custom_css post successfully.", action)
+        return True
+    else:
+        log.warning("custom_css post %s failed (%s): %s", action, r.status_code, r.text[:300])
+        return False
+
+
+def apply_via_global_styles() -> bool:
+    """
+    WordPress 5.9+ block themes use global styles.
+    Try to append CSS there as a fallback.
+    """
+    endpoint = f"{WP_URL}/wp-json/wp/v2/global-styles"
+    probe = requests.get(endpoint, auth=AUTH, timeout=15)
+    if probe.status_code == 404:
+        return False
+
+    data = probe.json()
+    if not isinstance(data, list) or not data:
+        return False
+
+    style_id = data[0].get("id")
+    if not style_id:
+        return False
+
+    existing_css = (data[0].get("styles") or {}).get("css", "")
+    marker = "/* TechJobs360 styles */"
+    if marker in existing_css:
+        new_css = existing_css
+        log.info("CSS marker already present in global styles; skipping duplicate.")
+    else:
+        new_css = existing_css + f"\n{marker}\n{CSS}"
+
+    payload = {"styles": {"css": new_css}}
+    r = requests.post(f"{endpoint}/{style_id}", auth=AUTH, json=payload,
+                      headers=HEADERS, timeout=20)
+    if r.status_code in (200, 201):
+        log.info("Global styles updated successfully.")
+        return True
+    log.warning("Global styles update failed (%s).", r.status_code)
+    return False
+
+
+def apply_via_snippet_plugin() -> bool:
+    """
+    Last-resort: create a minimal PHP plugin via the WordPress Plugin REST API
+    (available in WP 5.5+) that enqueues the CSS inline.
+    The plugin is a single PHP file wrapped in a zip.
+    """
+    import io, zipfile, base64
+
+    php = f"""<?php
+/**
+ * Plugin Name: TechJobs360 Styles
+ * Description: Inline CSS for TechJobs360 job card components.
+ * Version: 1.0
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+add_action( 'wp_head', function() {{
+    echo '<style id="tjobs360-styles">' . {json.dumps(CSS)} . '</style>';
+}}, 20 );
+"""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr("techjobs360-styles/techjobs360-styles.php", php)
+    buf.seek(0)
+
+    # Check if plugin already installed
+    list_r = requests.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=15)
+    if list_r.status_code == 200:
+        for plugin in list_r.json():
+            if "techjobs360-styles" in plugin.get("plugin", ""):
+                log.info("Plugin already installed.")
+                # Activate if inactive
+                if plugin.get("status") != "active":
+                    slug = plugin["plugin"]
+                    requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{slug}",
+                                  auth=AUTH, json={"status": "active"},
+                                  headers=HEADERS, timeout=15)
+                    log.info("Plugin activated.")
+                return True
+
+    r = requests.post(
+        f"{WP_URL}/wp-json/wp/v2/plugins",
+        auth=AUTH,
+        files={"file": ("techjobs360-styles.zip", buf.read(), "application/zip")},
+        data={"slug": "techjobs360-styles", "status": "active"},
+        timeout=30,
+    )
+    if r.status_code in (200, 201):
+        log.info("Plugin installed and activated.")
+        return True
+    log.warning("Plugin install failed (%s): %s", r.status_code, r.text[:300])
+    return False
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+
+def main():
+    log.info("Connecting to WordPress: %s", WP_URL)
+
+    # Verify auth
+    me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=15)
+    if me.status_code != 200:
+        log.error("WordPress auth failed (%s). Check credentials.", me.status_code)
+        sys.exit(1)
+    log.info("Authenticated as: %s", me.json().get("name"))
+
+    stylesheet = get_active_theme()
+    log.info("Active theme stylesheet slug: %s", stylesheet or "(unknown)")
+
+    if apply_via_custom_css_post(stylesheet or "style"):
+        log.info("CSS applied successfully via Additional CSS.")
+        return
+
+    if apply_via_global_styles():
+        log.info("CSS applied successfully via Global Styles.")
+        return
+
+    if apply_via_snippet_plugin():
+        log.info("CSS applied successfully via plugin.")
+        return
+
+    log.error(
+        "All CSS application methods failed. "
+        "Please paste the CSS manually in WP Admin → Appearance → Customize → Additional CSS."
+    )
+    sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

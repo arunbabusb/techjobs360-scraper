@@ -79,8 +79,8 @@ sources:
     comment: "World's largest job board - scraping is fragile"
 
   linkedin:
-    enabled: true
-    enabled_html: true  # Enable HTML scraping
+    enabled: false  # Disabled: ToS violation + active bot-blocking causes IP bans
+    enabled_html: false
     limit: 20
     comment: "Professional network - scraping is very fragile"
 
@@ -334,15 +334,14 @@ continents:
           - Melbourne
           - Brisbane
 
-  # === ANTARCTICA (Sunday - Minimal config) ===
+  # === ANTARCTICA (disabled: produces zero real tech jobs) ===
   antarctica:
-    enabled: true
+    enabled: false
     queries:
       - "remote software engineer"
-      - "remote developer"
     countries:
       research_stations:
-        enabled: true
+        enabled: false
         cities:
           - "McMurdo Station"
 
