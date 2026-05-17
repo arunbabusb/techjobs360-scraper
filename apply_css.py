@@ -24,6 +24,18 @@ if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
     log.error("WP_URL, WP_USERNAME and WP_APP_PASSWORD must all be set.")
     sys.exit(1)
 
+# Resolve canonical URL by following redirects (no auth on probe).
+# Prevents 403 when WP_URL is non-www and site redirects to www —
+# requests strips the Authorization header on cross-host redirects.
+try:
+    _probe = requests.head(WP_URL + "/wp-json/", timeout=10, allow_redirects=True)
+    _canonical = _probe.url.split("/wp-json")[0].rstrip("/")
+    if _canonical != WP_URL:
+        log.info("WP_URL resolved: %s -> %s", WP_URL, _canonical)
+        WP_URL = _canonical
+except Exception:
+    pass  # keep original WP_URL if probe fails
+
 AUTH = (WP_USERNAME, WP_APP_PASSWORD)
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
@@ -342,13 +354,27 @@ add_filter( 'the_content', function( $content ) {{
 
 def main():
     log.info("Connecting to WordPress: %s", WP_URL)
+    log.info("Using username: %s", WP_USERNAME)
 
-    # Verify auth
+    # Verify auth — show detailed error to help diagnose credential issues
     me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=15)
     if me.status_code != 200:
-        log.error("WordPress auth failed (%s). Check credentials.", me.status_code)
+        log.error("WordPress auth failed (%s).", me.status_code)
+        log.error("Response body: %s", me.text[:500])
+        log.error("---")
+        log.error("HINT: WP_USERNAME must be your WordPress LOGIN name")
+        log.error("(the username you type when logging into wp-admin).")
+        log.error("It is NOT the Application Password name or display name.")
+        log.error("Check: %s/wp-admin → Users → Your Profile → Username field", WP_URL)
+        # Try to probe what's available
+        probe = requests.get(f"{WP_URL}/wp-json/wp/v2/users", timeout=15)
+        if probe.status_code == 200:
+            users = probe.json()
+            slugs = [u.get("slug") for u in users if u.get("slug")]
+            log.error("Public user slugs found on site: %s", slugs)
+            log.error("Try setting WP_USERNAME to one of these slugs.")
         sys.exit(1)
-    log.info("Authenticated as: %s", me.json().get("name"))
+    log.info("Authenticated as: %s (login OK)", me.json().get("name"))
 
     stylesheet = get_active_theme()
     log.info("Active theme stylesheet slug: %s", stylesheet or "(unknown)")
@@ -365,11 +391,21 @@ def main():
         log.info("CSS applied successfully via plugin.")
         return
 
-    log.error(
-        "All CSS application methods failed. "
-        "Please paste the CSS manually in WP Admin → Appearance → Customize → Additional CSS."
+    # All global injection methods unavailable for this WordPress/theme setup.
+    # job_scraper.py embeds inline CSS in every new job post's content, so
+    # job listing pages always have styling without needing a global stylesheet.
+    log.warning(
+        "No global CSS injection method available for this WordPress setup "
+        "(theme: %s). This is OK — job_scraper.py inlines the CSS in every "
+        "job post, so all new job pages are styled correctly.",
+        stylesheet or "unknown",
     )
-    sys.exit(1)
+    log.info(
+        "If you want global CSS (affects old posts too), paste the CSS block "
+        "from this script into: WP Admin → Appearance → Customize → Additional CSS"
+    )
+    # Exit 0: not a fatal error — the scraper handles CSS inline
+    return
 
 
 if __name__ == "__main__":
