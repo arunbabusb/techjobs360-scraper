@@ -26,7 +26,7 @@ import hashlib
 import random
 from pathlib import Path
 from typing import Dict, List, Optional, Set
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
 import requests
 import yaml
 from bs4 import BeautifulSoup
@@ -155,8 +155,54 @@ if WP_URL:
         if _canonical != WP_URL.rstrip("/"):
             logger.info("WP_URL resolved: %s -> %s (following redirect)", WP_URL, _canonical)
             WP_URL = _canonical
-    except Exception:
-        pass  # keep original WP_URL if probe fails
+        else:
+            logger.info("WP_URL canonical confirmed: %s", WP_URL)
+    except Exception as _probe_err:
+        logger.warning("WP_URL canonical probe failed (%s). Using auth-preserving session as fallback.", _probe_err)
+
+
+class _SameDomainAuthAdapter(requests.adapters.HTTPAdapter):
+    """Keep Authorization header when redirected within the same registered domain.
+
+    Python requests strips auth on cross-host redirects (e.g. techjobs360.com →
+    www.techjobs360.com). This adapter preserves auth when the base domain matches,
+    preventing 403 errors caused by the non-www → www redirect stripping credentials.
+    """
+
+    @staticmethod
+    def _base_domain(url: str) -> str:
+        host = urlparse(url).hostname or ""
+        parts = host.split(".")
+        return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+    def rebuild_auth(self, prepared_request, response):
+        if "Authorization" not in prepared_request.headers:
+            return
+        orig_base = self._base_domain(response.request.url)
+        redir_base = self._base_domain(prepared_request.url)
+        if orig_base != redir_base:
+            del prepared_request.headers["Authorization"]
+
+
+def _make_wp_session() -> requests.Session:
+    """Return a requests Session configured to preserve auth across www redirects."""
+    s = requests.Session()
+    if WP_USERNAME and WP_APP_PASSWORD:
+        s.auth = (WP_USERNAME, WP_APP_PASSWORD)
+    adapter = _SameDomainAuthAdapter()
+    s.mount("https://", adapter)
+    s.mount("http://", adapter)
+    return s
+
+
+_WP_SESSION: Optional[requests.Session] = None
+
+
+def wp_session() -> requests.Session:
+    global _WP_SESSION
+    if _WP_SESSION is None:
+        _WP_SESSION = _make_wp_session()
+    return _WP_SESSION
 
 # -------------------------
 # Helpers: config & dedup
@@ -758,7 +804,7 @@ def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
     endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/media"
     headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
     try:
-        resp = http_request("POST", endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), headers=headers, data=image_bytes)
+        resp = wp_session().post(endpoint, headers=headers, data=image_bytes, timeout=30)
         resp.raise_for_status()
         return resp.json().get("id")
     except Exception as e:
@@ -773,9 +819,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         logger.error("Missing WP credentials; cannot post.")
         return None
 
-    # Try WP Job Manager endpoint first, fallback to regular posts
-    # IMPORTANT: Use /job_listing (singular, underscore) not /job-listings (plural, hyphen)
-    job_manager_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing"
+    # WP Job Manager registers the REST base as "job-listings" (plural, hyphen).
+    # Falls back to standard /posts if the plugin is not active.
+    job_manager_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
     posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
@@ -856,14 +902,18 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '.tjobs-description{line-height:1.8;color:#333;font-size:.97rem;margin:1.25rem 0 2rem}'
         '.tjobs-description ul,.tjobs-description ol{padding-left:1.4rem;margin:.75rem 0}'
         '.tjobs-description li{margin:.3rem 0}'
+        '.tjobs-description img{max-width:100%;height:auto;border-radius:6px}'
         '.tjobs-apply-cta{margin:2rem 0 1rem;text-align:left}'
         '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;'
         'padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;'
         'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
         'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
         '.tjobs-apply-btn:hover{background:#1558b0;transform:translateY(-1px)}'
-        '@media(max-width:600px){.tjobs-job-meta{flex-direction:column;align-items:flex-start;gap:.4rem}'
-        '.tjobs-apply-btn{display:block;text-align:center}}'
+        '@media(max-width:768px){'
+        '.tjobs-job-meta{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.75rem}'
+        '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
+        '.tjobs-apply-cta{margin:1rem 0}'
+        '.tjobs-description{font-size:.93rem;line-height:1.75}}'
         '</style>'
     )
 
@@ -909,9 +959,11 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         job_manager_payload["featured_media"] = job.get("_featured_media_id")
         posts_payload["featured_media"] = job.get("_featured_media_id")
 
+    sess = wp_session()
+
     # Try WP Job Manager first
     try:
-        resp = http_request("POST", job_manager_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=job_manager_payload)
+        resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
         if resp.status_code == 201:
             logger.info("Posted to WP Job Manager: %s", title)
             return resp.json().get("id")
@@ -922,7 +974,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     # Fallback to regular posts
     try:
-        resp = http_request("POST", posts_endpoint, auth=(WP_USERNAME, WP_APP_PASSWORD), json=posts_payload)
+        resp = sess.post(posts_endpoint, json=posts_payload, timeout=30)
         resp.raise_for_status()
         logger.info("Posted to regular WP posts: %s", title)
         return resp.json().get("id")
