@@ -145,6 +145,19 @@ if WP_URL and not (WP_URL.startswith("http://") or WP_URL.startswith("https://")
     logger.warning("WordPress posting will be disabled. Please set WP_URL to a valid URL like https://techjobs360.com")
     WP_URL = None  # Disable WordPress posting if URL is invalid
 
+# Resolve canonical WP_URL by following redirects (no auth on the probe request).
+# This prevents 403 errors when WP_URL is the non-www version that redirects to www,
+# because Python requests strips the Authorization header on cross-host redirects.
+if WP_URL:
+    try:
+        _probe = requests.head(WP_URL.rstrip("/") + "/wp-json/", timeout=10, allow_redirects=True)
+        _canonical = _probe.url.split("/wp-json")[0].rstrip("/")
+        if _canonical != WP_URL.rstrip("/"):
+            logger.info("WP_URL resolved: %s -> %s (following redirect)", WP_URL, _canonical)
+            WP_URL = _canonical
+    except Exception:
+        pass  # keep original WP_URL if probe fails
+
 # -------------------------
 # Helpers: config & dedup
 # -------------------------
@@ -826,7 +839,36 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             f'</a></div>'
         )
 
+    # Inline CSS ensures styles load even without a globally-injected stylesheet.
+    # Scoped to .tjobs-* classes so it doesn't affect other elements.
+    inline_css = (
+        '<style id="tjobs360-styles">'
+        '.tjobs-job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;'
+        'margin:0 0 1.25rem;padding:1rem 1.25rem;background:#f8faff;border-left:4px solid #1a73e8;border-radius:4px}'
+        '.tjobs-company-name{font-size:1.05rem;font-weight:700;color:#1a1a2e}'
+        '.tjobs-location{font-size:.9rem;color:#555}'
+        '.tjobs-location::before{content:"📍 "}'
+        '.tjobs-region-badge{background:#e8f0fe;color:#1a73e8;padding:3px 12px;border-radius:20px;'
+        'font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}'
+        '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.5rem}'
+        '.tjobs-skill{background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:20px;'
+        'font-size:.78rem;font-weight:600;letter-spacing:.02em}'
+        '.tjobs-description{line-height:1.8;color:#333;font-size:.97rem;margin:1.25rem 0 2rem}'
+        '.tjobs-description ul,.tjobs-description ol{padding-left:1.4rem;margin:.75rem 0}'
+        '.tjobs-description li{margin:.3rem 0}'
+        '.tjobs-apply-cta{margin:2rem 0 1rem;text-align:left}'
+        '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;'
+        'padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;'
+        'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
+        'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
+        '.tjobs-apply-btn:hover{background:#1558b0;transform:translateY(-1px)}'
+        '@media(max-width:600px){.tjobs-job-meta{flex-direction:column;align-items:flex-start;gap:.4rem}'
+        '.tjobs-apply-btn{display:block;text-align:center}}'
+        '</style>'
+    )
+
     content = (
+        f'{inline_css}\n'
         f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         f'<div class="tjobs-job-meta">'
         f'<div class="tjobs-company-name">{company}</div>'

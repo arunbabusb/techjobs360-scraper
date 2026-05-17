@@ -24,6 +24,18 @@ if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
     log.error("WP_URL, WP_USERNAME and WP_APP_PASSWORD must all be set.")
     sys.exit(1)
 
+# Resolve canonical URL by following redirects (no auth on probe).
+# Prevents 403 when WP_URL is non-www and site redirects to www —
+# requests strips the Authorization header on cross-host redirects.
+try:
+    _probe = requests.head(WP_URL + "/wp-json/", timeout=10, allow_redirects=True)
+    _canonical = _probe.url.split("/wp-json")[0].rstrip("/")
+    if _canonical != WP_URL:
+        log.info("WP_URL resolved: %s -> %s", WP_URL, _canonical)
+        WP_URL = _canonical
+except Exception:
+    pass  # keep original WP_URL if probe fails
+
 AUTH = (WP_USERNAME, WP_APP_PASSWORD)
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
