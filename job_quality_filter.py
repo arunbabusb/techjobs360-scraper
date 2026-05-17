@@ -49,6 +49,35 @@ LOW_QUALITY_TITLE_PATTERNS = [
     r'^[^a-zA-Z]+$',  # No letters (just numbers/symbols)
 ]
 
+# Conversational/forum-post title patterns (catches HackerNews comments scraped as jobs)
+CONVERSATIONAL_TITLE_PATTERNS = [
+    r'^hi[\s,\.!]',          # "Hi, that's interesting..."
+    r'^hey[\s,\.!]',         # "Hey, do you..."
+    r'^hello[\s,\.!]',       # "Hello, ..."
+    r'^do you\s',             # "Do you have an email..."
+    r'^how do (i|we|you)\s', # "How do I contact you..."
+    r'^can (i|we|you)\s',    # "Can I apply..."
+    r'^is (there|this|it)\s',# "Is there a way..."
+    r'^are (you|there|we)\s',# "Are you hiring..."
+    r'^what is\s',            # "What is the salary..."
+    r'^i am\s',               # "I am interested..."
+    r'^i\'m\s',               # "I'm interested..."
+    r'^we are\s',             # "We are looking..."  (company "We Are" not real)
+    r'^just\s',               # "Just wondering..."
+    r'^thanks[\s,\.!]',      # "Thanks for the reply..."
+    r'^thank you',            # "Thank you for..."
+]
+
+# URL domains that indicate forum/discussion links rather than real job apply pages
+FORUM_URL_DOMAINS = [
+    r'news\.ycombinator\.com',  # HackerNews comments
+    r'reddit\.com/r/',          # Reddit threads
+    r'twitter\.com',
+    r'x\.com',
+    r'facebook\.com',
+    r'instagram\.com',
+]
+
 # Invalid company names (exact full-string match after lowercasing)
 INVALID_COMPANIES = [
     'n/a', 'none', 'unknown', 'confidential', '', 'na', 'not available',
@@ -121,6 +150,15 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         if re.match(pattern, title_lower):
             return False, f"Low quality title pattern: {title}", 0
 
+    # Check 3b: Conversational/forum-comment titles (HackerNews replies scraped as jobs)
+    for pattern in CONVERSATIONAL_TITLE_PATTERNS:
+        if re.match(pattern, title_lower):
+            return False, f"Conversational title (forum post, not a job): {title[:60]}", 0
+
+    # Check 3c: Title with embedded question mark mid-sentence (forum reply indicator)
+    if '?' in title and len(title) > 40:
+        return False, f"Question-style title (likely forum comment): {title[:60]}", 0
+
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
         return False, f"Description too short: {len(description)} chars", 0
@@ -164,6 +202,11 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         if re.search(pattern, url, re.IGNORECASE):
             score -= 20
             logger.warning(f"Suspicious URL pattern: {url}")
+
+    # Check for forum/discussion apply URLs (HackerNews comments, Reddit threads etc.)
+    for pattern in FORUM_URL_DOMAINS:
+        if re.search(pattern, url, re.IGNORECASE):
+            return False, f"Apply URL is a forum/discussion link, not a job page: {url[:80]}", 0
 
     # Check URL is parseable
     try:
