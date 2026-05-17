@@ -812,6 +812,75 @@ def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
         return None
 
 # -------------------------
+# Description HTML cleaner
+# -------------------------
+_SECTION_HEADING_RE = re.compile(
+    r"^(responsibilities|requirements|qualifications|what you.{0,3}ll do"
+    r"|about the role|about this role|about us|benefits|perks"
+    r"|key responsibilities|basic qualifications|preferred qualifications"
+    r"|minimum qualifications|why join us|what we offer|what we.{0,3}re looking for"
+    r"|skills required|skills & experience|who you are|nice to have"
+    r"|what you.{0,3}ll bring|what you need|our stack|tech stack"
+    r"|job requirements|role requirements|job summary|overview"
+    r"|the role|the team|compensation|equal opportunity)\s*:?\s*$",
+    re.IGNORECASE,
+)
+
+def clean_description_html(raw: str) -> str:
+    """
+    Normalize job description for clean rendering.
+    - Converts plain-text to <p> paragraphs
+    - Upgrades standalone section labels to <h3> headings
+    - Strips whole-paragraph <strong> wrappers that cause bold blocks
+    - Removes redundant "Job Description:" prefix
+    """
+    if not raw:
+        return ""
+
+    has_tags = bool(re.search(r'<[a-zA-Z]', raw))
+
+    if not has_tags:
+        paras = [p.strip() for p in re.split(r'\n{2,}', raw) if p.strip()]
+        parts: List[str] = []
+        for para in paras:
+            if _SECTION_HEADING_RE.match(para):
+                parts.append(f'<h3 class="tjobs-section-h">{para.rstrip(":")}</h3>')
+            else:
+                inner = para.replace('\n', '<br>')
+                parts.append(f'<p>{inner}</p>')
+        return '\n'.join(parts) if parts else ""
+
+    soup = BeautifulSoup(raw, 'html.parser')
+
+    # Unwrap <strong> that wraps the entire content of a block element
+    for tag in soup.find_all(['p', 'li', 'td']):
+        real_children = [c for c in tag.children if not (isinstance(c, str) and not c.strip())]
+        if len(real_children) == 1 and getattr(real_children[0], 'name', None) == 'strong':
+            real_children[0].unwrap()
+
+    # Strip leading "Job Description:" artefact from first paragraph
+    first_p = soup.find('p')
+    if first_p:
+        txt = first_p.get_text()
+        cleaned = re.sub(r'^Job\s+Description\s*:\s*', '', txt, flags=re.IGNORECASE).strip()
+        if cleaned != txt:
+            if cleaned:
+                first_p.string = cleaned
+            else:
+                first_p.decompose()
+
+    # Upgrade lone section labels inside <p> to <h3>
+    for p in soup.find_all('p'):
+        txt = p.get_text().strip()
+        if _SECTION_HEADING_RE.match(txt):
+            h3 = soup.new_tag('h3', attrs={'class': 'tjobs-section-h'})
+            h3.string = txt.rstrip(':')
+            p.replace_with(h3)
+
+    return str(soup)
+
+
+# -------------------------
 # Post to WordPress
 # -------------------------
 def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
@@ -832,13 +901,17 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     cls = job.get("_classification") or {}
     skills = cls.get("skills") or []
     work_type = cls.get("work_type") or ""
+    seniority = cls.get("seniority") or ""
     post_status = posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
 
     # SEO-friendly slug: title + company, no location (avoids duplicate slugs for remote roles)
     slug = slugify(f"{title}-{company}")[:180]
 
+    # Clean and structure the description HTML
+    description_html = clean_description_html(description_raw)
+
     # Plain-text excerpt for meta description (160 chars, no HTML)
-    plain_desc = re.sub(r'<[^>]+>', ' ', description_raw)
+    plain_desc = re.sub(r'<[^>]+>', ' ', description_html)
     plain_desc = re.sub(r'\s+', ' ', plain_desc).strip()
     excerpt = plain_desc[:157].rsplit(' ', 1)[0] + '...' if len(plain_desc) > 157 else plain_desc
 
@@ -863,56 +936,81 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         schema["jobLocationType"] = "TELECOMMUTE"
         schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
 
-    # Skill tags HTML
-    skills_html = ""
-    if skills:
-        tags = "".join(f'<span class="tjobs-skill">{s}</span>' for s in skills[:6])
-        skills_html = f'<div class="tjobs-skills">{tags}</div>'
-
-    # Region badge
-    region_html = ""
+    # Header card badges
+    badges = ""
+    if location:
+        badges += f'<span class="tjobs-badge tjobs-loc">&#128205; {location}</span>'
+    if work_type == "remote":
+        badges += '<span class="tjobs-badge tjobs-remote">Remote</span>'
+    elif work_type == "hybrid":
+        badges += '<span class="tjobs-badge tjobs-hybrid">Hybrid</span>'
+    if seniority:
+        badges += f'<span class="tjobs-badge tjobs-level">{seniority.title()}</span>'
     if continent_id:
         region_label = continent_id.replace("_", " ").title()
-        region_html = f'<span class="tjobs-region-badge">{region_label}</span>'
+        badges += f'<span class="tjobs-badge tjobs-region">{region_label}</span>'
 
-    # Apply button
+    # Skills tags
+    skills_html = ""
+    if skills:
+        tags = "".join(f'<span class="tjobs-skill">{s}</span>' for s in skills[:8])
+        skills_html = f'<div class="tjobs-skills">{tags}</div>'
+
+    # Apply CTA block (at bottom)
     apply_html = ""
     if apply_url:
         apply_html = (
             f'<div class="tjobs-apply-cta">'
+            f'<p class="tjobs-apply-msg">Ready to apply? Click below to view the full job posting on the company\'s website.</p>'
             f'<a href="{apply_url}" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
-            f'Apply for this Position'
-            f'</a></div>'
+            f'Apply for this Position &#8594;'
+            f'</a>'
+            f'</div>'
         )
 
-    # Inline CSS ensures styles load even without a globally-injected stylesheet.
-    # Scoped to .tjobs-* classes so it doesn't affect other elements.
+    # Inline CSS — scoped to .tjobs-* so it never collides with theme or other plugins.
     inline_css = (
         '<style id="tjobs360-styles">'
-        '.tjobs-job-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;'
-        'margin:0 0 1.25rem;padding:1rem 1.25rem;background:#f8faff;border-left:4px solid #1a73e8;border-radius:4px}'
-        '.tjobs-company-name{font-size:1.05rem;font-weight:700;color:#1a1a2e}'
-        '.tjobs-location{font-size:.9rem;color:#555}'
-        '.tjobs-location::before{content:"📍 "}'
-        '.tjobs-region-badge{background:#e8f0fe;color:#1a73e8;padding:3px 12px;border-radius:20px;'
-        'font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}'
-        '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.5rem}'
-        '.tjobs-skill{background:#e8f5e9;color:#2e7d32;padding:4px 12px;border-radius:20px;'
+        # Header card
+        '.tjobs-header-card{padding:1.1rem 1.25rem;background:#f8faff;border-left:4px solid #1a73e8;'
+        'border-radius:0 6px 6px 0;margin:0 0 1.5rem}'
+        '.tjobs-company-name{font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 .6rem}'
+        '.tjobs-badges{display:flex;flex-wrap:wrap;gap:.4rem}'
+        # Badges
+        '.tjobs-badge{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;'
+        'font-size:.78rem;font-weight:600;letter-spacing:.03em;line-height:1.6}'
+        '.tjobs-loc{background:#f0f4ff;color:#374151}'
+        '.tjobs-remote{background:#d1fae5;color:#065f46}'
+        '.tjobs-hybrid{background:#fef9c3;color:#713f12}'
+        '.tjobs-level{background:#ede9fe;color:#5b21b6}'
+        '.tjobs-region{background:#e8f0fe;color:#1a73e8}'
+        # Skills
+        '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.75rem}'
+        '.tjobs-skill{background:#ecfdf5;color:#065f46;padding:4px 12px;border-radius:20px;'
         'font-size:.78rem;font-weight:600;letter-spacing:.02em}'
-        '.tjobs-description{line-height:1.8;color:#333;font-size:.97rem;margin:1.25rem 0 2rem}'
-        '.tjobs-description ul,.tjobs-description ol{padding-left:1.4rem;margin:.75rem 0}'
-        '.tjobs-description li{margin:.3rem 0}'
+        # Description typography — explicit font-weight:400 overrides any theme bold default
+        '.tjobs-description{color:#374151;font-size:.97rem;line-height:1.85;margin:0 0 2rem}'
+        '.tjobs-description p{font-weight:400!important;color:#374151;line-height:1.85;margin:0 0 1rem}'
+        '.tjobs-description li{font-weight:400!important;margin:.35rem 0}'
+        '.tjobs-description ul,.tjobs-description ol{padding-left:1.5rem;margin:.5rem 0 1rem}'
+        '.tjobs-description h3.tjobs-section-h{font-size:1.05rem;font-weight:700;color:#111827;'
+        'margin:1.75rem 0 .5rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
+        '.tjobs-description h2{font-size:1.15rem;font-weight:700;color:#111827;'
+        'margin:1.75rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
         '.tjobs-description img{max-width:100%;height:auto;border-radius:6px}'
-        '.tjobs-apply-cta{margin:2rem 0 1rem;text-align:left}'
+        # Apply CTA
+        '.tjobs-apply-cta{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;'
+        'border-radius:12px;padding:1.5rem;margin:2rem 0 1rem}'
+        '.tjobs-apply-msg{font-size:.9rem;color:#374151;font-weight:400!important;margin:0 0 1rem}'
         '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;'
         'padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;'
         'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
         'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
-        '.tjobs-apply-btn:hover{background:#1558b0;transform:translateY(-1px)}'
+        '.tjobs-apply-btn:hover{background:#1558b0!important;transform:translateY(-1px)}'
+        # Mobile
         '@media(max-width:768px){'
-        '.tjobs-job-meta{flex-direction:column;align-items:flex-start;gap:.35rem;padding:.75rem}'
+        '.tjobs-header-card{padding:.85rem 1rem}'
         '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
-        '.tjobs-apply-cta{margin:1rem 0}'
         '.tjobs-description{font-size:.93rem;line-height:1.75}}'
         '</style>'
     )
@@ -920,13 +1018,12 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     content = (
         f'{inline_css}\n'
         f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
-        f'<div class="tjobs-job-meta">'
+        f'<div class="tjobs-header-card">'
         f'<div class="tjobs-company-name">{company}</div>'
-        f'<div class="tjobs-location">{location}</div>'
-        f'{region_html}'
+        f'<div class="tjobs-badges">{badges}</div>'
         f'</div>\n'
         f'{skills_html}\n'
-        f'<div class="tjobs-description">{description_raw}</div>\n'
+        f'<div class="tjobs-description">{description_html}</div>\n'
         f'{apply_html}'
     )
 
