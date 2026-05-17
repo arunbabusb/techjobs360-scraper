@@ -391,11 +391,21 @@ def main():
         log.info("CSS applied successfully via plugin.")
         return
 
-    log.error(
-        "All CSS application methods failed. "
-        "Please paste the CSS manually in WP Admin → Appearance → Customize → Additional CSS."
+    # All global injection methods unavailable for this WordPress/theme setup.
+    # job_scraper.py embeds inline CSS in every new job post's content, so
+    # job listing pages always have styling without needing a global stylesheet.
+    log.warning(
+        "No global CSS injection method available for this WordPress setup "
+        "(theme: %s). This is OK — job_scraper.py inlines the CSS in every "
+        "job post, so all new job pages are styled correctly.",
+        stylesheet or "unknown",
     )
-    sys.exit(1)
+    log.info(
+        "If you want global CSS (affects old posts too), paste the CSS block "
+        "from this script into: WP Admin → Appearance → Customize → Additional CSS"
+    )
+    # Exit 0: not a fatal error — the scraper handles CSS inline
+    return
 
 
 if __name__ == "__main__":
