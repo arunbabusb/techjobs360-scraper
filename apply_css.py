@@ -233,21 +233,64 @@ def apply_via_global_styles() -> bool:
 
 def apply_via_snippet_plugin() -> bool:
     """
-    Last-resort: create a minimal PHP plugin via the WordPress Plugin REST API
-    (available in WP 5.5+) that enqueues the CSS inline.
-    The plugin is a single PHP file wrapped in a zip.
+    Create a WordPress plugin via the Plugin REST API (WP 5.5+) that:
+    1. Injects the tjobs-* CSS into every page
+    2. Appends a visible "Apply for this Position" button to EVERY job listing
+       (existing and future) by reading the _application meta field.
+    This fixes the missing Apply button on all 3,600+ existing job pages.
     """
-    import io, zipfile, base64
+    import io, zipfile
 
     php = f"""<?php
 /**
- * Plugin Name: TechJobs360 Styles
- * Description: Inline CSS for TechJobs360 job card components.
- * Version: 1.0
+ * Plugin Name: TechJobs360 Styles & Apply Button
+ * Description: CSS and Apply button for all TechJobs360 job listings.
+ * Version: 1.1
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+/* ── 1. Inject CSS ── */
 add_action( 'wp_head', function() {{
     echo '<style id="tjobs360-styles">' . {json.dumps(CSS)} . '</style>';
+}}, 20 );
+
+/* ── 2. Apply button on every job listing (existing + future) ── */
+add_filter( 'the_content', function( $content ) {{
+    // Only on singular job pages
+    if ( ! is_singular( array( 'job_listing', 'post' ) ) ) {{
+        return $content;
+    }}
+
+    global $post;
+    if ( ! $post ) return $content;
+
+    // Don't inject twice
+    if ( strpos( $content, 'tjobs-apply-cta' ) !== false ) {{
+        return $content;
+    }}
+
+    // Get apply URL from WP Job Manager meta, then fallback to scraper meta
+    $apply_url = get_post_meta( $post->ID, '_application', true );
+    if ( ! $apply_url ) {{
+        $apply_url = get_post_meta( $post->ID, 'apply_url', true );
+    }}
+
+    // Last resort: try to extract from content itself
+    if ( ! $apply_url ) {{
+        if ( preg_match( '/<a[^>]+href=["\\\']([^"\\\']+)["\\\'][^>]*>\\s*Apply/i', $content, $m ) ) {{
+            $apply_url = $m[1];
+        }}
+    }}
+
+    if ( ! $apply_url ) return $content;
+
+    $safe_url = esc_url( $apply_url );
+    $button = '<div class="tjobs-apply-cta">'
+        . '<a href="' . $safe_url . '" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
+        . 'Apply for this Position'
+        . '</a></div>';
+
+    return $content . $button;
 }}, 20 );
 """
     buf = io.BytesIO()
@@ -255,20 +298,29 @@ add_action( 'wp_head', function() {{
         zf.writestr("techjobs360-styles/techjobs360-styles.php", php)
     buf.seek(0)
 
-    # Check if plugin already installed
+    # Check if plugin already installed; delete old version so we can re-upload with Apply button
     list_r = requests.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=15)
     if list_r.status_code == 200:
         for plugin in list_r.json():
             if "techjobs360-styles" in plugin.get("plugin", ""):
-                log.info("Plugin already installed.")
-                # Activate if inactive
-                if plugin.get("status") != "active":
-                    slug = plugin["plugin"]
-                    requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{slug}",
-                                  auth=AUTH, json={"status": "active"},
-                                  headers=HEADERS, timeout=15)
-                    log.info("Plugin activated.")
-                return True
+                slug = plugin["plugin"]
+                old_ver = plugin.get("version", "")
+                if old_ver == "1.1":
+                    log.info("Plugin v1.1 already installed.")
+                    if plugin.get("status") != "active":
+                        requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{slug}",
+                                      auth=AUTH, json={"status": "active"},
+                                      headers=HEADERS, timeout=15)
+                        log.info("Plugin activated.")
+                    return True
+                # Old version — deactivate and delete so we can replace it
+                log.info("Old plugin version %s found, replacing with v1.1...", old_ver)
+                requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{slug}",
+                              auth=AUTH, json={"status": "inactive"},
+                              headers=HEADERS, timeout=15)
+                requests.delete(f"{WP_URL}/wp-json/wp/v2/plugins/{slug}",
+                                auth=AUTH, timeout=15)
+                break
 
     r = requests.post(
         f"{WP_URL}/wp-json/wp/v2/plugins",
