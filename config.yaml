@@ -8,8 +8,8 @@ dedup:
 
 posting:
   enabled: true
-  post_status: publish  # Changed from "status" to "post_status" to match scraper code
-  max_results_per_run: 100
+  post_status: publish
+  max_results_per_run: 60
 
 # ============================================================================
 # JOB SOURCES CONFIGURATION
@@ -51,7 +51,7 @@ sources:
     comment: "Free remote jobs - one of the largest databases"
 
   arbeitnow:
-    enabled: true
+    enabled: false  # Disabled: produces many German-language listings
     limit: 50
     comment: "Free European remote jobs"
 
