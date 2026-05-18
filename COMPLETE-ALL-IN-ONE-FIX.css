@@ -111,6 +111,25 @@ li.tj-job-card-wrapper a.tj-job-card {
   color: inherit !important;
 }
 
+/* Content area: grows to fill space, shrinks when needed, clips long text */
+.tj-job-card__content {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Actions (time + Apply): never compress or hide — always visible at right */
+.tj-job-card__actions {
+  margin-left: .5rem !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-width: 64px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: .3rem !important;
+}
+
 /* Company logo placeholder badge */
 .tj-job-card__logo-placeholder {
   width: 44px !important;
@@ -179,15 +198,7 @@ li.tj-job-card-wrapper a.tj-job-card {
   color: var(--tj-green) !important;
 }
 
-/* Time + Apply — right-aligned */
-.tj-job-card__actions {
-  margin-left: auto !important;
-  flex-shrink: 0 !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-end !important;
-  gap: .3rem !important;
-}
+/* Time + Apply — right-aligned (see fuller definition below near content) */
 
 .tj-job-card__time {
   font-size: .73rem !important;
