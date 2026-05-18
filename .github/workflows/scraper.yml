@@ -49,6 +49,99 @@ jobs:
           # PROCESS_CONTINENT not set - process ALL continents
         run: python job_scraper.py
 
+      - name: Ping sitemaps to Google and Bing
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+        run: |
+          SITE="${WP_URL:-https://techjobs360.com}"
+          SITEMAP="${SITE}/sitemap_index.xml"
+
+          echo "Pinging Google with sitemap: $SITEMAP"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://www.google.com/ping?sitemap=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$SITEMAP")")
+          echo "Google ping: $STATUS"
+
+          echo "Pinging Bing with sitemap: $SITEMAP"
+          STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+            "https://www.bing.com/ping?sitemap=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$SITEMAP")")
+          echo "Bing ping: $STATUS"
+
+      - name: Submit new job URLs to Google Indexing API
+        env:
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ -z "${GOOGLE_CREDENTIALS_JSON:-}" ]; then
+            echo "GOOGLE_CREDENTIALS_JSON not set — skipping Indexing API submission"
+            exit 0
+          fi
+
+          pip install google-auth requests --quiet
+
+          python3 - << 'PYEOF'
+          import os, json, requests, time
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+
+          WP_URL  = os.environ.get("WP_URL", "").rstrip("/")
+          WP_USER = os.environ.get("WP_USERNAME", "")
+          WP_PASS = os.environ.get("WP_APP_PASSWORD", "")
+
+          if not (WP_URL and WP_USER and WP_PASS):
+              print("WordPress credentials missing — skipping URL submission")
+              exit(0)
+
+          creds_json = os.environ["GOOGLE_CREDENTIALS_JSON"]
+          creds_dict = json.loads(creds_json)
+
+          creds = service_account.Credentials.from_service_account_info(
+              creds_dict,
+              scopes=["https://www.googleapis.com/auth/indexing"]
+          )
+          creds.refresh(Request())
+
+          # Fetch jobs published in the last 2 hours
+          from datetime import datetime, timezone, timedelta
+          since = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S")
+
+          page, submitted = 1, 0
+          while True:
+              r = requests.get(
+                  f"{WP_URL}/wp-json/wp/v2/job_listing",
+                  auth=(WP_USER, WP_PASS),
+                  params={"per_page": 50, "page": page, "status": "publish",
+                          "after": since, "orderby": "date", "order": "desc"},
+                  timeout=30
+              )
+              if r.status_code != 200:
+                  print(f"WP API error {r.status_code} — stopping")
+                  break
+              jobs = r.json()
+              if not jobs:
+                  break
+              for job in jobs:
+                  url = job.get("link") or job.get("guid", {}).get("rendered", "")
+                  if not url:
+                      continue
+                  resp = requests.post(
+                      "https://indexing.googleapis.com/v3/urlNotifications:publish",
+                      headers={"Authorization": f"Bearer {creds.token}",
+                               "Content-Type": "application/json"},
+                      json={"url": url, "type": "URL_UPDATED"},
+                      timeout=20
+                  )
+                  print(f"  {'OK' if resp.status_code == 200 else 'ERR'} {resp.status_code} — {url}")
+                  submitted += 1
+                  time.sleep(0.3)
+              if int(r.headers.get("X-WP-TotalPages", 1)) <= page:
+                  break
+              page += 1
+
+          print(f"Submitted {submitted} URLs to Google Indexing API")
+          PYEOF
+
       - name: Commit and push dedup file if changed
         run: |
           set -euo pipefail
