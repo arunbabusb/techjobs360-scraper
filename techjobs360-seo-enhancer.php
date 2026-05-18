@@ -41,8 +41,8 @@ function tj360_job_schema(): void {
     $company     = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
     $location    = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
     $apply_url   = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
-    $date_posted = get_the_date('c', $post);
-    $date_modified = get_the_modified_date('c', $post);
+    $date_posted   = get_the_date('c', $post);
+    $date_modified = get_the_modified_date('c', $post) ?: $date_posted;
     $expires     = get_post_meta($post->ID, '_job_expires', true);
     $salary_meta = get_post_meta($post->ID, '_job_salary', true);
     $job_type    = get_post_meta($post->ID, '_job_type', true);
