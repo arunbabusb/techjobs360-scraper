@@ -104,6 +104,7 @@ li.tj-job-card-wrapper a.tj-job-card {
   align-items: center !important;
   gap: .875rem !important;
   padding: .875rem 1.25rem !important;
+  min-height: 72px !important;
   height: 100% !important;
   box-sizing: border-box !important;
   text-decoration: none !important;
@@ -124,13 +125,19 @@ li.tj-job-card-wrapper a.tj-job-card {
   letter-spacing: .03em !important;
 }
 
-/* Job title */
+/* Job title — max 2 lines then ellipsis (prevents long-title overflow) */
 .tj-job-card__title {
   font-size: .93rem !important;
   font-weight: 600 !important;
   color: var(--tj-text) !important;
   margin: 0 0 .2rem !important;
   line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
 }
 
 /* Company + location row */

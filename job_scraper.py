@@ -894,6 +894,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
+    # Truncate titles > 100 chars — prevents card overflow; very long titles are usually spam
+    if len(title) > 100:
+        title = title[:97].rsplit(' ', 1)[0] + '...'
     company = job.get("company") or ""
     location = job.get("location") or ""
     apply_url = job.get("url") or ""
@@ -1033,6 +1036,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         f'{apply_html}'
     )
 
+    # Detect employment type → WP Job Manager taxonomy term ID
+    job_type_id = _job_type_id(job)
+
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
@@ -1040,6 +1046,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         "excerpt": excerpt,
         "slug": slug,
         "status": post_status,
+        "job-types": [job_type_id],
         "meta": {
             "_company_name": company,
             "_job_location": location,
@@ -1102,6 +1109,40 @@ ROLE_KEYWORDS = {
     "mobile": ["ios", "android", "mobile", "react native", "flutter"],
     "qa": ["qa", "quality assurance", "tester", "automation"]
 }
+
+# WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
+_JOB_TYPE_IDS = {
+    "full_time": 2, "full-time": 2, "fulltime": 2, "permanent": 2, "full time": 2,
+    "part_time": 3, "part-time": 3, "parttime": 3, "part time": 3,
+    "contract": 248, "contractor": 248, "fixed_term": 248, "fixed-term": 248,
+    "freelance": 5, "freelancer": 5,
+    "internship": 6, "intern": 6, "graduate": 6, "trainee": 6, "apprenticeship": 6,
+    "temporary": 4, "temp": 4, "seasonal": 4,
+    "remote": 51,
+}
+
+def _job_type_id(job: Dict) -> int:
+    """Return WP Job Manager job-type term ID from job data. Defaults to Full Time (2)."""
+    raw = job.get("raw") or {}
+    for field in ("job_type", "employment_type", "contractType", "contract_type",
+                  "jobType", "type", "employment", "contract"):
+        val = str(raw.get(field) or job.get(field) or "").lower().replace("_", "-").strip()
+        if val in _JOB_TYPE_IDS:
+            return _JOB_TYPE_IDS[val]
+    # Keyword scan of title + first 300 chars of description
+    txt = ((job.get("title") or "") + " " + (job.get("description") or "")[:300]).lower()
+    if "internship" in txt or " intern " in txt or "trainee" in txt:
+        return 6
+    if "contract" in txt and "permanent" not in txt:
+        return 248
+    if "freelance" in txt:
+        return 5
+    if "part-time" in txt or "part time" in txt:
+        return 3
+    if "temporary" in txt or " temp " in txt:
+        return 4
+    return 2  # default: Full Time
+
 
 def classify_job(title: str, description: str) -> Dict:
     txt = (" ".join([title or "", description or ""])).lower()
