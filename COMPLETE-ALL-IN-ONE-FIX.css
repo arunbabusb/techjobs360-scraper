@@ -211,6 +211,9 @@ li.tj-job-card-wrapper a.tj-job-card {
   font-weight: 600 !important;
   color: var(--tj-blue) !important;
   white-space: nowrap !important;
+  /* Theme hides this by default (opacity:0) — override to always show */
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 
@@ -510,6 +513,50 @@ ul.job-listing-meta.meta li.location {
   /* Last card: already no border-bottom from the rule above */
   li.tj-job-card-wrapper:last-child:nth-child(odd) {
     grid-column: unset !important;
+  }
+
+  /* ── Card mobile layout: wrap actions to second line ── */
+  /* This prevents "5 hours ago" and "Apply" from overflowing the right edge */
+  li.tj-job-card-wrapper a.tj-job-card {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    padding: .75rem !important;
+    gap: .5rem !important;
+  }
+
+  /* Logo: stays top-left */
+  .tj-job-card__logo {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+  }
+
+  /* Content: fills first row after logo */
+  .tj-job-card__content {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    align-self: center !important;
+  }
+
+  /* Actions: drop to second row, right-justified */
+  .tj-job-card__actions {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: .5rem !important;
+    margin-left: 0 !important;
+    min-width: 0 !important;
+    padding-top: 0 !important;
+    margin-top: -.1rem !important;
+  }
+
+  .tj-job-card__time,
+  .tj-job-card__apply-btn {
+    font-size: .7rem !important;
+    white-space: nowrap !important;
   }
 
   /* ── Banner mobile ─────────────────────────────────── */
