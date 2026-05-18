@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
  * Description: Fixes all Google Search Console issues: noindex expired/search pages, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: TechJobs360
  */
 
@@ -523,4 +523,31 @@ add_action('wp_head', 'tj360_preconnect', 1);
 function tj360_preconnect(): void {
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+}
+
+// ── Speed Fix: Override WP Job Manager nocache for guests ─────────────────────
+// WP Job Manager calls nocache_headers() on pages with [jobs] shortcode,
+// preventing LiteSpeed Cache from caching the homepage. This fix tells
+// LiteSpeed to cache these pages for non-logged-in visitors anyway.
+
+add_action('template_redirect', 'tj360_force_cache_for_guests', 999);
+function tj360_force_cache_for_guests(): void {
+    if (is_user_logged_in() || is_admin() || (defined('DOING_AJAX') && DOING_AJAX)) {
+        return;
+    }
+
+    // LiteSpeed Cache v5+ PHP API — force public cache, override nocache_headers()
+    if (class_exists('\LiteSpeed\Core')) {
+        do_action('litespeed_control_set_cache', true);
+        do_action('litespeed_control_set_ttl', 3600);
+        return;
+    }
+
+    // Fallback: override the no-cache headers WP Job Manager injected
+    // so the browser/CDN can cache the page for 1 hour
+    if (!headers_sent()) {
+        header_remove('Pragma');
+        header('Cache-Control: public, max-age=3600, s-maxage=3600', true);
+        header('Expires: ' . gmdate('D, d M Y H:i:s', time() + 3600) . ' GMT', true);
+    }
 }
