@@ -16,6 +16,7 @@ Updated: 2025-12-16
 
 import re
 import logging
+import unicodedata
 from typing import Dict, List, Tuple
 from urllib.parse import urlparse
 
@@ -141,8 +142,25 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         return False, f"Title too short: {len(title)} chars", 0
 
     if len(title) > MAX_TITLE_LENGTH:
-        score -= 10
-        logger.debug(f"Long title: {title[:50]}... ({len(title)} chars)")
+        return False, f"Title too long: {len(title)} chars (max {MAX_TITLE_LENGTH})", 0
+
+    # Check 2b: Non-English title (reject German, French, etc.)
+    # Heuristic: if >40% of title chars are non-ASCII letters, likely non-English
+    letters = [c for c in title if c.isalpha()]
+    if letters:
+        non_ascii = sum(1 for c in letters if ord(c) > 127)
+        if non_ascii / len(letters) > 0.3:
+            return False, f"Non-English title (likely foreign-language listing): {title[:60]}", 0
+    # Also catch common German/French words that signal non-English listings
+    _NON_ENGLISH_SIGNALS = [
+        r'\b(und|oder|für|mit|von|bei|als|auf|in der|in die|zur|zum|wir suchen|gesucht)\b',  # German
+        r'\b(pour|avec|dans|nous recherchons|poste de|offre d)\b',  # French
+        r'\b(para|con|por|empresa|trabajar|buscamos)\b',  # Spanish job ads
+    ]
+    title_lower_check = title.lower()
+    for sig in _NON_ENGLISH_SIGNALS:
+        if re.search(sig, title_lower_check):
+            return False, f"Non-English title detected: {title[:60]}", 0
 
     # Check 3: Title quality
     title_lower = title.lower()
@@ -288,7 +306,7 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     score = max(0, min(100, score))  # Clamp between 0-100
 
     # Minimum score threshold
-    MIN_SCORE = 50
+    MIN_SCORE = 65
     if score < MIN_SCORE:
         return False, f"Quality score too low: {score}/{MIN_SCORE}", score
 

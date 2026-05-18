@@ -1,644 +1,626 @@
-/**
- * ============================================================================
- * TECHJOBS360 - COMPLETE MOBILE & LAYOUT FIX
- * ============================================================================
- *
- * One file with ALL fixes:
- * ✅ Mobile responsive (giant text fix)
- * ✅ Layout alignment (ads/content straight line)
- * ✅ Job listing styles (professional fonts/colors)
- * ✅ Modal ad blocking (popup prevention)
- *
- * INSTALLATION:
- * 1. Copy this ENTIRE file
- * 2. WordPress → Appearance → Customize → Additional CSS
- * 3. Scroll to BOTTOM of existing CSS
- * 4. Paste this ENTIRE file
- * 5. Click Publish
- *
- * Updated: December 16, 2025
- * ============================================================================
- */
+/* =============================================================
+   TECHJOBS360 — COMPLETE CUSTOM STYLESHEET  (v3)
+   Sections:
+     1. Design Tokens
+     2. Homepage — Job Grid
+     3. Individual Job Page — Header & Meta
+     4. Individual Job Page — Description
+     5. Individual Job Page — TJ360 Plugin Extras
+     6. Homepage — Banner
+     7. Responsive / Mobile
+   ============================================================= */
 
 
-/* ============================================================================
-   PART 1: JOB LISTING PROFESSIONAL STYLES
-   ============================================================================ */
-
-/* Job location styling */
-.job_listing .location,
-.job_listing-location,
-.location,
-li.job_listing .location {
-    color: #1E40AF !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
+/* ── 1. DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --tj-blue:        #1a73e8;
+  --tj-blue-dark:   #1558b0;
+  --tj-green:       #166534;
+  --tj-green-bg:    #dcfce7;
+  --tj-text:        #111827;
+  --tj-text-muted:  #6b7280;
+  --tj-text-sub:    #374151;
+  --tj-border:      #e2e8f0;
+  --tj-bg-light:    #f8faff;
+  --tj-radius:      10px;
+  --tj-shadow:      0 1px 4px rgba(0,0,0,.07);
 }
 
-/* Job date styling */
-.job_listing .date,
-.job_listing-date,
-.job_listing .posted,
-.date,
-li.job_listing .date {
-    color: #4B5563 !important;
-    font-size: 13px !important;
+
+/* ── 2. HOMEPAGE — JOB GRID ───────────────────────────────── */
+
+/* Section title */
+#job-posting-section .section-title,
+.top-job-section .section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--tj-text);
+  margin-bottom: 1.25rem;
+  padding-bottom: .5rem;
+  border-bottom: 2px solid var(--tj-border);
 }
 
-/* Company name styling */
-.job_listing .company,
-.job_listing .company strong,
-.job_listing .company a,
-.job_listing-company,
-.company strong,
-.company a,
-li.job_listing .company,
-li.job_listing .company strong {
-    color: #111827 !important;
-    font-weight: 600 !important;
-    font-size: 16px !important;
+/* Grid wrapper — 2 equal columns, rows auto-equalize height */
+#job-posting-section .job_listings .job_listings,
+.top-job-section .job_listings .job_listings {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-radius) !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  box-shadow: var(--tj-shadow) !important;
+  list-style: none !important;
 }
 
-/* Job meta information */
-.job_listing .meta,
-.job_listing-meta,
-.job-meta,
-ul.job_listings .meta {
-    color: #374151 !important;
-    font-size: 14px !important;
+/* Every card — stretch to fill its grid cell so rows align */
+li.tj-job-card-wrapper {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: stretch !important;
+  border-bottom: 1px solid var(--tj-border) !important;
+  border-right: 1px solid var(--tj-border) !important;
+  background: #fff !important;
+  transition: background .15s ease !important;
 }
 
-/* Job title styling */
-.job_listing h3,
-.job_listing h3 a,
-.job_listing .position h3,
-.job_listing .position h3 a,
-.job_listing-title,
-.job_listing-title a {
-    color: #0F172A !important;
+/* Remove default list bullet that some themes add */
+li.tj-job-card-wrapper::marker,
+li.tj-job-card-wrapper::before {
+  display: none !important;
+  content: none !important;
+}
+
+li.tj-job-card-wrapper:hover {
+  background: var(--tj-bg-light) !important;
+}
+
+/* Right-column cards — remove duplicate right border */
+li.tj-job-card-wrapper:nth-child(even) {
+  border-right: none !important;
+}
+
+/* Last-row cards — remove bottom border (handles even count) */
+li.tj-job-card-wrapper:nth-last-child(1),
+li.tj-job-card-wrapper:nth-last-child(2) {
+  border-bottom: none !important;
+}
+
+/* When the last card is alone in left column (odd total), span full width */
+li.tj-job-card-wrapper:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+/* Card link — fills full cell height so rows stay level */
+li.tj-job-card-wrapper a.tj-job-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: .875rem !important;
+  padding: .875rem 1.25rem !important;
+  min-height: 72px !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+/* Content area: grows to fill space, shrinks when needed, clips long text */
+.tj-job-card__content {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Actions (time + Apply): never compress or hide — always visible at right */
+.tj-job-card__actions {
+  margin-left: .5rem !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-width: 64px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: .3rem !important;
+}
+
+/* Company logo placeholder badge */
+.tj-job-card__logo-placeholder {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  border-radius: 9px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .03em !important;
+}
+
+/* Job title — max 2 lines then ellipsis (prevents long-title overflow) */
+.tj-job-card__title {
+  font-size: .93rem !important;
+  font-weight: 600 !important;
+  color: var(--tj-text) !important;
+  margin: 0 0 .2rem !important;
+  line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: normal !important;
+}
+
+/* Company + location row */
+.tj-job-card__meta {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: .3rem .6rem !important;
+  font-size: .81rem !important;
+  color: var(--tj-text-muted) !important;
+  margin: 0 !important;
+}
+
+.tj-job-card__company {
+  font-weight: 500 !important;
+  color: var(--tj-text-sub) !important;
+}
+
+.tj-job-card__location {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .18rem !important;
+}
+
+/* Type/category badge */
+.tj-badge {
+  display: inline-block !important;
+  font-size: .7rem !important;
+  font-weight: 600 !important;
+  padding: .13rem .5rem !important;
+  border-radius: 20px !important;
+  background: #dbeafe !important;
+  color: #1d4ed8 !important;
+  white-space: nowrap !important;
+}
+
+.tj-badge--type {
+  background: var(--tj-green-bg) !important;
+  color: var(--tj-green) !important;
+}
+
+/* Time + Apply — right-aligned (see fuller definition below near content) */
+
+.tj-job-card__time {
+  font-size: .73rem !important;
+  color: #9ca3af !important;
+  white-space: nowrap !important;
+}
+
+.tj-job-card__apply-btn {
+  font-size: .77rem !important;
+  font-weight: 600 !important;
+  color: var(--tj-blue) !important;
+  white-space: nowrap !important;
+  /* Theme hides this by default (opacity:0) — override to always show */
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+
+/* ── 3. INDIVIDUAL JOB PAGE — HEADER & META ───────────────── */
+
+/* Job title */
+.single_job_listing .entry-title,
+article.job_listing .entry-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--tj-text);
+  line-height: 1.3;
+  margin-bottom: .75rem;
+}
+
+/* Meta bar: location + date */
+ul.job-listing-meta.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+  font-size: .85rem;
+  color: var(--tj-text-muted);
+}
+
+ul.job-listing-meta.meta li {
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+
+/* Job type pill */
+.job-type {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .2rem .7rem;
+  border-radius: 20px;
+  background: var(--tj-green-bg);
+  color: var(--tj-green);
+  margin-bottom: .75rem;
+}
+
+/* Company block */
+.single_job_listing .company,
+article.job_listing .company {
+  display: flex;
+  align-items: center;
+  gap: .875rem;
+  padding: .875rem 1.1rem;
+  background: var(--tj-bg-light);
+  border-left: 4px solid var(--tj-blue);
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.5rem;
+}
+
+.single_job_listing .company_logo,
+article.job_listing .company_logo {
+  width: 48px !important;
+  height: 48px !important;
+  object-fit: contain !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.single_job_listing .company_header,
+article.job_listing .company_header {
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+
+.single_job_listing .name strong,
+article.job_listing .name strong {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--tj-text);
+}
+
+.single_job_listing .location,
+article.job_listing p.location,
+ul.job-listing-meta.meta li.location {
+  font-size: .85rem;
+  color: var(--tj-text-muted);
+}
+
+
+/* ── 4. INDIVIDUAL JOB PAGE — DESCRIPTION ─────────────────── */
+
+/* Remove all unwanted bold */
+.job_description,
+.job_description p,
+.job_description li,
+.job_description span {
+  font-weight: 400 !important;
+}
+
+/* Base typography */
+.job_description {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--tj-text-sub);
+}
+
+.job_description p {
+  margin: 0 0 1rem;
+}
+
+.job_description h2,
+.job_description h3,
+.tjobs-section-h {
+  font-weight: 700;
+  color: var(--tj-text);
+  margin: 1.75rem 0 .6rem;
+  padding-bottom: .35rem;
+  border-bottom: 2px solid var(--tj-border);
+}
+
+.job_description h2,
+.tjobs-section-h { font-size: 1.1rem; }
+.job_description h3  { font-size: 1rem; }
+
+.job_description ul,
+.job_description ol {
+  padding-left: 1.5rem;
+  margin: .5rem 0 1rem;
+}
+
+.job_description li {
+  margin: .4rem 0;
+  line-height: 1.7;
+}
+
+/* WP Automation Pro posts (tj360-* classes) */
+.tj360-quick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding: .85rem 1.25rem;
+  background: #f0f4ff;
+  border-left: 4px solid var(--tj-blue);
+  border-radius: 0 6px 6px 0;
+  margin-bottom: 1.5rem;
+}
+
+.tj360-fact { font-size: .88rem; color: #444; }
+.tj360-fact strong { color: var(--tj-text); font-weight: 600; }
+
+.tj360-description,
+.tj360-description p,
+.tj360-description li { font-weight: 400 !important; }
+
+.tj360-description { font-size: 1rem; line-height: 1.8; color: var(--tj-text-sub); }
+
+.tj360-description p { margin: 0 0 1rem; }
+
+.tj360-description h2 {
+  font-size: 1.1rem; font-weight: 700; color: var(--tj-text);
+  margin: 1.75rem 0 .6rem; padding-bottom: .35rem;
+  border-bottom: 2px solid var(--tj-border);
+}
+
+.tj360-description h3 {
+  font-size: 1rem; font-weight: 700; color: var(--tj-text);
+  margin: 1.25rem 0 .5rem;
+}
+
+.tj360-description ul,
+.tj360-description ol { padding-left: 1.5rem; margin: .5rem 0 1rem; }
+
+.tj360-description li { margin: .35rem 0; }
+
+/* Apply button — always at bottom (flex order fix) */
+.tj360-job-detail {
+  display: flex !important;
+  flex-direction: column !important;
+}
+.tj360-quick-facts { order: 1 !important; }
+.tj360-description  { order: 2 !important; }
+.tj360-apply-box    { order: 3 !important; margin: 2rem 0 1rem !important; }
+
+.tj360-apply-btn {
+  display: inline-block;
+  background: var(--tj-blue);
+  color: #fff !important;
+  padding: 13px 36px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(26,115,232,.25);
+  transition: background .2s;
+}
+
+.tj360-apply-btn:hover {
+  background: var(--tj-blue-dark);
+  color: #fff !important;
+}
+
+
+/* ── 5. INDIVIDUAL JOB PAGE — TJ360 PLUGIN EXTRAS ─────────── */
+
+/* Share row */
+.tj360gs-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1.25rem 0;
+}
+
+.tj360gs-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .45rem 1rem;
+  border-radius: 6px;
+  font-size: .82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  color: #fff !important;
+}
+
+.tj360gs-share-wa  { background: #25d366; }
+.tj360gs-share-x   { background: #000; }
+.tj360gs-share-li  { background: #0077b5; }
+
+/* Apply section */
+.tj360gs-apply-section {
+  margin: 1.5rem 0;
+}
+
+/* CTA / course cards */
+.tj360gs-cta-grid,
+.tj360gs-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.tj360gs-cta-card,
+.tj360gs-course-card {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--tj-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.tj360gs-cta-card.tj360gs-cta-primary {
+  border-color: var(--tj-blue);
+  background: #f0f6ff;
+}
+
+
+/* ── 6. HOMEPAGE — BANNER ─────────────────────────────────── */
+
+/* Desktop banner: image covers full 660px height */
+.site-banner .item { position: relative; }
+.site-banner .wp-custom-header { height: 660px; }
+.site-banner .item img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
+/* Search form inside banner: stack fields vertically */
+.banner-caption .jobscout_job_filters .search_jobs {
+  flex-direction: column !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+/* Make category select not overflow on narrow screens */
+.banner-caption .jobscout_job_filters .search_jobs select {
+  max-width: 100% !important;
+  text-overflow: ellipsis !important;
+}
+
+
+/* ── 7. RESPONSIVE / MOBILE ───────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  /* ── Homepage job grid: collapse to 1 column ── */
+  #job-posting-section .job_listings .job_listings,
+  .top-job-section .job_listings .job_listings {
+    grid-template-columns: 1fr !important;
+  }
+
+  li.tj-job-card-wrapper {
+    border-right: none !important;
+  }
+
+  /* With 1-column layout the 2nd-from-last card needs its bottom border back */
+  li.tj-job-card-wrapper:nth-last-child(2) {
+    border-bottom: 1px solid var(--tj-border) !important;
+  }
+
+  /* Last card: already no border-bottom from the rule above */
+  li.tj-job-card-wrapper:last-child:nth-child(odd) {
+    grid-column: unset !important;
+  }
+
+  /* ── Card mobile layout: wrap actions to second line ── */
+  /* This prevents "5 hours ago" and "Apply" from overflowing the right edge */
+  li.tj-job-card-wrapper a.tj-job-card {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    padding: .75rem !important;
+    gap: .5rem !important;
+  }
+
+  /* Logo: stays top-left */
+  .tj-job-card__logo {
+    flex: 0 0 auto !important;
+    align-self: center !important;
+  }
+
+  /* Content: fills first row after logo */
+  .tj-job-card__content {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    align-self: center !important;
+  }
+
+  /* Actions: drop to second row, right-justified */
+  .tj-job-card__actions {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: .5rem !important;
+    margin-left: 0 !important;
+    min-width: 0 !important;
+    padding-top: 0 !important;
+    margin-top: -.1rem !important;
+  }
+
+  .tj-job-card__time,
+  .tj-job-card__apply-btn {
+    font-size: .7rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* ── Banner mobile ─────────────────────────────────── */
+
+  /* Shrink from 660px → 360px so it doesn't eat the whole screen */
+  .site-banner .wp-custom-header {
+    height: 360px !important;
+  }
+
+  /* Dark card overlay so the search form is readable over the image */
+  .banner-caption {
+    background: rgba(5, 15, 40, 0.68) !important;
+    border-radius: 14px !important;
+    padding: 1.25rem 1rem !important;
+    left: 0.75rem !important;
+    right: 0.75rem !important;
+    /* backdrop-filter for blur effect where supported */
+    -webkit-backdrop-filter: blur(3px) !important;
+    backdrop-filter: blur(3px) !important;
+  }
+
+  /* Compact inputs — still finger-friendly */
+  .banner-caption .jobscout_job_filters .search_jobs input,
+  .banner-caption .jobscout_job_filters .search_jobs select {
+    height: 44px !important;
+    font-size: .9rem !important;
+  }
+
+  /* Full-width blue Search button */
+  .banner-caption .jobscout_job_filters .search_jobs input[type="submit"] {
+    width: 100% !important;
+    height: 48px !important;
+    background: var(--tj-blue) !important;
+    color: #fff !important;
+    font-size: 1rem !important;
     font-weight: 700 !important;
-    font-size: 18px !important;
-    line-height: 1.4 !important;
+    border-left: none !important;
+    text-indent: 0 !important;
+    cursor: pointer !important;
+  }
+
+  .banner-caption .jobscout_job_filters .search_jobs input[type="submit"]:hover {
+    background: var(--tj-blue-dark) !important;
+  }
+
+  /* ── Individual job page ── */
+  .single_job_listing .entry-title,
+  article.job_listing .entry-title {
+    font-size: 1.25rem;
+  }
+
+  .single_job_listing .company,
+  article.job_listing .company {
+    flex-wrap: wrap;
+  }
+
+  .tj360-quick-facts {
+    flex-direction: column;
+    gap: .35rem;
+  }
+
+  .tj360-apply-btn {
+    display: block;
+    text-align: center;
+    padding: 14px;
+  }
 }
-
-/* Job title hover effect */
-.job_listing h3 a:hover,
-.job_listing-title a:hover {
-    color: #2563EB !important;
-}
-
-/* Job description text */
-.job_listing .job_summary,
-.job_listing .job-description,
-.job_listing p {
-    color: #4B5563 !important;
-    font-size: 15px !important;
-    line-height: 1.6 !important;
-}
-
-
-/* ============================================================================
-   PART 2: MODAL AD BLOCKER (CSS)
-   ============================================================================ */
-
-/* Block all modal/popup/overlay elements */
-dialog[open],
-dialog,
-.modal,
-.popup,
-.overlay,
-.lightbox,
-.brainly-modal,
-.unlock-modal,
-.modal-overlay,
-[class*="modal"],
-[class*="popup"],
-[class*="overlay"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-}
-
-/* Prevent body scroll locking */
-body,
-html {
-    overflow: auto !important;
-    position: static !important;
-}
-
-
-/* ============================================================================
-   PART 3: MOBILE RESPONSIVE FIXES
-   ============================================================================ */
-
-@media screen and (max-width: 768px) {
-
-    /* ========== MOBILE JOB TITLE FIX ========== */
-    .entry-title,
-    .job-title,
-    .job_listing-title,
-    h1.entry-title,
-    .single-job_listing .entry-title,
-    body.single h1.entry-title {
-        font-size: 22px !important;
-        line-height: 1.3 !important;
-        margin: 15px !important;
-        padding: 0 !important;
-        word-wrap: break-word !important;
-        overflow-wrap: break-word !important;
-    }
-
-    /* ========== MOBILE CONTENT AREA ========== */
-    .entry-content,
-    .job-content,
-    .job_listing-content,
-    article.job_listing .entry-content,
-    body.single .entry-content {
-        font-size: 16px !important;
-        line-height: 1.6 !important;
-        padding: 15px !important;
-        max-width: 100% !important;
-    }
-
-    /* ========== MOBILE HEADINGS ========== */
-    .entry-content h1,
-    .entry-content h2 {
-        font-size: 24px !important;
-        line-height: 1.3 !important;
-        margin: 20px 15px 10px 15px !important;
-        padding: 0 !important;
-    }
-
-    h1 { font-size: 24px !important; }
-    h2 { font-size: 22px !important; }
-    h3 { font-size: 20px !important; }
-    h4 { font-size: 18px !important; }
-    h5 { font-size: 16px !important; }
-    h6 { font-size: 14px !important; }
-
-    /* ========== MOBILE TEXT ========== */
-    body {
-        font-size: 16px !important;
-        line-height: 1.6 !important;
-    }
-
-    p, span, div {
-        font-size: 16px !important;
-        line-height: 1.6 !important;
-        word-wrap: break-word !important;
-    }
-
-    /* ========== MOBILE LOCATION/COMPANY/META ========== */
-    .job-location,
-    .location,
-    .job_listing-location,
-    .entry-content .location {
-        font-size: 14px !important;
-        color: #1E40AF !important;
-        margin: 5px 15px !important;
-        padding: 0 !important;
-    }
-
-    .company,
-    .job-company,
-    .job_listing-company,
-    .entry-content .company {
-        font-size: 16px !important;
-        font-weight: 600 !important;
-        margin: 5px 15px !important;
-        padding: 0 !important;
-        color: #111827 !important;
-    }
-
-    .entry-meta,
-    .job-meta,
-    .job_listing-meta {
-        font-size: 14px !important;
-        padding: 10px 15px !important;
-        margin: 10px 0 !important;
-        color: #4B5563 !important;
-    }
-
-    /* ========== MOBILE CONTAINERS ========== */
-    .site-content,
-    #primary,
-    main,
-    .ast-container {
-        max-width: 100% !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-
-    article,
-    .job_listing,
-    .post,
-    .hentry {
-        padding: 15px !important;
-        margin: 0 0 20px 0 !important;
-    }
-
-    .ast-separate-container .ast-article-single,
-    .ast-separate-container .ast-article-post {
-        padding: 15px !important;
-    }
-
-    /* ========== MOBILE PREVENT GIANT TEXT ========== */
-    * {
-        max-width: 100% !important;
-        box-sizing: border-box !important;
-    }
-
-    body.single-job_listing *,
-    body.single * {
-        max-width: 100vw !important;
-    }
-
-    /* ========== MOBILE HEADER ========== */
-    .site-header,
-    .ast-header,
-    header {
-        min-height: auto !important;
-        padding: 10px 15px !important;
-    }
-
-    .site-title {
-        font-size: 20px !important;
-    }
-
-    /* ========== MOBILE BUTTONS ========== */
-    .application,
-    .application_button,
-    .job-apply-button,
-    .apply-button,
-    a.button,
-    .btn {
-        display: block !important;
-        width: 100% !important;
-        padding: 15px !important;
-        margin: 20px 0 !important;
-        font-size: 16px !important;
-        text-align: center !important;
-        border-radius: 8px !important;
-    }
-
-    /* ========== MOBILE IMAGES ========== */
-    img {
-        max-width: 100% !important;
-        height: auto !important;
-    }
-
-    /* ========== MOBILE SIDEBAR ========== */
-    #secondary,
-    .sidebar,
-    .widget-area {
-        width: 100% !important;
-        padding: 15px !important;
-        margin: 20px 0 !important;
-    }
-
-    .widget {
-        padding: 15px !important;
-        margin: 0 0 20px 0 !important;
-        background: #f9f9f9 !important;
-        border-radius: 8px !important;
-    }
-
-    /* ========== MOBILE JOB LISTING CARDS ========== */
-    .job_listings,
-    .job-listings,
-    ul.job_listings {
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-
-    .job_listing,
-    .job-listing,
-    li.job_listing {
-        padding: 15px !important;
-        margin: 0 0 15px 0 !important;
-        border-radius: 8px !important;
-        background: #fff !important;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
-    }
-
-    .job_listing h3,
-    .job_listing-title {
-        font-size: 18px !important;
-        line-height: 1.4 !important;
-        margin: 0 0 8px 0 !important;
-    }
-
-    /* ========== MOBILE PERFORMANCE ========== */
-    html {
-        -webkit-text-size-adjust: 100% !important;
-        -ms-text-size-adjust: 100% !important;
-        text-size-adjust: 100% !important;
-        scroll-behavior: smooth !important;
-    }
-
-    body {
-        -webkit-overflow-scrolling: touch !important;
-        -webkit-font-smoothing: antialiased !important;
-        -moz-osx-font-smoothing: grayscale !important;
-    }
-}
-
-/* ========== SMALL MOBILE (iPhone SE) ========== */
-@media screen and (max-width: 375px) {
-    body {
-        font-size: 14px !important;
-    }
-
-    h1, .entry-title {
-        font-size: 20px !important;
-    }
-
-    .job_listing,
-    article {
-        padding: 10px !important;
-    }
-}
-
-
-/* ============================================================================
-   PART 4: LAYOUT ALIGNMENT FIXES
-   ============================================================================ */
-
-/* ========== DESKTOP LAYOUT (Above 768px) ========== */
-@media (min-width: 769px) {
-
-    /* Container alignment */
-    .site,
-    #page,
-    .ast-container {
-        margin-left: auto !important;
-        margin-right: auto !important;
-        max-width: 1200px !important;
-    }
-
-    /* Content and sidebar flexbox */
-    .site-content .ast-container,
-    .ast-separate-container .site-content .ast-container {
-        display: flex !important;
-        flex-direction: row !important;
-        align-items: flex-start !important;
-        justify-content: space-between !important;
-        gap: 30px !important;
-    }
-
-    /* Main content area - 70% width */
-    #primary,
-    .site-main {
-        flex: 1 1 70% !important;
-        max-width: 70% !important;
-    }
-
-    /* Sidebar - 28% width */
-    #secondary,
-    .widget-area {
-        flex: 0 0 28% !important;
-        max-width: 28% !important;
-        width: 28% !important;
-    }
-
-    /* No sidebar - full width */
-    .ast-no-sidebar #primary {
-        flex: 1 1 100% !important;
-        max-width: 100% !important;
-    }
-
-    /* Vertical alignment */
-    #primary,
-    #secondary {
-        vertical-align: top !important;
-        align-self: flex-start !important;
-    }
-}
-
-/* ========== WIDGET/AD ALIGNMENT ========== */
-.widget,
-.sidebar-widget,
-[class*="ad-"] {
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-}
-
-#secondary .widget {
-    margin-bottom: 30px !important;
-    padding: 20px !important;
-    background: #ffffff !important;
-    border-radius: 8px !important;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
-}
-
-/* ========== ARTICLE ALIGNMENT ========== */
-article,
-.hentry,
-.post {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    margin-bottom: 30px !important;
-}
-
-/* ========== CLEARFIX ========== */
-.site-content::after,
-.entry-content::after,
-.widget::after {
-    content: "" !important;
-    display: table !important;
-    clear: both !important;
-}
-
-/* ========== PREVENT OVERFLOW ========== */
-body,
-html,
-.site,
-#page {
-    overflow-x: hidden !important;
-    max-width: 100% !important;
-}
-
-.entry-content,
-.widget,
-article {
-    overflow-wrap: break-word !important;
-    word-wrap: break-word !important;
-}
-
-/* ========== BOX SIZING ========== */
-*,
-*::before,
-*::after {
-    box-sizing: border-box !important;
-}
-
-/* ========== AD ALIGNMENT ========== */
-.adsbygoogle,
-ins.adsbygoogle {
-    display: block !important;
-    text-align: center !important;
-    margin: 30px auto !important;
-    max-width: 100% !important;
-}
-
-#secondary .adsbygoogle {
-    margin: 20px 0 !important;
-}
-
-
-/* ============================================================================
-   PART 5: ADDITIONAL MOBILE TABLET FIXES
-   ============================================================================ */
-
-@media (min-width: 769px) and (max-width: 1024px) {
-    /* Tablet adjustments */
-    .entry-title {
-        font-size: 28px !important;
-    }
-
-    .entry-content {
-        font-size: 17px !important;
-        padding: 20px !important;
-    }
-
-    /* Tablet layout - stack on smaller tablets */
-    .site-content .ast-container {
-        flex-direction: column !important;
-    }
-
-    #primary,
-    #secondary {
-        flex: 1 1 100% !important;
-        max-width: 100% !important;
-    }
-}
-
-@media (max-width: 768px) {
-    /* Mobile - force stack */
-    .site-content .ast-container {
-        flex-direction: column !important;
-    }
-
-    #primary,
-    #secondary {
-        flex: 1 1 100% !important;
-        max-width: 100% !important;
-        width: 100% !important;
-    }
-}
-
-
-/* ============================================================================
-   PART 6: BREADCRUMB & NAVIGATION FIXES
-   ============================================================================ */
-
-.breadcrumb,
-.breadcrumbs,
-nav.breadcrumb {
-    margin: 20px 0 !important;
-    padding: 15px 20px !important;
-    background: #f9f9f9 !important;
-    border-radius: 8px !important;
-    font-size: 14px !important;
-}
-
-@media (max-width: 768px) {
-    .breadcrumb,
-    .breadcrumbs {
-        font-size: 12px !important;
-        padding: 10px 15px !important;
-        overflow-x: auto !important;
-        white-space: nowrap !important;
-    }
-}
-
-
-/* ============================================================================
-   PART 7: BUTTON & FORM FIXES
-   ============================================================================ */
-
-.wp-block-button,
-.button,
-.btn,
-a.button {
-    display: inline-block !important;
-    margin: 10px 10px 10px 0 !important;
-}
-
-@media (max-width: 768px) {
-    .button,
-    .btn,
-    a.button {
-        width: 100% !important;
-        margin: 10px 0 !important;
-    }
-}
-
-
-/* ============================================================================
-   PART 8: IMAGE ALIGNMENT
-   ============================================================================ */
-
-img {
-    max-width: 100% !important;
-    height: auto !important;
-    vertical-align: top !important;
-}
-
-.post-thumbnail,
-.featured-image {
-    margin: 0 0 20px 0 !important;
-    width: 100% !important;
-}
-
-
-/* ============================================================================
-   PART 9: FOOTER ALIGNMENT
-   ============================================================================ */
-
-.site-footer {
-    padding: 40px 20px !important;
-    text-align: center !important;
-}
-
-@media (min-width: 769px) {
-    .footer-widget-area {
-        display: grid !important;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
-        gap: 30px !important;
-    }
-}
-
-
-/* ============================================================================
-   PART 10: PROFESSIONAL SPACING
-   ============================================================================ */
-
-.widget-title,
-.widget h2,
-.widget h3 {
-    margin-top: 0 !important;
-    margin-bottom: 15px !important;
-    padding-bottom: 10px !important;
-    border-bottom: 2px solid #f0f0f0 !important;
-    font-size: 20px !important;
-    font-weight: 600 !important;
-}
-
-@media (max-width: 768px) {
-    .widget-title,
-    .widget h2,
-    .widget h3 {
-        font-size: 18px !important;
-    }
-}
-
-
-/* ============================================================================
-   END OF TECHJOBS360 COMPLETE FIX
-   All fixes applied! Your mobile site should now look professional!
-   ============================================================================ */

@@ -1,0 +1,94 @@
+name: Meta Cleanup – Fix Corrupt Company/Location Fields
+
+on:
+  schedule:
+    - cron: '0 3 * * 0'   # Every Sunday at 03:00 UTC
+  workflow_dispatch:        # Manual trigger any time
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests beautifulsoup4
+
+      - name: Fix corrupt _company_name and _job_location meta
+        env:
+          WP_URL:          ${{ secrets.WP_URL }}
+          WP_USERNAME:     ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          python3 - << 'PYEOF'
+          import re, requests, os, sys
+          from bs4 import BeautifulSoup
+          from concurrent.futures import ThreadPoolExecutor, as_completed
+
+          WP   = os.environ["WP_URL"].rstrip("/")
+          AUTH = (os.environ["WP_USERNAME"], os.environ["WP_APP_PASSWORD"])
+
+          def extract_meta(raw):
+              new = {}
+              m = re.search(r'Company:\s*</strong>\s*([^<\n]{1,120})', raw)
+              if m: new["_company_name"] = m.group(1).strip()
+              m = re.search(r'Location:\s*</strong>\s*([^<\n]{1,120})', raw)
+              if m: new["_job_location"] = m.group(1).strip()
+              return new
+
+          def fix_post(p):
+              meta     = p.get("meta") or {}
+              company  = meta.get("_company_name", "") or ""
+              location = meta.get("_job_location", "")  or ""
+              if len(company) <= 100 and len(location) <= 100:
+                  return "skip"
+              raw = p["content"].get("raw", "")
+              if "tj360-quick-facts" not in raw:
+                  return "skip"
+              new_meta = {k: v for k, v in extract_meta(raw).items()
+                          if (k == "_company_name" and len(company) > 100) or
+                             (k == "_job_location" and len(location) > 100)}
+              if not new_meta:
+                  return "skip"
+              r = requests.post(f"{WP}/wp-json/wp/v2/job-listings/{p['id']}",
+                                json={"meta": new_meta}, auth=AUTH, timeout=45)
+              return "ok" if r.status_code == 200 else f"err:{r.status_code}"
+
+          # Fetch all posts
+          r0 = requests.get(f"{WP}/wp-json/wp/v2/job-listings",
+              params={"per_page": 50, "page": 1, "context": "edit",
+                      "status": "publish,draft"}, auth=AUTH, timeout=45)
+          total_pages = int(r0.headers.get("X-WP-TotalPages", 1))
+          total       = int(r0.headers.get("X-WP-Total", 0))
+          print(f"Scanning {total} posts across {total_pages} pages…")
+
+          all_posts = r0.json()
+          with ThreadPoolExecutor(max_workers=6) as exe:
+              for fut in as_completed(
+                  {exe.submit(requests.get,
+                      f"{WP}/wp-json/wp/v2/job-listings",
+                      params={"per_page": 50, "page": pg, "context": "edit",
+                              "status": "publish,draft"},
+                      **{"auth": AUTH, "timeout": 45}): pg
+                   for pg in range(2, total_pages + 1)}):
+                  r = fut.result()
+                  if r.status_code == 200:
+                      all_posts.extend(r.json())
+
+          fixed = skipped = errors = 0
+          with ThreadPoolExecutor(max_workers=6) as exe:
+              for fut in as_completed({exe.submit(fix_post, p): p["id"] for p in all_posts}):
+                  result = fut.result()
+                  if result == "ok":      fixed   += 1
+                  elif result == "skip":  skipped += 1
+                  else:                   errors  += 1; print(f"  ✗ {result}")
+
+          print(f"Done — Fixed: {fixed}  Skipped: {skipped}  Errors: {errors}")
+          if errors > 0:
+              sys.exit(1)
+          PYEOF
