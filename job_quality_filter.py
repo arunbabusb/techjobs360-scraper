@@ -16,7 +16,6 @@ Updated: 2025-12-16
 
 import re
 import logging
-import unicodedata
 from typing import Dict, List, Tuple
 from urllib.parse import urlparse
 
@@ -104,6 +103,13 @@ SUSPICIOUS_URL_PATTERNS = [
     r'adf\.ly',  # Ad fly (often used for scams)
 ]
 
+# Non-English title signals (compiled once at module load)
+NON_ENGLISH_SIGNALS = [re.compile(p) for p in [
+    r'\b(und|oder|f[uü]r|mit|von|bei|als|auf|in der|in die|zur|zum|wir suchen|gesucht)\b',  # German
+    r'\b(pour|avec|dans|nous recherchons|poste de|offre d)\b',   # French
+    r'\b(para|con|por|empresa|trabajar|buscamos)\b',             # Spanish job ads
+]]
+
 
 def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     """
@@ -151,15 +157,10 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         non_ascii = sum(1 for c in letters if ord(c) > 127)
         if non_ascii / len(letters) > 0.3:
             return False, f"Non-English title (likely foreign-language listing): {title[:60]}", 0
-    # Also catch common German/French words that signal non-English listings
-    _NON_ENGLISH_SIGNALS = [
-        r'\b(und|oder|für|mit|von|bei|als|auf|in der|in die|zur|zum|wir suchen|gesucht)\b',  # German
-        r'\b(pour|avec|dans|nous recherchons|poste de|offre d)\b',  # French
-        r'\b(para|con|por|empresa|trabajar|buscamos)\b',  # Spanish job ads
-    ]
+    # Also catch common German/French/Spanish words that signal non-English listings
     title_lower_check = title.lower()
-    for sig in _NON_ENGLISH_SIGNALS:
-        if re.search(sig, title_lower_check):
+    for sig in NON_ENGLISH_SIGNALS:
+        if sig.search(title_lower_check):
             return False, f"Non-English title detected: {title[:60]}", 0
 
     # Check 3: Title quality
