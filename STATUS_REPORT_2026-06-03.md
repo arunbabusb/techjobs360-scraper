@@ -199,7 +199,18 @@ Found many `.bak`, `.tmp_bak`, `.backup-v12` etc. in `tj360-automation-pro/inclu
 - Site up: https://www.techjobs360.com/ (HTTP 200)
 - A job page: https://www.techjobs360.com/job/engineering-manager-canada-life/ — no longer shows raw CSS
 - Source toggles: `https://www.techjobs360.com/wp-json/tj360/v1/sources` (auth: admin)
-- Top India category: https://www.techjobs360.com/job-region/india/ — should now show ~2,386 jobs
+- India jobs (2,386): https://www.techjobs360.com/?job_listing_region=india
+- Software Engineering category (1,367): `https://www.techjobs360.com/?job_listing_category=software-engineering`
+
+## Cleanup performed at end of session
+
+- 14 temporary `.php` scripts I uploaded to `/public_html/` were trashed (recoverable from cPanel trash)
+- `mu-plugins/tj360-init-oneshot.php` removed (it served its purpose flipping the source toggles back on)
+- `tj360-source-manager` plugin was *activated* (it was inactive)
+- `rankmath-job-fix` plugin was *activated* (it was newly installed)
+- Backup files (`.bak-*`) kept in place so you can revert any change easily
+
+All PHP scripts had `hash_equals()` auth gates, but trashing them anyway eliminates the risk-surface entirely.
 
 ---
 
