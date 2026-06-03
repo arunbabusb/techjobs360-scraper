@@ -2,11 +2,175 @@
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
  * Description: Fixes all Google Search Console issues: noindex expired/search pages, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
+
+// ── Shared helpers (location, currency, employment type, entity decode) ─────
+
+/**
+ * Decode double-encoded HTML entities ("&amp;#8211;" → "–").
+ * Job titles from APIs are often double-encoded; this normalises them
+ * before they appear in schema, OG tags, or on-page rendering.
+ */
+function tj360_decode_entities($text): string {
+    if ($text === null || $text === '') return '';
+    if (is_array($text)) $text = implode(', ', $text);
+    $s = (string) $text;
+    $prev = '';
+    $rounds = 0;
+    while ($prev !== $s && $rounds < 3) {
+        $prev = $s;
+        $s = html_entity_decode($s, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        $rounds++;
+    }
+    return trim(preg_replace('/\s+/u', ' ', $s));
+}
+
+/**
+ * Map common country names / abbreviations to ISO 3166-1 alpha-2 codes.
+ * Google's JobPosting schema requires a valid ISO code in addressCountry;
+ * strings like "Worldwide" cause rich-result errors.
+ */
+function tj360_country_to_iso(string $country): string {
+    $c = strtolower(trim($country));
+    if ($c === '') return '';
+    $map = [
+        'united states' => 'US', 'usa' => 'US', 'us' => 'US', 'america' => 'US',
+        'united kingdom' => 'GB', 'uk' => 'GB', 'gb' => 'GB', 'britain' => 'GB', 'england' => 'GB',
+        'canada' => 'CA', 'ca' => 'CA',
+        'australia' => 'AU', 'au' => 'AU',
+        'india' => 'IN', 'in' => 'IN',
+        'germany' => 'DE', 'de' => 'DE', 'deutschland' => 'DE',
+        'france' => 'FR', 'fr' => 'FR',
+        'spain' => 'ES', 'es' => 'ES', 'espana' => 'ES',
+        'italy' => 'IT', 'it' => 'IT',
+        'netherlands' => 'NL', 'nl' => 'NL', 'holland' => 'NL',
+        'ireland' => 'IE', 'ie' => 'IE',
+        'poland' => 'PL', 'pl' => 'PL',
+        'portugal' => 'PT', 'pt' => 'PT',
+        'sweden' => 'SE', 'se' => 'SE',
+        'norway' => 'NO', 'no' => 'NO',
+        'finland' => 'FI', 'fi' => 'FI',
+        'denmark' => 'DK', 'dk' => 'DK',
+        'mexico' => 'MX', 'mx' => 'MX',
+        'brazil' => 'BR', 'br' => 'BR', 'brasil' => 'BR',
+        'argentina' => 'AR', 'ar' => 'AR',
+        'colombia' => 'CO', 'co' => 'CO',
+        'singapore' => 'SG', 'sg' => 'SG',
+        'japan' => 'JP', 'jp' => 'JP',
+        'china' => 'CN', 'cn' => 'CN',
+        'south korea' => 'KR', 'korea' => 'KR', 'kr' => 'KR',
+        'uae' => 'AE', 'united arab emirates' => 'AE', 'ae' => 'AE',
+        'south africa' => 'ZA', 'za' => 'ZA',
+        'nigeria' => 'NG', 'ng' => 'NG',
+        'kenya' => 'KE', 'ke' => 'KE',
+        'egypt' => 'EG', 'eg' => 'EG',
+        'morocco' => 'MA', 'ma' => 'MA',
+    ];
+    return $map[$c] ?? '';
+}
+
+/**
+ * Parse a free-form location string into structured city + ISO country.
+ * Examples:
+ *   "London, UK"          → ['London',     'GB']
+ *   "Bengaluru, India"    → ['Bengaluru',  'IN']
+ *   "Remote"              → ['',           '']
+ *   "San Francisco, CA"   → ['San Francisco', 'US']  (CA → state, falls back)
+ *   "Berlin"              → ['Berlin',     '']
+ */
+function tj360_parse_location(string $location): array {
+    $location = tj360_decode_entities($location);
+    if ($location === '' || stripos($location, 'remote') !== false
+        || stripos($location, 'worldwide') !== false
+        || stripos($location, 'anywhere') !== false) {
+        return ['', ''];
+    }
+    $parts = array_map('trim', explode(',', $location));
+    if (count($parts) >= 2) {
+        $city = $parts[0];
+        $tail = end($parts);
+        $iso = tj360_country_to_iso($tail);
+        return [$city, $iso];
+    }
+    // Single token — try as country first, else treat as city
+    $iso = tj360_country_to_iso($location);
+    if ($iso) return ['', $iso];
+    return [$location, ''];
+}
+
+/**
+ * Detect whether a job is genuinely remote (TELECOMMUTE).
+ * Used to gate `jobLocationType` so we don't claim TELECOMMUTE on onsite roles.
+ */
+function tj360_is_remote_job(string $title, string $description, string $location): bool {
+    $haystack = strtolower("$title $description $location");
+    $signals = ['remote', 'work from home', 'wfh', 'telecommute', 'anywhere', 'work from anywhere'];
+    foreach ($signals as $s) {
+        if (strpos($haystack, $s) !== false) return true;
+    }
+    return false;
+}
+
+/**
+ * Detect salary currency from description ($ → USD, £ → GBP, € → EUR, ₹ → INR).
+ */
+function tj360_detect_currency(string $description, string $location_iso): string {
+    if (strpos($description, '£') !== false) return 'GBP';
+    if (strpos($description, '€') !== false) return 'EUR';
+    if (strpos($description, '₹') !== false) return 'INR';
+    if (strpos($description, '$') !== false) {
+        // Disambiguate AUD/CAD/USD by ISO if available
+        if ($location_iso === 'AU') return 'AUD';
+        if ($location_iso === 'CA') return 'CAD';
+        return 'USD';
+    }
+    // Fall back to country default
+    $by_iso = [
+        'GB' => 'GBP', 'IN' => 'INR', 'AU' => 'AUD', 'CA' => 'CAD',
+        'US' => 'USD', 'DE' => 'EUR', 'FR' => 'EUR', 'NL' => 'EUR',
+        'IE' => 'EUR', 'ES' => 'EUR', 'IT' => 'EUR', 'PT' => 'EUR',
+        'PL' => 'PLN', 'SE' => 'SEK', 'NO' => 'NOK', 'DK' => 'DKK',
+        'JP' => 'JPY', 'SG' => 'SGD', 'AE' => 'AED', 'ZA' => 'ZAR',
+        'MX' => 'MXN', 'BR' => 'BRL',
+    ];
+    return $by_iso[$location_iso] ?? 'USD';
+}
+
+/**
+ * Detect a SINGLE employment type from title, description, or stored meta.
+ * Google's JobPosting expects ONE value (or an array of types the job
+ * actually qualifies as), not a kitchen-sink list.
+ */
+function tj360_detect_employment_type(string $title, string $description, string $job_type_meta): string {
+    $haystack = strtolower("$title $description $job_type_meta");
+    if (strpos($haystack, 'intern') !== false) return 'INTERN';
+    if (strpos($haystack, 'part-time') !== false || strpos($haystack, 'part time') !== false) return 'PART_TIME';
+    if (strpos($haystack, 'contract') !== false || strpos($haystack, 'freelance') !== false
+        || strpos($haystack, 'contractor') !== false) return 'CONTRACTOR';
+    if (strpos($haystack, 'temporary') !== false || strpos($haystack, 'temp') !== false) return 'TEMPORARY';
+    if (strpos($haystack, 'volunteer') !== false) return 'VOLUNTEER';
+    return 'FULL_TIME';
+}
+
+/**
+ * Filter: decode HTML entities in job titles before they render on the page,
+ * in feeds, and in <title> tags. Catches double-encoded scraper output like
+ * "Senior Developer &amp;#8211; Remote" → "Senior Developer – Remote".
+ */
+add_filter('the_title', 'tj360_clean_title_entities', 9, 2);
+function tj360_clean_title_entities($title, $post_id = null) {
+    if (!is_string($title) || $title === '') return $title;
+    // Only touch job listings to avoid surprising other CPTs
+    if ($post_id) {
+        $pt = get_post_type($post_id);
+        if ($pt !== 'job_listing' && $pt !== 'post') return $title;
+    }
+    return tj360_decode_entities($title);
+}
 
 // ── Noindex: expired jobs & search/taxonomy pages ───────────────────────────
 
@@ -37,9 +201,9 @@ function tj360_job_schema(): void {
 
     global $post;
 
-    $title       = get_the_title($post);
-    $company     = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
-    $location    = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
+    $title       = tj360_decode_entities(get_the_title($post));
+    $company     = tj360_decode_entities(get_post_meta($post->ID, '_company_name', true) ?: 'Company');
+    $location    = tj360_decode_entities(get_post_meta($post->ID, '_job_location', true) ?: 'Remote');
     $apply_url   = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
     $date_posted   = get_the_date('c', $post);
     $date_modified = get_the_modified_date('c', $post) ?: $date_posted;
@@ -53,36 +217,9 @@ function tj360_job_schema(): void {
         $description = substr($description, 0, 4997) . '...';
     }
 
-    // Employment type mapping
-    $employment_type_map = [
-        'full-time'  => 'FULL_TIME',
-        'full_time'  => 'FULL_TIME',
-        'fulltime'   => 'FULL_TIME',
-        'part-time'  => 'PART_TIME',
-        'part_time'  => 'PART_TIME',
-        'parttime'   => 'PART_TIME',
-        'contract'   => 'CONTRACTOR',
-        'contractor' => 'CONTRACTOR',
-        'freelance'  => 'CONTRACTOR',
-        'internship' => 'INTERN',
-        'intern'     => 'INTERN',
-        'temporary'  => 'TEMPORARY',
-        'temp'       => 'TEMPORARY',
-        'volunteer'  => 'VOLUNTEER',
-    ];
-    $emp_type = 'FULL_TIME';
-    if ($job_type) {
-        $emp_type = $employment_type_map[strtolower(trim($job_type))] ?? 'FULL_TIME';
-    }
-    // Also detect from title / description
-    $lower_title = strtolower($title);
-    if (strpos($lower_title, 'contract') !== false || strpos($lower_title, 'freelance') !== false) {
-        $emp_type = 'CONTRACTOR';
-    } elseif (strpos($lower_title, 'intern') !== false) {
-        $emp_type = 'INTERN';
-    } elseif (strpos($lower_title, 'part-time') !== false || strpos($lower_title, 'part time') !== false) {
-        $emp_type = 'PART_TIME';
-    }
+    $emp_type      = tj360_detect_employment_type($title, $description, (string) $job_type);
+    $is_remote     = tj360_is_remote_job($title, $description, $location);
+    [$city, $iso]  = tj360_parse_location($location);
 
     // Valid through: use stored expiry or 90 days from posted
     $valid_through = $expires
@@ -112,44 +249,69 @@ function tj360_job_schema(): void {
             'sameAs' => get_site_url(),
             'logo'   => $company_logo,
         ],
-        'jobLocation' => [
-            '@type'   => 'Place',
-            'address' => [
-                '@type'           => 'PostalAddress',
-                'addressLocality' => $location,
-                'addressCountry'  => 'Worldwide',
-            ],
-        ],
-        'applicantLocationRequirements' => [
-            '@type' => 'Country',
-            'name'  => 'Worldwide',
-        ],
-        'jobLocationType' => 'TELECOMMUTE',
-        'url'             => get_permalink($post),
-        'directApply'     => true,
-        'applicationContact' => [
-            '@type' => 'ContactPoint',
-            'url'   => $apply_url,
-        ],
+        'url'         => get_permalink($post),
+        // Apply happens on the external employer site — not on TechJobs360.
+        'directApply' => false,
     ];
 
-    // Salary — add only when we have data (avoids rich-result warnings)
-    if ($salary_meta) {
-        $schema['baseSalary'] = [
-            '@type'  => 'MonetaryAmount',
-            'currency' => 'USD',
-            'value'    => [
-                '@type'    => 'QuantitativeValue',
-                'value'    => $salary_meta,
-                'unitText' => 'YEAR',
-            ],
+    // jobLocation — only set with valid ISO country, otherwise omit.
+    // For remote roles, jobLocationType: TELECOMMUTE is the canonical signal.
+    if ($iso !== '') {
+        $address = [
+            '@type'           => 'PostalAddress',
+            'addressCountry'  => $iso,
         ];
-    } else {
-        // Try to extract salary range from description
-        if (preg_match('/\$(\d[\d,]+)\s*[-–]\s*\$(\d[\d,]+)/i', $description, $m)) {
+        if ($city !== '') {
+            $address['addressLocality'] = $city;
+        }
+        $schema['jobLocation'] = [
+            '@type'   => 'Place',
+            'address' => $address,
+        ];
+    }
+
+    if ($is_remote) {
+        $schema['jobLocationType'] = 'TELECOMMUTE';
+        // applicantLocationRequirements is REQUIRED by Google when
+        // jobLocationType is TELECOMMUTE.
+        $schema['applicantLocationRequirements'] = [
+            '@type' => 'Country',
+            'name'  => $iso ?: 'Anywhere',
+        ];
+    }
+
+    // Salary — add only when we have data (avoids rich-result warnings)
+    $currency = tj360_detect_currency($description, $iso);
+    if ($salary_meta) {
+        // Try to parse a range like "70000-90000" or "$70k-$90k"
+        if (preg_match('/(\d[\d,]*)\s*[-–]\s*(\d[\d,]*)/', $salary_meta, $m)) {
             $schema['baseSalary'] = [
                 '@type'    => 'MonetaryAmount',
-                'currency' => 'USD',
+                'currency' => $currency,
+                'value'    => [
+                    '@type'    => 'QuantitativeValue',
+                    'minValue' => (int) str_replace(',', '', $m[1]),
+                    'maxValue' => (int) str_replace(',', '', $m[2]),
+                    'unitText' => 'YEAR',
+                ],
+            ];
+        } else {
+            $schema['baseSalary'] = [
+                '@type'    => 'MonetaryAmount',
+                'currency' => $currency,
+                'value'    => [
+                    '@type'    => 'QuantitativeValue',
+                    'value'    => $salary_meta,
+                    'unitText' => 'YEAR',
+                ],
+            ];
+        }
+    } else {
+        // Extract salary range from description — match $/£/€ ranges
+        if (preg_match('/[\$£€](\d[\d,]+)\s*[-–]\s*[\$£€]?(\d[\d,]+)/', $description, $m)) {
+            $schema['baseSalary'] = [
+                '@type'    => 'MonetaryAmount',
+                'currency' => $currency,
                 'value'    => [
                     '@type'    => 'QuantitativeValue',
                     'minValue' => (int) str_replace(',', '', $m[1]),

@@ -21,6 +21,7 @@ import re
 import sys
 import json
 import time
+import html
 import logging
 import hashlib
 import random
@@ -135,6 +136,47 @@ def resolve_uk_postcode(location) -> str:
         logger.debug("Resolved postcode %s -> %s", location, city)
         return f"{city}, UK"
     return location
+
+
+def decode_html_entities(text) -> str:
+    """Decode HTML entities, including double-encoded ones.
+
+    Fixes titles like 'Software Engineer &amp;#8211; Remote' →
+    'Software Engineer – Remote'. Many job APIs return content that
+    has been HTML-encoded twice (once at the source, once on egress),
+    so we run html.unescape up to 3 times to fully decode.
+    """
+    if text is None:
+        return ""
+    if isinstance(text, list):
+        text = ", ".join(str(x) for x in text if x)
+    s = str(text)
+    prev = None
+    rounds = 0
+    while prev != s and rounds < 3:
+        prev = s
+        s = html.unescape(s)
+        rounds += 1
+    # Strip stray whitespace and unicode whitespace
+    s = re.sub(r'\s+', ' ', s).strip()
+    return s
+
+
+def normalize_job_fields(job: Dict) -> Dict:
+    """Decode HTML entities and resolve postcodes on title/company/location.
+
+    Called immediately after each source returns results so downstream
+    quality filtering and dedup see clean text instead of raw API output.
+    """
+    if not isinstance(job, dict):
+        return job
+    for key in ("title", "company", "location"):
+        val = job.get(key)
+        if val is not None:
+            job[key] = decode_html_entities(val)
+    if job.get("location"):
+        job["location"] = resolve_uk_postcode(job["location"])
+    return job
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("techjobs360")
@@ -783,6 +825,673 @@ def parse_linkedin(query: str, location: Optional[str] = None, limit: int = 15) 
         logger.warning("LinkedIn parse failed: %s", e)
         return []
 
+# ============================================================================
+# ADDITIONAL JOB SOURCES — Public APIs / RSS feeds (no auth required)
+# Each function follows the same {id,title,company,location,description,url,raw}
+# shape so the main loop can treat them uniformly.
+# ============================================================================
+
+def _filter_by_query(items: List[Dict], query: str, fields: List[str]) -> List[Dict]:
+    """Keep only items whose combined fields contain the query (case-insensitive)."""
+    if not query:
+        return items
+    qlow = query.lower()
+    out = []
+    for it in items:
+        haystack = " ".join(str(it.get(f) or "") for f in fields).lower()
+        if qlow in haystack:
+            out.append(it)
+    return out
+
+# -------------------------
+# Working Nomads (RSS feed, free)
+# -------------------------
+def query_working_nomads(query: str, limit: int = 40) -> List[Dict]:
+    """Working Nomads — global remote jobs via RSS."""
+    try:
+        url = "https://www.workingnomads.com/jobsrss"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("WorkingNomads returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            # Title format is usually "Job Title at Company"
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("WorkingNomads query failed: %s", e)
+        return []
+
+# -------------------------
+# The Muse (free public API)
+# -------------------------
+def query_themuse(query: str, limit: int = 40, page: int = 1) -> List[Dict]:
+    """The Muse — global jobs across many companies. No auth required."""
+    try:
+        url = "https://www.themuse.com/api/public/jobs"
+        params = {"page": page, "descending": "true"}
+        if query:
+            params["category"] = "Engineering" if "engineer" in query.lower() else None
+            if params["category"] is None:
+                params.pop("category")
+        resp = http_request("GET", url, params=params)
+        if resp.status_code != 200:
+            logger.debug("TheMuse returned %s", resp.status_code)
+            return []
+        data = resp.json()
+        jobs = []
+        qlow = (query or "").lower()
+        for item in data.get("results", []):
+            title = item.get("name") or ""
+            company = (item.get("company") or {}).get("name") or ""
+            locs = item.get("locations") or []
+            location = ", ".join(l.get("name", "") for l in locs[:2]) or "Multiple Locations"
+            contents = item.get("contents") or ""
+            if qlow and qlow not in f"{title} {contents}".lower():
+                continue
+            jobs.append({
+                "id": item.get("id"),
+                "title": title,
+                "company": company,
+                "location": location,
+                "description": contents,
+                "url": item.get("refs", {}).get("landing_page") or "",
+                "raw": item
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("TheMuse query failed: %s", e)
+        return []
+
+# -------------------------
+# NoFluffJobs (Polish/EU tech, free API)
+# -------------------------
+def query_nofluffjobs(query: str, limit: int = 40) -> List[Dict]:
+    """NoFluffJobs — strong EU tech coverage (Poland, Germany, NL)."""
+    try:
+        url = "https://nofluffjobs.com/api/posting"
+        params = {"pageSize": min(limit, 100), "pageNumber": 1}
+        if query:
+            params["criteria"] = f"keyword={query}"
+        resp = http_request("GET", url, params=params,
+                            headers={"Accept": "application/json"})
+        if resp.status_code != 200:
+            logger.debug("NoFluffJobs returned %s", resp.status_code)
+            return []
+        data = resp.json()
+        jobs = []
+        for item in data.get("postings", [])[:limit]:
+            title = item.get("title") or ""
+            company = (item.get("name") or
+                       (item.get("company") or {}).get("name") if isinstance(item.get("company"), dict)
+                       else item.get("company")) or ""
+            location = ""
+            loc = item.get("location") or {}
+            if isinstance(loc, dict):
+                places = loc.get("places") or []
+                if places:
+                    location = places[0].get("city") or places[0].get("country", {}).get("name") or ""
+            slug = item.get("url") or item.get("id") or ""
+            apply_url = f"https://nofluffjobs.com/job/{slug}" if slug else ""
+            jobs.append({
+                "id": item.get("id"),
+                "title": title,
+                "company": company,
+                "location": location or "Europe",
+                "description": item.get("posted") or "",
+                "url": apply_url,
+                "raw": item
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("NoFluffJobs query failed: %s", e)
+        return []
+
+# -------------------------
+# CryptoJobsList (web3/crypto, free)
+# -------------------------
+def query_cryptojobslist(query: str, limit: int = 30) -> List[Dict]:
+    """CryptoJobsList — web3 / blockchain / crypto jobs."""
+    try:
+        url = "https://cryptojobslist.com/api/jobs"
+        resp = http_request("GET", url, headers={"Accept": "application/json"})
+        if resp.status_code != 200:
+            logger.debug("CryptoJobsList returned %s", resp.status_code)
+            return []
+        data = resp.json()
+        if isinstance(data, dict):
+            data = data.get("jobs") or data.get("data") or []
+        if not isinstance(data, list):
+            return []
+        qlow = (query or "").lower()
+        jobs = []
+        for item in data:
+            title = item.get("title") or item.get("position") or ""
+            company = item.get("companyName") or item.get("company") or ""
+            tags = item.get("tags") or []
+            haystack = f"{title} {company} {' '.join(tags)}".lower()
+            if qlow and qlow not in haystack:
+                continue
+            slug = item.get("slug") or item.get("id") or ""
+            jobs.append({
+                "id": item.get("id") or item.get("_id"),
+                "title": title,
+                "company": company,
+                "location": item.get("location") or "Remote",
+                "description": item.get("description") or "",
+                "url": item.get("applyUrl") or item.get("url") or
+                       (f"https://cryptojobslist.com/jobs/{slug}" if slug else ""),
+                "raw": item
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("CryptoJobsList query failed: %s", e)
+        return []
+
+# -------------------------
+# Web3.career (RSS feed, free)
+# -------------------------
+def query_web3career(query: str, limit: int = 30) -> List[Dict]:
+    """Web3.career — web3 / crypto / defi jobs via RSS."""
+    try:
+        url = "https://web3.career/feed"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("Web3Career returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("Web3Career query failed: %s", e)
+        return []
+
+# -------------------------
+# NoDesk (RSS feed, free)
+# -------------------------
+def query_nodesk(query: str, limit: int = 30) -> List[Dict]:
+    """NoDesk — curated remote jobs via RSS."""
+    try:
+        url = "https://nodesk.co/remote-jobs/feed/"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("NoDesk returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            # NoDesk format: "Company: Job Title"
+            if ": " in title:
+                company, _, clean_title = title.partition(": ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("NoDesk query failed: %s", e)
+        return []
+
+# -------------------------
+# JobsCollider (remote, free)
+# -------------------------
+def query_jobscollider(query: str, limit: int = 40) -> List[Dict]:
+    """JobsCollider — remote jobs RSS feed."""
+    try:
+        url = "https://jobscollider.com/remote-jobs.rss"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("JobsCollider returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("JobsCollider query failed: %s", e)
+        return []
+
+# -------------------------
+# JustRemote (RSS feed)
+# -------------------------
+def query_justremote(query: str, limit: int = 30) -> List[Dict]:
+    """JustRemote — remote jobs RSS."""
+    try:
+        url = "https://justremote.co/remote-developer-jobs.rss"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("JustRemote returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("JustRemote query failed: %s", e)
+        return []
+
+# -------------------------
+# Python.org Jobs (RSS, Python-specific)
+# -------------------------
+def query_pythonorg(query: str, limit: int = 20) -> List[Dict]:
+    """python.org/jobs — official Python community jobs."""
+    try:
+        url = "https://www.python.org/jobs/feed/rss/"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("Python.org Jobs returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        for item in items[:limit]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            # python.org title format: "Job Title (Location) - Company"
+            company = ""
+            location = ""
+            clean_title = title
+            m = re.match(r'^(.+?)\s*\(([^)]+)\)\s*-\s*(.+)$', title)
+            if m:
+                clean_title, location, company = m.group(1).strip(), m.group(2).strip(), m.group(3).strip()
+            jobs.append({
+                "id": link,
+                "title": clean_title,
+                "company": company,
+                "location": location or "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Python.org Jobs query failed: %s", e)
+        return []
+
+# -------------------------
+# DjangoJobs (Django/Python)
+# -------------------------
+def query_djangojobs(query: str, limit: int = 20) -> List[Dict]:
+    """djangojobs.net — Django / Python framework jobs RSS."""
+    try:
+        url = "https://djangojobs.net/jobs/feed/rss/"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("DjangoJobs returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        for item in items[:limit]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("DjangoJobs query failed: %s", e)
+        return []
+
+# -------------------------
+# Larajobs (Laravel/PHP)
+# -------------------------
+def query_larajobs(query: str, limit: int = 20) -> List[Dict]:
+    """Larajobs — Laravel / PHP jobs RSS."""
+    try:
+        url = "https://larajobs.com/feed"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("Larajobs returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        for item in items[:limit]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Larajobs query failed: %s", e)
+        return []
+
+# -------------------------
+# AuthenticJobs (RSS)
+# -------------------------
+def query_authenticjobs(query: str, limit: int = 30) -> List[Dict]:
+    """AuthenticJobs — design / dev / product jobs RSS."""
+    try:
+        url = "https://authenticjobs.com/rss/custom.php"
+        params = {"onlyfulltime": 0, "category": "design,programming", "tracking": "rss"}
+        resp = http_request("GET", url, params=params)
+        if resp.status_code != 200:
+            logger.debug("AuthenticJobs returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("AuthenticJobs query failed: %s", e)
+        return []
+
+# -------------------------
+# RemoteCo (Remote.co RSS)
+# -------------------------
+def query_remoteco(query: str, limit: int = 30) -> List[Dict]:
+    """Remote.co — curated remote jobs."""
+    try:
+        url = "https://remote.co/remote-jobs/feed/"
+        resp = http_request("GET", url)
+        if resp.status_code != 200:
+            logger.debug("Remote.co returned %s", resp.status_code)
+            return []
+        soup = BeautifulSoup(resp.text, "xml")
+        items = soup.find_all("item")
+        jobs = []
+        qlow = (query or "").lower()
+        for item in items[:limit * 3]:
+            title = (item.title.get_text(strip=True) if item.title else "") or ""
+            link = (item.link.get_text(strip=True) if item.link else "") or ""
+            desc = (item.description.get_text(strip=True) if item.description else "") or ""
+            company = ""
+            clean_title = title
+            if " at " in title:
+                clean_title, _, company = title.rpartition(" at ")
+            if qlow and qlow not in (title + desc).lower():
+                continue
+            jobs.append({
+                "id": link,
+                "title": clean_title.strip(),
+                "company": company.strip(),
+                "location": "Remote",
+                "description": desc,
+                "url": link,
+                "raw": {}
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("Remote.co query failed: %s", e)
+        return []
+
+# -------------------------
+# Hacker News "Who is Hiring" (via Algolia API)
+# Skips comments whose only link is back to HN — caller's quality filter
+# would reject those anyway. Keeps only direct apply URLs.
+# -------------------------
+_HN_URL_RE = re.compile(r'https?://[^\s<>"\']+', re.IGNORECASE)
+
+def query_hackernews_hiring(query: str, limit: int = 25) -> List[Dict]:
+    """HackerNews 'Who is Hiring?' — extracts direct apply URLs from comments."""
+    try:
+        url = "https://hn.algolia.com/api/v1/search_by_date"
+        resp = http_request("GET", url, params={
+            "query": "Ask HN Who is hiring",
+            "tags": "ask_hn",
+            "hitsPerPage": 3,
+        })
+        if resp.status_code != 200:
+            return []
+        hits = (resp.json() or {}).get("hits", [])
+        if not hits:
+            return []
+        story_id = hits[0].get("objectID")
+        if not story_id:
+            return []
+
+        cresp = http_request("GET", "https://hn.algolia.com/api/v1/search", params={
+            "tags": f"comment,story_{story_id}",
+            "query": query or "",
+            "hitsPerPage": min(limit * 3, 100),
+        })
+        if cresp.status_code != 200:
+            return []
+        comments = (cresp.json() or {}).get("hits", [])
+        jobs = []
+        qlow = (query or "").lower()
+        for c in comments:
+            text = c.get("comment_text") or ""
+            if not text:
+                continue
+            plain = re.sub(r'<[^>]+>', ' ', text)
+            plain = re.sub(r'\s+', ' ', plain).strip()
+
+            # Pick the FIRST external apply URL (not HN itself)
+            apply_url = ""
+            for m in _HN_URL_RE.finditer(text):
+                u = m.group(0).rstrip('.,);')
+                if 'ycombinator.com' in u or 'news.ycombinator' in u:
+                    continue
+                apply_url = u
+                break
+            if not apply_url:
+                continue  # No direct apply link; skip to avoid forum-URL rejection
+
+            first_line = plain.split('.')[0][:200]
+            parts = [p.strip() for p in re.split(r'[|•·\-—–]', first_line) if p.strip()]
+            if len(parts) < 2:
+                continue
+            company = parts[0]
+            title = parts[1]
+            location = parts[2] if len(parts) > 2 else "Remote"
+            if not title or len(title) < 5 or len(title) > 100:
+                continue
+            if qlow and qlow not in plain.lower():
+                continue
+            jobs.append({
+                "id": c.get("objectID"),
+                "title": title,
+                "company": company,
+                "location": location,
+                "description": plain[:2000],
+                "url": apply_url,
+                "raw": c
+            })
+            if len(jobs) >= limit:
+                break
+        return jobs
+    except Exception as e:
+        logger.warning("HackerNews hiring query failed: %s", e)
+        return []
+
+# -------------------------
+# GitHub Jobs (search public repos for "we are hiring" issues)
+# Lightweight: uses GitHub's search API which is rate-limited but free.
+# -------------------------
+def query_github_hiring(query: str, limit: int = 20) -> List[Dict]:
+    """Search public 'jobs' / 'careers' issues across GitHub for hiring posts."""
+    try:
+        url = "https://api.github.com/search/issues"
+        # Limit to repos that look like job boards / careers pages
+        q = f"{query} in:title,body is:issue is:open label:hiring"
+        resp = http_request("GET", url, params={
+            "q": q,
+            "per_page": min(limit, 30),
+            "sort": "created",
+            "order": "desc",
+        }, headers={"Accept": "application/vnd.github+json"})
+        if resp.status_code != 200:
+            return []
+        data = resp.json() or {}
+        jobs = []
+        for item in (data.get("items") or [])[:limit]:
+            title = item.get("title") or ""
+            body = (item.get("body") or "")[:1500]
+            repo_url = (item.get("repository_url") or "").rsplit("/", 1)[-1]
+            jobs.append({
+                "id": item.get("id"),
+                "title": title,
+                "company": repo_url or "GitHub Hiring",
+                "location": "Remote",
+                "description": body,
+                "url": item.get("html_url") or "",
+                "raw": item
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("GitHub hiring search failed: %s", e)
+        return []
+
 # -------------------------
 # Logo fetch & WP media
 # -------------------------
@@ -1347,6 +2056,36 @@ def main():
                     elif stype == "linkedin":
                         if src.get("enabled_html", False):
                             candidate_jobs += parse_linkedin(query, limit=src.get("limit", 20))
+                    elif stype == "working_nomads":
+                        candidate_jobs += query_working_nomads(query, limit=src.get("limit", 40))
+                    elif stype == "themuse":
+                        candidate_jobs += query_themuse(query, limit=src.get("limit", 40))
+                    elif stype == "nofluffjobs":
+                        candidate_jobs += query_nofluffjobs(query, limit=src.get("limit", 40))
+                    elif stype == "cryptojobslist":
+                        candidate_jobs += query_cryptojobslist(query, limit=src.get("limit", 30))
+                    elif stype == "web3career":
+                        candidate_jobs += query_web3career(query, limit=src.get("limit", 30))
+                    elif stype == "nodesk":
+                        candidate_jobs += query_nodesk(query, limit=src.get("limit", 30))
+                    elif stype == "jobscollider":
+                        candidate_jobs += query_jobscollider(query, limit=src.get("limit", 40))
+                    elif stype == "justremote":
+                        candidate_jobs += query_justremote(query, limit=src.get("limit", 30))
+                    elif stype == "pythonorg":
+                        candidate_jobs += query_pythonorg(query, limit=src.get("limit", 20))
+                    elif stype == "djangojobs":
+                        candidate_jobs += query_djangojobs(query, limit=src.get("limit", 20))
+                    elif stype == "larajobs":
+                        candidate_jobs += query_larajobs(query, limit=src.get("limit", 20))
+                    elif stype == "authenticjobs":
+                        candidate_jobs += query_authenticjobs(query, limit=src.get("limit", 30))
+                    elif stype == "remoteco":
+                        candidate_jobs += query_remoteco(query, limit=src.get("limit", 30))
+                    elif stype == "hackernews":
+                        candidate_jobs += query_hackernews_hiring(query, limit=src.get("limit", 25))
+                    elif stype == "github_hiring":
+                        candidate_jobs += query_github_hiring(query, limit=src.get("limit", 20))
                     else:
                         logger.debug("Unknown source type in config: %s", stype)
                 except Exception as e:
@@ -1355,10 +2094,10 @@ def main():
                 # polite pause per source
                 time.sleep(0.5 + random.random())
 
-            # Resolve UK postcodes to readable city names before quality filter
+            # Normalize: HTML-decode title/company/location + resolve UK postcodes.
+            # Done in one pass before quality filtering so the filter sees clean text.
             for job in candidate_jobs:
-                if job.get("location"):
-                    job["location"] = resolve_uk_postcode(job["location"])
+                normalize_job_fields(job)
 
             # Apply quality filter
             if QUALITY_FILTER_ENABLED:

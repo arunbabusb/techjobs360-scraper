@@ -49,6 +49,25 @@ LOW_QUALITY_TITLE_PATTERNS = [
     r'^[^a-zA-Z]+$',  # No letters (just numbers/symbols)
 ]
 
+# Single-word generic titles that lack role context (e.g. "Developer", "Engineer").
+# Real listings always pair the noun with a qualifier — "Senior Developer",
+# "Java Developer", "Cloud Engineer", etc. — so a bare noun signals
+# truncated/stripped data from a recruiter aggregator.
+GENERIC_SINGLE_WORD_TITLES = {
+    'developer', 'engineer', 'programmer', 'coder', 'architect',
+    'analyst', 'designer', 'consultant', 'manager', 'specialist',
+    'lead', 'tester', 'administrator', 'admin', 'technician',
+    'contractor', 'freelancer', 'intern', 'graduate',
+}
+
+# Two-word generic titles where both tokens add no context (e.g. "Tech Lead",
+# "QA Tester"). "Software Engineer" / "Java Developer" are NOT here because
+# they at least identify a clear role specialty.
+GENERIC_TWO_WORD_TITLES = {
+    'tech lead', 'team lead', 'project lead', 'qa lead', 'dev lead',
+    'web developer', 'app developer', 'it support', 'help desk',
+}
+
 # Conversational/forum-post title patterns (catches HackerNews comments scraped as jobs)
 CONVERSATIONAL_TITLE_PATTERNS = [
     r'^hi[\s,\.!]',          # "Hi, that's interesting..."
@@ -177,6 +196,15 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     # Check 3c: Title with embedded question mark mid-sentence (forum reply indicator)
     if '?' in title and len(title) > 40:
         return False, f"Question-style title (likely forum comment): {title[:60]}", 0
+
+    # Check 3d: Generic single-word or two-word titles with no role qualifier.
+    # Strip punctuation/whitespace and compare normalized form.
+    title_norm = re.sub(r'\s+', ' ', re.sub(r'[^\w\s]', ' ', title_lower)).strip()
+    title_tokens = title_norm.split()
+    if len(title_tokens) == 1 and title_tokens[0] in GENERIC_SINGLE_WORD_TITLES:
+        return False, f"Generic single-word title (no role context): {title}", 0
+    if len(title_tokens) == 2 and ' '.join(title_tokens) in GENERIC_TWO_WORD_TITLES:
+        return False, f"Generic two-word title (no role context): {title}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:

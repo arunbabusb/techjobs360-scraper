@@ -84,6 +84,89 @@ sources:
     limit: 20
     comment: "Professional network - scraping is very fragile"
 
+  # === EXPANDED FREE SOURCES (RSS / public APIs, no auth) ===
+
+  working_nomads:
+    enabled: true
+    limit: 40
+    comment: "Global remote jobs via RSS — curated, good signal"
+
+  themuse:
+    enabled: true
+    limit: 40
+    comment: "The Muse public API — large mid/senior pool, US/EU coverage"
+
+  nofluffjobs:
+    enabled: true
+    limit: 40
+    comment: "EU tech (Poland, Germany, NL) — salary-transparent"
+
+  jobscollider:
+    enabled: true
+    limit: 40
+    comment: "Global remote jobs RSS aggregator"
+
+  justremote:
+    enabled: true
+    limit: 30
+    comment: "Curated remote dev jobs RSS"
+
+  remoteco:
+    enabled: true
+    limit: 30
+    comment: "Remote.co — vetted remote employer jobs"
+
+  nodesk:
+    enabled: true
+    limit: 30
+    comment: "NoDesk — curated remote jobs"
+
+  authenticjobs:
+    enabled: true
+    limit: 30
+    comment: "AuthenticJobs — design / dev / product roles"
+
+  # === LANGUAGE / STACK SPECIFIC FREE SOURCES ===
+
+  pythonorg:
+    enabled: true
+    limit: 20
+    comment: "python.org official jobs board RSS"
+
+  djangojobs:
+    enabled: true
+    limit: 20
+    comment: "Django framework specialist jobs"
+
+  larajobs:
+    enabled: true
+    limit: 20
+    comment: "Laravel / PHP framework jobs"
+
+  # === CRYPTO / WEB3 FREE SOURCES ===
+
+  cryptojobslist:
+    enabled: true
+    limit: 30
+    comment: "Crypto / blockchain / web3 jobs"
+
+  web3career:
+    enabled: true
+    limit: 30
+    comment: "Web3.career — defi / crypto / web3 RSS"
+
+  # === COMMUNITY / SOCIAL SOURCES ===
+
+  hackernews:
+    enabled: true
+    limit: 25
+    comment: "HN 'Who is hiring?' — direct apply URLs only (forum URLs skipped)"
+
+  github_hiring:
+    enabled: false  # Optional — quality varies (issues labelled 'hiring')
+    limit: 20
+    comment: "GitHub issues with 'hiring' label across public repos"
+
 # ============================================================================
 # CONTINENT & LOCATION CONFIGURATION
 # ============================================================================

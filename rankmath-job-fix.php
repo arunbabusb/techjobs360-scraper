@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Rank Math Job Listings Fix
  * Description: Fixes critical issues with job listings for Rank Math SEO and Google Search
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -10,6 +10,14 @@ if (!defined('ABSPATH')) exit;
 
 /**
  * CRITICAL FIX #1: Add JobPosting Schema to Rank Math
+ *
+ * Schema rules enforced here (corrected vs. v1.0.0):
+ *   • addressCountry uses a real ISO-3166 code (not "Worldwide" — which Google rejects)
+ *   • employmentType is a SINGLE value, not the kitchen-sink array
+ *   • jobLocationType: TELECOMMUTE only when the role is actually remote
+ *   • directApply: false (we redirect to the external employer, not host the form)
+ *   • Salary currency derived from the location, not hardcoded USD
+ *   • Description sent at full length so Google can rank on content
  */
 add_filter('rank_math/json_ld', 'techjobs360_add_job_posting_schema', 99, 2);
 function techjobs360_add_job_posting_schema($data, $jsonld) {
@@ -19,68 +27,125 @@ function techjobs360_add_job_posting_schema($data, $jsonld) {
 
     global $post;
 
-    $title = get_the_title($post);
-    $company = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
-    $location = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
-    $apply_url = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
-    $description = wp_strip_all_tags(get_the_content());
-    $date_posted = get_the_date('c', $post);
-    $valid_through = get_post_meta($post->ID, '_job_expires', true);
-
-    // Truncate description
-    if (strlen($description) > 200) {
-        $description = substr($description, 0, 197) . '...';
+    // Helpers are defined in techjobs360-seo-enhancer.php; if that plugin is
+    // not active we inline the bare minimum so this plugin still runs alone.
+    if (!function_exists('tj360_decode_entities')) {
+        require_once __DIR__ . '/techjobs360-seo-enhancer-helpers.php';
     }
 
-    // Default valid through to 90 days
+    $title       = function_exists('tj360_decode_entities')
+        ? tj360_decode_entities(get_the_title($post))
+        : get_the_title($post);
+    $company     = function_exists('tj360_decode_entities')
+        ? tj360_decode_entities(get_post_meta($post->ID, '_company_name', true) ?: 'Company')
+        : (get_post_meta($post->ID, '_company_name', true) ?: 'Company');
+    $location    = function_exists('tj360_decode_entities')
+        ? tj360_decode_entities(get_post_meta($post->ID, '_job_location', true) ?: 'Remote')
+        : (get_post_meta($post->ID, '_job_location', true) ?: 'Remote');
+    $apply_url   = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
+    $date_posted = get_the_date('c', $post);
+    $valid_through = get_post_meta($post->ID, '_job_expires', true);
+    $salary_meta = get_post_meta($post->ID, '_job_salary', true);
+    $job_type    = get_post_meta($post->ID, '_job_type', true);
+
+    // Full description (Google ranks on content quality — don't truncate to 200)
+    $description = wp_strip_all_tags(get_the_content());
+    if (strlen($description) > 5000) {
+        $description = substr($description, 0, 4997) . '...';
+    }
+
     if (empty($valid_through)) {
         $valid_through = date('c', strtotime($date_posted . ' +90 days'));
     } else {
         $valid_through = date('c', strtotime($valid_through));
     }
 
-    // Get company logo
     $company_logo = get_the_post_thumbnail_url($post, 'large');
     if (!$company_logo) {
         $company_logo = get_site_url() . '/wp-content/uploads/default-company-logo.png';
     }
 
-    // Add JobPosting schema
-    $data['JobPosting'] = [
-        '@type' => 'JobPosting',
-        '@id' => get_permalink($post) . '#jobposting',
-        'title' => $title,
-        'description' => $description,
-        'datePosted' => $date_posted,
-        'validThrough' => $valid_through,
-        'employmentType' => ['FULL_TIME', 'CONTRACTOR', 'PART_TIME'],
+    $emp_type  = function_exists('tj360_detect_employment_type')
+        ? tj360_detect_employment_type($title, $description, (string) $job_type)
+        : 'FULL_TIME';
+    $is_remote = function_exists('tj360_is_remote_job')
+        ? tj360_is_remote_job($title, $description, $location)
+        : (stripos($location, 'remote') !== false);
+    [$city, $iso] = function_exists('tj360_parse_location')
+        ? tj360_parse_location($location)
+        : [$location, ''];
+    $currency = function_exists('tj360_detect_currency')
+        ? tj360_detect_currency($description, $iso)
+        : 'USD';
+
+    $job_posting = [
+        '@type'          => 'JobPosting',
+        '@id'            => get_permalink($post) . '#jobposting',
+        'title'          => $title,
+        'description'    => $description,
+        'datePosted'     => $date_posted,
+        'validThrough'   => $valid_through,
+        'employmentType' => $emp_type,
         'hiringOrganization' => [
-            '@type' => 'Organization',
-            'name' => $company,
+            '@type'  => 'Organization',
+            'name'   => $company,
             'sameAs' => get_site_url(),
-            'logo' => $company_logo
+            'logo'   => $company_logo,
         ],
-        'jobLocation' => [
-            '@type' => 'Place',
-            'address' => [
-                '@type' => 'PostalAddress',
-                'addressLocality' => $location,
-                'addressRegion' => $location,
-                'addressCountry' => 'Worldwide'
-            ]
-        ],
-        'applicantLocationRequirements' => [
-            '@type' => 'Country',
-            'name' => 'Worldwide'
-        ],
-        'jobLocationType' => 'TELECOMMUTE',
-        'url' => get_permalink($post),
-        'directApply' => true,
-        'applicationContact' => [
-            '@type' => 'ContactPoint',
-            'url' => $apply_url
-        ]
+        'url'         => get_permalink($post),
+        'directApply' => false,
     ];
+
+    if ($iso !== '') {
+        $address = [
+            '@type'           => 'PostalAddress',
+            'addressCountry'  => $iso,
+        ];
+        if ($city !== '') {
+            $address['addressLocality'] = $city;
+        }
+        $job_posting['jobLocation'] = [
+            '@type'   => 'Place',
+            'address' => $address,
+        ];
+    }
+
+    if ($is_remote) {
+        $job_posting['jobLocationType'] = 'TELECOMMUTE';
+        $job_posting['applicantLocationRequirements'] = [
+            '@type' => 'Country',
+            'name'  => $iso ?: 'Anywhere',
+        ];
+    }
+
+    // Salary
+    if ($salary_meta) {
+        if (preg_match('/(\d[\d,]*)\s*[-–]\s*(\d[\d,]*)/', $salary_meta, $m)) {
+            $job_posting['baseSalary'] = [
+                '@type'    => 'MonetaryAmount',
+                'currency' => $currency,
+                'value'    => [
+                    '@type'    => 'QuantitativeValue',
+                    'minValue' => (int) str_replace(',', '', $m[1]),
+                    'maxValue' => (int) str_replace(',', '', $m[2]),
+                    'unitText' => 'YEAR',
+                ],
+            ];
+        }
+    } elseif (preg_match('/[\$£€](\d[\d,]+)\s*[-–]\s*[\$£€]?(\d[\d,]+)/', $description, $m)) {
+        $job_posting['baseSalary'] = [
+            '@type'    => 'MonetaryAmount',
+            'currency' => $currency,
+            'value'    => [
+                '@type'    => 'QuantitativeValue',
+                'minValue' => (int) str_replace(',', '', $m[1]),
+                'maxValue' => (int) str_replace(',', '', $m[2]),
+                'unitText' => 'YEAR',
+            ],
+        ];
+    }
+
+    $data['JobPosting'] = $job_posting;
 
     return $data;
 }
@@ -226,12 +291,16 @@ function techjobs360_job_meta_description($description) {
 
     global $post;
 
-    $title = get_the_title($post);
-    $company = get_post_meta($post->ID, '_company_name', true) ?: 'a leading company';
-    $location = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
+    $decode = function ($s) {
+        return function_exists('tj360_decode_entities') ? tj360_decode_entities($s) : $s;
+    };
+
+    $title    = $decode(get_the_title($post));
+    $company  = $decode(get_post_meta($post->ID, '_company_name', true) ?: 'a leading company');
+    $location = $decode(get_post_meta($post->ID, '_job_location', true) ?: 'Remote');
 
     return sprintf(
-        'Apply for %s at %s. %s. Remote work opportunity. Find tech jobs at TechJobs360.',
+        'Apply for %s at %s. %s. Find more tech jobs at TechJobs360.',
         $title,
         $company,
         $location
@@ -250,17 +319,21 @@ function techjobs360_job_title($title) {
 
     global $post;
 
-    $job_title = get_the_title($post);
-    $company = get_post_meta($post->ID, '_company_name', true);
-    $location = get_post_meta($post->ID, '_job_location', true);
+    $decode = function ($s) {
+        return function_exists('tj360_decode_entities') ? tj360_decode_entities($s) : $s;
+    };
+
+    $job_title = $decode(get_the_title($post));
+    $company   = $decode(get_post_meta($post->ID, '_company_name', true));
+    $location  = $decode(get_post_meta($post->ID, '_job_location', true));
 
     if ($company && $location) {
-        return sprintf('%s at %s | %s | Remote Work | TechJobs360', $job_title, $company, $location);
+        return sprintf('%s at %s | %s | TechJobs360', $job_title, $company, $location);
     } elseif ($company) {
-        return sprintf('%s at %s | Remote Work | TechJobs360', $job_title, $company);
+        return sprintf('%s at %s | TechJobs360', $job_title, $company);
     }
 
-    return sprintf('%s | Remote Tech Jobs | TechJobs360', $job_title);
+    return sprintf('%s | TechJobs360', $job_title);
 }
 
 
