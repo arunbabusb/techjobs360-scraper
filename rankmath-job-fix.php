@@ -249,9 +249,13 @@ function techjobs360_regenerate_sitemap($post_id) {
         rank_math_regenerate_sitemap();
     }
 
-    // Alternative: Clear Rank Math sitemap cache
+    // Alternative: Clear Rank Math sitemap cache (method differs by RM version)
     if (class_exists('RankMath\Sitemap\Cache')) {
-        \RankMath\Sitemap\Cache::invalidate();
+        if (method_exists('RankMath\Sitemap\Cache', 'invalidate')) {
+            \RankMath\Sitemap\Cache::invalidate();
+        } elseif (method_exists('RankMath\Sitemap\Cache', 'clear')) {
+            \RankMath\Sitemap\Cache::clear();
+        }
     }
 }
 
