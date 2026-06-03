@@ -687,6 +687,70 @@ function tj360_preconnect(): void {
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
 }
 
+// ── Inline CSS for scraped-job rendering (replaces the per-post <style> tags
+// the Python scraper used to embed in every post_content). Loads ONCE per
+// page when viewing a job listing, archive, or anywhere a job card appears.
+add_action('wp_head', 'tj360_job_card_css', 5);
+function tj360_job_card_css(): void {
+    if (!is_singular('job_listing')
+        && !is_post_type_archive('job_listing')
+        && !is_home()
+        && !is_front_page()
+        && !is_tax(['job_listing_category', 'job_listing_region', 'job_listing_type'])) {
+        return;
+    }
+    // Output once per request. id="tj360-job-css" lets us catch duplicates
+    // injected by the Python scraper in legacy posts when we strip them.
+    echo '<style id="tj360-job-css">'
+        . '.tjobs-header-card{padding:1.1rem 1.25rem;background:#f8faff;border-left:4px solid #1a73e8;border-radius:0 6px 6px 0;margin:0 0 1.5rem}'
+        . '.tjobs-company-name{font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 .6rem}'
+        . '.tjobs-badges{display:flex;flex-wrap:wrap;gap:.4rem}'
+        . '.tjobs-badge{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;font-size:.78rem;font-weight:600;letter-spacing:.03em;line-height:1.6}'
+        . '.tjobs-loc{background:#f0f4ff;color:#374151}'
+        . '.tjobs-remote{background:#d1fae5;color:#065f46}'
+        . '.tjobs-hybrid{background:#fef9c3;color:#713f12}'
+        . '.tjobs-level{background:#ede9fe;color:#5b21b6}'
+        . '.tjobs-region{background:#e8f0fe;color:#1a73e8}'
+        . '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.75rem}'
+        . '.tjobs-skill{background:#ecfdf5;color:#065f46;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600;letter-spacing:.02em}'
+        . '.tjobs-description{color:#374151;font-size:.97rem;line-height:1.85;margin:0 0 2rem}'
+        . '.tjobs-description p{font-weight:400!important;color:#374151;line-height:1.85;margin:0 0 1rem}'
+        . '.tjobs-description li{font-weight:400!important;margin:.35rem 0}'
+        . '.tjobs-description ul,.tjobs-description ol{padding-left:1.5rem;margin:.5rem 0 1rem}'
+        . '.tjobs-description h3.tjobs-section-h{font-size:1.05rem;font-weight:700;color:#111827;margin:1.75rem 0 .5rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
+        . '.tjobs-description h2{font-size:1.15rem;font-weight:700;color:#111827;margin:1.75rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
+        . '.tjobs-description img{max-width:100%;height:auto;border-radius:6px}'
+        . '.tjobs-apply-cta{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;border-radius:12px;padding:1.5rem;margin:2rem 0 1rem}'
+        . '.tjobs-apply-msg{font-size:.9rem;color:#374151;font-weight:400!important;margin:0 0 1rem}'
+        . '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;box-shadow:0 2px 8px rgba(26,115,232,.25)}'
+        . '.tjobs-apply-btn:hover{background:#1558b0!important;transform:translateY(-1px)}'
+        . '.tj360-job-detail{display:flex!important;flex-direction:column!important}'
+        . '.tj360-quick-facts{order:1!important}'
+        . '.tj360-description{order:2!important}'
+        . '.tj360-apply-box{order:3!important;margin:2rem 0 1rem!important}'
+        . '@media(max-width:768px){.tjobs-header-card{padding:.85rem 1rem}.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}.tj360-apply-btn{display:block!important;text-align:center!important;padding:14px!important}.tjobs-description{font-size:.93rem;line-height:1.75}}'
+        . '</style>' . "\n";
+}
+
+// ── Strip legacy per-post <style id="tjobs360-styles"> + embedded JSON-LD
+// from the_content. Hard-protects against showing raw CSS as text on mobile
+// or in places where the theme escapes <style> tags. Runs at priority 5 so
+// our cleanup happens BEFORE wpautop or other heavy filters.
+add_filter('the_content', 'tj360_strip_legacy_inline_blocks', 5);
+function tj360_strip_legacy_inline_blocks(string $content): string {
+    if ($content === '') return $content;
+    // Quick bail if no embed markers
+    if (strpos($content, 'tjobs360-styles') === false
+        && strpos($content, 'application/ld+json') === false) {
+        return $content;
+    }
+    // Strip <style id="tjobs360-styles">...</style>
+    $content = preg_replace('#<style\s+id=["\']tjobs360-styles["\'][^>]*>.*?</style>\s*#is', '', $content);
+    // Strip embedded JSON-LD (we render fresh schema via tj360_job_schema or RankMath)
+    $content = preg_replace('#<script\s+type=["\']application/ld\+json["\']>\s*\{[^<]*"JobPosting"[^<]*</script>\s*#is', '', $content);
+    return $content;
+}
+
 // ── Speed Fix: Override WP Job Manager nocache for guests ─────────────────────
 // WP Job Manager calls nocache_headers() on pages with [jobs] shortcode,
 // preventing LiteSpeed Cache from caching the homepage. This fix tells

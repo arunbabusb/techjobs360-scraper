@@ -1680,62 +1680,12 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             f'</div>'
         )
 
-    # Inline CSS — scoped to .tjobs-* so it never collides with theme or other plugins.
-    inline_css = (
-        '<style id="tjobs360-styles">'
-        # Header card
-        '.tjobs-header-card{padding:1.1rem 1.25rem;background:#f8faff;border-left:4px solid #1a73e8;'
-        'border-radius:0 6px 6px 0;margin:0 0 1.5rem}'
-        '.tjobs-company-name{font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 .6rem}'
-        '.tjobs-badges{display:flex;flex-wrap:wrap;gap:.4rem}'
-        # Badges
-        '.tjobs-badge{display:inline-flex;align-items:center;padding:3px 11px;border-radius:20px;'
-        'font-size:.78rem;font-weight:600;letter-spacing:.03em;line-height:1.6}'
-        '.tjobs-loc{background:#f0f4ff;color:#374151}'
-        '.tjobs-remote{background:#d1fae5;color:#065f46}'
-        '.tjobs-hybrid{background:#fef9c3;color:#713f12}'
-        '.tjobs-level{background:#ede9fe;color:#5b21b6}'
-        '.tjobs-region{background:#e8f0fe;color:#1a73e8}'
-        # Skills
-        '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.75rem}'
-        '.tjobs-skill{background:#ecfdf5;color:#065f46;padding:4px 12px;border-radius:20px;'
-        'font-size:.78rem;font-weight:600;letter-spacing:.02em}'
-        # Description typography — explicit font-weight:400 overrides any theme bold default
-        '.tjobs-description{color:#374151;font-size:.97rem;line-height:1.85;margin:0 0 2rem}'
-        '.tjobs-description p{font-weight:400!important;color:#374151;line-height:1.85;margin:0 0 1rem}'
-        '.tjobs-description li{font-weight:400!important;margin:.35rem 0}'
-        '.tjobs-description ul,.tjobs-description ol{padding-left:1.5rem;margin:.5rem 0 1rem}'
-        '.tjobs-description h3.tjobs-section-h{font-size:1.05rem;font-weight:700;color:#111827;'
-        'margin:1.75rem 0 .5rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
-        '.tjobs-description h2{font-size:1.15rem;font-weight:700;color:#111827;'
-        'margin:1.75rem 0 .6rem;padding-bottom:.35rem;border-bottom:2px solid #e5e7eb}'
-        '.tjobs-description img{max-width:100%;height:auto;border-radius:6px}'
-        # Apply CTA
-        '.tjobs-apply-cta{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;'
-        'border-radius:12px;padding:1.5rem;margin:2rem 0 1rem}'
-        '.tjobs-apply-msg{font-size:.9rem;color:#374151;font-weight:400!important;margin:0 0 1rem}'
-        '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;'
-        'padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;'
-        'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
-        'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
-        '.tjobs-apply-btn:hover{background:#1558b0!important;transform:translateY(-1px)}'
-        # tj360-* flex order fix (WP Automation Pro posts: apply box sits before description in HTML)
-        '.tj360-job-detail{display:flex!important;flex-direction:column!important}'
-        '.tj360-quick-facts{order:1!important}'
-        '.tj360-description{order:2!important}'
-        '.tj360-apply-box{order:3!important;margin:2rem 0 1rem!important}'
-        # Mobile
-        '@media(max-width:768px){'
-        '.tjobs-header-card{padding:.85rem 1rem}'
-        '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
-        '.tj360-apply-btn{display:block!important;text-align:center!important;padding:14px!important}'
-        '.tjobs-description{font-size:.93rem;line-height:1.75}}'
-        '</style>'
-    )
-
+    # Content NO LONGER embeds <style> or JSON-LD per post — those belong in the
+    # SEO Enhancer plugin (rendered once per page via wp_head). Embedding them in
+    # every job_listing's post_content polluted ~4,500 posts with ~2.3KB of
+    # duplicate CSS each and showed up as raw text on mobile when the theme
+    # stripped the <style> tag from rendered content.
     content = (
-        f'{inline_css}\n'
-        f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         f'<div class="tjobs-header-card">'
         f'<div class="tjobs-company-name">{company}</div>'
         f'<div class="tjobs-badges">{badges}</div>'
