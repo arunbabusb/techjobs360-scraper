@@ -13,13 +13,45 @@
 | Published jobs | 10,866 | **6,166** (deduped) |
 | Trashed (duplicates) | 0 | **4,700** |
 | Jobs with region tag | 3,089 (28%) | **6,166 (100%)** |
-| Jobs with category tag | 650 (6%) | running ⌛ |
+| Jobs with category tag | 650 (6%) | **6,140 (100%)** |
 | Jobs polluted with embedded CSS | 4,546 (42%) | **0** |
 | Jobs with HTML entities in titles | 663 | **0** |
 | Active scraper sources | 0 (all disabled) | **13** (9 global + 4 India) |
 | India Sources companies | 14 | **61** |
 | JobPosting schema duplicates per page | 3 | **1 or 2** (1 via SEO Enhancer/RankMath fix, sometimes RankMath default appears alongside until full cache purge) |
 | Per-job CSS bloat in `post_content` | 2,300 bytes | **0** (~16 MB DB saved) |
+
+### Final taxonomy distribution
+
+**Regions (top 10)** — India is now your biggest segment, validating the India pivot:
+```
+2,386  India          (39%)
+1,617  Remote         (26%)
+  946  Germany        (15%) ← strong from Adzuna-DE
+  412  United Kingdom (7%)
+  396  Remote/Global  (6%)
+  293  United States  (5%)
+  155  North America
+  110  Brazil
+   79  Canada
+   65  Europe
+```
+
+**Categories (top 10)** — most jobs have meaningful specialty tags now:
+```
+4,016  Other Tech        (catches non-standard titles)
+1,367  Software Engineering
+  198  Backend Development
+  113  Full Stack Development
+  104  Data Science & AI    (entity bug fixed: was "Data Science &amp; AI")
+   95  Product & Design     (was "Product &amp; Design")
+   84  Data Engineering
+   49  Frontend Development
+   34  Cloud & DevOps       (was "Cloud &amp; DevOps")
+   22  Mobile Development
+```
+
+Note: "Other Tech" is large (65% of total). To improve specificity, the category rules in `tj360-bulkfix3.php` would need expansion — most "Other Tech" jobs are recruiter-style titles ("Sr. Business Analyst", "Snowflake Developer") that don't match generic keywords. Worth a follow-up pass.
 
 ---
 
