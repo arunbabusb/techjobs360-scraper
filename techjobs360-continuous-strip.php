@@ -35,14 +35,24 @@ add_filter('cron_schedules', function ($s) {
 
 function tj360_strip_polluted_jobs() {
     global $wpdb;
-    // Bound the work so we never run >5s
+    // Catch THREE pollution patterns in one pass:
+    //   (a) <style id="tjobs360-styles"> block (Azure polluter signature)
+    //   (b) embedded JobPosting JSON-LD inside post_content
+    //   (c) HTML-entity-encoded content where the post stores literal
+    //       "&lt;div&gt;" instead of "<div>" (Greenhouse ATS pattern —
+    //       posts render with raw HTML markup visible as text)
     $rows = $wpdb->get_results($wpdb->prepare(
         "SELECT ID, post_content FROM {$wpdb->posts}
          WHERE post_type='job_listing' AND post_status='publish'
-           AND (post_content LIKE %s OR post_content LIKE %s)
+           AND (
+               post_content LIKE %s OR post_content LIKE %s
+            OR post_content LIKE %s OR post_content LIKE %s
+           )
          LIMIT 200",
         '%<style id="tjobs360-styles">%',
-        '%<style id=\'tjobs360-styles\'>%'
+        '%<style id=\'tjobs360-styles\'>%',
+        '&lt;div%',
+        '%&lt;p%&gt;&lt;span%'
     ));
     if (!$rows) return;
 
@@ -54,6 +64,18 @@ function tj360_strip_polluted_jobs() {
         $c = preg_replace('#<style\s+id=["\']tjobs360-styles["\'][^>]*>.*?</style>\s*#is', '', $orig);
         // Strip embedded JobPosting JSON-LD
         $c = preg_replace('#<script\s+type=["\']application/ld\+json["\']>\s*\{[^<]*"JobPosting"[^<]*</script>\s*#is', '', $c);
+        // Decode HTML entities if the content is encoded as text (Greenhouse pattern)
+        // Detect: content begins with "&lt;" or has "&lt;p&gt;&lt;" pattern
+        if (strpos($c, '&lt;div') === 0
+            || strpos($c, '&lt;p') === 0
+            || (strpos($c, '&lt;p') !== false && strpos($c, '&gt;&lt;span') !== false)) {
+            $decoded = html_entity_decode($c, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            // Sometimes double-encoded — second pass
+            if ($decoded !== $c && (strpos($decoded, '&lt;') !== false || strpos($decoded, '&amp;') !== false)) {
+                $decoded = html_entity_decode($decoded, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            }
+            $c = $decoded;
+        }
         $c = ltrim($c);
         if ($c !== $orig) {
             $wpdb->update($wpdb->posts, ['post_content' => $c], ['ID' => $r->ID], ['%s'], ['%d']);
