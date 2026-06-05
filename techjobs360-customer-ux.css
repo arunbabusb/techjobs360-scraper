@@ -597,6 +597,227 @@ body a.tj-job-card__apply-btn,
   transition: background .15s !important;
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   10. DARK MODE — Full Astra + WP Job Manager Coverage
+   Builds on top of variables set by tj360-pro-core-css
+   ═══════════════════════════════════════════════════════════ */
+
+/* Page base */
+[data-theme="dark"] body,
+[data-theme="dark"] .site {
+  background: var(--tj-bg, #0f172a) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Header */
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .main-header-bar,
+[data-theme="dark"] .ast-primary-header-bar,
+[data-theme="dark"] .ast-above-header-bar,
+[data-theme="dark"] .ast-below-header-bar,
+[data-theme="dark"] #masthead {
+  background: var(--tj-bg-card, #1e293b) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+
+[data-theme="dark"] .main-header-bar a,
+[data-theme="dark"] .ast-primary-header-bar a,
+[data-theme="dark"] .site-title a,
+[data-theme="dark"] .main-navigation .menu-item > a {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Mobile header */
+[data-theme="dark"] .ast-mobile-header-content,
+[data-theme="dark"] .ast-mobile-popup-content,
+[data-theme="dark"] #ast-hfb-mobile-header,
+[data-theme="dark"] .ast-header-break-point .main-navigation {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .ast-mobile-header-content a,
+[data-theme="dark"] .ast-mobile-popup-content a,
+[data-theme="dark"] .ast-mobile-popup-content .menu-item > a {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .menu-toggle,
+[data-theme="dark"] .ast-menu-toggle {
+  color: var(--tj-text, #f1f5f9) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+
+/* Content areas */
+[data-theme="dark"] #content,
+[data-theme="dark"] .site-content,
+[data-theme="dark"] .content-area,
+[data-theme="dark"] .ast-container,
+[data-theme="dark"] .ast-page-builder-template #content {
+  background: var(--tj-bg, #0f172a) !important;
+}
+
+[data-theme="dark"] .entry-content,
+[data-theme="dark"] .entry-content p,
+[data-theme="dark"] .entry-content li,
+[data-theme="dark"] .entry-header,
+[data-theme="dark"] .single-job_listing,
+[data-theme="dark"] .job_description,
+[data-theme="dark"] .job_description p,
+[data-theme="dark"] .job_description li {
+  color: var(--tj-text, #f1f5f9) !important;
+  background: transparent !important;
+}
+
+/* Headings */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] .entry-title,
+[data-theme="dark"] .page-title,
+[data-theme="dark"] .ast-archive-title {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Links */
+[data-theme="dark"] a {
+  color: #818cf8 !important;
+}
+[data-theme="dark"] a:hover {
+  color: #a5b4fc !important;
+}
+
+/* Job listing cards (archive) */
+[data-theme="dark"] li.job_listing,
+[data-theme="dark"] .job_listing {
+  background: var(--tj-bg-card, #1e293b) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+[data-theme="dark"] .job_listing .position h3 a,
+[data-theme="dark"] .job_listing a {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .job_listing .company strong,
+[data-theme="dark"] .job_listing .location,
+[data-theme="dark"] .job_listing .date {
+  color: var(--tj-text-secondary, #94a3b8) !important;
+}
+[data-theme="dark"] .job_listing .job-type {
+  background: var(--tj-bg-elevated, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Single job page */
+[data-theme="dark"] .single_job_listing,
+[data-theme="dark"] #job-application,
+[data-theme="dark"] .job-manager-application-wrapper,
+[data-theme="dark"] .jobdetails {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Sidebar */
+[data-theme="dark"] .widget-area,
+[data-theme="dark"] .widget,
+[data-theme="dark"] aside,
+[data-theme="dark"] .ast-right-sidebar,
+[data-theme="dark"] .ast-left-sidebar {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .widget-title,
+[data-theme="dark"] .widgettitle {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+
+/* Footer */
+[data-theme="dark"] .site-footer,
+[data-theme="dark"] #colophon,
+[data-theme="dark"] .ast-footer-widget-area,
+[data-theme="dark"] .ast-small-footer,
+[data-theme="dark"] .footer-widget-area {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text-secondary, #94a3b8) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+[data-theme="dark"] .site-footer a,
+[data-theme="dark"] .ast-small-footer a {
+  color: #818cf8 !important;
+}
+
+/* Forms & Search */
+[data-theme="dark"] input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+[data-theme="dark"] textarea,
+[data-theme="dark"] select,
+[data-theme="dark"] .search-field,
+[data-theme="dark"] .job-manager-filter input,
+[data-theme="dark"] .job-manager-filter select {
+  background: var(--tj-bg-elevated, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: var(--tj-text-muted, #64748b) !important;
+}
+
+/* Tables */
+[data-theme="dark"] table,
+[data-theme="dark"] th,
+[data-theme="dark"] td {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+
+/* Search results / filters bar */
+[data-theme="dark"] .job_filters,
+[data-theme="dark"] .job_filters .search_jobs,
+[data-theme="dark"] #job-filters {
+  background: var(--tj-bg-card, #1e293b) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+
+/* Pagination */
+[data-theme="dark"] .load_more_jobs,
+[data-theme="dark"] .wpjm-load-more-link {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: #818cf8 !important;
+  border-color: #818cf8 !important;
+}
+
+/* Our own injected elements */
+[data-theme="dark"] .tjobs-header-card {
+  background: var(--tj-bg-card, #1e293b) !important;
+  border-left-color: #818cf8 !important;
+}
+[data-theme="dark"] .tjobs-company-name,
+[data-theme="dark"] .tjobs-badge {
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .tj360-similar-jobs,
+[data-theme="dark"] .tj360-similar-jobs h3 {
+  background: var(--tj-bg-card, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .tj360-similar-job-card {
+  background: var(--tj-bg-elevated, #1e293b) !important;
+  border-color: var(--tj-border, #334155) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .tj360-sticky-bar {
+  background: var(--tj-bg-card, #1e293b) !important;
+  border-top-color: var(--tj-border, #334155) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+}
+[data-theme="dark"] .tjobs-copy-btn {
+  background: var(--tj-bg-elevated, #1e293b) !important;
+  color: var(--tj-text, #f1f5f9) !important;
+  border-color: var(--tj-border, #334155) !important;
+}
+
 .load_more_jobs:hover,
 .wpjm-load-more-link:hover {
   background: var(--tj-blue) !important;
