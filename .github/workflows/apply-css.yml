@@ -23,3 +23,15 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: python apply_css.py
+
+      - name: Deploy plugins to WordPress site
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ -f deploy_plugins.py ]; then
+            python deploy_plugins.py
+          else
+            echo "deploy_plugins.py not found, skipping plugin deployment"
+          fi
