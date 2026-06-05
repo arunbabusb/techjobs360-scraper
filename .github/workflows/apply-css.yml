@@ -17,6 +17,41 @@ jobs:
       - name: Install dependencies
         run: pip install requests
 
+      - name: Diagnose environment
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          echo "=== Secret availability check ==="
+          if [ -z "$WP_URL" ]; then
+            echo "ERROR: WP_URL secret is NOT set or is empty"
+          else
+            echo "OK: WP_URL is set (${#WP_URL} chars)"
+          fi
+          if [ -z "$WP_USERNAME" ]; then
+            echo "ERROR: WP_USERNAME secret is NOT set or is empty"
+          else
+            echo "OK: WP_USERNAME is set (${#WP_USERNAME} chars)"
+          fi
+          if [ -z "$WP_APP_PASSWORD" ]; then
+            echo "ERROR: WP_APP_PASSWORD secret is NOT set or is empty"
+          else
+            echo "OK: WP_APP_PASSWORD is set (${#WP_APP_PASSWORD} chars)"
+          fi
+          if [ -n "$WP_URL" ]; then
+            echo "=== Connectivity test ==="
+            HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "${WP_URL}/wp-json/" 2>&1 || echo "CURL_FAILED")
+            echo "GET ${WP_URL}/wp-json/ -> HTTP $HTTP_CODE"
+            if [ "$HTTP_CODE" = "200" ]; then
+              echo "OK: WordPress REST API is reachable"
+            elif [ "$HTTP_CODE" = "401" ] || [ "$HTTP_CODE" = "403" ]; then
+              echo "WARN: REST API reachable but authentication may be needed"
+            else
+              echo "ERROR: REST API not reachable (HTTP $HTTP_CODE) — possible QUIC.cloud/WAF blocking"
+            fi
+          fi
+
       - name: Apply CSS to WordPress site
         env:
           WP_URL: ${{ secrets.WP_URL }}
