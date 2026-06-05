@@ -40,9 +40,18 @@ AUTH = (WP_USERNAME, WP_APP_PASSWORD)
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
 # ---------------------------------------------------------------------------
-# CSS to apply
+# CSS to apply — load from techjobs360-customer-ux.css when available,
+# fall back to the hardcoded block below.
 # ---------------------------------------------------------------------------
-CSS = """
+import pathlib as _pathlib
+
+_ux_css_path = _pathlib.Path(__file__).parent / "techjobs360-customer-ux.css"
+if _ux_css_path.exists():
+    CSS = _ux_css_path.read_text(encoding="utf-8")
+    log.info("Loaded CSS from techjobs360-customer-ux.css (%d bytes)", len(CSS))
+else:
+    log.info("techjobs360-customer-ux.css not found, using hardcoded fallback CSS")
+    CSS = """
 /* ====================================================
    TechJobs360 – Job listing card styles
    Applied automatically via apply_css.py

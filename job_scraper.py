@@ -881,6 +881,94 @@ def clean_description_html(raw: str) -> str:
 
 
 # -------------------------
+# Salary extraction helpers
+# -------------------------
+_CURRENCY_SYMBOLS: Dict[str, str] = {
+    "USD": "$", "GBP": "£", "EUR": "€", "AUD": "A$", "CAD": "C$",
+    "INR": "₹", "SGD": "S$", "NZD": "NZ$", "CHF": "CHF ", "SEK": "SEK ",
+    "NOK": "NOK ", "DKK": "DKK ", "JPY": "¥", "BRL": "R$", "ZAR": "R",
+}
+
+def _fmt_salary_num(v: float, sym: str) -> str:
+    if v >= 1_000:
+        return f"{sym}{v/1_000:.0f}K"
+    return f"{sym}{v:.0f}"
+
+def _format_salary_range(min_val, max_val, currency: str, period: str) -> str:
+    try:
+        min_v = float(min_val)
+        max_v = float(max_val)
+        if min_v <= 0 and max_v <= 0:
+            return ""
+        sym = _CURRENCY_SYMBOLS.get((currency or "USD").upper(), f"{currency} ")
+        period_lower = (period or "").lower()
+        if period_lower in ("month", "monthly"):
+            min_v *= 12
+            max_v *= 12
+        elif period_lower in ("hour", "hourly"):
+            min_v *= 2_080
+            max_v *= 2_080
+        if max_v > 0 and min_v != max_v:
+            return f"{_fmt_salary_num(min_v, sym)} – {_fmt_salary_num(max_v, sym)}/yr"
+        if max_v > 0:
+            return f"{_fmt_salary_num(max_v, sym)}/yr"
+        return f"{_fmt_salary_num(min_v, sym)}/yr"
+    except (ValueError, TypeError):
+        return ""
+
+def extract_salary(job: Dict) -> str:
+    """Return a formatted salary string from any supported API format, or empty string."""
+    raw = job.get("raw") or {}
+
+    # JSearch / RapidAPI
+    min_s = raw.get("job_min_salary")
+    max_s = raw.get("job_max_salary")
+    if min_s or max_s:
+        cur = raw.get("job_salary_currency") or "USD"
+        per = raw.get("job_salary_period") or "year"
+        result = _format_salary_range(min_s or max_s, max_s or min_s, cur, per)
+        if result:
+            return result
+
+    # Adzuna
+    min_s = raw.get("salary_min")
+    max_s = raw.get("salary_max")
+    if min_s or max_s:
+        loc = (job.get("location") or "").lower()
+        cur = "GBP" if ("uk" in loc or "london" in loc or "england" in loc) else "USD"
+        result = _format_salary_range(min_s or max_s, max_s or min_s, cur, "year")
+        if result:
+            return result
+
+    # Reed (UK jobs)
+    min_s = raw.get("minimumSalary")
+    max_s = raw.get("maximumSalary")
+    if min_s or max_s:
+        result = _format_salary_range(min_s or max_s, max_s or min_s, "GBP", "year")
+        if result:
+            return result
+
+    # Himalayas
+    min_s = raw.get("annualSalaryMin")
+    max_s = raw.get("annualSalaryMax")
+    if min_s or max_s:
+        cur = raw.get("salaryCurrency") or "USD"
+        result = _format_salary_range(min_s or max_s, max_s or min_s, cur, "year")
+        if result:
+            return result
+
+    # Jobicy / Remotive / RemoteOK — free-text salary string
+    for field in ("jobSalary", "salary", "salary_range", "compensation"):
+        val = raw.get(field)
+        if val and isinstance(val, str):
+            clean = val.strip()
+            if clean and clean.lower() not in ("null", "none", "n/a", "negotiable", "", "0"):
+                return clean[:80]
+
+    return ""
+
+
+# -------------------------
 # Post to WordPress
 # -------------------------
 def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
@@ -918,6 +1006,23 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     plain_desc = re.sub(r'\s+', ' ', plain_desc).strip()
     excerpt = plain_desc[:157].rsplit(' ', 1)[0] + '...' if len(plain_desc) > 157 else plain_desc
 
+    # Extract salary from raw API data
+    salary_str = extract_salary(job)
+
+    # Date posted ISO string
+    date_posted_iso = datetime.utcnow().strftime("%Y-%m-%d")
+
+    # Employment type for schema
+    emp_type_map = {
+        "full_time": "FULL_TIME", "full-time": "FULL_TIME", "fulltime": "FULL_TIME",
+        "part_time": "PART_TIME", "part-time": "PART_TIME",
+        "contract": "CONTRACTOR", "freelance": "CONTRACTOR",
+        "internship": "INTERN", "intern": "INTERN",
+        "temporary": "TEMPORARY", "temp": "TEMPORARY",
+    }
+    raw_job_type = str((job.get("raw") or {}).get("employment_type") or (job.get("raw") or {}).get("job_type") or "").lower()
+    emp_type = emp_type_map.get(raw_job_type, "FULL_TIME")
+
     # schema.org JobPosting JSON-LD (Google Jobs / rich results)
     schema: Dict = {
         "@context": "https://schema.org",
@@ -929,8 +1034,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "@type": "Place",
             "address": {"@type": "PostalAddress", "addressLocality": location}
         },
-        "datePosted": datetime.utcnow().strftime("%Y-%m-%d"),
-        "employmentType": "FULL_TIME",
+        "datePosted": date_posted_iso,
+        "employmentType": emp_type,
         "directApply": True,
     }
     if apply_url:
@@ -939,19 +1044,42 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         schema["jobLocationType"] = "TELECOMMUTE"
         schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
 
+    # Add baseSalary to schema when raw salary data is available
+    _raw = job.get("raw") or {}
+    _min_s = _raw.get("job_min_salary") or _raw.get("salary_min") or _raw.get("minimumSalary") or _raw.get("annualSalaryMin")
+    _max_s = _raw.get("job_max_salary") or _raw.get("salary_max") or _raw.get("maximumSalary") or _raw.get("annualSalaryMax")
+    _sal_cur = (_raw.get("job_salary_currency") or _raw.get("salaryCurrency") or "USD").upper()
+    if _min_s and _max_s:
+        try:
+            schema["baseSalary"] = {
+                "@type": "MonetaryAmount",
+                "currency": _sal_cur,
+                "value": {
+                    "@type": "QuantitativeValue",
+                    "minValue": float(_min_s),
+                    "maxValue": float(_max_s),
+                    "unitText": "YEAR",
+                }
+            }
+        except (ValueError, TypeError):
+            pass
+
     # Header card badges
     badges = ""
     if location:
         badges += f'<span class="tjobs-badge tjobs-loc">&#128205; {location}</span>'
     if work_type == "remote":
-        badges += '<span class="tjobs-badge tjobs-remote">Remote</span>'
+        badges += '<span class="tjobs-badge tjobs-remote">&#127968; Remote</span>'
     elif work_type == "hybrid":
-        badges += '<span class="tjobs-badge tjobs-hybrid">Hybrid</span>'
-    if seniority:
+        badges += '<span class="tjobs-badge tjobs-hybrid">&#128338; Hybrid</span>'
+    if seniority and seniority != "unspecified":
         badges += f'<span class="tjobs-badge tjobs-level">{seniority.title()}</span>'
+    if salary_str:
+        badges += f'<span class="tjobs-badge tjobs-salary">&#128181; {salary_str}</span>'
     if continent_id:
         region_label = continent_id.replace("_", " ").title()
         badges += f'<span class="tjobs-badge tjobs-region">{region_label}</span>'
+    badges += f'<span class="tjobs-badge tjobs-fresh">&#128337; Posted Today</span>'
 
     # Skills tags
     skills_html = ""
@@ -959,15 +1087,40 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         tags = "".join(f'<span class="tjobs-skill">{s}</span>' for s in skills[:8])
         skills_html = f'<div class="tjobs-skills">{tags}</div>'
 
-    # Apply CTA block (at bottom)
+    # Social share buttons
+    share_html = ""
+    if apply_url:
+        encoded_title = quote(title[:100])
+        encoded_url = quote(apply_url)
+        li_share = f"https://www.linkedin.com/sharing/share-offsite/?url={encoded_url}"
+        x_share = f"https://x.com/intent/post?text={encoded_title}%20-%20{encoded_url}"
+        wa_share = f"https://wa.me/?text={encoded_title}%20{encoded_url}"
+        share_html = (
+            f'<div class="tjobs-share-row">'
+            f'<span class="tjobs-share-label">Share:</span>'
+            f'<a href="{li_share}" target="_blank" rel="noopener nofollow" class="tjobs-share-btn tjobs-share-li">LinkedIn</a>'
+            f'<a href="{x_share}" target="_blank" rel="noopener nofollow" class="tjobs-share-btn tjobs-share-x">X</a>'
+            f'<a href="{wa_share}" target="_blank" rel="noopener nofollow" class="tjobs-share-btn tjobs-share-wa">WhatsApp</a>'
+            f'</div>'
+        )
+
+    # Apply CTA block with prominent button + trust note
     apply_html = ""
     if apply_url:
+        company_display = company or "the company"
         apply_html = (
             f'<div class="tjobs-apply-cta">'
-            f'<p class="tjobs-apply-msg">Ready to apply? Click below to view the full job posting on the company\'s website.</p>'
+            f'<div class="tjobs-apply-top">'
+            f'<div>'
+            f'<p class="tjobs-apply-heading">Ready to apply?</p>'
+            f'<p class="tjobs-apply-msg">View the full job posting on {company_display}\'s website and submit your application directly.</p>'
+            f'</div>'
             f'<a href="{apply_url}" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
-            f'Apply for this Position &#8594;'
+            f'Apply Now &#8594;'
             f'</a>'
+            f'</div>'
+            f'{share_html}'
+            f'<p class="tjobs-apply-note">&#128274; You apply directly on the employer\'s site. TechJobs360 does not collect personal data.</p>'
             f'</div>'
         )
 
@@ -986,12 +1139,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '.tjobs-remote{background:#d1fae5;color:#065f46}'
         '.tjobs-hybrid{background:#fef9c3;color:#713f12}'
         '.tjobs-level{background:#ede9fe;color:#5b21b6}'
+        '.tjobs-salary{background:#fef3c7;color:#92400e;font-weight:700}'
         '.tjobs-region{background:#e8f0fe;color:#1a73e8}'
+        '.tjobs-fresh{background:#f0fdf4;color:#166534}'
         # Skills
         '.tjobs-skills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.75rem}'
         '.tjobs-skill{background:#ecfdf5;color:#065f46;padding:4px 12px;border-radius:20px;'
         'font-size:.78rem;font-weight:600;letter-spacing:.02em}'
-        # Description typography — explicit font-weight:400 overrides any theme bold default
+        # Description typography
         '.tjobs-description{color:#374151;font-size:.97rem;line-height:1.85;margin:0 0 2rem}'
         '.tjobs-description p{font-weight:400!important;color:#374151;line-height:1.85;margin:0 0 1rem}'
         '.tjobs-description li{font-weight:400!important;margin:.35rem 0}'
@@ -1003,14 +1158,28 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '.tjobs-description img{max-width:100%;height:auto;border-radius:6px}'
         # Apply CTA
         '.tjobs-apply-cta{background:linear-gradient(135deg,#eff6ff,#f0fdf4);border:1px solid #bfdbfe;'
-        'border-radius:12px;padding:1.5rem;margin:2rem 0 1rem}'
-        '.tjobs-apply-msg{font-size:.9rem;color:#374151;font-weight:400!important;margin:0 0 1rem}'
+        'border-radius:12px;padding:1.5rem 1.75rem;margin:2rem 0 1rem}'
+        '.tjobs-apply-top{display:flex;align-items:center;justify-content:space-between;'
+        'gap:1rem;flex-wrap:wrap;margin-bottom:1rem}'
+        '.tjobs-apply-heading{font-size:1.1rem;font-weight:700;color:#0f172a;margin:0 0 .3rem}'
+        '.tjobs-apply-msg{font-size:.88rem;color:#374151;font-weight:400!important;margin:0}'
         '.tjobs-apply-btn{display:inline-block;background:#1a73e8;color:#fff!important;'
-        'padding:13px 32px;border-radius:6px;text-decoration:none!important;font-size:1rem;'
-        'font-weight:700;letter-spacing:.02em;transition:background .2s,transform .1s;'
-        'box-shadow:0 2px 8px rgba(26,115,232,.25)}'
-        '.tjobs-apply-btn:hover{background:#1558b0!important;transform:translateY(-1px)}'
-        # tj360-* flex order fix (WP Automation Pro posts: apply box sits before description in HTML)
+        'padding:13px 28px;border-radius:6px;text-decoration:none!important;font-size:.97rem;'
+        'font-weight:700;letter-spacing:.02em;white-space:nowrap;flex-shrink:0;'
+        'box-shadow:0 2px 8px rgba(26,115,232,.3)}'
+        '.tjobs-apply-btn:hover{background:#1558b0!important;color:#fff!important}'
+        '.tjobs-apply-note{font-size:.75rem;color:#6b7280;margin:1rem 0 0;font-weight:400!important}'
+        # Share buttons
+        '.tjobs-share-row{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;'
+        'border-top:1px solid #dbeafe;padding-top:.85rem;margin-top:.85rem}'
+        '.tjobs-share-label{font-size:.78rem;font-weight:600;color:#6b7280;margin-right:.25rem}'
+        '.tjobs-share-btn{display:inline-flex;align-items:center;gap:.35rem;'
+        'padding:.35rem .85rem;border-radius:20px;font-size:.78rem;font-weight:600;'
+        'text-decoration:none!important}'
+        '.tjobs-share-li{background:#0077b5;color:#fff!important}'
+        '.tjobs-share-x{background:#000;color:#fff!important}'
+        '.tjobs-share-wa{background:#25d366;color:#fff!important}'
+        # tj360-* flex order fix
         '.tj360-job-detail{display:flex!important;flex-direction:column!important}'
         '.tj360-quick-facts{order:1!important}'
         '.tj360-description{order:2!important}'
@@ -1018,9 +1187,11 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         # Mobile
         '@media(max-width:768px){'
         '.tjobs-header-card{padding:.85rem 1rem}'
+        '.tjobs-apply-top{flex-direction:column;align-items:stretch}'
         '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
         '.tj360-apply-btn{display:block!important;text-align:center!important;padding:14px!important}'
-        '.tjobs-description{font-size:.93rem;line-height:1.75}}'
+        '.tjobs-description{font-size:.93rem;line-height:1.75}'
+        '.tjobs-share-row{gap:.4rem}}'
         '</style>'
     )
 
@@ -1039,6 +1210,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # Detect employment type → WP Job Manager taxonomy term ID
     job_type_id = _job_type_id(job)
 
+    # Expiry: 90 days from now
+    expiry_date = (datetime.utcnow() + timedelta(days=90)).strftime("%Y-%m-%d")
+
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
@@ -1051,7 +1225,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_company_name": company,
             "_job_location": location,
             "_application": apply_url,
-            "_job_expires": "",
+            "_job_salary": salary_str,
+            "_job_expires": expiry_date,
             "_filled": "0"
         }
     }

@@ -1,0 +1,722 @@
+/* =============================================================
+   TECHJOBS360 — CUSTOMER UX OVERHAUL  (v1.0)
+   Deploy via: WordPress → Appearance → Customize → Additional CSS
+   OR via the apply_css.py GitHub Action.
+
+   Sections:
+     1. Design Tokens
+     2. Astra Theme Specificity Overrides (Typography + Layout)
+     3. Single Job Page — Header & Meta
+     4. Single Job Page — Salary & Badges
+     5. Single Job Page — Description Body
+     6. Single Job Page — Apply CTA & Social Share
+     7. Homepage — Job Card Grid
+     8. Homepage — Search / Filter Bar
+     9. Pagination
+    10. Responsive / Mobile (max-width: 768px)
+    11. Accessibility — Focus & High Contrast
+   ============================================================= */
+
+
+/* ── 1. DESIGN TOKENS ─────────────────────────────────────── */
+:root {
+  --tj-blue:          #1a73e8;
+  --tj-blue-dark:     #1558b0;
+  --tj-green:         #166534;
+  --tj-green-light:   #dcfce7;
+  --tj-navy:          #0f172a;
+  --tj-text:          #111827;
+  --tj-text-body:     #374151;
+  --tj-text-muted:    #6b7280;
+  --tj-border:        #e2e8f0;
+  --tj-bg-light:      #f8faff;
+  --tj-bg-page:       #f1f5f9;
+  --tj-radius:        10px;
+  --tj-shadow:        0 1px 4px rgba(0,0,0,.07);
+  --tj-shadow-md:     0 4px 12px rgba(0,0,0,.1);
+}
+
+
+/* ── 2. ASTRA THEME SPECIFICITY OVERRIDES ─────────────────── */
+/*
+   Astra uses selectors like:
+     header.entry-header:not(.related-entry-header) .entry-title
+   These have specificity ~(0,1,3,0) which beats simple .entry-title.
+   We chain multiple selectors at the same depth to guarantee a win.
+*/
+
+/* Job title — desktop */
+body.single-job_listing .entry-title,
+body.single-job_listing article .entry-title,
+body.single .ast-article-single .entry-title,
+.ast-separate-container .entry-title,
+article.job_listing .entry-title,
+.single_job_listing .entry-title {
+  font-size: 1.9rem !important;   /* ≈ 30px */
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  color: var(--tj-navy) !important;
+  margin-bottom: 1rem !important;
+  letter-spacing: -.01em !important;
+}
+
+/* Suppress Astra's inflated h2 inside content */
+body.single-job_listing .ast-article-single h2:not(.tjobs-section-h),
+body.single-job_listing .entry-content h2:not(.tjobs-section-h) {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  margin: 1.75rem 0 .6rem !important;
+}
+
+/* Reduce excessive header min-height that wastes viewport space */
+body .ast-primary-header,
+body header#masthead,
+body .site-header {
+  min-height: 70px !important;
+}
+
+/* Container max-width: widen from Astra default on large screens */
+@media (min-width: 1200px) {
+  body .ast-container,
+  body .ast-flex,
+  body .site-content > .ast-container {
+    max-width: 1180px !important;
+  }
+}
+
+/* Main content column: give it breathing room from sidebar */
+@media (min-width: 921px) {
+  body #primary.content-area {
+    padding-right: 2rem !important;
+  }
+}
+
+
+/* ── 3. SINGLE JOB PAGE — HEADER & META ───────────────────── */
+
+/* Breadcrumb bar */
+.ast-breadcrumbs-wrapper,
+.breadcrumbs {
+  font-size: .82rem !important;
+  color: var(--tj-text-muted) !important;
+  margin-bottom: .75rem !important;
+  padding: .35rem 0 !important;
+}
+
+.ast-breadcrumbs-wrapper a,
+.breadcrumbs a {
+  color: var(--tj-blue) !important;
+  text-decoration: none !important;
+}
+
+/* Salary displayed by WP Job Manager in meta bar */
+.job-listing-meta .salary,
+.single_job_listing .salary,
+ul.job-listing-meta.meta li.salary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .3rem !important;
+  font-size: .9rem !important;
+  font-weight: 700 !important;
+  color: #92400e !important;
+  background: #fef3c7 !important;
+  padding: .2rem .75rem !important;
+  border-radius: 20px !important;
+}
+
+/* Meta bar: location + date + type */
+ul.job-listing-meta.meta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: .4rem 1.25rem !important;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 1.25rem !important;
+  font-size: .85rem !important;
+  color: var(--tj-text-muted) !important;
+}
+
+ul.job-listing-meta.meta li {
+  display: flex !important;
+  align-items: center !important;
+  gap: .3rem !important;
+}
+
+/* Job type pill */
+.job-type,
+.single_job_listing .job-type {
+  display: inline-block !important;
+  font-size: .75rem !important;
+  font-weight: 600 !important;
+  padding: .2rem .7rem !important;
+  border-radius: 20px !important;
+  background: var(--tj-green-light) !important;
+  color: var(--tj-green) !important;
+  margin-bottom: .75rem !important;
+}
+
+/* Company block */
+.single_job_listing .company,
+article.job_listing .company {
+  display: flex !important;
+  align-items: center !important;
+  gap: .875rem !important;
+  padding: .875rem 1.1rem !important;
+  background: var(--tj-bg-light) !important;
+  border-left: 4px solid var(--tj-blue) !important;
+  border-radius: 0 8px 8px 0 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+.single_job_listing .company_logo,
+article.job_listing .company_logo {
+  width: 52px !important;
+  height: 52px !important;
+  object-fit: contain !important;
+  border-radius: 8px !important;
+  flex-shrink: 0 !important;
+  border: 1px solid var(--tj-border) !important;
+}
+
+.single_job_listing .name strong,
+article.job_listing .name strong {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--tj-text) !important;
+}
+
+
+/* ── 4. SALARY BADGE (from scraper inline HTML) ───────────── */
+
+.tjobs-salary {
+  background: #fef3c7 !important;
+  color: #92400e !important;
+  font-weight: 700 !important;
+}
+
+.tjobs-fresh {
+  background: #f0fdf4 !important;
+  color: #166534 !important;
+}
+
+/* Ensure salary in WP Job Manager sidebar widget is visible */
+.widget_job_listing_salary .salary-amount,
+.salary .amount {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #92400e !important;
+}
+
+
+/* ── 5. DESCRIPTION BODY ──────────────────────────────────── */
+
+/* Override Astra's bold-everything tendency in post content */
+body.single-job_listing .entry-content p,
+body.single-job_listing .entry-content li,
+body.single-job_listing .entry-content span,
+.tjobs-description p,
+.tjobs-description li {
+  font-weight: 400 !important;
+  line-height: 1.8 !important;
+}
+
+body.single-job_listing .entry-content,
+.tjobs-description {
+  font-size: .97rem !important;
+  color: var(--tj-text-body) !important;
+  line-height: 1.85 !important;
+}
+
+/* Section headings inside job description */
+.tjobs-description h3.tjobs-section-h,
+body.single-job_listing .entry-content h3 {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: var(--tj-text) !important;
+  margin: 1.75rem 0 .5rem !important;
+  padding-bottom: .35rem !important;
+  border-bottom: 2px solid var(--tj-border) !important;
+}
+
+body.single-job_listing .entry-content ul,
+body.single-job_listing .entry-content ol,
+.tjobs-description ul,
+.tjobs-description ol {
+  padding-left: 1.5rem !important;
+  margin: .5rem 0 1rem !important;
+}
+
+
+/* ── 6. APPLY CTA & SOCIAL SHARE ──────────────────────────── */
+
+.tjobs-apply-cta {
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4) !important;
+  border: 1px solid #bfdbfe !important;
+  border-radius: 12px !important;
+  padding: 1.5rem 1.75rem !important;
+  margin: 2rem 0 1rem !important;
+}
+
+.tjobs-apply-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1rem !important;
+  flex-wrap: wrap !important;
+  margin-bottom: 1rem !important;
+}
+
+.tjobs-apply-heading {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  color: var(--tj-navy) !important;
+  margin: 0 0 .3rem !important;
+}
+
+.tjobs-apply-msg {
+  font-size: .88rem !important;
+  color: var(--tj-text-body) !important;
+  font-weight: 400 !important;
+  margin: 0 !important;
+}
+
+/* Primary apply button — high-specificity to beat Astra */
+body a.tjobs-apply-btn,
+body .tjobs-apply-btn,
+body .entry-content a.tjobs-apply-btn {
+  display: inline-block !important;
+  background: var(--tj-blue) !important;
+  color: #fff !important;
+  padding: 13px 28px !important;
+  border-radius: 6px !important;
+  text-decoration: none !important;
+  font-size: .97rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .02em !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, .3) !important;
+  border: none !important;
+}
+
+body a.tjobs-apply-btn:hover,
+body .entry-content a.tjobs-apply-btn:hover {
+  background: var(--tj-blue-dark) !important;
+  color: #fff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(26, 115, 232, .4) !important;
+}
+
+.tjobs-apply-note {
+  font-size: .75rem !important;
+  color: var(--tj-text-muted) !important;
+  margin: 1rem 0 0 !important;
+  font-weight: 400 !important;
+}
+
+/* Social share row */
+.tjobs-share-row {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: .5rem !important;
+  border-top: 1px solid #dbeafe !important;
+  padding-top: .85rem !important;
+  margin-top: .85rem !important;
+}
+
+.tjobs-share-label {
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+  color: var(--tj-text-muted) !important;
+  margin-right: .25rem !important;
+}
+
+body a.tjobs-share-btn,
+body .entry-content a.tjobs-share-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: .35rem !important;
+  padding: .35rem .85rem !important;
+  border-radius: 20px !important;
+  font-size: .78rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  border: none !important;
+}
+
+body a.tjobs-share-li { background: #0077b5 !important; color: #fff !important; }
+body a.tjobs-share-x  { background: #000 !important;    color: #fff !important; }
+body a.tjobs-share-wa { background: #25d366 !important; color: #fff !important; }
+
+body a.tjobs-share-li:hover,
+body a.tjobs-share-x:hover,
+body a.tjobs-share-wa:hover { opacity: .85 !important; color: #fff !important; }
+
+
+/* ── 7. HOMEPAGE — JOB CARD GRID ──────────────────────────── */
+
+/* Grid wrapper */
+#job-posting-section .job_listings .job_listings,
+.top-job-section .job_listings .job_listings,
+.wpjm-job-listings ul.job_listings {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: stretch !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 1.5rem !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-radius) !important;
+  overflow: hidden !important;
+  background: #fff !important;
+  box-shadow: var(--tj-shadow) !important;
+  list-style: none !important;
+}
+
+li.tj-job-card-wrapper {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-self: stretch !important;
+  border-bottom: 1px solid var(--tj-border) !important;
+  border-right: 1px solid var(--tj-border) !important;
+  background: #fff !important;
+  transition: background .12s ease !important;
+}
+
+li.tj-job-card-wrapper::marker,
+li.tj-job-card-wrapper::before { display: none !important; content: none !important; }
+
+li.tj-job-card-wrapper:hover { background: #f8fbff !important; }
+
+li.tj-job-card-wrapper:nth-child(even)    { border-right: none !important; }
+li.tj-job-card-wrapper:nth-last-child(1),
+li.tj-job-card-wrapper:nth-last-child(2)  { border-bottom: none !important; }
+
+li.tj-job-card-wrapper:last-child:nth-child(odd) {
+  grid-column: 1 / -1 !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+/* Card link */
+li.tj-job-card-wrapper a.tj-job-card {
+  display: flex !important;
+  align-items: center !important;
+  gap: .875rem !important;
+  padding: .875rem 1.25rem !important;
+  min-height: 76px !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  text-decoration: none !important;
+  color: inherit !important;
+}
+
+/* Content grows, clips long text */
+.tj-job-card__content {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Actions: never shrink, always visible */
+.tj-job-card__actions {
+  margin-left: .5rem !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-width: 64px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-end !important;
+  gap: .3rem !important;
+}
+
+/* Title — 2-line clamp */
+.tj-job-card__title {
+  font-size: .93rem !important;
+  font-weight: 600 !important;
+  color: var(--tj-text) !important;
+  margin: 0 0 .2rem !important;
+  line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+}
+
+/* Company + location */
+.tj-job-card__meta {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: .3rem .6rem !important;
+  font-size: .81rem !important;
+  color: var(--tj-text-muted) !important;
+  margin: 0 !important;
+}
+
+.tj-job-card__company { font-weight: 500 !important; color: #374151 !important; }
+
+/* Salary on card (when available) */
+.tj-job-card__salary {
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+  color: #92400e !important;
+  background: #fef3c7 !important;
+  padding: 1px 7px !important;
+  border-radius: 10px !important;
+  white-space: nowrap !important;
+}
+
+/* Type badge */
+.tj-badge {
+  display: inline-block !important;
+  font-size: .7rem !important;
+  font-weight: 600 !important;
+  padding: .13rem .5rem !important;
+  border-radius: 20px !important;
+  white-space: nowrap !important;
+}
+
+.tj-badge--remote { background: var(--tj-green-light) !important; color: var(--tj-green) !important; }
+.tj-badge--type   { background: #dbeafe !important; color: #1d4ed8 !important; }
+
+/* Time + Apply link */
+.tj-job-card__time {
+  font-size: .73rem !important;
+  color: #9ca3af !important;
+  white-space: nowrap !important;
+}
+
+body a.tj-job-card__apply-btn,
+.tj-job-card__apply-btn {
+  font-size: .77rem !important;
+  font-weight: 600 !important;
+  color: var(--tj-blue) !important;
+  white-space: nowrap !important;
+  opacity: 1 !important;
+  transform: none !important;
+  text-decoration: none !important;
+}
+
+/* Logo placeholder */
+.tj-job-card__logo-placeholder {
+  width: 44px !important;
+  min-width: 44px !important;
+  height: 44px !important;
+  border-radius: 9px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: .78rem !important;
+  font-weight: 700 !important;
+}
+
+
+/* ── 8. HOMEPAGE — SEARCH / FILTER BAR ────────────────────── */
+
+/* Search form container */
+.job-filters,
+.jobscout_job_filters,
+.search_jobs_form {
+  background: #fff !important;
+  border: 1px solid var(--tj-border) !important;
+  border-radius: var(--tj-radius) !important;
+  padding: 1rem 1.25rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: var(--tj-shadow) !important;
+}
+
+/* Filter inputs */
+.job-filters input[type="text"],
+.job-filters input[type="search"],
+.job-filters select,
+.jobscout_job_filters input,
+.jobscout_job_filters select {
+  border: 1px solid var(--tj-border) !important;
+  border-radius: 6px !important;
+  padding: .55rem .8rem !important;
+  font-size: .9rem !important;
+  color: var(--tj-text) !important;
+  background: #fff !important;
+  height: 42px !important;
+}
+
+.job-filters input:focus,
+.job-filters select:focus,
+.jobscout_job_filters input:focus,
+.jobscout_job_filters select:focus {
+  border-color: var(--tj-blue) !important;
+  outline: 2px solid rgba(26, 115, 232, .2) !important;
+}
+
+/* Search button */
+.job-filters input[type="submit"],
+.jobscout_job_filters input[type="submit"],
+.job-filters button[type="submit"] {
+  background: var(--tj-blue) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: .55rem 1.25rem !important;
+  font-size: .9rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  height: 42px !important;
+}
+
+.job-filters input[type="submit"]:hover,
+.jobscout_job_filters input[type="submit"]:hover {
+  background: var(--tj-blue-dark) !important;
+}
+
+/* Job count display */
+.showing-jobs,
+.job-listing-count {
+  font-size: .85rem !important;
+  color: var(--tj-text-muted) !important;
+  margin-bottom: .75rem !important;
+}
+
+
+/* ── 9. PAGINATION ────────────────────────────────────────── */
+
+.load_more_jobs,
+.wpjm-load-more-link {
+  display: inline-block !important;
+  background: #fff !important;
+  color: var(--tj-blue) !important;
+  border: 1px solid var(--tj-blue) !important;
+  padding: .65rem 2rem !important;
+  border-radius: 6px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  margin: 1rem auto !important;
+  transition: background .15s !important;
+}
+
+.load_more_jobs:hover,
+.wpjm-load-more-link:hover {
+  background: var(--tj-blue) !important;
+  color: #fff !important;
+}
+
+
+/* ── 10. RESPONSIVE / MOBILE ──────────────────────────────── */
+
+@media (max-width: 768px) {
+
+  /* Smaller job title on mobile — prevent giant blocks */
+  body.single-job_listing .entry-title,
+  body.single .ast-article-single .entry-title,
+  article.job_listing .entry-title {
+    font-size: 1.4rem !important;
+  }
+
+  /* Adequate padding so text doesn't touch screen edges */
+  body.single-job_listing .site-content,
+  body.single-job_listing #primary,
+  body.single-job_listing main.site-main {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* Job card grid: 1 column on mobile */
+  #job-posting-section .job_listings .job_listings,
+  .top-job-section .job_listings .job_listings,
+  .wpjm-job-listings ul.job_listings {
+    grid-template-columns: 1fr !important;
+  }
+
+  li.tj-job-card-wrapper {
+    border-right: none !important;
+  }
+
+  li.tj-job-card-wrapper:nth-last-child(2) {
+    border-bottom: 1px solid var(--tj-border) !important;
+  }
+
+  li.tj-job-card-wrapper:last-child:nth-child(odd) {
+    grid-column: unset !important;
+  }
+
+  /* Card: wrap actions to second row */
+  li.tj-job-card-wrapper a.tj-job-card {
+    flex-wrap: wrap !important;
+    align-items: flex-start !important;
+    padding: .75rem !important;
+    gap: .5rem !important;
+  }
+
+  .tj-job-card__content {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .tj-job-card__actions {
+    order: 3 !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    flex-direction: row !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: .5rem !important;
+    margin-left: 0 !important;
+    min-width: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .tj-job-card__time,
+  .tj-job-card__apply-btn { font-size: .7rem !important; }
+
+  /* Apply CTA: stack vertically */
+  .tjobs-apply-top {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  body a.tjobs-apply-btn,
+  body .tjobs-apply-btn {
+    display: block !important;
+    text-align: center !important;
+    padding: 14px !important;
+    border-radius: 8px !important;
+  }
+
+  /* Share row on mobile */
+  .tjobs-share-row { gap: .4rem !important; }
+
+  /* Filter bar stacks vertically */
+  .jobscout_job_filters .search_jobs {
+    flex-direction: column !important;
+    border-radius: 8px !important;
+  }
+
+  /* Description */
+  .tjobs-description { font-size: .93rem !important; line-height: 1.75 !important; }
+
+  /* Company block stacks on narrow screens */
+  .single_job_listing .company,
+  article.job_listing .company { flex-wrap: wrap !important; }
+}
+
+
+/* ── 11. ACCESSIBILITY — FOCUS & HIGH CONTRAST ────────────── */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--tj-blue) !important;
+  outline-offset: 2px !important;
+}
+
+/* Skip to content */
+.ast-skip-link:focus {
+  top: 0 !important;
+  z-index: 9999 !important;
+}

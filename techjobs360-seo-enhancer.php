@@ -8,6 +8,23 @@
 
 if (!defined('ABSPATH')) exit;
 
+// ── Helper: parse "80K" or "80,000" to integer ──────────────────────────────
+
+function tj360_parse_salary_num(string $raw): ?int {
+    $clean = trim(preg_replace('/[^0-9.,KkMm]/', '', $raw));
+    if ($clean === '') return null;
+    $multiplier = 1;
+    if (preg_match('/[Kk]$/', $clean)) {
+        $multiplier = 1000;
+        $clean = rtrim($clean, 'Kk');
+    } elseif (preg_match('/[Mm]$/', $clean)) {
+        $multiplier = 1_000_000;
+        $clean = rtrim($clean, 'Mm');
+    }
+    $val = (float) str_replace(',', '', $clean);
+    return $val > 0 ? (int) round($val * $multiplier) : null;
+}
+
 // ── Noindex: expired jobs & search/taxonomy pages ───────────────────────────
 
 add_action('wp_head', 'tj360_noindex_thin_pages', 1);
@@ -134,26 +151,61 @@ function tj360_job_schema(): void {
     ];
 
     // Salary — add only when we have data (avoids rich-result warnings)
+    // Detect currency from salary string or location
+    $salary_currency = 'USD';
     if ($salary_meta) {
-        $schema['baseSalary'] = [
-            '@type'  => 'MonetaryAmount',
-            'currency' => 'USD',
-            'value'    => [
-                '@type'    => 'QuantitativeValue',
-                'value'    => $salary_meta,
-                'unitText' => 'YEAR',
-            ],
-        ];
-    } else {
-        // Try to extract salary range from description
-        if (preg_match('/\$(\d[\d,]+)\s*[-–]\s*\$(\d[\d,]+)/i', $description, $m)) {
+        if (strpos($salary_meta, '£') !== false)      $salary_currency = 'GBP';
+        elseif (strpos($salary_meta, '€') !== false)  $salary_currency = 'EUR';
+        elseif (strpos($salary_meta, 'A$') !== false) $salary_currency = 'AUD';
+        elseif (strpos($salary_meta, 'C$') !== false) $salary_currency = 'CAD';
+        elseif (strpos($salary_meta, '₹') !== false)  $salary_currency = 'INR';
+    }
+    if ($salary_meta) {
+        // Try to parse min/max range from stored salary (e.g. "$80K – $120K/yr")
+        $parsed_min = null;
+        $parsed_max = null;
+        if (preg_match('/(\d[\d.,KkMm]*)\s*[–\-]\s*(\d[\d.,KkMm]*)/i', $salary_meta, $sm)) {
+            $parsed_min = tj360_parse_salary_num($sm[1]);
+            $parsed_max = tj360_parse_salary_num($sm[2]);
+        }
+        if ($parsed_min && $parsed_max) {
             $schema['baseSalary'] = [
                 '@type'    => 'MonetaryAmount',
-                'currency' => 'USD',
+                'currency' => $salary_currency,
                 'value'    => [
                     '@type'    => 'QuantitativeValue',
-                    'minValue' => (int) str_replace(',', '', $m[1]),
-                    'maxValue' => (int) str_replace(',', '', $m[2]),
+                    'minValue' => $parsed_min,
+                    'maxValue' => $parsed_max,
+                    'unitText' => 'YEAR',
+                ],
+            ];
+        } else {
+            $schema['baseSalary'] = [
+                '@type'    => 'MonetaryAmount',
+                'currency' => $salary_currency,
+                'value'    => [
+                    '@type'    => 'QuantitativeValue',
+                    'value'    => $salary_meta,
+                    'unitText' => 'YEAR',
+                ],
+            ];
+        }
+    } else {
+        // Try to extract salary range from description ($ or £ patterns)
+        if (preg_match('/[\$£€](\d[\d,]+)[Kk]?\s*[-–]\s*[\$£€](\d[\d,]+)[Kk]?/i', $description, $m)) {
+            $mn = (int) str_replace(',', '', $m[1]);
+            $mx = (int) str_replace(',', '', $m[2]);
+            if (strpos($m[0], 'K') !== false || strpos($m[0], 'k') !== false) {
+                $mn *= 1000;
+                $mx *= 1000;
+            }
+            $schema['baseSalary'] = [
+                '@type'    => 'MonetaryAmount',
+                'currency' => $salary_currency,
+                'value'    => [
+                    '@type'    => 'QuantitativeValue',
+                    'minValue' => $mn,
+                    'maxValue' => $mx,
                     'unitText' => 'YEAR',
                 ],
             ];
