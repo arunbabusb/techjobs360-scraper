@@ -92,15 +92,24 @@ def build_plugin_zip(php_filename: str, php_content: str) -> bytes:
 def upload_and_activate(zip_bytes: bytes, zip_name: str, slug: str) -> bool:
     """Upload a plugin ZIP via WP REST API and activate it."""
     log.info("Uploading plugin: %s", zip_name)
+    # Do NOT pass 'slug' — WordPress would treat it as a wp.org repo lookup and fail
     r = requests.post(
         f"{WP_URL}/wp-json/wp/v2/plugins",
         auth=AUTH,
         files={"file": (zip_name, zip_bytes, "application/zip")},
-        data={"slug": slug, "status": "active"},
+        data={"status": "active"},
         timeout=60,
     )
     if r.status_code in (200, 201):
-        log.info("Plugin installed and activated: %s", slug)
+        plugin_path = r.json().get("plugin", slug)
+        log.info("Plugin installed: %s", plugin_path)
+        # Activate if not already active
+        if r.json().get("status") != "active":
+            ar = requests.post(
+                f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_path}",
+                auth=AUTH, json={"status": "active"}, headers=HEADERS, timeout=15,
+            )
+            log.info("Activation: %s", ar.status_code)
         return True
     log.error("Plugin upload failed (%s): %s", r.status_code, r.text[:400])
     return False
