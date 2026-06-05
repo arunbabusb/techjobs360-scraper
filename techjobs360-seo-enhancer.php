@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
  * Description: Fixes all Google Search Console issues: noindex expired/search pages, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: TechJobs360
  */
 

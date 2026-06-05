@@ -1,0 +1,34 @@
+name: Deploy Plugins & CSS to WordPress
+
+on:
+  workflow_dispatch:   # trigger manually from GitHub Actions tab
+  push:
+    branches: [main]
+    paths:
+      - "techjobs360-customer-features.php"
+      - "techjobs360-seo-enhancer.php"
+      - "techjobs360-customer-ux.css"
+      - "deploy_plugins.py"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Deploy plugins & CSS to WordPress
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python deploy_plugins.py
