@@ -1,0 +1,429 @@
+#!/usr/bin/env python3
+"""
+TechJobs360 Job Quality Filter
+Filters out low-quality jobs before posting to WordPress
+
+Features:
+- Title/description validation
+- Spam keyword detection
+- Company name validation
+- URL validation
+- Duplicate detection
+- Quality scoring
+
+Updated: 2025-12-16
+"""
+
+import re
+import logging
+from typing import Dict, List, Tuple
+from urllib.parse import urlparse
+
+logger = logging.getLogger("techjobs360.quality_filter")
+
+# Quality criteria
+MIN_TITLE_LENGTH = 10
+MAX_TITLE_LENGTH = 100
+MIN_DESCRIPTION_LENGTH = 100
+MIN_COMPANY_LENGTH = 2
+
+# Spam keywords (case-insensitive)
+SPAM_KEYWORDS = [
+    'make money online', 'work from home scheme', 'get rich quick',
+    'crypto mining', 'mlm', 'multi level marketing', 'pyramid scheme',
+    'click here', 'buy now', 'limited time offer', '$$$', 'easy money',
+    'no experience needed', 'earn from home', 'passive income scam',
+    'investment opportunity', 'be your own boss scam', 'work in pajamas',
+    'earn while you sleep', 'financial freedom', 'quit your job',
+    'become a millionaire', 'secret system', 'automated income'
+]
+
+# Low-quality title patterns
+LOW_QUALITY_TITLE_PATTERNS = [
+    r'^job$',  # Just "job"
+    r'^position$',  # Just "position"
+    r'^opening$',  # Just "opening"
+    r'^opportunity$',  # Just "opportunity"
+    r'^hiring now$',  # Just "hiring now"
+    r'^\w{1,3}$',  # Very short titles (1-3 chars)
+    r'^[^a-zA-Z]+$',  # No letters (just numbers/symbols)
+]
+
+# Conversational/forum-post title patterns (catches HackerNews comments scraped as jobs)
+CONVERSATIONAL_TITLE_PATTERNS = [
+    r'^hi[\s,\.!]',          # "Hi, that's interesting..."
+    r'^hey[\s,\.!]',         # "Hey, do you..."
+    r'^hello[\s,\.!]',       # "Hello, ..."
+    r'^do you\s',             # "Do you have an email..."
+    r'^how do (i|we|you)\s', # "How do I contact you..."
+    r'^can (i|we|you)\s',    # "Can I apply..."
+    r'^is (there|this|it)\s',# "Is there a way..."
+    r'^are (you|there|we)\s',# "Are you hiring..."
+    r'^what is\s',            # "What is the salary..."
+    r'^i am\s',               # "I am interested..."
+    r'^i\'m\s',               # "I'm interested..."
+    r'^we are\s',             # "We are looking..."  (company "We Are" not real)
+    r'^just\s',               # "Just wondering..."
+    r'^thanks[\s,\.!]',      # "Thanks for the reply..."
+    r'^thank you',            # "Thank you for..."
+]
+
+# URL domains that indicate forum/discussion links rather than real job apply pages
+FORUM_URL_DOMAINS = [
+    r'news\.ycombinator\.com',  # HackerNews comments
+    r'reddit\.com/r/',          # Reddit threads
+    r'twitter\.com',
+    r'x\.com',
+    r'facebook\.com',
+    r'instagram\.com',
+]
+
+# Invalid company names (exact full-string match after lowercasing)
+INVALID_COMPANIES = [
+    'n/a', 'none', 'unknown', 'confidential', '', 'na', 'not available',
+    'company', 'test', 'example', 'tbd', 'to be determined',
+    'hiring company', 'recruitment', 'recruiter', 'agency', 'various',
+    'undisclosed', 'not disclosed', 'company confidential', 'employer',
+    'anonymous', 'private company', 'private employer', 'client company',
+    'our client', 'leading company', 'top company'
+]
+
+# Words that on their own (as the entire company name) indicate invalid listings
+INVALID_COMPANY_SOLE_WORDS = {
+    'confidential', 'unknown', 'anonymous', 'undisclosed',
+    'recruiter', 'agency', 'employer', 'company', 'client'
+}
+
+# Suspicious URL patterns
+SUSPICIOUS_URL_PATTERNS = [
+    r'bit\.ly',  # URL shorteners
+    r'tinyurl',
+    r'goo\.gl',
+    r't\.co',
+    r'adf\.ly',  # Ad fly (often used for scams)
+]
+
+# Non-English title signals (compiled once at module load)
+NON_ENGLISH_SIGNALS = [re.compile(p) for p in [
+    r'\b(und|oder|f[uü]r|mit|von|bei|als|auf|in der|in die|zur|zum|wir suchen|gesucht)\b',  # German
+    r'\b(pour|avec|dans|nous recherchons|poste de|offre d)\b',   # French
+    r'\b(para|con|por|empresa|trabajar|buscamos)\b',             # Spanish job ads
+]]
+
+
+def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
+    """
+    Check if job meets quality standards
+
+    Args:
+        job: Job dictionary with title, company, description, url, etc.
+
+    Returns:
+        (is_quality, reason, score)
+        - is_quality: bool - True if job passes quality checks
+        - reason: str - Reason for rejection or "OK"
+        - score: int - Quality score 0-100
+    """
+    score = 100  # Start with perfect score, deduct for issues
+
+    # Extract fields
+    title = (job.get('title') or '').strip()
+    company = (job.get('company') or '').strip()
+    description = (job.get('description') or '').strip()
+    url = (job.get('url') or '').strip()
+    location = (job.get('location') or '').strip()
+
+    # Check 1: Required fields
+    if not title:
+        return False, "Missing title", 0
+    if not company:
+        return False, "Missing company", 0
+    if not description:
+        return False, "Missing description", 0
+    if not url:
+        return False, "Missing URL", 0
+
+    # Check 2: Title length
+    if len(title) < MIN_TITLE_LENGTH:
+        return False, f"Title too short: {len(title)} chars", 0
+
+    if len(title) > MAX_TITLE_LENGTH:
+        return False, f"Title too long: {len(title)} chars (max {MAX_TITLE_LENGTH})", 0
+
+    # Check 2b: Non-English title (reject German, French, etc.)
+    # Heuristic: if >40% of title chars are non-ASCII letters, likely non-English
+    letters = [c for c in title if c.isalpha()]
+    if letters:
+        non_ascii = sum(1 for c in letters if ord(c) > 127)
+        if non_ascii / len(letters) > 0.3:
+            return False, f"Non-English title (likely foreign-language listing): {title[:60]}", 0
+    # Also catch common German/French/Spanish words that signal non-English listings
+    title_lower_check = title.lower()
+    for sig in NON_ENGLISH_SIGNALS:
+        if sig.search(title_lower_check):
+            return False, f"Non-English title detected: {title[:60]}", 0
+
+    # Check 3: Title quality
+    title_lower = title.lower()
+    for pattern in LOW_QUALITY_TITLE_PATTERNS:
+        if re.match(pattern, title_lower):
+            return False, f"Low quality title pattern: {title}", 0
+
+    # Check 3b: Conversational/forum-comment titles (HackerNews replies scraped as jobs)
+    for pattern in CONVERSATIONAL_TITLE_PATTERNS:
+        if re.match(pattern, title_lower):
+            return False, f"Conversational title (forum post, not a job): {title[:60]}", 0
+
+    # Check 3c: Title with embedded question mark mid-sentence (forum reply indicator)
+    if '?' in title and len(title) > 40:
+        return False, f"Question-style title (likely forum comment): {title[:60]}", 0
+
+    # Check 4: Description length
+    if len(description) < MIN_DESCRIPTION_LENGTH:
+        return False, f"Description too short: {len(description)} chars", 0
+
+    # Give bonus for detailed descriptions
+    if len(description) > 500:
+        score += 5
+    if len(description) > 1000:
+        score += 5
+
+    # Check 5: Spam keywords
+    text_lower = f"{title} {description} {company}".lower()
+    for keyword in SPAM_KEYWORDS:
+        if keyword in text_lower:
+            return False, f"Spam keyword detected: {keyword}", 0
+
+    # Check 6: Company name validation
+    company_lower = company.lower().strip()
+    if company_lower in INVALID_COMPANIES:
+        return False, f"Invalid company name: {company}", 0
+
+    # Catch cases like "Confidential Employer", "Anonymous Recruiter" where a single
+    # invalid word IS the entire meaningful content of the company field
+    company_words = set(re.split(r'[\s,./()&]+', company_lower)) - {'', 'the', 'a', 'an', 'and'}
+    if company_words and company_words.issubset(INVALID_COMPANY_SOLE_WORDS):
+        return False, f"Invalid company name: {company}", 0
+
+    if len(company) < MIN_COMPANY_LENGTH:
+        return False, f"Company name too short: {company}", 0
+
+    # Check for suspicious company patterns
+    if re.match(r'^[^a-zA-Z]+$', company):  # No letters in company name
+        return False, f"Company name has no letters: {company}", 0
+
+    # Check 7: URL validation
+    if not url.startswith('http://') and not url.startswith('https://'):
+        return False, f"Invalid URL protocol: {url}", 0
+
+    # Check for suspicious URLs
+    for pattern in SUSPICIOUS_URL_PATTERNS:
+        if re.search(pattern, url, re.IGNORECASE):
+            score -= 20
+            logger.warning(f"Suspicious URL pattern: {url}")
+
+    # Check for forum/discussion apply URLs (HackerNews comments, Reddit threads etc.)
+    for pattern in FORUM_URL_DOMAINS:
+        if re.search(pattern, url, re.IGNORECASE):
+            return False, f"Apply URL is a forum/discussion link, not a job page: {url[:80]}", 0
+
+    # Check URL is parseable
+    try:
+        parsed = urlparse(url)
+        if not parsed.netloc:
+            return False, f"Invalid URL: {url}", 0
+    except Exception as e:
+        return False, f"URL parse error: {e}", 0
+
+    # Check 8: Title quality indicators (positive signals)
+    # Look for professional job titles
+    professional_indicators = [
+        'engineer', 'developer', 'architect', 'manager', 'analyst',
+        'designer', 'scientist', 'specialist', 'consultant', 'director',
+        'lead', 'senior', 'junior', 'principal', 'staff'
+    ]
+
+    has_professional_title = any(indicator in title_lower for indicator in professional_indicators)
+    if has_professional_title:
+        score += 10
+
+    # Check 9: Description quality indicators
+    # Look for standard job description elements
+    quality_indicators = [
+        'responsibilities', 'requirements', 'qualifications', 'experience',
+        'skills', 'benefits', 'salary', 'compensation', 'remote', 'location'
+    ]
+
+    quality_count = sum(1 for indicator in quality_indicators if indicator in description.lower())
+    score += min(quality_count * 2, 10)  # Max 10 bonus points
+
+    # Check 10: Location quality
+    if location and len(location) > 2:
+        score += 5
+
+    # Check 11: Tech stack mentions (positive for tech jobs)
+    tech_keywords = [
+        'python', 'javascript', 'java', 'react', 'node', 'aws', 'docker',
+        'kubernetes', 'sql', 'mongodb', 'typescript', 'golang', 'rust'
+    ]
+
+    tech_count = sum(1 for tech in tech_keywords if tech in text_lower)
+    score += min(tech_count * 3, 15)  # Max 15 bonus points for tech mentions
+
+    # Check 12: Salary transparency (positive SEO signal, better UX)
+    salary_signals = ['salary', 'compensation', '£', '$', '€', 'per year', 'per annum',
+                      '/year', 'k per', 'annual', 'remuneration', 'package']
+    if any(sig in description.lower() for sig in salary_signals):
+        score += 8
+
+    # Check 13: Red flags in description
+    red_flags = [
+        'no salary', 'commission only', 'pay to apply', 'fee required',
+        'investment required', 'deposit required', 'certification fee'
+    ]
+
+    for flag in red_flags:
+        if flag in description.lower():
+            score -= 30
+            logger.warning(f"Red flag in job: {flag}")
+
+    # Check 14: Excessive repetition (spam indicator)
+    words = title.split() + description.split()
+    if words:
+        word_freq = {}
+        for word in words:
+            word_lower = word.lower()
+            if len(word_lower) > 3:  # Only count words > 3 chars
+                word_freq[word_lower] = word_freq.get(word_lower, 0) + 1
+
+        # Check if any word repeats too much (excluding common words)
+        common_words = {'that', 'this', 'with', 'from', 'have', 'will', 'your', 'they'}
+        for word, freq in word_freq.items():
+            if word not in common_words and freq > len(words) * 0.1:  # More than 10% repetition
+                score -= 20
+                logger.warning(f"Excessive word repetition: '{word}' appears {freq} times")
+
+    # Final score check
+    score = max(0, min(100, score))  # Clamp between 0-100
+
+    # Minimum score threshold
+    MIN_SCORE = 65
+    if score < MIN_SCORE:
+        return False, f"Quality score too low: {score}/{MIN_SCORE}", score
+
+    return True, "OK", score
+
+
+def filter_jobs(jobs: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
+    """
+    Filter job list for high quality
+
+    Args:
+        jobs: List of job dictionaries
+
+    Returns:
+        (quality_jobs, rejected_jobs)
+        - quality_jobs: List of jobs that passed quality checks
+        - rejected_jobs: List of dicts with {'job': job, 'reason': reason, 'score': score}
+    """
+    quality = []
+    rejected = []
+
+    for job in jobs:
+        is_quality, reason, score = is_high_quality_job(job)
+
+        if is_quality:
+            # Add quality score to job metadata
+            job['_quality_score'] = score
+            quality.append(job)
+            logger.debug(f"Accepted job (score {score}): {job.get('title', 'N/A')}")
+        else:
+            rejected.append({
+                'job': job,
+                'reason': reason,
+                'score': score
+            })
+            logger.info(f"Rejected job: {job.get('title', 'N/A')} - {reason}")
+
+    logger.info(f"Quality filter: {len(quality)} accepted, {len(rejected)} rejected")
+
+    return quality, rejected
+
+
+def get_quality_stats(jobs: List[Dict]) -> Dict:
+    """
+    Get statistics about job quality
+
+    Args:
+        jobs: List of jobs with _quality_score
+
+    Returns:
+        Dict with quality statistics
+    """
+    if not jobs:
+        return {
+            'count': 0,
+            'avg_score': 0,
+            'min_score': 0,
+            'max_score': 0
+        }
+
+    scores = [job.get('_quality_score', 0) for job in jobs]
+
+    return {
+        'count': len(jobs),
+        'avg_score': sum(scores) / len(scores),
+        'min_score': min(scores),
+        'max_score': max(scores),
+        'score_distribution': {
+            'excellent (90-100)': sum(1 for s in scores if s >= 90),
+            'good (75-89)': sum(1 for s in scores if 75 <= s < 90),
+            'fair (60-74)': sum(1 for s in scores if 60 <= s < 75),
+            'poor (50-59)': sum(1 for s in scores if 50 <= s < 60),
+        }
+    }
+
+
+if __name__ == '__main__':
+    # Test the filter
+    logging.basicConfig(level=logging.DEBUG)
+
+    test_jobs = [
+        {
+            'title': 'Senior Python Developer',
+            'company': 'TechCorp Inc',
+            'description': 'We are looking for an experienced Python developer with 5+ years of experience. Responsibilities include building scalable web applications, working with AWS, Docker, and PostgreSQL. Requirements: Strong Python skills, experience with Django or Flask, knowledge of microservices architecture. Benefits: Competitive salary, remote work, health insurance.',
+            'url': 'https://example.com/job/123',
+            'location': 'Remote'
+        },
+        {
+            'title': 'Job',  # Too generic
+            'company': 'Company',
+            'description': 'Work from home and make money online! Easy money! Click here!',  # Spam
+            'url': 'https://example.com/job/456',
+            'location': 'Anywhere'
+        },
+        {
+            'title': 'Frontend Developer',
+            'company': 'n/a',  # Invalid company
+            'description': 'Build React applications',  # Too short
+            'url': 'https://example.com/job/789',
+            'location': 'New York'
+        }
+    ]
+
+    quality, rejected = filter_jobs(test_jobs)
+
+    print(f"\nQuality jobs: {len(quality)}")
+    for job in quality:
+        print(f"  - {job['title']} at {job['company']} (score: {job['_quality_score']})")
+
+    print(f"\nRejected jobs: {len(rejected)}")
+    for item in rejected:
+        job = item['job']
+        print(f"  - {job['title']} - {item['reason']} (score: {item['score']})")
+
+    print(f"\nQuality stats:")
+    stats = get_quality_stats(quality)
+    for key, value in stats.items():
+        print(f"  {key}: {value}")

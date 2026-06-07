@@ -1,0 +1,174 @@
+name: TechJobs360 FREE Scraper
+
+permissions:
+  contents: write
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC
+
+concurrency:
+  group: techjobs360-scrape
+  cancel-in-progress: true
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run FREE job scraper
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
+          ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
+          ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY }}
+          REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          AUTO_ROTATE: "false"  # FORCE all continents, no rotation
+          # PROCESS_CONTINENT not set - process ALL continents
+        run: python job_scraper.py
+
+      - name: Submit sitemap via IndexNow (Bing/Yandex)
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: |
+          # Google's /ping endpoint was deprecated Jan 2024 — use Indexing API step below instead.
+          # Bing /ping is also gone (410). Use IndexNow for Bing/Yandex.
+          SITE="${WP_URL:-https://www.techjobs360.com}"
+          SITEMAP="${SITE}/sitemap_index.xml"
+
+          if [ -n "${BING_API_KEY:-}" ]; then
+            echo "Submitting sitemap to Bing via Webmaster API..."
+            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
+              -X POST "https://ssl.bing.com/webmaster/api.svc/json/SubmitSitemap?apikey=${BING_API_KEY}" \
+              -H "Content-Type: application/json; charset=utf-8" \
+              -d "{\"siteUrl\":\"${SITE}\",\"sitemap\":\"${SITEMAP}\"}")
+            echo "Bing sitemap submit: $STATUS"
+          else
+            echo "BING_API_KEY not set — skipping Bing sitemap submission"
+          fi
+          echo "Google: handled by Indexing API step below (deprecated /ping removed)"
+
+      - name: Submit new job URLs to Google Indexing API
+        env:
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ -z "${GOOGLE_CREDENTIALS_JSON:-}" ]; then
+            echo "GOOGLE_CREDENTIALS_JSON not set — skipping Indexing API submission"
+            exit 0
+          fi
+
+          pip install google-auth requests --quiet
+
+          python3 - << 'PYEOF'
+          import os, json, requests, time
+          from google.oauth2 import service_account
+          from google.auth.transport.requests import Request
+
+          WP_URL  = os.environ.get("WP_URL", "").rstrip("/")
+          WP_USER = os.environ.get("WP_USERNAME", "")
+          WP_PASS = os.environ.get("WP_APP_PASSWORD", "")
+
+          if not (WP_URL and WP_USER and WP_PASS):
+              print("WordPress credentials missing — skipping URL submission")
+              exit(0)
+
+          creds_json = os.environ["GOOGLE_CREDENTIALS_JSON"]
+          creds_dict = json.loads(creds_json)
+
+          creds = service_account.Credentials.from_service_account_info(
+              creds_dict,
+              scopes=["https://www.googleapis.com/auth/indexing"]
+          )
+          creds.refresh(Request())
+
+          # Fetch jobs published in the last 2 hours
+          from datetime import datetime, timezone, timedelta
+          since = (datetime.now(timezone.utc) - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%S")
+
+          page, submitted = 1, 0
+          while True:
+              r = requests.get(
+                  f"{WP_URL}/wp-json/wp/v2/job_listing",
+                  auth=(WP_USER, WP_PASS),
+                  params={"per_page": 50, "page": page, "status": "publish",
+                          "after": since, "orderby": "date", "order": "desc"},
+                  timeout=30
+              )
+              if r.status_code != 200:
+                  print(f"WP API error {r.status_code} — stopping")
+                  break
+              jobs = r.json()
+              if not jobs:
+                  break
+              for job in jobs:
+                  url = job.get("link") or job.get("guid", {}).get("rendered", "")
+                  if not url:
+                      continue
+                  resp = requests.post(
+                      "https://indexing.googleapis.com/v3/urlNotifications:publish",
+                      headers={"Authorization": f"Bearer {creds.token}",
+                               "Content-Type": "application/json"},
+                      json={"url": url, "type": "URL_UPDATED"},
+                      timeout=20
+                  )
+                  print(f"  {'OK' if resp.status_code == 200 else 'ERR'} {resp.status_code} — {url}")
+                  submitted += 1
+                  time.sleep(0.3)
+              if int(r.headers.get("X-WP-TotalPages", 1)) <= page:
+                  break
+              page += 1
+
+          print(f"Submitted {submitted} URLs to Google Indexing API")
+          PYEOF
+
+      - name: Commit and push dedup file if changed
+        run: |
+          set -euo pipefail
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "actions@github.com"
+
+          git add posted_jobs.json || true
+
+          if git diff --cached --quiet; then
+            echo "No new jobs to commit."
+            exit 0
+          fi
+
+          git commit -m "📊 Update job dedup list"
+
+          # fetch & rebase to avoid non-fast-forward pushes
+          git fetch origin main
+          if git rev-parse --verify origin/main >/dev/null 2>&1; then
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              git pull origin main
+            fi
+          fi
+
+          git push origin HEAD:main

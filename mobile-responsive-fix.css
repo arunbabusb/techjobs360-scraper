@@ -1,0 +1,539 @@
+/**
+ * TechJobs360 - Mobile Responsive Design Fix
+ * Fixes job listing display issues on mobile devices
+ * Updated: 2025-12-16
+ *
+ * CRITICAL: Fixes broken mobile layout where job titles appear as huge blocks
+ */
+
+/* ============================================================================
+   MOBILE JOB LISTING FIXES
+   ============================================================================ */
+
+/* Fix job title display on mobile */
+@media screen and (max-width: 768px) {
+
+    /* Job title container */
+    .entry-title,
+    .job-title,
+    .job_listing-title,
+    h1.entry-title,
+    .single-job_listing .entry-title {
+        font-size: 20px !important;
+        line-height: 1.4 !important;
+        margin: 15px 0 !important;
+        padding: 0 15px !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+    }
+
+    /* Job content area */
+    .entry-content,
+    .job-content,
+    .job_listing-content,
+    article.job_listing .entry-content {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        padding: 15px !important;
+        max-width: 100% !important;
+    }
+
+    /* Fix huge text blocks */
+    .entry-content h1,
+    .entry-content h2,
+    .job-content h1,
+    .job-content h2 {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        margin: 20px 0 10px 0 !important;
+        padding: 0 !important;
+        word-break: break-word !important;
+    }
+
+    /* Fix location text */
+    .job-location,
+    .location,
+    .job_listing-location,
+    .entry-content .location {
+        font-size: 14px !important;
+        color: #666 !important;
+        margin: 5px 0 !important;
+        padding: 0 15px !important;
+    }
+
+    /* Fix company name */
+    .company,
+    .job-company,
+    .job_listing-company,
+    .entry-content .company {
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        margin: 5px 0 !important;
+        padding: 0 15px !important;
+    }
+
+    /* Fix meta information (date, category, etc.) */
+    .entry-meta,
+    .job-meta,
+    .job_listing-meta,
+    .ast-blog-meta-container {
+        font-size: 14px !important;
+        padding: 10px 15px !important;
+        margin: 10px 0 !important;
+    }
+
+    /* Fix breadcrumb navigation */
+    .breadcrumb,
+    .breadcrumbs,
+    nav.breadcrumb {
+        font-size: 12px !important;
+        padding: 10px 15px !important;
+        margin-bottom: 10px !important;
+        overflow-x: auto !important;
+        white-space: nowrap !important;
+    }
+
+    /* Fix main content width */
+    .site-content,
+    #primary,
+    main,
+    .ast-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Fix article/post container */
+    article,
+    .job_listing,
+    .post,
+    .hentry {
+        padding: 15px !important;
+        margin: 0 0 20px 0 !important;
+    }
+
+    /* Prevent text from becoming giant blocks */
+    * {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Fix any oversized headings */
+    h1, h2, h3, h4, h5, h6 {
+        font-size: inherit !important;
+        line-height: inherit !important;
+    }
+
+    h1 { font-size: 24px !important; }
+    h2 { font-size: 22px !important; }
+    h3 { font-size: 20px !important; }
+    h4 { font-size: 18px !important; }
+    h5 { font-size: 16px !important; }
+    h6 { font-size: 14px !important; }
+
+    /* Fix text inside content area */
+    p, span, div {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        word-wrap: break-word !important;
+    }
+
+    /* Fix links */
+    a {
+        word-break: break-word !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE HEADER/NAVIGATION FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Fix header size */
+    .site-header,
+    .ast-header,
+    header {
+        min-height: auto !important;
+        padding: 10px 15px !important;
+    }
+
+    /* Fix site title */
+    .site-title,
+    .site-logo {
+        font-size: 20px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Fix menu */
+    .menu,
+    .nav-menu,
+    .main-navigation {
+        font-size: 16px !important;
+    }
+
+    /* Fix menu button */
+    .menu-toggle,
+    .mobile-menu-toggle {
+        padding: 10px !important;
+        font-size: 18px !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE JOB LISTING GRID/LIST FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Job listings list */
+    .job_listings,
+    .job-listings,
+    ul.job_listings {
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Individual job listing card */
+    .job_listing,
+    .job-listing,
+    li.job_listing {
+        padding: 15px !important;
+        margin: 0 0 15px 0 !important;
+        border-radius: 8px !important;
+        background: #fff !important;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+    }
+
+    /* Job listing title in list view */
+    .job_listing .job_listing-title,
+    .job-listing .job-title {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+        margin: 0 0 8px 0 !important;
+        font-weight: 600 !important;
+    }
+
+    /* Job listing meta in list view */
+    .job_listing .meta,
+    .job-listing .meta {
+        font-size: 14px !important;
+        color: #666 !important;
+    }
+
+    /* Job listing description preview */
+    .job_listing .description,
+    .job-listing .description {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+        margin-top: 8px !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE TYPOGRAPHY FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Base body text */
+    body {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Prevent font size inflation */
+    html {
+        -webkit-text-size-adjust: 100% !important;
+        -ms-text-size-adjust: 100% !important;
+        text-size-adjust: 100% !important;
+    }
+
+    /* Fix any theme-specific large text */
+    .ast-single-post .entry-title,
+    .single .entry-title {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+        padding: 0 15px !important;
+        margin: 15px 0 !important;
+    }
+
+    /* Fix breadcrumb being too large */
+    .ast-single-post .entry-header {
+        padding: 15px !important;
+        margin: 0 !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE BUTTON FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Apply buttons */
+    .application,
+    .application_button,
+    .job-apply-button,
+    .apply-button,
+    a.button,
+    .btn {
+        display: block !important;
+        width: 100% !important;
+        padding: 15px !important;
+        margin: 20px 0 !important;
+        font-size: 16px !important;
+        text-align: center !important;
+        border-radius: 8px !important;
+    }
+
+    /* Button container */
+    .application_details,
+    .job-application {
+        padding: 0 15px !important;
+        margin: 20px 0 !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE SIDEBAR FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Hide or stack sidebar */
+    #secondary,
+    .sidebar,
+    .widget-area {
+        width: 100% !important;
+        padding: 15px !important;
+        margin: 20px 0 !important;
+    }
+
+    /* Widget styling */
+    .widget {
+        padding: 15px !important;
+        margin: 0 0 20px 0 !important;
+        background: #f9f9f9 !important;
+        border-radius: 8px !important;
+    }
+
+    /* Widget titles */
+    .widget-title,
+    .widget h2,
+    .widget h3 {
+        font-size: 18px !important;
+        margin: 0 0 15px 0 !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE IMAGE FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Responsive images */
+    img {
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    /* Company logos */
+    .company_logo,
+    .job-logo,
+    img.company-logo {
+        max-width: 100px !important;
+        height: auto !important;
+        margin: 0 auto 15px !important;
+        display: block !important;
+    }
+
+    /* Featured images */
+    .featured-image,
+    .post-thumbnail {
+        margin: 0 0 15px 0 !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE SPACING FIXES
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Remove excessive padding/margin */
+    .ast-separate-container .ast-article-single,
+    .ast-separate-container .ast-article-post {
+        padding: 15px !important;
+    }
+
+    /* Fix container spacing */
+    .container,
+    .ast-container {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* Fix section spacing */
+    section {
+        padding: 15px !important;
+        margin: 0 0 20px 0 !important;
+    }
+}
+
+/* ============================================================================
+   SPECIFIC FIX FOR SCREENSHOT ISSUE
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Fix the specific issue shown in screenshot */
+    /* Where job title appears as giant block text */
+
+    body.single-job_listing .entry-content,
+    body.single .entry-content,
+    .job-description {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Prevent any element from becoming oversized */
+    body.single-job_listing *,
+    body.single * {
+        max-width: 100vw !important;
+    }
+
+    /* Fix text nodes that become huge */
+    body.single-job_listing .entry-content > *,
+    body.single .entry-content > * {
+        font-size: 16px !important;
+        line-height: 1.6 !important;
+        margin: 15px !important;
+        padding: 0 !important;
+    }
+
+    /* Specific fix for job title in single post */
+    body.single-job_listing h1.entry-title,
+    body.single h1.entry-title {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        padding: 15px !important;
+        margin: 0 0 15px 0 !important;
+        word-break: break-word !important;
+        hyphens: auto !important;
+        background: transparent !important;
+        border: none !important;
+    }
+
+    /* Fix location/meta text below title */
+    body.single-job_listing .entry-meta *,
+    body.single .entry-meta * {
+        font-size: 14px !important;
+        line-height: 1.4 !important;
+    }
+}
+
+/* ============================================================================
+   MOBILE PERFORMANCE OPTIMIZATION
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+
+    /* Enable smooth scrolling */
+    html {
+        scroll-behavior: smooth !important;
+    }
+
+    /* Enable momentum scrolling on iOS */
+    body {
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Optimize font rendering */
+    body {
+        -webkit-font-smoothing: antialiased !important;
+        -moz-osx-font-smoothing: grayscale !important;
+    }
+}
+
+/* ============================================================================
+   VERY SMALL MOBILE FIXES (iPhone SE, small phones)
+   ============================================================================ */
+
+@media screen and (max-width: 375px) {
+
+    /* Even smaller text for tiny screens */
+    body {
+        font-size: 14px !important;
+    }
+
+    h1, .entry-title {
+        font-size: 20px !important;
+    }
+
+    h2 {
+        font-size: 18px !important;
+    }
+
+    h3, h4, h5, h6 {
+        font-size: 16px !important;
+    }
+
+    /* Tighter spacing */
+    article,
+    .job_listing {
+        padding: 10px !important;
+    }
+
+    /* Smaller buttons */
+    .button,
+    .btn {
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* ============================================================================
+   TABLET FIXES (Portrait iPads, etc.)
+   ============================================================================ */
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+
+    /* Tablet-specific adjustments */
+    .entry-title {
+        font-size: 28px !important;
+    }
+
+    .entry-content {
+        font-size: 17px !important;
+        padding: 20px !important;
+    }
+
+    article {
+        padding: 20px !important;
+    }
+}
+
+/* ============================================================================
+   DEBUG INDICATOR (Remove after testing)
+   ============================================================================ */
+
+/*
+@media screen and (max-width: 768px) {
+    body::after {
+        content: "Mobile CSS Active";
+        position: fixed;
+        top: 0;
+        left: 0;
+        background: #298c07;
+        color: white;
+        padding: 5px 10px;
+        font-size: 12px;
+        z-index: 99999;
+        border-radius: 0 0 4px 0;
+    }
+}
+*/

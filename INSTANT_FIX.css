@@ -1,0 +1,456 @@
+/**
+ * IMMEDIATE FIX - Copy this ENTIRE file to WordPress Additional CSS
+ *
+ * Fixes:
+ * ✅ Font colors (grey on green = poor visibility)
+ * ✅ Company names too light
+ * ✅ Mobile text not readable
+ * ✅ Logos not loading
+ * ✅ Faded colors
+ * ✅ Accessibility issues
+ *
+ * HOW TO APPLY:
+ * 1. Copy this ENTIRE file (Ctrl+A, Ctrl+C)
+ * 2. WordPress → Appearance → Customize → Additional CSS
+ * 3. Paste (Ctrl+V)
+ * 4. Click "Publish"
+ * 5. ✅ DONE! Instant fix!
+ */
+
+/* ============================================
+   CRITICAL FIX #1: Company Names & Job Titles
+   Make them DARK and READABLE!
+   ============================================ */
+
+/* Job Title - Make it BOLD and DARK */
+.job_listing h3,
+.job_listing .position h3,
+.job_listing-title,
+.job-title,
+h3.job-listing-title {
+    color: #0F172A !important;  /* Dark navy - highly visible */
+    font-size: 20px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    margin-bottom: 8px !important;
+    font-family: 'Poppins', sans-serif !important;
+}
+
+/* Company Name - Make it DARKER */
+.job_listing .company,
+.job-listing-company,
+.company-name,
+.job_listing .company strong,
+.job_listing .company a {
+    color: #1e293b !important;  /* Dark slate - NOT grey! */
+    font-size: 16px !important;
+    font-weight: 500 !important;
+    margin-bottom: 6px !important;
+}
+
+/* Location - Darker but still secondary */
+.job_listing .location,
+.job-listing-location,
+.job-location {
+    color: #475569 !important;  /* Medium dark - readable */
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+
+/* ============================================
+   CRITICAL FIX #2: Background Colors
+   Remove faded/green backgrounds that hide text
+   ============================================ */
+
+/* Job Listing Cards - WHITE background for contrast */
+.job_listing,
+.job-listing,
+article.job_listing {
+    background: #ffffff !important;  /* Pure white */
+    border: 1px solid #e2e8f0 !important;  /* Light border */
+    border-radius: 8px !important;
+    padding: 20px !important;
+    margin-bottom: 16px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+.job_listing:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+    border-color: #298c07 !important;  /* Green border on hover */
+    transform: translateY(-2px) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Remove any green backgrounds from job listings */
+.job_listings,
+.job-listings-container,
+.jobs-container {
+    background: #f8f9fa !important;  /* Light grey page background */
+}
+
+/* ============================================
+   CRITICAL FIX #3: Logo Loading & Display
+   Make company logos VISIBLE and LOAD properly
+   ============================================ */
+
+/* Company Logo Container - Always show */
+.job_listing .company_logo,
+.job-listing-logo,
+.company-logo,
+.job_listing-logo {
+    display: block !important;  /* Force display */
+    width: 80px !important;
+    height: 80px !important;
+    margin-right: 15px !important;
+    flex-shrink: 0 !important;
+    background: #f1f5f9 !important;  /* Light grey placeholder */
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* Logo Image - Ensure proper display */
+.job_listing .company_logo img,
+.job-listing-logo img,
+.company-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    padding: 8px !important;
+    display: block !important;  /* Force display */
+    opacity: 1 !important;  /* No transparency */
+}
+
+/* If logo fails to load, show placeholder with company initial */
+.job_listing .company_logo:empty::before,
+.job-listing-logo:empty::before {
+    content: "📋" !important;  /* Icon placeholder */
+    font-size: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 100% !important;
+    color: #94a3b8 !important;
+}
+
+/* Job listing layout - Logo + Content side by side */
+.job_listing {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 15px !important;
+}
+
+.job_listing .job_listing-content,
+.job_listing .position {
+    flex: 1 !important;
+}
+
+/* ============================================
+   CRITICAL FIX #4: Mobile Visibility
+   Make text READABLE on mobile devices
+   ============================================ */
+
+@media (max-width: 768px) {
+    /* Larger text on mobile */
+    .job_listing h3,
+    .job-title {
+        font-size: 18px !important;
+        color: #0F172A !important;  /* Dark, not grey! */
+        font-weight: 600 !important;
+    }
+
+    /* Company name - MORE visible on mobile */
+    .job_listing .company {
+        font-size: 15px !important;
+        color: #1e293b !important;  /* Darker! */
+        font-weight: 500 !important;
+    }
+
+    /* Location - readable */
+    .job_listing .location {
+        font-size: 13px !important;
+        color: #475569 !important;  /* Not too light */
+    }
+
+    /* Logo smaller on mobile but still visible */
+    .job_listing .company_logo {
+        width: 60px !important;
+        height: 60px !important;
+    }
+
+    /* Stack on very small screens */
+    @media (max-width: 480px) {
+        .job_listing {
+            flex-direction: column !important;
+        }
+
+        .job_listing .company_logo {
+            width: 80px !important;
+            height: 80px !important;
+            margin-bottom: 12px !important;
+        }
+    }
+}
+
+/* ============================================
+   CRITICAL FIX #5: Menu/Navigation Colors
+   Fix poor contrast in header/menu
+   ============================================ */
+
+/* Menu - Dark background, white text */
+.main-header-bar,
+.ast-primary-header,
+.site-header,
+.ast-builder-menu-1 {
+    background: #0F172A !important;  /* Dark navy, NOT green */
+    color: #ffffff !important;
+}
+
+/* Menu links - WHITE on dark */
+.main-navigation a,
+.ast-builder-menu-1 a,
+.menu-item a {
+    color: #ffffff !important;  /* White text */
+    font-weight: 500 !important;
+}
+
+.main-navigation a:hover,
+.menu-item a:hover {
+    color: #298c07 !important;  /* Green on hover */
+}
+
+/* ============================================
+   CRITICAL FIX #6: Button Visibility
+   Make CTA buttons stand out
+   ============================================ */
+
+/* Apply buttons - GREEN, not faded */
+.job_listing .application_button,
+.application_button,
+.job-apply-button,
+button.application,
+a.button {
+    background: #298c07 !important;  /* Bright green */
+    color: #ffffff !important;  /* White text */
+    border: none !important;
+    padding: 12px 24px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 15px !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    box-shadow: 0 2px 8px rgba(41, 140, 7, 0.3) !important;
+}
+
+.application_button:hover {
+    background: #1f7005 !important;  /* Darker green */
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(41, 140, 7, 0.4) !important;
+}
+
+/* ============================================
+   CRITICAL FIX #7: Text Contrast Everywhere
+   Ensure ALL text is readable
+   ============================================ */
+
+/* Body text - DARK */
+body,
+p,
+.entry-content,
+.site-content {
+    color: #1e293b !important;  /* Dark slate */
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+}
+
+/* Headings - VERY DARK */
+h1, h2, h3, h4, h5, h6,
+.entry-title,
+.site-title {
+    color: #0F172A !important;  /* Navy */
+    font-weight: 600 !important;
+}
+
+/* Links - Blue, not grey */
+a {
+    color: #2563eb !important;  /* Blue */
+}
+
+a:hover {
+    color: #1d4ed8 !important;  /* Darker blue */
+}
+
+/* Remove any faded/transparent text */
+* {
+    opacity: 1 !important;
+}
+
+/* ============================================
+   CRITICAL FIX #8: Job Meta Info
+   Make date, type, tags visible
+   ============================================ */
+
+/* Job meta - Darker */
+.job_listing-meta,
+.job-meta,
+.job-type,
+.posted-date {
+    color: #64748b !important;  /* Medium grey - readable */
+    font-size: 13px !important;
+}
+
+/* Job tags - Visible pills */
+.job-listing-tag,
+.job_listing-tag,
+.job-type-badge {
+    background: #e0f2fe !important;  /* Light blue background */
+    color: #075985 !important;  /* Dark blue text */
+    padding: 4px 12px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    display: inline-block !important;
+    margin-right: 6px !important;
+}
+
+/* ============================================
+   CRITICAL FIX #9: Search/Filter Form
+   Make form elements visible
+   ============================================ */
+
+/* Input fields - Dark text on white */
+input[type="text"],
+input[type="search"],
+select,
+textarea {
+    background: #ffffff !important;
+    color: #1e293b !important;  /* Dark text */
+    border: 2px solid #cbd5e1 !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+}
+
+input:focus,
+select:focus {
+    border-color: #298c07 !important;
+    outline: none !important;
+}
+
+/* Labels - Dark */
+label {
+    color: #0F172A !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+}
+
+/* ============================================
+   CRITICAL FIX #10: Footer
+   Dark footer with light text
+   ============================================ */
+
+.site-footer {
+    background: #0F172A !important;
+    color: #e2e8f0 !important;  /* Light grey text */
+    padding: 40px 20px !important;
+}
+
+.site-footer a {
+    color: #94a3b8 !important;
+}
+
+.site-footer a:hover {
+    color: #298c07 !important;
+}
+
+/* ============================================
+   CRITICAL FIX #11: Loading States
+   Show when logos are loading
+   ============================================ */
+
+/* Shimmer effect while logo loads */
+@keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: 200px 0; }
+}
+
+.job_listing .company_logo:not(.loaded) {
+    background: linear-gradient(90deg, #f1f5f9 0%, #e2e8f0 50%, #f1f5f9 100%) !important;
+    background-size: 200px 100% !important;
+    animation: shimmer 1.5s infinite !important;
+}
+
+/* ============================================
+   CRITICAL FIX #12: Accessibility
+   WCAG AAA compliance
+   ============================================ */
+
+/* Focus states for keyboard navigation */
+a:focus,
+button:focus,
+input:focus {
+    outline: 3px solid #298c07 !important;
+    outline-offset: 2px !important;
+}
+
+/* Skip to content link */
+.skip-link:focus {
+    background: #298c07 !important;
+    color: white !important;
+    padding: 10px 15px !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 100000 !important;
+}
+
+/* ============================================
+   CRITICAL FIX #13: Print Styles
+   ============================================ */
+
+@media print {
+    .job_listing h3 {
+        color: #000 !important;
+    }
+
+    .job_listing .company {
+        color: #333 !important;
+    }
+}
+
+/* ============================================
+   CRITICAL FIX #14: High Contrast Mode
+   For users who need extra visibility
+   ============================================ */
+
+@media (prefers-contrast: high) {
+    .job_listing h3,
+    .job_listing .company {
+        color: #000 !important;
+        font-weight: 700 !important;
+    }
+
+    .job_listing {
+        border: 2px solid #000 !important;
+    }
+}
+
+/* ============================================
+   END OF FIXES
+   ============================================ */
+
+/**
+ * VERIFICATION:
+ * After pasting this CSS, check:
+ * ✅ Job titles are DARK navy (not grey)
+ * ✅ Company names are DARK (not faded)
+ * ✅ Text readable on mobile
+ * ✅ Logos show (or placeholder icon)
+ * ✅ White backgrounds (not green)
+ * ✅ Buttons are bright green
+ * ✅ Menu is dark with white text
+ *
+ * If logos still don't load:
+ * 1. Check browser console for errors (F12)
+ * 2. Verify featured images are set in WordPress
+ * 3. Run logo_checker.py to diagnose
+ */
