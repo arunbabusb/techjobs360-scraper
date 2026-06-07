@@ -1,0 +1,470 @@
+/* ========================================================================
+   TECHJOBS360.COM - INDIVIDUAL JOB POSTING PAGE FIX
+   ========================================================================
+
+   PURPOSE: Fix content visibility issues on single job detail pages
+
+   PROBLEM FIXED:
+   - Top layer is fixed and overlaying content
+   - Content moving up below ads (not visible)
+   - Excessive header height (250px) pushing content down
+   - Z-index issues causing ads to overlay job details
+   - Content hidden behind fixed elements
+
+   DEPLOYMENT: Add this to WordPress Additional CSS (AFTER the main CSS)
+   ======================================================================== */
+
+/* ========================================================================
+   1. FIX EXCESSIVE HEADER HEIGHT ON JOB PAGES
+   ======================================================================== */
+
+/* Reduce massive 250px header on single job pages */
+.single-job_listing .ast-primary-header-bar,
+.single-job_listing #masthead,
+.post-type-archive-job_listing .ast-primary-header-bar,
+.post-type-archive-job_listing #masthead {
+    min-height: 80px !important;  /* Down from 250px */
+    max-height: 80px !important;
+}
+
+/* Fix menu items with excessive line-height */
+.single-job_listing .ast-primary-header-bar .main-header-menu > .menu-item,
+.post-type-archive-job_listing .ast-primary-header-bar .main-header-menu > .menu-item {
+    line-height: 80px !important;  /* Down from 250px */
+    height: 80px !important;
+}
+
+/* Fix header container height */
+.single-job_listing .site-header,
+.post-type-archive-job_listing .site-header {
+    min-height: 80px !important;
+    max-height: 80px !important;
+}
+
+/* ========================================================================
+   2. FIX CONTENT HIDDEN BELOW ADS
+   ======================================================================== */
+
+/* Add top margin to content area to prevent it from going under fixed header/ads */
+.single-job_listing .site-content,
+.single-job_listing .ast-container,
+.single-job_listing #content,
+.single-job_listing main {
+    margin-top: 100px !important;  /* Ensure content starts BELOW header + ads */
+    padding-top: 32px !important;
+    position: relative !important;
+    z-index: 1 !important;  /* Below header but above background */
+}
+
+/* If ads are at the top, ensure they don't overlay content */
+.single-job_listing .site-content::before {
+    content: "" !important;
+    display: block !important;
+    height: 20px !important;  /* Extra breathing room */
+    width: 100% !important;
+}
+
+/* ========================================================================
+   3. FIX Z-INDEX LAYERING (PREVENT OVERLAY)
+   ======================================================================== */
+
+/* Header should be on top but not overlay content */
+.site-header,
+#masthead,
+.ast-primary-header-bar {
+    position: relative !important;  /* Change from fixed to relative */
+    z-index: 999 !important;
+    background: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* If header MUST be fixed, add padding to body */
+body.single-job_listing.ast-header-break-point #masthead {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 999 !important;
+}
+
+/* Add padding to body when header is fixed */
+body.single-job_listing.ast-header-break-point {
+    padding-top: 100px !important;  /* Account for fixed header height + ads */
+}
+
+/* Ads should not overlay content */
+.single-job_listing .ad-container,
+.single-job_listing [id*="google_ads"],
+.single-job_listing [class*="adsbygoogle"],
+.single-job_listing .advertisement {
+    position: relative !important;  /* NOT fixed */
+    z-index: 10 !important;  /* Below header (999) but above content (1) */
+    margin-bottom: 24px !important;  /* Space between ads and content */
+}
+
+/* Job content should be VISIBLE */
+.single-job_listing .entry-content,
+.single-job_listing .job-listing-content,
+.single-job_listing article {
+    position: relative !important;
+    z-index: 1 !important;
+    background: #ffffff !important;
+    padding: 24px !important;
+    margin-top: 24px !important;  /* Ensure space from ads */
+}
+
+/* ========================================================================
+   4. FIX SINGLE JOB POST LAYOUT
+   ======================================================================== */
+
+/* Single job posting page wrapper */
+.single-job_listing .ast-article-single,
+.single-job_listing article.job_listing {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 32px 20px !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+    border-radius: 12px !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Job title on single page */
+.single-job_listing .entry-title,
+.single-job_listing .job-listing-title,
+.single-job_listing h1.entry-title {
+    color: #0F172A !important;
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    margin-bottom: 16px !important;
+    margin-top: 24px !important;  /* Space from top */
+}
+
+/* Company name on single page */
+.single-job_listing .job-company,
+.single-job_listing .company-name,
+.single-job_listing .entry-meta .company {
+    color: #0F172A !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    margin-bottom: 12px !important;
+    display: block !important;
+}
+
+/* Job meta (location, date, etc.) on single page */
+.single-job_listing .entry-meta,
+.single-job_listing .job-meta,
+.single-job_listing .job-location,
+.single-job_listing .job-date {
+    color: #334155 !important;
+    font-size: 15px !important;
+    margin-bottom: 24px !important;
+    padding-bottom: 24px !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+}
+
+/* Job description on single page */
+.single-job_listing .entry-content,
+.single-job_listing .job-description {
+    color: #475569 !important;
+    font-size: 16px !important;
+    line-height: 1.7 !important;
+    margin-top: 24px !important;
+    padding-top: 24px !important;
+}
+
+/* ========================================================================
+   5. FIX SCROLL-TO-TOP BUTTON (DON'T OVERLAY CONTENT)
+   ======================================================================== */
+
+/* Scroll-to-top button - ensure it doesn't block content */
+#ast-scroll-top {
+    position: fixed !important;
+    bottom: 32px !important;
+    right: 32px !important;
+    z-index: 998 !important;  /* Below header but above content */
+    width: 48px !important;
+    height: 48px !important;
+    background: #0066FF !important;
+    color: #ffffff !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.3) !important;
+    cursor: pointer !important;
+}
+
+#ast-scroll-top:hover {
+    background: #0052CC !important;
+    transform: translateY(-4px) !important;
+}
+
+/* ========================================================================
+   6. FIX BANNER/HERO SECTION (IF PRESENT)
+   ======================================================================== */
+
+/* Single entry banner - should not overlay content */
+.single-job_listing .ast-single-entry-banner,
+.single-job_listing .entry-banner {
+    position: relative !important;  /* NOT fixed */
+    z-index: 5 !important;
+    margin-bottom: 32px !important;
+    padding: 48px 20px !important;
+    background: #f8fafc !important;
+    border-radius: 12px !important;
+}
+
+/* ========================================================================
+   7. FIX MOBILE VIEW FOR SINGLE JOB PAGES
+   ======================================================================== */
+
+@media (max-width: 767px) {
+    /* Reduce header height on mobile */
+    .single-job_listing .ast-primary-header-bar,
+    .single-job_listing #masthead {
+        min-height: 60px !important;
+        max-height: 60px !important;
+    }
+
+    /* Reduce content top margin on mobile */
+    .single-job_listing .site-content,
+    .single-job_listing main {
+        margin-top: 80px !important;  /* Less than desktop (100px) */
+        padding-top: 20px !important;
+    }
+
+    /* Smaller padding on mobile */
+    .single-job_listing .ast-article-single,
+    .single-job_listing article.job_listing {
+        padding: 20px 16px !important;
+    }
+
+    /* Smaller job title on mobile */
+    .single-job_listing .entry-title,
+    .single-job_listing h1.entry-title {
+        font-size: 22px !important;
+    }
+
+    /* Smaller company name on mobile */
+    .single-job_listing .job-company {
+        font-size: 16px !important;
+    }
+
+    /* Account for fixed header on mobile */
+    body.single-job_listing {
+        padding-top: 80px !important;
+    }
+}
+
+/* ========================================================================
+   8. FIX APPLY BUTTON ON SINGLE JOB PAGE
+   ======================================================================== */
+
+/* Apply button on single job page */
+.single-job_listing .apply-button,
+.single-job_listing .job-apply-button,
+.single-job_listing .application .application_button,
+.single-job_listing .button {
+    background: #0066FF !important;
+    color: #ffffff !important;
+    padding: 16px 32px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    margin-top: 32px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.single-job_listing .apply-button:hover,
+.single-job_listing .job-apply-button:hover,
+.single-job_listing .button:hover {
+    background: #0052CC !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(0, 102, 255, 0.4) !important;
+}
+
+/* ========================================================================
+   9. FIX SIDEBAR (IF PRESENT)
+   ======================================================================== */
+
+/* Sidebar should not overlay main content */
+.single-job_listing .sidebar,
+.single-job_listing #secondary,
+.single-job_listing .widget-area {
+    position: relative !important;
+    z-index: 1 !important;
+    margin-top: 32px !important;
+    padding: 24px !important;
+    background: #f8fafc !important;
+    border-radius: 12px !important;
+}
+
+/* Sidebar widgets */
+.single-job_listing .widget {
+    background: #ffffff !important;
+    padding: 20px !important;
+    border-radius: 8px !important;
+    margin-bottom: 20px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ========================================================================
+   10. FORCE CONTENT VISIBILITY (EMERGENCY FIX)
+   ======================================================================== */
+
+/* If content is still hidden, force it to be visible */
+.single-job_listing .entry-content,
+.single-job_listing .job-description,
+.single-job_listing article {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: block !important;
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    transform: none !important;
+}
+
+/* Ensure no negative margins pushing content up */
+.single-job_listing .entry-content *,
+.single-job_listing article * {
+    margin-top: 0 !important;
+}
+
+.single-job_listing .entry-content > *:first-child {
+    margin-top: 0 !important;
+}
+
+/* ========================================================================
+   11. FIX ADS SPECIFICALLY (GOOGLE ADSENSE/AUTO ADS)
+   ======================================================================== */
+
+/* If using Google Auto Ads, ensure they don't overlay content */
+.single-job_listing ins.adsbygoogle {
+    position: relative !important;  /* NOT fixed or absolute */
+    display: block !important;
+    margin: 24px auto !important;
+    clear: both !important;
+    text-align: center !important;
+    max-width: 100% !important;
+}
+
+/* Ad container wrapper */
+.single-job_listing .ad-wrapper,
+.single-job_listing .advertisement-container {
+    position: relative !important;
+    z-index: 10 !important;
+    margin: 24px 0 !important;
+    padding: 16px !important;
+    background: #f8fafc !important;
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+}
+
+/* "Advertisement" label */
+.single-job_listing .ad-wrapper::before,
+.single-job_listing ins.adsbygoogle::before {
+    content: "Advertisement" !important;
+    display: block !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    color: #94a3b8 !important;
+    margin-bottom: 8px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* ========================================================================
+   12. FIX SPECIFIC ASTRA THEME ISSUES
+   ======================================================================== */
+
+/* Astra theme specific fixes for single job pages */
+.single-job_listing.ast-separate-container .ast-article-single {
+    margin-top: 32px !important;  /* Space from header */
+    margin-bottom: 32px !important;
+}
+
+/* Astra container spacing */
+.single-job_listing .ast-container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* Fix Astra's default spacing */
+.single-job_listing .entry-header {
+    margin-bottom: 24px !important;
+}
+
+/* ========================================================================
+   13. DEBUGGING AIDS (REMOVE AFTER FIXING)
+   ======================================================================== */
+
+/* Uncomment these to debug positioning issues:
+
+.single-job_listing .site-content {
+    border: 3px solid red !important;
+}
+
+.single-job_listing .entry-content {
+    border: 3px solid blue !important;
+}
+
+.single-job_listing .ast-primary-header-bar {
+    border: 3px solid green !important;
+}
+
+.single-job_listing .ad-container,
+.single-job_listing ins.adsbygoogle {
+    border: 3px solid orange !important;
+}
+*/
+
+/* ========================================================================
+   END OF FIX
+   ======================================================================== */
+
+/* DEPLOYMENT INSTRUCTIONS:
+
+1. This CSS is SPECIFICALLY for individual job posting pages (single-job_listing)
+2. Add this CSS AFTER your main TECHJOBS360_LIVE_SITE_FIX.css
+3. Go to: WordPress → Appearance → Customize → Additional CSS
+4. Scroll to the BOTTOM of your existing CSS
+5. Add a blank line
+6. Paste this entire file
+7. Click "Publish"
+8. Hard refresh your site: Ctrl+Shift+R
+
+WHAT THIS FIXES:
+✅ Header reduced from 250px to 80px (no more excessive top space)
+✅ Content starts BELOW header/ads (margin-top: 100px)
+✅ Z-index fixed (header=999, ads=10, content=1)
+✅ Content forced to be visible (no overlay)
+✅ Ads positioned correctly (not overlaying content)
+✅ Apply button styled and visible
+✅ Mobile optimized (smaller header, better spacing)
+✅ Scroll-to-top button doesn't block content
+
+TEST AFTER DEPLOYMENT:
+1. Open any single job posting page
+2. Check if content is visible from the top (not hidden under ads)
+3. Check if header is reasonable height (80px, not 250px)
+4. Scroll down - content should not move under ads
+5. Test on mobile - same checks
+
+If content is STILL hidden:
+- Uncomment the debugging CSS at the end (section 13)
+- See which element has red/blue/green/orange border
+- That shows you which element is causing the issue
+- Contact me with findings
+
+*/

@@ -1,0 +1,56 @@
+name: Publish Draft Jobs
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:  # Manual trigger only
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests PyYAML beautifulsoup4 python-slugify Pillow tqdm
+
+      - name: Publish all draft jobs
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          echo "yes" | python publish_and_index.py
+
+      - name: Submit sitemap to Bing after publish
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+        run: |
+          SITE="${WP_URL:-https://www.techjobs360.com}"
+          SITEMAP="${SITE}/sitemap_index.xml"
+          if [ -n "${BING_API_KEY:-}" ]; then
+            curl -s -o /dev/null -w "Bing sitemap submit: %{http_code}\n" \
+              -X POST "https://ssl.bing.com/webmaster/api.svc/json/SubmitSitemap?apikey=${BING_API_KEY}" \
+              -H "Content-Type: application/json; charset=utf-8" \
+              -d "{\"siteUrl\":\"${SITE}\",\"sitemap\":\"${SITEMAP}\"}"
+          fi
+          echo "Google sitemap: managed via Search Console (deprecated /ping removed)"
+
+      - name: Summary
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+        run: |
+          echo "✅ All draft jobs have been published!"
+          echo "🌐 Check your website: ${WP_URL:-https://techjobs360.com}"

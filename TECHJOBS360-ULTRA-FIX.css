@@ -1,0 +1,818 @@
+/**
+ * ============================================================================
+ * TECHJOBS360 - ULTRA-HIGH SPECIFICITY FIX
+ * ============================================================================
+ *
+ * This CSS uses MAXIMUM specificity to override Astra theme CSS
+ *
+ * CRITICAL FIXES:
+ * ✅ Typography (32px desktop, 22px mobile titles)
+ * ✅ Mobile padding (16px minimum)
+ * ✅ Professional spacing (international standards)
+ * ✅ Layout alignment (70/30 desktop layout)
+ *
+ * INSTALLATION:
+ * 1. WordPress → Appearance → Customize → Additional CSS
+ * 2. DELETE all existing custom CSS
+ * 3. Paste this ENTIRE file
+ * 4. Click Publish
+ * 5. Clear cache (WordPress + Browser)
+ * 6. Test on mobile
+ *
+ * Updated: December 16, 2025
+ * Priority: CRITICAL
+ * ============================================================================
+ */
+
+
+/* ============================================================================
+   PART 1: ULTRA-HIGH SPECIFICITY TYPOGRAPHY FIXES
+   ============================================================================ */
+
+/* Mobile Job Title - MAXIMUM SPECIFICITY */
+@media screen and (max-width: 768px) {
+    body.single-job_listing .entry-header .entry-title,
+    body.single .ast-article-single .entry-header .entry-title,
+    body .ast-separate-container article .entry-title,
+    body article.job_listing .entry-title,
+    body .site-content .entry-title,
+    body header.entry-header .entry-title,
+    .ast-separate-container .ast-article-single .entry-title {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        margin-top: 0 !important;
+        margin-bottom: 16px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        hyphens: auto !important;
+    }
+}
+
+/* Desktop Job Title - MAXIMUM SPECIFICITY */
+@media screen and (min-width: 769px) {
+    body.single-job_listing .entry-header .entry-title,
+    body.single .ast-article-single .entry-header .entry-title,
+    body .ast-separate-container article .entry-title,
+    body article.job_listing .entry-title,
+    body .site-content .entry-title,
+    body header.entry-header .entry-title,
+    .ast-separate-container .ast-article-single .entry-title {
+        font-size: 32px !important;
+        line-height: 1.2 !important;
+        margin-top: 0 !important;
+        margin-bottom: 24px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 0 !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+    }
+}
+
+/* Body Text - Professional Size */
+body .entry-content,
+body .ast-article-single .entry-content,
+body article .entry-content,
+body .job-content,
+body .job-description {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+    color: #374151 !important;
+}
+
+/* Desktop Body Text */
+@media screen and (min-width: 769px) {
+    body .entry-content,
+    body .ast-article-single .entry-content {
+        font-size: 17px !important;
+        line-height: 1.65 !important;
+    }
+}
+
+/* Company Name */
+body .entry-content .company,
+body article .company,
+body .job_listing .company,
+body .job-company,
+.ast-separate-container .company strong,
+.ast-separate-container .company a {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    margin-bottom: 8px !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-content .company,
+    body .job_listing .company {
+        font-size: 18px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+/* Location */
+body .entry-content .location,
+body article .location,
+body .job_listing .location,
+body .job-location,
+.ast-separate-container .location {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #1E40AF !important;
+    margin-bottom: 8px !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-content .location,
+    body .job_listing .location {
+        font-size: 16px !important;
+        margin-bottom: 12px !important;
+    }
+}
+
+/* Meta Information */
+body .entry-meta,
+body article .entry-meta,
+body .job-meta,
+body .job_listing-meta,
+.ast-separate-container .entry-meta {
+    font-size: 14px !important;
+    color: #6B7280 !important;
+    margin-bottom: 16px !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-meta {
+        font-size: 15px !important;
+        margin-bottom: 24px !important;
+    }
+}
+
+/* Headings Inside Content */
+body .entry-content h1,
+body .entry-content h2,
+body .entry-content h3,
+body .entry-content h4,
+body .entry-content h5,
+body .entry-content h6 {
+    margin-top: 24px !important;
+    margin-bottom: 12px !important;
+    line-height: 1.3 !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+}
+
+body .entry-content h1 { font-size: 26px !important; }
+body .entry-content h2 { font-size: 24px !important; }
+body .entry-content h3 { font-size: 20px !important; }
+body .entry-content h4 { font-size: 18px !important; }
+body .entry-content h5 { font-size: 16px !important; }
+body .entry-content h6 { font-size: 14px !important; }
+
+@media screen and (min-width: 769px) {
+    body .entry-content h1 { font-size: 28px !important; }
+    body .entry-content h2 { font-size: 26px !important; }
+    body .entry-content h3 { font-size: 22px !important; }
+    body .entry-content h4 { font-size: 20px !important; }
+}
+
+/* Paragraphs */
+body .entry-content p {
+    margin-bottom: 16px !important;
+    line-height: 1.6 !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-content p {
+        margin-bottom: 20px !important;
+    }
+}
+
+/* Lists */
+body .entry-content ul,
+body .entry-content ol {
+    margin-bottom: 16px !important;
+    padding-left: 24px !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-content ul,
+    body .entry-content ol {
+        margin-bottom: 20px !important;
+        padding-left: 32px !important;
+    }
+}
+
+body .entry-content li {
+    margin-bottom: 8px !important;
+    line-height: 1.6 !important;
+}
+
+
+/* ============================================================================
+   PART 2: MOBILE PADDING FIXES (16PX MINIMUM)
+   ============================================================================ */
+
+@media screen and (max-width: 768px) {
+    /* Container Padding - ULTRA HIGH SPECIFICITY */
+    body .site-content,
+    body #primary,
+    body main.site-main,
+    body .ast-container,
+    body .site-content .ast-container,
+    body.ast-separate-container .site-content,
+    .ast-separate-container #primary {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Article Padding */
+    body article,
+    body .ast-article-single,
+    body .ast-article-post,
+    body .job_listing,
+    body .hentry,
+    body .post,
+    .ast-separate-container article,
+    .ast-separate-container .ast-article-single,
+    .ast-separate-container .ast-article-post {
+        padding: 16px !important;
+        margin: 0 0 16px 0 !important;
+    }
+
+    /* Entry Content Padding */
+    body .entry-content,
+    body article .entry-content,
+    body .ast-article-single .entry-content,
+    .ast-separate-container .entry-content {
+        padding: 16px !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* Entry Header */
+    body .entry-header,
+    body article .entry-header,
+    .ast-separate-container .entry-header {
+        padding: 16px !important;
+        margin: 0 0 16px 0 !important;
+    }
+
+    /* Widgets/Sidebar on Mobile */
+    body #secondary,
+    body .widget-area,
+    body .sidebar,
+    .ast-separate-container #secondary {
+        padding: 16px !important;
+        margin: 16px 0 !important;
+        width: 100% !important;
+    }
+
+    body .widget,
+    body #secondary .widget,
+    .ast-separate-container .widget {
+        padding: 16px !important;
+        margin: 0 0 16px 0 !important;
+        background: #F9FAFB !important;
+        border-radius: 8px !important;
+    }
+
+    /* Prevent content from touching edges */
+    body * {
+        box-sizing: border-box !important;
+    }
+
+    /* Remove negative margins */
+    body .site,
+    body #page,
+    body .ast-container {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* Very Small Mobile (iPhone SE, 375px) */
+@media screen and (max-width: 375px) {
+    body .site-content,
+    body #primary,
+    body .ast-container {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    body article,
+    body .ast-article-single {
+        padding: 12px !important;
+    }
+
+    body .entry-title {
+        font-size: 20px !important;
+    }
+
+    body .entry-content {
+        font-size: 15px !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 3: DESKTOP LAYOUT ALIGNMENT (70/30 SPLIT)
+   ============================================================================ */
+
+@media screen and (min-width: 769px) {
+    /* Main Container - Centered */
+    body .site,
+    body #page,
+    body .ast-container,
+    body .site-content > .ast-container {
+        max-width: 1200px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    /* Flexbox Layout for Content + Sidebar */
+    body .site-content .ast-container,
+    body .ast-separate-container .site-content .ast-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 32px !important;
+        flex-wrap: nowrap !important;
+    }
+
+    /* Main Content - 70% */
+    body #primary,
+    body .site-main,
+    body .site-content #primary {
+        flex: 1 1 calc(70% - 16px) !important;
+        max-width: calc(70% - 16px) !important;
+        width: calc(70% - 16px) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* Sidebar - 28% */
+    body #secondary,
+    body .widget-area,
+    body .site-content #secondary {
+        flex: 0 0 calc(28% - 16px) !important;
+        max-width: calc(28% - 16px) !important;
+        width: calc(28% - 16px) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* No Sidebar Layout */
+    body.ast-no-sidebar #primary,
+    body.no-sidebar #primary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    /* Article Padding Desktop */
+    body article,
+    body .ast-article-single,
+    body .job_listing {
+        padding: 24px !important;
+        margin-bottom: 24px !important;
+    }
+
+    /* Entry Content Desktop */
+    body .entry-content {
+        padding: 24px !important;
+    }
+
+    /* Widgets Desktop */
+    body #secondary .widget {
+        padding: 20px !important;
+        margin-bottom: 24px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 8px !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    /* Widget Title */
+    body #secondary .widget-title,
+    body #secondary .widget h2,
+    body #secondary .widget h3 {
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        margin-top: 0 !important;
+        margin-bottom: 16px !important;
+        padding-bottom: 12px !important;
+        border-bottom: 2px solid #E5E7EB !important;
+        color: #111827 !important;
+    }
+
+    /* Vertical Alignment */
+    body #primary,
+    body #secondary {
+        vertical-align: top !important;
+        align-self: flex-start !important;
+    }
+}
+
+/* Large Desktop (1440px+) */
+@media screen and (min-width: 1440px) {
+    body .site,
+    body #page,
+    body .ast-container {
+        max-width: 1280px !important;
+        padding-left: 32px !important;
+        padding-right: 32px !important;
+    }
+
+    body .site-content .ast-container {
+        gap: 40px !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 4: PROFESSIONAL JOB CARD STYLING
+   ============================================================================ */
+
+/* Job Listing Cards - Mobile */
+@media screen and (max-width: 768px) {
+    body .job_listing,
+    body .job-listing,
+    body li.job_listing,
+    ul.job_listings li.job_listing {
+        padding: 16px !important;
+        margin: 0 0 16px 0 !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 8px !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+        transition: box-shadow 0.2s ease !important;
+    }
+
+    body .job_listing:hover {
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    body .job_listing h3,
+    body .job_listing .job_listing-title {
+        font-size: 18px !important;
+        line-height: 1.4 !important;
+        margin: 0 0 8px 0 !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+    }
+
+    body .job_listing h3 a {
+        color: #0F172A !important;
+        text-decoration: none !important;
+    }
+
+    body .job_listing h3 a:hover {
+        color: #2563EB !important;
+    }
+}
+
+/* Job Listing Cards - Desktop */
+@media screen and (min-width: 769px) {
+    body .job_listing,
+    body .job-listing,
+    body li.job_listing,
+    ul.job_listings li.job_listing {
+        padding: 24px !important;
+        margin: 0 0 24px 0 !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E5E7EB !important;
+        border-radius: 12px !important;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08) !important;
+        transition: all 0.2s ease !important;
+    }
+
+    body .job_listing:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12) !important;
+        border-color: #2563EB !important;
+        transform: translateY(-2px) !important;
+    }
+
+    body .job_listing h3,
+    body .job_listing .job_listing-title {
+        font-size: 22px !important;
+        line-height: 1.3 !important;
+        margin: 0 0 12px 0 !important;
+        font-weight: 700 !important;
+        color: #0F172A !important;
+    }
+
+    body .job_listing h3 a {
+        color: #0F172A !important;
+        text-decoration: none !important;
+        transition: color 0.2s ease !important;
+    }
+
+    body .job_listing h3 a:hover {
+        color: #2563EB !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 5: MODAL AD BLOCKER
+   ============================================================================ */
+
+/* Block all modals/popups */
+dialog[open],
+dialog,
+.modal,
+.popup,
+.overlay,
+.lightbox,
+[class*="modal"],
+[class*="popup"],
+[class*="overlay"],
+[id*="modal"],
+[id*="popup"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    position: absolute !important;
+    left: -9999px !important;
+    top: -9999px !important;
+}
+
+/* Prevent body scroll locking */
+body,
+html {
+    overflow: auto !important;
+    overflow-x: hidden !important;
+    position: static !important;
+    height: auto !important;
+}
+
+
+/* ============================================================================
+   PART 6: BUTTONS & FORMS
+   ============================================================================ */
+
+/* Apply Buttons - Mobile */
+@media screen and (max-width: 768px) {
+    body .application,
+    body .application_button,
+    body .job-apply-button,
+    body .apply-button,
+    body a.button.application,
+    .ast-separate-container .application_button {
+        display: block !important;
+        width: 100% !important;
+        min-height: 44px !important;
+        padding: 12px 24px !important;
+        margin: 16px 0 !important;
+        font-size: 16px !important;
+        font-weight: 600 !important;
+        text-align: center !important;
+        border-radius: 8px !important;
+        background: #10B981 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        transition: background 0.2s ease !important;
+    }
+
+    body .application:hover,
+    body .application_button:hover {
+        background: #059669 !important;
+    }
+}
+
+/* Apply Buttons - Desktop */
+@media screen and (min-width: 769px) {
+    body .application,
+    body .application_button,
+    body .job-apply-button {
+        display: inline-block !important;
+        min-height: 48px !important;
+        padding: 14px 32px !important;
+        margin: 24px 0 !important;
+        font-size: 17px !important;
+        font-weight: 600 !important;
+        border-radius: 8px !important;
+        background: #10B981 !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        cursor: pointer !important;
+        text-decoration: none !important;
+        transition: all 0.2s ease !important;
+    }
+
+    body .application:hover,
+    body .application_button:hover {
+        background: #059669 !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3) !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 7: IMAGES & MEDIA
+   ============================================================================ */
+
+body img,
+body .entry-content img,
+body article img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 16px 0 !important;
+    border-radius: 8px !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .entry-content img {
+        margin: 24px 0 !important;
+    }
+}
+
+/* Featured Images */
+body .post-thumbnail,
+body .featured-image,
+body .entry-featured-image {
+    margin: 0 0 20px 0 !important;
+    width: 100% !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .post-thumbnail,
+    body .featured-image {
+        margin: 0 0 32px 0 !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 8: BREADCRUMBS & NAVIGATION
+   ============================================================================ */
+
+body .breadcrumb,
+body .breadcrumbs,
+body nav.breadcrumb {
+    margin: 0 0 20px 0 !important;
+    padding: 12px 16px !important;
+    background: #F9FAFB !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    color: #6B7280 !important;
+}
+
+@media screen and (min-width: 769px) {
+    body .breadcrumb,
+    body .breadcrumbs {
+        padding: 14px 20px !important;
+        margin: 0 0 24px 0 !important;
+    }
+}
+
+body .breadcrumb a {
+    color: #2563EB !important;
+    text-decoration: none !important;
+}
+
+body .breadcrumb a:hover {
+    text-decoration: underline !important;
+}
+
+
+/* ============================================================================
+   PART 9: PREVENT OVERFLOW & LAYOUT BREAKS
+   ============================================================================ */
+
+/* Prevent horizontal scroll */
+body,
+html,
+body .site,
+body #page {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+/* Word wrapping */
+body .entry-content,
+body .widget,
+body article {
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    hyphens: auto !important;
+}
+
+/* Box sizing */
+*,
+*::before,
+*::after {
+    box-sizing: border-box !important;
+}
+
+/* Clear floats */
+body .site-content::after,
+body .entry-content::after,
+body .widget::after,
+body article::after {
+    content: "" !important;
+    display: table !important;
+    clear: both !important;
+}
+
+
+/* ============================================================================
+   PART 10: ADS ALIGNMENT
+   ============================================================================ */
+
+/* Google AdSense */
+body .adsbygoogle,
+body ins.adsbygoogle {
+    display: block !important;
+    text-align: center !important;
+    margin: 24px auto !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+body #secondary .adsbygoogle {
+    margin: 20px 0 !important;
+}
+
+/* Ad Containers */
+body [class*="ad-"],
+body [id*="ad-"],
+body .advertisement {
+    max-width: 100% !important;
+    margin: 20px auto !important;
+    text-align: center !important;
+}
+
+@media screen and (min-width: 769px) {
+    body #secondary [class*="ad-"],
+    body #secondary .adsbygoogle {
+        margin: 24px 0 !important;
+    }
+}
+
+
+/* ============================================================================
+   PART 11: PERFORMANCE OPTIMIZATIONS
+   ============================================================================ */
+
+html {
+    -webkit-text-size-adjust: 100% !important;
+    -ms-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+    scroll-behavior: smooth !important;
+}
+
+body {
+    -webkit-overflow-scrolling: touch !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+}
+
+/* GPU acceleration for transforms */
+body .job_listing,
+body .button,
+body .widget {
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+}
+
+
+/* ============================================================================
+   END OF ULTRA-HIGH SPECIFICITY FIX
+   ============================================================================
+
+   After applying this CSS:
+   ✅ Titles: 32px desktop, 22px mobile
+   ✅ Padding: 16px minimum on mobile
+   ✅ Layout: 70/30 desktop split
+   ✅ Professional job board appearance
+   ✅ Matches international standards
+
+   If you still see issues, clear:
+   1. WordPress cache
+   2. Browser cache (Ctrl+Shift+Delete)
+   3. CDN cache (if applicable)
+
+   Then test on mobile phone!
+   ============================================================================ */

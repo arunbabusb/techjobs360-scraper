@@ -1,0 +1,476 @@
+# TechJobs360 Scraper Configuration
+# Auto-rotate disabled: all enabled continents run every time
+
+auto_rotate: false  # process ALL enabled continents on every run
+
+dedup:
+  max_age_days: 60
+
+posting:
+  enabled: true
+  post_status: publish
+  max_results_per_run: 60
+
+# ============================================================================
+# JOB SOURCES CONFIGURATION
+# ============================================================================
+sources:
+  # === PAID/API SOURCES (Requires API Keys) ===
+
+  jsearch:
+    enabled: true  # RapidAPI JSearch - Uses JSEARCH_API_KEY from GitHub Secrets
+    limit: 20
+    comment: "Premium API - 20 jobs per query, excellent quality"
+
+  adzuna:
+    enabled: true  # Adzuna API - Uses ADZUNA_APP_ID and ADZUNA_APP_KEY from GitHub Secrets
+    limit: 30
+    countries:  # Country-specific searches
+      - us      # United States
+      - gb      # United Kingdom  
+      - ca      # Canada
+      - au      # Australia
+      - in      # India
+    comment: "Global job aggregator - 30 jobs per country"
+
+  reed:
+    enabled: true  # Reed UK Jobs - Uses REED_API_KEY from GitHub Secrets
+    limit: 25
+    comment: "UK-focused job board - 25 jobs per query"
+
+  # === FREE SOURCES (No API keys required) ===
+
+  remotive:
+    enabled: true
+    limit: 60
+    comment: "Free remote jobs API - excellent for tech roles"
+
+  remoteok:
+    enabled: true
+    limit: 80
+    comment: "Free remote jobs - one of the largest databases"
+
+  arbeitnow:
+    enabled: false  # Disabled: produces many German-language listings
+    limit: 50
+    comment: "Free European remote jobs"
+
+  jobicy:
+    enabled: true
+    limit: 50
+    comment: "Free remote jobs with good tech coverage"
+
+  himalayas:
+    enabled: true
+    limit: 40
+    comment: "Free remote jobs - modern platform"
+
+  weworkremotely:
+    enabled: true
+    limit: 40
+    comment: "HTML scraper - established remote job board"
+
+  # === HTML SCRAPERS (Best effort, may break) ===
+
+  indeed:
+    enabled: true
+    enabled_html: true  # Enable HTML scraping
+    limit: 30
+    comment: "World's largest job board - scraping is fragile"
+
+  linkedin:
+    enabled: false  # Disabled: ToS violation + active bot-blocking causes IP bans
+    enabled_html: false
+    limit: 20
+    comment: "Professional network - scraping is very fragile"
+
+# ============================================================================
+# CONTINENT & LOCATION CONFIGURATION
+# ============================================================================
+# NOTE: Generic "remote" queries work better than city-specific ones
+# Most free sources list jobs as "Remote - Worldwide" not city-specific
+
+continents:
+  # === ASIA (Monday) ===
+  asia:
+    enabled: true
+    queries:
+      # Generic remote queries (better results)
+      - "remote software engineer"
+      - "remote developer"
+      - "software developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "fullstack engineer"
+      - "python developer"
+      - "javascript developer"
+      - "react developer"
+      - "node.js developer"
+      - "java developer"
+      - "devops engineer"
+      - "data engineer"
+      - "data scientist"
+      - "machine learning engineer"
+      - "cloud engineer"
+      - "QA automation"
+      - "test engineer"
+      - "mobile developer"
+
+    countries:
+      india:
+        enabled: true
+        cities:
+          - Bengaluru
+          - Mumbai
+          - Delhi
+          - Pune
+          - Hyderabad
+          - Noida
+          - Kolkata
+          - Ahmedabad
+          - Gurgaon
+          - Kochi
+          - Chennai
+
+      china:
+        enabled: true
+        cities:
+          - Beijing
+          - Shanghai
+
+      japan:
+        enabled: true
+        cities:
+          - Tokyo
+
+      south_korea:
+        enabled: true
+        cities:
+          - Seoul
+
+      singapore:
+        enabled: true
+        cities:
+          - Singapore
+
+      uae:
+        enabled: true
+        cities:
+          - Dubai
+
+  # === EUROPE (Tuesday) ===
+  europe:
+    enabled: true
+    queries:
+      - "remote software engineer"
+      - "remote developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "python developer"
+      - "react developer"
+      - "devops engineer"
+      - "data engineer"
+      - "cloud engineer"
+
+    countries:
+      uk:
+        enabled: true
+        cities:
+          - London
+          - Manchester
+
+      germany:
+        enabled: true
+        cities:
+          - Berlin
+          - Munich
+
+      france:
+        enabled: true
+        cities:
+          - Paris
+
+      netherlands:
+        enabled: true
+        cities:
+          - Amsterdam
+
+      spain:
+        enabled: true
+        cities:
+          - Madrid
+          - Barcelona
+
+      ireland:
+        enabled: true
+        cities:
+          - Dublin
+
+  # === NORTH AMERICA (Wednesday) ===
+  north_america:
+    enabled: true
+    queries:
+      - "remote software engineer"
+      - "remote developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "python developer"
+      - "react developer"
+      - "node developer"
+      - "devops engineer"
+      - "data engineer"
+      - "machine learning"
+      - "cloud architect"
+
+    countries:
+      usa:
+        enabled: true
+        cities:
+          - "San Francisco"
+          - "New York"
+          - "Seattle"
+          - "Austin"
+          - "Boston"
+          - "Los Angeles"
+          - "Chicago"
+          - "Denver"
+
+      canada:
+        enabled: true
+        cities:
+          - Toronto
+          - Vancouver
+          - Montreal
+
+      mexico:
+        enabled: true
+        cities:
+          - "Mexico City"
+
+  # === SOUTH AMERICA (Thursday) ===
+  south_america:
+    enabled: true
+    queries:
+      - "remote software engineer"
+      - "remote developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "python developer"
+
+    countries:
+      brazil:
+        enabled: true
+        cities:
+          - "Sao Paulo"
+
+      argentina:
+        enabled: true
+        cities:
+          - "Buenos Aires"
+
+      colombia:
+        enabled: true
+        cities:
+          - Bogota
+
+  # === AFRICA (Friday) ===
+  africa:
+    enabled: true
+    queries:
+      - "remote software engineer"
+      - "remote developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "python developer"
+
+    countries:
+      south_africa:
+        enabled: true
+        cities:
+          - "Cape Town"
+          - Johannesburg
+
+      nigeria:
+        enabled: true
+        cities:
+          - Lagos
+
+      egypt:
+        enabled: true
+        cities:
+          - Cairo
+
+      kenya:
+        enabled: true
+        cities:
+          - Nairobi
+
+      morocco:
+        enabled: true
+        cities:
+          - Casablanca
+
+  # === OCEANIA (Saturday) ===
+  oceania:
+    enabled: true
+    queries:
+      - "remote software engineer"
+      - "remote developer"
+      - "frontend developer"
+      - "backend developer"
+      - "full stack developer"
+      - "python developer"
+
+    countries:
+      australia:
+        enabled: true
+        cities:
+          - Sydney
+          - Melbourne
+          - Brisbane
+
+  # === ANTARCTICA (disabled: produces zero real tech jobs) ===
+  antarctica:
+    enabled: false
+    queries:
+      - "remote software engineer"
+    countries:
+      research_stations:
+        enabled: false
+        cities:
+          - "McMurdo Station"
+
+# ============================================================================
+# CLASSIFICATION KEYWORDS
+# ============================================================================
+# Used for automatic job categorization and tagging
+
+classification:
+  roles:
+    backend:
+      - backend
+      - "back-end"
+      - "back end"
+      - api
+      - server
+      - node
+      - python
+      - java
+      - golang
+      - ruby
+      - php
+
+    frontend:
+      - frontend
+      - "front-end"
+      - "front end"
+      - react
+      - vue
+      - angular
+      - javascript
+      - typescript
+      - ui
+      - ux
+
+    fullstack:
+      - fullstack
+      - "full-stack"
+      - "full stack"
+
+    mobile:
+      - mobile
+      - ios
+      - android
+      - flutter
+      - "react native"
+      - swift
+      - kotlin
+
+    devops:
+      - devops
+      - sre
+      - infrastructure
+      - kubernetes
+      - docker
+      - aws
+      - azure
+      - gcp
+      - terraform
+
+    data:
+      - data
+      - "data science"
+      - "data engineer"
+      - "machine learning"
+      - ml
+      - ai
+      - analytics
+      - "big data"
+
+    qa:
+      - qa
+      - quality
+      - test
+      - automation
+      - selenium
+
+  seniority:
+    senior:
+      - senior
+      - sr
+      - lead
+      - principal
+      - staff
+      - architect
+
+    mid:
+      - mid
+      - intermediate
+      - "mid-level"
+
+    junior:
+      - junior
+      - jr
+      - entry
+      - graduate
+      - intern
+
+  work_type:
+    remote:
+      - remote
+      - "work from home"
+      - wfh
+      - distributed
+      - anywhere
+
+    onsite:
+      - onsite
+      - "on-site"
+      - office
+      - "in-office"
+
+# ============================================================================
+# NOTES
+# ============================================================================
+# 
+# API KEYS REQUIRED (Set in GitHub Secrets):
+# - JSEARCH_API_KEY          - RapidAPI JSearch (optional but recommended)
+# - JSEARCH_OPENWEBNINJA_KEY - Fallback for JSearch (optional)
+# - ADZUNA_APP_ID            - Adzuna API (optional)
+# - ADZUNA_APP_KEY           - Adzuna API (optional)
+# - REED_API_KEY             - Reed UK Jobs (optional)
+#
+# WORDPRESS CREDENTIALS (Required in GitHub Secrets):
+# - WP_URL                   - https://techjobs360.com
+# - WP_USERNAME              - WordPress admin username
+# - WP_APP_PASSWORD          - WordPress Application Password
+#
+# Without API keys, scraper will use 6 FREE sources:
+# - Remotive, RemoteOK, Arbeitnow, Jobicy, Himalayas, WeWorkRemotely
+#
+# Expected results per run: 20-100 jobs (varies by continent and day)
