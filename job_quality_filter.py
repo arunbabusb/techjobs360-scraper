@@ -44,7 +44,7 @@ NON_TITLE_LABELS = {
 SPAM_KEYWORDS = [
     'make money online', 'work from home scheme', 'get rich quick',
     'mlm', 'multi level marketing', 'pyramid scheme',
-    'limited time offer', '$$$', 'easy money',
+    'limited time offer', 'easy money',
     'earn from home', 'passive income scam',
     'be your own boss scam', 'work in pajamas',
     'earn while you sleep',
@@ -244,10 +244,12 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     if len(description) > 1000:
         score += 5
 
-    # Check 5: Spam keywords
+    # Check 5: Spam keywords (word-boundary match to avoid substring false positives like
+    # "mlm" matching inside random HTML attribute names, or "$$$" matching salary ranges)
     text_lower = f"{title} {description} {company}".lower()
     for keyword in SPAM_KEYWORDS:
-        if keyword in text_lower:
+        pattern = r'(?<![a-z0-9])' + re.escape(keyword) + r'(?![a-z0-9])'
+        if re.search(pattern, text_lower):
             return False, f"Spam keyword detected: {keyword}", 0
 
     # Check 6: Company name validation
