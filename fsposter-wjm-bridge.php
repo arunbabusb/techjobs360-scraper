@@ -347,14 +347,14 @@ function fswjm_render_admin_page(): void {
 
 function fswjm_linkedin_template(): string {
     return <<<'TPL'
-🚀 We're hiring: {post_title}
+💼 {custom_field_fsp_employer} is hiring: {post_title}
 
-{custom_field_fsp_employer} is looking for a talented {post_title} to join their team in {custom_field_fsp_location}.
+📍 {custom_field_fsp_location}
 
 📋 About the role:
 {post_excerpt}
 
-✅ Apply here → {post_url}
+✅ Apply directly on their site → {post_url}
 
 #TechJobs #Hiring #RemoteWork #CareerOpportunities
 TPL;
@@ -362,14 +362,14 @@ TPL;
 
 function fswjm_telegram_template(): string {
     return <<<'TPL'
-🚀 *{post_title}*
+💼 *{custom_field_fsp_employer}* is hiring
 
-🏢 *Company:* {custom_field_fsp_employer}
+🎯 *Role:* {post_title}
 📍 *Location:* {custom_field_fsp_location}
 
 {post_excerpt}
 
-🔗 [Apply now]({post_url})
+🔗 [Apply on their site]({post_url})
 
 #TechJobs #Hiring
 TPL;
