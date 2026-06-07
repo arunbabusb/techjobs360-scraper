@@ -1078,9 +1078,10 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             logger.info("Posted to WP Job Manager: %s", title)
             return resp.json().get("id")
         else:
-            logger.debug("WP Job Manager endpoint returned %s, trying regular posts", resp.status_code)
+            logger.warning("WP Job Manager endpoint returned %s for %r — body: %s",
+                           resp.status_code, title, (resp.text or "")[:300])
     except Exception as e:
-        logger.debug("WP Job Manager post failed: %s, trying regular posts", e)
+        logger.warning("WP Job Manager post exception for %r: %s", title, e)
 
     # Fallback to regular posts
     try:
