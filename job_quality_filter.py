@@ -27,6 +27,15 @@ MAX_TITLE_LENGTH = 100
 MIN_DESCRIPTION_LENGTH = 100
 MIN_COMPANY_LENGTH = 2
 
+# Titles that are NOT job titles — just job-type/location labels picked up by HTML scrapers
+NON_TITLE_LABELS = {
+    'remote', 'full time', 'full-time', 'fulltime', 'part time', 'part-time',
+    'contract', 'freelance', 'internship', 'temporary', 'permanent',
+    'us-based', 'us-based / remote', 'us based / remote',
+    'eu-based', 'uk-based', 'worldwide', 'anywhere',
+    'apply now', 'view job', 'see details', 'learn more',
+}
+
 # Spam keywords (case-insensitive)
 SPAM_KEYWORDS = [
     'make money online', 'work from home scheme', 'get rich quick',
@@ -66,6 +75,36 @@ CONVERSATIONAL_TITLE_PATTERNS = [
     r'^just\s',               # "Just wondering..."
     r'^thanks[\s,\.!]',      # "Thanks for the reply..."
     r'^thank you',            # "Thank you for..."
+    r'^by the way',           # "By the way..."
+    r'^btw[\s,\.!]',         # "Btw,..."
+    r'^this comment\s',       # "This comment says..."
+    r'^this post\s',          # "This post says..."
+    r'^this (job|role|position)\s.*\?',  # rhetorical
+    r'^@\w+',                 # "@username ..."
+    r'^re:\s',                # email-like replies
+    r'^fwd:\s',
+    r'^reply:\s',
+    r'^update:\s',
+    r'^edit:\s',
+    r'^edited:\s',
+    r'^update\s+\d',          # "Update 2: ..."
+    r'^(yes|no|ok|sure|maybe|nope|yeah|yep)[\s,\.!]',  # one-word reactions
+    r'^well[\s,\.!]',
+    r'^so[\s,\.!]',
+    r'^also[\s,\.!]',
+    r'^anyway[\s,\.!]',
+    r'^honestly[\s,\.!]',
+    r'^actually[\s,\.!]',
+]
+
+# Title content patterns that indicate forum reply / not a job posting
+FORUM_CONTENT_PATTERNS = [
+    re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b'),  # email addresses
+    re.compile(r'\bhttps?://'),                                              # URLs in title
+    re.compile(r'\s@[A-Za-z0-9_]{3,}'),                                      # @user mentions mid-title
+    re.compile(r'\bi\s+(applied|sent|emailed|messaged|reached out|just|am)\b', re.IGNORECASE),
+    re.compile(r'\byou\s+(should|need to|might|could|can|please|must)\b', re.IGNORECASE),
+    re.compile(r'\bplease\s+(reply|respond|contact|email|reach)\b', re.IGNORECASE),
 ]
 
 # URL domains that indicate forum/discussion links rather than real job apply pages
@@ -177,6 +216,19 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     # Check 3c: Title with embedded question mark mid-sentence (forum reply indicator)
     if '?' in title and len(title) > 40:
         return False, f"Question-style title (likely forum comment): {title[:60]}", 0
+
+    # Check 3d: Title is just a job-type / location label (not an actual job title)
+    if title_lower.strip(' /-.,!') in NON_TITLE_LABELS:
+        return False, f"Title is just a label, not a job role: {title}", 0
+
+    # Check 3e: Title contains email, URL, or @-mention — forum reply leak
+    for content_pattern in FORUM_CONTENT_PATTERNS:
+        if content_pattern.search(title):
+            return False, f"Title contains forum-comment content (email/URL/mention): {title[:60]}", 0
+
+    # Check 3f: Title has ellipsis/truncation marker (long comment was cut off)
+    if '...' in title or '…' in title:
+        return False, f"Title is truncated (likely scraped from long comment): {title[:60]}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
