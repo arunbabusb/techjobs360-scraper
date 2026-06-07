@@ -66,15 +66,15 @@ sources:
     comment: "Free remote jobs - modern platform"
 
   weworkremotely:
-    enabled: true
+    enabled: false  # Disabled: HTML scraper was pulling forum comments as jobs
     limit: 40
     comment: "HTML scraper - established remote job board"
 
   # === HTML SCRAPERS (Best effort, may break) ===
 
   indeed:
-    enabled: true
-    enabled_html: true  # Enable HTML scraping
+    enabled: false  # Disabled: HTML scraping was pulling junk titles into job listings
+    enabled_html: false
     limit: 30
     comment: "World's largest job board - scraping is fragile"
 
