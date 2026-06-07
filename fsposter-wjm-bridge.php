@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
- * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Includes responsive admin UI with one-click copy templates.
- * Version: 1.2.0
+ * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Auto-syncs on activation and daily via cron. Includes responsive admin UI with one-click copy templates.
+ * Version: 1.3.0
  * Author: TechJobs360
  */
 
@@ -84,6 +84,25 @@ function fswjm_backfill_meta_from_content(int $post_id): void {
     }
 }
 
+// Ensure job_listing posts have a usable excerpt for FSPoster {post_excerpt} tag.
+// If the post has no excerpt, generate one from the first 200 chars of cleaned content.
+add_filter('get_the_excerpt', 'fswjm_ensure_job_excerpt', 10, 2);
+function fswjm_ensure_job_excerpt(string $excerpt, $post = null): string {
+    if (!$post || $post->post_type !== 'job_listing') return $excerpt;
+    if (!empty(trim($excerpt))) return $excerpt;
+
+    $content = wp_strip_all_tags($post->post_content);
+    $content = preg_replace('/\s+/', ' ', $content);
+    // Drop the "Company:" / "Location:" prefix lines if present
+    $content = preg_replace('/^(Company|Location|Apply)[:\s]+[^\.]+\./i', '', $content);
+    $content = trim($content);
+    if (strlen($content) <= 200) return $content;
+    $truncated = substr($content, 0, 197);
+    $last_space = strrpos($truncated, ' ');
+    if ($last_space !== false) $truncated = substr($truncated, 0, $last_space);
+    return $truncated . '…';
+}
+
 // Fire when scraper publishes via REST API
 add_action('transition_post_status', 'fswjm_on_status_transition', 20, 3);
 
@@ -92,6 +111,73 @@ function fswjm_on_status_transition(string $new, string $old, WP_Post $post): vo
     if ($new !== 'publish') return;
     fswjm_sync_fields($post->ID);
 }
+
+// ============================================================
+// AUTO-SYNC: on activation and daily via cron
+// Catches any jobs that bypassed the save_post hook.
+// ============================================================
+
+register_activation_hook(__FILE__, 'fswjm_on_activate');
+function fswjm_on_activate(): void {
+    // Trigger an immediate bulk sync of all existing jobs
+    fswjm_bulk_sync_all();
+    // Schedule daily re-sync
+    if (!wp_next_scheduled('fswjm_daily_sync')) {
+        wp_schedule_event(time() + 60, 'daily', 'fswjm_daily_sync');
+    }
+}
+
+register_deactivation_hook(__FILE__, 'fswjm_on_deactivate');
+function fswjm_on_deactivate(): void {
+    wp_clear_scheduled_hook('fswjm_daily_sync');
+}
+
+add_action('fswjm_daily_sync', 'fswjm_bulk_sync_all');
+
+function fswjm_bulk_sync_all(): int {
+    $jobs = get_posts([
+        'post_type'      => 'job_listing',
+        'post_status'    => 'any',
+        'posts_per_page' => -1,
+        'fields'         => 'ids',
+    ]);
+    foreach ($jobs as $id) {
+        fswjm_sync_fields($id);
+    }
+    $count = count($jobs);
+    update_option('fswjm_total_synced', $count);
+    update_option('fswjm_last_bulk_sync', time());
+    return $count;
+}
+
+// On first admin page load after install/upgrade, prompt the user
+add_action('admin_notices', 'fswjm_setup_notice');
+function fswjm_setup_notice(): void {
+    if (!current_user_can('manage_options')) return;
+    // Don't show on our own admin page
+    if (isset($_GET['page']) && $_GET['page'] === 'fswjm-bridge') return;
+    // Only show if no FSPoster account template has been confirmed
+    if (get_option('fswjm_setup_dismissed')) return;
+
+    $sample = get_posts(['post_type' => 'job_listing', 'posts_per_page' => 1, 'fields' => 'ids']);
+    $alias_populated = !empty($sample) && get_post_meta($sample[0], 'fsp_employer', true) !== '';
+    if (!$alias_populated) {
+        $url = admin_url('options-general.php?page=fswjm-bridge');
+        echo '<div class="notice notice-warning"><p>';
+        echo '<strong>FSPoster Bridge:</strong> Your job listings need to be synced for FSPoster to format LinkedIn/Telegram posts correctly. ';
+        echo '<a href="' . esc_url($url) . '" class="button button-primary" style="margin-left:8px">Open Bridge Settings</a>';
+        echo '</p></div>';
+    }
+}
+
+// Dismiss notice handler
+add_action('admin_init', function() {
+    if (isset($_GET['fswjm_dismiss_notice']) && current_user_can('manage_options')) {
+        update_option('fswjm_setup_dismissed', 1);
+        wp_safe_redirect(remove_query_arg('fswjm_dismiss_notice'));
+        exit;
+    }
+});
 
 // ============================================================
 // ADMIN PAGE
@@ -261,14 +347,14 @@ function fswjm_render_admin_page(): void {
 
 function fswjm_linkedin_template(): string {
     return <<<'TPL'
-🚀 We're hiring: {title}
+🚀 We're hiring: {post_title}
 
-{custom_field_fsp_employer} is looking for a talented {title} to join their team in {custom_field_fsp_location}.
+{custom_field_fsp_employer} is looking for a talented {post_title} to join their team in {custom_field_fsp_location}.
 
 📋 About the role:
-{excerpt}
+{post_excerpt}
 
-✅ Apply here → {short_link}
+✅ Apply here → {post_url}
 
 #TechJobs #Hiring #RemoteWork #CareerOpportunities
 TPL;
@@ -276,14 +362,14 @@ TPL;
 
 function fswjm_telegram_template(): string {
     return <<<'TPL'
-🚀 *{title}*
+🚀 *{post_title}*
 
 🏢 *Company:* {custom_field_fsp_employer}
 📍 *Location:* {custom_field_fsp_location}
 
-{excerpt}
+{post_excerpt}
 
-🔗 [Apply now]({short_link})
+🔗 [Apply now]({post_url})
 
 #TechJobs #Hiring
 TPL;
