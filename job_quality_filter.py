@@ -36,15 +36,19 @@ NON_TITLE_LABELS = {
     'apply now', 'view job', 'see details', 'learn more',
 }
 
-# Spam keywords (case-insensitive)
+# Spam keywords (case-insensitive) — kept tight to avoid false-positives.
+# Removed terms that frequently appear in legitimate job descriptions:
+#   "click here" (in "click here to apply"), "no experience needed" (entry-level roles),
+#   "investment opportunity" / "financial freedom" (fintech roles),
+#   "quit your job" (career-change marketing), "crypto mining" (legit crypto roles).
 SPAM_KEYWORDS = [
     'make money online', 'work from home scheme', 'get rich quick',
-    'crypto mining', 'mlm', 'multi level marketing', 'pyramid scheme',
-    'click here', 'buy now', 'limited time offer', '$$$', 'easy money',
-    'no experience needed', 'earn from home', 'passive income scam',
-    'investment opportunity', 'be your own boss scam', 'work in pajamas',
-    'earn while you sleep', 'financial freedom', 'quit your job',
-    'become a millionaire', 'secret system', 'automated income'
+    'mlm', 'multi level marketing', 'pyramid scheme',
+    'limited time offer', '$$$', 'easy money',
+    'earn from home', 'passive income scam',
+    'be your own boss scam', 'work in pajamas',
+    'earn while you sleep',
+    'become a millionaire', 'automated income'
 ]
 
 # Low-quality title patterns
