@@ -2,15 +2,18 @@
 """
 Bulk-delete junk job_listing posts from WordPress.
 
-Reads every job listing via WP REST API, runs each one through the same quality
-filter used by the scraper, and DELETEs anything that fails the filter.
+Two-phase design (avoids the infinite-loop issue of the prior version):
+  Phase 1 — Scan every page once, build a list of junk post IDs (+ reasons).
+  Phase 2 — Iterate that list and DELETE each one. No re-pagination.
+
+This is robust against:
+  - Cloudflare cache returning stale pages
+  - WP REST pagination shifting items as deletes happen
+  - Sporadic DELETE failures (one bad item doesn't stall the run)
 
 Run modes:
   python3 cleanup_junk_jobs.py            # Dry-run: log what would be deleted
   python3 cleanup_junk_jobs.py --execute  # Actually delete
-
-Required env vars (read from GitHub Secrets via the workflow):
-  WP_URL, WP_USERNAME, WP_APP_PASSWORD
 """
 
 import argparse
@@ -33,6 +36,7 @@ WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD") or ""
 
 PER_PAGE = 100
 SLEEP_BETWEEN_DELETES = 0.3  # be polite to the WP host
+PROGRESS_EVERY = 50          # log a progress line every N deletes
 
 
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
@@ -60,10 +64,64 @@ def post_to_filter_job(post: Dict) -> Dict:
     }
 
 
+def scan_for_junk(session: requests.Session, max_pages: int) -> tuple[int, List[Dict]]:
+    """Phase 1: walk every page, return (total_seen, list_of_junk_items)."""
+    total_seen = 0
+    junk: List[Dict] = []
+    page = 1
+    while page <= max_pages:
+        posts = fetch_page(session, page)
+        if not posts:
+            break
+        for post in posts:
+            total_seen += 1
+            job_for_filter = post_to_filter_job(post)
+            is_quality, reason, _ = is_high_quality_job(job_for_filter)
+            if not is_quality:
+                junk.append({
+                    "id": post.get("id"),
+                    "title": job_for_filter["title"],
+                    "reason": reason,
+                })
+        logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
+        page += 1
+    return total_seen, junk
+
+
+def delete_junk(session: requests.Session, junk: List[Dict]) -> tuple[int, int]:
+    """Phase 2: DELETE each junk entry. Returns (deleted, failed)."""
+    deleted = 0
+    failed = 0
+    total = len(junk)
+    for i, item in enumerate(junk, start=1):
+        post_id = item["id"]
+        title = item["title"][:80]
+        del_url = f"{WP_URL}/wp-json/wp/v2/job-listings/{post_id}"
+        try:
+            r = session.delete(del_url, params={"force": "true"}, timeout=30)
+            if r.status_code in (200, 204):
+                deleted += 1
+                logger.info("[%d/%d] DELETED id=%s — %s", i, total, post_id, title)
+            elif r.status_code == 404:
+                # Already gone — count as success
+                deleted += 1
+                logger.info("[%d/%d] gone id=%s — %s (already deleted)", i, total, post_id, title)
+            else:
+                failed += 1
+                logger.warning("[%d/%d] DELETE %s -> %s (%s)", i, total, post_id, r.status_code, r.text[:160])
+        except Exception as e:
+            failed += 1
+            logger.warning("[%d/%d] DELETE %s exception: %s", i, total, post_id, e)
+        time.sleep(SLEEP_BETWEEN_DELETES)
+        if i % PROGRESS_EVERY == 0:
+            logger.info("Progress: %d/%d deleted, %d failed", deleted, total, failed)
+    return deleted, failed
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--execute", action="store_true", help="Actually delete instead of dry-run")
-    parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages")
+    parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
     args = parser.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
@@ -72,73 +130,34 @@ def main() -> int:
 
     session = requests.Session()
     session.auth = (WP_USERNAME, WP_APP_PASSWORD)
-    session.headers.update({"User-Agent": "techjobs360-cleanup/1.0"})
+    session.headers.update({"User-Agent": "techjobs360-cleanup/2.0"})
 
     mode = "EXECUTE" if args.execute else "DRY-RUN"
     logger.info("Running cleanup in %s mode against %s", mode, WP_URL)
 
-    total_seen = 0
-    total_junk = 0
-    total_deleted = 0
-    total_failed_delete = 0
-    page = 1
+    # === Phase 1: scan ===
+    logger.info("Phase 1: scanning all pages for junk...")
+    total_seen, junk_list = scan_for_junk(session, args.max_pages)
+    logger.info("Scan complete — seen=%d junk_identified=%d", total_seen, len(junk_list))
 
-    while page <= args.max_pages:
-        posts = fetch_page(session, page)
-        if not posts:
-            break
-        for post in posts:
-            total_seen += 1
-            job_for_filter = post_to_filter_job(post)
-            is_quality, reason, _ = is_high_quality_job(job_for_filter)
-            if is_quality:
-                continue
+    # In dry-run: log every junk item, then exit
+    if not args.execute:
+        for item in junk_list:
+            logger.info("[DRY-RUN] id=%s — %s | reason: %s",
+                        item["id"], item["title"][:80], item["reason"])
+        logger.info("DONE — mode=DRY-RUN seen=%d junk_identified=%d deleted=0 failed=0",
+                    total_seen, len(junk_list))
+        return 0
 
-            total_junk += 1
-            post_id = post.get("id")
-            title_preview = job_for_filter["title"][:80]
-            logger.info("[%s] id=%s — %s | reason: %s", mode, post_id, title_preview, reason)
+    # === Phase 2: delete ===
+    if not junk_list:
+        logger.info("DONE — mode=EXECUTE seen=%d junk_identified=0 deleted=0 failed=0", total_seen)
+        return 0
 
-            if not args.execute:
-                continue
-
-            del_url = f"{WP_URL}/wp-json/wp/v2/job-listings/{post_id}"
-            try:
-                r = session.delete(del_url, params={"force": "true"}, timeout=30)
-                if r.status_code in (200, 204):
-                    total_deleted += 1
-                else:
-                    total_failed_delete += 1
-                    logger.warning("DELETE %s -> %s (%s)", post_id, r.status_code, r.text[:160])
-            except Exception as e:
-                total_failed_delete += 1
-                logger.warning("DELETE %s exception: %s", post_id, e)
-            time.sleep(SLEEP_BETWEEN_DELETES)
-
-        logger.info("Page %d done — seen=%d junk=%d deleted=%d", page, total_seen, total_junk, total_deleted)
-        # When executing, deletions shrink the result set, so stay on page 1.
-        # In dry-run, paginate forward to scan everything.
-        if not args.execute:
-            page += 1
-        else:
-            # Re-fetch page 1 since IDs we deleted are gone; remaining junk shifts up.
-            # Bail out when a fetched page is fully clean (no junk on the page).
-            pre_page_junk = total_junk
-            posts_after = fetch_page(session, 1)
-            if not posts_after:
-                break
-            page_junk_count = 0
-            for p in posts_after:
-                jf = post_to_filter_job(p)
-                ok, _, _ = is_high_quality_job(jf)
-                if not ok:
-                    page_junk_count += 1
-            if page_junk_count == 0:
-                logger.info("Page 1 fully clean — stopping.")
-                break
-
-    logger.info("DONE — mode=%s seen=%d junk_identified=%d deleted=%d failed=%d",
-                mode, total_seen, total_junk, total_deleted, total_failed_delete)
+    logger.info("Phase 2: deleting %d junk entries...", len(junk_list))
+    deleted, failed = delete_junk(session, junk_list)
+    logger.info("DONE — mode=EXECUTE seen=%d junk_identified=%d deleted=%d failed=%d",
+                total_seen, len(junk_list), deleted, failed)
     return 0
 
 
