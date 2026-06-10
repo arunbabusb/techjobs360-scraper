@@ -141,6 +141,31 @@ CSS = """
     .tjobs-job-meta { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
     .tjobs-apply-btn { display: block; text-align: center; }
 }
+
+/* --- AD REVENUE RECOVERY -------------------------------------
+   Overrides the legacy tj360-ad-control rules that clipped mobile
+   ads to 100px and hid in-feed ads. Clipped/hidden ads tank
+   viewability, which tanks CPMs for the whole site.
+   (Also shipped in techjobs360-ad-revenue-fix.php — keeping it here
+   too in case only one deployment path succeeds.) */
+@media (max-width: 768px) {
+    .adsbygoogle,
+    ins.adsbygoogle,
+    .ad-container,
+    [id*="ad-"] {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+}
+.tj-jobs-list .adsbygoogle:nth-child(n+2) {
+    display: block !important;
+}
+ins.adsbygoogle {
+    overflow: visible !important;
+}
+ins.adsbygoogle[data-ad-status="unfilled"] {
+    display: none !important;
+}
 """
 
 # ---------------------------------------------------------------------------

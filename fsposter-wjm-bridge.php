@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
- * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Auto-syncs on activation and daily via cron. Includes responsive admin UI with one-click copy templates.
- * Version: 1.3.0
+ * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Generates a clean plain-text summary (fsp_summary) and backfills empty post excerpts so FSPoster never falls back to raw CSS/JSON content. Auto-syncs on activation and daily via cron.
+ * Version: 1.4.0
  * Author: TechJobs360
  */
 
@@ -27,7 +27,11 @@ define('FSWJM_FIELD_MAP', [
 // ============================================================
 add_action('init', 'fswjm_register_meta');
 function fswjm_register_meta(): void {
-    $fields = ['_company_name', '_job_location', '_application', '_job_expires', '_filled'];
+    $fields = [
+        '_company_name', '_job_location', '_application', '_job_expires', '_filled',
+        // Public aliases: lets the scraper set them directly at publish time
+        'fsp_employer', 'fsp_location', 'fsp_apply_url', 'fsp_deadline', 'fsp_summary',
+    ];
     foreach ($fields as $key) {
         register_post_meta('job_listing', $key, [
             'show_in_rest'  => true,
@@ -59,7 +63,61 @@ function fswjm_sync_fields(int $post_id): void {
         $value = get_post_meta($post_id, $source, true) ?: $fallback;
         update_post_meta($post_id, $alias, $value);
     }
+
+    fswjm_sync_summary($post_id);
     update_option('fswjm_last_sync', time());
+}
+
+/**
+ * Build a clean plain-text summary for social posts and store it as
+ * fsp_summary. Also backfills the post_excerpt DB column when empty —
+ * FSPoster reads post_excerpt directly from the database, and when it is
+ * empty it falls back to raw post content, which for scraped jobs starts
+ * with <style> CSS and JSON-LD — the source of the gibberish social posts.
+ */
+function fswjm_sync_summary(int $post_id): void {
+    $post = get_post($post_id);
+    if (!$post) return;
+
+    // The scraper writes a cleaner summary (built from the raw description)
+    // via REST — never clobber it with the content-derived fallback.
+    $existing = (string) get_post_meta($post_id, 'fsp_summary', true);
+    $summary  = $existing !== '' ? $existing : fswjm_build_summary($post);
+    if ($summary === '') return;
+
+    if ($existing === '') {
+        update_post_meta($post_id, 'fsp_summary', $summary);
+    }
+
+    if (trim((string) $post->post_excerpt) === '') {
+        global $wpdb;
+        // Direct column update: wp_update_post would re-fire save_post_job_listing
+        $wpdb->update($wpdb->posts, ['post_excerpt' => $summary], ['ID' => $post_id]);
+        clean_post_cache($post_id);
+    }
+}
+
+function fswjm_build_summary(WP_Post $post): string {
+    // Prefer the job-description block the scraper wraps the real text in;
+    // this skips the header card (company/badges) and skills tags.
+    $source = $post->post_content;
+    if (preg_match('#<div class="tjobs-description">(.+?)</div>#s', $source, $m)) {
+        $source = $m[1];
+    }
+
+    // wp_strip_all_tags(true) removes <style>/<script> blocks INCLUDING contents
+    $text = wp_strip_all_tags($source, true);
+    $text = preg_replace('/https?:\/\/\S+|\S+@\S+\.\S+/', '', $text);          // URLs, emails
+    $text = preg_replace('/^(Company|Location|Apply(\s+now)?)[:\s]+[^\n.]+[.\n]/im', '', $text);
+    $text = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $text); // emoji
+    $text = trim(preg_replace('/\s+/', ' ', $text));
+
+    if ($text === '') return '';
+    if (mb_strlen($text) <= 240) return $text;
+    $cut = mb_substr($text, 0, 237);
+    $sp  = mb_strrpos($cut, ' ');
+    if ($sp !== false) $cut = mb_substr($cut, 0, $sp);
+    return $cut . '…';
 }
 
 function fswjm_backfill_meta_from_content(int $post_id): void {
@@ -301,6 +359,7 @@ function fswjm_render_admin_page(): void {
                 <tr><td><code>{custom_field_fsp_location}</code></td><td><code>_job_location</code></td><td>Remote</td></tr>
                 <tr><td><code>{custom_field_fsp_apply_url}</code></td><td><code>_application</code></td><td><em>empty</em></td></tr>
                 <tr><td><code>{custom_field_fsp_deadline}</code></td><td><code>_job_expires</code></td><td><em>empty</em></td></tr>
+                <tr><td><code>{custom_field_fsp_summary}</code></td><td>clean plain-text job summary (no CSS/HTML)</td><td><em>generated from content</em></td></tr>
             </tbody>
         </table>
 
@@ -327,7 +386,7 @@ function fswjm_render_admin_page(): void {
                 </div>
                 <div class="fswjm-tpl-body">
                     <textarea id="tpl-linkedin" rows="13" readonly onclick="this.select()"><?php echo esc_textarea(fswjm_linkedin_template()); ?></textarea>
-                    <div class="tpl-note">Only uses fields that always have a value — <code>{title}</code>, <code>{excerpt}</code>, <code>{short_link}</code> and the two bridge aliases.</div>
+                    <div class="tpl-note">Uses <code>{custom_field_fsp_summary}</code> — a clean plain-text summary the bridge guarantees for every job, so posts never show raw CSS/HTML.</div>
                 </div>
             </div>
             <div class="fswjm-tpl-card">
@@ -347,29 +406,30 @@ function fswjm_render_admin_page(): void {
 
 function fswjm_linkedin_template(): string {
     return <<<'TPL'
-💼 {custom_field_fsp_employer} is hiring: {post_title}
+🚀 Job Opening: {post_title}
 
-📍 {custom_field_fsp_location}
+🏢 Company: {custom_field_fsp_employer}
+📍 Location: {custom_field_fsp_location}
 
-📋 About the role:
-{post_excerpt}
+{custom_field_fsp_summary}
 
-✅ Apply directly on their site → {post_url}
+👉 Full details and how to apply:
+{post_url}
 
-#TechJobs #Hiring #RemoteWork #CareerOpportunities
+#TechJobs #Hiring #SoftwareJobs #RemoteWork
 TPL;
 }
 
 function fswjm_telegram_template(): string {
     return <<<'TPL'
-💼 *{custom_field_fsp_employer}* is hiring
+🚀 *{post_title}*
 
-🎯 *Role:* {post_title}
+🏢 *Company:* {custom_field_fsp_employer}
 📍 *Location:* {custom_field_fsp_location}
 
-{post_excerpt}
+{custom_field_fsp_summary}
 
-🔗 [Apply on their site]({post_url})
+👉 [View full job & apply]({post_url})
 
 #TechJobs #Hiring
 TPL;
