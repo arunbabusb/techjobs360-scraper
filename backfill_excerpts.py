@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
-"""Backfill empty post_excerpt on job_listing posts so FSPoster never falls
-back to raw content (CSS/JSON gibberish). Runs against live WP REST API."""
+"""Backfill the fsp_summary meta on job_listing posts so FSPoster posts a
+clean plain-text summary instead of falling back to raw content (CSS/JSON
+gibberish). Runs against the live WP REST API.
+
+NOTE: we write the `fsp_summary` POST META, not post_excerpt — WP Job
+Manager's job_listing type does not register 'excerpt' support, so REST
+writes to the excerpt field return 200 but are silently dropped. Meta
+writes persist. The bridge plugin's daily cron fills the same field
+server-side; this sweep is a one-time accelerator / safety net."""
 import html
 import os
 import re
@@ -8,6 +15,7 @@ import sys
 import time
 
 import requests
+from concurrent.futures import ThreadPoolExecutor
 
 SITE = (os.environ.get("WP_URL") or "https://www.techjobs360.com").rstrip("/")
 WP = SITE + "/wp-json/wp/v2/job-listings"
@@ -54,46 +62,60 @@ def req(method, url, **kw):
     return None
 
 
+def write_excerpt(p):
+    """Build + write one fsp_summary. Returns 'updated' | 'skipped' | 'failed'."""
+    if str((p.get("meta") or {}).get("fsp_summary") or "").strip():
+        return "skipped"
+    summary = summarize(((p.get("content") or {}).get("raw") or ""))
+    if not summary:
+        return "skipped"
+    # Write the fsp_summary META (persists) — NOT excerpt (silently dropped:
+    # job_listing has no excerpt support). ?rest_route= form evades the host
+    # WAF rule that 403s writes to the /wp-json/wp/v2/job-listings/{id} path.
+    u = req("POST", f"{SITE}/?rest_route=/wp/v2/job-listings/{p['id']}",
+            json={"meta": {"fsp_summary": summary}}, timeout=45)
+    if u is not None and u.status_code == 200:
+        return "updated"
+    code = u.status_code if u is not None else "timeout"
+    print(f"id={p['id']} HTTP {code}", flush=True)
+    return "failed"
+
+
+# Each job update fires the bridge + SEO save_post hooks server-side (~5-10s
+# per write), so writes are run concurrently to keep total runtime sane.
+WORKERS = int(os.environ.get("BACKFILL_WORKERS", "6"))
+
+
 def main():
-    page, scanned, updated, failed = 1, 0, 0, 0
-    while True:
-        r = req("GET", WP, params={"context": "edit", "per_page": 50, "page": page,
-                                   "status": "publish", "_fields": "id,excerpt,content"}, timeout=90)
-        if r is None:
-            print(f"page {page}: giving up after retries", flush=True)
-            break
-        if r.status_code == 400 and "invalid_page_number" in r.text:
-            break
-        if r.status_code != 200:
-            print(f"page {page}: HTTP {r.status_code} {r.text[:120]}", flush=True)
-            time.sleep(5)
-            continue
-        posts = r.json()
-        if not posts:
-            break
-        for p in posts:
-            scanned += 1
-            raw_ex = ((p.get("excerpt") or {}).get("raw") or "").strip()
-            if raw_ex:
+    page, scanned, updated, failed, skipped = 1, 0, 0, 0, 0
+    with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        while True:
+            r = req("GET", WP, params={"context": "edit", "per_page": 50, "page": page,
+                                       "status": "publish", "_fields": "id,meta,content"}, timeout=90)
+            if r is None:
+                print(f"page {page}: giving up after retries", flush=True)
+                break
+            if r.status_code == 400 and "invalid_page_number" in r.text:
+                break
+            if r.status_code != 200:
+                print(f"page {page}: HTTP {r.status_code} {r.text[:120]}", flush=True)
+                time.sleep(5)
                 continue
-            summary = summarize(((p.get("content") or {}).get("raw") or ""))
-            if not summary:
-                continue
-            # ?rest_route= form evades a host WAF rule blocking writes to
-            # the /wp-json/wp/v2/job-listings/{id} path
-            u = req("POST", f"{SITE}/?rest_route=/wp/v2/job-listings/{p['id']}",
-                    json={"excerpt": summary}, timeout=45)
-            if u is not None and u.status_code == 200:
-                updated += 1
-            else:
-                failed += 1
-                code = u.status_code if u is not None else "timeout"
-                print(f"id={p['id']} HTTP {code}", flush=True)
-            time.sleep(0.15)
-        if page % 5 == 0:
-            print(f"page {page}: scanned={scanned} updated={updated} failed={failed}", flush=True)
-        page += 1
-    print(f"DONE scanned={scanned} updated={updated} failed={failed}", flush=True)
+            posts = r.json()
+            if not posts:
+                break
+            scanned += len(posts)
+            for result in pool.map(write_excerpt, posts):
+                if result == "updated":
+                    updated += 1
+                elif result == "failed":
+                    failed += 1
+                else:
+                    skipped += 1
+            print(f"page {page}: scanned={scanned} updated={updated} "
+                  f"skipped={skipped} failed={failed}", flush=True)
+            page += 1
+    print(f"DONE scanned={scanned} updated={updated} skipped={skipped} failed={failed}", flush=True)
     return 0
 
 
