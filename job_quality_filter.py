@@ -149,9 +149,32 @@ SUSPICIOUS_URL_PATTERNS = [
 # Non-English title signals (compiled once at module load)
 NON_ENGLISH_SIGNALS = [re.compile(p) for p in [
     r'\b(und|oder|f[uü]r|mit|von|bei|als|auf|in der|in die|zur|zum|wir suchen|gesucht)\b',  # German
+    r'\b(initiativbewerbung|bewerbung|stellenangebot|entwickler(in)?|mitarbeiter(in)?'      # German job-ad nouns
+    r'|vollzeit|teilzeit|festanstellung|alle identit[aä]ten)\b',
+    # German "(m/w/d)" gender marker — requires the 'w' (weiblich); English ads use "(m/f/d)"
+    r'\(\s*(m\s*/\s*w|w\s*/\s*m)\s*(/\s*[dx])?\s*\)',
     r'\b(pour|avec|dans|nous recherchons|poste de|offre d)\b',   # French
     r'\b(para|con|por|empresa|trabajar|buscamos)\b',             # Spanish job ads
 ]]
+
+# High-frequency foreign function words; a description dense with these is not English.
+# Checked against the first ~800 chars, word-boundary matched, case-insensitive.
+FOREIGN_DESC_STOPWORDS = re.compile(
+    r'\b(und|oder|nicht|für|wir|sie|der|die|das|ein|eine|mit|auf|werden|sind'   # German
+    r'|nous|vous|être|avec|pour|les|des|une|dans|sont'                          # French
+    r'|nosotros|usted|para|con|los|las|una|está|según|años)\b',
+    re.IGNORECASE,
+)
+
+
+def _looks_non_english(description: str) -> bool:
+    """True when the description is dominated by non-English function words."""
+    sample = description[:800]
+    words = sample.split()
+    if len(words) < 20:
+        return False
+    hits = len(FOREIGN_DESC_STOPWORDS.findall(sample))
+    return hits / len(words) > 0.08  # ~1 in 12 words is a foreign stopword
 
 
 def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
@@ -237,6 +260,11 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
         return False, f"Description too short: {len(description)} chars", 0
+
+    # Check 4b: Non-English description (German/French/Spanish listings slip through
+    # title checks when the title is in English, e.g. "Software Engineer (m/w/d)")
+    if _looks_non_english(description):
+        return False, f"Non-English description: {title[:60]}", 0
 
     # Give bonus for detailed descriptions
     if len(description) > 500:

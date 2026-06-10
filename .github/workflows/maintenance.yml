@@ -1,0 +1,47 @@
+name: Site Maintenance (cleanup + excerpt backfill)
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually delete junk/duplicates (false = dry-run)'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Cleanup junk, foreign-language and duplicate jobs
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ "${{ inputs.execute }}" = "true" ]; then
+            python cleanup_junk_jobs.py --execute
+          else
+            python cleanup_junk_jobs.py
+          fi
+
+      - name: Backfill empty excerpts (fixes FSPoster gibberish fallback)
+        if: ${{ inputs.execute }}
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python backfill_excerpts.py
