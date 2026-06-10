@@ -1031,6 +1031,20 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '.tjobs-apply-btn{display:block;text-align:center;padding:14px;border-radius:8px}'
         '.tj360-apply-btn{display:block!important;text-align:center!important;padding:14px!important}'
         '.tjobs-description{font-size:.93rem;line-height:1.75}}'
+        # Dark mode: the site toggles [data-theme="dark"] (page bg #0f172a).
+        # Recolor text/cards so this post stays readable; light mode untouched.
+        '[data-theme="dark"] .tjobs-header-card{background:#1e293b;border-left-color:#3b82f6}'
+        '[data-theme="dark"] .tjobs-company-name,'
+        '[data-theme="dark"] .tjobs-description h2,'
+        '[data-theme="dark"] .tjobs-description h3.tjobs-section-h{color:#f1f5f9;border-bottom-color:#334155}'
+        '[data-theme="dark"] .tjobs-description,'
+        '[data-theme="dark"] .tjobs-description p,'
+        '[data-theme="dark"] .tjobs-description li{color:#cbd5e1!important}'
+        '[data-theme="dark"] .tjobs-apply-cta{background:#1e293b;border-color:#334155}'
+        '[data-theme="dark"] .tjobs-apply-msg{color:#cbd5e1!important}'
+        '[data-theme="dark"] .tjobs-loc{background:#334155;color:#e2e8f0}'
+        '[data-theme="dark"] .tjobs-region{background:#1e3a5f;color:#bfdbfe}'
+        '[data-theme="dark"] .tjobs-skill{background:#064e3b;color:#a7f3d0}'
         '</style>'
     )
 
