@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Ad Revenue Fix
  * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters "Delay JavaScript" so ads load for every visitor, not only after interaction. 2) Overrides legacy CSS that clipped mobile ads to 100px and hid in-feed ads. 3) Adds dark-mode color overrides so scraped job posts stay readable under the site's [data-theme="dark"] toggle.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Author: TechJobs360
  */
 
@@ -121,6 +121,44 @@ function tj360_ad_recovery_css(): void {
     /* Apply button keeps its blue — just lift contrast on hover */
     [data-theme="dark"] .tjobs-apply-btn,
     [data-theme="dark"] .tj360-apply-btn { box-shadow: 0 2px 10px rgba(0,0,0,.5) !important; }
+
+    /* --- Growth-Suite CTA cards (resume review / builder / LinkedIn) ---
+       These hardcode a white card bg but their h4/p inherit the theme's
+       light text var, so in dark mode it's white-on-white = invisible.
+       Recolor the cards to the dark surface with light text. */
+    [data-theme="dark"] .tj360gs-cta-card {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+    [data-theme="dark"] .tj360gs-cta-card h4 { color: #f1f5f9 !important; }
+    [data-theme="dark"] .tj360gs-cta-card p  { color: #cbd5e1 !important; }
+    [data-theme="dark"] .tj360gs-cta-section,
+    [data-theme="dark"] .tj360gs-cta-grid { color: #f1f5f9 !important; }
+    [data-theme="dark"] .tj360gs-cta-section > h2,
+    [data-theme="dark"] .tj360gs-cta-section > h3 { color: #f8fafc !important; }
+
+    /* --- Mobile menu drawer ---
+       Astra hardcodes the drawer bg white (#fff) and menu links use
+       --ast-global-color-3 which goes light in dark mode → invisible
+       grey-on-white. Make the drawer dark to match the theme with
+       readable light links. */
+    [data-theme="dark"] .ast-mobile-popup-drawer.active .ast-mobile-popup-inner,
+    [data-theme="dark"] .ast-mobile-popup-drawer.active .ast-mobile-header-content,
+    [data-theme="dark"] .ast-mobile-header-wrap .ast-mobile-header-content {
+        background-color: #0f172a !important;
+    }
+    [data-theme="dark"] .ast-mobile-popup-drawer .menu-link,
+    [data-theme="dark"] .ast-mobile-popup-drawer .menu-item > .menu-link,
+    [data-theme="dark"] .ast-mobile-popup-drawer .ast-menu-toggle,
+    [data-theme="dark"] .ast-mobile-popup-drawer .sub-menu .menu-link {
+        color: #e2e8f0 !important;
+    }
+    [data-theme="dark"] .ast-mobile-popup-drawer .menu-item,
+    [data-theme="dark"] .ast-mobile-popup-drawer .sub-menu {
+        border-color: #1e293b !important;
+        background-color: transparent !important;
+    }
+    [data-theme="dark"] .ast-mobile-popup-drawer .menu-toggle-close { color: #e2e8f0 !important; }
     </style>
     <?php
 }
