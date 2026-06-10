@@ -19,6 +19,7 @@ Run modes:
 import argparse
 import logging
 import os
+import re
 import sys
 import time
 from typing import Dict, List
@@ -65,9 +66,16 @@ def post_to_filter_job(post: Dict) -> Dict:
 
 
 def scan_for_junk(session: requests.Session, max_pages: int) -> tuple[int, List[Dict]]:
-    """Phase 1: walk every page, return (total_seen, list_of_junk_items)."""
+    """Phase 1: walk every page, return (total_seen, list_of_junk_items).
+
+    Flags two kinds of junk:
+      1. Posts failing the quality filter (spam, non-English, forum noise, ...)
+      2. Duplicate listings — same normalized title + company. The oldest post
+         is kept (it is the one search engines indexed); newer copies go.
+    """
     total_seen = 0
     junk: List[Dict] = []
+    keepers: List[Dict] = []
     page = 1
     while page <= max_pages:
         posts = fetch_page(session, page)
@@ -83,9 +91,47 @@ def scan_for_junk(session: requests.Session, max_pages: int) -> tuple[int, List[
                     "title": job_for_filter["title"],
                     "reason": reason,
                 })
+            else:
+                keepers.append({
+                    "id": post.get("id"),
+                    "title": job_for_filter["title"],
+                    "company": job_for_filter["company"],
+                    "date": post.get("date") or "",
+                })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
         page += 1
+
+    junk.extend(find_duplicates(keepers))
     return total_seen, junk
+
+
+def find_duplicates(posts: List[Dict]) -> List[Dict]:
+    """Group quality posts by normalized title+company; flag all but the oldest."""
+    groups: Dict[str, List[Dict]] = {}
+    for p in posts:
+        t_norm = re.sub(r"[^a-z0-9]", "", p["title"].lower())
+        c_norm = re.sub(r"[^a-z0-9]", "", p["company"].lower())
+        # Require a real company name — title-only matching would merge
+        # legitimately distinct "Senior Software Engineer" posts.
+        if not t_norm or not c_norm or c_norm == "company":
+            continue
+        groups.setdefault(f"{t_norm}::{c_norm}", []).append(p)
+
+    dupes: List[Dict] = []
+    for items in groups.values():
+        if len(items) < 2:
+            continue
+        items.sort(key=lambda x: x["date"])  # oldest first
+        original = items[0]
+        for dup in items[1:]:
+            dupes.append({
+                "id": dup["id"],
+                "title": dup["title"],
+                "reason": f"Duplicate of post {original['id']} (same title + company)",
+            })
+    if dupes:
+        logger.info("Duplicate scan: %d duplicate post(s) flagged", len(dupes))
+    return dupes
 
 
 def delete_junk(session: requests.Session, junk: List[Dict]) -> tuple[int, int]:

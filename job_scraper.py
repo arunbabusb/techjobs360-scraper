@@ -918,6 +918,16 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     plain_desc = re.sub(r'\s+', ' ', plain_desc).strip()
     excerpt = plain_desc[:157].rsplit(' ', 1)[0] + '...' if len(plain_desc) > 157 else plain_desc
 
+    # Social-media summary (used by FSPoster via the fsp_summary custom field):
+    # no URLs/emails, skips generic lead-ins, longer than the SEO excerpt so the
+    # post reads like a description rather than a fragment.
+    social_src = re.sub(r'https?://\S+|\S+@\S+\.\S+', '', plain_desc)
+    social_src = re.sub(
+        r'^(About (the )?(role|job|company|team|us)|Job Description|Overview|Description|Summary)[:\s\-–—]+',
+        '', social_src, flags=re.IGNORECASE)
+    social_src = re.sub(r'\s+', ' ', social_src).strip()
+    social_summary = (social_src[:237].rsplit(' ', 1)[0] + '…') if len(social_src) > 237 else social_src
+
     # schema.org JobPosting JSON-LD (Google Jobs / rich results)
     schema: Dict = {
         "@context": "https://schema.org",
@@ -1052,7 +1062,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_job_location": location,
             "_application": apply_url,
             "_job_expires": "",
-            "_filled": "0"
+            "_filled": "0",
+            # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
+            # Registered for REST by the FSPoster-WJM bridge plugin; silently
+            # ignored by WordPress if the bridge is not installed.
+            "fsp_employer": company,
+            "fsp_location": location or "Remote",
+            "fsp_apply_url": apply_url,
+            "fsp_summary": social_summary,
         }
     }
 
@@ -1297,8 +1314,15 @@ def main():
     logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
     total_new = 0
-    # Semantic dedup: catches same job posted from two different sources in one run
+    # Semantic dedup: catches same job posted from two different sources.
+    # Seeded from the persisted dedup file so a job already posted from source A
+    # is not re-posted later when source B serves it under a different URL.
     semantic_seen: Set[str] = set()
+    for entry in dedup:
+        t_norm = re.sub(r'[^a-z0-9]', '', (entry.get("title") or "").lower())
+        c_norm = re.sub(r'[^a-z0-9]', '', (entry.get("company") or "").lower())
+        if t_norm and c_norm:
+            semantic_seen.add(f"{t_norm}::{c_norm}")
 
     for cont_id in continents:
         cont_data = continents_cfg.get(cont_id, {})
