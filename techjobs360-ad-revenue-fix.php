@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Ad Revenue Fix
  * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters "Delay JavaScript" so ads load for every visitor, not only after interaction. 2) Overrides legacy CSS that clipped mobile ads to 100px and hid in-feed ads. 3) Adds dark-mode color overrides so scraped job posts stay readable under the site's [data-theme="dark"] toggle.
- * Version: 1.2.0
+ * Version: 1.3.0
  * Author: TechJobs360
  */
 
@@ -159,6 +159,21 @@ function tj360_ad_recovery_css(): void {
         background-color: transparent !important;
     }
     [data-theme="dark"] .ast-mobile-popup-drawer .menu-toggle-close { color: #e2e8f0 !important; }
+
+    /* --- Category card icons ---
+       The icon tile is rendered at opacity:.15 with a 12%-transparent
+       colour tint — barely visible in light mode and effectively
+       invisible on the dark category cards. Lift opacity and brighten
+       the tile + glyph so each category icon reads clearly in dark mode. */
+    [data-theme="dark"] .tj-category-card__icon {
+        opacity: 1 !important;
+        background: color-mix(in srgb, var(--cat-color, var(--tj-primary)) 24%, transparent) !important;
+    }
+    [data-theme="dark"] .tj-category-card__icon svg {
+        opacity: 1 !important;
+        color: var(--cat-color, var(--tj-primary)) !important;
+        filter: brightness(1.45) saturate(1.15);
+    }
     </style>
     <?php
 }
