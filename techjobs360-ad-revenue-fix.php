@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Ad Revenue Fix
- * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters "Delay JavaScript" so ads load for every visitor, not only after interaction. 2) Overrides legacy CSS that clipped mobile ads to 100px and hid in-feed ads — both of which destroy viewability and CPMs.
- * Version: 1.0.0
+ * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters "Delay JavaScript" so ads load for every visitor, not only after interaction. 2) Overrides legacy CSS that clipped mobile ads to 100px and hid in-feed ads. 3) Adds dark-mode color overrides so scraped job posts stay readable under the site's [data-theme="dark"] toggle.
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -77,6 +77,50 @@ function tj360_ad_recovery_css(): void {
     ins.adsbygoogle[data-ad-status="unfilled"] {
         display: none !important;
     }
+
+    /* ========================================================
+       DARK-MODE FIX for scraped job posts.
+       Job posts carry hardcoded LIGHT colors inline (.tjobs-* /
+       .tj360-*). Under the site's [data-theme="dark"] toggle the
+       page goes dark (#0f172a) but that inline text stayed dark
+       grey — unreadable. These global overrides recolor every
+       existing AND future job post for dark mode. Light mode is
+       untouched. */
+    [data-theme="dark"] .tjobs-header-card,
+    [data-theme="dark"] .tj360-quick-facts {
+        background: #1e293b !important;
+        border-left-color: #3b82f6 !important;
+    }
+    [data-theme="dark"] .tjobs-company-name,
+    [data-theme="dark"] .tjobs-description h2,
+    [data-theme="dark"] .tjobs-description h3,
+    [data-theme="dark"] .tjobs-section-h {
+        color: #f1f5f9 !important;
+        border-bottom-color: #334155 !important;
+    }
+    [data-theme="dark"] .tjobs-description,
+    [data-theme="dark"] .tjobs-description p,
+    [data-theme="dark"] .tjobs-description li,
+    [data-theme="dark"] .tj360-description,
+    [data-theme="dark"] .tj360-description p,
+    [data-theme="dark"] .tj360-description li {
+        color: #cbd5e1 !important;
+    }
+    [data-theme="dark"] .tjobs-apply-cta,
+    [data-theme="dark"] .tj360-apply-box {
+        background: #1e293b !important;
+        border-color: #334155 !important;
+    }
+    [data-theme="dark"] .tjobs-apply-msg {
+        color: #cbd5e1 !important;
+    }
+    /* Pastel badges/skills: deepen so light pills don't glare on dark */
+    [data-theme="dark"] .tjobs-loc { background: #334155 !important; color: #e2e8f0 !important; }
+    [data-theme="dark"] .tjobs-region { background: #1e3a5f !important; color: #bfdbfe !important; }
+    [data-theme="dark"] .tjobs-skill { background: #064e3b !important; color: #a7f3d0 !important; }
+    /* Apply button keeps its blue — just lift contrast on hover */
+    [data-theme="dark"] .tjobs-apply-btn,
+    [data-theme="dark"] .tj360-apply-btn { box-shadow: 0 2px 10px rgba(0,0,0,.5) !important; }
     </style>
     <?php
 }
