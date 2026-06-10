@@ -42,11 +42,26 @@ def summarize(content_raw: str) -> str:
     return (cut[:sp] if sp > 0 else cut) + "…"
 
 
+def req(method, url, **kw):
+    """Request with retry/backoff so one slow response can't kill the run."""
+    for attempt in range(5):
+        try:
+            return S.request(method, url, **kw)
+        except requests.exceptions.RequestException as e:
+            wait = 2 * (attempt + 1)
+            print(f"  {method} retry {attempt+1}/5 after {e.__class__.__name__}; sleep {wait}s", flush=True)
+            time.sleep(wait)
+    return None
+
+
 def main():
     page, scanned, updated, failed = 1, 0, 0, 0
     while True:
-        r = S.get(WP, params={"context": "edit", "per_page": 50, "page": page,
-                              "status": "publish", "_fields": "id,excerpt,content"}, timeout=60)
+        r = req("GET", WP, params={"context": "edit", "per_page": 50, "page": page,
+                                   "status": "publish", "_fields": "id,excerpt,content"}, timeout=90)
+        if r is None:
+            print(f"page {page}: giving up after retries", flush=True)
+            break
         if r.status_code == 400 and "invalid_page_number" in r.text:
             break
         if r.status_code != 200:
@@ -66,15 +81,16 @@ def main():
                 continue
             # ?rest_route= form evades a host WAF rule blocking writes to
             # the /wp-json/wp/v2/job-listings/{id} path
-            u = S.post(f"{SITE}/?rest_route=/wp/v2/job-listings/{p['id']}",
-                       json={"excerpt": summary}, timeout=30)
-            if u.status_code == 200:
+            u = req("POST", f"{SITE}/?rest_route=/wp/v2/job-listings/{p['id']}",
+                    json={"excerpt": summary}, timeout=45)
+            if u is not None and u.status_code == 200:
                 updated += 1
             else:
                 failed += 1
-                print(f"id={p['id']} HTTP {u.status_code}", flush=True)
+                code = u.status_code if u is not None else "timeout"
+                print(f"id={p['id']} HTTP {code}", flush=True)
             time.sleep(0.15)
-        if page % 10 == 0:
+        if page % 5 == 0:
             print(f"page {page}: scanned={scanned} updated={updated} failed={failed}", flush=True)
         page += 1
     print(f"DONE scanned={scanned} updated={updated} failed={failed}", flush=True)
