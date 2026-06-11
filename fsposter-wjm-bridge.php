@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
  * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Generates a clean plain-text summary (fsp_summary) and backfills empty post excerpts so FSPoster never falls back to raw CSS/JSON content. Auto-syncs on activation and daily via cron.
- * Version: 1.4.0
+ * Version: 1.5.0
  * Author: TechJobs360
  */
 
@@ -61,6 +61,13 @@ function fswjm_sync_fields(int $post_id): void {
     foreach (FSWJM_FIELD_MAP as $alias => $cfg) {
         [$source, $fallback] = $cfg;
         $value = get_post_meta($post_id, $source, true) ?: $fallback;
+        // Employer field sometimes captures a "Name Location: X Region: Y"
+        // run from the WP Automation Pro body — keep only the company name.
+        if ($alias === 'fsp_employer') {
+            $value = trim(preg_split('/\b(?:Location|Region|Source|Apply)\b\s*:?/i', $value)[0]);
+            $value = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $value);
+            $value = trim($value, " :-•|") ?: $fallback;
+        }
         update_post_meta($post_id, $alias, $value);
     }
 
@@ -98,18 +105,30 @@ function fswjm_sync_summary(int $post_id): void {
 }
 
 function fswjm_build_summary(WP_Post $post): string {
-    // Prefer the job-description block the scraper wraps the real text in;
+    // Prefer the job-description block the poster wraps the real text in;
     // this skips the header card (company/badges) and skills tags.
+    // Handles both the scraper (tjobs-description) and WP Automation Pro
+    // (tj360-description) post formats.
     $source = $post->post_content;
-    if (preg_match('#<div class="tjobs-description">(.+?)</div>#s', $source, $m)) {
+    if (preg_match('#<div class="(?:tjobs|tj360)-description">(.+?)</div>#s', $source, $m)) {
         $source = $m[1];
     }
 
     // wp_strip_all_tags(true) removes <style>/<script> blocks INCLUDING contents
     $text = wp_strip_all_tags($source, true);
     $text = preg_replace('/https?:\/\/\S+|\S+@\S+\.\S+/', '', $text);          // URLs, emails
-    $text = preg_replace('/^(Company|Location|Apply(\s+now)?)[:\s]+[^\n.]+[.\n]/im', '', $text);
     $text = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $text); // emoji
+
+    // WP Automation Pro embeds a "Company: X Location: Y Region: Z Source: W
+    // Apply Now Job Description ..." header in the body. Drop everything up to
+    // and including the "Job Description" marker so the real text starts clean.
+    if (preg_match('/Job Description\*?\s*[:\-]?\s*/i', $text, $m, PREG_OFFSET_CAPTURE)) {
+        $text = substr($text, $m[0][1] + strlen($m[0][0]));
+    }
+    // Strip any leading Company/Location/Region/Source/Apply label runs
+    $text = preg_replace('/^(?:\s*(?:Company|Location|Region|Source|Apply(?:\s*Now)?)\s*:?[^\n]*?(?=\s(?:Company|Location|Region|Source|Apply|[A-Z][a-z])))+/i', '', $text);
+    $text = preg_replace('/^(Company|Location|Apply(\s+now)?)[:\s]+[^\n.]+[.\n]/im', '', $text);
+    $text = preg_replace('/\*Remote Position\*/i', '', $text);
     $text = trim(preg_replace('/\s+/', ' ', $text));
 
     if ($text === '') return '';
@@ -125,9 +144,12 @@ function fswjm_backfill_meta_from_content(int $post_id): void {
     if (!$post) return;
     $content = wp_strip_all_tags($post->post_content);
 
-    // Extract "Company: CommandLink" pattern the scraper embeds in content
+    // Extract "Company: X" pattern the poster embeds in content. Stop the
+    // capture at the next label (Location/Region/Source/Apply) or any emoji,
+    // otherwise the WP Automation Pro run-on body bleeds "Location: ..." into
+    // the company name.
     if (empty(get_post_meta($post_id, '_company_name', true))) {
-        if (preg_match('/Company[:\s]+([^\n\r📩🌍🚀]+)/u', $content, $m)) {
+        if (preg_match('/Company[:\s]+(.+?)(?=\s*(?:Location|Region|Source|Apply|[\x{1F300}-\x{1FFFF}])|$)/u', $content, $m)) {
             $company = trim(preg_replace('/[\x{1F300}-\x{1FFFF}]/u', '', $m[1]));
             if ($company) update_post_meta($post_id, '_company_name', $company);
         }
