@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Ad Revenue Fix
  * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters "Delay JavaScript" so ads load for every visitor, not only after interaction. 2) Overrides legacy CSS that clipped mobile ads to 100px and hid in-feed ads. 3) Adds dark-mode color overrides so scraped job posts stay readable under the site's [data-theme="dark"] toggle.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: TechJobs360
  */
 
@@ -138,41 +138,43 @@ function tj360_ad_recovery_css(): void {
     [data-theme="dark"] .tj360gs-cta-section > h3 { color: #f8fafc !important; }
 
     /* --- Mobile menu drawer ---
-       Astra hardcodes the drawer bg white (#fff) and menu links use
-       --ast-global-color-3 which goes light in dark mode → invisible
-       grey-on-white. Make the drawer dark to match the theme with
-       readable light links. */
-    [data-theme="dark"] .ast-mobile-popup-drawer.active .ast-mobile-popup-inner,
-    [data-theme="dark"] .ast-mobile-popup-drawer.active .ast-mobile-header-content,
-    [data-theme="dark"] .ast-mobile-header-wrap .ast-mobile-header-content {
-        background-color: #0f172a !important;
-    }
+       The off-canvas drawer (.ast-mobile-header-content) is hardcoded
+       white. In dark mode the menu links inherit a light colour → faint
+       grey-on-white, near invisible. Rather than fight the hardcoded white
+       bg, keep the drawer light and force the link text DARK so it always
+       reads. Covers Astra's builder-mobile + popup markup variants. */
+    [data-theme="dark"] .ast-mobile-header-content .menu-link,
+    [data-theme="dark"] .ast-mobile-header-content .menu-item > a,
+    [data-theme="dark"] .ast-builder-menu-mobile .menu-link,
+    [data-theme="dark"] .ast-builder-menu-mobile .menu-item > a,
     [data-theme="dark"] .ast-mobile-popup-drawer .menu-link,
-    [data-theme="dark"] .ast-mobile-popup-drawer .menu-item > .menu-link,
-    [data-theme="dark"] .ast-mobile-popup-drawer .ast-menu-toggle,
-    [data-theme="dark"] .ast-mobile-popup-drawer .sub-menu .menu-link {
-        color: #e2e8f0 !important;
+    [data-theme="dark"] .ast-mobile-popup-drawer .menu-item > a,
+    [data-theme="dark"] .ast-mobile-header-content .ast-menu-toggle,
+    [data-theme="dark"] .ast-builder-menu-mobile .ast-menu-toggle {
+        color: #1e293b !important;
     }
-    [data-theme="dark"] .ast-mobile-popup-drawer .menu-item,
-    [data-theme="dark"] .ast-mobile-popup-drawer .sub-menu {
-        border-color: #1e293b !important;
-        background-color: transparent !important;
+    [data-theme="dark"] .ast-mobile-header-content .sub-menu .menu-link,
+    [data-theme="dark"] .ast-builder-menu-mobile .sub-menu .menu-link {
+        color: #334155 !important;
     }
-    [data-theme="dark"] .ast-mobile-popup-drawer .menu-toggle-close { color: #e2e8f0 !important; }
 
-    /* --- Category card icons ---
-       The icon tile is rendered at opacity:.15 with a 12%-transparent
-       colour tint — barely visible in light mode and effectively
-       invisible on the dark category cards. Lift opacity and brighten
-       the tile + glyph so each category icon reads clearly in dark mode. */
-    [data-theme="dark"] .tj-category-card__icon {
+    /* --- Category card icons (light AND dark) ---
+       The icon tile renders at opacity:.15, which hides the glyph in BOTH
+       themes (the SVG is full-colour; only the wrapper opacity dims it).
+       Lift opacity so the icon shows, with a soft colour-tint backing. */
+    .tj-category-card__icon {
         opacity: 1 !important;
-        background: color-mix(in srgb, var(--cat-color, var(--tj-primary)) 24%, transparent) !important;
+        background: color-mix(in srgb, var(--cat-color, var(--tj-primary)) 16%, transparent) !important;
     }
-    [data-theme="dark"] .tj-category-card__icon svg {
+    .tj-category-card__icon svg {
         opacity: 1 !important;
         color: var(--cat-color, var(--tj-primary)) !important;
-        filter: brightness(1.45) saturate(1.15);
+    }
+    [data-theme="dark"] .tj-category-card__icon {
+        background: color-mix(in srgb, var(--cat-color, var(--tj-primary)) 26%, transparent) !important;
+    }
+    [data-theme="dark"] .tj-category-card__icon svg {
+        filter: brightness(1.4) saturate(1.15);
     }
     </style>
     <?php
