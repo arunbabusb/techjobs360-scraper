@@ -404,6 +404,15 @@ def main():
     stylesheet = get_active_theme()
     log.info("Active theme stylesheet slug: %s", stylesheet or "(unknown)")
 
+    # Also deploy the TechJobs360 Speed Optimizer plugin (best effort — never blocks
+    # the CSS step). Runs here, before the early returns below.
+    try:
+        import deploy_speed_optimizer
+        log.info("── Deploying TechJobs360 Speed Optimizer plugin ──")
+        deploy_speed_optimizer.main()
+    except Exception as e:  # noqa: BLE001
+        log.warning("Speed Optimizer deploy skipped: %s", e)
+
     if apply_via_custom_css_post(stylesheet or "style"):
         log.info("CSS applied successfully via Additional CSS.")
         return
