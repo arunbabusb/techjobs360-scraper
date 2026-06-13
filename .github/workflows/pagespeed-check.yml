@@ -1,0 +1,40 @@
+name: PageSpeed Check (mobile + desktop)
+
+# Measures live PageSpeed Insights scores for the homepage on both mobile and
+# desktop. Run it before and after applying the speed optimization to see the
+# difference. Add a PAGESPEED_API_KEY secret (free) for reliable, non-rate-limited
+# runs: https://developers.google.com/speed/docs/insights/v5/get-started
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'URL to test'
+        required: false
+        default: 'https://www.techjobs360.com/'
+      min_score:
+        description: 'Fail the run if any score is below this (0 = never fail)'
+        required: false
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  pagespeed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run PageSpeed Insights (mobile + desktop)
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: |
+          python pagespeed_check.py \
+            --url "${{ inputs.url }}" \
+            --min-score "${{ inputs.min_score }}"
