@@ -1,0 +1,227 @@
+/**
+ * TechJobs360 Speed Optimizer — Code Snippets / WPCode version (v1.0.0)
+ *
+ * HOW TO ADD (Code Snippets):  Snippets → Add New → Functions (PHP) → paste everything
+ *   below → set "Run snippet everywhere" → Save Changes and Activate.
+ * HOW TO ADD (WPCode):  Code Snippets → + Add Snippet → Add Your Custom Code → PHP Snippet
+ *   → paste everything below → Insertion = Auto Insert, Location = "Run Everywhere" → Save
+ *   → toggle Active.
+ *
+ * IMPORTANT: do NOT paste a <?php tag — the box already runs PHP.
+ * After saving, purge your cache once (LiteSpeed / QUIC.cloud → Purge All).
+ * To disable later, just deactivate the snippet. To debug, add ?tj360_nospeed=1 to a URL.
+ */
+
+// Guard against double-execution (snippet plugins can eval the code twice per load).
+if (defined('TJ360SO_SNIPPET')) { return; }
+define('TJ360SO_SNIPPET', '1.0.0');
+
+/* CONFIG — every toggle defaults to the revenue-safe / theme-safe choice. */
+if (!defined('TJ360SO_TRIM_WP_BLOAT')) define('TJ360SO_TRIM_WP_BLOAT', true);  // drop emoji/oEmbed/RSD/shortlink/generator
+if (!defined('TJ360SO_PRECONNECT'))    define('TJ360SO_PRECONNECT',    true);  // warm ad + font + analytics origins
+if (!defined('TJ360SO_AD_CLS'))        define('TJ360SO_AD_CLS',        true);  // reserve ad height so ads don't shift layout
+if (!defined('TJ360SO_CONTENT_VIS'))   define('TJ360SO_CONTENT_VIS',   true);  // lazy-render below-the-fold cards/ads
+if (!defined('TJ360SO_IMG_ATTRS'))     define('TJ360SO_IMG_ATTRS',     true);  // decoding=async + lazy below the fold
+if (!defined('TJ360SO_FIX_LCP'))       define('TJ360SO_FIX_LCP',       true);  // logo / first image: eager + fetchpriority=high
+if (!defined('TJ360SO_LAZY_ADS'))      define('TJ360SO_LAZY_ADS',      false); // OPT-IN: JS lazy-push below-fold ad units
+if (!defined('TJ360SO_DEFER_NONAD_JS'))define('TJ360SO_DEFER_NONAD_JS',false); // OPT-IN: defer non-ad scripts (leave OFF if Perfmatters does it)
+
+/**
+ * Bail out of every optimization where it's pointless or risky: admin, logged-in
+ * users, AJAX/REST/cron, the Customizer preview, feeds, and the ?tj360_nospeed=1 hatch.
+ */
+function tj360so_active(): bool {
+    static $active = null;
+    if ($active !== null) return $active;
+
+    $active = true;
+    if (is_admin()
+        || is_user_logged_in()
+        || (defined('DOING_AJAX')   && DOING_AJAX)
+        || (defined('REST_REQUEST') && REST_REQUEST)
+        || (defined('DOING_CRON')   && DOING_CRON)
+        || (defined('XMLRPC_REQUEST') && XMLRPC_REQUEST)
+        || isset($_GET['tj360_nospeed'])
+        || is_feed()
+        || (function_exists('is_customize_preview') && is_customize_preview())
+    ) {
+        $active = false;
+    }
+    return $active;
+}
+
+/* 1. Trim WordPress front-end bloat (emoji JS, RSD/WLW, generator, oEmbed discovery). */
+add_action('init', 'tj360so_trim_bloat', 11);
+function tj360so_trim_bloat(): void {
+    if (!TJ360SO_TRIM_WP_BLOAT || is_admin()) return;
+
+    remove_action('wp_head', 'print_emoji_detection_script', 7);
+    remove_action('wp_print_styles', 'print_emoji_styles');
+    remove_action('admin_print_scripts', 'print_emoji_detection_script');
+    remove_action('admin_print_styles', 'print_emoji_styles');
+    remove_filter('the_content_feed', 'wp_staticize_emoji');
+    remove_filter('comment_text_rss', 'wp_staticize_emoji');
+    remove_filter('wp_mail', 'wp_staticize_emoji_for_email');
+    add_filter('emoji_svg_url', '__return_false');
+    add_filter('tiny_mce_plugins', function ($plugins) {
+        return is_array($plugins) ? array_diff($plugins, ['wpemoji']) : $plugins;
+    });
+
+    remove_action('wp_head', 'rsd_link');
+    remove_action('wp_head', 'wlwmanifest_link');
+    remove_action('wp_head', 'wp_generator');
+    remove_action('wp_head', 'wp_shortlink_wp_head');
+    remove_action('wp_head', 'adjacent_posts_rel_link_wp_head', 10);
+
+    remove_action('wp_head', 'wp_oembed_add_discovery_links');
+    remove_action('wp_head', 'rest_output_link_wp_head');
+    remove_action('template_redirect', 'rest_output_link_header', 11);
+}
+
+/* 2. Resource hints — warm the ad/analytics origins so ads connect sooner (never delays them). */
+add_action('wp_head', 'tj360so_resource_hints', 0);
+function tj360so_resource_hints(): void {
+    if (!TJ360SO_PRECONNECT || !tj360so_active()) return;
+
+    $preconnect = [
+        'https://pagead2.googlesyndication.com',
+        'https://googleads.g.doubleclick.net',
+    ];
+    $dns_prefetch = [
+        'https://tpc.googlesyndication.com',
+        'https://www.googletagservices.com',
+        'https://adservice.google.com',
+        'https://ep1.adtrafficquality.google',
+        'https://www.google-analytics.com',
+        'https://www.googletagmanager.com',
+        'https://stats.g.doubleclick.net',
+    ];
+
+    echo "\n<!-- TechJobs360 Speed Optimizer: resource hints -->\n";
+    foreach ($preconnect as $u) {
+        echo '<link rel="preconnect" href="' . esc_url($u) . '" crossorigin>' . "\n";
+    }
+    foreach ($dns_prefetch as $u) {
+        echo '<link rel="dns-prefetch" href="' . esc_url($u) . '">' . "\n";
+    }
+}
+
+/* 3. Inline hints CSS: reserve ad height (CLS) + content-visibility on below-the-fold cards. */
+add_action('wp_head', 'tj360so_critical_hints_css', 8);
+function tj360so_critical_hints_css(): void {
+    if (!tj360so_active()) return;
+
+    $css = '';
+
+    if (TJ360SO_AD_CLS) {
+        $css .= 'ins.adsbygoogle{display:block;min-height:100px;}'
+              . '@media(min-width:768px){ins.adsbygoogle{min-height:250px;}}'
+              . 'ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;min-height:0!important;}';
+    }
+
+    if (TJ360SO_CONTENT_VIS) {
+        $css .= '.job_listings li.job_listing:nth-child(n+4),'
+              . 'ul.job_listings > li:nth-child(n+4),'
+              . '.tj-jobs-list > *:nth-child(n+4){'
+              . 'content-visibility:auto;contain-intrinsic-size:auto 200px;}';
+    }
+
+    if ($css !== '') {
+        echo '<style id="tj360-speed-hints">' . $css . '</style>' . "\n";
+    }
+}
+
+/* 4. Image attributes via core filters: decoding=async; logo eager+high priority; first
+ *    non-logo image (likely LCP) not lazy-loaded; later images keep loading="lazy". */
+add_filter('wp_get_attachment_image_attributes', 'tj360so_attachment_img_attrs', 20, 3);
+function tj360so_attachment_img_attrs(array $attr, $attachment, $size): array {
+    if (!TJ360SO_IMG_ATTRS || !tj360so_active()) return $attr;
+
+    if (empty($attr['decoding'])) {
+        $attr['decoding'] = 'async';
+    }
+    if (!TJ360SO_FIX_LCP) return $attr;
+
+    if ($attachment instanceof WP_Post) {
+        $logo_id = (int) get_theme_mod('custom_logo');
+        if ($logo_id && $logo_id === (int) $attachment->ID) {
+            $attr['loading']       = 'eager';
+            $attr['fetchpriority'] = 'high';
+            unset($attr['decoding']);
+            return $attr;
+        }
+    }
+
+    if (empty($GLOBALS['tj360so_first_img_done'])) {
+        $GLOBALS['tj360so_first_img_done'] = true;
+        $attr['loading'] = 'eager';
+    }
+
+    return $attr;
+}
+
+add_filter('wp_content_img_tag', 'tj360so_content_img_tag', 20, 3);
+function tj360so_content_img_tag(string $html, string $context, $attachment_id): string {
+    if (!TJ360SO_IMG_ATTRS || !tj360so_active()) return $html;
+
+    if (strpos($html, ' decoding=') === false) {
+        $html = str_replace('<img ', '<img decoding="async" ', $html);
+    }
+
+    if (TJ360SO_FIX_LCP && empty($GLOBALS['tj360so_first_img_done'])) {
+        $GLOBALS['tj360so_first_img_done'] = true;
+        if (strpos($html, ' loading=') !== false) {
+            $html = preg_replace('/\sloading=("|\')lazy\1/', ' loading="eager"', $html);
+        } else {
+            $html = str_replace('<img ', '<img loading="eager" ', $html);
+        }
+    }
+
+    return $html;
+}
+
+/* 5. OPT-IN: defer non-ad scripts. Leave OFF if Perfmatters already defers JS. */
+add_filter('script_loader_tag', 'tj360so_defer_scripts', 20, 3);
+function tj360so_defer_scripts(string $tag, string $handle, string $src): string {
+    if (!TJ360SO_DEFER_NONAD_JS || !tj360so_active()) return $tag;
+    if (strpos($tag, ' defer') !== false || strpos($tag, ' async') !== false) return $tag;
+
+    $never = [
+        'adsbygoogle', 'googlesyndication', 'google_ad', 'gtag', 'analytics',
+        'googletagmanager', 'googletagservices', 'jquery-core', 'jquery-migrate', 'jquery',
+    ];
+    $needle = strtolower($handle . ' ' . $src);
+    foreach ($never as $skip) {
+        if (strpos($needle, $skip) !== false) return $tag;
+    }
+
+    return str_replace(' src=', ' defer src=', $tag);
+}
+
+/* 6. OPT-IN: lazy-load below-the-fold AdSense units (first ad stays eager → revenue-safe). */
+add_action('wp_footer', 'tj360so_lazy_ads_js', 99);
+function tj360so_lazy_ads_js(): void {
+    if (!TJ360SO_LAZY_ADS || !tj360so_active()) return;
+    echo <<<'HTML'
+<script id="tj360-lazy-ads">
+(function(){
+  var ads = document.querySelectorAll('ins.adsbygoogle');
+  if (!ads.length) return;
+  function push(ins){
+    if (ins.getAttribute('data-adsbygoogle-status')) return;
+    try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch(e){}
+  }
+  if (!('IntersectionObserver' in window)) { ads.forEach(push); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){ io.unobserve(e.target); push(e.target); }
+    });
+  }, { rootMargin: '600px 0px' });
+  ads.forEach(function(ins, i){
+    if (ins.getAttribute('data-adsbygoogle-status')) return;
+    if (i === 0) { push(ins); } else { io.observe(ins); }
+  });
+})();
+</script>
+HTML;
+}
