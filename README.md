@@ -49,5 +49,13 @@ Job data is powered by [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/
 - Set WP/App credentials and RapidAPI key in environment.
 - Run `job_scraper.py` (Python 3) with scheduler/cron.
 
+## Performance / PageSpeed
+Aiming for 90+ on mobile and desktop without breaking the Astra theme or AdSense
+revenue. See **[SPEED_OPTIMIZATION_GUIDE.md](SPEED_OPTIMIZATION_GUIDE.md)**.
+- `techjobs360-speed-optimizer.php` — safe mu-plugin (preconnect, ad-CLS, LCP fix,
+  content-visibility). Drop into `wp-content/mu-plugins/`; never touches ad JS.
+- `deploy-speed-optimize.php` — one-time cPanel installer for the mu-plugin.
+- `pagespeed_check.py` — measure mobile + desktop scores (PageSpeed Insights API).
+
 ## Compliance Notes
 This project strictly avoids scraping or publishing any personal, sensitive, or user-identifiable data. Only open employment/listing information is processed, with full attribution and deletion of expired content.
