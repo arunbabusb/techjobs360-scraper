@@ -9,7 +9,7 @@ dedup:
 posting:
   enabled: true
   post_status: publish
-  max_results_per_run: 60
+  max_results_per_run: 300
 
 # ============================================================================
 # JOB SOURCES CONFIGURATION
@@ -19,51 +19,56 @@ sources:
 
   jsearch:
     enabled: true  # RapidAPI JSearch - Uses JSEARCH_API_KEY from GitHub Secrets
-    limit: 20
-    comment: "Premium API - 20 jobs per query, excellent quality"
+    limit: 50
+    comment: "Premium API - up to 50 jobs per query, excellent quality"
 
   adzuna:
     enabled: true  # Adzuna API - Uses ADZUNA_APP_ID and ADZUNA_APP_KEY from GitHub Secrets
-    limit: 30
+    limit: 50
     countries:  # Country-specific searches
       - us      # United States
-      - gb      # United Kingdom  
+      - gb      # United Kingdom
       - ca      # Canada
       - au      # Australia
       - in      # India
-    comment: "Global job aggregator - 30 jobs per country"
+    comment: "Global job aggregator - 50 jobs per country"
 
   reed:
     enabled: true  # Reed UK Jobs - Uses REED_API_KEY from GitHub Secrets
-    limit: 25
-    comment: "UK-focused job board - 25 jobs per query"
+    limit: 50
+    comment: "UK-focused job board - 50 jobs per query"
 
   # === FREE SOURCES (No API keys required) ===
 
   remotive:
     enabled: true
-    limit: 60
+    limit: 100
     comment: "Free remote jobs API - excellent for tech roles"
 
   remoteok:
     enabled: true
-    limit: 80
+    limit: 150
     comment: "Free remote jobs - one of the largest databases"
 
   arbeitnow:
-    enabled: false  # Disabled: produces many German-language listings
-    limit: 50
+    enabled: true  # German-language listings are filtered out by job_quality_filter.py
+    limit: 80
     comment: "Free European remote jobs"
 
   jobicy:
     enabled: true
-    limit: 50
+    limit: 100
     comment: "Free remote jobs with good tech coverage"
 
   himalayas:
     enabled: true
-    limit: 40
+    limit: 80
     comment: "Free remote jobs - modern platform"
+
+  themuse:
+    enabled: true
+    limit: 100
+    comment: "Free tech/creative jobs API - high quality descriptions, no key required"
 
   weworkremotely:
     enabled: false  # Disabled: HTML scraper was pulling forum comments as jobs
@@ -95,7 +100,6 @@ continents:
   asia:
     enabled: true
     queries:
-      # Generic remote queries (better results)
       - "remote software engineer"
       - "remote developer"
       - "software developer"
@@ -116,6 +120,16 @@ continents:
       - "QA automation"
       - "test engineer"
       - "mobile developer"
+      - "AI engineer"
+      - "TypeScript developer"
+      - "golang developer"
+      - "site reliability engineer"
+      - "platform engineer"
+      - "software architect"
+      - "flutter developer"
+      - "android developer"
+      - "iOS developer"
+      - "MLOps engineer"
 
     countries:
       india:
@@ -173,6 +187,16 @@ continents:
       - "devops engineer"
       - "data engineer"
       - "cloud engineer"
+      - "java developer"
+      - "TypeScript developer"
+      - "AI engineer"
+      - "machine learning engineer"
+      - "site reliability engineer"
+      - "software architect"
+      - "cybersecurity engineer"
+      - "data scientist"
+      - "QA automation"
+      - "mobile developer"
 
     countries:
       uk:
@@ -222,8 +246,18 @@ continents:
       - "node developer"
       - "devops engineer"
       - "data engineer"
-      - "machine learning"
+      - "machine learning engineer"
       - "cloud architect"
+      - "AI engineer"
+      - "TypeScript developer"
+      - "golang developer"
+      - "rust developer"
+      - "site reliability engineer"
+      - "platform engineer"
+      - "cybersecurity engineer"
+      - "data scientist"
+      - "software architect"
+      - "MLOps engineer"
 
     countries:
       usa:
@@ -260,6 +294,12 @@ continents:
       - "backend developer"
       - "full stack developer"
       - "python developer"
+      - "react developer"
+      - "javascript developer"
+      - "data engineer"
+      - "devops engineer"
+      - "machine learning engineer"
+      - "mobile developer"
 
     countries:
       brazil:
@@ -287,6 +327,12 @@ continents:
       - "backend developer"
       - "full stack developer"
       - "python developer"
+      - "react developer"
+      - "javascript developer"
+      - "data engineer"
+      - "devops engineer"
+      - "mobile developer"
+      - "cloud engineer"
 
     countries:
       south_africa:
@@ -325,6 +371,12 @@ continents:
       - "backend developer"
       - "full stack developer"
       - "python developer"
+      - "react developer"
+      - "devops engineer"
+      - "data engineer"
+      - "cloud engineer"
+      - "java developer"
+      - "mobile developer"
 
     countries:
       australia:
