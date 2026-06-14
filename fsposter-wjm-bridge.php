@@ -200,6 +200,72 @@ function fswjm_on_status_transition(string $new, string $old, WP_Post $post): vo
 }
 
 // ============================================================
+// REST ENDPOINT: token-authenticated bulk sync
+// Bypasses QUIC.cloud (which strips Authorization headers) by
+// using a shared-secret query parameter instead of Basic Auth.
+// Endpoint: GET /wp-json/fswjm/v1/sync?token=<FSWJM_SYNC_TOKEN>
+// Set FSWJM_SYNC_TOKEN in wp-config.php:
+//   define('FSWJM_SYNC_TOKEN', 'your-secret-here');
+// ============================================================
+add_action('rest_api_init', 'fswjm_register_rest_routes');
+function fswjm_register_rest_routes(): void {
+    register_rest_route('fswjm/v1', '/sync', [
+        'methods'             => 'GET',
+        'callback'            => 'fswjm_rest_sync',
+        'permission_callback' => '__return_true', // token checked inside callback
+    ]);
+    register_rest_route('fswjm/v1', '/status', [
+        'methods'             => 'GET',
+        'callback'            => 'fswjm_rest_status',
+        'permission_callback' => '__return_true',
+    ]);
+}
+
+function fswjm_check_sync_token(WP_REST_Request $request): bool {
+    $expected = defined('FSWJM_SYNC_TOKEN') ? FSWJM_SYNC_TOKEN : '';
+    if ($expected === '') return false;
+    $provided = (string) $request->get_param('token');
+    return hash_equals($expected, $provided);
+}
+
+function fswjm_rest_sync(WP_REST_Request $request): WP_REST_Response {
+    if (!fswjm_check_sync_token($request)) {
+        return new WP_REST_Response(['error' => 'Forbidden'], 403);
+    }
+    $count = fswjm_bulk_sync_all();
+    return new WP_REST_Response([
+        'ok'     => true,
+        'synced' => $count,
+        'time'   => date('Y-m-d H:i:s'),
+    ], 200);
+}
+
+function fswjm_rest_status(WP_REST_Request $request): WP_REST_Response {
+    if (!fswjm_check_sync_token($request)) {
+        return new WP_REST_Response(['error' => 'Forbidden'], 403);
+    }
+    $sample       = get_posts(['post_type' => 'job_listing', 'posts_per_page' => 3, 'post_status' => 'publish', 'fields' => 'ids']);
+    $sample_data  = [];
+    foreach ($sample as $id) {
+        $sample_data[] = [
+            'id'           => $id,
+            'title'        => get_the_title($id),
+            'fsp_employer' => get_post_meta($id, 'fsp_employer', true),
+            'fsp_location' => get_post_meta($id, 'fsp_location', true),
+            'fsp_summary'  => substr((string) get_post_meta($id, 'fsp_summary', true), 0, 80) . '…',
+            'cf_company'   => get_post_meta($id, 'cf_company_name', true),
+            'cf_location'  => get_post_meta($id, 'cf_job_location', true),
+        ];
+    }
+    return new WP_REST_Response([
+        'total_jobs'     => wp_count_posts('job_listing')->publish ?? 0,
+        'last_sync'      => get_option('fswjm_last_sync', 0),
+        'last_bulk_sync' => get_option('fswjm_last_bulk_sync', 0),
+        'sample'         => $sample_data,
+    ], 200);
+}
+
+// ============================================================
 // AUTO-SYNC: on activation and daily via cron
 // Catches any jobs that bypassed the save_post hook.
 // ============================================================
@@ -408,6 +474,22 @@ function fswjm_render_admin_page(): void {
                     &#9889; Sync All <?php echo esc_html($total_jobs); ?> Jobs Now
                 </button>
             </form>
+            <?php
+            $token_set = defined('FSWJM_SYNC_TOKEN') && FSWJM_SYNC_TOKEN !== '';
+            $rest_base = esc_url(rest_url('fswjm/v1'));
+            ?>
+            <hr style="margin:16px 0">
+            <p style="margin-bottom:6px;font-size:13px"><strong>Remote sync endpoint</strong> (bypasses QUIC.cloud CDN):</p>
+            <?php if (!$token_set): ?>
+            <p style="padding:8px 12px;background:#fff3cd;border-left:3px solid #e6a800;font-size:13px;margin:0">
+                Add this to <code>wp-config.php</code> to enable the token-authenticated endpoint:<br>
+                <code>define('FSWJM_SYNC_TOKEN', '<?php echo esc_html(wp_generate_password(32, false)); ?>');</code>
+            </p>
+            <?php else: ?>
+            <p style="font-size:13px;margin:4px 0">Trigger sync: <code><?php echo $rest_base; ?>/sync?token=<strong>***</strong></code></p>
+            <p style="font-size:13px;margin:4px 0">Check status: <code><?php echo $rest_base; ?>/status?token=<strong>***</strong></code></p>
+            <p style="font-size:12px;color:#777;margin:4px 0">Token is set in wp-config.php ✓</p>
+            <?php endif; ?>
         </div>
 
         <hr>
