@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
  * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Generates a clean plain-text summary (fsp_summary) and backfills empty post excerpts so FSPoster never falls back to raw CSS/JSON content. Auto-syncs on activation and daily via cron.
- * Version: 1.5.0
+ * Version: 1.6.0
  * Author: TechJobs360
  */
 
@@ -15,11 +15,16 @@ if (!defined('ABSPATH')) exit;
 // We copy values to plain-name public aliases on every save.
 // ============================================================
 define('FSWJM_FIELD_MAP', [
-    // alias          => [ meta key,          fallback if empty          ]
-    'fsp_employer'    => [ '_company_name',   'A Leading Tech Company'   ],
-    'fsp_location'    => [ '_job_location',   'Remote'                   ],
-    'fsp_apply_url'   => [ '_application',    ''                         ],
-    'fsp_deadline'    => [ '_job_expires',    ''                         ],
+    // alias               => [ meta key,          fallback if empty          ]
+    'fsp_employer'         => [ '_company_name',   'A Leading Tech Company'   ],
+    'fsp_location'         => [ '_job_location',   'Remote'                   ],
+    'fsp_apply_url'        => [ '_application',    ''                         ],
+    'fsp_deadline'         => [ '_job_expires',    ''                         ],
+    // Backward-compat aliases: some FS Poster templates were set up with these
+    // names before the fsp_* convention. Keeping them populated means both
+    // {custom_field_cf_company_name} and {custom_field_fsp_employer} resolve.
+    'cf_company_name'      => [ '_company_name',   'A Leading Tech Company'   ],
+    'cf_job_location'      => [ '_job_location',   'Remote'                   ],
 ]);
 
 // ============================================================
@@ -29,8 +34,10 @@ add_action('init', 'fswjm_register_meta');
 function fswjm_register_meta(): void {
     $fields = [
         '_company_name', '_job_location', '_application', '_job_expires', '_filled',
-        // Public aliases: lets the scraper set them directly at publish time
+        // Primary public aliases (used in recommended templates)
         'fsp_employer', 'fsp_location', 'fsp_apply_url', 'fsp_deadline', 'fsp_summary',
+        // Backward-compat aliases kept in sync for older FS Poster templates
+        'cf_company_name', 'cf_job_location',
     ];
     foreach ($fields as $key) {
         register_post_meta('job_listing', $key, [
@@ -61,9 +68,9 @@ function fswjm_sync_fields(int $post_id): void {
     foreach (FSWJM_FIELD_MAP as $alias => $cfg) {
         [$source, $fallback] = $cfg;
         $value = get_post_meta($post_id, $source, true) ?: $fallback;
-        // Employer field sometimes captures a "Name Location: X Region: Y"
-        // run from the WP Automation Pro body — keep only the company name.
-        if ($alias === 'fsp_employer') {
+        // Employer fields sometimes capture a "Name Location: X Region: Y" run
+        // from the WP Automation Pro body — keep only the company name.
+        if ($alias === 'fsp_employer' || $alias === 'cf_company_name') {
             $value = trim(preg_split('/\b(?:Location|Region|Source|Apply)\b\s*:?/i', $value)[0]);
             $value = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $value);
             $value = trim($value, " :-•|") ?: $fallback;
@@ -382,8 +389,15 @@ function fswjm_render_admin_page(): void {
                 <tr><td><code>{custom_field_fsp_apply_url}</code></td><td><code>_application</code></td><td><em>empty</em></td></tr>
                 <tr><td><code>{custom_field_fsp_deadline}</code></td><td><code>_job_expires</code></td><td><em>empty</em></td></tr>
                 <tr><td><code>{custom_field_fsp_summary}</code></td><td>clean plain-text job summary (no CSS/HTML)</td><td><em>generated from content</em></td></tr>
+                <tr style="background:#fff8e1"><td><code>{custom_field_cf_company_name}</code></td><td><code>_company_name</code> (compat alias)</td><td>A Leading Tech Company</td></tr>
+                <tr style="background:#fff8e1"><td><code>{custom_field_cf_job_location}</code></td><td><code>_job_location</code> (compat alias)</td><td>Remote</td></tr>
+                <tr style="background:#e8f5e9"><td><code>{post_url}</code> <em>or</em> <code>{short_link}</code></td><td>Built-in FSPoster tag — the post permalink</td><td><em>n/a</em></td></tr>
             </tbody>
         </table>
+        <p style="margin-top:8px;padding:10px 14px;background:#fff3cd;border-left:4px solid #e6a800;border-radius:3px;font-size:13px">
+            <strong>⚠ Common mistake:</strong> <code>{post_link}</code> is <strong>not</strong> a valid FSPoster tag and will appear literally in posts.
+            Use <code>{post_url}</code> (full permalink) or <code>{short_link}</code> (bit.ly short link) instead.
+        </p>
 
         <div class="fswjm-sync-card">
             <h2 style="margin-top:0">Bulk Sync Existing Jobs</h2>
@@ -451,7 +465,7 @@ function fswjm_telegram_template(): string {
 
 {custom_field_fsp_summary}
 
-👉 [View full job & apply]({post_url})
+👉 [View Job]({post_url})
 
 #TechJobs #Hiring
 TPL;
