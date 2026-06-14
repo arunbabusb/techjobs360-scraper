@@ -203,9 +203,9 @@ function fswjm_on_status_transition(string $new, string $old, WP_Post $post): vo
 // REST ENDPOINT: token-authenticated bulk sync
 // Bypasses QUIC.cloud (which strips Authorization headers) by
 // using a shared-secret query parameter instead of Basic Auth.
-// Endpoint: GET /wp-json/fswjm/v1/sync?token=<FSWJM_SYNC_TOKEN>
-// Set FSWJM_SYNC_TOKEN in wp-config.php:
-//   define('FSWJM_SYNC_TOKEN', 'your-secret-here');
+// Endpoint: GET /wp-json/fswjm/v1/sync?token=<token>
+// Token is set via WP Admin → Settings → FSPoster WJM Bridge (stored in wp_options).
+// Optionally also readable from wp-config.php: define('FSWJM_SYNC_TOKEN', '...');
 // ============================================================
 add_action('rest_api_init', 'fswjm_register_rest_routes');
 function fswjm_register_rest_routes(): void {
@@ -221,8 +221,16 @@ function fswjm_register_rest_routes(): void {
     ]);
 }
 
+function fswjm_get_sync_token(): string {
+    // wp-config.php constant takes precedence; fallback to wp_options setting
+    if (defined('FSWJM_SYNC_TOKEN') && FSWJM_SYNC_TOKEN !== '') {
+        return FSWJM_SYNC_TOKEN;
+    }
+    return (string) get_option('fswjm_sync_token', '');
+}
+
 function fswjm_check_sync_token(WP_REST_Request $request): bool {
-    $expected = defined('FSWJM_SYNC_TOKEN') ? FSWJM_SYNC_TOKEN : '';
+    $expected = fswjm_get_sync_token();
     if ($expected === '') return false;
     $provided = (string) $request->get_param('token');
     return hash_equals($expected, $provided);
@@ -414,6 +422,16 @@ function fswjm_render_admin_page(): void {
         update_option('fswjm_total_synced', $count);
         $notice = "<div class='notice notice-success is-dismissible'><p>Synced <strong>{$count}</strong> job(s) successfully. FSPoster templates are now ready.</p></div>";
     }
+    if (isset($_POST['fswjm_save_token']) && check_admin_referer('fswjm_save_token_action')) {
+        $token = sanitize_text_field(trim($_POST['fswjm_sync_token'] ?? ''));
+        if ($token !== '') {
+            update_option('fswjm_sync_token', $token);
+            $notice .= "<div class='notice notice-success is-dismissible'><p>Sync token saved. Remote sync endpoint is now active.</p></div>";
+        } else {
+            delete_option('fswjm_sync_token');
+            $notice .= "<div class='notice notice-warning is-dismissible'><p>Sync token cleared.</p></div>";
+        }
+    }
 
     $total_jobs    = wp_count_posts('job_listing')->publish ?? 0;
     $last_sync     = get_option('fswjm_last_sync', 0);
@@ -467,28 +485,37 @@ function fswjm_render_admin_page(): void {
 
         <div class="fswjm-sync-card">
             <h2 style="margin-top:0">Bulk Sync Existing Jobs</h2>
-            <p>Run this once after installing to populate aliases for all existing jobs. New jobs sync automatically.</p>
+            <p>Run this once after installing to populate aliases for all existing jobs. New jobs sync automatically when a job is published.</p>
             <form method="post">
                 <?php wp_nonce_field('fswjm_bulk_sync_action'); ?>
                 <button type="submit" name="fswjm_bulk_sync" class="button button-primary fswjm-sync-btn">
                     &#9889; Sync All <?php echo esc_html($total_jobs); ?> Jobs Now
                 </button>
             </form>
+
+            <hr style="margin:20px 0">
+            <h3 style="margin-top:0">Remote Sync Token</h3>
+            <p style="font-size:13px">Set a secret token so this plugin can be triggered remotely (bypasses QUIC.cloud CDN which blocks normal login). Pick any password you like.</p>
             <?php
-            $token_set = defined('FSWJM_SYNC_TOKEN') && FSWJM_SYNC_TOKEN !== '';
-            $rest_base = esc_url(rest_url('fswjm/v1'));
+            $saved_token = (string) get_option('fswjm_sync_token', '');
+            $token_active = $saved_token !== '' || (defined('FSWJM_SYNC_TOKEN') && FSWJM_SYNC_TOKEN !== '');
+            $rest_base    = rest_url('fswjm/v1');
             ?>
-            <hr style="margin:16px 0">
-            <p style="margin-bottom:6px;font-size:13px"><strong>Remote sync endpoint</strong> (bypasses QUIC.cloud CDN):</p>
-            <?php if (!$token_set): ?>
-            <p style="padding:8px 12px;background:#fff3cd;border-left:3px solid #e6a800;font-size:13px;margin:0">
-                Add this to <code>wp-config.php</code> to enable the token-authenticated endpoint:<br>
-                <code>define('FSWJM_SYNC_TOKEN', '<?php echo esc_html(wp_generate_password(32, false)); ?>');</code>
-            </p>
-            <?php else: ?>
-            <p style="font-size:13px;margin:4px 0">Trigger sync: <code><?php echo $rest_base; ?>/sync?token=<strong>***</strong></code></p>
-            <p style="font-size:13px;margin:4px 0">Check status: <code><?php echo $rest_base; ?>/status?token=<strong>***</strong></code></p>
-            <p style="font-size:12px;color:#777;margin:4px 0">Token is set in wp-config.php ✓</p>
+            <form method="post" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <?php wp_nonce_field('fswjm_save_token_action'); ?>
+                <input type="text" name="fswjm_sync_token"
+                    value="<?php echo esc_attr($saved_token); ?>"
+                    placeholder="e.g. tj360sync2026"
+                    style="width:260px;font-size:14px"
+                    class="regular-text">
+                <button type="submit" name="fswjm_save_token" class="button button-secondary">Save Token</button>
+            </form>
+            <?php if ($token_active): ?>
+            <div style="margin-top:12px;padding:10px 14px;background:#f0f7ff;border-left:3px solid #0a66c2;font-size:12.5px">
+                <strong>Remote sync is active.</strong> Share these URLs with your developer:<br>
+                Sync all jobs: <code><?php echo esc_url($rest_base); ?>/sync?token=<?php echo esc_html($saved_token ?: '(from wp-config.php)'); ?></code><br>
+                Check status: <code><?php echo esc_url($rest_base); ?>/status?token=<?php echo esc_html($saved_token ?: '(from wp-config.php)'); ?></code>
+            </div>
             <?php endif; ?>
         </div>
 
