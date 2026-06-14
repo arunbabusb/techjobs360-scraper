@@ -24,7 +24,7 @@ logger = logging.getLogger("techjobs360.quality_filter")
 # Quality criteria
 MIN_TITLE_LENGTH = 10
 MAX_TITLE_LENGTH = 100
-MIN_DESCRIPTION_LENGTH = 100
+MIN_DESCRIPTION_LENGTH = 50   # relaxed from 100 — many legit API sources give brief descriptions
 MIN_COMPANY_LENGTH = 2
 
 # Titles that are NOT job titles — just job-type/location labels picked up by HTML scrapers
@@ -385,7 +385,7 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         # Check if any word repeats too much (excluding common words)
         common_words = {'that', 'this', 'with', 'from', 'have', 'will', 'your', 'they'}
         for word, freq in word_freq.items():
-            if word not in common_words and freq > len(words) * 0.1:  # More than 10% repetition
+            if word not in common_words and freq > len(words) * 0.18:  # More than 18% repetition (tightened from 10% which was too aggressive)
                 score -= 20
                 logger.warning(f"Excessive word repetition: '{word}' appears {freq} times")
 
@@ -393,7 +393,7 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     score = max(0, min(100, score))  # Clamp between 0-100
 
     # Minimum score threshold
-    MIN_SCORE = 65
+    MIN_SCORE = 60
     if score < MIN_SCORE:
         return False, f"Quality score too low: {score}/{MIN_SCORE}", score
 

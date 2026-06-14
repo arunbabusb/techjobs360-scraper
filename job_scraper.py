@@ -578,6 +578,57 @@ def query_himalayas(query: str, limit: int = 40) -> List[Dict]:
         return []
 
 # ---------------------------
+# The Muse (free JSON API, no key required)
+# ---------------------------
+def query_themuse(query: str, limit: int = 100) -> List[Dict]:
+    """Query The Muse public jobs API. Free, no key required. Good tech/creative job quality."""
+    try:
+        jobs: List[Dict] = []
+        page = 0
+        per_page = 20  # The Muse returns 20 per page max
+        pages_needed = max(1, (limit + per_page - 1) // per_page)
+        for p in range(pages_needed):
+            params: Dict = {"page": p, "category": "Software Engineer", "descending": "true"}
+            if query:
+                params["q"] = query
+            resp = http_request("GET", "https://www.themuse.com/api/public/jobs", params=params)
+            if resp.status_code != 200:
+                logger.debug("The Muse returned %s for %r", resp.status_code, query)
+                break
+            data = resp.json()
+            results = data.get("results", [])
+            if not results:
+                break
+            for item in results:
+                locations = item.get("locations", [])
+                location = ", ".join(loc.get("name", "") for loc in locations if loc.get("name"))
+                contents = item.get("contents", "")
+                refs = item.get("refs", {})
+                apply_url = refs.get("landing_page", "") if isinstance(refs, dict) else ""
+                company_info = item.get("company", {})
+                company = company_info.get("name", "") if isinstance(company_info, dict) else ""
+                jobs.append({
+                    "id": item.get("id"),
+                    "title": item.get("name", ""),
+                    "company": company,
+                    "location": location or "Remote",
+                    "description": contents,
+                    "url": apply_url,
+                    "raw": item,
+                })
+                if len(jobs) >= limit:
+                    break
+            if len(jobs) >= limit or len(results) < per_page:
+                break
+            time.sleep(0.3)
+        logger.info("The Muse returned %d jobs for %r", len(jobs), query)
+        return jobs
+    except Exception as e:
+        logger.warning("The Muse query failed for %r: %s", query, e)
+        return []
+
+
+# ---------------------------
 # Adzuna API (requires app_id & app_key)
 # Docs: https://developer.adzuna.com/docs/search
 # ---------------------------
@@ -1370,6 +1421,8 @@ def main():
                         candidate_jobs += query_jobicy(query, limit=src.get("limit", 50))
                     elif stype == "himalayas":
                         candidate_jobs += query_himalayas(query, limit=src.get("limit", 40))
+                    elif stype == "themuse":
+                        candidate_jobs += query_themuse(query, limit=src.get("limit", 100))
                     elif stype == "adzuna":
                         for country_code in src.get("countries", ["us"]):
                             candidate_jobs += query_adzuna(
@@ -1477,6 +1530,10 @@ def main():
 
             if max_results and total_new >= max_results:
                 break  # stop processing further queries for this continent
+
+        if max_results and total_new >= max_results:
+            logger.info("Global max_results_per_run (%d) reached; stopping all continents.", max_results)
+            break  # stop processing further continents
 
     # persist dedup
     if len(dedup) != orig_len:
