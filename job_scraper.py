@@ -1328,6 +1328,7 @@ def main():
     logger.info("Will process continents: %s", ", ".join(continents) or "none")
 
     total_new = 0
+    max_results = int(posting_cfg.get("max_results_per_run") or 0)
     # Semantic dedup: catches same job posted from two different sources.
     # Seeded from the persisted dedup file so a job already posted from source A
     # is not re-posted later when source B serves it under a different URL.
@@ -1448,6 +1449,10 @@ def main():
                     except Exception as e:
                         logger.debug("Logo processing error: %s", e)
 
+                if max_results and total_new >= max_results:
+                    logger.info("Reached max_results_per_run limit (%d); stopping.", max_results)
+                    break
+
                 # Post to WP
                 post_id = post_to_wp(job, cont_id, "", posting_cfg)
                 if post_id:
@@ -1469,6 +1474,9 @@ def main():
 
             # pause between queries
             time.sleep(1 + random.random())
+
+            if max_results and total_new >= max_results:
+                break  # stop processing further queries for this continent
 
     # persist dedup
     if len(dedup) != orig_len:
