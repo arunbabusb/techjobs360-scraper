@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
- * Description: Fixes all Google Search Console issues: noindex expired/search pages, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.1.0
+ * Description: Fixes all Google Search Console issues: noindex expired/search pages, 410 Gone for deleted job URLs, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
+ * Version: 2.2.0
  * Author: TechJobs360
  */
 
@@ -25,6 +25,26 @@ function tj360_noindex_thin_pages(): void {
         if ($expires && strtotime($expires) < time()) {
             echo '<meta name="robots" content="noindex, follow">' . "\n";
         }
+    }
+}
+
+// ── 410 Gone for deleted job URLs (faster de-indexing than a soft 404) ───────
+
+add_action('template_redirect', 'tj360_gone_for_deleted_jobs');
+function tj360_gone_for_deleted_jobs(): void {
+    // Only act on real 404s. When the cleanup workflow deletes a stale job,
+    // WordPress would otherwise serve a generic 404; a 410 tells Google the
+    // listing is permanently gone so it drops from the index quickly.
+    if (!is_404()) {
+        return;
+    }
+    // Match the job_listing permalink base (e.g. /job/...). Filterable in case
+    // the rewrite slug differs.
+    $base = apply_filters('tj360_job_url_base', '/job/');
+    $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if ($base !== '' && strpos($path, $base) === 0) {
+        status_header(410);
+        nocache_headers();
     }
 }
 

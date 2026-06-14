@@ -22,7 +22,8 @@ import os
 import re
 import sys
 import time
-from typing import Dict, List
+from datetime import datetime
+from typing import Dict, List, Optional
 
 import requests
 
@@ -65,12 +66,27 @@ def post_to_filter_job(post: Dict) -> Dict:
     }
 
 
-def scan_for_junk(session: requests.Session, max_pages: int) -> tuple[int, List[Dict]]:
+def post_age_days(post: Dict) -> Optional[int]:
+    """Age of a post in days from its (GMT) publish date. None if unparseable."""
+    raw = (post.get("date_gmt") or post.get("date") or "").strip().rstrip("Z")
+    if not raw:
+        return None
+    try:
+        dt = datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+    return (datetime.utcnow() - dt).days
+
+
+def scan_for_junk(session: requests.Session, max_pages: int,
+                  max_age_days: int = 0) -> tuple[int, List[Dict]]:
     """Phase 1: walk every page, return (total_seen, list_of_junk_items).
 
-    Flags two kinds of junk:
+    Flags three kinds of junk:
       1. Posts failing the quality filter (spam, non-English, forum noise, ...)
-      2. Duplicate listings — same normalized title + company. The oldest post
+      2. Stale listings older than max_age_days (0 disables this check). Expired
+         jobs hurt SEO (soft-404s, expired JobPosting schema) and waste crawl budget.
+      3. Duplicate listings — same normalized title + company. The oldest post
          is kept (it is the one search engines indexed); newer copies go.
     """
     total_seen = 0
@@ -91,13 +107,22 @@ def scan_for_junk(session: requests.Session, max_pages: int) -> tuple[int, List[
                     "title": job_for_filter["title"],
                     "reason": reason,
                 })
-            else:
-                keepers.append({
-                    "id": post.get("id"),
-                    "title": job_for_filter["title"],
-                    "company": job_for_filter["company"],
-                    "date": post.get("date") or "",
-                })
+                continue
+            if max_age_days > 0:
+                age = post_age_days(post)
+                if age is not None and age > max_age_days:
+                    junk.append({
+                        "id": post.get("id"),
+                        "title": job_for_filter["title"],
+                        "reason": f"Older than {max_age_days} days (age={age}d, expired)",
+                    })
+                    continue
+            keepers.append({
+                "id": post.get("id"),
+                "title": job_for_filter["title"],
+                "company": job_for_filter["company"],
+                "date": post.get("date") or "",
+            })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
         page += 1
 
@@ -170,6 +195,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--execute", action="store_true", help="Actually delete instead of dry-run")
     parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
+    parser.add_argument("--max-age-days", type=int, default=0,
+                        help="Also delete listings older than this many days (0 = disabled)")
     args = parser.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
@@ -181,11 +208,12 @@ def main() -> int:
     session.headers.update({"User-Agent": "techjobs360-cleanup/2.0"})
 
     mode = "EXECUTE" if args.execute else "DRY-RUN"
-    logger.info("Running cleanup in %s mode against %s", mode, WP_URL)
+    logger.info("Running cleanup in %s mode against %s (max_age_days=%d)",
+                mode, WP_URL, args.max_age_days)
 
     # === Phase 1: scan ===
     logger.info("Phase 1: scanning all pages for junk...")
-    total_seen, junk_list = scan_for_junk(session, args.max_pages)
+    total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days)
     logger.info("Scan complete — seen=%d junk_identified=%d", total_seen, len(junk_list))
 
     # In dry-run: log every junk item, then exit

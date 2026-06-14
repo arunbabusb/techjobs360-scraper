@@ -11,6 +11,11 @@ on:
         type: boolean
         required: true
         default: false
+      max_age_days:
+        description: 'Also delete jobs older than N days (0 = quality/dupes only)'
+        type: string
+        required: true
+        default: '0'
 
 jobs:
   cleanup:
@@ -37,8 +42,9 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: |
+          AGE="${{ inputs.max_age_days }}"
           if [ "${{ inputs.execute }}" = "true" ]; then
-            python cleanup_junk_jobs.py --execute
+            python cleanup_junk_jobs.py --execute --max-age-days "${AGE:-0}"
           else
-            python cleanup_junk_jobs.py
+            python cleanup_junk_jobs.py --max-age-days "${AGE:-0}"
           fi

@@ -979,6 +979,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     social_src = re.sub(r'\s+', ' ', social_src).strip()
     social_summary = (social_src[:237].rsplit(' ', 1)[0] + '…') if len(social_src) > 237 else social_src
 
+    # Listings expire after a fixed window so stale roles drop out of the search
+    # index: the SEO-enhancer plugin noindexes any job past _job_expires, and the
+    # cleanup workflow can delete them. Without an expiry, jobs stay indexed forever.
+    expiry_days = int((posting_cfg or {}).get("job_expiry_days") or 30)
+    posted_dt = datetime.utcnow()
+    date_posted = posted_dt.strftime("%Y-%m-%d")
+    valid_through = (posted_dt + timedelta(days=expiry_days)).strftime("%Y-%m-%d")
+
     # schema.org JobPosting JSON-LD (Google Jobs / rich results)
     schema: Dict = {
         "@context": "https://schema.org",
@@ -990,7 +998,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "@type": "Place",
             "address": {"@type": "PostalAddress", "addressLocality": location}
         },
-        "datePosted": datetime.utcnow().strftime("%Y-%m-%d"),
+        "datePosted": date_posted,
+        "validThrough": valid_through,
         "employmentType": "FULL_TIME",
         "directApply": True,
     }
@@ -1126,7 +1135,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_company_name": company,
             "_job_location": location,
             "_application": apply_url,
-            "_job_expires": "",
+            "_job_expires": valid_through,
             "_filled": "0",
             # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
             # Registered for REST by the FSPoster-WJM bridge plugin; silently
