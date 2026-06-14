@@ -1,7 +1,7 @@
 # TechJobs360 Scraper Configuration
-# Auto-rotate disabled: all enabled continents run every time
+# Auto-rotate enabled: one continent per run, rotating by weekday (Mon=Asia, Tue=Europe, Wed=North America, Thu=South America, Fri=Africa, Sat/Sun=Oceania/Asia)
 
-auto_rotate: false  # process ALL enabled continents on every run
+auto_rotate: true  # process ONE continent per run to stay within the 5-hour GitHub Actions timeout
 
 dedup:
   max_age_days: 60
