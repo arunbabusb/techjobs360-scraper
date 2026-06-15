@@ -25,10 +25,12 @@ Run modes:
 import argparse
 import logging
 import os
+import random
 import sys
 import time
 from datetime import datetime, timedelta
 from typing import Dict, List, Optional
+from urllib.parse import urlparse
 
 import requests
 
@@ -42,6 +44,59 @@ WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD") or ""
 PER_PAGE = 100
 SLEEP_BETWEEN_WRITES = 0.3  # be polite to the WP host
 PROGRESS_EVERY = 50
+REQUESTS_TIMEOUT = 30
+HTTP_ATTEMPTS = 4
+# Must match the scraper's UA exactly: the host WAF allowlists this string and
+# resets the connection (RemoteDisconnected, no HTTP response) for other UAs.
+USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
+
+
+class _SameDomainAuthAdapter(requests.adapters.HTTPAdapter):
+    """Preserve Basic auth across redirects within the same base domain
+    (e.g. example.com -> www.example.com); drop it on cross-domain redirects.
+    Mirrors job_scraper.py so the backfill talks to WP the same proven way."""
+
+    @staticmethod
+    def _base_domain(url: str) -> str:
+        host = urlparse(url).hostname or ""
+        parts = host.split(".")
+        return ".".join(parts[-2:]) if len(parts) >= 2 else host
+
+    def rebuild_auth(self, prepared_request, response):
+        if "Authorization" not in prepared_request.headers:
+            return
+        if self._base_domain(response.request.url) != self._base_domain(prepared_request.url):
+            del prepared_request.headers["Authorization"]
+
+
+def make_session() -> requests.Session:
+    """WP session matching the scraper: allowlisted UA + auth preserved across
+    same-domain (www/https) redirects, which is what gets past the host WAF."""
+    s = requests.Session()
+    if WP_USERNAME and WP_APP_PASSWORD:
+        s.auth = (WP_USERNAME, WP_APP_PASSWORD)
+    s.headers.update({"User-Agent": USER_AGENT})
+    adapter = _SameDomainAuthAdapter()
+    s.mount("https://", adapter)
+    s.mount("http://", adapter)
+    return s
+
+
+def request_with_retry(session: requests.Session, method: str, url: str, **kwargs) -> requests.Response:
+    """HTTP with exponential backoff on transient connection errors, mirroring
+    the scraper's http_request. Re-raises the last error if all attempts fail."""
+    kwargs.setdefault("timeout", REQUESTS_TIMEOUT)
+    delay = 1.0
+    for attempt in range(1, HTTP_ATTEMPTS + 1):
+        try:
+            return session.request(method, url, **kwargs)
+        except requests.exceptions.RequestException as e:
+            logger.warning("HTTP %s failed (%d/%d): %s", method, attempt, HTTP_ATTEMPTS, e)
+            if attempt == HTTP_ATTEMPTS:
+                raise
+            time.sleep(delay + random.random())
+            delay *= 2
+    raise RuntimeError("unreachable")
 
 
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
@@ -54,7 +109,7 @@ def fetch_page(session: requests.Session, page: int) -> List[Dict]:
     """
     url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"per_page": PER_PAGE, "page": page, "status": "publish,draft,pending"}
-    r = session.get(url, params=params, timeout=30)
+    r = request_with_retry(session, "GET", url, params=params)
     if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
         return []  # ran past the last page — legitimate end of pagination
     if r.status_code != 200:
@@ -125,7 +180,7 @@ def write_expiry(session: requests.Session, items: List[Dict]) -> tuple[int, int
         # the /wp-json/wp/v2/job-listings/{id} path (same trick as cleanup).
         url = f"{WP_URL}/?rest_route=/wp/v2/job-listings/{post_id}"
         try:
-            r = session.post(url, json={"meta": {"_job_expires": item["new_expires"]}}, timeout=30)
+            r = request_with_retry(session, "POST", url, json={"meta": {"_job_expires": item["new_expires"]}})
             if r.status_code in (200, 201):
                 # Confirm the value actually stuck (meta must be REST-writable).
                 saved = ((r.json().get("meta") or {}).get("_job_expires") or "").strip()
@@ -174,9 +229,7 @@ def main() -> int:
         logger.error("Missing WP credentials in env")
         return 2
 
-    session = requests.Session()
-    session.auth = (WP_USERNAME, WP_APP_PASSWORD)
-    session.headers.update({"User-Agent": "techjobs360-backfill-expiry/1.0"})
+    session = make_session()
 
     mode = "EXECUTE" if args.execute else "DRY-RUN"
     logger.info("Backfill _job_expires in %s mode (expiry_days=%d overwrite=%s) against %s",
