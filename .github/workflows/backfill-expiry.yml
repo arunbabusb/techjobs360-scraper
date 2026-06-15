@@ -1,0 +1,70 @@
+name: Backfill Job Expiry
+
+# One-time (re-runnable) backfill: sets _job_expires on existing job_listing posts
+# that have an empty value, so stale jobs get noindexed by the SEO enhancer and
+# become eligible for the cleanup workflow. New jobs already get a real expiry.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually write _job_expires (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+      expiry_days:
+        description: 'Days after post date a job expires'
+        type: string
+        required: true
+        default: '30'
+      overwrite:
+        description: 'Recompute even jobs that already have a non-empty _job_expires'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run backfill
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass dispatch inputs via env, never interpolated into the script
+          # body, so an input can't be spliced into the shell (template injection).
+          EXPIRY_DAYS: ${{ inputs.expiry_days }}
+          EXECUTE: ${{ inputs.execute }}
+          OVERWRITE: ${{ inputs.overwrite }}
+        run: |
+          if ! [[ "$EXPIRY_DAYS" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::expiry_days must be a positive integer (got: '$EXPIRY_DAYS')"
+            exit 1
+          fi
+          ARGS="--expiry-days $EXPIRY_DAYS"
+          if [ "$EXECUTE" = "true" ]; then
+            ARGS="$ARGS --execute"
+          fi
+          if [ "$OVERWRITE" = "true" ]; then
+            ARGS="$ARGS --overwrite"
+          fi
+          python backfill_job_expiry.py $ARGS
