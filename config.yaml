@@ -10,6 +10,7 @@ posting:
   enabled: true
   post_status: publish
   max_results_per_run: 300
+  job_expiry_days: 30  # listings get _job_expires = posted + N days; expired jobs are noindexed (SEO enhancer) and purged by the cleanup workflow
 
 # ============================================================================
 # JOB SOURCES CONFIGURATION
