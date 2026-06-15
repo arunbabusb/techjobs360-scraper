@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: FSPoster – WP Job Manager Bridge
- * Description: Exposes hidden WP Job Manager meta fields as public aliases so FSPoster can read them via {custom_field_*} template tags. Generates a clean plain-text summary (fsp_summary) and backfills empty post excerpts so FSPoster never falls back to raw CSS/JSON content. Auto-syncs on activation and daily via cron.
- * Version: 1.5.0
+ * Description: Guarantees a clean plain-text excerpt for every job_listing so FSPoster's {post_excerpt} tag never falls back to raw CSS/JSON, and exposes WP Job Manager's hidden meta as public aliases (fsp_employer, fsp_location, …) for FSPoster's Custom Field keyword. Ships copy-ready LinkedIn/Telegram templates that use only core post tags, so posts can never print raw {…} text. Auto-syncs on activation and daily via cron.
+ * Version: 1.6.0
  * Author: TechJobs360
  */
 
@@ -354,7 +354,7 @@ function fswjm_render_admin_page(): void {
     ?>
     <div class="wrap fswjm-wrap">
         <h1>🔗 FSPoster – WP Job Manager Bridge</h1>
-        <p style="color:#666;margin-top:0">Fixes FSPoster showing raw <code>{custom_field_*}</code> text on LinkedIn and Telegram posts.</p>
+        <p style="color:#666;margin-top:0">Stops FSPoster printing raw <code>{post_title}</code> / <code>{post_excerpt}</code> / <code>{custom_field_*}</code> tags as literal text on LinkedIn and Telegram, and guarantees a clean, CSS-free excerpt for every job.</p>
 
         <div class="fswjm-status-bar">
             <div class="fswjm-stat-card <?php echo esc_attr($status_class); ?>">
@@ -384,6 +384,12 @@ function fswjm_render_admin_page(): void {
                 <tr><td><code>{custom_field_fsp_summary}</code></td><td>clean plain-text job summary (no CSS/HTML)</td><td><em>generated from content</em></td></tr>
             </tbody>
         </table>
+        <p style="font-size:12px;color:#777;max-width:560px;margin-top:8px">
+            <strong>Note:</strong> custom-field tags can't be hand-typed. In FSPoster, click the
+            <em>Custom Field</em> keyword button → ⚙ settings icon → enter the meta key (e.g.
+            <code>fsp_employer</code>). The recommended template below avoids custom fields entirely,
+            so it works with no extra setup.
+        </p>
 
         <div class="fswjm-sync-card">
             <h2 style="margin-top:0">Bulk Sync Existing Jobs</h2>
@@ -398,7 +404,7 @@ function fswjm_render_admin_page(): void {
 
         <hr>
         <h2>FSPoster Post Templates</h2>
-        <p>Go to <strong>FSPoster → Accounts → [LinkedIn or Telegram] → Post Template</strong> and paste below.</p>
+        <p>In <strong>FSPoster → Accounts → [LinkedIn or Telegram] → Post Template</strong>, rebuild the message using the <strong>keyword buttons</strong> above the editor so the exact tags are inserted for your version (don't hand-type them). These layouts use only core post tags — <code>{post_title}</code>, <code>{post_excerpt}</code>, <code>{short_link}</code>/<code>{post_url}</code> — so they render real content even with no custom-field setup.</p>
 
         <div class="fswjm-templates">
             <div class="fswjm-tpl-card">
@@ -408,7 +414,7 @@ function fswjm_render_admin_page(): void {
                 </div>
                 <div class="fswjm-tpl-body">
                     <textarea id="tpl-linkedin" rows="13" readonly onclick="this.select()"><?php echo esc_textarea(fswjm_linkedin_template()); ?></textarea>
-                    <div class="tpl-note">Uses <code>{custom_field_fsp_summary}</code> — a clean plain-text summary the bridge guarantees for every job, so posts never show raw CSS/HTML.</div>
+                    <div class="tpl-note">Core tags only, so it <strong>can never print raw <code>{…}</code> text</strong>. The bridge keeps <code>{post_excerpt}</code> clean (no CSS/JSON). Want company &amp; location too? Add them with the <em>Custom Field</em> keyword button → ⚙ → <code>fsp_employer</code> / <code>fsp_location</code>.</div>
                 </div>
             </div>
             <div class="fswjm-tpl-card">
@@ -418,7 +424,7 @@ function fswjm_render_admin_page(): void {
                 </div>
                 <div class="fswjm-tpl-body">
                     <textarea id="tpl-telegram" rows="13" readonly onclick="this.select()"><?php echo esc_textarea(fswjm_telegram_template()); ?></textarea>
-                    <div class="tpl-note">Enable <strong>Markdown</strong> parse mode in FSPoster's Telegram account settings before using.</div>
+                    <div class="tpl-note">Enable <strong>Markdown</strong> parse mode in FSPoster's Telegram account settings, and insert tags with the <strong>keyword buttons</strong> rather than hand-typing.</div>
                 </div>
             </div>
         </div>
@@ -427,16 +433,14 @@ function fswjm_render_admin_page(): void {
 }
 
 function fswjm_linkedin_template(): string {
+    // Core post tags only — always populated by FSPoster straight from the post,
+    // so this can never print raw {…} text. The bridge keeps {post_excerpt} clean.
     return <<<'TPL'
-🚀 Job Opening: {post_title}
+🚀 We're hiring: {post_title}
 
-🏢 Company: {custom_field_fsp_employer}
-📍 Location: {custom_field_fsp_location}
+{post_excerpt}
 
-{custom_field_fsp_summary}
-
-👉 Full details and how to apply:
-{post_url}
+✅ Apply now → {short_link}
 
 #TechJobs #Hiring #SoftwareJobs #RemoteWork
 TPL;
@@ -446,12 +450,9 @@ function fswjm_telegram_template(): string {
     return <<<'TPL'
 🚀 *{post_title}*
 
-🏢 *Company:* {custom_field_fsp_employer}
-📍 *Location:* {custom_field_fsp_location}
+{post_excerpt}
 
-{custom_field_fsp_summary}
-
-👉 [View full job & apply]({post_url})
+🔗 [Apply now]({post_url})
 
 #TechJobs #Hiring
 TPL;
