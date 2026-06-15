@@ -44,8 +44,13 @@ Bonus finding: your **GA4 gtag.js is also delayed**, so Analytics under-reports 
 ### What YOU must do (5 minutes)
 1. **Upload bridge v1.4.0** (zip provided) replacing the old version, activate it.
 2. Open **Settings → FSPoster WJM Bridge → "Sync All Jobs Now"** (one click — backfills every old job).
-3. In **FS Poster → Accounts**, open each channel (LinkedIn, Telegram, etc.) → **Post Template** → paste the matching template from the bridge settings page (one-click copy buttons there). For Telegram, set parse mode to **Markdown**.
+3. In **FS Poster → Accounts**, open each channel (LinkedIn, Telegram, etc.) → **Post Template** and **rebuild the message using FS Poster's keyword buttons** (Post Title, Post Excerpt, Short URL) — match the layout from the bridge settings page. Do **not** hand-type tags: FS Poster only knows `{post_title}` / `{post_excerpt}` / `{short_link}` (not `{title}` / `{excerpt}`), and custom-field tags must be added via the *Custom Field* keyword button. For Telegram, set parse mode to **Markdown**.
 4. Send a test share on one recent job to confirm.
+
+> **Update (bridge v1.6.0):** the recommended templates now use **core post tags only**
+> (`{post_title}`, `{post_excerpt}`, `{short_link}`) so a post can never print raw `{…}` text,
+> even if the bridge isn't installed. Company/location are an optional enhancement via the
+> *Custom Field* keyword. See `SETUP_SECRETS.md` for the exact layouts and a rendered example.
 
 ---
 

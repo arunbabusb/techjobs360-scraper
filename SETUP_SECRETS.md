@@ -29,64 +29,103 @@ Value: xxxx xxxx xxxx xxxx (with spaces)
 
 ## FIXING FSPOSTER LINKEDIN & TELEGRAM TEMPLATES
 
-### Why posts show raw `{custom_field_...}` text
+### Why your posts showed raw `title` / `excerpt` / `custom_field_…` text
 
-WP Job Manager saves company name, location, etc. with a **leading underscore** (e.g. `_company_name`).
-WordPress treats underscore-prefixed keys as "hidden", so FSPoster's `{custom_field_*}` tags
-**cannot read them** — they just print the placeholder literally.
+Two things make FSPoster print a tag name as literal text instead of real content:
 
-### Step 1 — Install the bridge plugin
+1. **Wrong tag names.** FSPoster does **not** recognise `{title}` or `{excerpt}`.
+   Its real post tags are `{post_title}`, `{post_excerpt}`, `{post_content}`,
+   `{post_url}` and `{short_link}`. An unknown tag such as `{title}` is printed
+   as-is — FSPoster even drops the braces, so it comes out as bare `title`.
+   (That earlier `{title}` / `{excerpt}` template was wrong — this is the fix.)
+2. **Hand-typed custom fields.** `{custom_field_…}` tags can't be typed in by hand.
+   In FSPoster you click the **Custom Field** keyword button, then the small
+   **settings (⚙) icon**, and enter the meta key (e.g. `fsp_employer`). Typing
+   `{custom_field_fsp_employer}` yourself prints it literally — exactly what the
+   broken LinkedIn post showed.
+
+> 👉 **Golden rule:** build the template with FSPoster's **keyword buttons** above
+> the editor — don't hand-type tags. The button inserts the exact token your
+> FSPoster version expects, so it can never come out as raw text again.
+
+### Step 1 — (Optional) Install the bridge plugin
 
 Upload **`fsposter-wjm-bridge.php`** to `/wp-content/plugins/` and activate it in
-WordPress Admin → Plugins. This plugin automatically copies the hidden fields to
-public aliases every time a job is saved or published.
+WordPress Admin → Plugins. It guarantees every job has a **clean plain-text excerpt**
+(no `<style>` CSS or JSON-LD) and exposes `fsp_employer` / `fsp_location` for
+FSPoster's Custom Field keyword. **The recommended template below works without it.**
 
 ### Step 2 — Bulk-sync existing jobs
 
 Go to **WordPress Admin → Settings → FSPoster WJM Bridge** and click **"Sync All Jobs Now"**
-to populate the aliases for all previously published listings.
+to clean up the excerpt of every previously published listing in one click.
 
-### Step 3 — Paste these templates into FSPoster
+### Step 3 — Rebuild the template in FSPoster (using the keyword buttons)
 
-Go to **FSPoster → Accounts** and open your LinkedIn and Telegram accounts.
-Replace the post template with the text below.
+Go to **FSPoster → Accounts**, open your LinkedIn / Telegram account, and rebuild the
+post template using the layouts below. Insert each tag with its **keyword button**, not
+by hand-typing.
 
 ---
 
-#### LinkedIn Template (copy exactly)
+#### LinkedIn Template — recommended (no setup, never breaks)
+
+Uses only core post tags, so it always renders real content:
 
 ```
-🚀 We're hiring: {title}
+🚀 We're hiring: {post_title}
 
-{custom_field_fsp_employer} is looking for a talented {title} to join their team in {custom_field_fsp_location}.
+{post_excerpt}
 
-📋 About the role:
-{excerpt}
-
-✅ Apply here → {short_link}
+✅ Apply now → {short_link}
 
 #TechJobs #Hiring #RemoteWork #CareerOpportunities
 ```
 
-> **Why this works:** only uses `{title}`, `{excerpt}`, `{short_link}` (always populated by FSPoster)
-> and the two bridge aliases `fsp_employer` / `fsp_location` (populated by the plugin above).
-> No salary/requirement fields that don't exist — no more raw placeholder text.
+Insert each tag with its keyword button — **Post Title** → `{post_title}`,
+**Post Excerpt** → `{post_excerpt}`, **Short URL** → `{short_link}`. It renders like:
+
+```
+🚀 We're hiring: Senior Java Developer
+
+Join a fast-growing fintech team building low-latency payment platforms in Java
+and Spring Boot. Own services end to end, mentor engineers, and ship every week.
+
+✅ Apply now → https://techjobs360.com/job/senior-java-developer
+
+#TechJobs #Hiring #RemoteWork #CareerOpportunities
+```
+
+#### LinkedIn Template — enhanced (adds company + location)
+
+Use this **only** if the bridge plugin is installed **and** you add the two custom
+fields with the **Custom Field** keyword button (⚙ settings icon → type `fsp_employer`,
+then add a second one for `fsp_location`). Do **not** hand-type these two tags:
+
+```
+🚀 We're hiring: {post_title}
+
+🏢 {custom_field_fsp_employer}   📍 {custom_field_fsp_location}
+
+{post_excerpt}
+
+✅ Apply now → {short_link}
+
+#TechJobs #Hiring #RemoteWork #CareerOpportunities
+```
 
 ---
 
-#### Telegram Template (copy exactly)
+#### Telegram Template
 
-Enable **Markdown** parse mode in FSPoster's Telegram account settings, then use:
+Enable **Markdown** parse mode in FSPoster's Telegram account settings, then build:
 
 ```
-🚀 *{title}*
+🚀 *{post_title}*
 
-🏢 *Company:* {custom_field_fsp_employer}
-📍 *Location:* {custom_field_fsp_location}
+{post_excerpt}
 
-{excerpt}
-
-🔗 [Apply now]({short_link})
+🔗 [Apply now]({post_url})
 
 #TechJobs #Hiring
 ```
