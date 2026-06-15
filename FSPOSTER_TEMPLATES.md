@@ -25,19 +25,41 @@ can never print raw `{tag}` text again.
 
 ## Universal template (safe on every text network)
 
-Use this everywhere if you want one template to rule them all:
+Use this everywhere if you want one template to rule them all — this is the
+TechJobs360 house style:
 
 ```
-🚀 We're hiring: {post_title}
+🚀 New jobs: {post_title}
 
 {post_excerpt}
 
 ✅ Apply now → {post_url}
 
 #TechJobs #Hiring #RemoteWork
+
+#TechJobs360 #TechHiring #IndiaJobs #RemoteJobs {tags}
 ```
 
-The per-channel versions below are tuned for each platform's limits and conventions.
+`{tags}` turns the post's tags into `#hashtags` automatically — **insert it with FS
+Poster's Tags (or Categories) keyword button, don't hand-type it**, and don't put a `#`
+in front (FS Poster adds it). See "Hashtags & dynamic tags" below.
+
+### Hashtags & dynamic tags
+
+- **Static hashtags** (`#TechJobs360`, `#IndiaJobs`, …) are plain text — add as many as
+  you like; they always work.
+- **Dynamic hashtags from categories/tags:** do **not** hand-type `#{categories}` —
+  that isn't an FS Poster tag and prints literally (the exact bug we just fixed). Click
+  FS Poster's **Tags** / **Categories** keyword button instead; it outputs each term
+  already formatted as a `#hashtag`, so no leading `#` is needed.
+- **Test on one post first.** TechJobs360 listings are `job_listing` posts using
+  WP Job Manager taxonomies (job type / region), so the terms keyword may output
+  something like `#FullTime #Remote` — or nothing if those taxonomies aren't mapped to
+  FS Poster. If it comes out empty, just keep the static hashtags.
+
+The per-channel versions below are tuned for each platform's limits and conventions —
+swap their first line for `🚀 New jobs:` and append the branded hashtag block to keep
+them all consistent.
 
 ---
 
