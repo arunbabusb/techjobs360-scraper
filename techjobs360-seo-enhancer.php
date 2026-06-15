@@ -1,31 +1,71 @@
 <?php
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
- * Description: Fixes all Google Search Console issues: noindex expired/search pages, 410 Gone for deleted job URLs, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.2.0
+ * Description: Fixes all Google Search Console issues: noindex expired/search pages (single Rank Math robots tag), expired jobs dropped from sitemap, 410 Gone for deleted job URLs, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
+ * Version: 2.3.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
 // ── Noindex: expired jobs & search/taxonomy pages ───────────────────────────
+// A job is "expired" once _job_expires (set by the scraper to posted + N days,
+// or backfilled on old jobs) is in the past. Expired jobs and on-site search
+// results are thin/soft-404 content that should drop out of Google.
 
-add_action('wp_head', 'tj360_noindex_thin_pages', 1);
-function tj360_noindex_thin_pages(): void {
-    // Noindex site search results (thin content)
+function tj360_should_noindex(): bool {
     if (is_search()) {
-        echo '<meta name="robots" content="noindex, follow">' . "\n";
-        return;
+        return true; // on-site search results are thin content
     }
-
-    // Noindex expired job listings (soft-404 fix)
     if (is_singular('job_listing')) {
-        global $post;
-        $expires = get_post_meta($post->ID, '_job_expires', true);
+        $expires = get_post_meta(get_queried_object_id(), '_job_expires', true);
         if ($expires && strtotime($expires) < time()) {
-            echo '<meta name="robots" content="noindex, follow">' . "\n";
+            return true; // expired listing
         }
     }
+    return false;
+}
+
+// Preferred path: when Rank Math is active, drive ITS robots meta so the page
+// has a single, clean robots tag (no conflict with Rank Math's own output) and
+// Rank Math automatically drops the URL from its sitemap.
+add_filter('rank_math/frontend/robots', 'tj360_rank_math_robots');
+function tj360_rank_math_robots($robots) {
+    if (tj360_should_noindex()) {
+        $robots['index']  = 'noindex';
+        $robots['follow'] = 'follow';
+    }
+    return $robots;
+}
+
+// Fallback for non-Rank Math setups: print the robots meta ourselves.
+add_action('wp_head', 'tj360_noindex_thin_pages', 1);
+function tj360_noindex_thin_pages(): void {
+    if (defined('RANK_MATH_VERSION')) {
+        return; // handled by the rank_math/frontend/robots filter above
+    }
+    if (tj360_should_noindex()) {
+        echo '<meta name="robots" content="noindex, follow">' . "\n";
+    }
+}
+
+// ── Drop expired jobs from the Rank Math sitemap ─────────────────────────────
+// Belt-and-suspenders: noindexed URLs are normally excluded automatically, but
+// make expired job_listings explicit so the sitemap never advertises a dead
+// page. Runs at priority 20 so it sees the entry after rankmath-job-fix.php's
+// priority-10 customiser; if that already excluded it, leave the decision be.
+add_filter('rank_math/sitemap/entry', 'tj360_exclude_expired_from_sitemap', 20, 3);
+function tj360_exclude_expired_from_sitemap($url, $type, $object) {
+    if (!$url) {
+        return $url;
+    }
+    if ($type === 'post' && isset($object->post_type) && $object->post_type === 'job_listing') {
+        $expires = get_post_meta($object->ID, '_job_expires', true);
+        if ($expires && strtotime($expires) < time()) {
+            return false; // exclude expired job from the sitemap
+        }
+    }
+    return $url;
 }
 
 // ── 410 Gone for deleted job URLs (faster de-indexing than a soft 404) ───────
