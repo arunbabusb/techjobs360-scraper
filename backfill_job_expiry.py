@@ -45,14 +45,20 @@ PROGRESS_EVERY = 50
 
 
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
+    """Fetch one page of job listings.
+
+    Returns [] only at the genuine end of pagination (WP replies 400
+    rest_post_invalid_page_number past the last page). Any other non-200 is
+    raised so the caller fails fast instead of silently truncating the backfill
+    and reporting success.
+    """
     url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"per_page": PER_PAGE, "page": page, "status": "publish,draft,pending"}
     r = session.get(url, params=params, timeout=30)
     if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
-        return []
+        return []  # ran past the last page — legitimate end of pagination
     if r.status_code != 200:
-        logger.error("WP API %s on page %d — body: %s", r.status_code, page, r.text[:200])
-        return []
+        raise RuntimeError(f"WP API {r.status_code} on page {page}: {r.text[:200]}")
     return r.json()
 
 
@@ -145,10 +151,20 @@ def write_expiry(session: requests.Session, items: List[Dict]) -> tuple[int, int
     return updated, failed
 
 
+def positive_int(value: str) -> int:
+    """argparse type: accept only integers strictly greater than zero."""
+    ivalue = int(value)
+    if ivalue <= 0:
+        raise argparse.ArgumentTypeError(f"must be a positive integer, got {value!r}")
+    return ivalue
+
+
 def main() -> int:
+    """CLI entry point: scan job listings and optionally write _job_expires."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--execute", action="store_true", help="Actually write instead of dry-run")
-    parser.add_argument("--expiry-days", type=int, default=30, help="Days after post date the job expires")
+    parser.add_argument("--expiry-days", type=positive_int, default=30,
+                        help="Days after post date the job expires (must be > 0)")
     parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
     parser.add_argument("--overwrite", action="store_true",
                         help="Recompute even jobs that already have a non-empty _job_expires")
