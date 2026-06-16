@@ -131,6 +131,14 @@ continents:
       - "android developer"
       - "iOS developer"
       - "MLOps engineer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       india:
@@ -198,6 +206,14 @@ continents:
       - "data scientist"
       - "QA automation"
       - "mobile developer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       uk:
@@ -259,6 +275,14 @@ continents:
       - "data scientist"
       - "software architect"
       - "MLOps engineer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       usa:
@@ -301,6 +325,14 @@ continents:
       - "devops engineer"
       - "machine learning engineer"
       - "mobile developer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       brazil:
@@ -334,6 +366,14 @@ continents:
       - "devops engineer"
       - "mobile developer"
       - "cloud engineer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       south_africa:
@@ -378,6 +418,14 @@ continents:
       - "cloud engineer"
       - "java developer"
       - "mobile developer"
+      - "mechanical engineer"
+      - "electrical engineer"
+      - "civil engineer"
+      - "manufacturing engineer"
+      - "hardware engineer"
+      - "project manager"
+      - "program manager"
+      - "product manager"
 
     countries:
       australia:
@@ -471,6 +519,49 @@ classification:
       - test
       - automation
       - selenium
+
+    mechanical:
+      - "mechanical engineer"
+      - "mechanical engineering"
+      - solidworks
+      - autocad
+      - hvac
+      - "thermal engineering"
+
+    electrical:
+      - "electrical engineer"
+      - "electrical engineering"
+      - "circuit design"
+      - "pcb design"
+      - "power systems"
+
+    civil:
+      - "civil engineer"
+      - "civil engineering"
+      - "structural engineer"
+      - "construction engineer"
+
+    manufacturing:
+      - "manufacturing engineer"
+      - "production engineer"
+      - "industrial engineer"
+      - "process engineer"
+      - "six sigma"
+      - "lean manufacturing"
+
+    hardware:
+      - "hardware engineer"
+      - "embedded systems"
+      - firmware
+      - fpga
+      - asic
+
+    project_management:
+      - "project manager"
+      - "program manager"
+      - "product manager"
+      - "scrum master"
+      - pmp
 
   seniority:
     senior:

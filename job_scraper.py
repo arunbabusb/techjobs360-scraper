@@ -1199,7 +1199,13 @@ ROLE_KEYWORDS = {
     "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
     "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
     "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"]
+    "qa": ["qa", "quality assurance", "tester", "automation"],
+    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad", "hvac", "thermal engineering"],
+    "electrical": ["electrical engineer", "electrical engineering", "circuit design", "pcb design", "power systems"],
+    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer"],
+    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer", "process engineer", "six sigma", "lean manufacturing"],
+    "hardware": ["hardware engineer", "embedded systems", "firmware", "fpga", "asic"],
+    "project_management": ["project manager", "program manager", "product manager", "scrum master", "pmp"],
 }
 
 # WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
