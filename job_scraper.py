@@ -1190,7 +1190,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 SENIORITY_KEYWORDS = {
     "senior": ["senior", "lead", "principal", "sr.", "staff"],
     "mid": ["mid", "experienced"],
-    "junior": ["junior", "jr.", "entry", "associate", "graduate"]
+    "junior": ["junior", "jr.", "entry", "associate", "graduate", "fresher", "freshers",
+               "off campus", "off-campus", "campus hiring", "campus drive",
+               "trainee", "no experience required", "0-1 years", "0-2 years"]
 }
 ROLE_KEYWORDS = {
     "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
@@ -1405,6 +1407,14 @@ def main():
         if t_norm and c_norm:
             semantic_seen.add(f"{t_norm}::{c_norm}")
 
+    # India-specific terms ("fresher", "off campus") are meaningless without a
+    # location filter — JSearch returns global results otherwise — so these
+    # queries are pinned to India explicitly.
+    INDIA_TARGETED_QUERIES = {
+        "fresher jobs", "off campus drive", "entry level software engineer",
+        "graduate engineer trainee", "campus hiring",
+    }
+
     for cont_id in continents:
         cont_data = continents_cfg.get(cont_id, {})
         cont_name = cont_id.replace("_", " ").title()
@@ -1415,6 +1425,7 @@ def main():
         # Process each query for this continent
         for query in queries:
             logger.info("Searching: %s", query)
+            jsearch_location = "India" if query in INDIA_TARGETED_QUERIES else None
 
             candidate_jobs: List[Dict] = []
 
@@ -1423,7 +1434,7 @@ def main():
                 stype = src.get("type")
                 try:
                     if stype == "jsearch":
-                        candidate_jobs += query_jsearch(query, per_page=src.get("limit", 20))
+                        candidate_jobs += query_jsearch(query, location=jsearch_location, per_page=src.get("limit", 20))
                     elif stype == "remotive":
                         candidate_jobs += query_remotive(query, limit=src.get("limit", 60))
                     elif stype == "remoteok":

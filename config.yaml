@@ -139,6 +139,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       india:
@@ -583,6 +588,16 @@ classification:
       - entry
       - graduate
       - intern
+      - fresher
+      - freshers
+      - "off campus"
+      - "off-campus"
+      - "campus hiring"
+      - "campus drive"
+      - trainee
+      - "no experience required"
+      - "0-1 years"
+      - "0-2 years"
 
   work_type:
     remote:
