@@ -38878,5 +38878,2405 @@
     "location": "US",
     "url": "https://www.adzuna.com/land/ad/5756662096?se=yHFi-2Rq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=8045AB82A03F33171293772F30123739A2010EDC",
     "first_seen": 1781711788
+  },
+  {
+    "hash": "9a7b1eafbb62a4cca636f086be30fdd7a7fb4773",
+    "title": "Frontend Developer - Smart TV Application",
+    "company": "Pyramid Consulting, Inc.",
+    "location": "Elkins Park, Montgomery County",
+    "url": "https://www.adzuna.com/land/ad/5766916962?se=qvUU9m9q8RGJEN9EejDKcQ&utm_medium=api&utm_source=54182324&v=ABA8F62A8D31786DAC5C2E130AEAD642F700725B",
+    "first_seen": 1781716479
+  },
+  {
+    "hash": "ef3a2636046136625e96bc8cdbf8422d7ae07dba",
+    "title": "Founding Software Engineer",
+    "company": "Adria Solutions",
+    "location": "Manchester",
+    "url": "https://www.reed.co.uk/jobs/founding-software-engineer/57031289",
+    "first_seen": 1781716491
+  },
+  {
+    "hash": "1eecd267a42f3bfa7e5421d0caa3a99ab627d5b7",
+    "title": "Graduate Software Engineer",
+    "company": "Graduate Recruitment Bureau",
+    "location": "Cambridge, Cambridgeshire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5754634367?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716522
+  },
+  {
+    "hash": "260303e8da265f245b9012205d0203c25c769191",
+    "title": "Lead Backend Engineer",
+    "company": "Method Resourcing",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/lead-backend-engineer/57031292",
+    "first_seen": 1781716535
+  },
+  {
+    "hash": "27b0dd01e2c5e9a471ae05d58a91f9a9bd3bc047",
+    "title": "SQL Developer",
+    "company": "Hays Specialist Recruitment Limited",
+    "location": "Manchester",
+    "url": "https://www.reed.co.uk/jobs/sql-developer/57031090",
+    "first_seen": 1781716550
+  },
+  {
+    "hash": "7d2a757d76522084b992fc835a36141e2723401d",
+    "title": "Full Stack Developer",
+    "company": "Global Applications Solutions",
+    "location": "Times Square, King County",
+    "url": "https://www.adzuna.com/land/ad/5766916616?se=jM20MnBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=53ECBCC507720B2848091A4B5C7EBB99EF8B2666",
+    "first_seen": 1781716579
+  },
+  {
+    "hash": "4d7d3ef1ff37a28ee20b22ebe4a68665bbe0a851",
+    "title": "Python Full Stack Developer",
+    "company": "ClinDCast, LLC",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5766919785?se=jM20MnBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=B8A47ACC495B4AFB9ED64FC1913C10F6544B6510",
+    "first_seen": 1781716591
+  },
+  {
+    "hash": "e63ad73aef104dc380381494a72027309aeaf106",
+    "title": "Java Full Stack Developer",
+    "company": "Winning Edge Solutions, LLC",
+    "location": "Pimmit, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5766914988?se=jM20MnBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=8A1E0ED96CC4376B139279D70669A37DAFDBB282",
+    "first_seen": 1781716604
+  },
+  {
+    "hash": "ed80afe1964e7ab2e924851eb28310d25913e8f1",
+    "title": "Senior Application Developer",
+    "company": "NSW Department of Climate Change, Energy, the Environment and Water",
+    "location": "Parramatta, Parramatta Area",
+    "url": "https://www.adzuna.com.au/details/5764066902?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716616
+  },
+  {
+    "hash": "ffefeaccd1d8805fd5ae01bdbee2b3920357bbba",
+    "title": "Python Developer",
+    "company": "ETS LLC",
+    "location": "Irving, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5766918095?se=JAErWnBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=545A9186AC99209F26CC0917A656CBB9D6274D67",
+    "first_seen": 1781716651
+  },
+  {
+    "hash": "75210b434ab889e057c76f70e664df2042b121fd",
+    "title": "Python Developer / Technical Lead",
+    "company": "Client Server",
+    "location": "Broadgate, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766908411?se=1tbyWnBq8RGJEN9EejDKcQ&utm_medium=api&utm_source=54182324&v=D6F6507790A27F841C626ABB7EA6BE4AA315EF33",
+    "first_seen": 1781716663
+  },
+  {
+    "hash": "4eae9302173278a8655e498f2f259de37266bba5",
+    "title": "Staff Engineer, Deep Learning (R5180)",
+    "company": "Shield AI",
+    "location": "Melbourne CBD, Melbourne",
+    "url": "https://www.adzuna.com.au/details/5764065346?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716676
+  },
+  {
+    "hash": "18c2c4b9b1dfaaa4d3bac4b9ba85b0e02c8699e6",
+    "title": "Senior Data Scientist",
+    "company": "Commonwealth Bank",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764068393?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716689
+  },
+  {
+    "hash": "f433248a818983d30d5d87c0cc9211f5a9cbc2b2",
+    "title": "SOC Support Engineer, AWS SOC Security Support Engineer",
+    "company": "Amazon",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764071347?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716703
+  },
+  {
+    "hash": "fc1e378a614755dc8f0613a3f58327c6ee5a5fd5",
+    "title": "Senior Django / Python Developer",
+    "company": "Sanderson ",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-django-python-developer/57030831",
+    "first_seen": 1781716716
+  },
+  {
+    "hash": "fdb29798e0bc6e21ae611166434642496358ce7d",
+    "title": "React Developer with Property and Casualty domain exp",
+    "company": "Marlabs LLC",
+    "location": "West Indianapolis, Marion County",
+    "url": "https://www.adzuna.com/land/ad/5766918563?se=mpWZlXBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=3847A071FC1DD63A7C55D39721A78D0CC9732F89",
+    "first_seen": 1781716748
+  },
+  {
+    "hash": "4e0af7d6003fe37c14adcf96069c22ef66f911a4",
+    "title": "React Developer - Property & Casualty domain exp",
+    "company": "TechVirtue LLC",
+    "location": "West Indianapolis, Marion County",
+    "url": "https://www.adzuna.com/land/ad/5766914500?se=mpWZlXBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=70FEA6604B1572F5F47F6B69F6317689074E97E5",
+    "first_seen": 1781716761
+  },
+  {
+    "hash": "3c9edcd8a62437f6f36d092f6bea0464f8a92bbf",
+    "title": "React Native Developer",
+    "company": "A3N consulting Llc",
+    "location": "Plano, Collin County",
+    "url": "https://www.adzuna.com/land/ad/5766918102?se=mpWZlXBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=2266037952630804213E5FF5E490AF32FAA3319F",
+    "first_seen": 1781716774
+  },
+  {
+    "hash": "9388491e734038785aede6d7a596103b3a3a390f",
+    "title": "Sr. React Fullstack Developer - Sharepoint",
+    "company": "Xoriant Corporation",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5766916982?se=mpWZlXBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=51F67DD90564DD11358CF0F02371F37D86430009",
+    "first_seen": 1781716785
+  },
+  {
+    "hash": "5363cf59b1cf35254b7bd4e468c7e9eb8073eece",
+    "title": "Software Engineer",
+    "company": "Plenti",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764068515?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716797
+  },
+  {
+    "hash": "fdf7516d28253be24b9ed6e66fd1edb66b8199f5",
+    "title": "Java & React",
+    "company": "Randstad Technologies",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/java-react/57031235",
+    "first_seen": 1781716810
+  },
+  {
+    "hash": "25926782d5cbae1d7af5898557a51a76fc55dd21",
+    "title": "TypeScript/Node.js developer (W2 Contract)",
+    "company": "HPTech Inc.",
+    "location": "Glendale, Denver",
+    "url": "https://www.adzuna.com/land/ad/5766918579?se=cNzBzXBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=EDF970527BCF6D1C1250FAD5A08997417D7E55DC",
+    "first_seen": 1781716841
+  },
+  {
+    "hash": "2320e4edaf2a589c881413646471dccd6d3d3fe1",
+    "title": "NodeJS Engineer",
+    "company": "Ocho",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766887656?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781716855
+  },
+  {
+    "hash": "b02cb248f89218a628e678b52dddbb513c011bf5",
+    "title": "Senior DevOps Engineer (eDV)",
+    "company": "Frontier Resourcing Ltd",
+    "location": "Up Hatherley, Cheltenham",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766499612?se=5gdq6HBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=833E6AD6C438127C9194656727BC30FA13109B63",
+    "first_seen": 1781716887
+  },
+  {
+    "hash": "67216a371458b9be995028535e8fd0a370d7e6f2",
+    "title": "Cloud DevOps Engineer - Mansfield- £70K",
+    "company": "Akkodis",
+    "location": "Mansfield, Nottinghamshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766726116?se=5gdq6HBq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=AE7AF27F866C72A563DBF028FF70383EDCB4A5E5",
+    "first_seen": 1781716898
+  },
+  {
+    "hash": "43b75cbaf51b79f0be420234e32b1014cfa925fa",
+    "title": "DevOps Engineer (Part-Time, Remote)",
+    "company": "Louco Event Media GmbH",
+    "location": "Offenbach",
+    "url": "https://www.arbeitnow.com/jobs/companies/louco-event-media-gmbh/devops-engineer-part-time-remote-offenbach-176013",
+    "first_seen": 1781716912
+  },
+  {
+    "hash": "8435ba7507345ed93ccefb3a3a0cdce9018f46d2",
+    "title": "Chief Engineer, Data Centre Engineering Operations, Data Centre Engineering Operations",
+    "company": "Amazon TA",
+    "location": "Charing Cross, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766911457?se=1EuXC3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=86A730781B93A3F0684D64B9213E38B10B0C7230",
+    "first_seen": 1781716942
+  },
+  {
+    "hash": "2407c450c8b3bdcf67ddb25667db4c4f4f42930e",
+    "title": "Data Engineer",
+    "company": "IO Associates",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766909026?se=1EuXC3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=E24411BEB2113AD30BCFD6F557DCAB1A17AA96DE",
+    "first_seen": 1781716955
+  },
+  {
+    "hash": "7e4a80c26f1853fa1b0affdd0c0ee15cb5d959f3",
+    "title": "Lead Data Engineer",
+    "company": "Reed",
+    "location": "Newcastle Upon Tyne, Tyne & Wear",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766911534?se=1EuXC3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=ABDA73822FB167724D9641D2EC3DB8620B82C28E",
+    "first_seen": 1781716968
+  },
+  {
+    "hash": "164af7790e4cf44b2c25bf6c9e35c6308a627057",
+    "title": "Senior Data Engineer",
+    "company": "Hays Specialist Recruitment Limited",
+    "location": "Abingdon, Oxfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766913812?se=1EuXC3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=434963D63ACBCBD7734E8503EAE32E9051538E7E",
+    "first_seen": 1781716981
+  },
+  {
+    "hash": "dbbea3e201a27a8ca625c7fe9798175a6e0a78a2",
+    "title": "Sales Engineer",
+    "company": "Meech Static Eliminators Ltd",
+    "location": "Witney",
+    "url": "https://www.reed.co.uk/jobs/sales-engineer/57030747",
+    "first_seen": 1781716993
+  },
+  {
+    "hash": "9df08e0c4075e60b48bdb330469b689753e5ed41",
+    "title": "Senior Solutions Architect, Automotive & Manufacturing",
+    "company": "Amazon TA",
+    "location": "Charing Cross, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766911469?se=Ovk1RXFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=011C8FA214B492DAE1936BC8E9B375A2DA357B29",
+    "first_seen": 1781717042
+  },
+  {
+    "hash": "523446eae65ea8beb840cf7c5a7b99e3f93c58fc",
+    "title": "Data Architect Lead",
+    "company": "FDM Group",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/data-architect-lead/56900567",
+    "first_seen": 1781717055
+  },
+  {
+    "hash": "22fe3f0023b490c0a60d0e024fa5d586564585aa",
+    "title": "AI Engineer / Senior AI Engineer",
+    "company": "V-Work Infotech Solutions INC",
+    "location": "Texas City, Galveston County",
+    "url": "https://www.adzuna.com/land/ad/5766917033?se=fJfqX3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=FDCEBCCEFC2A10400C513D5F77361A0B113141D0",
+    "first_seen": 1781717085
+  },
+  {
+    "hash": "e3b31c8ac6edbc78cf541dbdb13c18b86f8c65e3",
+    "title": "AI Engineer",
+    "company": "SkilzMatrix Digital",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5766914444?se=fJfqX3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=37BFD9ED141394343FF1F3005BF87E9599BC2148",
+    "first_seen": 1781717098
+  },
+  {
+    "hash": "56695b6ce85f885a6f2099852c7e37db97c6a514",
+    "title": "AI Engineer",
+    "company": "Drunix Solution Inc",
+    "location": "West Indianapolis, Marion County",
+    "url": "https://www.adzuna.com/land/ad/5766916884?se=fJfqX3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=B9E387668B36BAD9FFCF50475981963AD9B809C1",
+    "first_seen": 1781717115
+  },
+  {
+    "hash": "414dcacf2aba5ad073c4ab0c728d7ab1ad0a99ef",
+    "title": "Sales AI Engineer",
+    "company": "Figma",
+    "location": "Hayes Valley, San Francisco",
+    "url": "https://www.adzuna.com/land/ad/5757205297?se=fJfqX3Fq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=593046775D635EB6C0FE86DABD1936C48A652902",
+    "first_seen": 1781717127
+  },
+  {
+    "hash": "ca42b5943a5b3b2b8ba24525e889dbb47d79d119",
+    "title": "Applied AI Engineer",
+    "company": "Harnham - Data & Analytics Recruitment",
+    "location": "USA",
+    "url": "https://www.reed.co.uk/jobs/applied-ai-engineer/56927558",
+    "first_seen": 1781717140
+  },
+  {
+    "hash": "3b9a2d9e369793a77bd612ceebc41052cb40d703",
+    "title": "AI Platform Engineer",
+    "company": "Harnham - Data & Analytics Recruitment",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/ai-platform-engineer/56952426",
+    "first_seen": 1781717152
+  },
+  {
+    "hash": "0fa265d59d52c7278040d707b387819579d8dabe",
+    "title": "AI Deployment Engineer",
+    "company": "Artis Recruitment ",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/ai-deployment-engineer/56893993",
+    "first_seen": 1781717166
+  },
+  {
+    "hash": "84b0d84ee9980780fcd4bee5cb568af05e24530e",
+    "title": "Java with Typescript Developer",
+    "company": "Cynet Systems",
+    "location": "Portsmouth, Rockingham County",
+    "url": "https://www.adzuna.com/land/ad/5766916609?se=qsL5oXFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=23351639B70A695ADC61B2B8344E7DB2E6FB7BB1",
+    "first_seen": 1781717196
+  },
+  {
+    "hash": "d693c48a6483c5e01bf02713edb43d67646b40b3",
+    "title": ".Net developer with Angular, Onsite 3 days a week, NO REMOTE",
+    "company": "Marlabs LLC",
+    "location": "Coppell, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5766914960?se=qsL5oXFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=59D8D527B364085DFE1DA47C5CE6EDFD7D12D748",
+    "first_seen": 1781717208
+  },
+  {
+    "hash": "bec137644ac23c25c2c87850ef503bfa0a1d2ba6",
+    "title": "Software Engineer - Expert with Security Clearance",
+    "company": "RealmOne",
+    "location": "Herndon, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5766919663?se=qsL5oXFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=F1DF46D950356160973633D519BC76881A249164",
+    "first_seen": 1781717224
+  },
+  {
+    "hash": "2f31febf0f360611db9fb7ec86b748603540e9df",
+    "title": "Lead Software Engineer",
+    "company": "Xpansiv",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764065832?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717238
+  },
+  {
+    "hash": "ab9c25e83619e425f66c1775bf8973fb5a990a58",
+    "title": "Senior Web Developer",
+    "company": "Vanta",
+    "location": "Albion, Brimbank Area",
+    "url": "https://www.adzuna.com.au/details/5764066101?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717251
+  },
+  {
+    "hash": "3b561f35ea13320a49b9f72b023366606c346d95",
+    "title": "Golang Developer - NYC, NY - Remote",
+    "company": "Lorven Technologies, Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5766918537?se=GBYp1HFq8RG_BMtCFqsKdw&utm_medium=api&utm_source=54182324&v=48F0651C118A93C2701E7FCC2D27F8A6FBF3A49F",
+    "first_seen": 1781717279
+  },
+  {
+    "hash": "c5674d3274f8a2b6554d00c07b90069d752f590d",
+    "title": "Fullstack Engineer (Python & Golang Developer)",
+    "company": "TekGlobal",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5766916598?se=GBYp1HFq8RG_BMtCFqsKdw&utm_medium=api&utm_source=54182324&v=2BD1AF9FD5D3521C15DA0939C3CDAD6855DECA5C",
+    "first_seen": 1781717290
+  },
+  {
+    "hash": "dbf33f6c50c5dd5209cc376a0403695276b9ea44",
+    "title": "Senior Go Engineer",
+    "company": "Ocho",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766887635?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717303
+  },
+  {
+    "hash": "e1d5c6f046e969d115236e842c9037db6dbdc319",
+    "title": "Rust Developer with Security Clearance",
+    "company": "SAIC",
+    "location": "Huntsville, Madison County",
+    "url": "https://www.adzuna.com/land/ad/5756894936?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=7CA15204A0485FC23979A98F6E46EB1AA6C83AB4",
+    "first_seen": 1781717332
+  },
+  {
+    "hash": "9e39ba33e5fb24321ce44126a5228d002bbf0501",
+    "title": "Senior C++/Rust Developer/Remote/Finance/Trading",
+    "company": "Motion Recruitment Partners, LLC",
+    "location": "Northlake, DeKalb County",
+    "url": "https://www.adzuna.com/land/ad/5764940575?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=0AF88CB91DFC3E1907386241E4A349B578082E1D",
+    "first_seen": 1781717345
+  },
+  {
+    "hash": "239e97d035df36df8c5243c52ded2d5c4bcfdab0",
+    "title": "Rust Software Developer",
+    "company": "Booz Allen Hamilton",
+    "location": "State Farm, Arlington County",
+    "url": "https://www.adzuna.com/land/ad/5753043907?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=5D619FF57B0698E10E5180B9DA60852D24F32956",
+    "first_seen": 1781717359
+  },
+  {
+    "hash": "297df77072b988ebaa16ffde0f79765d388cc38c",
+    "title": "Senior C++/Rust Developer/Remote/Finance/Trading",
+    "company": "Kelly Services",
+    "location": "Atlanta, Fulton County",
+    "url": "https://www.adzuna.com/land/ad/5766262032?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=1DAB222B2B0ACDB65D5F79C46B8D7EA8F11BC38B",
+    "first_seen": 1781717374
+  },
+  {
+    "hash": "19beab3e4db9340cc44da59e11fd4c1cec73da53",
+    "title": "Senior Rust Developer – Proxy Solution",
+    "company": "F5 Networks",
+    "location": "San Jose, Santa Clara County",
+    "url": "https://www.adzuna.com/details/5757212523?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717390
+  },
+  {
+    "hash": "1768fb2859da6e73ed2db5111a1cd16b9e1a87ee",
+    "title": "Senior Software Developer / C++ / Rust / Low-Latency Data / EST Remote",
+    "company": "Motion Recruitment Partners, LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5759375763?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=DD04F23B1B573CFC86374C6C0373A968E433B11E",
+    "first_seen": 1781717401
+  },
+  {
+    "hash": "e7e00429fd3ff07086ab7cd0d2b98f149b4f8b0c",
+    "title": "Senior Software Developer / C++ / Rust / Low-Latency Data / EST Remote",
+    "company": "Kelly Services",
+    "location": "Summit Avenue, Hudson County",
+    "url": "https://www.adzuna.com/land/ad/5760855690?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=392F93D24BC56A346EB77D47CC46D7777657532D",
+    "first_seen": 1781717414
+  },
+  {
+    "hash": "051c5a7bf03df0aaba9539c1877be623c6453c62",
+    "title": "Software Engineer with Security Clearance",
+    "company": "Optimum Governmental Solutions LLC",
+    "location": "State Farm, Arlington County",
+    "url": "https://www.adzuna.com/land/ad/5757413693?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=99F23D6C03549EB43868566F4D3A7F23B2301537",
+    "first_seen": 1781717426
+  },
+  {
+    "hash": "ea773f61573a04cec5334f5b867fdc0a3037594f",
+    "title": "AI Engineer with Retirement & financ and insurance Domain",
+    "company": "ScrumLink, Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5759193825?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=6B2A76CA4B5E839091036873F654FE2E33406FE0",
+    "first_seen": 1781717438
+  },
+  {
+    "hash": "042ca766cdec1e837ef9f174b6e4101de928e070",
+    "title": "Junior RUST Embedded Software Engineer (cleared) with Security Clearance",
+    "company": "General Dynamics Mission Systems",
+    "location": "Dedham, Norfolk County",
+    "url": "https://www.adzuna.com/land/ad/5762185255?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=DDF2EB20949CE0E4FE6434E30278F9A6D0693C8A",
+    "first_seen": 1781717451
+  },
+  {
+    "hash": "9883be581774cadc7f3e4019cf2aad08ade734f1",
+    "title": "Rust Engineer",
+    "company": "Riva Scientific LLC",
+    "location": "Texas City, Galveston County",
+    "url": "https://www.adzuna.com/details/5752616353?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717464
+  },
+  {
+    "hash": "818bfaa0f8a7e98d5c074698f313cbd5d3a2ed92",
+    "title": "Embedded Software Engineer - Space",
+    "company": "Viasat, Inc.",
+    "location": "Guadalupe, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5751284227?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=49A64B2DED54CE51E8ED454A5E9D18A41F45CCE2",
+    "first_seen": 1781717477
+  },
+  {
+    "hash": "c8fa9e45432bf16b0560aeb3e51e9a8a415dfdea",
+    "title": "Senior Rust Engineer — USA",
+    "company": "NextLink Labs",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5763313472?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717490
+  },
+  {
+    "hash": "c77778515dc945ae650c4f221d814e384e1116c1",
+    "title": "Senior Flight Software Engineer with Security Clearance",
+    "company": "Draper",
+    "location": "Cambridge, Middlesex County",
+    "url": "https://www.adzuna.com/land/ad/5766427894?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=6624BBC42C92A1141099C33C25696213FBCA8389",
+    "first_seen": 1781717503
+  },
+  {
+    "hash": "c7d3f6945b4e6e2220bf6f580056ea7d28244118",
+    "title": "Reverse Engineer - Network Devices with Security Clearance",
+    "company": "KRYPTAURI",
+    "location": "Columbia, Howard County",
+    "url": "https://www.adzuna.com/land/ad/5758660293?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=BD91846ABB738CEA963582AF644442E4AABEF7F3",
+    "first_seen": 1781717515
+  },
+  {
+    "hash": "174ec7eb2fb7ea93e1bd10b7881cd0039802b817",
+    "title": "Senior Software Dev Engineer, EC2 Nitro, EC2 Nitro",
+    "company": "Amazon",
+    "location": "International, King County",
+    "url": "https://www.adzuna.com/land/ad/5761012819?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=D4A18C685CBEB9B239A946C8CCE9058C8D610F9C",
+    "first_seen": 1781717528
+  },
+  {
+    "hash": "a97ab29c2a5daf148e906b0f1a3df963c82233b6",
+    "title": "Senior RUST Software Engineer",
+    "company": "L3Harris",
+    "location": "Herndon, Fairfax County",
+    "url": "https://www.adzuna.com/details/5753757486?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717540
+  },
+  {
+    "hash": "05f20129f83bdfebd67282c05a3f2f78a3e05eb6",
+    "title": "Software Development Engineer, AWS EC2 Nitro Team",
+    "company": "Amazon",
+    "location": "Holy, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5752519067?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=681466A09D20EBA6803FD3B8BF75C2FCDEDFC8AA",
+    "first_seen": 1781717552
+  },
+  {
+    "hash": "0d1cf02e77096d2161c2685306697938e535a6aa",
+    "title": "Senior Software Development Engineer, AWS EC2 Nitro Team",
+    "company": "Amazon",
+    "location": "Holy, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5752519118?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=D93C7A406D05821F7E14EE232C7BF572ED3CA946",
+    "first_seen": 1781717563
+  },
+  {
+    "hash": "13582c9468f36b2c09e7a453234cc6bed3129e7a",
+    "title": "Software Development Engineer, EC2 Nitro, AWS EC2 Nitro Team",
+    "company": "Amazon",
+    "location": "Holy, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5752519102?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=5AD03B5D5C849AE8546110B5FF4515CE48844999",
+    "first_seen": 1781717576
+  },
+  {
+    "hash": "cf1f9c6d908212df08859f4f9fdf809e27be4b5a",
+    "title": "CNO NetDev Developer 3",
+    "company": "Bigbear.ai",
+    "location": "Simpsonville, Howard County",
+    "url": "https://www.adzuna.com/land/ad/5759197884?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=7B0F3BF4CC91A3169F1ADE539D2DB4D36D377180",
+    "first_seen": 1781717588
+  },
+  {
+    "hash": "249ff9d1e5488a16cb7009386e5e14debf2c4d5a",
+    "title": "Principal Software Engineer Embedded Cybersecurity- Active Secret (Onsite)",
+    "company": "Collins Aerospace",
+    "location": "Fort Wayne, Allen County",
+    "url": "https://www.adzuna.com/land/ad/5751177994?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=0553D32F4A2F4092E55F2488AF7B985ECEEB810F",
+    "first_seen": 1781717600
+  },
+  {
+    "hash": "d3a9e2101501af55d468fcb52854e2e08f8a69fd",
+    "title": "Junior RUST Embedded Software Engineer (cleared)",
+    "company": "General Dynamics Mission Systems",
+    "location": "Dedham, Norfolk County",
+    "url": "https://www.adzuna.com/details/5762847284?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717615
+  },
+  {
+    "hash": "722d6a524a813b35c70fc164601b82ddda0bb9b3",
+    "title": "Senior Software Engineer, C++ (Algo)",
+    "company": "DRW",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/details/5766287754?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717627
+  },
+  {
+    "hash": "8b5d3f93d5a4f230a64698d72b4833698bb9db7f",
+    "title": "Senior Rust Software Engineer",
+    "company": "Machinify",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5750275758?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717640
+  },
+  {
+    "hash": "fe34efa2bffeb6e60dff6297cc9699c043a57276",
+    "title": "Software Dev Engineer, EC2 Nitro, EC2 Nitro",
+    "company": "Amazon",
+    "location": "Seattle, King County",
+    "url": "https://www.adzuna.com/land/ad/5759622780?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=4367B135D560D0086B721F08788D320FB68C12D4",
+    "first_seen": 1781717651
+  },
+  {
+    "hash": "1927b6de0819a4f031da5ecbde6605d0f4bab0db",
+    "title": "Software Dev Engineer, EC2 Nitro",
+    "company": "Amazon",
+    "location": "Seattle, King County",
+    "url": "https://www.adzuna.com/land/ad/5750189603?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=343CE00F01229FAFCF971FEC97C61D6BF40934F6",
+    "first_seen": 1781717664
+  },
+  {
+    "hash": "fe507f36f661c53846c383b7efe44a31210ee542",
+    "title": "Software Engineer 1 with Security Clearance",
+    "company": "Avid Technology Professionals",
+    "location": "Savage, Anne Arundel County",
+    "url": "https://www.adzuna.com/land/ad/5756894809?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=B5880E5D3B3BA70794951DC1123157C6E6BDEC65",
+    "first_seen": 1781717677
+  },
+  {
+    "hash": "acdabc66f4a573e55f07f9efd92457a52a4dc365",
+    "title": "Senior Staff / Principal Software Engineer, Rust Genomics Infrastructure",
+    "company": "St. Jude Children's Research Hospital",
+    "location": "Memphis, Shelby County",
+    "url": "https://www.adzuna.com/land/ad/5758356207?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=0CAB662CDDB8AD734C760AF5CD51E9AE0A21820F",
+    "first_seen": 1781717690
+  },
+  {
+    "hash": "8432558c27e648e2622fabb0878aa25fe26d7dc0",
+    "title": "CNO NetDev Developer III with Security Clearance",
+    "company": "Black Eagle Defense",
+    "location": "Fort George G Meade, Anne Arundel County",
+    "url": "https://www.adzuna.com/land/ad/5753412087?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=023DF7464DF345D209F073D1213DE25FCE6A6263",
+    "first_seen": 1781717703
+  },
+  {
+    "hash": "0ed5c63379626b6038b7b5d300de217ebc760224",
+    "title": "Senior Blockchain Engineer - REMOTE",
+    "company": "Blockchain Game Alliance",
+    "location": "New York City, New York",
+    "url": "https://www.adzuna.com/details/5752239957?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717716
+  },
+  {
+    "hash": "82a82f3ce9165f3ba70947dcd0148a663794608c",
+    "title": "Senior Embedded Software Engineer – RUST",
+    "company": "Innoflight",
+    "location": "La Jolla, San Diego County",
+    "url": "https://www.adzuna.com/details/5750519987?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717730
+  },
+  {
+    "hash": "ceb3d83e238954e69e511b41a23944af993c294c",
+    "title": "Sr. Principal Embedded Software Engineer",
+    "company": "Oshkosh Corporation",
+    "location": "Greenville, Outagamie County",
+    "url": "https://www.adzuna.com/land/ad/5762157275?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=7B68A1CFB1698D378D382BE0B1D5C1B206F630D0",
+    "first_seen": 1781717743
+  },
+  {
+    "hash": "559cfd8f47d49c6d9ca62836e8fb4d14414f3451",
+    "title": "AI/ML Engineer",
+    "company": "Booz Allen Hamilton",
+    "location": "South Norfolk, Chesapeake City",
+    "url": "https://www.adzuna.com/land/ad/5751220340?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=C8D926F2F921F9719F17076805A6D248C1B3AEE8",
+    "first_seen": 1781717755
+  },
+  {
+    "hash": "60fe9ee7de9ebf173534d152c48669b49d9ba9a9",
+    "title": "Reverse Engineer",
+    "company": "Set of X",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5750089647?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717771
+  },
+  {
+    "hash": "4405e17aafed95ec8b726b7e53d332024bbed097",
+    "title": "Founding Engineer",
+    "company": "LHi Group Ltd",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5765373363?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=F4238498E3C8EF01F6596902DDC6340359B718EA",
+    "first_seen": 1781717785
+  },
+  {
+    "hash": "870d787362141ca7b038577312dab18ebd4cc2eb",
+    "title": "DLT Developer – Solana",
+    "company": "Centraprise Corp",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/land/ad/5761811084?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=C318C97ABF837C1CA784BB4DC429330D4C83144F",
+    "first_seen": 1781717797
+  },
+  {
+    "hash": "f418cecad9c0aa8a90159f6d177057968d190685",
+    "title": "Software Engineer, Next Gen",
+    "company": "Neuralink",
+    "location": "South San Francisco, San Mateo County",
+    "url": "https://www.adzuna.com/details/5753129905?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717810
+  },
+  {
+    "hash": "dcf9db84f066218a3c75e4ceeda6685eb7c6bf06",
+    "title": "Senior embedded software engineer",
+    "company": "VDart Inc",
+    "location": "Oak Lane, Philadelphia County",
+    "url": "https://www.adzuna.com/details/5760709639?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717823
+  },
+  {
+    "hash": "e4019c436e5b8d5ac26bccef60964f9d03d47bba",
+    "title": "Cyber Security Software Engineer",
+    "company": "Lockheed Martin Corporation",
+    "location": "Fort Worth, Tarrant County",
+    "url": "https://www.adzuna.com/land/ad/5764817140?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=58A9173D09B8A4C1D920E980B8729CA92174B83E",
+    "first_seen": 1781717836
+  },
+  {
+    "hash": "bc81c94f332eb3a922737085f8699aa216f4be93",
+    "title": "Senior Security Engineer with Security Clearance",
+    "company": "Anduril Industries",
+    "location": "Washington, D.C., US",
+    "url": "https://www.adzuna.com/land/ad/5752494747?se=BsIj9HFq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=6C09E2DD74D3AE1895C24D39A478057C5E6EEAA3",
+    "first_seen": 1781717848
+  },
+  {
+    "hash": "a8365091b9ff6ac1d8b3666878e6a283bd860549",
+    "title": "Staff Rust Developer (m/f/d)",
+    "company": "Affinidi",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5752148282?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717861
+  },
+  {
+    "hash": "4b64701f1c49250fca044b395118766e79a9b350",
+    "title": "Principal Software Developer C++ and Rust",
+    "company": "Tech 4",
+    "location": "North Brunton, Newcastle Upon Tyne",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759762537?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717873
+  },
+  {
+    "hash": "2da292d57b2c0b3278acbabd219dd4a0f58a86a4",
+    "title": "Principal Rust Engineer",
+    "company": "Ncounter",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761428691?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717886
+  },
+  {
+    "hash": "d6ecdf09a21817c70b3e19da2bc2346b16b102fc",
+    "title": "Principal Rust Engineer",
+    "company": "Ncounter Limited",
+    "location": "Stratford, East London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761252795?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717899
+  },
+  {
+    "hash": "fe88fe393b0ff682558c1a5748fbd91aab6dba09",
+    "title": "FPGA Design Engineer",
+    "company": "Nu Quantum Ltd",
+    "location": "Cambridge, Cambridgeshire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761437569?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717912
+  },
+  {
+    "hash": "8fdbd93d40ddc592d5ed46de3d52d2d24cc7434a",
+    "title": "Software Engineer Rust",
+    "company": "Richmond Square Consulting Limited",
+    "location": "New Wortley, Leeds",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759763345?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717926
+  },
+  {
+    "hash": "8a9b2a07bad71fbd158407f7acc77010212b4197",
+    "title": "C# Software Engineer - Learn Rust",
+    "company": "Client Server",
+    "location": "East London, London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766311071?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717939
+  },
+  {
+    "hash": "86aebe4753a90d7d3a2541c9eb4f2405943eaebf",
+    "title": "Software Engineer C",
+    "company": "Third Nexus Group Limited",
+    "location": "Melbourn, Royston",
+    "url": "https://www.adzuna.co.uk/jobs/details/5760287812?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717952
+  },
+  {
+    "hash": "1c18310aa582837af19b6de71017f7832821f309",
+    "title": "Software Engineer",
+    "company": "Third Nexus Group Limited",
+    "location": "Whiteley, Fareham",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761167192?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781717965
+  },
+  {
+    "hash": "b41967fff3d05cb513d5fc27af1fdaada2463b79",
+    "title": "Audio Consultant Engineer - Linux Audio",
+    "company": "MicroTECH Global Ltd",
+    "location": "Cambridgeshire, Eastern England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5758360998?se=apC09HFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=DBC69AE3383F1A664436CC3B1E84C31882C5A753",
+    "first_seen": 1781717978
+  },
+  {
+    "hash": "3e219498305c927956235f9817a309459715e5f0",
+    "title": "Audio Consultant Engineer - Linux Audio Stack",
+    "company": "Microtech Global Ltd",
+    "location": "Cambridgeshire, Eastern England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5760103160?se=apC09HFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=FBA0904CBBE9186E40CC738742766B8ECE31BCE8",
+    "first_seen": 1781717990
+  },
+  {
+    "hash": "fba5b13ce643fbe4ab3fff40c548a306da5de133",
+    "title": "Chief Software Engineer",
+    "company": "Copello",
+    "location": "Holyport, Maidenhead",
+    "url": "https://www.adzuna.co.uk/jobs/details/5751947505?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718004
+  },
+  {
+    "hash": "26f19923e58216e6319802586702bd875403ff5f",
+    "title": "Algo Trading Software Engineer (AVP) - Citi",
+    "company": "Citi",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5758549824?se=apC09HFq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=5740A0413CC32537A37454B3937352D43507000E",
+    "first_seen": 1781718105
+  },
+  {
+    "hash": "2f6bd2ecd7ff9f67905c6a044a0a617f32f410b3",
+    "title": "Software Engineer - Graduates Considered",
+    "company": "RedTech Recruitment Ltd.",
+    "location": "Farringdon, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5753324307?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718118
+  },
+  {
+    "hash": "f62164353f4b8f522566776075cbfa999b00efb3",
+    "title": "Senior RTL Engineer",
+    "company": "ECM Selection Ltd.",
+    "location": "Stow-Cum-Quy, Cambridge",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759762298?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718137
+  },
+  {
+    "hash": "b24df74b0c1202a95977c2bb96ba75cb11ea7660",
+    "title": "Software Engineer",
+    "company": "Pexip",
+    "location": "Woodley, Reading",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766865488?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718156
+  },
+  {
+    "hash": "54f736c6178acd2e0fe5f6c81fa3d1e198b49561",
+    "title": "System Development Engineer, AWS Networking",
+    "company": "Amazon",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5760704367?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718170
+  },
+  {
+    "hash": "8de0e55d5ae9d0d4116ac507a7ef4fc494f1e428",
+    "title": "Lead Engineer - Full Stack",
+    "company": "dunnhumby",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/details/5752150596?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718190
+  },
+  {
+    "hash": "cf6e861849869be74c7119b555a08b9e36330fe3",
+    "title": "Senior Rust Application Engineer",
+    "company": "Vital Bio",
+    "location": "Oakville, Halton",
+    "url": "https://www.adzuna.ca/details/5750979215?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718202
+  },
+  {
+    "hash": "dc8efe6bd8649fe8bb711a874212bcb79e8d662f",
+    "title": "Backend Developer - Rust",
+    "company": "Hashone Careers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5763425397?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718214
+  },
+  {
+    "hash": "3d99d2be16fec2b84950d3154a405755eb4cc308",
+    "title": "Senior Infosec Engineer",
+    "company": "PhonePe",
+    "location": "Bangalore, Karnataka",
+    "url": "https://www.adzuna.in/details/5753568086?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718229
+  },
+  {
+    "hash": "79456880371fa86428443cddbbf92644a5d4a21c",
+    "title": "Senior Software Engineer II (Rust Engineer)",
+    "company": "Lexisnexis Risk Solutions",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5761955435?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718242
+  },
+  {
+    "hash": "1db7ff26e3317d1ec6ec5a18858924d6266f8e4f",
+    "title": "Senior Software Engineer",
+    "company": "Scout Incorporation",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5766185164?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718287
+  },
+  {
+    "hash": "ff0c19f5f8776ca1910d7d86a5c0c50c41f48c17",
+    "title": "Flutter Developer",
+    "company": "Video SDK",
+    "location": "Aganovad, Surat",
+    "url": "https://www.adzuna.in/details/5756811062?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718310
+  },
+  {
+    "hash": "e300548034c90b7065f7739ce2dd6aeb802106f8",
+    "title": "Senior DPU Software Engineer – Secure Enclave",
+    "company": "Microsoft",
+    "location": "Bangalore, Karnataka",
+    "url": "https://www.adzuna.in/details/5756754200?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718324
+  },
+  {
+    "hash": "ca5a19db0126d35211d3fc1485c75f3f0d952dff",
+    "title": "Software Development Engineer, FTV Frameworks and Performance",
+    "company": "Job summary Fire TV",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5753625417?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718336
+  },
+  {
+    "hash": "4bd0d2a7b461393d14157dd08d412c762c429cfa",
+    "title": "Technical Delivery Manager, Software Solution Engineering",
+    "company": "Harman Becker Automotive Systems Manufacturing Kft",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5762955251?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718350
+  },
+  {
+    "hash": "4a6670a91e17099fc84a193cfe4f8f6c7269a271",
+    "title": "Senior Software Engineer",
+    "company": "Microsoft",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5756754311?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718365
+  },
+  {
+    "hash": "e44aae41d1152dd49ffa2e71e2fb964bc4bc3ae7",
+    "title": "Senior Software Engineer",
+    "company": "Microsoft Corporation",
+    "location": "Bangalore, Karnataka",
+    "url": "https://www.adzuna.in/details/5750121069?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718378
+  },
+  {
+    "hash": "679b546cc8eeb0db9175252f8950961d4ddb3422",
+    "title": "Engineer III, Software",
+    "company": "ThermoFisher Scientific",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5764071886?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718390
+  },
+  {
+    "hash": "dbdaddb2016fc9cbf9fa52097fb00db27372ec6f",
+    "title": "Software Engineer II",
+    "company": "Microsoft",
+    "location": "Bangalore, Karnataka",
+    "url": "https://www.adzuna.in/details/5756754664?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718403
+  },
+  {
+    "hash": "c57919eae2df0a326ff0d54e09fd6013e2437300",
+    "title": "Security Software Engineer",
+    "company": "Cohesity",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5760385713?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718417
+  },
+  {
+    "hash": "22836cf3611e94dd339000aa35a7eb821b651d0a",
+    "title": "IN_Senior Associate_Software Engineer_Digital Engineering Transformation_Advisory_Bangalore",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5760466159?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718435
+  },
+  {
+    "hash": "cfaeb80655269f29332acb9fcb10b5ff2dba5c40",
+    "title": "IN_Senior Associate_AI/ML Engineer__ Data & Analytics _ Advisory _Gurgaon",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5761752559?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718451
+  },
+  {
+    "hash": "a1f0890eabd27aed130cf97b30e93d647b22d870",
+    "title": "IN_Senior Associate_ AI/ML Engineer __ Data & Analytics _ Advisory _Bangalore",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5760337649?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718464
+  },
+  {
+    "hash": "74d90d5a22730d85eb2fca8472e998806d22b7c0",
+    "title": "IN-Senior Associate_ AI/ML Engineer __ Data & Analytics _ Advisory _Gurugram",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5761771655?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718477
+  },
+  {
+    "hash": "e5e7ab2c070101cdb1b4698a1fdadfe7ae41f8e1",
+    "title": "IN-Senior Associate_AI Engineer_Data Analytics_Advisory_Bangalore",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5751110946?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718489
+  },
+  {
+    "hash": "b15888403828b8ea24669afa6cc6b8fa5a5951ca",
+    "title": "IN_Associate_AI Engineer_Data Analytics_Advisory_Bangalore",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5757584640?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781718502
+  },
+  {
+    "hash": "20b12445007a0d42e6fdbe82583603e42fe0cb90",
+    "title": "Rust Developer",
+    "company": "XPERT-CAREER LTD",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/rust-developer/56863861",
+    "first_seen": 1781718514
+  },
+  {
+    "hash": "dd7c2bbd841bbc6226b9795a25d6ef439e2d725e",
+    "title": "Rust Engineer (MEV)",
+    "company": "Understanding Recruitment",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/rust-engineer-mev/56931250",
+    "first_seen": 1781718535
+  },
+  {
+    "hash": "9fdcb0d8723fe09a01da5c28be95bb3d402b9509",
+    "title": "Senior Rust Engineer",
+    "company": "Understanding Recruitment",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/senior-rust-engineer/56931239",
+    "first_seen": 1781718548
+  },
+  {
+    "hash": "9363aa36af60f54605c529a7eb44f98e29b12d29",
+    "title": "Lead Software Engineer",
+    "company": "Understanding Recruitment",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/lead-software-engineer/56882911",
+    "first_seen": 1781718560
+  },
+  {
+    "hash": "1257bc26430fdbeb05296994ec925c7ce36e3ba3",
+    "title": "Embedded Software Engineer",
+    "company": "Pure Resourcing Solutions",
+    "location": "Cambridge, UK",
+    "url": "https://www.reed.co.uk/jobs/embedded-software-engineer/57021515",
+    "first_seen": 1781718573
+  },
+  {
+    "hash": "23723005199bdf0614fb7b61298ee73948c50fbc",
+    "title": "Graduate Software Engineer",
+    "company": "Understanding Recruitment",
+    "location": "Newcastle Upon Tyne",
+    "url": "https://www.reed.co.uk/jobs/graduate-software-engineer/57021011",
+    "first_seen": 1781718586
+  },
+  {
+    "hash": "feee36a20d7d5e55e9d7e9692c9e897fa1845127",
+    "title": "Embedded Software Engineer",
+    "company": "Cirrus Selection Limited",
+    "location": "Bristol, UK",
+    "url": "https://www.reed.co.uk/jobs/embedded-software-engineer/56874737",
+    "first_seen": 1781718601
+  },
+  {
+    "hash": "404a6b601b992c5c0a3e312e0a3fe98f0c527cd7",
+    "title": "Embedded Software Engineer - Senior",
+    "company": "Pure Resourcing Solutions",
+    "location": "Cambridge, UK",
+    "url": "https://www.reed.co.uk/jobs/embedded-software-engineer-senior/57021469",
+    "first_seen": 1781718613
+  },
+  {
+    "hash": "560e24697039b988c04d0e7c77a64fcdcfeb793e",
+    "title": "Embedded Software Engineer - Lead",
+    "company": "Pure Resourcing Solutions",
+    "location": "Cambridge, UK",
+    "url": "https://www.reed.co.uk/jobs/embedded-software-engineer-lead/57021376",
+    "first_seen": 1781718626
+  },
+  {
+    "hash": "92693ece446125faf409293113f4d6ccd8ff36ef",
+    "title": "Qantative Developer (OTC Pricing)",
+    "company": "Forward Role",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/qantative-developer-otc-pricing/56897686",
+    "first_seen": 1781718639
+  },
+  {
+    "hash": "6d9c8fa2897ec61f09c757160905a5a2e84d42a0",
+    "title": "Staff Backend Engineer (C++/Java/Go/Rust/Typescript)",
+    "company": "Understanding Recruitment",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/staff-backend-engineer-c-java-go-rust-typescript/56931218",
+    "first_seen": 1781718651
+  },
+  {
+    "hash": "199eb37eaaf6f700e3db6bec063b76d172850c55",
+    "title": "Senior eFX Developer (VP)",
+    "company": "Morgan McKinley",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-efx-developer-vp/56978256",
+    "first_seen": 1781718666
+  },
+  {
+    "hash": "39690b65098f21f8b324968f902af66d2ad2c36a",
+    "title": "Chief Software Architect",
+    "company": "Jonathan Lee Recruitment",
+    "location": "Slough, UK",
+    "url": "https://www.reed.co.uk/jobs/chief-software-architect/56946457",
+    "first_seen": 1781718679
+  },
+  {
+    "hash": "7582021f31f4fe64db1288026641def9299b793d",
+    "title": "Platform Storage Engineer",
+    "company": "Ncounter",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/platform-storage-engineer/56888312",
+    "first_seen": 1781718692
+  },
+  {
+    "hash": "04785692f1580d25419085b4487c86245e394fd8",
+    "title": "Platform Engineering Consultant",
+    "company": "MicroTECH Global Ltd",
+    "location": "Cambridgeshire",
+    "url": "https://www.reed.co.uk/jobs/platform-engineering-consultant/57006125",
+    "first_seen": 1781718704
+  },
+  {
+    "hash": "7c0fc4d5df13aa5b0c092027b4fbdbf81194007e",
+    "title": "Rust Software Engineer - Low Latency / HFT / Crypto - Tribus",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/rust-software-engineer-low-latency-hft-crypto-tribus/56982317",
+    "first_seen": 1781718716
+  },
+  {
+    "hash": "cf09d0f5d4c78a8aaaa0cd30b481ce57e6ec129d",
+    "title": "Senior Low Latency Rust Engineer - Citi",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-low-latency-rust-engineer-citi/56981675",
+    "first_seen": 1781718729
+  },
+  {
+    "hash": "0eb01fca1d976eb81d3912dd8fe9324a88552c4a",
+    "title": "Senior eFX Developer VP - Morgan McKinley",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-efx-developer-vp-morgan-mckinley/56986267",
+    "first_seen": 1781718741
+  },
+  {
+    "hash": "5284144ab1842b1345be8990bec04ef4f8dff2a9",
+    "title": "Senior Software Engineer - Cititec Talent Ltd",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-software-engineer-cititec-talent-ltd/56982292",
+    "first_seen": 1781718754
+  },
+  {
+    "hash": "aa9c6c7cad54bc9ebf0a16d6ff4789ef7c13bc5b",
+    "title": "Quant Developer Trading Systems & Execution - Selby Jennings",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/quant-developer-trading-systems-execution-selby-jennings/56981691",
+    "first_seen": 1781718767
+  },
+  {
+    "hash": "4e897bc2ebade4600f452cca716e92c9096817c3",
+    "title": "Software Engineer - Distributed Market Data FAANG welcome - Selby Jennings",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/software-engineer-distributed-market-data-faang-welcome-selby-jennings/56986265",
+    "first_seen": 1781718778
+  },
+  {
+    "hash": "d792fe424e9bd8529c1dfd1adf53bcdd11078595",
+    "title": "AWS Engineer",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/aws-engineer/56992972",
+    "first_seen": 1781718791
+  },
+  {
+    "hash": "cc4ba0085caa3ac930574af06fafd31591e7d680",
+    "title": "Senior Low Latency Engineer - Citi",
+    "company": "eFinancialCareers",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-low-latency-engineer-citi/56992955",
+    "first_seen": 1781718805
+  },
+  {
+    "hash": "ab8be60537f5996d4e8f766faa35ad331dd5dbb9",
+    "title": "Assessments & Exercises - Vice President - Pen Testing",
+    "company": "JPMorgan Chase & Co.",
+    "location": "Central London",
+    "url": "https://www.reed.co.uk/jobs/assessments-exercises-vice-president-pen-testing/57012632",
+    "first_seen": 1781718817
+  },
+  {
+    "hash": "b67adb2a833d4dd8de098f4bfb0993ea2d9c38f6",
+    "title": "Developer Intern, Trust Platforms – Fall 2026",
+    "company": "1Password",
+    "location": "Canada,  USA",
+    "url": "https://jobicy.com/jobs/146075-developer-intern-trust-platforms-fall-2026",
+    "first_seen": 1781718830
+  },
+  {
+    "hash": "af2eaa2f2a1f18464340fead83aa00c32947ab30",
+    "title": "Site Reliability Engineer & Sr. Site Reliability Engineer with Security Clearance",
+    "company": "Mile Two, LLC",
+    "location": "Dayton, Montgomery County",
+    "url": "https://www.adzuna.com/land/ad/5750716004?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=D7237AE5CF6E878B7D3C5F2A9BA2CBC2E25B3ECB",
+    "first_seen": 1781718863
+  },
+  {
+    "hash": "b65f0b6aa3f296ddfc538b23c43ec05697deb4ae",
+    "title": "Site Reliability Engineer",
+    "company": "Datum Software, Inc.",
+    "location": "Alpharetta, Fulton County",
+    "url": "https://www.adzuna.com/land/ad/5751189194?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=4846793BAD1A3AB3341787A1C40A0074E5F0B4D9",
+    "first_seen": 1781718876
+  },
+  {
+    "hash": "20a7917f1cacc3ea108ae96ac529638c7908ab08",
+    "title": "Site Reliability Engineer",
+    "company": "Laiba Technologies LLC",
+    "location": "Framingham, Middlesex County",
+    "url": "https://www.adzuna.com/land/ad/5761811476?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=0C445F5BCDCA5779B7D8B6F0262B6578FE85AD42",
+    "first_seen": 1781718889
+  },
+  {
+    "hash": "928e64201e21b39327415c6622aa10d8da4becbe",
+    "title": "Site Reliability Engineer",
+    "company": "NTT DATA Americas, Inc",
+    "location": "Roanoke, Denton County",
+    "url": "https://www.adzuna.com/land/ad/5761811574?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=1CD7FF0B9C8348E34010F9D54A17E7F9A1B05458",
+    "first_seen": 1781718902
+  },
+  {
+    "hash": "01e8c4ad745725b47b3d632f9a82a197e80dc1b0",
+    "title": "Site Reliability Engineer",
+    "company": "GDH",
+    "location": "Williams, Tulsa County",
+    "url": "https://www.adzuna.com/land/ad/5753366169?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=CCB717C9CE24F690EBB3FE68602BC364B1EF8497",
+    "first_seen": 1781718917
+  },
+  {
+    "hash": "3b35ffbc1d38fd88bd5dedb2f18b3ccc2e745712",
+    "title": "Site Reliability Engineer",
+    "company": "Sensiple Inc.",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/land/ad/5759195482?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=CE4F8C2F06BEAFF620E1EF46FC9C78C31BB3CB5A",
+    "first_seen": 1781718929
+  },
+  {
+    "hash": "3055c5ecbe36109269988b6c998a923ce105b0ee",
+    "title": "Site Reliability Engineer",
+    "company": "GState Consulting LLC",
+    "location": "Schiller Park, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5765742146?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=D508BA7B9370D67684A18080F15095C19184F117",
+    "first_seen": 1781718942
+  },
+  {
+    "hash": "6c2551a63a4e105d6c875af5e55a71371a0565d4",
+    "title": "Site Reliability Engineer",
+    "company": "Beacon Hill",
+    "location": "Highland Beach, Palm Beach County",
+    "url": "https://www.adzuna.com/land/ad/5752478965?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=93DA96F480B8155C1CA044102CDE1D4D19C0E254",
+    "first_seen": 1781718955
+  },
+  {
+    "hash": "eeac1f506cd82757b01a300f49ad0a46d07f4e39",
+    "title": "Site Reliability Engineer & Sr. Site Reliability Engineer (Remot with Security Clearance",
+    "company": "Mile Two, LLC",
+    "location": "Dayton, Montgomery County",
+    "url": "https://www.adzuna.com/land/ad/5750720462?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=17F2C3386ECFC12FEA24BBFFB658045F91DC4CDD",
+    "first_seen": 1781718967
+  },
+  {
+    "hash": "bc815bb7cf18ab09f15b3fa6e770a8f337500137",
+    "title": "Sr. Site Reliability Engineer",
+    "company": "Vertafore",
+    "location": "Denver, Colorado",
+    "url": "https://www.adzuna.com/land/ad/5764122791?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=DADC84ED42A4CACB73BD9EA6DC15046A1927C84A",
+    "first_seen": 1781718981
+  },
+  {
+    "hash": "f6395538dccde35f4f0006f6de9fbaa8ac0ba60a",
+    "title": "Staff Site Reliability Engineer",
+    "company": "Ping Identity",
+    "location": "Denver, Colorado",
+    "url": "https://www.adzuna.com/land/ad/5764446400?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=15C8A1927B57EBFF4E3188E6398A725A8973F81E",
+    "first_seen": 1781718994
+  },
+  {
+    "hash": "d731c3aa919689075c98e1b66d9ae4b75dc337ac",
+    "title": "Lead, Site Reliability Engineer",
+    "company": "Mastercard",
+    "location": "Weldon Spring, Saint Charles County",
+    "url": "https://www.adzuna.com/land/ad/5763537387?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=180951FAAEB3284993987CDE6721A007D53FC28B",
+    "first_seen": 1781719007
+  },
+  {
+    "hash": "e6a9d5ec40c1e14a18a63189b669626f24343a98",
+    "title": "Senior Site Reliability Engineer",
+    "company": "SDI International",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5758257992?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=B1015E0F010B36D68EDE27BE5FBAF1B9C3AD7CE7",
+    "first_seen": 1781719019
+  },
+  {
+    "hash": "e0107feaea5dfe66f5535c5fa6bbd209ec207bb1",
+    "title": "Site Reliability Engineer (SRE)",
+    "company": "Robert Half",
+    "location": "Novi, Oakland County",
+    "url": "https://www.adzuna.com/land/ad/5763903702?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=F197343499EA52FE8FFCF64CF87D9F9FC1370F6E",
+    "first_seen": 1781719033
+  },
+  {
+    "hash": "76f0bd5068cc96daa9ce8328352b246974cccd68",
+    "title": "Site Reliability Engineer (SRE)",
+    "company": "Application Management Services LLC",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5761867038?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=5ADAB343241CC0B0CE920098FCA255590F2087BD",
+    "first_seen": 1781719051
+  },
+  {
+    "hash": "0358c6ab07f8169a137ab55c20204b76f1d23db3",
+    "title": "Sr. Site Reliability Engineer",
+    "company": "Cloud Destinations LLC",
+    "location": "Westlake, Denton County",
+    "url": "https://www.adzuna.com/land/ad/5760734340?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=5D421001434A89C5BDC774AD9F1FB3F0967171E1",
+    "first_seen": 1781719063
+  },
+  {
+    "hash": "1c8e7e3cd0200c76a90f92afa11a3108e987e17e",
+    "title": "Sr. Site Reliability Engineer",
+    "company": "System One",
+    "location": "Sharonville, Hamilton County",
+    "url": "https://www.adzuna.com/land/ad/5766899355?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=41C88E2A250E0C6C72EA0565CD0C80AFADBCE07A",
+    "first_seen": 1781719076
+  },
+  {
+    "hash": "08aa739f150812af0a173f690287be723168a9fe",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Veloc Inc.",
+    "location": "Coppell, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5763977921?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=80FEC4B487C2FB0300FB811E1AA81E8DE50C773B",
+    "first_seen": 1781719089
+  },
+  {
+    "hash": "9f11d93fc9073449b6829dc9914fbf963bbbe7cf",
+    "title": "Site Reliability Engineer (Azure)",
+    "company": "BCforward",
+    "location": "Sun Lakes, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5762190174?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=E54FC784C496FBF962167C19B2B392902D08E163",
+    "first_seen": 1781719101
+  },
+  {
+    "hash": "c62fe6c9947bca6b06c21879def2d8977baa7a19",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Stellent IT LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5766136063?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=46951EBFF5F10354051F93A9E3F0F6EB2B4ADBB5",
+    "first_seen": 1781719114
+  },
+  {
+    "hash": "1079a0839b5cc87886d9e51f2d1fa5255988436b",
+    "title": "Lead Site Reliability Engineer",
+    "company": "CTC USA, LLC",
+    "location": "Urbandale, Polk County",
+    "url": "https://www.adzuna.com/land/ad/5766918519?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=77B189F1084AA948F2D82881F1DC5B42B2FE0B8C",
+    "first_seen": 1781719127
+  },
+  {
+    "hash": "d15044d35dc5b7b2c81886446c82b52d75b35d29",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Motion Recruitment Partners, LLC",
+    "location": "Irving, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5760870812?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=912D9289A80DA639886F554DDCFF6E5E0C274B7E",
+    "first_seen": 1781719140
+  },
+  {
+    "hash": "198a3b837f2c726b7027e2eafd9c652b8b5cda62",
+    "title": "Site Reliability Engineering Manager",
+    "company": "Ohm Systems, Inc",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5766919739?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=BCC2BA3921FD133AEB06B58AD2879104DC4539B7",
+    "first_seen": 1781719152
+  },
+  {
+    "hash": "f5df18a3af99f31f99931552dc14ba08386ff371",
+    "title": "Site Reliability Engineer with Security Clearance",
+    "company": "Gridiron IT Solutions",
+    "location": "Herndon, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5765777355?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=39E813CDF8D98A4F2ED2B371D6A03B74D4A3FBD1",
+    "first_seen": 1781719165
+  },
+  {
+    "hash": "3225a795ccd751fa932cedcb49dec0f81b671290",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Judge Group, Inc.",
+    "location": "Urbandale, Polk County",
+    "url": "https://www.adzuna.com/land/ad/5766197654?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=3D0249E777B69121C5A7F35AAC117A62C8C22244",
+    "first_seen": 1781719177
+  },
+  {
+    "hash": "8def306f57d79a3e87f3fd940fcd692fa9c458d5",
+    "title": "Site Reliability Engineer II",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Secaucus, Hudson County",
+    "url": "https://www.adzuna.com/land/ad/5761544955?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=2451382F60ADB48B824E88599083A1249AA1EA4E",
+    "first_seen": 1781719189
+  },
+  {
+    "hash": "d98774a0b76668fbf65e2dc940a0266e1a0082b5",
+    "title": "Staff Site Reliability Engineer",
+    "company": "Randstad Digital",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5753740349?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=837DD3DCFDBF530AA0D49FE5C0EC4067ECDFBFB7",
+    "first_seen": 1781719201
+  },
+  {
+    "hash": "d8e4418968a969778439ef4a82cf8438cf08b9bc",
+    "title": "Site Reliability Engineer, Discovery",
+    "company": "Anduril Industries",
+    "location": "Times Square, King County",
+    "url": "https://www.adzuna.com/land/ad/5752568943?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=C18A07495BFD1F43F2262CB0FC776D4E53EB8241",
+    "first_seen": 1781719214
+  },
+  {
+    "hash": "609b5f725fad698535d9b864ca30dda33723675b",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Anduril Industries",
+    "location": "Costa Mesa, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5763916839?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=686538E16DBF04C8905B69CDBB4A1943785D4205",
+    "first_seen": 1781719228
+  },
+  {
+    "hash": "5c83cc68cc1fbc986e6c8eb0e5a66cc5baee99b6",
+    "title": "Site Reliability Engineer Lead",
+    "company": "Peterson Technology Partners",
+    "location": "Schiller Park, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5761543035?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=C24ED58C248D044CABAAB2ECC046FB48A67F6638",
+    "first_seen": 1781719246
+  },
+  {
+    "hash": "7aca4d966e22428dc5957b9f9dbc58c951fba068",
+    "title": "Sr. Site Reliability Engineer",
+    "company": "Randstad Digital",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5752572220?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=16B38944E595558517946F867AB6DC89E5A67911",
+    "first_seen": 1781719258
+  },
+  {
+    "hash": "00eaa733f4aa1a407ca1bbdbe5a4043277d8ee99",
+    "title": "Site Reliability Engineer with Security Clearance",
+    "company": "Peraton",
+    "location": "Washington, D.C., US",
+    "url": "https://www.adzuna.com/land/ad/5758060001?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=AF487AA2467B71F21A667105A7CE9BC19D484EE0",
+    "first_seen": 1781719271
+  },
+  {
+    "hash": "4c5a9a4f7936991c6174133e8ecbe89d8848c377",
+    "title": "Site Reliability Engineer",
+    "company": "BAE Systems",
+    "location": "Fort George G Meade, Anne Arundel County",
+    "url": "https://www.adzuna.com/land/ad/5755781279?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=FB7C2A4BBBFD8EB8ECAD41E9E29E126758275DCE",
+    "first_seen": 1781719284
+  },
+  {
+    "hash": "9dd9db586ce48fafc0a2ec5ab11af5c62f3bef97",
+    "title": "Site Reliability Engineer",
+    "company": "Insight Global",
+    "location": "Chandler, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5763133278?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=5460AA389E31097CE4A4DBBAA6CFE183A3CEA797",
+    "first_seen": 1781719297
+  },
+  {
+    "hash": "87ad9e4eca0d1f98cd8f08dba24e4c6bcd97a81e",
+    "title": "Site Reliability Engineer",
+    "company": "Akamai Technologies, Inc.",
+    "location": "Harvard Square, Middlesex County",
+    "url": "https://www.adzuna.com/land/ad/5763130400?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=E55E259A54F9FBE9360DD06D164C5584FF41A2AE",
+    "first_seen": 1781719312
+  },
+  {
+    "hash": "bf10aad261f49b80689e77616fc5842c3718728e",
+    "title": "Site Reliability Engineer",
+    "company": "Microsoft Corporation",
+    "location": "Redmond, King County",
+    "url": "https://www.adzuna.com/land/ad/5766381226?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=2E50EADBCE2A23CCCF095279DEF65047FE1FA303",
+    "first_seen": 1781719325
+  },
+  {
+    "hash": "f06ada30e5eaba16dd11a85dc84db4f66fde3326",
+    "title": "Site Reliability Engineer with Security Clearance",
+    "company": "Scientific Research Corporation",
+    "location": "Charleston, Charleston County",
+    "url": "https://www.adzuna.com/land/ad/5750881273?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=8AEC5C7C8E34A9CB14DD193E0FB773D08E3D5583",
+    "first_seen": 1781719338
+  },
+  {
+    "hash": "08c0ab4cab0de6f0a758be9a8b9309954b8f3ec7",
+    "title": "Site Reliability Engineer with Security Clearance",
+    "company": "BAE Systems",
+    "location": "Fort George G Meade, Anne Arundel County",
+    "url": "https://www.adzuna.com/land/ad/5754094808?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=92AAE6CFA68A34804A69B35DFA0A64F2A0F9A4C4",
+    "first_seen": 1781719351
+  },
+  {
+    "hash": "dd2810f2a7fc398b7ea7b7714d9d43dfdbdce940",
+    "title": "Site Reliability Engineer - Urbandale IA",
+    "company": "Cube Hub, Inc.",
+    "location": "Urbandale, Polk County",
+    "url": "https://www.adzuna.com/land/ad/5766016252?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=D6C26127ABB4732B988B69D2841234FE5E5CB269",
+    "first_seen": 1781719363
+  },
+  {
+    "hash": "83fad8e590ba33638e7ecd869e14fce8ba545d04",
+    "title": "Senior Site Reliability Engineer (Deployment)",
+    "company": "ClientSolv Technologies",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5757455999?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=FACCF21E83D100E7BDF9DC731375AE0E89CD2629",
+    "first_seen": 1781719376
+  },
+  {
+    "hash": "ef4e18867301ff9d9683f5fbf20be7892f7cb9d8",
+    "title": "Sr. Site Reliability Engineer - W2",
+    "company": "XFORIA Inc",
+    "location": "Irving, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5757457928?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=1B1DF6329E6666AC8AE80C348E1D3CE7FFACCA53",
+    "first_seen": 1781719390
+  },
+  {
+    "hash": "36594eb3793bc25a0072894bdedc646b904040cc",
+    "title": "Site Reliability Engineer AWS (No C2C)",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Sun Lakes, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5753275264?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=B38BFE0B422A71960B48D34A0D5B919234C06AE6",
+    "first_seen": 1781719404
+  },
+  {
+    "hash": "f7ec4d9ee3feef4580028036691f55d69824598d",
+    "title": "Senior Site Reliability Engineer, Space",
+    "company": "Anduril Industries",
+    "location": "Costa Mesa, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5752572232?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=4FCD06648CDAE10F89CDC7451571F684D97296F4",
+    "first_seen": 1781719417
+  },
+  {
+    "hash": "aaa5b653132775e3a81d38d3bfe1cb9f661274a0",
+    "title": "Sr. Site Reliability Engineer with Security Clearance",
+    "company": "Mount Indie, LLC",
+    "location": "Washington, D.C., US",
+    "url": "https://www.adzuna.com/land/ad/5761544506?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=5B1AF0AE961662D5CE464CC0FFE63859FC8A0AB4",
+    "first_seen": 1781719429
+  },
+  {
+    "hash": "29a72566d749e3b7510344ad14c7392d224f2509",
+    "title": "Site Reliability Engineer, Discovery with Security Clearance",
+    "company": "Anduril Industries",
+    "location": "Washington, D.C., US",
+    "url": "https://www.adzuna.com/land/ad/5766155173?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=658E77FE4B22ED44922C87DBFB884D479D3BB125",
+    "first_seen": 1781719441
+  },
+  {
+    "hash": "3687a87fe8d010c9d2b3be1c5821dc8d5d2d028b",
+    "title": "Sr Mgr, Site Reliability Engineer (SRE)",
+    "company": "Disney Experiences Careers",
+    "location": "Merritt Island, Brevard County",
+    "url": "https://www.adzuna.com/land/ad/5766384751?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=614CF2739D0CDBBDD34DBE4BA57AB56EAA1B78AD",
+    "first_seen": 1781719454
+  },
+  {
+    "hash": "19a5d7bd3644276c3c756976f4f6cf59d3e74581",
+    "title": "Senior Site Reliability Engineer",
+    "company": "AbbVie",
+    "location": "Atlanta, Fulton County",
+    "url": "https://www.adzuna.com/land/ad/5751373515?se=wEPUgXVq8RG3duye76zZMg&utm_medium=api&utm_source=54182324&v=0501427C952174E95207BDA288D228F513A2E883",
+    "first_seen": 1781719469
+  },
+  {
+    "hash": "4d7a8096879403f750e50cb6f1c16d1956a1df4f",
+    "title": "Senior Site Reliability Engineer",
+    "company": "DWP Digital",
+    "location": "Hunslet, Leeds",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5755920364?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=A8AA9FE7A84679E85F76CAF5426936771AC7CE84",
+    "first_seen": 1781719481
+  },
+  {
+    "hash": "288734541e936e0e875a019b4f8c05b74d6de999",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Twinstream Limited",
+    "location": "Bristol, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5750745276?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=E960E88179FFD5171D2033E3C5383AFBF931ED23",
+    "first_seen": 1781719494
+  },
+  {
+    "hash": "81a873d98af9acd3ffe7a750eea05f17b68d9440",
+    "title": "Azure Site Reliability Engineer",
+    "company": "Opus Recruitment Solutions Ltd",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5751275982?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=37AAABDB8F6530F39182601DD599EFD106F14AA2",
+    "first_seen": 1781719507
+  },
+  {
+    "hash": "18576b9ad827f57739ad01689efc2f56bd84e672",
+    "title": "Site Reliability Engineer - SRE",
+    "company": "Sanderson",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5756258240?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=0AD9888C3FAE56A722E5EDF185E5234221418294",
+    "first_seen": 1781719520
+  },
+  {
+    "hash": "f1c3c20d439a00a22d4a08ab0faa6ba84aa122dc",
+    "title": "Site Reliability Engineer - SC Cleared",
+    "company": "Searchability NS&D",
+    "location": "Gloucestershire, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766725045?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=B0DB4E03A08B1FAD1A8C2AF6C767D5494CEF5498",
+    "first_seen": 1781719532
+  },
+  {
+    "hash": "c8959306e16f31beb026e77db4eed5ca6fb5d27c",
+    "title": "Lead Site Reliability Engineer SRE AWS Azure",
+    "company": "Client Server",
+    "location": "Milton, Cambridge",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766211288?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=42C1C10E84C7DC6B4E3824A11D3BCF57BA32D275",
+    "first_seen": 1781719548
+  },
+  {
+    "hash": "af327877d7fd6cfbb7c4ff3f101cfdd74a605722",
+    "title": "Site Reliability Engineer",
+    "company": "Sectigo",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/details/5752736574?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719565
+  },
+  {
+    "hash": "980a6d24557d5426a594201e21f441fb60a879b4",
+    "title": "Site Reliability Engineer",
+    "company": "SThree UK",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759458947?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719578
+  },
+  {
+    "hash": "e483e4e61f77213691ed80e47bb2f26b0c4f72dd",
+    "title": "Site Reliability Engineer",
+    "company": "MLabs",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5753047822?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719592
+  },
+  {
+    "hash": "a5d5bb28fa21c9fd071c485c9393ede0703f24ab",
+    "title": "Site Reliability Engineer",
+    "company": "Limited",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5755549690?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=5428BF938D4E16585ACA496FE0508CB9895DC2A8",
+    "first_seen": 1781719605
+  },
+  {
+    "hash": "e00661c02a4001486e0b34bbcd026bd9d81e6f86",
+    "title": "Site Reliability Engineer",
+    "company": "Barclays",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5761386971?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=8AA884F559B02FD03351000128040EDBCB98D55F",
+    "first_seen": 1781719617
+  },
+  {
+    "hash": "849063138e6c0cc68386b6dde4f3367a76299b7e",
+    "title": "Site Reliability Engineer",
+    "company": "Huxley Associates",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759192420?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719630
+  },
+  {
+    "hash": "b04735e6b9ca831d14b21adb82a0f78720b6c234",
+    "title": "Site Reliability Engineer",
+    "company": "MPB",
+    "location": "Preston, Brighton",
+    "url": "https://www.adzuna.co.uk/jobs/details/5760262174?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719643
+  },
+  {
+    "hash": "015d941152c1a39a4a564811e6df67814797fe8b",
+    "title": "Site Reliability Engineer",
+    "company": "CGI",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5756244845?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719656
+  },
+  {
+    "hash": "1ced061b54df21c04863b62ffbddc3855a47172d",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Pioneering People",
+    "location": "Easton, Bristol",
+    "url": "https://www.adzuna.co.uk/jobs/details/5750705190?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719668
+  },
+  {
+    "hash": "9641d4cc1f277a3b8ec1a676a18f0adcea636c3a",
+    "title": "Azure Site Reliability Engineer",
+    "company": "Opus Recruitment Solutions",
+    "location": "Farringdon, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5750881001?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719681
+  },
+  {
+    "hash": "24e7bf073408d073760fe538ec22064bb7204fb1",
+    "title": "Site Reliability Engineer - SRE",
+    "company": "Sanderson Recruitment",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5756453869?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719696
+  },
+  {
+    "hash": "7a684c3ee8083363df3f338673e38d9935b5cafa",
+    "title": "Site Reliability Engineer II",
+    "company": "American Express",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761910385?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719712
+  },
+  {
+    "hash": "a4a6393df12d7a46731729c9c98285b7200c0c21",
+    "title": "Senior Site Reliability Engineer",
+    "company": "NewDay",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766827611?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719725
+  },
+  {
+    "hash": "17a4e2e5a2835a742d2ad10f9812f87c64d4a9f8",
+    "title": "Principal Site Reliability Engineer",
+    "company": "F5 consultants",
+    "location": "Fishponds, Bristol",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759763358?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719737
+  },
+  {
+    "hash": "9e0669dcde889a953e3316d201499fee3da0fba1",
+    "title": "Senior Site Reliability Engineer",
+    "company": "NiCE",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5763774069?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719750
+  },
+  {
+    "hash": "ee7400484da51dd3ef8e7dc4851fbbe32ef412a4",
+    "title": "Infrastructure Site Reliability Engineer",
+    "company": "Radiant",
+    "location": "Gloucestershire, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/details/5750346461?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719763
+  },
+  {
+    "hash": "619088de5d8d8bb2be98fe6e9ec1ee90178d1293",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Honeycomb.io",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5755549937?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719776
+  },
+  {
+    "hash": "abc8b81681695e53a91216f2a7edec8c345865c1",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Mozilla",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5758424546?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719788
+  },
+  {
+    "hash": "fd750f38265853b994b1515e8016d04abe4edbb7",
+    "title": "Platform Site Reliability Engineer",
+    "company": "Radiant",
+    "location": "Gloucestershire, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/details/5750355943?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719800
+  },
+  {
+    "hash": "6e9a30baa3f95097414622ec748ed4b2f97191dd",
+    "title": "Database Site Reliability Engineer",
+    "company": "Compare the Market",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5755550901?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719812
+  },
+  {
+    "hash": "6823e9320eef94cf389cd0f146704ca261ea4705",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Department for Work and Pensions",
+    "location": "Birmingham, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/details/5754854093?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719825
+  },
+  {
+    "hash": "d6f0bfea92fee1ffe0ef520c2810f7e9fc43acf0",
+    "title": "Site Reliability Engineer - Bromley",
+    "company": "Huxley Associates",
+    "location": "Shortlands, Bromley",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766575181?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719837
+  },
+  {
+    "hash": "c642831dee72132d45630048c11a0a139d7727b8",
+    "title": "Site Reliability Engineer - SC Cleared",
+    "company": "Searchability  Ltd",
+    "location": "Gloucester, Gloucestershire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5756995331?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719851
+  },
+  {
+    "hash": "de206d04d929a70b80acf1fce41635a160158851",
+    "title": "Trade Floor Site Reliability Engineer",
+    "company": "Barclays",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5761413007?se=bB5wgnVq8RGNlJLvgglOgg&utm_medium=api&utm_source=54182324&v=D7E7930A886D76792B4725BA1A8D8FA69C128A5E",
+    "first_seen": 1781719864
+  },
+  {
+    "hash": "8a125535b8a191702dafb64048664bed94805918",
+    "title": "Vice President, Site Reliability Engineering",
+    "company": "BNY Mellon",
+    "location": "Blackfriars, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5758425936?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719877
+  },
+  {
+    "hash": "c3281c60c0e95ac64b0b7ec6523432e5e9cc0dd5",
+    "title": "Principle Site Reliability Engineer (Remote)",
+    "company": "RTX Corporation",
+    "location": "Winnersh, Wokingham",
+    "url": "https://www.adzuna.co.uk/jobs/details/5763919578?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719893
+  },
+  {
+    "hash": "f992c2535fe31c99f5508e32c746072d73d6c51d",
+    "title": "Principle Site Reliability Engineer (Remote)",
+    "company": "RTX",
+    "location": "Winnersh, Wokingham",
+    "url": "https://www.adzuna.co.uk/jobs/details/5763609044?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719906
+  },
+  {
+    "hash": "46dd429661e2af148b09359c751fce480bb86f66",
+    "title": "Vice President, Site Reliability Engineer",
+    "company": "BlackRock",
+    "location": "Edinburgh, Scotland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759239831?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719917
+  },
+  {
+    "hash": "daa3702946f221cea44b4ff0a605f8019d669ec8",
+    "title": "HPC Infrastructure Site Reliability Engineer",
+    "company": "Radiant",
+    "location": "Gloucestershire, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/details/5755552534?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719929
+  },
+  {
+    "hash": "f3a7cfe62a76e0b5066022aba079e93c30ab3c91",
+    "title": "Senior Site Reliability Engineering Manager",
+    "company": "Cboe Global Markets",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5750392541?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719942
+  },
+  {
+    "hash": "acd705a9666e0791f6cb87ba5f1b1698a9591d57",
+    "title": "Site Reliability Engineer - AI Agents",
+    "company": "Kraken",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5762591556?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719954
+  },
+  {
+    "hash": "5409da3ce794211ce4d3efc53816719364a7e320",
+    "title": "Site Reliability Engineer / Production Support",
+    "company": "Monument Bank",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5759897680?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719966
+  },
+  {
+    "hash": "a34cc3ceb5e57148092c60224521afab5a8a6376",
+    "title": "Site Reliability Engineer",
+    "company": "VDart Inc",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5760129067?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719980
+  },
+  {
+    "hash": "4d6b179f70511ec9e12caa1d0a4957f3cd28145e",
+    "title": "Site Reliability Engineer",
+    "company": "Orchard",
+    "location": "Halifax, Halifax region",
+    "url": "https://www.adzuna.ca/details/5762958622?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781719992
+  },
+  {
+    "hash": "14e6f628e51dbee185bbeb2d11d58b4bfe3497fd",
+    "title": "Site Reliability Engineer",
+    "company": "Carfax Canada Ulc",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5750950831?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720004
+  },
+  {
+    "hash": "7c97c8d9e2fc28984982e6b5df14cce375a34f95",
+    "title": "Site Reliability Engineer",
+    "company": "Tecsys Inc.",
+    "location": "Montréal, Québec",
+    "url": "https://www.adzuna.ca/details/5751832857?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720016
+  },
+  {
+    "hash": "8af6a14796b91d2763853e97aa17fc7fee0d504f",
+    "title": "Site Reliability Engineer",
+    "company": "Impact.com",
+    "location": "Victoria, Capital",
+    "url": "https://www.adzuna.ca/details/5763517469?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720032
+  },
+  {
+    "hash": "966b58b37ad356af9eb14f3a645789e05a80c6b6",
+    "title": "Site Reliability Engineer",
+    "company": "TextNow",
+    "location": "Waterloo region, Ontario",
+    "url": "https://www.adzuna.ca/details/5750996459?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720048
+  },
+  {
+    "hash": "a7079784702875d64ea18459fb5dffe600eb58f2",
+    "title": "Site Reliability Engineer",
+    "company": "iManage",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5756170514?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720061
+  },
+  {
+    "hash": "fd4c23055d38dc9ca5570182e18877ab06f5e9a3",
+    "title": "Site Reliability Engineer",
+    "company": "Broadridge",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5763831605?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720074
+  },
+  {
+    "hash": "8e0e19377d7070959cbc0f3ab4b877f7cdff3ab2",
+    "title": "Manager, Site Reliability Engineering",
+    "company": "Northbridge Financial Corporation",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5760716245?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720086
+  },
+  {
+    "hash": "425f1cc60813b9d0f3ac424dbd3732c0299b0833",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Northbridge Financial Corporation",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5760716277?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720099
+  },
+  {
+    "hash": "f4720a5056223f82a5e93456c6369708bdb67d38",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Targeted Talent",
+    "location": "Burnaby, Greater Vancouver",
+    "url": "https://www.adzuna.ca/details/5765480130?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720111
+  },
+  {
+    "hash": "ec5e2d89375d779cbd1d7791071bacab933b879c",
+    "title": "Site Reliability Engineer - US",
+    "company": "Insight Global",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5763255736?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720125
+  },
+  {
+    "hash": "ffb0a9baa6f0b68998ddd5027c012a5f1deb9f91",
+    "title": "Embedded Site Reliability Engineer",
+    "company": "Finning",
+    "location": "Fort McMurray region, Alberta",
+    "url": "https://www.adzuna.ca/details/5757601259?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720139
+  },
+  {
+    "hash": "5657d2e3169c8da9ad657140b8917ef44672b5f0",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Funded.club",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5756171391?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720151
+  },
+  {
+    "hash": "939b59e491100a7d6645f3a96e96820006bd8fb3",
+    "title": "Senior Site Reliability Engineer",
+    "company": "iManage",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5756166746?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720164
+  },
+  {
+    "hash": "49a7a14c9b28916ca45f5205cf01bdae95db4e23",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Magnet Forensics",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5759077911?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720177
+  },
+  {
+    "hash": "8cff396013312dd91201cbfa2617e5c45ffbec23",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Shippo",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5764670034?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720190
+  },
+  {
+    "hash": "fba0174c97319b0eaa6d8e8516030ca8f61b3938",
+    "title": "Cloud Site Reliability Engineer (SRE)",
+    "company": "CYNET SYSTEMS",
+    "location": "Calgary, Calgary region",
+    "url": "https://www.adzuna.ca/details/5758672511?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720204
+  },
+  {
+    "hash": "33d950bad3758a038cdae909b63fc60b3b4b6d8d",
+    "title": "Site Reliability Engineer - AI Agents",
+    "company": "Jobgether",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5762954087?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720219
+  },
+  {
+    "hash": "f5449c4759447e6bced5b59c91d08af097f9e418",
+    "title": "Senior II Site Reliability Engineer",
+    "company": "Akamai Technologies, Inc.",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5762158907?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720233
+  },
+  {
+    "hash": "32ab14f8589ac17551ff7bb482e2eb9ee08c6d11",
+    "title": "Site Reliability Engineer - Data Services",
+    "company": "iManage",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5759802395?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720245
+  },
+  {
+    "hash": "7a3562911234765a27726e417141a83203e4881d",
+    "title": "Site Reliability Engineer for Linux administration",
+    "company": "Hyve Solutions",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5755723695?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720257
+  },
+  {
+    "hash": "f565b6e233ccf1cdc3521601697e89d649873367",
+    "title": "Senior Software Engineer, Site Reliability Engineering",
+    "company": "Jobgether",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5760362285?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720269
+  },
+  {
+    "hash": "3e512fb8314cc3abd26f04d78f3e8882825d535b",
+    "title": "Senior Software Engineer, Site Reliability Engineering",
+    "company": "Thumbtack",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5755725417?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720282
+  },
+  {
+    "hash": "60381cd99a3a880bdb20c9869ff8d9fc89a996ef",
+    "title": "Site Reliability Engineer / Platform Operations Engineer",
+    "company": "Targeted Talent",
+    "location": "Saskatoon, Saskatchewan",
+    "url": "https://www.adzuna.ca/details/5755400377?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720300
+  },
+  {
+    "hash": "d62f9c13e4b2e211becc955572e8d14277d2450f",
+    "title": "Senior Site Reliability Engineer, Kong Konnect",
+    "company": "Kong",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5764253121?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720313
+  },
+  {
+    "hash": "477656dceb521eda0ef5fb8099a835449f019113",
+    "title": "Site Reliability Engineer (App and EDI Admin)",
+    "company": "Hyve Solutions",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5755682025?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720326
+  },
+  {
+    "hash": "b2dabe4e4ea1732cc3beef179a89047c7967ca8f",
+    "title": "Senior Site Reliability Engineer, Developer Platform",
+    "company": "Rivian and Volkswagen Group Technologies",
+    "location": "Greater Vancouver, British Columbia",
+    "url": "https://www.adzuna.ca/details/5750995152?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720339
+  },
+  {
+    "hash": "fcab4aea91c3599d802a98c9643cf3854c8df36a",
+    "title": "Site Reliability Engineer(APP Admin administrator)",
+    "company": "Hyve Solutions",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5762957421?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720353
+  },
+  {
+    "hash": "83493d5fd6aa8bbd06e1e9b1f27b9fcb04f30b60",
+    "title": "Site Reliability Engineer (SRE) - Montreal, QC - DESS",
+    "company": "NavitasPartners",
+    "location": "Saint-Hyacinthe, Les Maskoutains",
+    "url": "https://www.adzuna.ca/details/5754311539?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720365
+  },
+  {
+    "hash": "04eaa909e578c7f0cc44344ff23a19c716501e0c",
+    "title": "Site Reliability Engineer",
+    "company": "Talenza",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5760747409?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720377
+  },
+  {
+    "hash": "95541270fe1bc21fb92acece065c994fc5f15d2e",
+    "title": "Site Reliability Engineer",
+    "company": "HUB24",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764065837?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720390
+  },
+  {
+    "hash": "80c8726cee275a440201720a48fb02fcd510b9bc",
+    "title": "Site Reliability Engineer",
+    "company": "Leidos",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5756710589?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720404
+  },
+  {
+    "hash": "6169f91b6dc2c5069b597f1a7642bc82e81004e7",
+    "title": "Site Reliability Engineer",
+    "company": "Equifax",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5756738328?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720416
+  },
+  {
+    "hash": "f44125555eaed5f02407a7c0829e5c6c909c798b",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Omilia",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5751842152?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720429
+  },
+  {
+    "hash": "e2a2ec73c87d38ec38f417c96948bf06adffddeb",
+    "title": "Site Reliability Engineer - Security",
+    "company": "IMC",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764068602?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720441
+  },
+  {
+    "hash": "e14f19d668c542ce416bd69aeeb0da7cc306293f",
+    "title": "Senior Site Reliability Engineer",
+    "company": "AlayaCare",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5764066090?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720454
+  },
+  {
+    "hash": "4976d5f2ce5734eec8c2c88530ff1d7052df0b92",
+    "title": "Associate Site Reliability Engineer",
+    "company": "AGL",
+    "location": "South Yarra, Stonnington Area",
+    "url": "https://www.adzuna.com.au/details/5764090836?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720469
+  },
+  {
+    "hash": "8af02c377a0ff950c1a0df0bfd37f69c17d925e3",
+    "title": "Site Reliability Engineer - Mid Level",
+    "company": "Profusion Group",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764366492?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720484
+  },
+  {
+    "hash": "62e30045e3197bac05c8ff0d57a20b9a83fc3876",
+    "title": "Executive Manager Site Reliability Engineering",
+    "company": "Commonwealth Bank of Australia",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5749890484?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720496
+  },
+  {
+    "hash": "f1268d29b5e6bdd747f8d161ed7484cb6c78af4e",
+    "title": "Site Reliability Engineering Manager, Spanner",
+    "company": "Google",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5759367216?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720508
+  },
+  {
+    "hash": "4e4accee9157cbc3829180e73d61a1180dc42f91",
+    "title": "Senior Site Reliability Engineer, APAC",
+    "company": "Tilt Finance",
+    "location": "Melbourne, Melbourne Region",
+    "url": "https://www.adzuna.com.au/details/5761932825?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720520
+  },
+  {
+    "hash": "7039a464f1bcadb27339780c313627915f961f0a",
+    "title": "Software Engineer, Site Reliability Engineering, Logs",
+    "company": "Google",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5754039762?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720533
+  },
+  {
+    "hash": "5af5f46976d5c92da6d7d7596c0dcba875f7e626",
+    "title": "Site Reliability Engineering Tools Area Lead",
+    "company": "ING",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764070787?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720546
+  },
+  {
+    "hash": "c12066f6636d1d66988d0cdcbe1a2de4cfac059f",
+    "title": "Associate Site Reliability Engineer (Incident Manager)",
+    "company": "Arkose Labs",
+    "location": "Brisbane, Brisbane Region",
+    "url": "https://www.adzuna.com.au/details/5754934962?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720558
+  },
+  {
+    "hash": "a8dba1a626b21d738859d882f4133eb5de038a76",
+    "title": "Site Reliability Engineering Tools Area Lead",
+    "company": "ING Bank  Limited",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764366178?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720570
+  },
+  {
+    "hash": "f1372af712045f4f029776ce0639890abf6294ce",
+    "title": "Software Engineering Manager II, Site Reliability Engineering",
+    "company": "Google",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5752594586?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720583
+  },
+  {
+    "hash": "ecc6aab9368794ab50b2e4d509d4d4d57c433c2a",
+    "title": "Engineering Manager, Android SRE, Site Reliability Engineering",
+    "company": "Google",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5765632242?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720594
+  },
+  {
+    "hash": "fe46d39c5a67c4be96ba13318fee041e88188e1d",
+    "title": "Senior Software Engineer, Site Reliability Engineering, Logs",
+    "company": "Google",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5759585538?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720607
+  },
+  {
+    "hash": "98eb119788295f87a595622981f1cb82084fffa8",
+    "title": "Site Reliability Engineer Sydney 2026 | Top AWS SRE Role | Big Wave Digital",
+    "company": "Bigwave Digital",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5759585807?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720619
+  },
+  {
+    "hash": "74be3524f33de38db8ff94d3414342cabb590df8",
+    "title": "Senior Production Support Engineer - SRE",
+    "company": "Morgan McKinley",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5759584934?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720633
+  },
+  {
+    "hash": "1e2421bcc3c8c499caddd8835c591b4f10ad007a",
+    "title": "Observability Lead",
+    "company": "Rest",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764095717?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720646
+  },
+  {
+    "hash": "3cfd4a9779b4ff232757be464bceaef000750e2d",
+    "title": "Production Engineer, Senior",
+    "company": "WP Engine",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5751308632?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720660
+  },
+  {
+    "hash": "61b8230173d00d97b67583a35df86925c1f00496",
+    "title": "Senior Bizops Engineer",
+    "company": "Mastercard",
+    "location": "St Leonards, Willoughby Area",
+    "url": "https://www.adzuna.com.au/details/5765089565?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720671
+  },
+  {
+    "hash": "d3597911f1f15a0ea9afba5c13312c0d17c90391",
+    "title": "Reliability Engineer",
+    "company": "Mineral Resources",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5752483696?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720684
+  },
+  {
+    "hash": "8256b83a0a9f6c91ba4a31ca97b85671e69d2cd8",
+    "title": "Senior Technical Consultant - Education",
+    "company": "Civica",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5751531058?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720696
+  },
+  {
+    "hash": "ea40001eb50ac1f2d2d58661a824ce1800fa1441",
+    "title": "Security Engineer",
+    "company": "PointsBet Australia Pty Limited",
+    "location": "Richmond North, Yarra Area",
+    "url": "https://www.adzuna.com.au/details/5754930683?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720711
+  },
+  {
+    "hash": "e4406de2d1c9260b6d49d9a03090124c5c8d8606",
+    "title": "Platform Engineer",
+    "company": "Lumi",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5764065772?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720726
+  },
+  {
+    "hash": "60e72ff24c94b7167ba6392742ed69d29b39a8ef",
+    "title": "Head Of Quality Engineering",
+    "company": "Equifax",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5765632747?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720739
+  },
+  {
+    "hash": "40ae928d63ae4219becf0571e58e7b11d56efedb",
+    "title": "Systems Engineer , Region Services",
+    "company": "Amazon",
+    "location": "South Yarra, Stonnington Area",
+    "url": "https://www.adzuna.com.au/details/5766040411?utm_medium=api&utm_source=54182324",
+    "first_seen": 1781720750
+  },
+  {
+    "hash": "851f996bb0e19fdfb444bfb301e8378eaaf1d66c",
+    "title": "Site Reliability Engineer",
+    "company": "Avigna AB",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5753857339?se=fFYShHVq8RGJEN9EejDKcQ&utm_medium=api&utm_source=54182324&v=371EBAD8D16A54256C33A719A27AE524589CA6D7",
+    "first_seen": 1781720762
+  },
+  {
+    "hash": "2f1a48a645ee3830bcc1df3152f36e78e2bf5a35",
+    "title": "Site Reliability Engineer",
+    "company": "Penta Consulting",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5763490530?se=fFYShHVq8RGJEN9EejDKcQ&utm_medium=api&utm_source=54182324&v=85EDB8013D75F08BB337D645D1F3F17F0843B37A",
+    "first_seen": 1781720779
+  },
+  {
+    "hash": "466af518ecf43cfb8c834025d44996eb9b076cc1",
+    "title": "Site Reliability Engineer",
+    "company": "Enterpret",
+    "location": "Bangalore, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5760050303?se=fFYShHVq8RGJEN9EejDKcQ&utm_medium=api&utm_source=54182324&v=05508F70EA8890B3937776DDDD585E535B2BBB80",
+    "first_seen": 1781720790
   }
 ]
