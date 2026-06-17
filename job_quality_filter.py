@@ -101,6 +101,30 @@ CONVERSATIONAL_TITLE_PATTERNS = [
     r'^actually[\s,\.!]',
 ]
 
+# Professional job-title indicator words — also used to whitelist titles that
+# would otherwise match the location-string check below (e.g. "Solutions
+# Architect, NY" should NOT be rejected just because it ends in ", NY").
+PROFESSIONAL_TITLE_INDICATORS = [
+    'engineer', 'developer', 'architect', 'manager', 'analyst',
+    'designer', 'scientist', 'specialist', 'consultant', 'director',
+    'lead', 'senior', 'junior', 'principal', 'staff'
+]
+
+# A bare "City, ST" (or "City, ST + extra") string with no professional-title
+# word is a location field that leaked into the title — seen live from the
+# WP-side scraping pipeline (e.g. "Chattanooga, TN + deployed at customer
+# sites"), not an actual job title. Matched against real US state postal
+# codes only (not a generic [A-Z]{2}) — a bare two-letter-acronym check false
+# -positived on real titles like "Data, AI, and Machine Learning...".
+_US_STATE_ABBREVS = (
+    'AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|'
+    'MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|'
+    'WA|WV|WI|WY|DC'
+)
+LOCATION_AS_TITLE_PATTERN = re.compile(
+    r"^[A-Za-z][A-Za-z\s.'-]{1,45},\s*(?:" + _US_STATE_ABBREVS + r")\b"
+)
+
 # Title content patterns that indicate forum reply / not a job posting
 FORUM_CONTENT_PATTERNS = [
     re.compile(r'\b[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}\b'),  # email addresses
@@ -257,6 +281,11 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     if '...' in title or '…' in title:
         return False, f"Title is truncated (likely scraped from long comment): {title[:60]}", 0
 
+    # Check 3g: Title is a "City, ST" location string, not a job title
+    if LOCATION_AS_TITLE_PATTERN.match(title) and not any(
+            ind in title_lower for ind in PROFESSIONAL_TITLE_INDICATORS):
+        return False, f"Title looks like a location, not a job role: {title[:60]}", 0
+
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
         return False, f"Description too short: {len(description)} chars", 0
@@ -323,13 +352,7 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
 
     # Check 8: Title quality indicators (positive signals)
     # Look for professional job titles
-    professional_indicators = [
-        'engineer', 'developer', 'architect', 'manager', 'analyst',
-        'designer', 'scientist', 'specialist', 'consultant', 'director',
-        'lead', 'senior', 'junior', 'principal', 'staff'
-    ]
-
-    has_professional_title = any(indicator in title_lower for indicator in professional_indicators)
+    has_professional_title = any(ind in title_lower for ind in PROFESSIONAL_TITLE_INDICATORS)
     if has_professional_title:
         score += 10
 
