@@ -219,6 +219,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       uk:
@@ -288,6 +293,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       usa:
@@ -338,6 +348,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       brazil:
@@ -379,6 +394,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       south_africa:
@@ -431,6 +451,11 @@ continents:
       - "project manager"
       - "program manager"
       - "product manager"
+      - "fresher jobs"
+      - "off campus drive"
+      - "entry level software engineer"
+      - "graduate engineer trainee"
+      - "campus hiring"
 
     countries:
       australia:
