@@ -4,6 +4,13 @@ permissions:
   contents: read
 
 on:
+  schedule:
+    # Daily — junk/duplicate listings come from a separate, unfiltered posting
+    # pipeline on the WordPress side (not this repo's scraper), so they need a
+    # recurring sweep rather than relying on someone remembering to run this
+    # by hand. Scoped to quality + duplicate detection only (no age-based
+    # deletion — that stays a manual/opt-in action via cleanup-junk.yml).
+    - cron: '20 5 * * *'
   workflow_dispatch:
     inputs:
       execute:
@@ -31,15 +38,18 @@ jobs:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Scheduled runs always execute (no inputs.execute to read outside
+          # workflow_dispatch); manual runs respect the dry-run checkbox.
+          EXECUTE: ${{ github.event_name == 'schedule' || inputs.execute }}
         run: |
-          if [ "${{ inputs.execute }}" = "true" ]; then
+          if [ "$EXECUTE" = "true" ]; then
             python cleanup_junk_jobs.py --execute
           else
             python cleanup_junk_jobs.py
           fi
 
       - name: Backfill empty excerpts (fixes FSPoster gibberish fallback)
-        if: ${{ inputs.execute }}
+        if: ${{ github.event_name == 'schedule' || inputs.execute }}
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
