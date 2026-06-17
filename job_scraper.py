@@ -1123,6 +1123,10 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # Detect employment type → WP Job Manager taxonomy term ID
     job_type_id = _job_type_id(job)
 
+    # Role classification (backend/mechanical/project_management/...) → WP job-categories term ID
+    role_label = ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
+    job_category_id = _get_or_create_job_category_id(role_label) if role_label else None
+
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
@@ -1160,6 +1164,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         job_manager_payload["featured_media"] = job.get("_featured_media_id")
         posts_payload["featured_media"] = job.get("_featured_media_id")
 
+    if job_category_id:
+        job_manager_payload["job-categories"] = [job_category_id]
+
     sess = wp_session()
 
     # Try WP Job Manager first
@@ -1190,7 +1197,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 SENIORITY_KEYWORDS = {
     "senior": ["senior", "lead", "principal", "sr.", "staff"],
     "mid": ["mid", "experienced"],
-    "junior": ["junior", "jr.", "entry", "associate", "graduate"]
+    "junior": ["junior", "jr.", "entry", "associate", "graduate", "fresher", "freshers",
+               "off campus", "off-campus", "campus hiring", "campus drive",
+               "trainee", "no experience required", "0-1 years", "0-2 years"]
 }
 ROLE_KEYWORDS = {
     "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
@@ -1199,7 +1208,13 @@ ROLE_KEYWORDS = {
     "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
     "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
     "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"]
+    "qa": ["qa", "quality assurance", "tester", "automation"],
+    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad", "hvac", "thermal engineering"],
+    "electrical": ["electrical engineer", "electrical engineering", "circuit design", "pcb design", "power systems"],
+    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer"],
+    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer", "process engineer", "six sigma", "lean manufacturing"],
+    "hardware": ["hardware engineer", "embedded systems", "firmware", "fpga", "asic"],
+    "project_management": ["project manager", "program manager", "product manager", "scrum master", "pmp"],
 }
 
 # WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
@@ -1234,6 +1249,69 @@ def _job_type_id(job: Dict) -> int:
     if "temporary" in txt or " temp " in txt:
         return 4
     return 2  # default: Full Time
+
+# Human-readable WP Job Manager "job-categories" term names for each role
+# classify_job() can produce. "other" is intentionally excluded: we don't
+# force-assign a category when the keyword scan found no clear match.
+ROLE_CATEGORY_LABELS = {
+    "backend": "Backend Development",
+    "frontend": "Frontend Development",
+    "fullstack": "Full Stack Development",
+    "data": "Data & AI",
+    "devops": "DevOps & SRE",
+    "mobile": "Mobile Development",
+    "qa": "QA & Testing",
+    "mechanical": "Mechanical Engineering",
+    "electrical": "Electrical Engineering",
+    "civil": "Civil Engineering",
+    "manufacturing": "Manufacturing Engineering",
+    "hardware": "Hardware Engineering",
+    "project_management": "Project Management",
+}
+
+# Cache of label -> WP term ID for the "job-categories" taxonomy, populated
+# at runtime since term IDs aren't known ahead of time (unlike _JOB_TYPE_IDS,
+# which were read once from the live site's /wp-json/wp/v2/job-types).
+_JOB_CATEGORY_CACHE: Dict[str, Optional[int]] = {}
+_JOB_CATEGORY_ENDPOINT_MISSING = False
+
+def _get_or_create_job_category_id(label: str) -> Optional[int]:
+    """Look up (or create) a WP Job Manager job-categories term by name, caching the result.
+
+    Returns None — without raising — if the "Job Categories" addon isn't active on the
+    site (the /wp-json/wp/v2/job-categories endpoint 404s) so posting never breaks on this.
+    """
+    global _JOB_CATEGORY_ENDPOINT_MISSING
+    if _JOB_CATEGORY_ENDPOINT_MISSING or label in _JOB_CATEGORY_CACHE:
+        return _JOB_CATEGORY_CACHE.get(label)
+
+    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
+    slug = slugify(label)
+    sess = wp_session()
+    try:
+        resp = sess.get(endpoint, params={"slug": slug}, timeout=15)
+        if resp.status_code == 404:
+            logger.warning("job-categories endpoint missing (Job Categories addon not active?); skipping category assignment")
+            _JOB_CATEGORY_ENDPOINT_MISSING = True
+            return None
+        resp.raise_for_status()
+        existing = resp.json()
+        if existing:
+            term_id = existing[0]["id"]
+            _JOB_CATEGORY_CACHE[label] = term_id
+            return term_id
+
+        resp = sess.post(endpoint, json={"name": label, "slug": slug}, timeout=15)
+        if resp.status_code == 201:
+            term_id = resp.json()["id"]
+            _JOB_CATEGORY_CACHE[label] = term_id
+            return term_id
+        logger.warning("Could not create job-categories term %r: %s %s", label, resp.status_code, (resp.text or "")[:200])
+    except Exception as e:
+        logger.warning("job-categories lookup/create failed for %r: %s", label, e)
+
+    _JOB_CATEGORY_CACHE[label] = None
+    return None
 
 
 def classify_job(title: str, description: str) -> Dict:
@@ -1399,6 +1477,14 @@ def main():
         if t_norm and c_norm:
             semantic_seen.add(f"{t_norm}::{c_norm}")
 
+    # India-specific terms ("fresher", "off campus") are meaningless without a
+    # location filter — JSearch returns global results otherwise — so these
+    # queries are pinned to India explicitly.
+    INDIA_TARGETED_QUERIES = {
+        "fresher jobs", "off campus drive", "entry level software engineer",
+        "graduate engineer trainee", "campus hiring",
+    }
+
     for cont_id in continents:
         cont_data = continents_cfg.get(cont_id, {})
         cont_name = cont_id.replace("_", " ").title()
@@ -1409,6 +1495,7 @@ def main():
         # Process each query for this continent
         for query in queries:
             logger.info("Searching: %s", query)
+            jsearch_location = "India" if query in INDIA_TARGETED_QUERIES else None
 
             candidate_jobs: List[Dict] = []
 
@@ -1417,7 +1504,7 @@ def main():
                 stype = src.get("type")
                 try:
                     if stype == "jsearch":
-                        candidate_jobs += query_jsearch(query, per_page=src.get("limit", 20))
+                        candidate_jobs += query_jsearch(query, location=jsearch_location, per_page=src.get("limit", 20))
                     elif stype == "remotive":
                         candidate_jobs += query_remotive(query, limit=src.get("limit", 60))
                     elif stype == "remoteok":
