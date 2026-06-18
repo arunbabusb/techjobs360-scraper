@@ -167,41 +167,65 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
     display: none !important;
 }
 
-/* --- DARK MODE CONTRAST FIX -----------------------------------
-   Job-card timestamps, type/remote/salary/featured badges, and the
-   "Apply" link all use colors picked for light backgrounds. Measured
-   against the live [data-theme="dark"] tokens (--tj-bg-card:#1e293b,
-   --tj-bg:#0f172a) they fail WCAG AA (4.5:1):
-     --tj-text-muted #64748b  -> 3.1:1 on card bg   (job card timestamp)
-     --tj-primary     #6366f1 -> 2.6:1 on card bg   (apply link, type badge)
-     badge--remote    #059669 -> 3.3:1 on tinted bg
-     badge--salary    #d97706 -> 3.9:1 on tinted bg
-   Lighter dark-mode-only swaps below restore AA contrast. These are
-   :root-level tokens / unscoped selectors (no @media), so the fix
-   applies identically on desktop and mobile. */
+/* --- DARK MODE CONTRAST + POLISH ------------------------------
+   The job-card timestamps, type/remote/salary/featured badges and the
+   "Apply" link were all picked for LIGHT backgrounds. Against the live
+   [data-theme="dark"] tokens (--tj-bg-card:#1e293b, --tj-bg:#0f172a)
+   the previous dark swaps were readable but muddy: indigo text on an
+   indigo fill, sitting on a blue-slate page, read as a flat
+   blue-on-blue smudge with no crisp edge.
+
+   This pass keeps the brand hues but makes the pills POP and clears
+   WCAG AA: a soft hue-tinted fill, a 1px same-hue ring drawn with an
+   INSET box-shadow (crisp edge with ZERO layout shift vs. a real
+   border), and a brighter -200/-300 label that lifts out of the
+   page's blue cast. Listing cards gain a faint ring + dark-tuned
+   shadow so each one reads as a defined surface, with an indigo glow
+   on hover. All unscoped (no @media) so desktop and mobile match.
+   Light mode is untouched. */
 [data-theme="dark"] {
-    --tj-text-muted: #94a3b8;   /* was #64748b */
-    --tj-primary-text: #818cf8; /* lighter indigo for text/links on dark surfaces */
+    --tj-text-muted: #a3b1c6;   /* was #64748b — lifted for AA on dark cards */
+    --tj-primary-text: #a5b4fc; /* indigo-300: brighter link/accent that
+                                   separates from the blue-slate background */
 }
 [data-theme="dark"] .tj-job-card__apply-btn,
 [data-theme="dark"] .tj-job-card__title:hover {
     color: var(--tj-primary-text);
 }
+
+/* Listing cards: lift off the background as defined surfaces, with a
+   subtle indigo ring glow on hover. Box-shadow only — no transform —
+   so in-feed ad slots never shift. */
+[data-theme="dark"] .tj-job-card {
+    box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.10),
+                0 2px 14px rgba(0, 0, 0, 0.35);
+    transition: box-shadow 0.18s ease;
+}
+[data-theme="dark"] .tj-job-card:hover {
+    box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.45),
+                0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Status pills: crisp tinted chips — soft fill, inset hue ring, bright label. */
 [data-theme="dark"] .tj-badge--type {
-    background: rgba(99, 102, 241, 0.3);
-    color: var(--tj-primary-text);
+    background: rgba(99, 102, 241, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.45);
+    color: #c7d2fe;            /* indigo-200 */
 }
 [data-theme="dark"] .tj-badge--remote {
-    background: rgba(16, 185, 129, 0.25);
-    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;            /* emerald-300 */
 }
 [data-theme="dark"] .tj-badge--salary {
-    background: rgba(245, 158, 11, 0.25);
-    color: #fcd34d;
+    background: rgba(245, 158, 11, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45);
+    color: #fcd34d;            /* amber-300 */
 }
 [data-theme="dark"] .tj-badge--featured {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(234, 88, 12, 0.3));
-    color: #fdba74;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(234, 88, 12, 0.22));
+    box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.5);
+    color: #fdba74;            /* orange-300 */
 }
 """
 
