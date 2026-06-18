@@ -29,6 +29,9 @@ add_action('init', 'fswjm_register_meta');
 function fswjm_register_meta(): void {
     $fields = [
         '_company_name', '_job_location', '_application', '_job_expires', '_filled',
+        // Records which scraper source (jsearch, adzuna:us, themuse, ...) created
+        // the post, so quality monitoring can trace/tag every job to its origin.
+        '_job_source',
         // Public aliases: lets the scraper set them directly at publish time
         'fsp_employer', 'fsp_location', 'fsp_apply_url', 'fsp_deadline', 'fsp_summary',
     ];
