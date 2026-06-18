@@ -28,6 +28,7 @@ from typing import Dict, List, Optional
 import requests
 
 from job_quality_filter import is_high_quality_job
+from dedup_utils import canonical_url, looks_job_specific, norm_compact
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("cleanup")
@@ -63,6 +64,7 @@ def post_to_filter_job(post: Dict) -> Dict:
         "description": content.strip() or "(empty description)",
         "url": post.get("link") or "https://example.com/x",
         "location": (meta.get("_job_location") or "").strip(),
+        "apply_url": (meta.get("_application") or "").strip(),
     }
 
 
@@ -121,6 +123,7 @@ def scan_for_junk(session: requests.Session, max_pages: int,
                 "id": post.get("id"),
                 "title": job_for_filter["title"],
                 "company": job_for_filter["company"],
+                "apply_url": job_for_filter.get("apply_url", ""),
                 "date": post.get("date") or "",
             })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
@@ -131,29 +134,56 @@ def scan_for_junk(session: requests.Session, max_pages: int,
 
 
 def find_duplicates(posts: List[Dict]) -> List[Dict]:
-    """Group quality posts by normalized title+company; flag all but the oldest."""
-    groups: Dict[str, List[Dict]] = {}
-    for p in posts:
-        t_norm = re.sub(r"[^a-z0-9]", "", p["title"].lower())
-        c_norm = re.sub(r"[^a-z0-9]", "", p["company"].lower())
+    """Flag duplicate live listings, keeping the oldest of each group.
+
+    Two independent, conservative groupings:
+      1. Same normalized title + a real company name.
+      2. Same canonical apply URL — restricted to job-specific URLs (one with a
+         numeric id or query), so distinct jobs that merely share a generic
+         /careers landing page are never merged.
+    A post flagged by either grouping is a duplicate of an older post; the
+    oldest in each group is kept (it is the one search engines indexed).
+    """
+    flagged: Dict[int, Dict] = {}
+
+    def flag_by(key_fn, label: str) -> None:
+        groups: Dict[str, List[Dict]] = {}
+        for p in posts:
+            k = key_fn(p)
+            if not k:
+                continue
+            groups.setdefault(k, []).append(p)
+        for items in groups.values():
+            if len(items) < 2:
+                continue
+            items.sort(key=lambda x: x["date"])  # oldest first
+            original = items[0]
+            for dup in items[1:]:
+                if dup["id"] == original["id"] or dup["id"] in flagged:
+                    continue
+                flagged[dup["id"]] = {
+                    "id": dup["id"],
+                    "title": dup["title"],
+                    "reason": f"Duplicate of post {original['id']} ({label})",
+                }
+
+    def title_company_key(p: Dict) -> str:
+        t_norm = norm_compact(p["title"])
+        c_norm = norm_compact(p["company"])
         # Require a real company name — title-only matching would merge
         # legitimately distinct "Senior Software Engineer" posts.
         if not t_norm or not c_norm or c_norm == "company":
-            continue
-        groups.setdefault(f"{t_norm}::{c_norm}", []).append(p)
+            return ""
+        return f"{t_norm}::{c_norm}"
 
-    dupes: List[Dict] = []
-    for items in groups.values():
-        if len(items) < 2:
-            continue
-        items.sort(key=lambda x: x["date"])  # oldest first
-        original = items[0]
-        for dup in items[1:]:
-            dupes.append({
-                "id": dup["id"],
-                "title": dup["title"],
-                "reason": f"Duplicate of post {original['id']} (same title + company)",
-            })
+    def apply_url_key(p: Dict) -> str:
+        canon = canonical_url(p.get("apply_url") or "")
+        return canon if looks_job_specific(canon) else ""
+
+    flag_by(title_company_key, "same title + company")
+    flag_by(apply_url_key, "same apply URL")
+
+    dupes = list(flagged.values())
     if dupes:
         logger.info("Duplicate scan: %d duplicate post(s) flagged", len(dupes))
     return dupes

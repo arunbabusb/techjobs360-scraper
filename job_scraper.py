@@ -35,6 +35,7 @@ from slugify import slugify
 from PIL import Image
 from io import BytesIO
 from datetime import datetime, timedelta
+from dedup_utils import canonical_url, content_fingerprint, is_probable_duplicate
 
 # Import quality filter
 try:
@@ -240,6 +241,8 @@ def load_dedup() -> List[Dict]:
                     "company": item.get("company"),
                     "location": item.get("location"),
                     "url": item.get("url"),
+                    "canon_url": item.get("canon_url") or canonical_url(item.get("url") or ""),
+                    "content_hash": item.get("content_hash"),
                     "first_seen": int(item.get("first_seen") or 0)
                 })
             else:
@@ -1652,6 +1655,24 @@ def main():
         if t_norm and c_norm:
             semantic_seen.add(f"{t_norm}::{c_norm}")
 
+    # Stronger cross-run dedup, all seeded from the persisted file:
+    #   url_seen         — same job served under a different tracking URL
+    #   fingerprint_seen — identical posting body across sources
+    #   company_titles   — recent titles per company, for a conservative fuzzy match
+    url_seen: Set[str] = set()
+    fingerprint_seen: Set[str] = set()
+    company_titles: Dict[str, List[str]] = {}
+    for entry in dedup:
+        cu = entry.get("canon_url") or canonical_url(entry.get("url") or "")
+        if cu:
+            url_seen.add(cu)
+        ch = entry.get("content_hash")
+        if ch:
+            fingerprint_seen.add(ch)
+        c_norm = re.sub(r'[^a-z0-9]', '', (entry.get("company") or "").lower())
+        if c_norm and entry.get("title"):
+            company_titles.setdefault(c_norm, []).append(entry.get("title"))
+
     # India-specific terms ("fresher", "off campus") are meaningless without a
     # location filter — JSearch returns global results otherwise — so these
     # queries are pinned to India explicitly.
@@ -1758,6 +1779,39 @@ def main():
                 if semantic_key:
                     semantic_seen.add(semantic_key)
 
+                # Canonical apply-URL dedup: same job served under a different
+                # tracking link — the usual cause of duplicate cards.
+                canon = canonical_url(job.get("url") or "")
+                if canon and canon in url_seen:
+                    logger.debug("URL dedup skip: %s", job.get("title"))
+                    continue
+
+                # Content-fingerprint dedup: identical posting body under a
+                # differently-formatted title/company across sources.
+                fingerprint = content_fingerprint(job.get("company") or "", job.get("description") or "")
+                if fingerprint and fingerprint in fingerprint_seen:
+                    logger.debug("Content dedup skip: %s @ %s", job.get("title"), job.get("company"))
+                    continue
+
+                # Conservative fuzzy near-duplicate within the same company,
+                # guarded so distinct seniorities never merge. Compare only the
+                # most recent titles per company to bound the cost.
+                jtitle = job.get("title") or ""
+                if company_norm and any(
+                        is_probable_duplicate(jtitle, prev)
+                        for prev in company_titles.get(company_norm, [])[-60:]):
+                    logger.info("Fuzzy dedup skip: %r looks like an existing %s listing",
+                                jtitle, job.get("company"))
+                    continue
+
+                # Mark seen for the remainder of this run.
+                if canon:
+                    url_seen.add(canon)
+                if fingerprint:
+                    fingerprint_seen.add(fingerprint)
+                if company_norm:
+                    company_titles.setdefault(company_norm, []).append(jtitle)
+
                 # Classification
                 cls = classify_job(job.get("title") or "", job.get("description") or "")
                 job["_classification"] = cls
@@ -1794,6 +1848,8 @@ def main():
                         "company": job.get("company"),
                         "location": job.get("location"),
                         "url": job.get("url"),
+                        "canon_url": canon,
+                        "content_hash": fingerprint,
                         "first_seen": int(time.time())
                     })
                     # PERFORMANCE: Also add to hash set for future O(1) lookups
