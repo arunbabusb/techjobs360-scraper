@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
  * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) to the correct destinations. Every chip's label was wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); this rewrites each one on the front page, server-side.
- * Version: 2.0.0
+ * Version: 2.1.0
  * Author: TechJobs360
  */
 
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) exit;
 // a Python search, "Hyderabad" ran Data Science, "Fresher" ran React,
 // and so on. Observed live (label -> stale href -> correct target):
 //
-//   Bengaluru         /jobs/?search_keywords=Python            -> Bangalore jobs
+//   Bengaluru         /jobs/?search_keywords=Python            -> Bengaluru jobs
 //   Hyderabad         /jobs/?search_keywords=Data+Science      -> Hyderabad jobs
 //   Remote India      /jobs/?search_keywords=AI+ML             -> India region
 //   Fresher Jobs      /jobs/?search_keywords=React             -> fresher category
@@ -30,8 +30,10 @@ if (!defined('ABSPATH')) exit;
 // taxonomy (/?job_listing_region=india) is already live, so those
 // deep-links work. City + skill chips keep the confirmed-working
 // ?search_keywords= mechanism, pointed at a term that matches the
-// label. Cities use "Bangalore" / "Hyderabad" because the listing
-// data stores those spellings (e.g. "Bangalore, Karnataka").
+// label. Cities use "Bengaluru" / "Hyderabad"; the scraper normalises
+// the legacy "Bangalore" spelling to "Bengaluru" (normalize_city_name
+// in job_scraper.py) and backfill_location_bengaluru.py fixes the
+// existing backlog, so the keyword search actually matches.
 //
 // The rewrite is front-page only and server-side (so Google indexes
 // the corrected links). Shipping it as a snippet — rather than
@@ -59,7 +61,7 @@ if (!defined('ABSPATH')) exit;
 // stale target.
 function tj360_homepage_chip_rewrites() {
     return array(
-        '/jobs/?search_keywords=Python'           => '/jobs/?search_keywords=Bangalore',
+        '/jobs/?search_keywords=Python'           => '/jobs/?search_keywords=Bengaluru',
         '/jobs/?search_keywords=Data+Science'     => '/jobs/?search_keywords=Hyderabad',
         '/jobs/?search_keywords=AI+ML'            => '/?job_listing_region=india',
         '/jobs/?search_keywords=React'            => '/?job_listing_category=fresher',
