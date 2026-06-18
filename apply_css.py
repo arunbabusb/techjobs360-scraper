@@ -203,6 +203,19 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(234, 88, 12, 0.3));
     color: #fdba74;
 }
+
+/* --- FIXED ALERT BANNER: STOP IT FROM PERMANENTLY HIDING PAGE-BOTTOM CONTENT
+   #tj360gs-alert-banner is position:fixed; bottom:0; z-index:9990, shown via
+   inline JS ~15s after load with no compensating space reserved anywhere.
+   Whatever sits at the true bottom of the page (footer links, an ad slot)
+   stays covered for the rest of the visit no matter how far the user
+   scrolls. On narrow mobile widths its flex content wraps to 3 rows
+   (~150-180px tall) vs. a single ~70px row on wider/desktop viewports.
+   Reserving the worst-case height on body avoids depending on an exact
+   breakpoint match and guarantees nothing is ever hidden underneath it. */
+body {
+    padding-bottom: 170px;
+}
 """
 
 # ---------------------------------------------------------------------------
