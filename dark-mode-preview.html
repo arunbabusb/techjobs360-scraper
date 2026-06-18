@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechJobs360 — Dark mode badges: before / after</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; padding: 32px;
+    background: #0f172a;                 /* live --tj-bg (slate-900) */
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #e2e8f0;
+  }
+  h1 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+  .sub { color: #94a3b8; font-size: 13px; margin: 0 0 28px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 980px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .col-label { font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+               font-weight: 700; margin: 0 0 12px; }
+  .col-before .col-label { color: #f87171; }
+  .col-after  .col-label { color: #4ade80; }
+
+  /* shared card shell */
+  .card {
+    background: #1e293b;                  /* live --tj-bg-card (slate-800) */
+    border-radius: 14px; padding: 18px 20px; margin-bottom: 16px;
+  }
+  .title { font-size: 16px; font-weight: 700; color: #f1f5f9; margin: 0 0 6px; }
+  .meta  { font-size: 13px; margin: 0 0 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; letter-spacing: .02em;
+  }
+
+  /* ---------- BEFORE (current live values) ---------- */
+  .before .meta  { color: #94a3b8; }
+  .before .badge--type   { background: rgba(99,102,241,.30); color: #818cf8; }
+  .before .badge--remote { background: rgba(16,185,129,.25); color: #6ee7b7; }
+  .before .badge--salary { background: rgba(245,158,11,.25); color: #fcd34d; }
+
+  /* ---------- AFTER (this change) ---------- */
+  .after .card {
+    box-shadow: inset 0 0 0 1px rgba(148,163,184,.10), 0 2px 14px rgba(0,0,0,.35);
+    transition: box-shadow .18s ease;
+  }
+  .after .card:hover {
+    box-shadow: inset 0 0 0 1px rgba(129,140,248,.45), 0 8px 24px rgba(0,0,0,.5);
+  }
+  .after .meta  { color: #a3b1c6; }
+  .after .badge--type {
+    background: rgba(99,102,241,.16);
+    box-shadow: inset 0 0 0 1px rgba(129,140,248,.45); color: #c7d2fe;
+  }
+  .after .badge--remote {
+    background: rgba(16,185,129,.16);
+    box-shadow: inset 0 0 0 1px rgba(52,211,153,.45); color: #6ee7b7;
+  }
+  .after .badge--salary {
+    background: rgba(245,158,11,.16);
+    box-shadow: inset 0 0 0 1px rgba(251,191,36,.45); color: #fcd34d;
+  }
+  .hint { color: #64748b; font-size: 12px; margin-top: 20px; }
+</style>
+</head>
+<body>
+  <h1>Dark-mode job cards — before vs. after</h1>
+  <p class="sub">Same page background (#0f172a) and card surface (#1e293b) as the live site. Hover an “after” card to see the lift.</p>
+
+  <div class="grid">
+    <section class="col-before before">
+      <p class="col-label">Before — current live</p>
+      <article class="card">
+        <p class="title">Senior Frontend Engineer</p>
+        <p class="meta">Stripe · US Remote · 21 minutes ago</p>
+        <div class="badges">
+          <span class="badge badge--type">FULL TIME</span>
+          <span class="badge badge--remote">🌐 REMOTE</span>
+          <span class="badge badge--salary">$120k–$160k</span>
+        </div>
+      </article>
+      <article class="card">
+        <p class="title">GTM Operations Process Architect</p>
+        <p class="meta">Twilio · Remote – US · 2 hours ago</p>
+        <div class="badges">
+          <span class="badge badge--type">FULL TIME</span>
+          <span class="badge badge--remote">🌐 REMOTE</span>
+        </div>
+      </article>
+    </section>
+
+    <section class="col-after after">
+      <p class="col-label">After — this change</p>
+      <article class="card">
+        <p class="title">Senior Frontend Engineer</p>
+        <p class="meta">Stripe · US Remote · 21 minutes ago</p>
+        <div class="badges">
+          <span class="badge badge--type">FULL TIME</span>
+          <span class="badge badge--remote">🌐 REMOTE</span>
+          <span class="badge badge--salary">$120k–$160k</span>
+        </div>
+      </article>
+      <article class="card">
+        <p class="title">GTM Operations Process Architect</p>
+        <p class="meta">Twilio · Remote – US · 2 hours ago</p>
+        <div class="badges">
+          <span class="badge badge--type">FULL TIME</span>
+          <span class="badge badge--remote">🌐 REMOTE</span>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <p class="hint">Crisp inset hue-ring + brighter label on each pill, and a defined card surface that lifts on hover — fixes the blue-on-blue muddiness without changing the brand colors or light mode.</p>
+</body>
+</html>
