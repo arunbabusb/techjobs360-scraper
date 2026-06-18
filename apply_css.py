@@ -166,6 +166,43 @@ ins.adsbygoogle {
 ins.adsbygoogle[data-ad-status="unfilled"] {
     display: none !important;
 }
+
+/* --- DARK MODE CONTRAST FIX -----------------------------------
+   Job-card timestamps, type/remote/salary/featured badges, and the
+   "Apply" link all use colors picked for light backgrounds. Measured
+   against the live [data-theme="dark"] tokens (--tj-bg-card:#1e293b,
+   --tj-bg:#0f172a) they fail WCAG AA (4.5:1):
+     --tj-text-muted #64748b  -> 3.1:1 on card bg   (job card timestamp)
+     --tj-primary     #6366f1 -> 2.6:1 on card bg   (apply link, type badge)
+     badge--remote    #059669 -> 3.3:1 on tinted bg
+     badge--salary    #d97706 -> 3.9:1 on tinted bg
+   Lighter dark-mode-only swaps below restore AA contrast. These are
+   :root-level tokens / unscoped selectors (no @media), so the fix
+   applies identically on desktop and mobile. */
+[data-theme="dark"] {
+    --tj-text-muted: #94a3b8;   /* was #64748b */
+    --tj-primary-text: #818cf8; /* lighter indigo for text/links on dark surfaces */
+}
+[data-theme="dark"] .tj-job-card__apply-btn,
+[data-theme="dark"] .tj-job-card__title:hover {
+    color: var(--tj-primary-text);
+}
+[data-theme="dark"] .tj-badge--type {
+    background: rgba(99, 102, 241, 0.3);
+    color: var(--tj-primary-text);
+}
+[data-theme="dark"] .tj-badge--remote {
+    background: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+}
+[data-theme="dark"] .tj-badge--salary {
+    background: rgba(245, 158, 11, 0.25);
+    color: #fcd34d;
+}
+[data-theme="dark"] .tj-badge--featured {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(234, 88, 12, 0.3));
+    color: #fdba74;
+}
 """
 
 # ---------------------------------------------------------------------------
