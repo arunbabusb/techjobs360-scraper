@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the homepage "Fresher" and "Off-Campus" chips from stale keyword searches (search_keywords=React / =DevOps) to the correct job-category archives (job_listing_category=fresher / =off-campus). Front-page only; rewrites just those two hrefs, server-side.
- * Version: 1.0.0
+ * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) to the correct destinations. Every chip's label was wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); this rewrites each one on the front page, server-side.
+ * Version: 2.0.0
  * Author: TechJobs360
  */
 
@@ -10,25 +10,32 @@ if (!defined('ABSPATH')) exit;
 
 // ============================================================
 // WHY THIS EXISTS
-// The homepage (TJ360 Pro theme) shows experience-level chips
-// labelled "Fresher" and "Off-Campus", but their links were left
-// pointing at unrelated keyword searches that returned every job:
+// The homepage (TJ360 Pro theme) quick-filter chips were wired to a
+// misaligned list of keyword searches: every chip's LABEL pointed at
+// an unrelated ?search_keywords=... target. Clicking "Bengaluru" ran
+// a Python search, "Hyderabad" ran Data Science, "Fresher" ran React,
+// and so on. Observed live (label -> stale href -> correct target):
 //
-//     Fresher    -> /?search_keywords=React
-//     Off-Campus -> /?search_keywords=DevOps
+//   Bengaluru         /jobs/?search_keywords=Python            -> Bangalore jobs
+//   Hyderabad         /jobs/?search_keywords=Data+Science      -> Hyderabad jobs
+//   Remote India      /jobs/?search_keywords=AI+ML             -> India region
+//   Fresher Jobs      /jobs/?search_keywords=React             -> fresher category
+//   Off-Campus        /jobs/?search_keywords=DevOps            -> off-campus category
+//   Software Engineer /jobs/?search_keywords=Cloud             -> Software Engineer
+//   Data Science      /jobs/?search_keywords=Renewable+Energy  -> Data Science
+//   Internships       /jobs/?search_keywords=Cybersecurity     -> Internship
 //
-// The scraper now files every job under proper WP Job Manager
-// job-categories ("fresher" / "off-campus"), and
-// backfill_job_categories.py has populated the backlog, so those
-// archives are full. This rewrites the two chip links on the front
-// page so they deep-link to the right archive instead:
+// The scraper files jobs under the fresher / off-campus categories
+// (archives at /?job_listing_category=...) and the india region
+// taxonomy (/?job_listing_region=india) is already live, so those
+// deep-links work. City + skill chips keep the confirmed-working
+// ?search_keywords= mechanism, pointed at a term that matches the
+// label. Cities use "Bangalore" / "Hyderabad" because the listing
+// data stores those spellings (e.g. "Bangalore, Karnataka").
 //
-//     Fresher    -> /?job_listing_category=fresher
-//     Off-Campus -> /?job_listing_category=off-campus
-//
-// Shipping it as a snippet (instead of hand-editing the theme) means a
-// theme update can't silently revert it, and the rewrite happens
-// server-side so Google indexes the corrected links.
+// The rewrite is front-page only and server-side (so Google indexes
+// the corrected links). Shipping it as a snippet — rather than
+// hand-editing the theme — means a theme update can't revert it.
 //
 // HOW TO DEPLOY (pick one)
 //   - Code Snippets plugin: new PHP snippet, paste this whole file,
@@ -39,15 +46,29 @@ if (!defined('ABSPATH')) exit;
 // homepage is regenerated with the corrected hrefs.
 // ============================================================
 
-// Stale chip href  =>  correct category-archive href. Keyed on the
-// query-string fragment so it matches regardless of what path/host
-// precedes it: "/?search_keywords=React",
-// "https://www.techjobs360.com/?search_keywords=React", or a link with
-// a trailing "&search_location=..." all rewrite cleanly.
-const TJ360_CHIP_HREF_REWRITES = [
-    'search_keywords=React'  => 'job_listing_category=fresher',
-    'search_keywords=DevOps' => 'job_listing_category=off-campus',
-];
+// Stale chip URL (path + query)  =>  correct destination. Keyed on the
+// path+query so it matches whether the theme renders the href relative
+// ("/jobs/?search_keywords=Python") or absolute
+// ("https://www.techjobs360.com/jobs/?search_keywords=Python"), and so
+// chips that need a different base path (category / region archives,
+// which live at the site root) can drop "/jobs/" cleanly.
+//
+// Applied with strtr(): one simultaneous pass that never re-scans text
+// it just replaced, so there are no ordering collisions even though
+// one chip's corrected target (...=Data+Science) equals another chip's
+// stale target.
+function tj360_homepage_chip_rewrites() {
+    return array(
+        '/jobs/?search_keywords=Python'           => '/jobs/?search_keywords=Bangalore',
+        '/jobs/?search_keywords=Data+Science'     => '/jobs/?search_keywords=Hyderabad',
+        '/jobs/?search_keywords=AI+ML'            => '/?job_listing_region=india',
+        '/jobs/?search_keywords=React'            => '/?job_listing_category=fresher',
+        '/jobs/?search_keywords=DevOps'           => '/?job_listing_category=off-campus',
+        '/jobs/?search_keywords=Cloud'            => '/jobs/?search_keywords=Software+Engineer',
+        '/jobs/?search_keywords=Renewable+Energy' => '/jobs/?search_keywords=Data+Science',
+        '/jobs/?search_keywords=Cybersecurity'    => '/jobs/?search_keywords=Internship',
+    );
+}
 
 /**
  * Buffer the front page so we can rewrite the chip hrefs in the final
@@ -63,17 +84,11 @@ function tj360_homepage_chips_buffer_start() {
 add_action('template_redirect', 'tj360_homepage_chips_buffer_start');
 
 /**
- * str_replace every stale chip href with its category-archive target.
- * Replaces ALL occurrences on purpose: the theme renders the chips in
- * both the desktop and mobile layouts, so both copies get fixed.
+ * Rewrite every stale chip URL to its correct destination in one pass.
  */
 function tj360_homepage_chips_rewrite($html) {
     if (!is_string($html) || $html === '') {
         return $html;
     }
-    return str_replace(
-        array_keys(TJ360_CHIP_HREF_REWRITES),
-        array_values(TJ360_CHIP_HREF_REWRITES),
-        $html
-    );
+    return strtr($html, tj360_homepage_chip_rewrites());
 }
