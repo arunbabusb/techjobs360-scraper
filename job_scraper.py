@@ -986,6 +986,43 @@ def normalize_country(location: str) -> str:
     return ""
 
 
+# Canonical city names for the high-frequency hubs, with common aliases folded
+# in (bangalore -> Bengaluru). Stored as `_tj_job_city` so a "Jobs in Bengaluru"
+# link can match every Bengaluru listing exactly, instead of a fuzzy keyword
+# search. Longest tokens are tried first so "new delhi" beats "delhi".
+_CITY_CANON = {
+    "bengaluru": "Bengaluru", "bangalore": "Bengaluru",
+    "hyderabad": "Hyderabad", "mumbai": "Mumbai", "bombay": "Mumbai",
+    "pune": "Pune", "chennai": "Chennai", "madras": "Chennai",
+    "new delhi": "Delhi", "delhi": "Delhi",
+    "gurugram": "Gurugram", "gurgaon": "Gurugram",
+    "noida": "Noida", "kolkata": "Kolkata", "ahmedabad": "Ahmedabad", "kochi": "Kochi",
+    "new york": "New York", "san francisco": "San Francisco", "seattle": "Seattle",
+    "austin": "Austin", "boston": "Boston", "chicago": "Chicago",
+    "los angeles": "Los Angeles", "atlanta": "Atlanta",
+    "london": "London", "manchester": "Manchester",
+    "toronto": "Toronto", "vancouver": "Vancouver", "montreal": "Montreal",
+    "sydney": "Sydney", "melbourne": "Melbourne", "brisbane": "Brisbane",
+    "berlin": "Berlin", "munich": "Munich", "frankfurt": "Frankfurt",
+    "singapore": "Singapore", "dubai": "Dubai", "abu dhabi": "Abu Dhabi",
+    "dublin": "Dublin", "amsterdam": "Amsterdam", "paris": "Paris",
+    "madrid": "Madrid", "barcelona": "Barcelona", "warsaw": "Warsaw",
+    "manila": "Manila", "sao paulo": "Sao Paulo", "tokyo": "Tokyo", "auckland": "Auckland",
+}
+_CITY_TOKENS_BY_LEN = sorted(_CITY_CANON, key=len, reverse=True)
+
+
+def normalize_city(location: str) -> str:
+    """Return a canonical city name for a location string, or "" if none known."""
+    if not location:
+        return ""
+    loc = location.lower()
+    for token in _CITY_TOKENS_BY_LEN:
+        if token in loc:
+            return _CITY_CANON[token]
+    return ""
+
+
 def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials; cannot post.")
@@ -1046,6 +1083,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     workplace_type = work_type if work_type in ("remote", "hybrid", "onsite") else "onsite"
     is_remote = workplace_type == "remote"
     job_country = normalize_country(location)
+    job_city = normalize_city(location)
     remote_scope = (job_country or "global") if is_remote else ""
 
     # Cleaned locality: drop bare "remote/anywhere/global" markers so the Place
@@ -1233,6 +1271,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_remote_position": "1" if is_remote else "0",
             "_tj_workplace_type": workplace_type,
             "_tj_job_country": job_country,
+            "_tj_job_city": job_city,
             "_tj_remote_scope": remote_scope,
             # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
             # Registered for REST by the FSPoster-WJM bridge plugin; silently

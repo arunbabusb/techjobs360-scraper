@@ -1,0 +1,58 @@
+name: Backfill Location Meta
+
+# One-time (re-runnable, idempotent) backfill: derives normalized location meta
+# (_tj_workplace_type / _tj_job_country / _tj_job_city / _tj_remote_scope /
+# _remote_position) for existing job_listing posts from their _job_location, so
+# the TechJobs360 Job Filters plugin can pile up "Jobs in India" / "Remote" /
+# city pages across the whole archive — not just jobs scraped after the change.
+# New jobs already get this meta at scrape time, so this only clears the backlog.
+#
+# Requires the "TechJobs360 Job Filters" plugin to be active (it registers the
+# _tj_* meta keys for REST writes). Run with execute=false first and read the
+# dry-run log before running execute=true.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually write the meta (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run backfill
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass the dispatch input via env, never interpolated into the script
+          # body, so it can't be spliced into the shell (template injection).
+          EXECUTE: ${{ inputs.execute }}
+        run: |
+          ARGS=""
+          if [ "$EXECUTE" = "true" ]; then
+            ARGS="$ARGS --execute"
+          fi
+          python backfill_location_meta.py $ARGS
