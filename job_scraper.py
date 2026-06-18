@@ -137,6 +137,26 @@ def resolve_uk_postcode(location) -> str:
         return f"{city}, UK"
     return location
 
+
+# Canonical-city normalisation. Some sources still emit the old name
+# "Bangalore" while the site (and its homepage city chip, which deep-links to
+# ?search_keywords=Bengaluru) standardises on the current official spelling
+# "Bengaluru". Normalising here — before dedup, quality filter and posting —
+# keeps the displayed _job_location and the chip's search on the same spelling.
+_CITY_NORMALISATIONS = (
+    (re.compile(r'\bBangalore\b', re.IGNORECASE), "Bengaluru"),
+)
+
+def normalize_city_name(location):
+    """Rewrite legacy city spellings to the site's canonical form, e.g.
+    "Bangalore, Karnataka" -> "Bengaluru, Karnataka". Non-string/empty input is
+    returned unchanged."""
+    if not location or not isinstance(location, str):
+        return location
+    for pattern, canonical in _CITY_NORMALISATIONS:
+        location = pattern.sub(canonical, location)
+    return location
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("techjobs360")
 
@@ -1610,10 +1630,11 @@ def main():
                     if job.get(field):
                         job[field] = html.unescape(job[field])
 
-            # Resolve UK postcodes to readable city names before quality filter
+            # Resolve UK postcodes to readable city names, then normalise legacy
+            # city spellings (Bangalore -> Bengaluru) before quality filter
             for job in candidate_jobs:
                 if job.get("location"):
-                    job["location"] = resolve_uk_postcode(job["location"])
+                    job["location"] = normalize_city_name(resolve_uk_postcode(job["location"]))
 
             # Apply quality filter
             if QUALITY_FILTER_ENABLED:
