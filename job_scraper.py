@@ -21,6 +21,7 @@ import re
 import sys
 import json
 import time
+import html
 import logging
 import hashlib
 import random
@@ -931,6 +932,14 @@ def clean_description_html(raw: str) -> str:
     return str(soup)
 
 
+def _tag_source(jobs: List[Dict], source_label: str) -> List[Dict]:
+    """Stamp each job with the config source type (e.g. "jsearch", "adzuna:us")
+    it was fetched from, so posts can be traced back to their origin in WP."""
+    for job in jobs:
+        job["source"] = source_label
+    return jobs
+
+
 # -------------------------
 # Post to WordPress
 # -------------------------
@@ -1141,6 +1150,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_application": apply_url,
             "_job_expires": valid_through,
             "_filled": "0",
+            "_job_source": job.get("source") or "",
             # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
             # Registered for REST by the FSPoster-WJM bridge plugin; silently
             # ignored by WordPress if the bridge is not installed.
@@ -1504,38 +1514,38 @@ def main():
                 stype = src.get("type")
                 try:
                     if stype == "jsearch":
-                        candidate_jobs += query_jsearch(query, location=jsearch_location, per_page=src.get("limit", 20))
+                        candidate_jobs += _tag_source(query_jsearch(query, location=jsearch_location, per_page=src.get("limit", 20)), stype)
                     elif stype == "remotive":
-                        candidate_jobs += query_remotive(query, limit=src.get("limit", 60))
+                        candidate_jobs += _tag_source(query_remotive(query, limit=src.get("limit", 60)), stype)
                     elif stype == "remoteok":
-                        candidate_jobs += query_remoteok(query, limit=src.get("limit", 80))
+                        candidate_jobs += _tag_source(query_remoteok(query, limit=src.get("limit", 80)), stype)
                     elif stype == "weworkremotely":
-                        candidate_jobs += parse_weworkremotely(query, limit=src.get("limit", 40))
+                        candidate_jobs += _tag_source(parse_weworkremotely(query, limit=src.get("limit", 40)), stype)
                     elif stype == "arbeitnow":
-                        candidate_jobs += query_arbeitnow(query, limit=src.get("limit", 50))
+                        candidate_jobs += _tag_source(query_arbeitnow(query, limit=src.get("limit", 50)), stype)
                     elif stype == "jobicy":
-                        candidate_jobs += query_jobicy(query, limit=src.get("limit", 50))
+                        candidate_jobs += _tag_source(query_jobicy(query, limit=src.get("limit", 50)), stype)
                     elif stype == "himalayas":
-                        candidate_jobs += query_himalayas(query, limit=src.get("limit", 40))
+                        candidate_jobs += _tag_source(query_himalayas(query, limit=src.get("limit", 40)), stype)
                     elif stype == "themuse":
-                        candidate_jobs += query_themuse(query, limit=src.get("limit", 100))
+                        candidate_jobs += _tag_source(query_themuse(query, limit=src.get("limit", 100)), stype)
                     elif stype == "adzuna":
                         for country_code in src.get("countries", ["us"]):
-                            candidate_jobs += query_adzuna(
+                            candidate_jobs += _tag_source(query_adzuna(
                                 query,
                                 limit=src.get("limit", 30),
                                 country_code=country_code,
                                 max_days_old=14,
                                 sort_by="relevance"
-                            )
+                            ), f"adzuna:{country_code}")
                     elif stype == "reed":
-                        candidate_jobs += query_reed(query, limit=src.get("limit", 25))
+                        candidate_jobs += _tag_source(query_reed(query, limit=src.get("limit", 25)), stype)
                     elif stype == "indeed":
                         if src.get("enabled_html", False):
-                            candidate_jobs += parse_indeed(query, limit=src.get("limit", 30))
+                            candidate_jobs += _tag_source(parse_indeed(query, limit=src.get("limit", 30)), stype)
                     elif stype == "linkedin":
                         if src.get("enabled_html", False):
-                            candidate_jobs += parse_linkedin(query, limit=src.get("limit", 20))
+                            candidate_jobs += _tag_source(parse_linkedin(query, limit=src.get("limit", 20)), stype)
                     else:
                         logger.debug("Unknown source type in config: %s", stype)
                 except Exception as e:
@@ -1543,6 +1553,13 @@ def main():
 
                 # polite pause per source
                 time.sleep(0.5 + random.random())
+
+            # Decode HTML entities (e.g. "&amp;" -> "&") some source APIs leave
+            # encoded, before quality filtering, dedup, and posting see these fields.
+            for job in candidate_jobs:
+                for field in ("title", "company", "location"):
+                    if job.get(field):
+                        job[field] = html.unescape(job[field])
 
             # Resolve UK postcodes to readable city names before quality filter
             for job in candidate_jobs:
