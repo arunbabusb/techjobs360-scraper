@@ -88,12 +88,98 @@ function tj360_gone_for_deleted_jobs(): void {
     }
 }
 
+// ── Location schema helper (shared with rankmath-job-fix.php) ────────────────
+// Builds the jobLocation / jobLocationType / applicantLocationRequirements part
+// of JobPosting from the workplace + country the scraper stored. Falls back to
+// inferring them from the free-text location for jobs posted before that meta
+// existed. Never emits the invalid "Worldwide" country or marks an on-site job
+// TELECOMMUTE. Guarded so whichever plugin loads first owns the definition.
+
+if (!function_exists('tj360_detect_country_iso')) {
+    function tj360_detect_country_iso(string $location): string {
+        $loc = strtolower($location);
+        $map = [
+            'IN' => ['india','bengaluru','bangalore','hyderabad','mumbai','pune','chennai','new delhi','delhi','gurugram','gurgaon','noida','kolkata','ahmedabad','kochi'],
+            'US' => ['united states','u.s.a','usa','new york','san francisco','seattle','austin','boston','chicago','los angeles','atlanta'],
+            'GB' => ['united kingdom','england','scotland','wales','london','manchester'],
+            'CA' => ['canada','toronto','vancouver','montreal','ontario'],
+            'AU' => ['australia','sydney','melbourne','brisbane'],
+            'DE' => ['germany','berlin','munich','frankfurt'],
+            'SG' => ['singapore'],
+            'AE' => ['united arab emirates','dubai','abu dhabi'],
+            'IE' => ['ireland','dublin'],
+            'NL' => ['netherlands','amsterdam'],
+            'FR' => ['france','paris'],
+            'ES' => ['spain','madrid','barcelona'],
+            'PL' => ['poland','warsaw'],
+            'PH' => ['philippines','manila'],
+            'BR' => ['brazil','sao paulo'],
+            'JP' => ['japan','tokyo'],
+            'NZ' => ['new zealand','auckland'],
+        ];
+        foreach ($map as $iso => $tokens) {
+            foreach ($tokens as $t) {
+                if ($t !== '' && strpos($loc, $t) !== false) return $iso;
+            }
+        }
+        return '';
+    }
+}
+
+if (!function_exists('tj360_build_job_location_schema')) {
+    function tj360_build_job_location_schema(int $post_id): array {
+        $location = trim((string) get_post_meta($post_id, '_job_location', true));
+        $wt       = strtolower(trim((string) get_post_meta($post_id, '_tj_workplace_type', true)));
+        $country  = strtoupper(trim((string) get_post_meta($post_id, '_tj_job_country', true)));
+        $remote   = (string) get_post_meta($post_id, '_remote_position', true);
+
+        // Infer workplace type for jobs posted before the scraper stored it.
+        if ($wt === '') {
+            $ll = strtolower($location);
+            $remoteish = ($remote === '1')
+                || strpos($ll, 'remote') !== false
+                || strpos($ll, 'anywhere') !== false
+                || strpos($ll, 'work from home') !== false
+                || strpos($ll, 'work-from-home') !== false
+                || strpos($ll, 'wfh') !== false;
+            $wt = $remoteish ? 'remote' : 'onsite';
+        }
+        if ($country === '') {
+            $country = tj360_detect_country_iso($location);
+        }
+
+        // Drop bare "remote/anywhere/global" so the locality isn't meaningless.
+        $locality = $location;
+        if (preg_match('/^\s*(remote|anywhere|global|worldwide|remote\s*\/\s*global)\s*$/i', $location)) {
+            $locality = '';
+        }
+
+        $out     = [];
+        $address = ['@type' => 'PostalAddress'];
+        if ($locality !== '') $address['addressLocality'] = $locality;
+        if ($country !== '')  $address['addressCountry']  = $country;
+        if (count($address) > 1) {
+            $out['jobLocation'] = ['@type' => 'Place', 'address' => $address];
+        }
+        if ($wt === 'remote') {
+            $out['jobLocationType'] = 'TELECOMMUTE';
+            if ($country !== '') {
+                $out['applicantLocationRequirements'] = ['@type' => 'Country', 'name' => $country];
+            }
+        }
+        return $out;
+    }
+}
+
 // ── JobPosting Schema ────────────────────────────────────────────────────────
 
 add_action('wp_head', 'tj360_job_schema');
 function tj360_job_schema(): void {
     if (defined('RANK_MATH_VERSION')) return;
     if (!is_singular('job_listing')) return;
+    // Don't advertise expired listings in structured data (Google can issue a
+    // manual action for JobPosting markup on jobs that are no longer open).
+    if (tj360_should_noindex()) return;
 
     global $post;
 
@@ -172,19 +258,6 @@ function tj360_job_schema(): void {
             'sameAs' => get_site_url(),
             'logo'   => $company_logo,
         ],
-        'jobLocation' => [
-            '@type'   => 'Place',
-            'address' => [
-                '@type'           => 'PostalAddress',
-                'addressLocality' => $location,
-                'addressCountry'  => 'Worldwide',
-            ],
-        ],
-        'applicantLocationRequirements' => [
-            '@type' => 'Country',
-            'name'  => 'Worldwide',
-        ],
-        'jobLocationType' => 'TELECOMMUTE',
         'url'             => get_permalink($post),
         'directApply'     => true,
         'applicationContact' => [
@@ -192,6 +265,10 @@ function tj360_job_schema(): void {
             'url'   => $apply_url,
         ],
     ];
+
+    // Accurate location / remote semantics — replaces the old hardcoded
+    // TELECOMMUTE + "Worldwide" that mislabeled every on-site job.
+    $schema = array_merge($schema, tj360_build_job_location_schema($post->ID));
 
     // Salary — add only when we have data (avoids rich-result warnings)
     if ($salary_meta) {

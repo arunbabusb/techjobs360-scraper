@@ -943,6 +943,49 @@ def _tag_source(jobs: List[Dict], source_label: str) -> List[Dict]:
 # -------------------------
 # Post to WordPress
 # -------------------------
+# Best-effort country detection from a free-text location string. Returns an
+# ISO 3166-1 alpha-2 code (e.g. "IN", "US") or "" when unknown. Used so the
+# JobPosting structured data carries a real country instead of the invalid
+# "Worldwide" value Google rejects, and so a remote-from-a-country role can be
+# told apart from a truly location-agnostic one.
+_COUNTRY_TOKENS = [
+    # (iso, [tokens]) — distinctive country names + high-frequency cities only,
+    # to keep substring matching safe. Order: most specific first.
+    ("IN", ["india", "bengaluru", "bangalore", "hyderabad", "mumbai", "pune",
+            "chennai", "new delhi", "delhi", "gurugram", "gurgaon", "noida",
+            "kolkata", "ahmedabad", "kochi", "thiruvananthapuram"]),
+    ("US", ["united states", "u.s.a", "usa", "new york", "san francisco",
+            "seattle", "austin", "boston", "chicago", "los angeles", "atlanta"]),
+    ("GB", ["united kingdom", "england", "scotland", "wales", "london", "manchester"]),
+    ("CA", ["canada", "toronto", "vancouver", "montreal", "ontario"]),
+    ("AU", ["australia", "sydney", "melbourne", "brisbane"]),
+    ("DE", ["germany", "berlin", "munich", "frankfurt"]),
+    ("SG", ["singapore"]),
+    ("AE", ["united arab emirates", "dubai", "abu dhabi"]),
+    ("IE", ["ireland", "dublin"]),
+    ("NL", ["netherlands", "amsterdam"]),
+    ("FR", ["france", "paris"]),
+    ("ES", ["spain", "madrid", "barcelona"]),
+    ("PL", ["poland", "warsaw"]),
+    ("PH", ["philippines", "manila"]),
+    ("BR", ["brazil", "sao paulo"]),
+    ("JP", ["japan", "tokyo"]),
+    ("NZ", ["new zealand", "auckland"]),
+]
+
+
+def normalize_country(location: str) -> str:
+    """Return an ISO 3166-1 alpha-2 country code for a location string, or ""."""
+    if not location:
+        return ""
+    loc = location.lower()
+    for iso, tokens in _COUNTRY_TOKENS:
+        for tok in tokens:
+            if tok in loc:
+                return iso
+    return ""
+
+
 def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials; cannot post.")
@@ -996,6 +1039,26 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     date_posted = posted_dt.strftime("%Y-%m-%d")
     valid_through = (posted_dt + timedelta(days=expiry_days)).strftime("%Y-%m-%d")
 
+    # Workplace + geography for accurate structured data. Google's JobPosting
+    # policy requires remote and on-site jobs to be distinguished, and a real
+    # country code — never "Worldwide" — so on-site roles are not mislabeled
+    # TELECOMMUTE (which can trigger a structured-data manual action).
+    workplace_type = work_type if work_type in ("remote", "hybrid", "onsite") else "onsite"
+    is_remote = workplace_type == "remote"
+    job_country = normalize_country(location)
+    remote_scope = (job_country or "global") if is_remote else ""
+
+    # Cleaned locality: drop bare "remote/anywhere/global" markers so the Place
+    # isn't literally "Remote"; keep real city/region text.
+    locality = "" if re.fullmatch(
+        r"\s*(remote|anywhere|global|worldwide|remote\s*/\s*global)\s*",
+        (location or "").lower()) else location
+    address: Dict = {"@type": "PostalAddress"}
+    if locality:
+        address["addressLocality"] = locality
+    if job_country:
+        address["addressCountry"] = job_country
+
     # schema.org JobPosting JSON-LD (Google Jobs / rich results)
     schema: Dict = {
         "@context": "https://schema.org",
@@ -1003,20 +1066,22 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         "title": title,
         "description": plain_desc,
         "hiringOrganization": {"@type": "Organization", "name": company},
-        "jobLocation": {
-            "@type": "Place",
-            "address": {"@type": "PostalAddress", "addressLocality": location}
-        },
         "datePosted": date_posted,
         "validThrough": valid_through,
         "employmentType": "FULL_TIME",
         "directApply": True,
     }
+    if len(address) > 1:
+        schema["jobLocation"] = {"@type": "Place", "address": address}
     if apply_url:
         schema["url"] = apply_url
-    if work_type == "remote":
+    if is_remote:
         schema["jobLocationType"] = "TELECOMMUTE"
-        schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
+        # Assert an applicant-location restriction only when the country is
+        # known; "Worldwide" is not a valid Country, so omit it for jobs that
+        # really are open anywhere.
+        if job_country:
+            schema["applicantLocationRequirements"] = {"@type": "Country", "name": job_country}
 
     # Header card badges
     badges = ""
@@ -1162,6 +1227,13 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_job_expires": valid_through,
             "_filled": "0",
             "_job_source": job.get("source") or "",
+            # Workplace + geography, read by the SEO plugins for accurate
+            # JobPosting structured data. _remote_position is WP Job Manager's
+            # native remote flag, so the theme's own "Remote" badge is correct too.
+            "_remote_position": "1" if is_remote else "0",
+            "_tj_workplace_type": workplace_type,
+            "_tj_job_country": job_country,
+            "_tj_remote_scope": remote_scope,
             # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
             # Registered for REST by the FSPoster-WJM bridge plugin; silently
             # ignored by WordPress if the bridge is not installed.
@@ -1385,7 +1457,12 @@ def classify_job(title: str, description: str) -> Dict:
         if any(k in txt for k in kws):
             role = r
             break
-    remote = "remote" if "remote" in txt or "work from home" in txt else "onsite"
+    if "hybrid" in txt:
+        remote = "hybrid"
+    elif "remote" in txt or "work from home" in txt or "work-from-home" in txt or "telecommute" in txt:
+        remote = "remote"
+    else:
+        remote = "onsite"
     skills = []
     for r, kws in ROLE_KEYWORDS.items():
         for k in kws:
