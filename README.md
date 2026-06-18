@@ -66,11 +66,14 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    then with `execute = true` — to categorise the existing job backlog. New jobs
    are categorised automatically at scrape time.
 2. Deploy **`techjobs360-homepage-chips-fix.php`** (Code Snippets / mu-plugins),
-   then purge the page cache. It rewrites the homepage **"Fresher"** and
-   **"Off-Campus"** chips from their stale keyword searches (`search_keywords=React`
-   / `=DevOps`, which returned every job) to `/?job_listing_category=fresher` and
-   `/?job_listing_category=off-campus`. Point any matching nav-menu items at the
-   same archive URLs by hand — the snippet only rewrites the front page.
+   then purge the page cache. The homepage quick-filter chips were all wired to a
+   misaligned list of keyword searches (clicking "Bengaluru" ran a *Python* search,
+   "Fresher" ran *React*, etc.); the snippet rewrites every chip on the front page
+   to the right destination — city chips to location searches, **Fresher** /
+   **Off-Campus** to `/?job_listing_category=fresher` / `=off-campus`, **Remote
+   India** to `/?job_listing_region=india`, and the skill chips to their matching
+   keyword. Point any matching nav-menu items at the same URLs by hand — the
+   snippet only rewrites the front page.
 
 ## Compliance Notes
 This project strictly avoids scraping or publishing any personal, sensitive, or user-identifiable data. Only open employment/listing information is processed, with full attribution and deletion of expired content.
