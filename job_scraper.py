@@ -26,7 +26,7 @@ import logging
 import hashlib
 import random
 from pathlib import Path
-from typing import Dict, List, Optional, Set
+from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import quote, urljoin, urlparse
 import requests
 import yaml
@@ -1132,9 +1132,20 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # Detect employment type → WP Job Manager taxonomy term ID
     job_type_id = _job_type_id(job)
 
-    # Role classification (backend/mechanical/project_management/...) → WP job-categories term ID
+    # Classification → WP job-categories term IDs. A job is filed under its role
+    # (Backend, Data, …) AND, when it's an early-career listing, under the
+    # experience-level categories the homepage advertises (Fresher / Off-Campus).
+    # Those used to be assigned for nobody, so the sections sat empty.
+    category_ids: List[int] = []
     role_label = ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
-    job_category_id = _get_or_create_job_category_id(role_label) if role_label else None
+    if role_label:
+        rid = _get_or_create_job_category_id(role_label)
+        if rid:
+            category_ids.append(rid)
+    for term_name, term_slug in seniority_category_terms(title, description_raw, seniority):
+        sid = _get_or_create_job_category_id(term_name, term_slug)
+        if sid and sid not in category_ids:
+            category_ids.append(sid)
 
     # WP Job Manager payload
     job_manager_payload = {
@@ -1174,8 +1185,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         job_manager_payload["featured_media"] = job.get("_featured_media_id")
         posts_payload["featured_media"] = job.get("_featured_media_id")
 
-    if job_category_id:
-        job_manager_payload["job-categories"] = [job_category_id]
+    if category_ids:
+        job_manager_payload["job-categories"] = category_ids
 
     sess = wp_session()
 
@@ -1279,24 +1290,62 @@ ROLE_CATEGORY_LABELS = {
     "project_management": "Project Management",
 }
 
+# Experience-level "job-categories" terms. Unlike role (one per job) a listing
+# can match several of these — an off-campus drive is also entry-level — so
+# seniority_category_terms() returns a LIST of (name, slug) pairs. The slugs are
+# fixed and human-friendly so the homepage's "Fresher Jobs" / "Off-Campus" tags
+# can deep-link straight to the archive (e.g. /?job_listing_category=fresher).
+# These sections used to sit empty because only ROLE_CATEGORY_LABELS was ever
+# assigned; the scraper detected seniority but never filed it as a category.
+FRESHER_KEYWORDS = (
+    "fresher", "freshers", "fresh graduate", "fresh graduates", "recent graduate",
+    "entry level", "entry-level", "graduate trainee", "graduate engineer trainee",
+    "trainee", "no experience required", "no experience needed",
+    "0-1 year", "0-2 year", "0 to 1 year", "0 to 2 year",
+)
+OFF_CAMPUS_KEYWORDS = (
+    "off campus", "off-campus", "offcampus", "campus drive", "campus hiring",
+    "campus recruitment", "campus placement", "campus placements", "pool campus",
+)
+
+def seniority_category_terms(title: str, description: str, seniority: str = "") -> List[Tuple[str, str]]:
+    """Return (name, slug) job-category terms for a listing's experience level.
+
+    A job can land in more than one (off-campus drives are also entry-level).
+    Returns [] for mid/senior/unspecified roles so an experienced listing is
+    never force-filed under a fresher category.
+    """
+    txt = f"{title or ''} {description or ''}".lower()
+    terms: List[Tuple[str, str]] = []
+    is_off_campus = any(k in txt for k in OFF_CAMPUS_KEYWORDS)
+    is_fresher = is_off_campus or seniority == "junior" or any(k in txt for k in FRESHER_KEYWORDS)
+    if is_off_campus:
+        terms.append(("Off-Campus Drive", "off-campus"))
+    if is_fresher:
+        terms.append(("Fresher & Entry-Level", "fresher"))
+    return terms
+
 # Cache of label -> WP term ID for the "job-categories" taxonomy, populated
 # at runtime since term IDs aren't known ahead of time (unlike _JOB_TYPE_IDS,
 # which were read once from the live site's /wp-json/wp/v2/job-types).
 _JOB_CATEGORY_CACHE: Dict[str, Optional[int]] = {}
 _JOB_CATEGORY_ENDPOINT_MISSING = False
 
-def _get_or_create_job_category_id(label: str) -> Optional[int]:
+def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Optional[int]:
     """Look up (or create) a WP Job Manager job-categories term by name, caching the result.
 
-    Returns None — without raising — if the "Job Categories" addon isn't active on the
-    site (the /wp-json/wp/v2/job-categories endpoint 404s) so posting never breaks on this.
+    Pass an explicit ``slug`` to control the archive URL (e.g. "fresher" so the
+    homepage can link to /?job_listing_category=fresher); otherwise it is derived
+    from the label. Returns None — without raising — if the "Job Categories" addon
+    isn't active on the site (the /wp-json/wp/v2/job-categories endpoint 404s) so
+    posting never breaks on this.
     """
     global _JOB_CATEGORY_ENDPOINT_MISSING
     if _JOB_CATEGORY_ENDPOINT_MISSING or label in _JOB_CATEGORY_CACHE:
         return _JOB_CATEGORY_CACHE.get(label)
 
     endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
-    slug = slugify(label)
+    slug = slug or slugify(label)
     sess = wp_session()
     try:
         resp = sess.get(endpoint, params={"slug": slug}, timeout=15)
