@@ -49,5 +49,26 @@ Job data is powered by [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/
 - Set WP/App credentials and RapidAPI key in environment.
 - Run `job_scraper.py` (Python 3) with scheduler/cron.
 
+## Job Categories
+Every posted job is filed under WP Job Manager `job-categories` terms:
+
+- **Role** — Backend Development, Data & AI, DevOps & SRE, Mobile Development, … (one per job, from `ROLE_CATEGORY_LABELS`).
+- **Experience level** — assigned when a listing is early-career, so the
+  homepage's "Fresher Jobs" / "Off-Campus" sections actually fill up:
+  - `Fresher & Entry-Level` → slug **`fresher`** → archive `/?job_listing_category=fresher`
+  - `Off-Campus Drive` → slug **`off-campus`** → archive `/?job_listing_category=off-campus`
+
+  A job can carry more than one of these (an off-campus drive is also
+  entry-level). Detection lives in `seniority_category_terms()` in `job_scraper.py`.
+
+**One-time setup after deploying this change:**
+1. Run the **Backfill Job Categories** workflow (Actions tab) — dry-run first,
+   then with `execute = true` — to categorise the existing job backlog. New jobs
+   are categorised automatically at scrape time.
+2. In WordPress, point the homepage **"Fresher Jobs"** and **"Off-Campus"** tags
+   (and any matching menu items) at `/?job_listing_category=fresher` and
+   `/?job_listing_category=off-campus`. Previously they ran a keyword search that
+   returned every job, so freshers were never actually filtered.
+
 ## Compliance Notes
 This project strictly avoids scraping or publishing any personal, sensitive, or user-identifiable data. Only open employment/listing information is processed, with full attribution and deletion of expired content.

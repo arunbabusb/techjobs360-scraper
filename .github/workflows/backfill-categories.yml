@@ -1,0 +1,64 @@
+name: Backfill Job Categories
+
+# One-time (re-runnable, idempotent) backfill: assigns WP Job Manager
+# "job-categories" to existing job_listing posts using the same classification
+# the scraper now applies — in particular the experience-level categories
+# (Fresher & Entry-Level, Off-Campus Drive) that were never assigned before, so
+# the homepage's "Fresher Jobs" / "Off-Campus" sections fill up immediately.
+# Existing categories are kept; only missing terms are added. New jobs already
+# get these categories at scrape time, so this only needs to clear the backlog.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually assign categories (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+      only_seniority:
+        description: 'Only add Fresher/Off-Campus terms; leave role categories untouched'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run backfill
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass dispatch inputs via env, never interpolated into the script
+          # body, so an input can't be spliced into the shell (template injection).
+          EXECUTE: ${{ inputs.execute }}
+          ONLY_SENIORITY: ${{ inputs.only_seniority }}
+        run: |
+          ARGS=""
+          if [ "$EXECUTE" = "true" ]; then
+            ARGS="$ARGS --execute"
+          fi
+          if [ "$ONLY_SENIORITY" = "true" ]; then
+            ARGS="$ARGS --only-seniority"
+          fi
+          python backfill_job_categories.py $ARGS
