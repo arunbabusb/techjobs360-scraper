@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy. Rewrites ONLY the two homepage shortcodes' output (cache-friendly, no full-page output buffer).
- * Version: 3.1.0
+ * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy. Rewrites ONLY the two homepage shortcodes' output (cache-friendly, no full-page output buffer), then re-applies the same rewrite at the very end of the_content so no later plugin can revert it.
+ * Version: 3.2.0
  * Author: TechJobs360
  */
 
@@ -45,6 +45,20 @@ if (!defined('ABSPATH')) exit;
 // no whole-page output buffer. That means it runs WITH LiteSpeed /
 // QUIC.cloud page cache (the corrected HTML is cached on first render,
 // zero overhead after) and never touches any other URL on the site.
+//
+// WHY THERE'S A SECOND PASS ON the_content
+// One of the other dozen active techjobs360-*/tj360-* plugins on this
+// site (SEO/growth/automation helpers — exact one not identified, and
+// it doesn't matter which) mutates 3 of the 12 category card labels
+// (the ai-ml, cybersecurity and renewable-energy slots) AFTER our
+// do_shortcode_tag filter runs, silently reverting just those names
+// back to "Remote India" / "Internships" / "Data Science" while
+// leaving the (already-fixed) href alone. Both hooks run the identical
+// idempotent rewrite at PHP_INT_MAX priority — last filter wins — so
+// whichever one fires last on a given request makes no difference, and
+// re-running the rewrite on already-correct text is a harmless no-op.
+// the_content is a normal WP content filter (not an output buffer), so
+// this does not reintroduce the whole-page-buffer/cache problem above.
 //
 // HOW TO DEPLOY
 //   wp-admin -> Plugins -> Add New -> Upload Plugin -> pick the zip
@@ -107,6 +121,20 @@ function tj360_homepage_category_card_rewrites() {
 }
 
 /**
+ * Shared rewrite pass, applied wherever the chip/card markup might show
+ * up. Idempotent: running it again on already-corrected HTML is a no-op,
+ * since the stale strtr() keys won't be found a second time.
+ */
+function tj360_homepage_apply_fixes($html) {
+    if (!is_string($html) || $html === '') {
+        return $html;
+    }
+    $rewrites = tj360_homepage_chip_rewrites() + tj360_homepage_category_card_rewrites();
+    $html = strtr($html, $rewrites);
+    return tj360_category_card_live_counts($html);
+}
+
+/**
  * Rewrite ONLY the two homepage shortcodes that render the chips and
  * the category cards. Surgical (small fragments, not the whole page)
  * and cache-friendly: the corrected HTML is what LiteSpeed caches, so
@@ -114,14 +142,27 @@ function tj360_homepage_category_card_rewrites() {
  */
 function tj360_homepage_rewrite_shortcode($output, $tag, $attr) {
     static $targets = array('tj360_search_hero', 'tj360_categories');
-    if (!in_array($tag, $targets, true) || !is_string($output) || $output === '') {
+    if (!in_array($tag, $targets, true)) {
         return $output;
     }
-    $rewrites = tj360_homepage_chip_rewrites() + tj360_homepage_category_card_rewrites();
-    $output = strtr($output, $rewrites);
-    return tj360_category_card_live_counts($output);
+    return tj360_homepage_apply_fixes($output);
 }
-add_filter('do_shortcode_tag', 'tj360_homepage_rewrite_shortcode', 20, 3);
+add_filter('do_shortcode_tag', 'tj360_homepage_rewrite_shortcode', PHP_INT_MAX, 3);
+
+/**
+ * Belt-and-suspenders re-run at the very end of the_content, scoped to
+ * the front page's main loop only. See "WHY THERE'S A SECOND PASS"
+ * above for why this exists — it guarantees our fix is the last thing
+ * to touch the chip/card markup no matter what else on this site is
+ * also rewriting category labels.
+ */
+function tj360_homepage_rewrite_content($content) {
+    if (!is_front_page() || !in_the_loop() || !is_main_query()) {
+        return $content;
+    }
+    return tj360_homepage_apply_fixes($content);
+}
+add_filter('the_content', 'tj360_homepage_rewrite_content', PHP_INT_MAX);
 
 /**
  * Replace each category card's "Explore" / stale job count with the
