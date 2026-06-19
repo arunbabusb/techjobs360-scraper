@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy. Rewrites ONLY the two homepage shortcodes' output (cache-friendly, no full-page output buffer), then re-applies the same rewrite at the very end of the_content so no later plugin can revert it.
- * Version: 3.2.0
+ * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy. Rewrites ONLY the two homepage shortcodes' output (cache-friendly, no full-page output buffer), then re-applies the same rewrite at the very end of the_content so no later plugin can revert it. Also adds a dark-mode contrast fix so blog/archive post cards stay readable instead of showing light text on a white card.
+ * Version: 3.3.0
  * Author: TechJobs360
  */
 
@@ -191,3 +191,36 @@ function tj360_category_card_live_counts($html) {
         $html
     );
 }
+
+// ============================================================
+// DARK-MODE READABILITY FOR BLOG / ARCHIVE POST CARDS
+// In dark mode the site flips the global text colour to near-white
+// (body color #e2e8f0), but Astra's blog/archive post cards
+// (.ast-article-post) keep their default WHITE background — so the
+// excerpt/body text renders light-on-white and is almost invisible
+// (the unreadable "Uncategorized" cards seen on category/blog/search
+// pages). Give those cards a dark surface and readable text so they
+// match the rest of dark mode. Everything is scoped to
+// [data-theme="dark"], so this is a complete no-op in light mode and
+// touches nothing else. CSS only — printed once in <head>, no buffer.
+// ============================================================
+function tj360_darkmode_card_css() {
+    echo '<style id="tj360-darkmode-card-fix">'
+        . '[data-theme="dark"] .ast-article-post,'
+        . '[data-theme="dark"] .ast-article-post .ast-article-inner{'
+        . 'background:#1e293b !important;border-color:#334155 !important;}'
+        . '[data-theme="dark"] .ast-article-post .entry-content,'
+        . '[data-theme="dark"] .ast-article-post .ast-excerpt-container,'
+        . '[data-theme="dark"] .ast-article-post .ast-excerpt-container p,'
+        . '[data-theme="dark"] .ast-article-post .entry-content p{'
+        . 'color:#e2e8f0 !important;}'
+        . '[data-theme="dark"] .ast-article-post .entry-meta,'
+        . '[data-theme="dark"] .ast-article-post .entry-meta a,'
+        . '[data-theme="dark"] .ast-article-post .posted-on,'
+        . '[data-theme="dark"] .ast-article-post .posted-on a,'
+        . '[data-theme="dark"] .ast-article-post .cat-links,'
+        . '[data-theme="dark"] .ast-article-post .cat-links a{'
+        . 'color:#94a3b8 !important;}'
+        . '</style>';
+}
+add_action('wp_head', 'tj360_darkmode_card_css', 99);
