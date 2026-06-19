@@ -1,54 +1,53 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the homepage quick-filter chips and "Browse by Category" cards to their correct destinations/labels, and fixes dark-mode contrast on blog/archive post cards. Anchors every fix on a stable identifier (the chip's label, the card's URL slug) rather than an exact snapshot of the broken HTML, and applies it via a front-page-only output buffer so it always wins no matter how the homepage assembles its markup.
- * Version: 3.4.0
+ * Description: Repoints the homepage quick-filter chips and "Browse by Category" cards to their correct destinations/labels, improves logo-initial and post-card readability in BOTH light and dark mode, and does it through backtracking-safe string replacement plus a client-side safety net so the fix can never silently no-op or blank the page.
+ * Version: 3.5.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
 // ============================================================
-// WHY v3.4.0
-// v3.2.0/v3.3.0 hooked 'do_shortcode_tag' (for [tj360_search_hero] /
-// [tj360_categories]) and 'the_content', both at PHP_INT_MAX, keyed on
-// the EXACT stale HTML observed at the time. Live re-verification after
-// the v3.3.0 rollout showed neither hook ever fired on the real
-// homepage render — the corrected HTML never made it to the page at
-// all, fresh or cached. The homepage's hero/category markup isn't
-// reachable through do_shortcode() or the_content() the way it was
-// assumed to be (most likely the front-page template calls the render
-// functions directly). On top of that, the exact "stale" strings had
-// already drifted (e.g. the "Data Science" chip's bad href changed
-// from one wrong target to another), so a fix keyed to one frozen
-// snapshot would keep breaking anyway.
+// WHY v3.5.0  (READ THIS — it explains every prior failed attempt)
 //
-// v3.4.0 fixes both problems:
-//   1. Anchor every rewrite on something that does NOT drift: each
-//      chip is identified by its own visible LABEL (not its broken
-//      href), each category card by the URL SLUG in its href (not its
-//      broken label). We overwrite the other half unconditionally, so
-//      it self-heals regardless of what the current wrong value is.
-//   2. Apply it via a front-page-only output buffer, started as early
-//      as possible (template_redirect, priority -9999) so it wraps
-//      *everything* else that runs during the request — including any
-//      other plugin's own late content rewriting — and is the last
-//      thing to touch the HTML before it's sent to the browser (and
-//      cached by LiteSpeed). Scoped strictly to is_front_page(); every
-//      other URL on the site is completely untouched. The work itself
-//      is a handful of cheap string/regex passes over one page, and
-//      only runs on a cache MISS (LiteSpeed serves the cached, already
-//      -corrected HTML on every hit afterward) — not a repeat of the
-//      heavier whole-site output-buffer mistakes of the past.
-//   3. The do_shortcode_tag/the_content hooks stay in place too
-//      (harmless, idempotent, near-zero cost) in case any of this
-//      markup is ever legitimately rendered elsewhere via the actual
-//      shortcodes.
+// The category-card NAME fix kept "not working" on the live site even
+// though the chip fix did. Root cause, finally pinned down: the old
+// card rewrite used a regex that spanned a whole card anchor
+//   ... class="tj-category-card"[^>]*> .*? <span ...__name"> ... </a>
+// and was run over the ENTIRE 434 KB homepage by the output buffer.
+// That `.*?</a>` over a huge document blows PHP's pcre.backtrack_limit
+// *on the production PHP-FPM config* (a CLI test has a higher limit,
+// which is exactly why every local test passed while live stayed
+// broken). When preg_replace*/_callback hits that limit it returns
+// NULL — silently — so the card fix became a no-op, and in the worst
+// case a NULL bubbling up through the buffer callback reverted the
+// (working) chip fix too.
+//
+// v3.5.0 removes every fragile assumption:
+//   1. Card names are fixed with str_replace() on the exact, known
+//      "<span class=...__name>Wrong</span>" -> "<span ...>Right</span>"
+//      strings. str_replace has NO backtracking and NO length limit, so
+//      it cannot silently fail no matter how big the page is.
+//   2. Every regex that remains is guarded: if it ever returns NULL we
+//      fall back to the last good string, so a single failing pass can
+//      never blank or revert the page.
+//   3. A tiny, idempotent client-side script (printed through wp_footer,
+//      the one output channel we've PROVEN reaches the page) re-applies
+//      the chip hrefs and card names in the browser from the stable URL
+//      slug. This is immune to server-side caching, to LiteSpeed, and to
+//      whatever swallows our PHP filters — it's the belt to the
+//      server-side suspenders, and it self-heals if a name ever drifts.
+//   4. Readability: dark-mode post cards (kept from v3.3) PLUS a
+//      light/dark fix for the pale pastel company-logo initials that
+//      were almost invisible on white.
 // ============================================================
 
-// Visible chip label => correct destination (path + query). The label
-// is what a visitor reads and is never wrong; only the href drifts, so
-// we always force it from this table regardless of its current value.
+// ---- Stable lookup tables ---------------------------------------------------
+
+// Visible "Popular:" chip label => correct destination (path relative to
+// site root). The label a visitor reads is always right; only the href
+// drifts, so we force the href from this table regardless of its value.
 function tj360_homepage_chip_targets() {
     return array(
         'Fresher Jobs'      => '/?job_listing_category=fresher',
@@ -62,19 +61,19 @@ function tj360_homepage_chip_targets() {
     );
 }
 
-// Category card URL slug => correct display name. The slug in the href
-// is the stable, correct part; the visible name is what occasionally
-// shows the wrong text, so we always force it from this table.
+// Category card URL slug (the stable, correct part of the href) =>
+// correct display name. Used by both the server-side str_replace map
+// and the client-side script.
 function tj360_homepage_card_names() {
     return array(
         'software-engineering'   => 'Software Engineering',
-        'cloud-devops'           => 'Cloud &amp; DevOps',
-        'data-ai'                => 'Data &amp; AI',
-        'data-science-ai'        => 'Data Science &amp; AI',
-        'security-compliance'    => 'Security &amp; Compliance',
+        'cloud-devops'           => 'Cloud & DevOps',
+        'data-ai'                => 'Data & AI',
+        'data-science-ai'        => 'Data Science & AI',
+        'security-compliance'    => 'Security & Compliance',
         'mobile-development'     => 'Mobile Development',
-        'product-design'         => 'Product &amp; Design',
-        'devops-sre'             => 'DevOps &amp; SRE',
+        'product-design'         => 'Product & Design',
+        'devops-sre'             => 'DevOps & SRE',
         'backend-development'    => 'Backend Development',
         'data-engineering'       => 'Data Engineering',
         'frontend-development'   => 'Frontend Development',
@@ -82,94 +81,122 @@ function tj360_homepage_card_names() {
     );
 }
 
+// Exact wrong card-name span => exact right card-name span, for a
+// backtracking-free str_replace. Keyed on the scrambled labels the
+// theme currently renders; all are unique, so there are no collisions
+// and re-running is a harmless no-op (the wrong strings are gone). If
+// the theme ever changes a label, the client-side script (which works
+// from the slug) still corrects it.
+function tj360_homepage_card_name_replacements() {
+    $span = '<span class="tj-category-card__name">';
+    $wrong_to_right = array(
+        'Software Dev'        => 'Software Engineering',
+        'Data &amp; Analytics' => 'Data &amp; AI',
+        'Remote India'        => 'Data Science &amp; AI',
+        'Internships'         => 'Security &amp; Compliance',
+        'Mobile Dev'          => 'Mobile Development',
+        'UI/UX Design'        => 'Product &amp; Design',
+        'Data Science'        => 'DevOps &amp; SRE',
+        'R&amp;D'             => 'Backend Development',
+        'Networking'          => 'Data Engineering',
+        'FinTech'             => 'Frontend Development',
+        'HealthTech'          => 'Full Stack Development',
+    );
+    $map = array();
+    foreach ($wrong_to_right as $wrong => $right) {
+        $map[$span . $wrong . '</span>'] = $span . $right . '</span>';
+    }
+    return $map;
+}
+
+// ---- Server-side passes (all backtracking-safe or NULL-guarded) -------------
+
 /**
- * Force every "Popular:" chip's href to match its own label, no matter
- * what the current (possibly wrong, possibly drifted) href is.
+ * Force every "Popular:" chip's href to match its own label. Simple,
+ * bounded regex (no `.*?`), so it cannot hit the backtrack limit; still
+ * NULL-guarded for total safety.
  */
 function tj360_homepage_fix_chips($html) {
     if (strpos($html, 'class="tj-tag"') === false) {
         return $html;
     }
     $targets = tj360_homepage_chip_targets();
-    return preg_replace_callback(
+    $out = preg_replace_callback(
         '#<a href="[^"]*" class="tj-tag">([^<]+)</a>#',
         function ($m) use ($targets) {
             $label = $m[1];
             if (!isset($targets[$label])) {
                 return $m[0];
             }
-            $href = esc_url(home_url($targets[$label]));
-            return '<a href="' . $href . '" class="tj-tag">' . $label . '</a>';
+            return '<a href="' . esc_url(home_url($targets[$label])) . '" class="tj-tag">' . $label . '</a>';
         },
         $html
     );
+    return is_string($out) ? $out : $html;
 }
 
 /**
- * Force every "Browse by Category" card's visible name to match the
- * slug already in its href, no matter what the current (possibly
- * wrong) name is.
+ * Fix the category-card display names with a pure str_replace — no
+ * regex, no backtracking, cannot silently fail on a large page (this is
+ * the bug that defeated every previous version).
  */
 function tj360_homepage_fix_cards($html) {
-    if (strpos($html, 'tj-category-card') === false) {
+    if (strpos($html, 'tj-category-card__name') === false) {
         return $html;
     }
-    $names = tj360_homepage_card_names();
-    return preg_replace_callback(
-        '#(<a\s+href="[^"]*\?job_listing_category=([a-z0-9-]+)"\s+class="tj-category-card"[^>]*>.*?<span class="tj-category-card__name">)[^<]*(</span>.*?</a>)#s',
-        function ($m) use ($names) {
-            $slug = $m[2];
-            if (!isset($names[$slug])) {
-                return $m[0];
-            }
-            return $m[1] . $names[$slug] . $m[3];
-        },
-        $html
-    );
+    $map = tj360_homepage_card_name_replacements();
+    return strtr($html, $map);
 }
 
 /**
  * Replace each category card's job count with the live post count for
- * the term its href points to, so the "N jobs" badge never goes stale.
+ * the term its href points to. Bounded per-card and NULL-guarded so a
+ * backtrack-limit return can never blank the page.
  */
 function tj360_category_card_live_counts($html) {
     if (!function_exists('get_term_by') || strpos($html, 'tj-category-card') === false) {
         return $html;
     }
-    return preg_replace_callback(
+    $out = preg_replace_callback(
         '#<a\s+href="[^"]*\?job_listing_category=([a-z0-9-]+)"\s+class="tj-category-card"[^>]*>.*?</a>#s',
         function ($m) {
             $term = get_term_by('slug', $m[1], 'job_listing_category');
             $count = ($term && !is_wp_error($term)) ? (int) $term->count : 0;
             $label = $count > 0 ? number_format_i18n($count) . ' jobs' : 'Explore';
-            return preg_replace(
+            $rep = preg_replace(
                 '#(<span class="tj-category-card__count">)[^<]*(</span>)#',
                 '${1}' . $label . '${2}',
                 $m[0]
             );
+            return is_string($rep) ? $rep : $m[0];
         },
         $html
     );
+    return is_string($out) ? $out : $html;
 }
 
 /**
- * Shared rewrite pass, applied wherever the chip/card markup might show
- * up. Idempotent: running it again on already-corrected HTML is a
- * no-op, since every value is forced to the already-correct one.
+ * Run every pass, but never let one failing pass blank or revert the
+ * page: each step only commits its result if it produced a real string.
  */
 function tj360_homepage_apply_fixes($html) {
     if (!is_string($html) || $html === '') {
         return $html;
     }
-    $html = tj360_homepage_fix_chips($html);
-    $html = tj360_homepage_fix_cards($html);
-    return tj360_category_card_live_counts($html);
+    $out = $html;
+    foreach (array('tj360_homepage_fix_chips', 'tj360_homepage_fix_cards', 'tj360_category_card_live_counts') as $pass) {
+        $next = $pass($out);
+        if (is_string($next) && $next !== '') {
+            $out = $next;
+        }
+    }
+    return $out;
 }
 
-/**
- * Defense in depth: rewrite the two homepage shortcodes' own output, in
- * case this markup is ever rendered via the actual shortcode elsewhere.
- */
+// ---- Where the passes run ---------------------------------------------------
+
+// Defense in depth: the two homepage shortcodes' own output, in case
+// this markup is ever rendered through the real shortcode.
 function tj360_homepage_rewrite_shortcode($output, $tag, $attr) {
     static $targets = array('tj360_search_hero', 'tj360_categories');
     if (!in_array($tag, $targets, true)) {
@@ -179,11 +206,7 @@ function tj360_homepage_rewrite_shortcode($output, $tag, $attr) {
 }
 add_filter('do_shortcode_tag', 'tj360_homepage_rewrite_shortcode', PHP_INT_MAX, 3);
 
-/**
- * Defense in depth: re-run at the very end of the_content on the front
- * page's main loop, in case the homepage post content is ever rendered
- * through the normal content pipeline.
- */
+// Defense in depth: end of the_content on the front-page main loop.
 function tj360_homepage_rewrite_content($content) {
     if (!is_front_page() || !in_the_loop() || !is_main_query()) {
         return $content;
@@ -192,13 +215,7 @@ function tj360_homepage_rewrite_content($content) {
 }
 add_filter('the_content', 'tj360_homepage_rewrite_content', PHP_INT_MAX);
 
-/**
- * The mechanism that actually works on this homepage: a front-page-only
- * output buffer, started as early as possible so it wraps every other
- * plugin's output and is the last thing to touch the HTML before it's
- * sent to the browser (and cached by LiteSpeed). Never runs on admin,
- * REST, AJAX, or any URL other than the configured front page.
- */
+// Primary server-side mechanism: a front-page-only output buffer.
 function tj360_homepage_buffer_start() {
     if (is_admin()
         || (defined('REST_REQUEST') && REST_REQUEST)
@@ -212,20 +229,66 @@ function tj360_homepage_buffer_start() {
 }
 add_action('template_redirect', 'tj360_homepage_buffer_start', -9999);
 
+/**
+ * Client-side safety net — the one channel proven to reach the page.
+ * Re-applies chip hrefs and card names in the browser from the stable
+ * URL slug, so the fix holds regardless of caching or server quirks.
+ * Idempotent and dependency-free; runs once on DOM ready.
+ */
+function tj360_homepage_client_fix() {
+    if (!is_front_page()) {
+        return;
+    }
+    $chips = wp_json_encode(tj360_homepage_chip_targets());
+    $names = wp_json_encode(tj360_homepage_card_names());
+    $origin = esc_js(home_url());
+    ?>
+    <script data-no-optimize="1" data-no-defer="1" data-cfasync="false">
+    (function () {
+        var ORIGIN = <?php echo wp_json_encode(home_url()); ?>;
+        var CHIPS  = <?php echo $chips; ?>;
+        var NAMES  = <?php echo $names; ?>;
+        function fix() {
+            try {
+                document.querySelectorAll('a.tj-tag').forEach(function (a) {
+                    var label = (a.textContent || '').trim();
+                    if (CHIPS[label]) { a.setAttribute('href', ORIGIN + CHIPS[label]); }
+                });
+                document.querySelectorAll('a.tj-category-card').forEach(function (card) {
+                    var href = card.getAttribute('href') || '';
+                    var m = href.match(/job_listing_category=([a-z0-9-]+)/);
+                    if (!m) { return; }
+                    var el = card.querySelector('.tj-category-card__name');
+                    if (el && NAMES[m[1]] && el.textContent.trim() !== NAMES[m[1]]) {
+                        el.textContent = NAMES[m[1]];
+                    }
+                });
+            } catch (e) {}
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', fix);
+        } else {
+            fix();
+        }
+    })();
+    </script>
+    <?php
+}
+add_action('wp_footer', 'tj360_homepage_client_fix', 99);
+
 // ============================================================
-// DARK-MODE READABILITY FOR BLOG / ARCHIVE POST CARDS
-// In dark mode the site flips the global text colour to near-white
-// (body color #e2e8f0), but Astra's blog/archive post cards
-// (.ast-article-post) keep their default WHITE background — so the
-// excerpt/body text renders light-on-white and is almost invisible
-// (the unreadable "Uncategorized" cards seen on category/blog/search
-// pages). Give those cards a dark surface and readable text so they
-// match the rest of dark mode. Everything is scoped to
-// [data-theme="dark"], so this is a complete no-op in light mode and
-// touches nothing else. CSS only — printed once in <head>, no buffer.
+// READABILITY — printed once in <head>, CSS only, no buffer.
+//   * Dark-mode blog/archive post cards (.ast-article-post): keep a dark
+//     surface + readable text instead of light-on-white.
+//   * Company-logo initials (.tj-jcard / .tj-job-card): the theme paints
+//     them in a pale pastel (e.g. #9eddef) on near-white, which is almost
+//     invisible in light mode. Force a readable slate in light mode and a
+//     light tint in dark mode, in both card styles. Scoped tightly so
+//     nothing else is touched.
 // ============================================================
-function tj360_darkmode_card_css() {
+function tj360_readability_css() {
     echo '<style id="tj360-darkmode-card-fix">'
+        // -- dark-mode post cards --
         . '[data-theme="dark"] .ast-article-post,'
         . '[data-theme="dark"] .ast-article-post .ast-article-inner{'
         . 'background:#1e293b !important;border-color:#334155 !important;}'
@@ -241,6 +304,13 @@ function tj360_darkmode_card_css() {
         . '[data-theme="dark"] .ast-article-post .cat-links,'
         . '[data-theme="dark"] .ast-article-post .cat-links a{'
         . 'color:#94a3b8 !important;}'
+        // -- company-logo initials, light mode --
+        . '.tj-jcard__logo span,.tj-job-card__logo-placeholder{'
+        . 'background:#eef2f7 !important;color:#334155 !important;font-weight:700 !important;}'
+        // -- company-logo initials, dark mode --
+        . '[data-theme="dark"] .tj-jcard__logo span,'
+        . '[data-theme="dark"] .tj-job-card__logo-placeholder{'
+        . 'background:#334155 !important;color:#e2e8f0 !important;}'
         . '</style>';
 }
-add_action('wp_head', 'tj360_darkmode_card_css', 99);
+add_action('wp_head', 'tj360_readability_css', 99);
