@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations, server-side. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy at all.
- * Version: 3.0.0
+ * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) AND the "Browse by Category" cards to their correct destinations. Chips were wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); category cards used a query param WP Job Manager doesn't recognize (?job_category=) and pointed at slugs that don't exist in the real taxonomy. Rewrites ONLY the two homepage shortcodes' output (cache-friendly, no full-page output buffer).
+ * Version: 3.1.0
  * Author: TechJobs360
  */
 
@@ -25,59 +25,40 @@ if (!defined('ABSPATH')) exit;
 //   Data Science      /jobs/?search_keywords=Renewable+Energy  -> Data Science
 //   Internships       /jobs/?search_keywords=Cybersecurity     -> Internship
 //
-// The scraper files jobs under the fresher / off-campus categories
-// (archives at /?job_listing_category=...) and the india region
-// taxonomy (/?job_listing_region=india) is already live, so those
-// deep-links work. City + skill chips keep the confirmed-working
-// ?search_keywords= mechanism, pointed at a term that matches the
-// label. Cities use "Bengaluru" / "Hyderabad"; the scraper normalises
-// the legacy "Bangalore" spelling to "Bengaluru" (normalize_city_name
-// in job_scraper.py) and backfill_location_bengaluru.py fixes the
-// existing backlog, so the keyword search actually matches.
+// The "Browse by Category" cards further down have a worse bug: their
+// links use ?job_category=, a query param WP Job Manager has never
+// recognized (the real one is ?job_listing_category=), so every card
+// silently returned the unfiltered "every job" page. On top of that,
+// most cards point at slugs (software-dev, data-analytics, design,
+// research, networking, fintech, healthtech, renewable-energy) that
+// were never created as real "job-categories" terms, so they could
+// never have shown a job. tj360_homepage_category_card_rewrites()
+// repoints all 12 cards at real, populated terms (keeping each card's
+// icon/color slot) and relabels the few whose name no longer matches;
+// tj360_category_card_live_counts() fills each card's "N jobs" badge
+// from the term's live post count so it never goes stale.
 //
-// The rewrite is front-page only and server-side (so Google indexes
-// the corrected links). Shipping it as a snippet — rather than
-// hand-editing the theme — means a theme update can't revert it.
-//
-// The "Browse by Category" cards further down the homepage have a
-// worse bug: their links use ?job_category=, a query param WP Job
-// Manager has never recognized (the real one is ?job_listing_category=),
-// so EVERY card silently returns the unfiltered "every job" page. On
-// top of that, most cards point at slugs (software-dev, data-analytics,
-// design, research, networking, fintech, healthtech, renewable-energy)
-// that were never created as real "job-categories" terms — the scraper
-// only ever files jobs under the terms in ROLE_CATEGORY_LABELS / the
-// fresher+off-campus pair (job_scraper.py), so those slugs could never
-// have shown a job no matter how the link was fixed. tj360_homepage_
-// category_card_rewrites() repoints all 12 cards at real, populated
-// terms (keeping each card's existing icon/color slot) and relabels the
-// few whose card name no longer matches; tj360_category_card_live_counts()
-// then fills in each card's "N jobs" badge from the term's live post
-// count so it never goes stale as the scraper adds jobs.
+// HOW THIS RUNS (and why it is safe for the cache)
+// The chips live inside the [tj360_search_hero] shortcode and the
+// cards inside [tj360_categories]. We hook 'do_shortcode_tag' and
+// rewrite ONLY those two shortcodes' rendered HTML — small fragments,
+// no whole-page output buffer. That means it runs WITH LiteSpeed /
+// QUIC.cloud page cache (the corrected HTML is cached on first render,
+// zero overhead after) and never touches any other URL on the site.
 //
 // HOW TO DEPLOY
-//   Run `python3 apply_homepage_chips_fix.py` (or the "Apply Homepage
-//   Chips & Category Card Fix" GitHub Action) to install this file as
-//   an active WordPress plugin via the REST API — no manual Code
-//   Snippets / wp-admin paste needed. It uses the same WP_URL /
-//   WP_USERNAME / WP_APP_PASSWORD credentials as the scraper.
-//   (Manual alternative: paste into Code Snippets, "Run everywhere",
-//   Activate — or drop this file in wp-content/mu-plugins/.)
-// Either way, PURGE the page cache (LiteSpeed / QUIC.cloud) afterward
-// so the cached homepage is regenerated with the corrected hrefs.
+//   wp-admin -> Plugins -> Add New -> Upload Plugin -> pick the zip
+//   -> Install Now -> Activate. Then LiteSpeed Cache -> Toolbox ->
+//   Purge All so the homepage is regenerated with the corrected HTML.
+//   (Also installable via apply_homepage_chips_fix.py / the matching
+//   GitHub Action, but wp-admin upload is the reliable path.)
 // ============================================================
 
 // Stale chip URL (path + query)  =>  correct destination. Keyed on the
 // path+query so it matches whether the theme renders the href relative
-// ("/jobs/?search_keywords=Python") or absolute
-// ("https://www.techjobs360.com/jobs/?search_keywords=Python"), and so
-// chips that need a different base path (category / region archives,
-// which live at the site root) can drop "/jobs/" cleanly.
-//
-// Applied with strtr(): one simultaneous pass that never re-scans text
-// it just replaced, so there are no ordering collisions even though
-// one chip's corrected target (...=Data+Science) equals another chip's
-// stale target.
+// or absolute, and so chips that need a different base path (category /
+// region archives, which live at the site root) can drop "/jobs/".
+// Applied with strtr(): one simultaneous pass, no ordering collisions.
 function tj360_homepage_chip_rewrites() {
     return array(
         '/jobs/?search_keywords=Python'           => '/jobs/?search_keywords=Bengaluru',
@@ -93,20 +74,15 @@ function tj360_homepage_chip_rewrites() {
 
 // Each "Browse by Category" card => [stale href path+query, correct
 // href path+query, stale <span class="tj-category-card__name">...</span>
-// HTML (or null if the label is already correct), correct label HTML].
-// Keyed by the card's position so every card keeps its existing
-// icon/color slot; only the href and (where needed) the visible name
-// change. Target slugs are real "job-categories" terms with live jobs
-// (counts as of this fix: software-engineering 554, data-ai 365,
-// backend-development 245, full-stack-development 32, cloud-devops 29,
-// frontend-development 28, devops-sre 24, data-engineering 22,
-// product-design 18, mobile-development 16, data-science-ai 15,
-// security-compliance 11) — chosen as the closest real match to each
-// card's original (fictional or scrambled) slug.
+// (or null if the label is already correct), correct label HTML].
+// Every card keeps its existing icon/color slot; only the href and
+// (where needed) the visible name change. Target slugs are real
+// "job-categories" terms with live jobs, chosen as the closest match
+// to each card's original (fictional or scrambled) slug.
 function tj360_homepage_category_card_rewrites() {
     $cards = array(
-        array('job_category=software-dev',      'job_listing_category=software-engineering',  'Software Dev',        'Software Engineering'),
-        array('job_category=cloud-devops',       'job_listing_category=cloud-devops',           null,                  null),
+        array('job_category=software-dev',      'job_listing_category=software-engineering',  'Software Dev',         'Software Engineering'),
+        array('job_category=cloud-devops',       'job_listing_category=cloud-devops',           null,                   null),
         array('job_category=data-analytics',     'job_listing_category=data-ai',                'Data &amp; Analytics', 'Data &amp; AI'),
         array('job_category=ai-ml',               'job_listing_category=data-science-ai',        'Remote India',         'Data Science &amp; AI'),
         array('job_category=cybersecurity',       'job_listing_category=security-compliance',    'Internships',          'Security &amp; Compliance'),
@@ -131,50 +107,45 @@ function tj360_homepage_category_card_rewrites() {
 }
 
 /**
- * Buffer the front page so we can rewrite the chip/card hrefs in the
- * final HTML. Scoped to is_front_page() so no other request pays the
- * cost, and skipped for feeds/AJAX which never render these elements.
+ * Rewrite ONLY the two homepage shortcodes that render the chips and
+ * the category cards. Surgical (small fragments, not the whole page)
+ * and cache-friendly: the corrected HTML is what LiteSpeed caches, so
+ * there is no per-request output buffer and no other URL is affected.
  */
-function tj360_homepage_chips_buffer_start() {
-    if (is_admin() || is_feed() || wp_doing_ajax() || !is_front_page()) {
-        return;
-    }
-    ob_start('tj360_homepage_chips_rewrite');
-}
-add_action('template_redirect', 'tj360_homepage_chips_buffer_start');
-
-/**
- * Rewrite every stale chip/category-card URL (and the card labels that
- * no longer match their corrected target) in one pass, then fill in
- * each category card's "N jobs" badge from the term's live post count.
- */
-function tj360_homepage_chips_rewrite($html) {
-    if (!is_string($html) || $html === '') {
-        return $html;
+function tj360_homepage_rewrite_shortcode($output, $tag, $attr) {
+    static $targets = array('tj360_search_hero', 'tj360_categories');
+    if (!in_array($tag, $targets, true) || !is_string($output) || $output === '') {
+        return $output;
     }
     $rewrites = tj360_homepage_chip_rewrites() + tj360_homepage_category_card_rewrites();
-    $html = strtr($html, $rewrites);
-    return tj360_category_card_live_counts($html);
+    $output = strtr($output, $rewrites);
+    return tj360_category_card_live_counts($output);
 }
+add_filter('do_shortcode_tag', 'tj360_homepage_rewrite_shortcode', 20, 3);
 
 /**
  * Replace each category card's "Explore" / stale job count with the
- * live post count for the term its (already-corrected) href now points
- * to, so the badge never drifts out of sync as the scraper adds jobs.
- * Only touches .tj-category-card anchors — the "Jobs by Role" nav menu
- * also links via ?job_listing_category= but has no count badge to fill.
+ * live post count for the term its (already-corrected) href points to.
+ * Each card anchor is matched as a self-contained unit bounded by its
+ * own </a> (always present a few hundred chars in), so the match can
+ * never run away across the document — and it only runs on the small
+ * [tj360_categories] fragment, never the full page.
  */
 function tj360_category_card_live_counts($html) {
     if (!function_exists('get_term_by') || strpos($html, 'tj-category-card') === false) {
         return $html;
     }
     return preg_replace_callback(
-        '/(<a\s+href="[^"]*\?job_listing_category=([a-z0-9-]+)"\s+class="tj-category-card"[^>]*>.*?<span class="tj-category-card__count">)[^<]*(<\/span>)/s',
+        '#<a\s+href="[^"]*\?job_listing_category=([a-z0-9-]+)"\s+class="tj-category-card"[^>]*>.*?</a>#s',
         function ($m) {
-            $term = get_term_by('slug', $m[2], 'job_listing_category');
+            $term = get_term_by('slug', $m[1], 'job_listing_category');
             $count = ($term && !is_wp_error($term)) ? (int) $term->count : 0;
             $label = $count > 0 ? number_format_i18n($count) . ' jobs' : 'Explore';
-            return $m[1] . $label . $m[3];
+            return preg_replace(
+                '#(<span class="tj-category-card__count">)[^<]*(</span>)#',
+                '${1}' . $label . '${2}',
+                $m[0]
+            );
         },
         $html
     );
