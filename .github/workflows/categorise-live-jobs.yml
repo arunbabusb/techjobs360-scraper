@@ -1,0 +1,338 @@
+name: Categorise Live WordPress Jobs
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/categorise-live-jobs.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-wordpress-categorisation
+  cancel-in-progress: false
+
+jobs:
+  categorise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Categorise uncategorised and legacy-category jobs
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          PYTHONUNBUFFERED: "1"
+          CATEGORY_WRITE_LIMIT: "90"
+          OFFTARGET_DELETE_LIMIT: "80"
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          import time
+          import unicodedata
+          from datetime import datetime
+
+          import requests
+          from bs4 import BeautifulSoup
+
+          WP = (os.environ.get("WP_URL") or "").rstrip("/")
+          USER = os.environ.get("WP_USERNAME") or ""
+          PASS = os.environ.get("WP_APP_PASSWORD") or ""
+          CATEGORY_WRITE_LIMIT = int(os.environ.get("CATEGORY_WRITE_LIMIT") or "90")
+          OFFTARGET_DELETE_LIMIT = int(os.environ.get("OFFTARGET_DELETE_LIMIT") or "80")
+          if not (WP and USER and PASS):
+              print("Missing WP_URL / WP_USERNAME / WP_APP_PASSWORD secrets", flush=True)
+              sys.exit(2)
+
+          session = requests.Session()
+          session.auth = (USER, PASS)
+          session.headers.update({"User-Agent": "techjobs360-live-categorisation/1.0"})
+
+          PER_PAGE = 100
+          REQUEST_SLEEP = 0.08
+
+          ROLE_RULES = [
+              ("genai", "GenAI & LLM", ["genai", "generative ai", "agentic ai", "ai engineer", "llm", "large language model", "rag", "prompt engineer", "forward deployed engineer"]),
+              ("data-engineering", "Data Engineering", ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse", "analytics engineer"]),
+              ("data-ai", "Data & AI", ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer"]),
+              ("security-compliance", "Security & Compliance", ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"]),
+              ("cloud-devops", "Cloud & DevOps", ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"]),
+              ("full-stack-development", "Full Stack Development", ["full stack", "full-stack", "fullstack"]),
+              ("backend-development", "Backend Development", ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"]),
+              ("frontend-development", "Frontend Development", ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "web designer", "shopify developer"]),
+              ("mobile-development", "Mobile Development", ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"]),
+              ("qa-testing", "QA & Testing", ["qa engineer", "qa manager", "quality assurance", "software test engineer", "test engineer", "sdet", "automation tester", "development test"]),
+              ("mechanical-engineering", "Mechanical Engineering", ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"]),
+              ("electrical-engineering", "Electrical Engineering", ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"]),
+              ("civil-engineering", "Civil Engineering", ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"]),
+              ("manufacturing-engineering", "Manufacturing Engineering", ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"]),
+              ("hardware-engineering", "Hardware Engineering", ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"]),
+              ("product-design", "Product & Design", ["product designer", "ux designer", "ui designer", "interaction designer", "visual designer"]),
+              ("project-management", "Project Management", ["engineering manager", "technical program manager", "technical product manager", "scrum master", "pmp"]),
+              ("software-engineering", "Software Engineering", ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"]),
+          ]
+
+          TARGET_ROLE_SLUGS = {slug for slug, _, _ in ROLE_RULES}
+          SENIORITY_SLUGS = {"fresher", "off-campus"}
+          LEGACY_ROLE_SLUGS = {
+              "all-others", "ai-ml", "clean-energy", "clean-energy-core", "cloud", "cybersecurity",
+              "data-science", "data-science-ai", "data-science-analytics", "design-ux", "devops",
+              "devops-cloud", "devops-sre", "full-stack", "hard-tech-engineering", "it-software",
+              "mobile", "other-tech", "product-management", "qa-engineer", "software-development",
+              "civil-structural", "aerospace-engineering",
+          }
+          REPLACEABLE_ROLE_SLUGS = TARGET_ROLE_SLUGS | LEGACY_ROLE_SLUGS
+
+          FRESHER_KEYWORDS = ("fresher", "freshers", "fresh graduate", "recent graduate", "entry level", "entry-level", "graduate trainee", "graduate engineer trainee", "trainee", "0-1 year", "0-2 year")
+          OFF_CAMPUS_KEYWORDS = ("off campus", "off-campus", "offcampus", "campus drive", "campus hiring", "campus recruitment", "campus placement", "pool campus")
+          TECHNICAL_OVERRIDES = (
+              "sales engineer", "presales engineer", "pre-sales engineer", "solutions engineer",
+              "solution engineer", "solution architect", "solutions architect", "support engineer",
+              "technical account manager", "developer advocate", "product engineer", "engineering manager",
+              "sap consultant", "ai engineer", "gtm engineer",
+          )
+          OFF_TARGET_PATTERNS = [
+              r"\bexecutive protection\b",
+              r"\bdata disclosure strategy counsel\b",
+              r"\b(legal counsel|senior counsel|associate counsel|general counsel|commercial counsel|attorney|lawyer|paralegal)\b",
+              r"\b(account executive|inside sales agent|digital sales representative|sales development representative|business development representative|customer success manager|customer success associate)\b",
+              r"\b(recruiter|recruitment coordinator|talent acquisition|hr support|hr business partner|people operations)\b",
+              r"\b(accountant|payroll|tax manager|finance manager|financial analyst|vice president finance|strategic finance manager)\b",
+              r"\b(product marketing|marketing manager|growth manager|content writer|copywriter|brand manager)\b",
+              r"\b(business operations coordinator|partnerships manager)\b",
+          ]
+
+          def request(method, url, **kwargs):
+              kwargs.setdefault("timeout", 35)
+              delay = 1
+              for attempt in range(1, 4):
+                  try:
+                      return session.request(method, url, **kwargs)
+                  except requests.RequestException as exc:
+                      print(f"HTTP {method} failed {attempt}/3: {exc}", flush=True)
+                      if attempt == 3:
+                          raise
+                      time.sleep(delay)
+                      delay *= 2
+
+          def visible_text(html):
+              if not html:
+                  return ""
+              soup = BeautifulSoup(html, "html.parser")
+              for tag in soup(["script", "style"]):
+                  tag.decompose()
+              return soup.get_text(" ", strip=True)
+
+          def fold(value):
+              value = visible_text(value) if "<" in (value or "") else (value or "")
+              value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+              return re.sub(r"\s+", " ", value).strip().lower()
+
+          def field_text(post, field):
+              value = post.get(field) or {}
+              if isinstance(value, dict):
+                  return value.get("raw") or visible_text(value.get("rendered") or "")
+              return str(value or "")
+
+          def parse_date(post):
+              raw = post.get("date_gmt") or post.get("date") or ""
+              try:
+                  return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+              except Exception:
+                  return datetime.min
+
+          def fetch_terms():
+              terms = []
+              page = 1
+              while True:
+                  r = request("GET", f"{WP}/wp-json/wp/v2/job-categories", params={"per_page": 100, "page": page, "hide_empty": "false", "_fields": "id,name,slug,count"})
+                  if r.status_code == 400:
+                      break
+                  if r.status_code != 200:
+                      print(f"TERM FETCH FAILED page={page} status={r.status_code} body={r.text[:180]}", flush=True)
+                      sys.exit(3)
+                  batch = r.json()
+                  if not batch:
+                      break
+                  terms.extend(batch)
+                  if len(batch) < 100:
+                      break
+                  page += 1
+              return terms
+
+          def fetch_posts():
+              posts = []
+              page = 1
+              while True:
+                  r = request("GET", f"{WP}/wp-json/wp/v2/job-listings", params={
+                      "per_page": PER_PAGE,
+                      "page": page,
+                      "context": "edit",
+                      "status": "publish",
+                      "orderby": "date",
+                      "order": "desc",
+                      "_fields": "id,title,content,meta,job-categories,date,date_gmt,link,status",
+                  })
+                  if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
+                      break
+                  if r.status_code != 200:
+                      print(f"JOB FETCH FAILED page={page} status={r.status_code} body={r.text[:240]}", flush=True)
+                      sys.exit(3)
+                  batch = r.json()
+                  if not batch:
+                      break
+                  posts.extend(batch)
+                  print(f"FETCH page={page} total={len(posts)}", flush=True)
+                  if len(batch) < PER_PAGE:
+                      break
+                  page += 1
+              return posts
+
+          terms = fetch_terms()
+          slug_to_id = {t["slug"]: t["id"] for t in terms}
+          id_to_slug = {t["id"]: t["slug"] for t in terms}
+
+          def get_or_create_category(slug, name):
+              if slug in slug_to_id:
+                  return slug_to_id[slug]
+              r = request("POST", f"{WP}/wp-json/wp/v2/job-categories", json={"name": name, "slug": slug})
+              if r.status_code not in (200, 201):
+                  print(f"CATEGORY CREATE FAILED slug={slug} status={r.status_code} body={r.text[:180]}", flush=True)
+                  return None
+              data = r.json()
+              slug_to_id[slug] = data["id"]
+              id_to_slug[data["id"]] = slug
+              print(f"CATEGORY CREATED slug={slug} id={data['id']}", flush=True)
+              return data["id"]
+
+          def classify(post):
+              title = fold(field_text(post, "title"))
+              text = fold(field_text(post, "content"))[:3000]
+              best = None
+              best_score = 0
+              for slug, name, keywords in ROLE_RULES:
+                  score = 0
+                  for kw in keywords:
+                      kw = fold(kw)
+                      if kw in title:
+                          score += 6 if " " in kw else 3
+                      if kw in text:
+                          score += 1
+                  if score > best_score:
+                      best = (slug, name, score)
+                      best_score = score
+              if not best or best_score < 3:
+                  return None
+              return best
+
+          def seniority_terms(post):
+              hay = fold(f"{field_text(post, 'title')} {field_text(post, 'content')[:1000]}")
+              terms = []
+              is_off = any(k in hay for k in OFF_CAMPUS_KEYWORDS)
+              is_fresh = is_off or any(k in hay for k in FRESHER_KEYWORDS)
+              if is_off:
+                  terms.append(("off-campus", "Off-Campus Drive"))
+              if is_fresh:
+                  terms.append(("fresher", "Fresher & Entry-Level"))
+              return terms
+
+          def is_off_target(post):
+              hay = fold(f"{field_text(post, 'title')} {field_text(post, 'content')[:800]}")
+              if any(term in hay for term in TECHNICAL_OVERRIDES):
+                  return False
+              return any(re.search(pattern, hay) for pattern in OFF_TARGET_PATTERNS)
+
+          def delete_post(post):
+              title = visible_text(field_text(post, "title"))[:100]
+              r = request("DELETE", f"{WP}/?rest_route=/wp/v2/job-listings/{post['id']}", params={"force": "true"})
+              if r.status_code in (200, 204, 404, 410):
+                  print(f"DELETE OK id={post['id']} title={title}", flush=True)
+                  return True
+              print(f"DELETE FAILED id={post['id']} status={r.status_code} body={r.text[:180]}", flush=True)
+              return False
+
+          replaceable_ids = {slug_to_id[slug] for slug in REPLACEABLE_ROLE_SLUGS if slug in slug_to_id}
+          posts = fetch_posts()
+          posts.sort(key=parse_date, reverse=True)
+
+          category_updated = category_failed = category_skipped = category_limited = 0
+          deleted = delete_failed = delete_limited = 0
+          candidates_seen = no_role = 0
+
+          for post in posts:
+              existing = [x for x in (post.get("job-categories") or []) if isinstance(x, int)]
+              existing_slugs = [id_to_slug.get(x, f"id:{x}") for x in existing]
+              needs_attention = (not existing) or any(slug in REPLACEABLE_ROLE_SLUGS for slug in existing_slugs)
+              if not needs_attention:
+                  category_skipped += 1
+                  continue
+
+              candidates_seen += 1
+              if is_off_target(post):
+                  if deleted >= OFFTARGET_DELETE_LIMIT:
+                      delete_limited += 1
+                      continue
+                  if delete_post(post):
+                      deleted += 1
+                  else:
+                      delete_failed += 1
+                  time.sleep(REQUEST_SLEEP)
+                  continue
+
+              role = classify(post)
+              if not role:
+                  no_role += 1
+                  continue
+
+              role_slug, role_name, score = role
+              role_id = get_or_create_category(role_slug, role_name)
+              if not role_id:
+                  category_failed += 1
+                  continue
+
+              non_role_existing = [x for x in existing if x not in replaceable_ids]
+              wanted = [role_id]
+              for slug, name in seniority_terms(post):
+                  tid = get_or_create_category(slug, name)
+                  if tid and tid not in wanted:
+                      wanted.append(tid)
+              merged = non_role_existing + [x for x in wanted if x not in non_role_existing]
+
+              if set(merged) == set(existing):
+                  category_skipped += 1
+                  continue
+              if category_updated >= CATEGORY_WRITE_LIMIT:
+                  category_limited += 1
+                  continue
+
+              title = visible_text(field_text(post, "title"))[:100]
+              r = request("POST", f"{WP}/?rest_route=/wp/v2/job-listings/{post['id']}", json={"job-categories": merged})
+              if r.status_code in (200, 201):
+                  category_updated += 1
+                  print(f"CATEGORY OK id={post['id']} role={role_slug} score={score} categories={merged} title={title}", flush=True)
+              else:
+                  category_failed += 1
+                  print(f"CATEGORY FAILED id={post['id']} status={r.status_code} body={r.text[:180]} title={title}", flush=True)
+              time.sleep(REQUEST_SLEEP)
+
+          print("SUMMARY", flush=True)
+          print(f"posts_seen={len(posts)} candidates_seen={candidates_seen} category_updated={category_updated} category_failed={category_failed} category_skipped={category_skipped} category_limited={category_limited} no_role={no_role} deleted={deleted} delete_failed={delete_failed} delete_limited={delete_limited}", flush=True)
+          if category_failed or delete_failed:
+              sys.exit(1)
+          PY
