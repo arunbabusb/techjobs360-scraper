@@ -1235,27 +1235,112 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 # -------------------------
 # Simple AI classification
 # -------------------------
+# Seniority is matched on word boundaries (see classify_job) so "sr" no longer
+# fires inside "disaster" and "lead" no longer fires inside "leading". Detection
+# checks senior, then junior, then mid, trusting the title before the body.
 SENIORITY_KEYWORDS = {
-    "senior": ["senior", "lead", "principal", "sr.", "staff"],
-    "mid": ["mid", "experienced"],
-    "junior": ["junior", "jr.", "entry", "associate", "graduate", "fresher", "freshers",
-               "off campus", "off-campus", "campus hiring", "campus drive",
-               "trainee", "no experience required", "0-1 years", "0-2 years"]
+    "senior": ["senior", "sr", "lead", "principal", "staff", "architect",
+               "head of", "vp", "director"],
+    "junior": ["junior", "jr", "entry", "entry level", "entry-level", "graduate",
+               "trainee", "intern", "internship", "associate", "fresher", "freshers",
+               "off campus", "off-campus", "campus hiring", "campus drive", "apprentice",
+               "no experience required", "0-1 years", "0-2 years"],
+    "mid": ["mid", "mid-level", "intermediate", "experienced"],
 }
+# Role taxonomy. Keywords are matched on WORD BOUNDARIES with specificity
+# scoring (see classify_job), not naive substring `in` — so "java" no longer
+# matches inside "javascript" (which used to file every JS job under Backend),
+# "ml" no longer matches inside "html", and multi-word keywords like
+# "machine learning engineer" outweigh single tokens. Families that previously
+# fell through to "other" (security, systems/networking, game, design, AI, …)
+# now have a home. Cloud → DevOps, AI/ML → Data, and aerospace/automotive/
+# robotics → Mechanical are folded in via keywords so no new sparse category is
+# created. run_scraper_enriched.py may append more keywords at startup.
 ROLE_KEYWORDS = {
-    "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
-    "frontend": ["frontend", "react", "angular", "vue", "javascript", "css", "html"],
-    "fullstack": ["full stack", "full-stack", "fullstack"],
-    "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
-    "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
-    "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"],
-    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad", "hvac", "thermal engineering"],
-    "electrical": ["electrical engineer", "electrical engineering", "circuit design", "pcb design", "power systems"],
-    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer"],
-    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer", "process engineer", "six sigma", "lean manufacturing"],
-    "hardware": ["hardware engineer", "embedded systems", "firmware", "fpga", "asic"],
-    "project_management": ["project manager", "program manager", "product manager", "scrum master", "pmp"],
+    "fullstack": ["full stack", "full-stack", "fullstack", "full stack developer",
+                  "full stack engineer", "mern", "mean stack", "mern stack"],
+    "frontend": ["frontend", "front-end", "front end", "frontend developer",
+                 "frontend engineer", "react", "reactjs", "react.js", "vue", "vuejs",
+                 "vue.js", "angular", "svelte", "next.js", "nextjs", "ui developer",
+                 "ui engineer", "web developer", "javascript", "typescript", "css", "html"],
+    "backend": ["backend", "back-end", "back end", "backend developer",
+                "backend engineer", "api developer", "server-side", "node", "node.js",
+                "nodejs", "django", "flask", "fastapi", "spring boot", "ruby on rails",
+                "rails", ".net developer", "golang", "go developer", "java developer",
+                "python developer", "php developer", "ruby developer", "scala developer"],
+    "mobile": ["mobile", "mobile developer", "mobile engineer", "ios", "ios developer",
+               "android", "android developer", "react native", "flutter", "swift", "kotlin"],
+    "data": ["data", "data scientist", "data engineer", "data analyst", "data science",
+             "machine learning", "machine learning engineer", "ml engineer", "deep learning",
+             "artificial intelligence", "ai engineer", "ai/ml", "nlp", "computer vision",
+             "mlops", "analytics engineer", "big data", "etl", "data warehouse", "llm",
+             "generative ai", "genai"],
+    "devops": ["devops", "site reliability", "sre", "platform engineer",
+               "infrastructure", "infrastructure engineer", "cloud engineer",
+               "cloud architect", "kubernetes", "terraform", "aws engineer",
+               "azure engineer", "gcp", "ci/cd", "release engineer", "build engineer"],
+    "security": ["security engineer", "cybersecurity", "cyber security", "infosec",
+                 "information security", "application security", "appsec", "security analyst",
+                 "penetration tester", "pentester", "soc analyst", "security architect",
+                 "vulnerability", "iam engineer"],
+    "qa": ["qa", "quality assurance", "qa engineer", "qa analyst", "test engineer", "sdet",
+           "tester", "automation tester", "test automation", "manual tester", "selenium",
+           "cypress"],
+    "systems": ["systems engineer", "network engineer", "system administrator", "sysadmin",
+                "it support", "help desk", "helpdesk", "network administrator",
+                "linux administrator", "windows administrator", "noc engineer"],
+    "gamedev": ["game developer", "game engineer", "game programmer", "unity developer",
+                "unreal", "gameplay engineer", "game designer"],
+    "design": ["ui/ux", "ux/ui", "ux designer", "ui designer", "product designer",
+               "interaction designer", "visual designer", "ux researcher", "graphic designer"],
+    "engineering_management": ["engineering manager", "engineering lead", "head of engineering",
+                               "vp of engineering", "director of engineering",
+                               "technical lead manager"],
+    "project_management": ["project manager", "program manager", "product manager",
+                           "scrum master", "product owner", "pmp", "technical program manager",
+                           "delivery manager", "agile coach"],
+    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad",
+                   "hvac", "thermal engineering", "cad engineer", "design engineer",
+                   "robotics engineer", "mechatronics", "automotive engineer", "aerospace engineer"],
+    "electrical": ["electrical engineer", "electrical engineering", "electronics engineer",
+                   "circuit design", "pcb design", "power systems", "power engineer",
+                   "control systems engineer", "instrumentation engineer"],
+    "civil": ["civil engineer", "civil engineering", "structural engineer",
+              "construction engineer", "geotechnical engineer", "site engineer"],
+    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer",
+                      "process engineer", "six sigma", "lean manufacturing", "quality engineer",
+                      "supply chain engineer"],
+    "hardware": ["hardware engineer", "embedded systems", "embedded software", "embedded engineer",
+                 "firmware", "fpga", "asic", "vlsi", "rtl design"],
+    "chemical": ["chemical engineer", "chemical engineering", "process chemist",
+                 "petroleum engineer", "polymer engineer"],
+    "biomedical": ["biomedical engineer", "biomedical engineering", "bioengineer",
+                   "clinical engineer", "medical device engineer"],
+}
+
+# Tie-break order when two roles score equally: the more specific / compound
+# role wins (Full Stack beats Backend+Frontend; a security or data signal beats
+# a stray "python"). Earlier = higher priority. Backend/Frontend sit last among
+# software roles so a single generic token never overrides a specific match.
+ROLE_PRIORITY = [
+    "fullstack", "engineering_management", "security", "data", "devops",
+    "gamedev", "design", "mobile", "qa", "systems",
+    "hardware", "frontend", "backend",
+    "electrical", "mechanical", "civil", "chemical", "biomedical",
+    "manufacturing", "project_management",
+]
+_ROLE_RANK = {r: i for i, r in enumerate(ROLE_PRIORITY)}
+
+# Generic catch-all for software roles that match no specific sub-role. Checked
+# ONLY after specific scoring fails, so "Backend Software Engineer" still maps to
+# Backend while a bare "Software Engineer" / "Software Developer" — by far the
+# most common title on the board — gets the neutral "Software Engineering"
+# category instead of falling through to no category at all. Kept deliberately
+# narrow (requires the "software" qualifier or an unambiguous synonym) so sales
+# titles like "Business Development Manager" are not swept in.
+_FALLBACK_ROLE_KEYWORDS = {
+    "software": ["software engineer", "software developer", "software development",
+                 "software architect", "software programmer", "programmer", "sde", "swe"],
 }
 
 # WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
@@ -1295,18 +1380,26 @@ def _job_type_id(job: Dict) -> int:
 # classify_job() can produce. "other" is intentionally excluded: we don't
 # force-assign a category when the keyword scan found no clear match.
 ROLE_CATEGORY_LABELS = {
+    "software": "Software Engineering",
     "backend": "Backend Development",
     "frontend": "Frontend Development",
     "fullstack": "Full Stack Development",
     "data": "Data & AI",
     "devops": "DevOps & SRE",
+    "security": "Cybersecurity",
     "mobile": "Mobile Development",
     "qa": "QA & Testing",
+    "systems": "Systems & Networking",
+    "gamedev": "Game Development",
+    "design": "UI/UX Design",
+    "engineering_management": "Engineering Management",
     "mechanical": "Mechanical Engineering",
     "electrical": "Electrical Engineering",
     "civil": "Civil Engineering",
     "manufacturing": "Manufacturing Engineering",
     "hardware": "Hardware Engineering",
+    "chemical": "Chemical Engineering",
+    "biomedical": "Biomedical Engineering",
     "project_management": "Project Management",
 }
 
@@ -1393,25 +1486,102 @@ def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Op
     return None
 
 
+# Compiled word-boundary patterns, cached and rebuilt only when ROLE_KEYWORDS
+# changes (the enriched wrapper appends keywords at startup). Boundaries use
+# alphanumeric lookarounds so a keyword like "java" matches "Java Developer" but
+# never "JavaScript", and "ml" never matches inside "html"/"xml".
+_ROLE_PATTERNS: List[Tuple[str, str, "re.Pattern", int]] = []
+_ROLE_PATTERNS_SIG = None
+
+
+def _keyword_regex(keyword: str) -> "re.Pattern":
+    # Spaces in a keyword match runs of whitespace or hyphens so "full stack",
+    # "full-stack" variants all hit; trailing/leading alphanumerics are excluded.
+    body = re.escape(keyword.strip().lower()).replace(r"\ ", r"[\s\-]+")
+    return re.compile(rf"(?<![a-z0-9]){body}(?![a-z0-9])", re.IGNORECASE)
+
+
+def _build_role_patterns() -> List[Tuple[str, str, "re.Pattern", int]]:
+    global _ROLE_PATTERNS, _ROLE_PATTERNS_SIG
+    sig = tuple((role, tuple(kws)) for role, kws in ROLE_KEYWORDS.items())
+    if sig == _ROLE_PATTERNS_SIG and _ROLE_PATTERNS:
+        return _ROLE_PATTERNS
+    patterns: List[Tuple[str, str, "re.Pattern", int]] = []
+    for role, kws in ROLE_KEYWORDS.items():
+        for kw in kws:
+            kw = (kw or "").strip().lower()
+            if not kw:
+                continue
+            weight = kw.count(" ") + 1  # multi-word keywords are more specific
+            patterns.append((role, kw, _keyword_regex(kw), weight))
+    _ROLE_PATTERNS = patterns
+    _ROLE_PATTERNS_SIG = sig
+    return patterns
+
+
+def _score_roles(text: str) -> Dict[str, int]:
+    scores: Dict[str, int] = {}
+    if text:
+        for role, _kw, pattern, weight in _build_role_patterns():
+            if pattern.search(text):
+                scores[role] = scores.get(role, 0) + weight
+    return scores
+
+
+def _best_role(text: str) -> Optional[str]:
+    """Highest-scoring role for `text`, ties broken by ROLE_PRIORITY. None if no hit."""
+    scores = _score_roles(text)
+    if not scores:
+        return None
+    return max(scores, key=lambda r: (scores[r], -_ROLE_RANK.get(r, len(ROLE_PRIORITY))))
+
+
+def _fallback_role(text: str) -> Optional[str]:
+    """Neutral catch-all role for generic software titles. None if nothing matches."""
+    if not text:
+        return None
+    for role, kws in _FALLBACK_ROLE_KEYWORDS.items():
+        if any(_keyword_regex(kw).search(text) for kw in kws):
+            return role
+    return None
+
+
+def _detect_seniority(text: str) -> Optional[str]:
+    if not text:
+        return None
+    for level in ("senior", "junior", "mid"):
+        for kw in SENIORITY_KEYWORDS.get(level, []):
+            if _keyword_regex(kw).search(text):
+                return level
+    return None
+
+
 def classify_job(title: str, description: str) -> Dict:
-    txt = (" ".join([title or "", description or ""])).lower()
-    seniority = "unspecified"
-    for level, kws in SENIORITY_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            seniority = level
+    """Classify a listing's role, seniority, work-type and skills.
+
+    Role is scored from the TITLE first (the strongest, least noisy signal); the
+    description is only consulted when the title alone yields no match, so a
+    frontend role whose body mentions "our Python backend" is no longer filed
+    under Backend. Matching is word-boundary + specificity-scored (see
+    _build_role_patterns) which fixes the old substring bugs where every
+    JavaScript job became Backend and Full Stack roles lost to Backend/Frontend.
+    """
+    title_l = (title or "").lower()
+    desc_l = (description or "").lower()
+    combined = f"{title_l} {desc_l}".strip()
+
+    seniority = _detect_seniority(title_l) or _detect_seniority(desc_l) or "unspecified"
+    role = _best_role(title_l) or _best_role(combined) or _fallback_role(combined) or "other"
+    remote = "remote" if ("remote" in combined or "work from home" in combined) else "onsite"
+
+    skills: List[str] = []
+    for _role, kw, pattern, _weight in sorted(_build_role_patterns(), key=lambda x: -x[3]):
+        if kw not in skills and pattern.search(combined):
+            skills.append(kw)
+        if len(skills) >= 6:
             break
-    role = "other"
-    for r, kws in ROLE_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            role = r
-            break
-    remote = "remote" if "remote" in txt or "work from home" in txt else "onsite"
-    skills = []
-    for r, kws in ROLE_KEYWORDS.items():
-        for k in kws:
-            if k in txt and k not in skills:
-                skills.append(k)
-    return {"seniority": seniority, "role": role, "work_type": remote, "skills": skills[:6]}
+
+    return {"seniority": seniority, "role": role, "work_type": remote, "skills": skills}
 
 # -------------------------
 # Main orchestration
