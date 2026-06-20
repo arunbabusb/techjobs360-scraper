@@ -1,0 +1,288 @@
+name: Run Live WordPress Maintenance Once
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/run-live-maintenance-once.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-wordpress-maintenance-once
+  cancel-in-progress: false
+
+jobs:
+  live-maintenance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install runtime dependencies
+        run: pip install requests beautifulsoup4
+
+      - name: Repair categories and delete duplicate jobs
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          import time
+          from collections import defaultdict
+          from datetime import datetime
+
+          import requests
+          from bs4 import BeautifulSoup
+
+          WP = (os.environ.get("WP_URL") or "").rstrip("/")
+          USER = os.environ.get("WP_USERNAME") or ""
+          PASS = os.environ.get("WP_APP_PASSWORD") or ""
+          if not (WP and USER and PASS):
+              print("Missing WP_URL / WP_USERNAME / WP_APP_PASSWORD secrets")
+              sys.exit(2)
+
+          session = requests.Session()
+          session.auth = (USER, PASS)
+          session.headers.update({"User-Agent": "techjobs360-live-maintenance/1.0"})
+
+          PER_PAGE = 100
+          SLEEP = 0.25
+
+          ROLE_RULES = [
+              ("genai", "GenAI & LLM", ["genai", "generative ai", "llm", "large language model", "rag", "prompt engineer"]),
+              ("data-engineering", "Data Engineering", ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse"]),
+              ("data-ai", "Data & AI", ["data scientist", "machine learning", "ml engineer", "ai engineer", "data science", "analytics engineer", "computer vision", "nlp"]),
+              ("security-compliance", "Security & Compliance", ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester"]),
+              ("cloud-devops", "Cloud & DevOps", ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "kubernetes", "terraform", "ci/cd"]),
+              ("full-stack-development", "Full Stack Development", ["full stack", "full-stack", "fullstack"]),
+              ("backend-development", "Backend Development", ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"]),
+              ("frontend-development", "Frontend Development", ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer"]),
+              ("mobile-development", "Mobile Development", ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"]),
+              ("qa-testing", "QA & Testing", ["qa engineer", "quality assurance", "software test engineer", "test engineer", "sdet", "automation tester"]),
+              ("mechanical-engineering", "Mechanical Engineering", ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"]),
+              ("electrical-engineering", "Electrical Engineering", ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"]),
+              ("civil-engineering", "Civil Engineering", ["civil engineer", "civil engineering", "structural engineer", "construction engineer"]),
+              ("manufacturing-engineering", "Manufacturing Engineering", ["manufacturing engineer", "production engineer", "industrial engineer", "chemical engineer", "process engineer", "six sigma", "lean manufacturing"]),
+              ("hardware-engineering", "Hardware Engineering", ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"]),
+              ("product-design", "Product & Design", ["product designer", "ux designer", "ui designer", "interaction designer", "visual designer"]),
+              ("project-management", "Project Management", ["project manager", "program manager", "product manager", "engineering manager", "scrum master", "pmp"]),
+              ("software-engineering", "Software Engineering", ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "developer", "programmer"]),
+          ]
+
+          ROLE_SLUGS = {slug for slug, _, _ in ROLE_RULES} | {
+              "all-others", "ai-ml", "clean-energy", "clean-energy-core", "cloud", "cybersecurity",
+              "data-science", "data-science-ai", "data-science-analytics", "design-ux", "devops",
+              "devops-cloud", "devops-sre", "full-stack", "hard-tech-engineering", "it-software",
+              "mobile", "other-tech", "product-management", "qa-engineer", "software-development",
+          }
+
+          FRESHER_KEYWORDS = ("fresher", "freshers", "fresh graduate", "recent graduate", "entry level", "entry-level", "graduate trainee", "graduate engineer trainee", "trainee", "0-1 year", "0-2 year")
+          OFF_CAMPUS_KEYWORDS = ("off campus", "off-campus", "offcampus", "campus drive", "campus hiring", "campus recruitment", "campus placement", "pool campus")
+
+          def request(method, url, **kwargs):
+              kwargs.setdefault("timeout", 45)
+              delay = 1
+              for attempt in range(1, 5):
+                  try:
+                      return session.request(method, url, **kwargs)
+                  except requests.RequestException as exc:
+                      print(f"HTTP {method} failed {attempt}/4: {exc}")
+                      if attempt == 4:
+                          raise
+                      time.sleep(delay)
+                      delay *= 2
+
+          def visible_text(html):
+              if not html:
+                  return ""
+              soup = BeautifulSoup(html, "html.parser")
+              for tag in soup(["script", "style"]):
+                  tag.decompose()
+              return soup.get_text(" ", strip=True)
+
+          def norm(value):
+              return re.sub(r"[^a-z0-9]", "", (value or "").lower())
+
+          def fetch_posts():
+              posts = []
+              page = 1
+              while True:
+                  r = request("GET", f"{WP}/wp-json/wp/v2/job-listings", params={
+                      "per_page": PER_PAGE,
+                      "page": page,
+                      "context": "edit",
+                      "status": "publish,draft,pending",
+                      "_fields": "id,title,content,meta,job-categories,date,date_gmt,link",
+                  })
+                  if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
+                      break
+                  if r.status_code != 200:
+                      print(f"Fetch page {page} failed: {r.status_code} {r.text[:200]}")
+                      sys.exit(3)
+                  batch = r.json()
+                  if not batch:
+                      break
+                  posts.extend(batch)
+                  print(f"Fetched page {page}: total posts={len(posts)}")
+                  if len(batch) < PER_PAGE:
+                      break
+                  page += 1
+              return posts
+
+          category_cache = {}
+          slug_to_id = {}
+
+          def get_or_create_category(slug, name):
+              if slug in category_cache:
+                  return category_cache[slug]
+              r = request("GET", f"{WP}/wp-json/wp/v2/job-categories", params={"slug": slug, "hide_empty": "false"})
+              if r.status_code != 200:
+                  print(f"Category lookup failed for {slug}: {r.status_code} {r.text[:160]}")
+                  category_cache[slug] = None
+                  return None
+              data = r.json()
+              if data:
+                  tid = data[0]["id"]
+                  category_cache[slug] = tid
+                  slug_to_id[slug] = tid
+                  return tid
+              r = request("POST", f"{WP}/wp-json/wp/v2/job-categories", json={"name": name, "slug": slug})
+              if r.status_code not in (200, 201):
+                  print(f"Category create failed for {slug}: {r.status_code} {r.text[:160]}")
+                  category_cache[slug] = None
+                  return None
+              tid = r.json()["id"]
+              category_cache[slug] = tid
+              slug_to_id[slug] = tid
+              print(f"Created category {name} ({slug}) id={tid}")
+              return tid
+
+          def category_id_by_slug(slug):
+              if slug in slug_to_id:
+                  return slug_to_id[slug]
+              r = request("GET", f"{WP}/wp-json/wp/v2/job-categories", params={"slug": slug, "hide_empty": "false"})
+              if r.status_code != 200 or not r.json():
+                  return None
+              tid = r.json()[0]["id"]
+              slug_to_id[slug] = tid
+              return tid
+
+          def classify(title, text):
+              title_l = (title or "").lower()
+              text_l = (text or "").lower()
+              best = None
+              best_score = 0
+              for slug, name, kws in ROLE_RULES:
+                  score = 0
+                  for kw in kws:
+                      if kw in title_l:
+                          score += 4 if " " in kw else 2
+                      if kw in text_l:
+                          score += 1
+                  if score > best_score:
+                      best = (slug, name)
+                      best_score = score
+              return best
+
+          def seniority_terms(title, text):
+              txt = f"{title or ''} {text or ''}".lower()
+              terms = []
+              is_off = any(k in txt for k in OFF_CAMPUS_KEYWORDS)
+              is_fresh = is_off or any(k in txt for k in FRESHER_KEYWORDS)
+              if is_off:
+                  terms.append(("off-campus", "Off-Campus Drive"))
+              if is_fresh:
+                  terms.append(("fresher", "Fresher & Entry-Level"))
+              return terms
+
+          def repair_categories(posts):
+              replaceable_ids = set()
+              for slug in ROLE_SLUGS:
+                  tid = category_id_by_slug(slug)
+                  if tid:
+                      replaceable_ids.add(tid)
+              updated = skipped = failed = 0
+              for post in posts:
+                  title = (post.get("title") or {}).get("raw") or (post.get("title") or {}).get("rendered") or ""
+                  content = (post.get("content") or {}).get("raw") or (post.get("content") or {}).get("rendered") or ""
+                  text = visible_text(content)
+                  role = classify(title, text)
+                  if not role:
+                      skipped += 1
+                      continue
+                  wanted = []
+                  role_id = get_or_create_category(role[0], role[1])
+                  if role_id:
+                      wanted.append(role_id)
+                  for slug, name in seniority_terms(title, text):
+                      tid = get_or_create_category(slug, name)
+                      if tid and tid not in wanted:
+                          wanted.append(tid)
+                  existing = [x for x in (post.get("job-categories") or []) if isinstance(x, int)]
+                  merged = [x for x in existing if x not in replaceable_ids]
+                  merged += [x for x in wanted if x not in merged]
+                  if set(merged) == set(existing):
+                      skipped += 1
+                      continue
+                  r = request("POST", f"{WP}/?rest_route=/wp/v2/job-listings/{post['id']}", json={"job-categories": merged})
+                  if r.status_code in (200, 201):
+                      updated += 1
+                      print(f"CATEGORY UPDATED id={post['id']} title={title[:70]} categories={merged}")
+                  else:
+                      failed += 1
+                      print(f"CATEGORY FAILED id={post['id']} status={r.status_code} body={r.text[:160]}")
+                  time.sleep(SLEEP)
+              return updated, skipped, failed
+
+          def delete_duplicates(posts):
+              groups = defaultdict(list)
+              for post in posts:
+                  title = (post.get("title") or {}).get("raw") or (post.get("title") or {}).get("rendered") or ""
+                  company = ((post.get("meta") or {}).get("_company_name") or "").strip()
+                  key = f"{norm(title)}::{norm(company)}"
+                  if not norm(title) or not norm(company) or norm(company) == "company":
+                      continue
+                  groups[key].append(post)
+              dupes = []
+              for items in groups.values():
+                  if len(items) < 2:
+                      continue
+                  items.sort(key=lambda p: p.get("date") or "")
+                  keep = items[0]
+                  for dup in items[1:]:
+                      dupes.append((dup, keep))
+              deleted = failed = 0
+              print(f"Duplicate groups flagged for deletion: {len(dupes)} duplicate posts")
+              for dup, keep in dupes:
+                  title = (dup.get("title") or {}).get("rendered") or ""
+                  r = request("DELETE", f"{WP}/?rest_route=/wp/v2/job-listings/{dup['id']}", params={"force": "true"})
+                  if r.status_code in (200, 204, 404):
+                      deleted += 1
+                      print(f"DUPLICATE DELETED id={dup['id']} keep={keep['id']} title={title[:80]}")
+                  else:
+                      failed += 1
+                      print(f"DUPLICATE DELETE FAILED id={dup['id']} status={r.status_code} body={r.text[:160]}")
+                  time.sleep(SLEEP)
+              return deleted, failed
+
+          posts = fetch_posts()
+          cat_updated, cat_skipped, cat_failed = repair_categories(posts)
+          posts_after_categories = fetch_posts()
+          dup_deleted, dup_failed = delete_duplicates(posts_after_categories)
+          print("SUMMARY")
+          print(f"posts_seen={len(posts)} category_updated={cat_updated} category_skipped={cat_skipped} category_failed={cat_failed} duplicate_deleted={dup_deleted} duplicate_failed={dup_failed}")
+          if cat_failed or dup_failed:
+              sys.exit(1)
+          PY
