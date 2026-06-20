@@ -28,22 +28,29 @@ EXTRA_ENGINEERING_QUERIES = [
     "systems engineer",
     "network engineer",
     "cybersecurity engineer",
+    "security engineer",
     "electronics engineer",
     "robotics engineer",
     "control systems engineer",
     "industrial engineer",
     "chemical engineer",
     "engineering manager",
+    # High-demand tech families that the base config didn't search for directly
+    "cloud architect",
+    "data analyst",
+    "AI engineer",
+    "MLOps engineer",
+    "UI UX designer",
+    "game developer",
+    "QA automation engineer",
 ]
 
-ROLE_KEYWORD_EXTENSIONS = {
-    "devops": ["systems engineer", "network engineer", "cybersecurity", "security engineer"],
-    "mechanical": ["robotics engineer", "aerospace engineer", "automotive engineer"],
-    "electrical": ["electronics engineer", "control systems engineer"],
-    "manufacturing": ["chemical engineer"],
-    "hardware": ["embedded software engineer"],
-    "project_management": ["engineering manager"],
-}
+# Role keyword remapping used to live here, but it predated the dedicated
+# Cybersecurity / Systems & Networking / Chemical / Engineering-Management
+# categories and mis-filed those families (e.g. cybersecurity -> DevOps). The
+# correct, word-boundary-matched keywords now live in job_scraper.ROLE_KEYWORDS,
+# so this stays empty and the loops below become no-ops.
+ROLE_KEYWORD_EXTENSIONS = {}
 
 _original_load_config = scraper.load_config
 

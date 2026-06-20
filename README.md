@@ -52,7 +52,25 @@ Job data is powered by [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/
 ## Job Categories
 Every posted job is filed under WP Job Manager `job-categories` terms:
 
-- **Role** — Backend Development, Data & AI, DevOps & SRE, Mobile Development, … (one per job, from `ROLE_CATEGORY_LABELS`).
+- **Role** — one per job, from `ROLE_CATEGORY_LABELS` in `job_scraper.py`. The
+  taxonomy covers the full software + engineering spread:
+
+  | Software & Data | Infra & Ops | Engineering disciplines |
+  |---|---|---|
+  | Software Engineering, Backend, Frontend, Full Stack, Mobile, Data & AI, Game Development, UI/UX Design, QA & Testing | DevOps & SRE (incl. cloud), Cybersecurity, Systems & Networking | Mechanical, Electrical, Civil, Manufacturing, Hardware, Chemical, Biomedical, Engineering Management, Project Management |
+
+  **How classification works (`classify_job`):** keywords are matched on **word
+  boundaries** with **specificity scoring** — the title is scored first (the
+  strongest signal), the description only as a fallback, and the highest-scoring
+  role wins (ties broken by `ROLE_PRIORITY`). This fixes the old substring bug
+  where `"java"` matched inside `"javascript"` (filing every JS job under
+  Backend) and `"ml"` matched inside `"html"`. Generic *Software Engineer* /
+  *Software Developer* titles that match no specific sub-role get the neutral
+  **Software Engineering** category via a low-priority fallback rather than being
+  left uncategorised. Roughly 83% of real listings now land in a category by
+  title alone (higher at scrape time, when descriptions are available);
+  non-tech titles are deliberately left uncategorised rather than force-fit.
+  Regression coverage lives in `test_classification.py` (`python3 test_classification.py`, no API keys needed).
 - **Experience level** — assigned when a listing is early-career, so the
   homepage's "Fresher Jobs" / "Off-Campus" sections actually fill up:
   - `Fresher & Entry-Level` → slug **`fresher`** → archive `/?job_listing_category=fresher`
