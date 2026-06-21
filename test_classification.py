@@ -115,7 +115,19 @@ check_role("Software Engineer - Machine Learning", "Train models", "data",
 check_role("Business Development Manager", "Drive sales pipeline", "other",
            "sales title must NOT be swept into Software Engineering")
 
-print("\n[7] Seniority detection (word-boundary)")
+print("\n[7] Non-tech roles must NOT be mis-tagged via a stray description keyword")
+# The live backfill exposed sales listings tagged Data & AI because the JD said "data".
+check_role("Core Enterprise Account Executive", "Sell our data platform to enterprises",
+           "other", "sales role + 'data' in JD must stay 'other'")
+check_role("Enterprise Account Executive", "Experience selling to React teams a plus",
+           "other", "lone 'react' in a sales JD must not become Frontend")
+check_role("Recruiter", "Hire data engineers and Python developers", "other",
+           "a recruiter JD listing tech terms must stay 'other'")
+# But a title-less role with a genuinely specific description signal still classifies.
+check_role("Engineer", "Senior data scientist building ML pipelines", "data",
+           "specific multi-word desc signal still assigns a category")
+
+print("\n[8] Seniority detection (word-boundary)")
 check_seniority("Senior Software Engineer", "", "senior")
 check_seniority("Junior Developer", "Entry level role", "junior")
 check_seniority("Graduate Engineer Trainee", "Campus hiring", "junior")
