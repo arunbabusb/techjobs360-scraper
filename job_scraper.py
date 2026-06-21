@@ -859,15 +859,30 @@ def parse_linkedin(query: str, location: Optional[str] = None, limit: int = 15) 
 # Logo fetch & WP media
 # -------------------------
 def fetch_logo(domain: str) -> Optional[bytes]:
+    """Fetch a company logo, trying several sources instead of relying on a
+    single provider. Clearbit gives the best quality but only has ~40-60% of
+    companies; Unavatar aggregates several providers; the Google/DuckDuckGo
+    favicons are low-res but almost always resolve. Any real image is far
+    better than an empty (broken) logo box on the listing, so we return the
+    first source that yields a usable image."""
     if not domain:
         return None
-    try:
-        url = f"https://logo.clearbit.com/{domain}"
-        resp = http_request("GET", url)
-        if resp.status_code == 200 and "image" in (resp.headers.get("content-type") or ""):
-            return resp.content
-    except Exception:
-        pass
+    domain = domain.strip().lower()
+    sources = (
+        f"https://logo.clearbit.com/{domain}",
+        f"https://unavatar.io/{domain}?fallback=false",
+        f"https://icons.duckduckgo.com/ip3/{domain}.ico",
+        f"https://www.google.com/s2/favicons?domain={domain}&sz=128",
+    )
+    for url in sources:
+        try:
+            resp = http_request("GET", url, timeout=10)
+            if (resp.status_code == 200
+                    and "image" in (resp.headers.get("content-type") or "")
+                    and len(resp.content) > 100):
+                return resp.content
+        except Exception:
+            continue
     return None
 
 def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
@@ -1134,6 +1149,15 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '[data-theme="dark"] .tjobs-loc{background:#334155;color:#e2e8f0}'
         '[data-theme="dark"] .tjobs-region{background:#1e3a5f;color:#bfdbfe}'
         '[data-theme="dark"] .tjobs-skill{background:#064e3b;color:#a7f3d0}'
+        # Company-logo alignment safety-net: WP Job Manager prints
+        # <img class="company_logo" src> with an EMPTY src when a listing has no
+        # _company_logo, which renders as a broken box and knocks the company
+        # header out of alignment. Hide the empty image and keep the header row
+        # aligned; real logos (with a src) are untouched.
+        '.single_job_listing .company{display:flex;align-items:center;gap:14px}'
+        '.single_job_listing .company .company_logo:not([src]),'
+        '.single_job_listing .company .company_logo[src=""],'
+        'img.company_logo:not([src]),img.company_logo[src=""]{display:none!important}'
         '</style>'
     )
 
@@ -1202,8 +1226,17 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     }
 
     if job.get("_featured_media_id"):
-        job_manager_payload["featured_media"] = job.get("_featured_media_id")
-        posts_payload["featured_media"] = job.get("_featured_media_id")
+        media_id = job.get("_featured_media_id")
+        job_manager_payload["featured_media"] = media_id
+        posts_payload["featured_media"] = media_id
+        # WP Job Manager renders the listing logo from the _company_logo meta
+        # (an attachment ID), NOT the post's featured image. Without it the
+        # theme prints <img class="company_logo" src> with an empty src, which
+        # shows as a broken box and knocks the company header out of alignment
+        # on every scraped job. Set _company_logo (and _thumbnail_id) so the
+        # uploaded logo actually displays and the header stays aligned.
+        job_manager_payload["meta"]["_company_logo"] = media_id
+        job_manager_payload["meta"]["_thumbnail_id"] = media_id
 
     if category_ids:
         job_manager_payload["job-categories"] = category_ids

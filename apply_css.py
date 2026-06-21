@@ -227,6 +227,41 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
     box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.5);
     color: #fdba74;            /* orange-300 */
 }
+
+/* --- COMPANY LOGO ALIGNMENT SAFETY-NET ------------------------
+   WP Job Manager prints <img class="company_logo" src> with an EMPTY
+   src whenever a job has no _company_logo set. An empty <img> renders
+   as a broken-image box that knocks the company name/header out of
+   alignment on EVERY scraped job (single page + listing cards).
+
+   Two-part fix:
+   1. Hide company-logo images that have no real source, so the broken
+      box disappears and the header row stays clean.
+   2. Force the company header to a centred flex row, and constrain real
+      logos (those WITH a src) to a fixed, object-fit box so they line up
+      with the title instead of overflowing.
+   New jobs get a real _company_logo from the scraper; this keeps every
+   existing job aligned in the meantime. */
+.single_job_listing .company .company_logo:not([src]),
+.single_job_listing .company .company_logo[src=""],
+.job_listing img.company_logo:not([src]),
+.job_listing img.company_logo[src=""],
+ul.job_listings li.job_listing img.company_logo:not([src]),
+ul.job_listings li.job_listing img.company_logo[src=""] {
+    display: none !important;
+}
+.single_job_listing .company {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+}
+.single_job_listing .company .company_logo[src]:not([src=""]) {
+    width: 54px !important;
+    height: 54px !important;
+    object-fit: contain !important;
+    flex: 0 0 auto !important;
+    border-radius: 12px !important;
+}
 """
 
 # ---------------------------------------------------------------------------
