@@ -1,0 +1,64 @@
+name: Backfill Company Logos
+
+# One-time (re-runnable, idempotent) backfill: sets the WP Job Manager
+# `_company_logo` meta on existing job_listing posts so the company logo
+# actually renders instead of an empty <img class="company_logo" src> box that
+# knocks the company header out of alignment. Reads each post's existing
+# featured image; with fetch_missing it also pulls a logo for jobs that have
+# none. New jobs already get _company_logo at scrape time, so this only clears
+# the backlog.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually write _company_logo (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+      fetch_missing:
+        description: 'Also fetch+upload logos for jobs that have none'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests Pillow
+
+      - name: Run backfill
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass dispatch inputs via env, never interpolated into the script
+          # body, so an input can't be spliced into the shell (template injection).
+          EXECUTE: ${{ inputs.execute }}
+          FETCH_MISSING: ${{ inputs.fetch_missing }}
+        run: |
+          ARGS=""
+          if [ "$EXECUTE" = "true" ]; then
+            ARGS="$ARGS --execute"
+          fi
+          if [ "$FETCH_MISSING" = "true" ]; then
+            ARGS="$ARGS --fetch"
+          fi
+          python backfill_company_logos.py $ARGS
