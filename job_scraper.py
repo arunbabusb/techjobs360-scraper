@@ -1270,7 +1270,7 @@ ROLE_KEYWORDS = {
                 "python developer", "php developer", "ruby developer", "scala developer"],
     "mobile": ["mobile", "mobile developer", "mobile engineer", "ios", "ios developer",
                "android", "android developer", "react native", "flutter", "swift", "kotlin"],
-    "data": ["data", "data scientist", "data engineer", "data analyst", "data science",
+    "data": ["data scientist", "data engineer", "data analyst", "data science",
              "machine learning", "machine learning engineer", "ml engineer", "deep learning",
              "artificial intelligence", "ai engineer", "ai/ml", "nlp", "computer vision",
              "mlops", "analytics engineer", "big data", "etl", "data warehouse", "llm",
@@ -1528,12 +1528,19 @@ def _score_roles(text: str) -> Dict[str, int]:
     return scores
 
 
-def _best_role(text: str) -> Optional[str]:
-    """Highest-scoring role for `text`, ties broken by ROLE_PRIORITY. None if no hit."""
+def _best_role(text: str, min_score: int = 1) -> Optional[str]:
+    """Highest-scoring role for `text`, ties broken by ROLE_PRIORITY.
+
+    Returns None if nothing scores at least `min_score`. A higher `min_score` is
+    used for description-only matching so a lone generic token (a single "react"
+    or "data" buried in a sales JD) can't file a non-tech role under a tech
+    category — only a specific/multi-word signal counts there.
+    """
     scores = _score_roles(text)
     if not scores:
         return None
-    return max(scores, key=lambda r: (scores[r], -_ROLE_RANK.get(r, len(ROLE_PRIORITY))))
+    role = max(scores, key=lambda r: (scores[r], -_ROLE_RANK.get(r, len(ROLE_PRIORITY))))
+    return role if scores[role] >= min_score else None
 
 
 def _fallback_role(text: str) -> Optional[str]:
@@ -1571,7 +1578,13 @@ def classify_job(title: str, description: str) -> Dict:
     combined = f"{title_l} {desc_l}".strip()
 
     seniority = _detect_seniority(title_l) or _detect_seniority(desc_l) or "unspecified"
-    role = _best_role(title_l) or _best_role(combined) or _fallback_role(combined) or "other"
+    # Title is the strong signal (any match counts); the description only counts
+    # when it carries a specific signal (score >= 2), so a stray keyword in a
+    # non-tech JD can't mis-file the role.
+    role = (_best_role(title_l)
+            or _best_role(combined, min_score=2)
+            or _fallback_role(combined)
+            or "other")
     remote = "remote" if ("remote" in combined or "work from home" in combined) else "onsite"
 
     skills: List[str] = []
