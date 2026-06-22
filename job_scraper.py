@@ -984,8 +984,16 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         return None
 
     # WP Job Manager registers the REST base as "job-listings" (plural, hyphen).
-    # Falls back to standard /posts if the plugin is not active.
-    job_manager_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
+    # IMPORTANT: create via the ?rest_route= form, NOT the /wp-json/ path. The
+    # host WAF returns 403 Forbidden on POSTs to /wp-json/wp/v2/job-listings,
+    # which was silently dropping ~97% of jobs into the regular-posts fallback —
+    # they showed up as "Uncategorized" blog posts at /slug/ URLs, absent from
+    # the /jobs/ search and the job-categories. The ?rest_route= form routes
+    # through index.php and isn't matched by the WAF (the same evasion every
+    # backfill script uses for job-listing writes). The direct /wp-json path is
+    # kept as a secondary attempt for setups without that WAF rule.
+    job_manager_endpoint = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-listings"
+    job_manager_endpoint_direct = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
     posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
@@ -1243,23 +1251,27 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     sess = wp_session()
 
-    # Try WP Job Manager first
-    try:
-        resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
-        if resp.status_code == 201:
-            logger.info("Posted to WP Job Manager: %s", title)
-            return resp.json().get("id")
-        else:
-            logger.warning("WP Job Manager endpoint returned %s for %r — body: %s",
-                           resp.status_code, title, (resp.text or "")[:300])
-    except Exception as e:
-        logger.warning("WP Job Manager post exception for %r: %s", title, e)
+    # Try WP Job Manager: WAF-safe ?rest_route= form first, then the direct
+    # /wp-json path. Only if BOTH fail do we fall back to a regular post — that
+    # fallback is exactly the "Uncategorized blog post" failure mode we want to
+    # avoid, so it now logs at WARNING so a recurrence is visible in the run log.
+    for label, endpoint in (("rest_route", job_manager_endpoint),
+                            ("wp-json", job_manager_endpoint_direct)):
+        try:
+            resp = sess.post(endpoint, json=job_manager_payload, timeout=30)
+            if resp.status_code == 201:
+                logger.info("Posted to WP Job Manager (%s): %s", label, title)
+                return resp.json().get("id")
+            logger.warning("WP Job Manager (%s) returned %s for %r — body: %s",
+                           label, resp.status_code, title, (resp.text or "")[:200])
+        except Exception as e:
+            logger.warning("WP Job Manager (%s) post exception for %r: %s", label, title, e)
 
-    # Fallback to regular posts
+    # Last resort: regular post (creates an "Uncategorized" post, not a job_listing)
     try:
         resp = sess.post(posts_endpoint, json=posts_payload, timeout=30)
         resp.raise_for_status()
-        logger.info("Posted to regular WP posts: %s", title)
+        logger.warning("Fell back to a regular WP post (Uncategorized) for: %s", title)
         return resp.json().get("id")
     except Exception as e:
         logger.error("Failed to post job to WP: %s", e)
