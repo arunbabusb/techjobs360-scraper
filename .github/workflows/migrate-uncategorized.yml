@@ -1,0 +1,66 @@
+name: Migrate Uncategorized Jobs
+
+# One-time (re-runnable, idempotent) repair: converts the "Uncategorized" regular
+# posts the scraper created while the WAF was 403'ing the job-listings endpoint
+# into proper WP Job Manager job_listings — categorized, typed, with WPJM meta
+# and a company logo — then trashes the originals. Reads all posts up front so
+# trashing can't disturb pagination; skips posts whose job already exists
+# (matched by slug) so it never duplicates. New jobs already post correctly via
+# the ?rest_route= fix, so this only clears the backlog.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually migrate + trash (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+      skip_logos:
+        description: 'Skip logo fetch/upload (much faster)'
+        type: boolean
+        required: true
+        default: false
+      limit:
+        description: 'Process at most N posts (0 = all) — handy for a test batch'
+        type: string
+        required: false
+        default: '0'
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run migration
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Dispatch inputs passed via env (never interpolated into the shell).
+          EXECUTE: ${{ inputs.execute }}
+          SKIP_LOGOS: ${{ inputs.skip_logos }}
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          ARGS=""
+          if [ "$EXECUTE" = "true" ]; then ARGS="$ARGS --execute"; fi
+          if [ "$SKIP_LOGOS" = "true" ]; then ARGS="$ARGS --no-logo"; fi
+          if [ -n "${LIMIT:-}" ] && [ "$LIMIT" != "0" ]; then ARGS="$ARGS --limit $LIMIT"; fi
+          python migrate_uncategorized_jobs.py $ARGS
