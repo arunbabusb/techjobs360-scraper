@@ -34,6 +34,7 @@ import os
 import re
 import sys
 import time
+import threading
 from io import BytesIO
 from concurrent.futures import ThreadPoolExecutor
 
@@ -56,6 +57,8 @@ WORKERS = int(os.environ.get("MIGRATE_WORKERS", "6"))
 JSONLD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
 
 S = None  # authed session, initialised in main()
+SEEN_SLUGS = set()           # existing job_listing slugs + ones created this run
+SEEN_LOCK = threading.Lock()
 
 
 def req(method, url, **kw):
@@ -95,12 +98,38 @@ def parse_job(content):
     }
 
 
-def existing_job_id(slug):
-    r = req("GET", JOBS_GET, params={"slug": slug, "_fields": "id",
-                                     "status": "publish,draft,pending"}, timeout=30)
-    if r is not None and r.status_code == 200 and r.json():
-        return r.json()[0]["id"]
-    return None
+def preload_existing_slugs():
+    """Load every existing job_listing slug once, so per-post dedup is an O(1)
+    local set lookup instead of a REST query per post. On this host a single
+    slug-filtered job-listings query takes ~6s server-side, so checking 4,000+
+    posts one-by-one would take well over an hour; one bulk sweep is ~minutes."""
+    page = 0
+    while True:
+        r = req("GET", JOBS_GET, params={"per_page": 100, "page": page + 1,
+                                         "status": "publish,draft,pending,future",
+                                         "orderby": "id", "order": "asc",
+                                         "_fields": "slug"}, timeout=90)
+        if r is None:
+            break
+        if r.status_code == 400 and "invalid_page_number" in r.text:
+            break
+        if r.status_code != 200:
+            print(f"slug preload page {page+1}: HTTP {r.status_code}", flush=True)
+            time.sleep(3)
+            continue
+        batch = r.json()
+        if not batch:
+            break
+        for j in batch:
+            if j.get("slug"):
+                SEEN_SLUGS.add(j["slug"])
+        page += 1
+        total = int(r.headers.get("X-WP-TotalPages", page))
+        if page % 10 == 0 or page >= total:
+            print(f"  slug preload page {page}/{total}: {len(SEEN_SLUGS)} slugs", flush=True)
+        if page >= total:
+            break
+    print(f"Pre-loaded {len(SEEN_SLUGS)} existing job-listing slugs.\n", flush=True)
 
 
 def trash_post(pid):
@@ -140,8 +169,15 @@ def migrate_one(post, execute, want_logo):
 
     slug = slugify(f"{info['title']}-{info['company']}")[:180]
 
-    # Already migrated (or a duplicate within the backlog) -> just trash the post.
-    if existing_job_id(slug):
+    # Dedup against existing job_listings (pre-loaded) + ones created this run.
+    # The check-and-reserve is locked so two posts with the same slug can't both
+    # create a listing.
+    with SEEN_LOCK:
+        duplicate = slug in SEEN_SLUGS
+        if not duplicate:
+            SEEN_SLUGS.add(slug)   # reserve this slug for the post we're about to migrate
+    if duplicate:
+        # Job already exists (or an earlier duplicate in this backlog) -> just trash the post.
         if not execute:
             return "dup"
         return "dup" if trash_post(pid) else "fail"
@@ -197,6 +233,8 @@ def migrate_one(post, execute, want_logo):
 
     r = req("POST", JOBS_CREATE, json=payload, timeout=60)
     if r is None or r.status_code != 201:
+        with SEEN_LOCK:
+            SEEN_SLUGS.discard(slug)   # release the reservation so a re-run can retry it
         code = r.status_code if r is not None else "timeout"
         body = (r.text[:160] if r is not None else "")
         print(f"  post {pid} create HTTP {code}: {body}", flush=True)
@@ -248,6 +286,7 @@ def main():
     print(f"Migrate Uncategorized posts on {SITE}  "
           f"[{'EXECUTE' if args.execute else 'DRY-RUN'}{'' if want_logo else ' no-logo'}]", flush=True)
 
+    preload_existing_slugs()
     posts = collect_posts()
     if args.limit:
         posts = posts[:args.limit]
