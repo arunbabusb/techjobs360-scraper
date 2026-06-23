@@ -28,7 +28,11 @@ on:
 jobs:
   backfill:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # Throttled writes (2 workers, 0.5s/write) mean a full pass over ~7,600
+    # posts takes ~4+ hours; the previous 180-min cap killed the run at the
+    # halfway point. 350 min leaves headroom under the ~360-min hosted-runner
+    # hard limit while letting one dispatch finish the whole backlog.
+    timeout-minutes: 350
 
     steps:
       - name: Checkout repository
