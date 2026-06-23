@@ -44,6 +44,7 @@ import io
 import os
 import re
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 
@@ -63,7 +64,16 @@ S = requests.Session()
 S.auth = AUTH
 S.headers["User-Agent"] = "techjobs360-logo-backfill/1.0"
 
-WORKERS = int(os.environ.get("BACKFILL_WORKERS", "6"))
+WORKERS = int(os.environ.get("BACKFILL_WORKERS", "2"))
+WRITE_DELAY = float(os.environ.get("BACKFILL_WRITE_DELAY", "0.5"))
+FAILURE_THRESHOLD = int(os.environ.get("BACKFILL_FAILURE_THRESHOLD", "8"))
+
+# Circuit breaker: a burst of 503s/timeouts means the host is struggling, not
+# that the request needs retrying harder. Without this, concurrent retries
+# pile onto an already-overloaded server and turn a blip into an outage.
+_consec_failures = 0
+_failure_lock = threading.Lock()
+_abort = threading.Event()
 
 
 def req(method, url, **kw):
@@ -130,14 +140,26 @@ def upload_media(image_bytes: bytes, filename: str):
 
 def set_company_logo(post_id: int, media_id: int) -> bool:
     """Write _company_logo + _thumbnail_id meta (via WAF-safe ?rest_route= form)."""
+    global _consec_failures
+    if _abort.is_set():
+        return False
+    time.sleep(WRITE_DELAY)  # throttle so writes don't burst the host
     u = req("POST", f"{SITE}/?rest_route=/wp/v2/job-listings/{post_id}",
             json={"meta": {"_company_logo": media_id, "_thumbnail_id": media_id},
                   "featured_media": media_id},
             timeout=45)
     if u is not None and u.status_code == 200:
+        with _failure_lock:
+            _consec_failures = 0
         return True
     code = u.status_code if u is not None else "timeout"
     print(f"  id={post_id} write HTTP {code}", flush=True)
+    with _failure_lock:
+        _consec_failures += 1
+        if _consec_failures >= FAILURE_THRESHOLD:
+            _abort.set()
+            print(f"  {_consec_failures} consecutive write failures — "
+                  f"host looks overloaded, aborting run", flush=True)
     return False
 
 
@@ -219,6 +241,10 @@ def main():
                     failed += 1
             print(f"page {page}: scanned={scanned} updated={updated} fetched={fetched} "
                   f"skipped={skipped} nologo={nologo} failed={failed}", flush=True)
+            if _abort.is_set():
+                print("aborted early — re-run later to pick up where this left off "
+                      "(already-set _company_logo values are skipped automatically)", flush=True)
+                break
 
     print(f"DONE scanned={scanned} updated={updated} fetched={fetched} "
           f"skipped={skipped} nologo={nologo} failed={failed}", flush=True)
