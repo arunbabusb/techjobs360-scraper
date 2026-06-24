@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name: TechJobs360 Homepage Chips Fix
- * Description: Repoints the scrambled homepage quick-filter chips (location / category / skill) to the correct destinations. Every chip's label was wired to an unrelated keyword search (e.g. "Bengaluru" ran a Python search); this rewrites each one on the front page, server-side.
- * Version: 2.1.0
+ * Plugin Name: TechJobs360 Navigation & Category Routing Fix
+ * Description: Repoints every scrambled/broken homepage navigation link (quick-filter chips, "Explore" category cards, and legacy category slugs) to the correct WP Job Manager taxonomy archive. Fixes e.g. "Remote India" running an "AI ML" keyword search, the Explore cards using the wrong ?job_category= query var, and links to merged/empty category slugs.
+ * Version: 3.0.0
  * Author: TechJobs360
  */
 
@@ -10,87 +10,116 @@ if (!defined('ABSPATH')) exit;
 
 // ============================================================
 // WHY THIS EXISTS
-// The homepage (TJ360 Pro theme) quick-filter chips were wired to a
-// misaligned list of keyword searches: every chip's LABEL pointed at
-// an unrelated ?search_keywords=... target. Clicking "Bengaluru" ran
-// a Python search, "Hyderabad" ran Data Science, "Fresher" ran React,
-// and so on. Observed live (label -> stale href -> correct target):
+// The TJ360 Pro theme renders three kinds of broken links:
 //
-//   Bengaluru         /jobs/?search_keywords=Python            -> Bengaluru jobs
-//   Hyderabad         /jobs/?search_keywords=Data+Science      -> Hyderabad jobs
-//   Remote India      /jobs/?search_keywords=AI+ML             -> India region
-//   Fresher Jobs      /jobs/?search_keywords=React             -> fresher category
-//   Off-Campus        /jobs/?search_keywords=DevOps            -> off-campus category
-//   Software Engineer /jobs/?search_keywords=Cloud             -> Software Engineer
-//   Data Science      /jobs/?search_keywords=Renewable+Energy  -> Data Science
-//   Internships       /jobs/?search_keywords=Cybersecurity     -> Internship
+//  1) Quick-filter CHIPS wired to unrelated keyword searches:
+//       "Remote India"      -> /jobs/?search_keywords=AI+ML       (!!)
+//       "Fresher Jobs"      -> /jobs/?search_keywords=React
+//       "Off-Campus"        -> /jobs/?search_keywords=DevOps
+//       "Software Engineer" -> /jobs/?search_keywords=Cloud
+//       "Data Science"      -> /jobs/?search_keywords=Renewable+Energy
+//       "Hyderabad"         -> /jobs/?search_keywords=Data+Science
+//       "Bengaluru"         -> /jobs/?search_keywords=Python
+//       "Internships"       -> /jobs/?search_keywords=Cybersecurity
 //
-// The scraper files jobs under the fresher / off-campus categories
-// (archives at /?job_listing_category=...) and the india region
-// taxonomy (/?job_listing_region=india) is already live, so those
-// deep-links work. City + skill chips keep the confirmed-working
-// ?search_keywords= mechanism, pointed at a term that matches the
-// label. Cities use "Bengaluru" / "Hyderabad"; the scraper normalises
-// the legacy "Bangalore" spelling to "Bengaluru" (normalize_city_name
-// in job_scraper.py) and backfill_location_bengaluru.py fixes the
-// existing backlog, so the keyword search actually matches.
+//  2) "Explore" cards using the WRONG query var ?job_category= (WP Job
+//     Manager only understands ?job_listing_category=), so every one of
+//     them silently shows ALL jobs instead of the category:
+//       /jobs/?job_category=ai-ml, =cloud-devops, =mobile, =design, ...
 //
-// The rewrite is front-page only and server-side (so Google indexes
-// the corrected links). Shipping it as a snippet — rather than
-// hand-editing the theme — means a theme update can't revert it.
+//  3) Category links pointing at legacy/empty/merged slugs:
+//       data-science-ai (14)  -> data-ai (2023)
+//       full-stack (0)        -> full-stack-development (234)
+//       mobile (0)            -> mobile-development (176)
+//       cloud-devops (162)    -> devops-sre (829)   [consolidated]
+//       product-design (16)   -> ui-ux-design (18)  [consolidated]
 //
-// HOW TO DEPLOY (pick one)
-//   - Code Snippets plugin: new PHP snippet, paste this whole file,
-//     "Run everywhere", Activate.
+// Best practice for a job board is for category/location navigation to
+// deep-link to the taxonomy ARCHIVE (/?job_listing_category=slug,
+// /?job_listing_region=slug), not to approximate keyword searches. The
+// proper long-term fix is in the theme template, but rewriting the hrefs
+// server-side corrects them for both visitors AND Google's crawler without
+// touching the theme (so a theme update can't revert it).
+//
+// HOW TO DEPLOY (pick one), then PURGE the page cache:
+//   - Code Snippets / WPCode: new PHP snippet, paste this whole file, Run
+//     everywhere, Activate.
 //   - mu-plugins: drop this file in wp-content/mu-plugins/ (auto-active).
-//   - Child theme: paste the code below into functions.php.
-// Then PURGE the page cache (LiteSpeed / QUIC.cloud) so the cached
-// homepage is regenerated with the corrected hrefs.
+//   - Child theme functions.php: paste the code below.
 // ============================================================
 
-// Stale chip URL (path + query)  =>  correct destination. Keyed on the
-// path+query so it matches whether the theme renders the href relative
-// ("/jobs/?search_keywords=Python") or absolute
-// ("https://www.techjobs360.com/jobs/?search_keywords=Python"), and so
-// chips that need a different base path (category / region archives,
-// which live at the site root) can drop "/jobs/" cleanly.
-//
-// Applied with strtr(): one simultaneous pass that never re-scans text
-// it just replaced, so there are no ordering collisions even though
-// one chip's corrected target (...=Data+Science) equals another chip's
-// stale target.
-function tj360_homepage_chip_rewrites() {
+/**
+ * Stale href (path + query, INCLUDING the closing double-quote so the match
+ * is exact and can't partially hit a longer slug) => correct destination.
+ *
+ * Keying on the path+query+`"` matches whether the theme prints the href
+ * relative ("/jobs/?...") or absolute ("https://.../jobs/?..."), because the
+ * absolute URL ends with the same path+query+quote. The trailing quote also
+ * stops "...=mobile\"" from corrupting "...=mobile-development\"".
+ */
+function tj360_nav_rewrites() {
     return array(
-        '/jobs/?search_keywords=Python'           => '/jobs/?search_keywords=Bengaluru',
-        '/jobs/?search_keywords=Data+Science'     => '/jobs/?search_keywords=Hyderabad',
-        '/jobs/?search_keywords=AI+ML'            => '/?job_listing_region=india',
-        '/jobs/?search_keywords=React'            => '/?job_listing_category=fresher',
-        '/jobs/?search_keywords=DevOps'           => '/?job_listing_category=off-campus',
-        '/jobs/?search_keywords=Cloud'            => '/jobs/?search_keywords=Software+Engineer',
-        '/jobs/?search_keywords=Renewable+Energy' => '/jobs/?search_keywords=Data+Science',
-        '/jobs/?search_keywords=Cybersecurity'    => '/jobs/?search_keywords=Internship',
+        // --- 1) Quick-filter chips wired to the wrong keyword search ---
+        '/jobs/?search_keywords=AI+ML"'            => '/?job_listing_region=india"',
+        '/jobs/?search_keywords=React"'            => '/?job_listing_category=fresher"',
+        '/jobs/?search_keywords=DevOps"'           => '/?job_listing_category=off-campus"',
+        '/jobs/?search_keywords=Cloud"'            => '/?job_listing_category=software-engineering"',
+        '/jobs/?search_keywords=Renewable+Energy"' => '/?job_listing_category=data-ai"',
+        '/jobs/?search_keywords=Python"'           => '/jobs/?search_keywords=Bengaluru"',
+        '/jobs/?search_keywords=Data+Science"'     => '/jobs/?search_keywords=Hyderabad"',
+        '/jobs/?search_keywords=Cybersecurity"'    => '/jobs/?search_keywords=Internship"',
+
+        // --- 2) "Explore" cards: wrong ?job_category= var + bad slugs ---
+        '/jobs/?job_category=software-dev"'     => '/?job_listing_category=software-engineering"',
+        '/jobs/?job_category=cloud-devops"'     => '/?job_listing_category=devops-sre"',
+        '/jobs/?job_category=data-analytics"'   => '/?job_listing_category=data-ai"',
+        '/jobs/?job_category=ai-ml"'            => '/?job_listing_region=india"',
+        '/jobs/?job_category=cybersecurity"'    => '/?job_listing_category=cybersecurity"',
+        '/jobs/?job_category=mobile"'           => '/?job_listing_category=mobile-development"',
+        '/jobs/?job_category=design"'           => '/?job_listing_category=ui-ux-design"',
+        '/jobs/?job_category=renewable-energy"' => '/?job_listing_category=data-ai"',
+        '/jobs/?job_category=research"'         => '/?job_listing_category=other-tech"',
+        '/jobs/?job_category=networking"'       => '/?job_listing_category=devops-sre"',
+        '/jobs/?job_category=fintech"'          => '/jobs/?search_keywords=Fintech"',
+        '/jobs/?job_category=healthtech"'       => '/jobs/?search_keywords=Healthtech"',
+
+        // --- 3) Legacy / merged / empty category slugs -> canonical ---
+        '?job_listing_category=data-science-ai"' => '?job_listing_category=data-ai"',
+        '?job_listing_category=full-stack"'      => '?job_listing_category=full-stack-development"',
+        '?job_listing_category=mobile"'          => '?job_listing_category=mobile-development"',
+        '?job_listing_category=cloud-devops"'    => '?job_listing_category=devops-sre"',
+        '?job_listing_category=product-design"'  => '?job_listing_category=ui-ux-design"',
     );
 }
 
 /**
- * Buffer the front page so we can rewrite the chip hrefs in the final
- * HTML. Scoped to is_front_page() so no other request pays the cost,
- * and skipped for feeds/AJAX which never render these chips.
+ * Buffer front-end HTML so chip/card hrefs can be corrected in the final
+ * markup. Scoped to GET front-end requests (skips admin / feeds / AJAX /
+ * REST). The cost is a single strtr() pass over the page, run before the
+ * page cache stores it.
  */
-function tj360_homepage_chips_buffer_start() {
-    if (is_admin() || is_feed() || wp_doing_ajax() || !is_front_page()) {
+function tj360_nav_buffer_start() {
+    if (is_admin() || is_feed() || wp_doing_ajax()) {
         return;
     }
-    ob_start('tj360_homepage_chips_rewrite');
+    if (defined('REST_REQUEST') && REST_REQUEST) {
+        return;
+    }
+    if (!isset($_SERVER['REQUEST_METHOD']) || strtoupper($_SERVER['REQUEST_METHOD']) !== 'GET') {
+        return;
+    }
+    ob_start('tj360_nav_rewrite_html');
 }
-add_action('template_redirect', 'tj360_homepage_chips_buffer_start');
+add_action('template_redirect', 'tj360_nav_buffer_start', 1);
 
 /**
- * Rewrite every stale chip URL to its correct destination in one pass.
+ * Rewrite every stale nav URL to its correct destination in one pass.
+ * strtr() replaces the longest keys first and never re-scans replaced text,
+ * so there are no ordering collisions.
  */
-function tj360_homepage_chips_rewrite($html) {
+function tj360_nav_rewrite_html($html) {
     if (!is_string($html) || $html === '') {
         return $html;
     }
-    return strtr($html, tj360_homepage_chip_rewrites());
+    return strtr($html, tj360_nav_rewrites());
 }
