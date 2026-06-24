@@ -68,6 +68,14 @@ WORKERS = int(os.environ.get("BACKFILL_WORKERS", "2"))
 WRITE_DELAY = float(os.environ.get("BACKFILL_WRITE_DELAY", "0.5"))
 FAILURE_THRESHOLD = int(os.environ.get("BACKFILL_FAILURE_THRESHOLD", "8"))
 
+# Every job_listing on the site — old and brand new alike — currently has
+# featured_media=25421, and that attachment no longer exists (404 on
+# /wp/v2/media/25421). It predates this script; some prior bulk operation set
+# it site-wide and the attachment was later deleted. Blindly copying it into
+# _company_logo just propagates a dead reference, so treat it as "no logo"
+# rather than a real one.
+DEAD_MEDIA_IDS = {25421}
+
 # Circuit breaker: a burst of 503s/timeouts means the host is struggling, not
 # that the request needs retrying harder. Without this, concurrent retries
 # pile onto an already-overloaded server and turn a blip into an outage.
@@ -93,6 +101,11 @@ def _has_logo(meta) -> bool:
     val = (meta or {}).get("_company_logo")
     if val in (None, "", 0, "0"):
         return False
+    try:
+        if int(val) in DEAD_MEDIA_IDS:
+            return False
+    except (TypeError, ValueError):
+        pass
     return True
 
 
@@ -170,6 +183,8 @@ def process(post, execute: bool, fetch: bool) -> str:
         return "skipped"
 
     media_id = post.get("featured_media") or 0
+    if media_id in DEAD_MEDIA_IDS:
+        media_id = 0
 
     # No uploaded logo at all — optionally fetch one.
     if not media_id:
