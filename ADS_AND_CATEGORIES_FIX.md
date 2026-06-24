@@ -59,6 +59,15 @@ few times — or let the daily 02:15 UTC schedule work through it over a few day
 As the duplicate categories empty out you can delete/hide them in
 **wp-admin → Job Listings → Categories** for a clean menu.
 
+**Two-level menu (parent grouping):** the ~20 categories are now nested under 6
+umbrella parents for a clean menu — **Software** (Backend, Frontend, Full Stack,
+Mobile, Software Engineering), **Data, AI & ML** (Data & AI, Data Engineering,
+GenAI & LLM), **Cloud & Security** (DevOps & SRE, Cybersecurity), **Core
+Engineering** (Mechanical, Electrical, Civil, Manufacturing, Hardware), **Design
+& QA** (UI/UX Design, QA & Testing), **Management** (Project Management,
+Engineering Management). Built by `ensure_category_hierarchy()` (runs at scrape
+startup) and the **Apply Category Hierarchy** workflow.
+
 ---
 
 ## 2. Ads were being hidden/"minimised" — fixed the over-aggressive blocker
@@ -111,3 +120,57 @@ much CPU/network without user interaction. Beyond the code fixes above:
   if you see them getting removed often on mobile.
 - AdSense → **Brand safety / Blocking controls**: block heavy rich-media / video
   ad categories that commonly trip the limit.
+
+---
+
+## 3. Location: every job now gets a region (was filed nowhere)
+
+**Problem:** the scraper assigned **no** location taxonomy term — location lived
+only in post meta + a visual badge — so new jobs were invisible to location
+browsing, and the `job_listing_region` taxonomy was a flat mess of 40 terms
+(many empty/duplicate).
+
+**Fix (code — automatic):** `classify_region()` reads the **country** from each
+job's location string (country names + major cities, whole-word matched), falling
+back to **Remote/Global** for remote roles, else the continent being scraped.
+`post_to_wp` now assigns a `job_listing_region` term to every job.
+`ensure_region_hierarchy()` builds a two-level location menu — continents (Asia,
+Europe, North America, Latin America, Africa, Oceania) as parents with countries
+nested under them. Runs at scrape startup + via the **Apply Category Hierarchy**
+workflow (which now builds both the category and location trees).
+
+---
+
+## 4. Homepage navigation was scrambled (e.g. "Remote India" → "AI ML")
+
+**Problem:** the theme's homepage links were broadly mis-wired:
+
+- Quick-filter chips ran unrelated keyword searches — **"Remote India" →
+  `?search_keywords=AI+ML`**, "Fresher Jobs" → `=React`, "Off-Campus" →
+  `=DevOps`, "Software Engineer" → `=Cloud`, etc.
+- The **"Explore" cards used `?job_category=`**, which WP Job Manager doesn't
+  understand (the real query var is `?job_listing_category=`), so they silently
+  showed **all** jobs.
+- Several links pointed at legacy/empty/merged slugs (`data-science-ai`,
+  `full-stack`, `mobile`, `cloud-devops`, `product-design`).
+
+**Fix (code):** `techjobs360-homepage-chips-fix.php` (now **v3.0.0**, "Navigation
+& Category Routing Fix") rewrites every broken link server-side to the correct
+canonical taxonomy archive (`/?job_listing_category=…`, `/?job_listing_region=…`)
+— so "Remote India" goes to `job_listing_region=india`, the Explore cards use the
+right query var, and legacy slugs point to the consolidated canonical ones. It
+matches relative *and* absolute hrefs and is collision-safe (exact-slug
+matching).
+
+### Action needed (this plugin must be deployed — it currently isn't live)
+
+The live HTML still shows the broken hrefs, so the old version isn't active.
+Deploy `techjobs360-homepage-chips-fix.php` one of these ways, then **purge the
+page cache**:
+- **Code Snippets / WPCode:** new PHP snippet → paste the whole file → "Run
+  everywhere" → Activate.
+- **mu-plugins:** drop the file in `wp-content/mu-plugins/` (auto-active).
+- **Child theme:** paste into `functions.php`.
+
+*(The proper long-term fix is to correct these links in the theme template; this
+server-side rewrite fixes them for visitors and Google without theme edits.)*
