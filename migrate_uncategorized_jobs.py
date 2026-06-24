@@ -190,11 +190,11 @@ def migrate_one(post, execute, want_logo):
     cls = JS.classify_job(info["title"], info["description_text"] or plain)
 
     cat_ids = []
-    role_label = JS.ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
-    if role_label:
-        rid = JS._get_or_create_job_category_id(role_label)
-        if rid:
-            cat_ids.append(rid)
+    role_key = cls.get("role") or "other"
+    role_label = JS.ROLE_CATEGORY_LABELS.get(role_key) or JS.DEFAULT_JOB_CATEGORY_NAME
+    rid = JS._get_or_create_job_category_id(role_label, JS.ROLE_CATEGORY_SLUGS.get(role_key))
+    if rid:
+        cat_ids.append(rid)
     for name, sslug in JS.seniority_category_terms(info["title"], info["description_text"], cls.get("seniority")):
         sid = JS._get_or_create_job_category_id(name, sslug)
         if sid and sid not in cat_ids:

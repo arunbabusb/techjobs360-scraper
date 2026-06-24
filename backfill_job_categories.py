@@ -96,9 +96,11 @@ def _desired_terms(title: str, text: str, only_seniority: bool) -> List[Tuple[st
     cls = js.classify_job(title, text)
     terms: List[Tuple[str, Optional[str]]] = []
     if not only_seniority:
-        role_label = js.ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
-        if role_label:
-            terms.append((role_label, None))
+        role_key = cls.get("role") or "other"
+        role_label = js.ROLE_CATEGORY_LABELS.get(role_key) or js.DEFAULT_JOB_CATEGORY_NAME
+        # Pass the canonical slug so the term matches the live site's existing
+        # category (e.g. GenAI -> "genai", not a new "genai-llm").
+        terms.append((role_label, js.ROLE_CATEGORY_SLUGS.get(role_key)))
     for name, slug in js.seniority_category_terms(title, text, cls.get("seniority") or ""):
         terms.append((name, slug))
     return terms
