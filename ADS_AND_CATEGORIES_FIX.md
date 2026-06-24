@@ -4,44 +4,60 @@ Two issues addressed in this change.
 
 ---
 
-## 1. Jobs now get a real category by default (no more "Uncategorized")
+## 1. Robust categorisation mapped to your EXISTING categories
 
 **Problem:** the scraper's classifier used loose first-match keywords and, when a
 job didn't match a known role, it filed **no** category at all. Those listings
 showed up as **"Uncategorized"** and leaked into unrelated category archives
 (e.g. unrelated jobs appearing under `?job_listing_category=mechanical-engineering`).
+On top of that the live site had grown to **54 categories**, many of them
+duplicates (`DevOps & SRE` + `Cloud & DevOps`, `Cybersecurity` + `Security &
+Compliance`, …) or empty legacy terms — confusing to navigate.
 
-**Fix (code — automatic, no action needed):**
+**Fix — one canonical taxonomy, mapped to the categories that already exist.**
 
-- `job_scraper.py` `classify_job()` is now **scored** (title hits weigh more than
-  body hits, multi-word phrases beat single words, ties break to the more
-  specific role) and covers far more roles: Software Engineering, Security &
-  Compliance, Cloud & DevOps, Data Engineering, GenAI & LLM, Product & Design,
-  plus all the existing engineering/dev roles.
-- **Every** imported/scraped job is now guaranteed a category. Anything that
-  matches no specific role falls back to a default bucket **"Other Jobs"**
-  (slug `other-jobs`) instead of being left uncategorised.
-- Because `backfill_job_categories.py` and `migrate_uncategorized_jobs.py` reuse
-  `job_scraper.py`'s classifier, they inherit this automatically — single source
-  of truth.
-- The daily **Categorise Live WordPress Jobs** workflow
-  (`.github/workflows/categorise-live-jobs.yml`) now also assigns the default
-  bucket to existing live jobs that match no role (instead of skipping them), so
-  the current backlog stops showing "Uncategorized" too.
-- Category **slugs match** what the live site already uses
-  (`software-engineering`, `cloud-devops`, `data-ai`, `security-compliance`, …),
-  so there is no re-categorisation churn.
+`job_scraper.py` now holds a single source of truth, `ROLE_CATEGORIES`, whose
+names **and slugs exactly match the live `job_listing_category` terms**, so no
+duplicate/parallel categories are ever created. The classifier is **scored**
+(title hits weigh more than body, multi-word phrases beat single words, ties
+break to the more specific role) and **every** job is guaranteed a category —
+anything that matches no specific role goes to the established **Other Tech**
+catch-all instead of "Uncategorized".
 
-Want a different default bucket name? Set env vars before running the scraper:
+Canonical set (20): Data & AI, Backend Development, DevOps & SRE, Project
+Management, Software Engineering, Other Tech, QA & Testing, Full Stack
+Development, Frontend Development, Mechanical Engineering, Mobile Development,
+Manufacturing Engineering, Hardware Engineering, Civil Engineering, Electrical
+Engineering, GenAI & LLM, Engineering Management, Cybersecurity, Data
+Engineering, UI/UX Design — plus the experience tags Fresher & Entry-Level and
+Off-Campus Drive.
+
+Per your choices, overlapping pairs were consolidated by keeping the established
+term: **Cloud & DevOps → DevOps & SRE**, **Security & Compliance → Cybersecurity**,
+**Product & Design → UI/UX Design**.
+
+- `backfill_job_categories.py` and `migrate_uncategorized_jobs.py` reuse the same
+  classifier + slugs (single source of truth — no drift).
+- The daily **Categorise Live WordPress Jobs** workflow uses the *same* canonical
+  taxonomy and now (a) files no-role jobs under **Other Tech** and (b) re-files
+  jobs that sit on the duplicate/legacy slugs onto the canonical category. Jobs
+  already parked in Other Tech are re-checked each run and **promoted** to a
+  specific category if one now matches — but never rewritten while they still
+  belong there (no churn).
+
+Want a different default bucket? Set env vars before running the scraper:
 
 ```bash
-DEFAULT_JOB_CATEGORY_NAME="General"   # default: "Other Jobs"
-DEFAULT_JOB_CATEGORY_SLUG="general"   # default: "other-jobs"
+DEFAULT_JOB_CATEGORY_NAME="General"   # default: "Other Tech"
+DEFAULT_JOB_CATEGORY_SLUG="general"   # default: "other-tech"
 ```
 
-**To clear the existing backlog now:** run the **Categorise Live WordPress Jobs**
-workflow (GitHub → Actions). It processes in capped batches per run, so run it a
-few times (or let the daily 02:15 UTC schedule work through it).
+**To consolidate the existing backlog:** run the **Categorise Live WordPress
+Jobs** workflow (GitHub → Actions → Run workflow). It writes in capped batches
+(`CATEGORY_WRITE_LIMIT`, default 90/run) to stay polite to the host, so run it a
+few times — or let the daily 02:15 UTC schedule work through it over a few days.
+As the duplicate categories empty out you can delete/hide them in
+**wp-admin → Job Listings → Categories** for a clean menu.
 
 ---
 

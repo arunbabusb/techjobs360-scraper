@@ -1186,7 +1186,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     job_type_id = _job_type_id(job)
 
     # Classification → WP job-categories term IDs. Every job is filed under a
-    # role category (Backend, Data, … or the default "Other Jobs" bucket when no
+    # role category (Backend, Data, … or the default "Other Tech" bucket when no
     # specific role matches, so nothing is ever left "Uncategorized") AND, when
     # it's an early-career listing, under the experience-level categories the
     # homepage advertises (Fresher / Off-Campus).
@@ -1303,27 +1303,29 @@ ROLE_KEYWORDS = {
     "devops": ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"],
     "fullstack": ["full stack", "full-stack", "fullstack"],
     "backend": ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"],
-    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "web designer", "shopify developer"],
+    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "shopify developer"],
     "mobile": ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"],
-    "qa": ["qa engineer", "qa manager", "quality assurance", "software test engineer", "test engineer", "sdet", "automation tester", "development test"],
+    "qa": ["qa engineer", "qa analyst", "qa manager", "quality assurance", "quality engineer", "software test engineer", "test engineer", "sdet", "qa automation", "test automation", "automation tester", "development test"],
     "mechanical": ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"],
     "electrical": ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"],
     "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"],
     "manufacturing": ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"],
     "hardware": ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"],
-    "product_design": ["product designer", "ux designer", "ui designer", "interaction designer", "visual designer"],
-    "project_management": ["engineering manager", "technical program manager", "technical product manager", "scrum master", "pmp"],
+    "design": ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma"],
+    "engineering_management": ["engineering manager", "engineering management", "head of engineering", "director of engineering", "engineering director", "vp of engineering", "vp engineering"],
+    "project_management": ["project manager", "program manager", "technical program manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "delivery manager", "project management"],
     "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"],
 }
 
 # Tie-break order for classify_job(): most-specific role first, the broad
 # "software" catch-all last. When two roles score equally the earlier one wins,
 # so "Backend Developer" files under Backend rather than the generic Software
-# Engineering bucket.
+# Engineering bucket, and "Engineering Manager" beats Project Management.
 ROLE_PRIORITY = [
-    "genai", "data_engineering", "data", "security", "devops", "fullstack",
-    "backend", "frontend", "mobile", "qa", "mechanical", "electrical", "civil",
-    "manufacturing", "hardware", "product_design", "project_management", "software",
+    "genai", "data_engineering", "data", "security", "devops",
+    "engineering_management", "fullstack", "backend", "frontend", "mobile", "qa",
+    "mechanical", "electrical", "civil", "manufacturing", "hardware", "design",
+    "project_management", "software",
 ]
 
 # A role must score at least this much to be assigned; below it the job falls
@@ -1363,46 +1365,52 @@ def _job_type_id(job: Dict) -> int:
         return 4
     return 2  # default: Full Time
 
-# Default ("catch-all") job-category for jobs that don't match any specific
-# role above MIN_ROLE_SCORE. Previously such jobs were left with NO category and
-# surfaced on the site as "Uncategorized"; now every imported/scraped job gets a
-# real, navigable category by default. Override the name/slug via env if you
-# prefer a different bucket label.
-DEFAULT_JOB_CATEGORY_NAME = os.environ.get("DEFAULT_JOB_CATEGORY_NAME", "Other Jobs")
-DEFAULT_JOB_CATEGORY_SLUG = os.environ.get("DEFAULT_JOB_CATEGORY_SLUG", "other-jobs")
-
-# Human-readable WP Job Manager "job-categories" term names for each role
-# classify_job() can produce. "other" maps to the default bucket so that — per
-# the requirement that every imported/scraped job be categorised by default — no
-# listing is ever left without a category.
-ROLE_CATEGORY_LABELS = {
-    "backend": "Backend Development",
-    "frontend": "Frontend Development",
-    "fullstack": "Full Stack Development",
-    "data": "Data & AI",
-    "data_engineering": "Data Engineering",
-    "genai": "GenAI & LLM",
-    "security": "Security & Compliance",
-    "devops": "Cloud & DevOps",
-    "mobile": "Mobile Development",
-    "qa": "QA & Testing",
-    "mechanical": "Mechanical Engineering",
-    "electrical": "Electrical Engineering",
-    "civil": "Civil Engineering",
-    "manufacturing": "Manufacturing Engineering",
-    "hardware": "Hardware Engineering",
-    "product_design": "Product & Design",
-    "project_management": "Project Management",
-    "software": "Software Engineering",
-    "other": DEFAULT_JOB_CATEGORY_NAME,
+# ── Canonical job-category taxonomy ─────────────────────────────────────────
+# (name, slug) for every role classify_job() can produce. The names and slugs
+# MATCH the live techjobs360.com job_listing_category terms, so the scraper, the
+# backfill, the migrate script and the daily live re-categorisation all file jobs
+# under the SAME existing categories — no duplicate/parallel terms get created.
+#
+# "other" is the default catch-all ("Other Tech", an established 400+ job
+# category) so that every imported/scraped job is categorised by default and
+# nothing is ever left "Uncategorized". Where the site had two overlapping
+# categories we keep the established one (DevOps & SRE over Cloud & DevOps,
+# Cybersecurity over Security & Compliance, UI/UX Design over Product & Design)
+# and let the live workflow merge the duplicates in.
+ROLE_CATEGORIES = {
+    # role_key:                 (display name,              existing site slug)
+    "genai":                    ("GenAI & LLM",            "genai"),
+    "data_engineering":         ("Data Engineering",       "data-engineering"),
+    "data":                     ("Data & AI",              "data-ai"),
+    "security":                 ("Cybersecurity",          "cybersecurity"),
+    "devops":                   ("DevOps & SRE",           "devops-sre"),
+    "fullstack":                ("Full Stack Development", "full-stack-development"),
+    "backend":                  ("Backend Development",    "backend-development"),
+    "frontend":                 ("Frontend Development",   "frontend-development"),
+    "mobile":                   ("Mobile Development",     "mobile-development"),
+    "qa":                       ("QA & Testing",           "qa-testing"),
+    "mechanical":               ("Mechanical Engineering", "mechanical-engineering"),
+    "electrical":               ("Electrical Engineering", "electrical-engineering"),
+    "civil":                    ("Civil Engineering",      "civil-engineering"),
+    "manufacturing":            ("Manufacturing Engineering", "manufacturing-engineering"),
+    "hardware":                 ("Hardware Engineering",   "hardware-engineering"),
+    "design":                   ("UI/UX Design",           "ui-ux-design"),
+    "engineering_management":   ("Engineering Management", "engineering-management"),
+    "project_management":       ("Project Management",     "project-management"),
+    "software":                 ("Software Engineering",   "software-engineering"),
+    "other":                    ("Other Tech",             "other-tech"),
 }
 
-# Explicit slugs for the role labels whose slugify() output would otherwise
-# differ from the slug the live site already uses. The default bucket needs a
-# fixed slug so its archive URL (/?job_listing_category=other-jobs) is stable.
-ROLE_CATEGORY_SLUGS = {
-    "other": DEFAULT_JOB_CATEGORY_SLUG,
-}
+# Default ("catch-all") category for jobs that match no specific role above
+# MIN_ROLE_SCORE. Override via env if you prefer a different bucket label.
+DEFAULT_JOB_CATEGORY_NAME = os.environ.get("DEFAULT_JOB_CATEGORY_NAME", ROLE_CATEGORIES["other"][0])
+DEFAULT_JOB_CATEGORY_SLUG = os.environ.get("DEFAULT_JOB_CATEGORY_SLUG", ROLE_CATEGORIES["other"][1])
+
+# Backward-compatible views derived from the single source of truth above.
+ROLE_CATEGORY_LABELS = {key: name for key, (name, _slug) in ROLE_CATEGORIES.items()}
+ROLE_CATEGORY_LABELS["other"] = DEFAULT_JOB_CATEGORY_NAME
+ROLE_CATEGORY_SLUGS = {key: slug for key, (_name, slug) in ROLE_CATEGORIES.items()}
+ROLE_CATEGORY_SLUGS["other"] = DEFAULT_JOB_CATEGORY_SLUG
 
 # Experience-level "job-categories" terms. Unlike role (one per job) a listing
 # can match several of these — an off-campus drive is also entry-level — so
