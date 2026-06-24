@@ -90,6 +90,14 @@ jobs:
 
           TARGET_ROLE_SLUGS = {slug for slug, _, _ in ROLE_RULES}
           SENIORITY_SLUGS = {"fresher", "off-campus"}
+          # Default bucket for jobs that match no specific role but aren't
+          # off-target junk — so the live backlog is never left "Uncategorized"
+          # (mirrors job_scraper.py's DEFAULT_JOB_CATEGORY_*). Deliberately NOT
+          # in REPLACEABLE_ROLE_SLUGS: once a job lands here it's left alone so
+          # the per-run write budget keeps prioritising genuinely uncategorised
+          # and legacy-slug jobs.
+          DEFAULT_CATEGORY_SLUG = "other-jobs"
+          DEFAULT_CATEGORY_NAME = "Other Jobs"
           LEGACY_ROLE_SLUGS = {
               "all-others", "ai-ml", "clean-energy", "clean-energy-core", "cloud", "cybersecurity",
               "data-science", "data-science-ai", "data-science-analytics", "design-ux", "devops",
@@ -296,11 +304,15 @@ jobs:
                   continue
 
               role = classify(post)
-              if not role:
+              if role:
+                  role_slug, role_name, score = role
+              else:
+                  # Not off-target junk (that was handled above) but no specific
+                  # role matched — file under the default bucket instead of
+                  # leaving it uncategorised, per "categorise every job by default".
+                  role_slug, role_name, score = DEFAULT_CATEGORY_SLUG, DEFAULT_CATEGORY_NAME, 0
                   no_role += 1
-                  continue
 
-              role_slug, role_name, score = role
               role_id = get_or_create_category(role_slug, role_name)
               if not role_id:
                   category_failed += 1

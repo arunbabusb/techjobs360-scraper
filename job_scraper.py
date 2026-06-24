@@ -25,6 +25,7 @@ import html
 import logging
 import hashlib
 import random
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import quote, urljoin, urlparse
@@ -1184,16 +1185,17 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # Detect employment type → WP Job Manager taxonomy term ID
     job_type_id = _job_type_id(job)
 
-    # Classification → WP job-categories term IDs. A job is filed under its role
-    # (Backend, Data, …) AND, when it's an early-career listing, under the
-    # experience-level categories the homepage advertises (Fresher / Off-Campus).
-    # Those used to be assigned for nobody, so the sections sat empty.
+    # Classification → WP job-categories term IDs. Every job is filed under a
+    # role category (Backend, Data, … or the default "Other Jobs" bucket when no
+    # specific role matches, so nothing is ever left "Uncategorized") AND, when
+    # it's an early-career listing, under the experience-level categories the
+    # homepage advertises (Fresher / Off-Campus).
     category_ids: List[int] = []
-    role_label = ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
-    if role_label:
-        rid = _get_or_create_job_category_id(role_label)
-        if rid:
-            category_ids.append(rid)
+    role_key = cls.get("role") or "other"
+    role_label = ROLE_CATEGORY_LABELS.get(role_key) or DEFAULT_JOB_CATEGORY_NAME
+    rid = _get_or_create_job_category_id(role_label, ROLE_CATEGORY_SLUGS.get(role_key))
+    if rid:
+        category_ids.append(rid)
     for term_name, term_slug in seniority_category_terms(title, description_raw, seniority):
         sid = _get_or_create_job_category_id(term_name, term_slug)
         if sid and sid not in category_ids:
@@ -1287,21 +1289,46 @@ SENIORITY_KEYWORDS = {
                "off campus", "off-campus", "campus hiring", "campus drive",
                "trainee", "no experience required", "0-1 years", "0-2 years"]
 }
+# Role keyword sets for classify_job(). Kept in sync with the daily
+# categorise-live-jobs.yml workflow so a freshly-scraped job and the live
+# re-categorisation pass agree on the same job-category slug (no churn).
+# Phrases are intentionally specific ("java developer", not bare "java") so a
+# description that merely *mentions* a language doesn't mis-file the role; the
+# broad "software" catch-all + the guaranteed default below cover the long tail.
 ROLE_KEYWORDS = {
-    "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
-    "frontend": ["frontend", "react", "angular", "vue", "javascript", "css", "html"],
+    "genai": ["genai", "generative ai", "agentic ai", "ai engineer", "llm", "large language model", "rag", "prompt engineer", "forward deployed engineer"],
+    "data_engineering": ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse", "analytics engineer"],
+    "data": ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer"],
+    "security": ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"],
+    "devops": ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"],
     "fullstack": ["full stack", "full-stack", "fullstack"],
-    "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
-    "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
-    "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"],
-    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad", "hvac", "thermal engineering"],
-    "electrical": ["electrical engineer", "electrical engineering", "circuit design", "pcb design", "power systems"],
-    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer"],
-    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer", "process engineer", "six sigma", "lean manufacturing"],
-    "hardware": ["hardware engineer", "embedded systems", "firmware", "fpga", "asic"],
-    "project_management": ["project manager", "program manager", "product manager", "scrum master", "pmp"],
+    "backend": ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"],
+    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "web designer", "shopify developer"],
+    "mobile": ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"],
+    "qa": ["qa engineer", "qa manager", "quality assurance", "software test engineer", "test engineer", "sdet", "automation tester", "development test"],
+    "mechanical": ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"],
+    "electrical": ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"],
+    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"],
+    "manufacturing": ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"],
+    "hardware": ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"],
+    "product_design": ["product designer", "ux designer", "ui designer", "interaction designer", "visual designer"],
+    "project_management": ["engineering manager", "technical program manager", "technical product manager", "scrum master", "pmp"],
+    "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"],
 }
+
+# Tie-break order for classify_job(): most-specific role first, the broad
+# "software" catch-all last. When two roles score equally the earlier one wins,
+# so "Backend Developer" files under Backend rather than the generic Software
+# Engineering bucket.
+ROLE_PRIORITY = [
+    "genai", "data_engineering", "data", "security", "devops", "fullstack",
+    "backend", "frontend", "mobile", "qa", "mechanical", "electrical", "civil",
+    "manufacturing", "hardware", "product_design", "project_management", "software",
+]
+
+# A role must score at least this much to be assigned; below it the job falls
+# through to the default category instead of a wrong specific one.
+MIN_ROLE_SCORE = 3
 
 # WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
 _JOB_TYPE_IDS = {
@@ -1336,15 +1363,27 @@ def _job_type_id(job: Dict) -> int:
         return 4
     return 2  # default: Full Time
 
+# Default ("catch-all") job-category for jobs that don't match any specific
+# role above MIN_ROLE_SCORE. Previously such jobs were left with NO category and
+# surfaced on the site as "Uncategorized"; now every imported/scraped job gets a
+# real, navigable category by default. Override the name/slug via env if you
+# prefer a different bucket label.
+DEFAULT_JOB_CATEGORY_NAME = os.environ.get("DEFAULT_JOB_CATEGORY_NAME", "Other Jobs")
+DEFAULT_JOB_CATEGORY_SLUG = os.environ.get("DEFAULT_JOB_CATEGORY_SLUG", "other-jobs")
+
 # Human-readable WP Job Manager "job-categories" term names for each role
-# classify_job() can produce. "other" is intentionally excluded: we don't
-# force-assign a category when the keyword scan found no clear match.
+# classify_job() can produce. "other" maps to the default bucket so that — per
+# the requirement that every imported/scraped job be categorised by default — no
+# listing is ever left without a category.
 ROLE_CATEGORY_LABELS = {
     "backend": "Backend Development",
     "frontend": "Frontend Development",
     "fullstack": "Full Stack Development",
     "data": "Data & AI",
-    "devops": "DevOps & SRE",
+    "data_engineering": "Data Engineering",
+    "genai": "GenAI & LLM",
+    "security": "Security & Compliance",
+    "devops": "Cloud & DevOps",
     "mobile": "Mobile Development",
     "qa": "QA & Testing",
     "mechanical": "Mechanical Engineering",
@@ -1352,7 +1391,17 @@ ROLE_CATEGORY_LABELS = {
     "civil": "Civil Engineering",
     "manufacturing": "Manufacturing Engineering",
     "hardware": "Hardware Engineering",
+    "product_design": "Product & Design",
     "project_management": "Project Management",
+    "software": "Software Engineering",
+    "other": DEFAULT_JOB_CATEGORY_NAME,
+}
+
+# Explicit slugs for the role labels whose slugify() output would otherwise
+# differ from the slug the live site already uses. The default bucket needs a
+# fixed slug so its archive URL (/?job_listing_category=other-jobs) is stable.
+ROLE_CATEGORY_SLUGS = {
+    "other": DEFAULT_JOB_CATEGORY_SLUG,
 }
 
 # Experience-level "job-categories" terms. Unlike role (one per job) a listing
@@ -1438,18 +1487,52 @@ def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Op
     return None
 
 
+def _fold(value: str) -> str:
+    """Lowercase + strip accents so keyword matching is robust to ASCII variants
+    (e.g. "méthodes" -> "methodes") and to stray whitespace."""
+    if not value:
+        return ""
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", value).strip().lower()
+
+
 def classify_job(title: str, description: str) -> Dict:
-    txt = (" ".join([title or "", description or ""])).lower()
+    """Classify a job into a role + seniority for WP job-category assignment.
+
+    Role detection is *scored*, not first-match: a keyword hit in the TITLE
+    counts much more than one in the body, multi-word phrases count more than
+    single words, and equal scores break toward the more specific role
+    (ROLE_PRIORITY). role="other" is only returned when nothing clears
+    MIN_ROLE_SCORE — and "other" still maps to a real default category, so every
+    job ends up categorised.
+    """
+    title_l = _fold(title)
+    body_l = _fold(description)[:3000]
+    txt = f"{title_l} {body_l}"
+
     seniority = "unspecified"
     for level, kws in SENIORITY_KEYWORDS.items():
         if any(k in txt for k in kws):
             seniority = level
             break
-    role = "other"
-    for r, kws in ROLE_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            role = r
-            break
+
+    best_role, best_score, best_priority = "other", 0, len(ROLE_PRIORITY) + 1
+    for role_key, kws in ROLE_KEYWORDS.items():
+        score = 0
+        for kw in kws:
+            kw = kw.lower()
+            if kw in title_l:
+                score += 6 if " " in kw else 3
+            if kw in body_l:
+                score += 1
+        if score == 0:
+            continue
+        priority = ROLE_PRIORITY.index(role_key) if role_key in ROLE_PRIORITY else len(ROLE_PRIORITY)
+        if score > best_score or (score == best_score and priority < best_priority):
+            best_role, best_score, best_priority = role_key, score, priority
+
+    role = best_role if best_score >= MIN_ROLE_SCORE else "other"
+
     remote = "remote" if "remote" in txt or "work from home" in txt else "onsite"
     skills = []
     for r, kws in ROLE_KEYWORDS.items():
