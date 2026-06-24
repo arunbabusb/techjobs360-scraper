@@ -37,7 +37,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Build category hierarchy
+      - name: Build category + location hierarchy
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
@@ -50,6 +50,7 @@ jobs:
           if not (js.WP_URL and js.WP_USERNAME and js.WP_APP_PASSWORD):
               print("Missing WP_URL / WP_USERNAME / WP_APP_PASSWORD secrets", flush=True)
               sys.exit(2)
-          links = js.ensure_category_hierarchy()
-          print(f"Done. Parent links applied this run: {links}", flush=True)
+          cat_links = js.ensure_category_hierarchy()
+          region_links = js.ensure_region_hierarchy()
+          print(f"Done. Category parent links: {cat_links} | Region parent links: {region_links}", flush=True)
           PY
