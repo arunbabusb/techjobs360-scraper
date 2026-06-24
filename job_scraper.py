@@ -1495,6 +1495,124 @@ def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Op
     return None
 
 
+# ── Parent grouping for the category menu (UI/UX) ───────────────────────────
+# Umbrella parents that nest the canonical leaf categories, so the site's
+# Job-Categories menu reads as a clean two-level tree instead of a flat list of
+# ~20. Parent (name, slug) -> [child slugs]. The "Other Tech" catch-all and the
+# seniority tags (fresher / off-campus) stay top-level on purpose.
+CATEGORY_GROUPS = {
+    ("Software", "software"): [
+        "backend-development", "frontend-development", "full-stack-development",
+        "mobile-development", "software-engineering",
+    ],
+    ("Data, AI & ML", "data-ai-ml"): [
+        "data-ai", "data-engineering", "genai",
+    ],
+    ("Cloud & Security", "cloud-security"): [
+        "devops-sre", "cybersecurity",
+    ],
+    ("Core Engineering", "core-engineering"): [
+        "mechanical-engineering", "electrical-engineering", "civil-engineering",
+        "manufacturing-engineering", "hardware-engineering",
+    ],
+    ("Design & QA", "design-qa"): [
+        "ui-ux-design", "qa-testing",
+    ],
+    ("Management", "management"): [
+        "project-management", "engineering-management",
+    ],
+}
+# child slug -> (parent name, parent slug)
+CHILD_TO_PARENT = {c: p for p, kids in CATEGORY_GROUPS.items() for c in kids}
+
+
+def ensure_category_hierarchy(session=None) -> int:
+    """Create the umbrella parent categories and nest each canonical leaf under
+    its parent, turning the flat Job-Categories list into a clean two-level menu.
+
+    Idempotent and best-effort (safe to run on every scrape). Returns the number
+    of parent links applied; 0 if nothing was needed or the endpoint is missing.
+    """
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    sess = session or wp_session()
+    base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
+    write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-categories"  # WAF-safe fallback
+
+    terms: Dict[str, Dict] = {}
+    page = 1
+    try:
+        while True:
+            r = sess.get(base, params={"per_page": 100, "page": page, "hide_empty": "false",
+                                       "_fields": "id,slug,parent"}, timeout=30)
+            if r.status_code == 404:
+                logger.warning("job-categories endpoint missing; skipping hierarchy setup")
+                return 0
+            if r.status_code == 400:  # past the last page
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not batch:
+                break
+            for t in batch:
+                if t.get("slug"):
+                    terms[t["slug"]] = {"id": t["id"], "parent": t.get("parent") or 0}
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as e:
+        logger.warning("hierarchy: failed to list categories: %s", e)
+        return 0
+
+    def _create(name, slug):
+        for url in (base, write):  # plain first, WAF-safe fallback
+            try:
+                r = sess.post(url, json={"name": name, "slug": slug}, timeout=20)
+                if r.status_code in (200, 201):
+                    return r.json().get("id")
+            except Exception:
+                continue
+        return None
+
+    def _set_parent(term_id, parent_id):
+        for url in (f"{base}/{term_id}", f"{write}/{term_id}"):
+            try:
+                r = sess.post(url, json={"parent": parent_id}, timeout=20)
+                if r.status_code in (200, 201):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    # 1) ensure each umbrella parent exists
+    parent_ids: Dict[str, int] = {}
+    for (pname, pslug), _kids in CATEGORY_GROUPS.items():
+        if pslug in terms:
+            parent_ids[pslug] = terms[pslug]["id"]
+        else:
+            pid = _create(pname, pslug)
+            if pid:
+                parent_ids[pslug] = pid
+                terms[pslug] = {"id": pid, "parent": 0}
+                logger.info("hierarchy: created parent %s", pslug)
+
+    # 2) nest each existing leaf under its parent (skip if already correct)
+    linked = 0
+    for (pname, pslug), kids in CATEGORY_GROUPS.items():
+        pid = parent_ids.get(pslug)
+        if not pid:
+            continue
+        for cslug in kids:
+            t = terms.get(cslug)
+            if not t or t["id"] == pid or t.get("parent") == pid:
+                continue
+            if _set_parent(t["id"], pid):
+                linked += 1
+                logger.info("hierarchy: nested %s under %s", cslug, pslug)
+    logger.info("hierarchy: %d parent link(s) applied", linked)
+    return linked
+
+
 def _fold(value: str) -> str:
     """Lowercase + strip accents so keyword matching is robust to ASCII variants
     (e.g. "méthodes" -> "methodes") and to stray whitespace."""
@@ -1634,6 +1752,13 @@ def main():
 
     # Guard: fix any corrupt _company_name / _job_location added by WP Automation Pro
     validate_recent_meta(hours_back=72)
+
+    # Keep the Job-Categories menu tidy: ensure umbrella parents exist and the
+    # canonical leaves are nested under them (best-effort, never blocks scraping).
+    try:
+        ensure_category_hierarchy()
+    except Exception as e:
+        logger.warning("category hierarchy setup skipped: %s", e)
 
     # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
     # Instead of O(n) linear search for every job, use O(1) set lookup
