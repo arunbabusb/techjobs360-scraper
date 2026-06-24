@@ -1201,6 +1201,17 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         if sid and sid not in category_ids:
             category_ids.append(sid)
 
+    # Location → WP job_listing_region term. The scraper used to file no region
+    # at all (location lived only in meta), so jobs were invisible to location
+    # browsing. Assign the country (read from the location string), else
+    # Remote/Global, else the continent being processed.
+    region_ids: List[int] = []
+    region_slug, region_name = classify_region(location, continent_id, work_type == "remote")
+    if region_name:
+        reg_id = _get_or_create_region_id(region_name, region_slug)
+        if reg_id:
+            region_ids.append(reg_id)
+
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
@@ -1250,6 +1261,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     if category_ids:
         job_manager_payload["job-categories"] = category_ids
+    if region_ids:
+        job_manager_payload["job_listing_region"] = region_ids
 
     sess = wp_session()
 
@@ -1613,6 +1626,196 @@ def ensure_category_hierarchy(session=None) -> int:
     return linked
 
 
+# ── Location taxonomy (job_listing_region) ──────────────────────────────────
+# The scraper used to file NO location term on jobs (only a visual badge), so new
+# listings were invisible to location browsing. We now assign a job_listing_region
+# term to every job — the country when we can read it from the location string,
+# else Remote/Global, else the continent being processed — and nest countries
+# under their continent for a clean two-level location menu.
+REMOTE_REGION = ("remote-global", "Remote/Global")  # (slug, name)
+
+# Continent region slug -> display name (top-level parents).
+REGION_CONTINENTS = {
+    "asia": "Asia",
+    "europe": "Europe",
+    "north-america": "North America",
+    "latin-america": "Latin America",
+    "africa": "Africa",
+    "oceania": "Oceania",
+}
+# scraper continent_id -> continent region slug (fallback when no country matches).
+CONTINENT_ID_TO_REGION = {
+    "asia": "asia", "europe": "europe", "north_america": "north-america",
+    "south_america": "latin-america", "africa": "africa", "oceania": "oceania",
+}
+# country region slug -> (display name, continent slug, match keywords). Keywords
+# are matched whole-word against the folded location string (country names +
+# major cities + common variants), so "London, UK" -> united-kingdom etc.
+REGION_COUNTRIES = {
+    "india":          ("India", "asia", ["india", "bengaluru", "bangalore", "mumbai", "delhi", "new delhi", "noida", "gurgaon", "gurugram", "pune", "hyderabad", "kolkata", "ahmedabad", "kochi", "chennai", "karnataka", "maharashtra", "telangana"]),
+    "china":          ("China", "asia", ["china", "beijing", "shanghai", "shenzhen"]),
+    "japan":          ("Japan", "asia", ["japan", "tokyo", "osaka"]),
+    "south-korea":    ("South Korea", "asia", ["south korea", "korea", "seoul"]),
+    "singapore":      ("Singapore", "asia", ["singapore"]),
+    "uae":            ("UAE", "asia", ["uae", "united arab emirates", "dubai", "abu dhabi"]),
+    "united-kingdom": ("United Kingdom", "europe", ["united kingdom", "uk", "england", "london", "manchester", "scotland", "wales", "birmingham", "edinburgh"]),
+    "germany":        ("Germany", "europe", ["germany", "deutschland", "berlin", "munich", "munchen", "hamburg", "frankfurt", "cologne"]),
+    "france":         ("France", "europe", ["france", "paris", "lyon", "toulouse"]),
+    "netherlands":    ("Netherlands", "europe", ["netherlands", "amsterdam", "rotterdam", "holland", "the hague", "utrecht"]),
+    "spain":          ("Spain", "europe", ["spain", "madrid", "barcelona", "valencia"]),
+    "ireland":        ("Ireland", "europe", ["ireland", "dublin", "cork"]),
+    "united-states":  ("United States", "north-america", ["united states", "usa", "u s a", "u s", "america", "san francisco", "new york", "seattle", "austin", "boston", "los angeles", "chicago", "denver", "california", "texas", "remote us"]),
+    "canada":         ("Canada", "north-america", ["canada", "toronto", "vancouver", "montreal", "ontario", "ottawa"]),
+    "mexico":         ("Mexico", "north-america", ["mexico", "mexico city", "guadalajara", "monterrey"]),
+    "brazil":         ("Brazil", "latin-america", ["brazil", "brasil", "sao paulo", "rio de janeiro", "belo horizonte"]),
+    "argentina":      ("Argentina", "latin-america", ["argentina", "buenos aires", "cordoba"]),
+    "colombia":       ("Colombia", "latin-america", ["colombia", "bogota", "medellin"]),
+    "south-africa":   ("South Africa", "africa", ["south africa", "cape town", "johannesburg", "pretoria", "durban"]),
+    "nigeria":        ("Nigeria", "africa", ["nigeria", "lagos", "abuja"]),
+    "egypt":          ("Egypt", "africa", ["egypt", "cairo"]),
+    "kenya":          ("Kenya", "africa", ["kenya", "nairobi"]),
+    "morocco":        ("Morocco", "africa", ["morocco", "casablanca", "rabat"]),
+    "australia":      ("Australia", "oceania", ["australia", "sydney", "melbourne", "brisbane", "perth", "canberra"]),
+}
+# continent slug -> [country slugs] (for the location menu hierarchy).
+REGION_GROUPS: Dict[str, List[str]] = {}
+for _cslug, (_n, _cont, _kw) in REGION_COUNTRIES.items():
+    REGION_GROUPS.setdefault(_cont, []).append(_cslug)
+
+_JOB_REGION_CACHE: Dict[str, Optional[int]] = {}
+_JOB_REGION_ENDPOINT_MISSING = False
+
+
+def classify_region(location: str, continent_id: str = "", is_remote: bool = False) -> Tuple[Optional[str], Optional[str]]:
+    """Return (region_slug, region_name) for a job. Country match wins (most
+    specific), else Remote/Global for remote roles, else the continent processed.
+    Returns (None, None) only when nothing at all can be inferred."""
+    loc = _fold(location)
+    if loc:
+        for slug, (name, _cont, kws) in REGION_COUNTRIES.items():
+            for kw in kws:
+                if re.search(r"\b" + re.escape(kw) + r"\b", loc):
+                    return slug, name
+    if is_remote or (loc and any(w in loc for w in ("remote", "work from home", "wfh", "anywhere"))):
+        return REMOTE_REGION
+    cont_slug = CONTINENT_ID_TO_REGION.get(continent_id or "")
+    if cont_slug:
+        return cont_slug, REGION_CONTINENTS[cont_slug]
+    return None, None
+
+
+def _get_or_create_region_id(name: str, slug: Optional[str] = None) -> Optional[int]:
+    """Look up (or create) a WP Job Manager job_listing_region term, cached.
+    Returns None (without raising) if the Regions addon/endpoint is absent."""
+    global _JOB_REGION_ENDPOINT_MISSING
+    if _JOB_REGION_ENDPOINT_MISSING or name in _JOB_REGION_CACHE:
+        return _JOB_REGION_CACHE.get(name)
+    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing_region"
+    slug = slug or slugify(name)
+    sess = wp_session()
+    try:
+        resp = sess.get(endpoint, params={"slug": slug}, timeout=15)
+        if resp.status_code == 404:
+            logger.warning("job_listing_region endpoint missing (Regions addon not active?); skipping region assignment")
+            _JOB_REGION_ENDPOINT_MISSING = True
+            return None
+        resp.raise_for_status()
+        existing = resp.json()
+        if existing:
+            _JOB_REGION_CACHE[name] = existing[0]["id"]
+            return existing[0]["id"]
+        resp = sess.post(endpoint, json={"name": name, "slug": slug}, timeout=15)
+        if resp.status_code == 201:
+            _JOB_REGION_CACHE[name] = resp.json()["id"]
+            return _JOB_REGION_CACHE[name]
+        logger.warning("Could not create job_listing_region %r: %s %s", name, resp.status_code, (resp.text or "")[:200])
+    except Exception as e:
+        logger.warning("job_listing_region lookup/create failed for %r: %s", name, e)
+    _JOB_REGION_CACHE[name] = None
+    return None
+
+
+def ensure_region_hierarchy(session=None) -> int:
+    """Create the continent parents and nest each country region under its
+    continent, for a clean two-level location menu. Idempotent / best-effort."""
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    sess = session or wp_session()
+    base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing_region"
+    write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job_listing_region"
+
+    terms: Dict[str, Dict] = {}
+    page = 1
+    try:
+        while True:
+            r = sess.get(base, params={"per_page": 100, "page": page, "hide_empty": "false",
+                                       "_fields": "id,slug,parent"}, timeout=30)
+            if r.status_code == 404:
+                logger.warning("job_listing_region endpoint missing; skipping region hierarchy")
+                return 0
+            if r.status_code == 400:
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not batch:
+                break
+            for t in batch:
+                if t.get("slug"):
+                    terms[t["slug"]] = {"id": t["id"], "parent": t.get("parent") or 0}
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as e:
+        logger.warning("region hierarchy: failed to list regions: %s", e)
+        return 0
+
+    def _create(name, slug):
+        for url in (base, write):
+            try:
+                r = sess.post(url, json={"name": name, "slug": slug}, timeout=20)
+                if r.status_code in (200, 201):
+                    return r.json().get("id")
+            except Exception:
+                continue
+        return None
+
+    def _set_parent(term_id, parent_id):
+        for url in (f"{base}/{term_id}", f"{write}/{term_id}"):
+            try:
+                r = sess.post(url, json={"parent": parent_id}, timeout=20)
+                if r.status_code in (200, 201):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    parent_ids: Dict[str, int] = {}
+    for cslug, cname in REGION_CONTINENTS.items():
+        if cslug in terms:
+            parent_ids[cslug] = terms[cslug]["id"]
+        else:
+            pid = _create(cname, cslug)
+            if pid:
+                parent_ids[cslug] = pid
+                terms[cslug] = {"id": pid, "parent": 0}
+                logger.info("region hierarchy: created continent %s", cslug)
+
+    linked = 0
+    for cslug, country_slugs in REGION_GROUPS.items():
+        pid = parent_ids.get(cslug)
+        if not pid:
+            continue
+        for country in country_slugs:
+            t = terms.get(country)
+            if not t or t["id"] == pid or t.get("parent") == pid:
+                continue
+            if _set_parent(t["id"], pid):
+                linked += 1
+                logger.info("region hierarchy: nested %s under %s", country, cslug)
+    logger.info("region hierarchy: %d parent link(s) applied", linked)
+    return linked
+
+
 def _fold(value: str) -> str:
     """Lowercase + strip accents so keyword matching is robust to ASCII variants
     (e.g. "méthodes" -> "methodes") and to stray whitespace."""
@@ -1753,12 +1956,16 @@ def main():
     # Guard: fix any corrupt _company_name / _job_location added by WP Automation Pro
     validate_recent_meta(hours_back=72)
 
-    # Keep the Job-Categories menu tidy: ensure umbrella parents exist and the
-    # canonical leaves are nested under them (best-effort, never blocks scraping).
+    # Keep the Job-Categories and Location menus tidy: ensure umbrella parents
+    # exist and leaves/countries are nested (best-effort, never blocks scraping).
     try:
         ensure_category_hierarchy()
     except Exception as e:
         logger.warning("category hierarchy setup skipped: %s", e)
+    try:
+        ensure_region_hierarchy()
+    except Exception as e:
+        logger.warning("region hierarchy setup skipped: %s", e)
 
     # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
     # Instead of O(n) linear search for every job, use O(1) set lookup
