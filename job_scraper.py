@@ -25,6 +25,7 @@ import html
 import logging
 import hashlib
 import random
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 from urllib.parse import quote, urljoin, urlparse
@@ -1184,20 +1185,32 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # Detect employment type → WP Job Manager taxonomy term ID
     job_type_id = _job_type_id(job)
 
-    # Classification → WP job-categories term IDs. A job is filed under its role
-    # (Backend, Data, …) AND, when it's an early-career listing, under the
-    # experience-level categories the homepage advertises (Fresher / Off-Campus).
-    # Those used to be assigned for nobody, so the sections sat empty.
+    # Classification → WP job-categories term IDs. Every job is filed under a
+    # role category (Backend, Data, … or the default "Other Tech" bucket when no
+    # specific role matches, so nothing is ever left "Uncategorized") AND, when
+    # it's an early-career listing, under the experience-level categories the
+    # homepage advertises (Fresher / Off-Campus).
     category_ids: List[int] = []
-    role_label = ROLE_CATEGORY_LABELS.get(cls.get("role") or "")
-    if role_label:
-        rid = _get_or_create_job_category_id(role_label)
-        if rid:
-            category_ids.append(rid)
+    role_key = cls.get("role") or "other"
+    role_label = ROLE_CATEGORY_LABELS.get(role_key) or DEFAULT_JOB_CATEGORY_NAME
+    rid = _get_or_create_job_category_id(role_label, ROLE_CATEGORY_SLUGS.get(role_key))
+    if rid:
+        category_ids.append(rid)
     for term_name, term_slug in seniority_category_terms(title, description_raw, seniority):
         sid = _get_or_create_job_category_id(term_name, term_slug)
         if sid and sid not in category_ids:
             category_ids.append(sid)
+
+    # Location → WP job_listing_region term. The scraper used to file no region
+    # at all (location lived only in meta), so jobs were invisible to location
+    # browsing. Assign the country (read from the location string), else
+    # Remote/Global, else the continent being processed.
+    region_ids: List[int] = []
+    region_slug, region_name = classify_region(location, continent_id, work_type == "remote")
+    if region_name:
+        reg_id = _get_or_create_region_id(region_name, region_slug)
+        if reg_id:
+            region_ids.append(reg_id)
 
     # WP Job Manager payload
     job_manager_payload = {
@@ -1248,6 +1261,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     if category_ids:
         job_manager_payload["job-categories"] = category_ids
+    if region_ids:
+        job_manager_payload["job_listing_region"] = region_ids
 
     sess = wp_session()
 
@@ -1287,21 +1302,48 @@ SENIORITY_KEYWORDS = {
                "off campus", "off-campus", "campus hiring", "campus drive",
                "trainee", "no experience required", "0-1 years", "0-2 years"]
 }
+# Role keyword sets for classify_job(). Kept in sync with the daily
+# categorise-live-jobs.yml workflow so a freshly-scraped job and the live
+# re-categorisation pass agree on the same job-category slug (no churn).
+# Phrases are intentionally specific ("java developer", not bare "java") so a
+# description that merely *mentions* a language doesn't mis-file the role; the
+# broad "software" catch-all + the guaranteed default below cover the long tail.
 ROLE_KEYWORDS = {
-    "backend": ["backend", "backend engineer", "java", "golang", "python", "ruby", "node"],
-    "frontend": ["frontend", "react", "angular", "vue", "javascript", "css", "html"],
+    "genai": ["genai", "generative ai", "agentic ai", "ai engineer", "llm", "large language model", "rag", "prompt engineer", "forward deployed engineer"],
+    "data_engineering": ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse", "analytics engineer"],
+    "data": ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer"],
+    "security": ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"],
+    "devops": ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"],
     "fullstack": ["full stack", "full-stack", "fullstack"],
-    "data": ["data", "data scientist", "data engineer", "ml", "machine learning"],
-    "devops": ["devops", "site reliability", "sre", "infrastructure", "ci/cd"],
-    "mobile": ["ios", "android", "mobile", "react native", "flutter"],
-    "qa": ["qa", "quality assurance", "tester", "automation"],
-    "mechanical": ["mechanical engineer", "mechanical engineering", "solidworks", "autocad", "hvac", "thermal engineering"],
-    "electrical": ["electrical engineer", "electrical engineering", "circuit design", "pcb design", "power systems"],
-    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer"],
-    "manufacturing": ["manufacturing engineer", "production engineer", "industrial engineer", "process engineer", "six sigma", "lean manufacturing"],
-    "hardware": ["hardware engineer", "embedded systems", "firmware", "fpga", "asic"],
-    "project_management": ["project manager", "program manager", "product manager", "scrum master", "pmp"],
+    "backend": ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"],
+    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "shopify developer"],
+    "mobile": ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"],
+    "qa": ["qa engineer", "qa analyst", "qa manager", "quality assurance", "quality engineer", "software test engineer", "test engineer", "sdet", "qa automation", "test automation", "automation tester", "development test"],
+    "mechanical": ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"],
+    "electrical": ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"],
+    "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"],
+    "manufacturing": ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"],
+    "hardware": ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"],
+    "design": ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma"],
+    "engineering_management": ["engineering manager", "engineering management", "head of engineering", "director of engineering", "engineering director", "vp of engineering", "vp engineering"],
+    "project_management": ["project manager", "program manager", "technical program manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "delivery manager", "project management"],
+    "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"],
 }
+
+# Tie-break order for classify_job(): most-specific role first, the broad
+# "software" catch-all last. When two roles score equally the earlier one wins,
+# so "Backend Developer" files under Backend rather than the generic Software
+# Engineering bucket, and "Engineering Manager" beats Project Management.
+ROLE_PRIORITY = [
+    "genai", "data_engineering", "data", "security", "devops",
+    "engineering_management", "fullstack", "backend", "frontend", "mobile", "qa",
+    "mechanical", "electrical", "civil", "manufacturing", "hardware", "design",
+    "project_management", "software",
+]
+
+# A role must score at least this much to be assigned; below it the job falls
+# through to the default category instead of a wrong specific one.
+MIN_ROLE_SCORE = 3
 
 # WP Job Manager job-type term IDs (from /wp-json/wp/v2/job-types)
 _JOB_TYPE_IDS = {
@@ -1336,24 +1378,52 @@ def _job_type_id(job: Dict) -> int:
         return 4
     return 2  # default: Full Time
 
-# Human-readable WP Job Manager "job-categories" term names for each role
-# classify_job() can produce. "other" is intentionally excluded: we don't
-# force-assign a category when the keyword scan found no clear match.
-ROLE_CATEGORY_LABELS = {
-    "backend": "Backend Development",
-    "frontend": "Frontend Development",
-    "fullstack": "Full Stack Development",
-    "data": "Data & AI",
-    "devops": "DevOps & SRE",
-    "mobile": "Mobile Development",
-    "qa": "QA & Testing",
-    "mechanical": "Mechanical Engineering",
-    "electrical": "Electrical Engineering",
-    "civil": "Civil Engineering",
-    "manufacturing": "Manufacturing Engineering",
-    "hardware": "Hardware Engineering",
-    "project_management": "Project Management",
+# ── Canonical job-category taxonomy ─────────────────────────────────────────
+# (name, slug) for every role classify_job() can produce. The names and slugs
+# MATCH the live techjobs360.com job_listing_category terms, so the scraper, the
+# backfill, the migrate script and the daily live re-categorisation all file jobs
+# under the SAME existing categories — no duplicate/parallel terms get created.
+#
+# "other" is the default catch-all ("Other Tech", an established 400+ job
+# category) so that every imported/scraped job is categorised by default and
+# nothing is ever left "Uncategorized". Where the site had two overlapping
+# categories we keep the established one (DevOps & SRE over Cloud & DevOps,
+# Cybersecurity over Security & Compliance, UI/UX Design over Product & Design)
+# and let the live workflow merge the duplicates in.
+ROLE_CATEGORIES = {
+    # role_key:                 (display name,              existing site slug)
+    "genai":                    ("GenAI & LLM",            "genai"),
+    "data_engineering":         ("Data Engineering",       "data-engineering"),
+    "data":                     ("Data & AI",              "data-ai"),
+    "security":                 ("Cybersecurity",          "cybersecurity"),
+    "devops":                   ("DevOps & SRE",           "devops-sre"),
+    "fullstack":                ("Full Stack Development", "full-stack-development"),
+    "backend":                  ("Backend Development",    "backend-development"),
+    "frontend":                 ("Frontend Development",   "frontend-development"),
+    "mobile":                   ("Mobile Development",     "mobile-development"),
+    "qa":                       ("QA & Testing",           "qa-testing"),
+    "mechanical":               ("Mechanical Engineering", "mechanical-engineering"),
+    "electrical":               ("Electrical Engineering", "electrical-engineering"),
+    "civil":                    ("Civil Engineering",      "civil-engineering"),
+    "manufacturing":            ("Manufacturing Engineering", "manufacturing-engineering"),
+    "hardware":                 ("Hardware Engineering",   "hardware-engineering"),
+    "design":                   ("UI/UX Design",           "ui-ux-design"),
+    "engineering_management":   ("Engineering Management", "engineering-management"),
+    "project_management":       ("Project Management",     "project-management"),
+    "software":                 ("Software Engineering",   "software-engineering"),
+    "other":                    ("Other Tech",             "other-tech"),
 }
+
+# Default ("catch-all") category for jobs that match no specific role above
+# MIN_ROLE_SCORE. Override via env if you prefer a different bucket label.
+DEFAULT_JOB_CATEGORY_NAME = os.environ.get("DEFAULT_JOB_CATEGORY_NAME", ROLE_CATEGORIES["other"][0])
+DEFAULT_JOB_CATEGORY_SLUG = os.environ.get("DEFAULT_JOB_CATEGORY_SLUG", ROLE_CATEGORIES["other"][1])
+
+# Backward-compatible views derived from the single source of truth above.
+ROLE_CATEGORY_LABELS = {key: name for key, (name, _slug) in ROLE_CATEGORIES.items()}
+ROLE_CATEGORY_LABELS["other"] = DEFAULT_JOB_CATEGORY_NAME
+ROLE_CATEGORY_SLUGS = {key: slug for key, (_name, slug) in ROLE_CATEGORIES.items()}
+ROLE_CATEGORY_SLUGS["other"] = DEFAULT_JOB_CATEGORY_SLUG
 
 # Experience-level "job-categories" terms. Unlike role (one per job) a listing
 # can match several of these — an off-campus drive is also entry-level — so
@@ -1438,18 +1508,360 @@ def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Op
     return None
 
 
+# ── Parent grouping for the category menu (UI/UX) ───────────────────────────
+# Umbrella parents that nest the canonical leaf categories, so the site's
+# Job-Categories menu reads as a clean two-level tree instead of a flat list of
+# ~20. Parent (name, slug) -> [child slugs]. The "Other Tech" catch-all and the
+# seniority tags (fresher / off-campus) stay top-level on purpose.
+CATEGORY_GROUPS = {
+    ("Software", "software"): [
+        "backend-development", "frontend-development", "full-stack-development",
+        "mobile-development", "software-engineering",
+    ],
+    ("Data, AI & ML", "data-ai-ml"): [
+        "data-ai", "data-engineering", "genai",
+    ],
+    ("Cloud & Security", "cloud-security"): [
+        "devops-sre", "cybersecurity",
+    ],
+    ("Core Engineering", "core-engineering"): [
+        "mechanical-engineering", "electrical-engineering", "civil-engineering",
+        "manufacturing-engineering", "hardware-engineering",
+    ],
+    ("Design & QA", "design-qa"): [
+        "ui-ux-design", "qa-testing",
+    ],
+    ("Management", "management"): [
+        "project-management", "engineering-management",
+    ],
+}
+# child slug -> (parent name, parent slug)
+CHILD_TO_PARENT = {c: p for p, kids in CATEGORY_GROUPS.items() for c in kids}
+
+
+def ensure_category_hierarchy(session=None) -> int:
+    """Create the umbrella parent categories and nest each canonical leaf under
+    its parent, turning the flat Job-Categories list into a clean two-level menu.
+
+    Idempotent and best-effort (safe to run on every scrape). Returns the number
+    of parent links applied; 0 if nothing was needed or the endpoint is missing.
+    """
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    sess = session or wp_session()
+    base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
+    write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-categories"  # WAF-safe fallback
+
+    terms: Dict[str, Dict] = {}
+    page = 1
+    try:
+        while True:
+            r = sess.get(base, params={"per_page": 100, "page": page, "hide_empty": "false",
+                                       "_fields": "id,slug,parent"}, timeout=30)
+            if r.status_code == 404:
+                logger.warning("job-categories endpoint missing; skipping hierarchy setup")
+                return 0
+            if r.status_code == 400:  # past the last page
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not batch:
+                break
+            for t in batch:
+                if t.get("slug"):
+                    terms[t["slug"]] = {"id": t["id"], "parent": t.get("parent") or 0}
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as e:
+        logger.warning("hierarchy: failed to list categories: %s", e)
+        return 0
+
+    def _create(name, slug):
+        for url in (base, write):  # plain first, WAF-safe fallback
+            try:
+                r = sess.post(url, json={"name": name, "slug": slug}, timeout=20)
+                if r.status_code in (200, 201):
+                    return r.json().get("id")
+            except Exception:
+                continue
+        return None
+
+    def _set_parent(term_id, parent_id):
+        for url in (f"{base}/{term_id}", f"{write}/{term_id}"):
+            try:
+                r = sess.post(url, json={"parent": parent_id}, timeout=20)
+                if r.status_code in (200, 201):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    # 1) ensure each umbrella parent exists
+    parent_ids: Dict[str, int] = {}
+    for (pname, pslug), _kids in CATEGORY_GROUPS.items():
+        if pslug in terms:
+            parent_ids[pslug] = terms[pslug]["id"]
+        else:
+            pid = _create(pname, pslug)
+            if pid:
+                parent_ids[pslug] = pid
+                terms[pslug] = {"id": pid, "parent": 0}
+                logger.info("hierarchy: created parent %s", pslug)
+
+    # 2) nest each existing leaf under its parent (skip if already correct)
+    linked = 0
+    for (pname, pslug), kids in CATEGORY_GROUPS.items():
+        pid = parent_ids.get(pslug)
+        if not pid:
+            continue
+        for cslug in kids:
+            t = terms.get(cslug)
+            if not t or t["id"] == pid or t.get("parent") == pid:
+                continue
+            if _set_parent(t["id"], pid):
+                linked += 1
+                logger.info("hierarchy: nested %s under %s", cslug, pslug)
+    logger.info("hierarchy: %d parent link(s) applied", linked)
+    return linked
+
+
+# ── Location taxonomy (job_listing_region) ──────────────────────────────────
+# The scraper used to file NO location term on jobs (only a visual badge), so new
+# listings were invisible to location browsing. We now assign a job_listing_region
+# term to every job — the country when we can read it from the location string,
+# else Remote/Global, else the continent being processed — and nest countries
+# under their continent for a clean two-level location menu.
+REMOTE_REGION = ("remote-global", "Remote/Global")  # (slug, name)
+
+# Continent region slug -> display name (top-level parents).
+REGION_CONTINENTS = {
+    "asia": "Asia",
+    "europe": "Europe",
+    "north-america": "North America",
+    "latin-america": "Latin America",
+    "africa": "Africa",
+    "oceania": "Oceania",
+}
+# scraper continent_id -> continent region slug (fallback when no country matches).
+CONTINENT_ID_TO_REGION = {
+    "asia": "asia", "europe": "europe", "north_america": "north-america",
+    "south_america": "latin-america", "africa": "africa", "oceania": "oceania",
+}
+# country region slug -> (display name, continent slug, match keywords). Keywords
+# are matched whole-word against the folded location string (country names +
+# major cities + common variants), so "London, UK" -> united-kingdom etc.
+REGION_COUNTRIES = {
+    "india":          ("India", "asia", ["india", "bengaluru", "bangalore", "mumbai", "delhi", "new delhi", "noida", "gurgaon", "gurugram", "pune", "hyderabad", "kolkata", "ahmedabad", "kochi", "chennai", "karnataka", "maharashtra", "telangana"]),
+    "china":          ("China", "asia", ["china", "beijing", "shanghai", "shenzhen"]),
+    "japan":          ("Japan", "asia", ["japan", "tokyo", "osaka"]),
+    "south-korea":    ("South Korea", "asia", ["south korea", "korea", "seoul"]),
+    "singapore":      ("Singapore", "asia", ["singapore"]),
+    "uae":            ("UAE", "asia", ["uae", "united arab emirates", "dubai", "abu dhabi"]),
+    "united-kingdom": ("United Kingdom", "europe", ["united kingdom", "uk", "england", "london", "manchester", "scotland", "wales", "birmingham", "edinburgh"]),
+    "germany":        ("Germany", "europe", ["germany", "deutschland", "berlin", "munich", "munchen", "hamburg", "frankfurt", "cologne"]),
+    "france":         ("France", "europe", ["france", "paris", "lyon", "toulouse"]),
+    "netherlands":    ("Netherlands", "europe", ["netherlands", "amsterdam", "rotterdam", "holland", "the hague", "utrecht"]),
+    "spain":          ("Spain", "europe", ["spain", "madrid", "barcelona", "valencia"]),
+    "ireland":        ("Ireland", "europe", ["ireland", "dublin", "cork"]),
+    "united-states":  ("United States", "north-america", ["united states", "usa", "u s a", "u s", "america", "san francisco", "new york", "seattle", "austin", "boston", "los angeles", "chicago", "denver", "california", "texas", "remote us"]),
+    "canada":         ("Canada", "north-america", ["canada", "toronto", "vancouver", "montreal", "ontario", "ottawa"]),
+    "mexico":         ("Mexico", "north-america", ["mexico", "mexico city", "guadalajara", "monterrey"]),
+    "brazil":         ("Brazil", "latin-america", ["brazil", "brasil", "sao paulo", "rio de janeiro", "belo horizonte"]),
+    "argentina":      ("Argentina", "latin-america", ["argentina", "buenos aires", "cordoba"]),
+    "colombia":       ("Colombia", "latin-america", ["colombia", "bogota", "medellin"]),
+    "south-africa":   ("South Africa", "africa", ["south africa", "cape town", "johannesburg", "pretoria", "durban"]),
+    "nigeria":        ("Nigeria", "africa", ["nigeria", "lagos", "abuja"]),
+    "egypt":          ("Egypt", "africa", ["egypt", "cairo"]),
+    "kenya":          ("Kenya", "africa", ["kenya", "nairobi"]),
+    "morocco":        ("Morocco", "africa", ["morocco", "casablanca", "rabat"]),
+    "australia":      ("Australia", "oceania", ["australia", "sydney", "melbourne", "brisbane", "perth", "canberra"]),
+}
+# continent slug -> [country slugs] (for the location menu hierarchy).
+REGION_GROUPS: Dict[str, List[str]] = {}
+for _cslug, (_n, _cont, _kw) in REGION_COUNTRIES.items():
+    REGION_GROUPS.setdefault(_cont, []).append(_cslug)
+
+_JOB_REGION_CACHE: Dict[str, Optional[int]] = {}
+_JOB_REGION_ENDPOINT_MISSING = False
+
+
+def classify_region(location: str, continent_id: str = "", is_remote: bool = False) -> Tuple[Optional[str], Optional[str]]:
+    """Return (region_slug, region_name) for a job. Country match wins (most
+    specific), else Remote/Global for remote roles, else the continent processed.
+    Returns (None, None) only when nothing at all can be inferred."""
+    loc = _fold(location)
+    if loc:
+        for slug, (name, _cont, kws) in REGION_COUNTRIES.items():
+            for kw in kws:
+                if re.search(r"\b" + re.escape(kw) + r"\b", loc):
+                    return slug, name
+    if is_remote or (loc and any(w in loc for w in ("remote", "work from home", "wfh", "anywhere"))):
+        return REMOTE_REGION
+    cont_slug = CONTINENT_ID_TO_REGION.get(continent_id or "")
+    if cont_slug:
+        return cont_slug, REGION_CONTINENTS[cont_slug]
+    return None, None
+
+
+def _get_or_create_region_id(name: str, slug: Optional[str] = None) -> Optional[int]:
+    """Look up (or create) a WP Job Manager job_listing_region term, cached.
+    Returns None (without raising) if the Regions addon/endpoint is absent."""
+    global _JOB_REGION_ENDPOINT_MISSING
+    if _JOB_REGION_ENDPOINT_MISSING or name in _JOB_REGION_CACHE:
+        return _JOB_REGION_CACHE.get(name)
+    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing_region"
+    slug = slug or slugify(name)
+    sess = wp_session()
+    try:
+        resp = sess.get(endpoint, params={"slug": slug}, timeout=15)
+        if resp.status_code == 404:
+            logger.warning("job_listing_region endpoint missing (Regions addon not active?); skipping region assignment")
+            _JOB_REGION_ENDPOINT_MISSING = True
+            return None
+        resp.raise_for_status()
+        existing = resp.json()
+        if existing:
+            _JOB_REGION_CACHE[name] = existing[0]["id"]
+            return existing[0]["id"]
+        resp = sess.post(endpoint, json={"name": name, "slug": slug}, timeout=15)
+        if resp.status_code == 201:
+            _JOB_REGION_CACHE[name] = resp.json()["id"]
+            return _JOB_REGION_CACHE[name]
+        logger.warning("Could not create job_listing_region %r: %s %s", name, resp.status_code, (resp.text or "")[:200])
+    except Exception as e:
+        logger.warning("job_listing_region lookup/create failed for %r: %s", name, e)
+    _JOB_REGION_CACHE[name] = None
+    return None
+
+
+def ensure_region_hierarchy(session=None) -> int:
+    """Create the continent parents and nest each country region under its
+    continent, for a clean two-level location menu. Idempotent / best-effort."""
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    sess = session or wp_session()
+    base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing_region"
+    write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job_listing_region"
+
+    terms: Dict[str, Dict] = {}
+    page = 1
+    try:
+        while True:
+            r = sess.get(base, params={"per_page": 100, "page": page, "hide_empty": "false",
+                                       "_fields": "id,slug,parent"}, timeout=30)
+            if r.status_code == 404:
+                logger.warning("job_listing_region endpoint missing; skipping region hierarchy")
+                return 0
+            if r.status_code == 400:
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not batch:
+                break
+            for t in batch:
+                if t.get("slug"):
+                    terms[t["slug"]] = {"id": t["id"], "parent": t.get("parent") or 0}
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as e:
+        logger.warning("region hierarchy: failed to list regions: %s", e)
+        return 0
+
+    def _create(name, slug):
+        for url in (base, write):
+            try:
+                r = sess.post(url, json={"name": name, "slug": slug}, timeout=20)
+                if r.status_code in (200, 201):
+                    return r.json().get("id")
+            except Exception:
+                continue
+        return None
+
+    def _set_parent(term_id, parent_id):
+        for url in (f"{base}/{term_id}", f"{write}/{term_id}"):
+            try:
+                r = sess.post(url, json={"parent": parent_id}, timeout=20)
+                if r.status_code in (200, 201):
+                    return True
+            except Exception:
+                continue
+        return False
+
+    parent_ids: Dict[str, int] = {}
+    for cslug, cname in REGION_CONTINENTS.items():
+        if cslug in terms:
+            parent_ids[cslug] = terms[cslug]["id"]
+        else:
+            pid = _create(cname, cslug)
+            if pid:
+                parent_ids[cslug] = pid
+                terms[cslug] = {"id": pid, "parent": 0}
+                logger.info("region hierarchy: created continent %s", cslug)
+
+    linked = 0
+    for cslug, country_slugs in REGION_GROUPS.items():
+        pid = parent_ids.get(cslug)
+        if not pid:
+            continue
+        for country in country_slugs:
+            t = terms.get(country)
+            if not t or t["id"] == pid or t.get("parent") == pid:
+                continue
+            if _set_parent(t["id"], pid):
+                linked += 1
+                logger.info("region hierarchy: nested %s under %s", country, cslug)
+    logger.info("region hierarchy: %d parent link(s) applied", linked)
+    return linked
+
+
+def _fold(value: str) -> str:
+    """Lowercase + strip accents so keyword matching is robust to ASCII variants
+    (e.g. "méthodes" -> "methodes") and to stray whitespace."""
+    if not value:
+        return ""
+    value = unicodedata.normalize("NFKD", value).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"\s+", " ", value).strip().lower()
+
+
 def classify_job(title: str, description: str) -> Dict:
-    txt = (" ".join([title or "", description or ""])).lower()
+    """Classify a job into a role + seniority for WP job-category assignment.
+
+    Role detection is *scored*, not first-match: a keyword hit in the TITLE
+    counts much more than one in the body, multi-word phrases count more than
+    single words, and equal scores break toward the more specific role
+    (ROLE_PRIORITY). role="other" is only returned when nothing clears
+    MIN_ROLE_SCORE — and "other" still maps to a real default category, so every
+    job ends up categorised.
+    """
+    title_l = _fold(title)
+    body_l = _fold(description)[:3000]
+    txt = f"{title_l} {body_l}"
+
     seniority = "unspecified"
     for level, kws in SENIORITY_KEYWORDS.items():
         if any(k in txt for k in kws):
             seniority = level
             break
-    role = "other"
-    for r, kws in ROLE_KEYWORDS.items():
-        if any(k in txt for k in kws):
-            role = r
-            break
+
+    best_role, best_score, best_priority = "other", 0, len(ROLE_PRIORITY) + 1
+    for role_key, kws in ROLE_KEYWORDS.items():
+        score = 0
+        for kw in kws:
+            kw = kw.lower()
+            if kw in title_l:
+                score += 6 if " " in kw else 3
+            if kw in body_l:
+                score += 1
+        if score == 0:
+            continue
+        priority = ROLE_PRIORITY.index(role_key) if role_key in ROLE_PRIORITY else len(ROLE_PRIORITY)
+        if score > best_score or (score == best_score and priority < best_priority):
+            best_role, best_score, best_priority = role_key, score, priority
+
+    role = best_role if best_score >= MIN_ROLE_SCORE else "other"
+
     remote = "remote" if "remote" in txt or "work from home" in txt else "onsite"
     skills = []
     for r, kws in ROLE_KEYWORDS.items():
@@ -1543,6 +1955,17 @@ def main():
 
     # Guard: fix any corrupt _company_name / _job_location added by WP Automation Pro
     validate_recent_meta(hours_back=72)
+
+    # Keep the Job-Categories and Location menus tidy: ensure umbrella parents
+    # exist and leaves/countries are nested (best-effort, never blocks scraping).
+    try:
+        ensure_category_hierarchy()
+    except Exception as e:
+        logger.warning("category hierarchy setup skipped: %s", e)
+    try:
+        ensure_region_hierarchy()
+    except Exception as e:
+        logger.warning("region hierarchy setup skipped: %s", e)
 
     # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
     # Instead of O(n) linear search for every job, use O(1) set lookup
