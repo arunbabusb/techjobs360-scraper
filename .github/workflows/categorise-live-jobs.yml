@@ -67,37 +67,58 @@ jobs:
           PER_PAGE = 100
           REQUEST_SLEEP = 0.08
 
+          # Canonical taxonomy — slugs/names MATCH the live site terms and stay in
+          # sync with job_scraper.py's ROLE_CATEGORIES. Where two overlapping
+          # categories existed we keep the established one (DevOps & SRE,
+          # Cybersecurity, UI/UX Design) and the duplicates are listed under
+          # LEGACY_ROLE_SLUGS so their jobs get re-filed here. Most-specific first;
+          # the broad "software-engineering" catch-all is last.
           ROLE_RULES = [
               ("genai", "GenAI & LLM", ["genai", "generative ai", "agentic ai", "ai engineer", "llm", "large language model", "rag", "prompt engineer", "forward deployed engineer"]),
               ("data-engineering", "Data Engineering", ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse", "analytics engineer"]),
               ("data-ai", "Data & AI", ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer"]),
-              ("security-compliance", "Security & Compliance", ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"]),
-              ("cloud-devops", "Cloud & DevOps", ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"]),
+              ("cybersecurity", "Cybersecurity", ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"]),
+              ("devops-sre", "DevOps & SRE", ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"]),
+              ("engineering-management", "Engineering Management", ["engineering manager", "engineering management", "head of engineering", "director of engineering", "engineering director", "vp of engineering", "vp engineering"]),
               ("full-stack-development", "Full Stack Development", ["full stack", "full-stack", "fullstack"]),
               ("backend-development", "Backend Development", ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"]),
-              ("frontend-development", "Frontend Development", ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "web designer", "shopify developer"]),
+              ("frontend-development", "Frontend Development", ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "shopify developer"]),
               ("mobile-development", "Mobile Development", ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"]),
-              ("qa-testing", "QA & Testing", ["qa engineer", "qa manager", "quality assurance", "software test engineer", "test engineer", "sdet", "automation tester", "development test"]),
+              ("qa-testing", "QA & Testing", ["qa engineer", "qa analyst", "qa manager", "quality assurance", "quality engineer", "software test engineer", "test engineer", "sdet", "qa automation", "test automation", "automation tester", "development test"]),
               ("mechanical-engineering", "Mechanical Engineering", ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"]),
               ("electrical-engineering", "Electrical Engineering", ["electrical engineer", "electrical engineering", "electronics engineer", "control systems engineer", "circuit design", "pcb design", "power systems"]),
               ("civil-engineering", "Civil Engineering", ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"]),
               ("manufacturing-engineering", "Manufacturing Engineering", ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"]),
               ("hardware-engineering", "Hardware Engineering", ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"]),
-              ("product-design", "Product & Design", ["product designer", "ux designer", "ui designer", "interaction designer", "visual designer"]),
-              ("project-management", "Project Management", ["engineering manager", "technical program manager", "technical product manager", "scrum master", "pmp"]),
+              ("ui-ux-design", "UI/UX Design", ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma"]),
+              ("project-management", "Project Management", ["project manager", "program manager", "technical program manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "delivery manager", "project management"]),
               ("software-engineering", "Software Engineering", ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"]),
           ]
 
           TARGET_ROLE_SLUGS = {slug for slug, _, _ in ROLE_RULES}
           SENIORITY_SLUGS = {"fresher", "off-campus"}
+          # Default catch-all for jobs that match no specific role but aren't
+          # off-target junk — the established "Other Tech" bucket, so nothing is
+          # left "Uncategorized" (mirrors job_scraper.py's DEFAULT_JOB_CATEGORY_*).
+          DEFAULT_CATEGORY_SLUG = "other-tech"
+          DEFAULT_CATEGORY_NAME = "Other Tech"
+          # Duplicate / empty / superseded categories whose jobs get re-filed onto
+          # the canonical set above. For each overlapping pair we keep the
+          # established term, so: cloud-devops -> devops-sre,
+          # security-compliance -> cybersecurity, product-design -> ui-ux-design.
           LEGACY_ROLE_SLUGS = {
-              "all-others", "ai-ml", "clean-energy", "clean-energy-core", "cloud", "cybersecurity",
-              "data-science", "data-science-ai", "data-science-analytics", "design-ux", "devops",
-              "devops-cloud", "devops-sre", "full-stack", "hard-tech-engineering", "it-software",
-              "mobile", "other-tech", "product-management", "qa-engineer", "software-development",
-              "civil-structural", "aerospace-engineering",
+              "all-others", "ai-ml", "clean-energy", "clean-energy-core", "cloud",
+              "cloud-devops", "data-science", "data-science-ai", "data-science-analytics",
+              "design-ux", "product-design", "devops", "devops-cloud", "full-stack",
+              "hard-tech-engineering", "it-software", "mobile", "security-compliance",
+              "product-management", "project-manager", "qa-engineer", "software-development",
+              "civil-structural", "aerospace-engineering", "chemical-process",
+              "systems-networking",
           }
-          REPLACEABLE_ROLE_SLUGS = TARGET_ROLE_SLUGS | LEGACY_ROLE_SLUGS
+          # other-tech is a valid home AND re-examinable: a job parked there is
+          # re-checked each run and promoted to a specific role if one now matches,
+          # but never rewritten while it still belongs there (no churn).
+          REPLACEABLE_ROLE_SLUGS = TARGET_ROLE_SLUGS | LEGACY_ROLE_SLUGS | {DEFAULT_CATEGORY_SLUG}
 
           FRESHER_KEYWORDS = ("fresher", "freshers", "fresh graduate", "recent graduate", "entry level", "entry-level", "graduate trainee", "graduate engineer trainee", "trainee", "0-1 year", "0-2 year")
           OFF_CAMPUS_KEYWORDS = ("off campus", "off-campus", "offcampus", "campus drive", "campus hiring", "campus recruitment", "campus placement", "pool campus")
@@ -296,11 +317,15 @@ jobs:
                   continue
 
               role = classify(post)
-              if not role:
+              if role:
+                  role_slug, role_name, score = role
+              else:
+                  # Not off-target junk (that was handled above) but no specific
+                  # role matched — file under the default bucket instead of
+                  # leaving it uncategorised, per "categorise every job by default".
+                  role_slug, role_name, score = DEFAULT_CATEGORY_SLUG, DEFAULT_CATEGORY_NAME, 0
                   no_role += 1
-                  continue
 
-              role_slug, role_name, score = role
               role_id = get_or_create_category(role_slug, role_name)
               if not role_id:
                   category_failed += 1

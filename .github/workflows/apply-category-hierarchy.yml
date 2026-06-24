@@ -1,0 +1,56 @@
+name: Apply Category Hierarchy
+
+# Builds the two-level Job-Categories menu on the live site: creates the umbrella
+# parent categories (Software, Data/AI & ML, Cloud & Security, Core Engineering,
+# Design & QA, Management) and nests each canonical leaf category under its
+# parent. Idempotent and re-runnable — uses job_scraper.ensure_category_hierarchy
+# so the grouping stays in sync with the scraper's single source of truth.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 3 * * 1"   # weekly self-heal (Mondays), off the :00/:30 marks
+
+concurrency:
+  group: live-wordpress-categorisation
+  cancel-in-progress: false
+
+jobs:
+  hierarchy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build category + location hierarchy
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          python - <<'PY'
+          import sys
+          import job_scraper as js
+          if not (js.WP_URL and js.WP_USERNAME and js.WP_APP_PASSWORD):
+              print("Missing WP_URL / WP_USERNAME / WP_APP_PASSWORD secrets", flush=True)
+              sys.exit(2)
+          cat_links = js.ensure_category_hierarchy()
+          region_links = js.ensure_region_hierarchy()
+          print(f"Done. Category parent links: {cat_links} | Region parent links: {region_links}", flush=True)
+          PY

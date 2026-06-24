@@ -37,7 +37,8 @@ EXTRA_ENGINEERING_QUERIES = [
 ]
 
 ROLE_KEYWORD_EXTENSIONS = {
-    "devops": ["systems engineer", "network engineer", "cybersecurity", "security engineer"],
+    "devops": ["systems engineer", "network engineer"],
+    "security": ["cybersecurity", "security engineer"],
     "mechanical": ["robotics engineer", "aerospace engineer", "automotive engineer"],
     "electrical": ["electronics engineer", "control systems engineer"],
     "manufacturing": ["chemical engineer"],

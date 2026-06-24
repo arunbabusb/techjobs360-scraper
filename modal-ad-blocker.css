@@ -1,231 +1,103 @@
 /**
- * TechJobs360 - Aggressive Modal Ad Blocking CSS
- * Updated: 2025-12-16
+ * TechJobs360 - Modal / Popunder Blocker (AdSense-SAFE)
+ * Updated: 2026-06-24
  *
- * This CSS provides immediate modal blocking before JavaScript loads
- * USAGE: Add to WordPress → Appearance → Customize → Additional CSS
+ * WHY THIS WAS REWRITTEN
+ * ----------------------
+ * The previous version blocked with a sledgehammer:
+ *   - [class*="overlay"], [class*="modal"], [class*="popup"]  (matched theme UI)
+ *   - every position:fixed high-z-index <div>                 (matched AdSense
+ *     ANCHOR + VIGNETTE ads, which render fixed at z-index 2147483647)
+ *   - div[id^="ad-"], [class*="ad-container"], [class*="ad-wrapper"]
+ *                                                             (matched the site's
+ *     own AdSense slots — the exact ones techjobs360-ad-revenue-fix.php tries to
+ *     SHOW, so the two snippets fought each other)
+ * Net effect: legitimate Google ads were hidden/"minimised". This version only
+ * targets NAMED abusive popunder networks and clearly-named content gates, and
+ * explicitly force-shows every Google ad unit so monetisation is never clipped.
+ *
+ * USAGE: WordPress -> Appearance -> Customize -> Additional CSS (replace any old
+ * "modal blocker" CSS), then purge the page cache.
  */
 
 /* ============================================================================
-   MODAL & POPUP BLOCKING
+   0. GOOGLE ADSENSE ALLOW-LIST  (declared first; reinforced again at the end)
+   These must ALWAYS be visible — never let a later rule clip a real ad.
    ============================================================================ */
+ins.adsbygoogle,
+.adsbygoogle,
+iframe[id^="aswift_"],
+iframe[name^="aswift_"],
+iframe[name^="google_ads"],
+ins.adsbygoogle iframe,
+[data-google-query-id],
+[data-ad-client],
+[data-ad-slot],
+[aria-label="Advertisement"],
+#google_vignette,
+.google-auto-placed,
+.gv-iframe,
+.grippy-host {
+    display: revert !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
 
-/* Block all modal/popup/overlay elements */
-dialog[open],
-dialog,
-.modal,
-.popup,
-.overlay,
-.lightbox,
-.brainly-modal,
-.unlock-modal,
-.modal-overlay,
-.popup-overlay,
-.modal-wrapper,
-.popup-wrapper,
-[class*="modal"],
-[class*="popup"],
-[class*="overlay"],
-[id*="modal"],
-[id*="popup"],
-[id*="overlay"],
-[class*="Modal"],
-[class*="Popup"],
-[class*="Overlay"] {
+/* ============================================================================
+   1. ABUSIVE AD-NETWORK POPUNDERS / POPUPS  (named networks only)
+   These are the genuinely hostile networks (popunders, redirects, fake system
+   modals). They are NOT AdSense, so blocking them is safe.
+   ============================================================================ */
+.propeller-ads,
+.popcash,
+.popads,
+.adsterra,
+.popunder,
+.popup-ad,
+.ad-popup,
+.sponsored-modal,
+#ad-overlay,
+[class*="propeller"],
+[class*="popcash"],
+[class*="adsterra"],
+[class*="popunder"],
+[id*="propeller"],
+[id*="popcash"],
+[id*="popunder"],
+iframe[src*="propellerads"],
+iframe[src*="popcash"],
+iframe[src*="popads"],
+iframe[src*="adsterra"],
+iframe[src*="popunder"] {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
     pointer-events: none !important;
-    z-index: -9999 !important;
-    position: absolute !important;
-    width: 0 !important;
-    height: 0 !important;
 }
 
 /* ============================================================================
-   AD NETWORK SPECIFIC BLOCKING
+   2. CONTENT GATES / PAYWALLS / "UNLOCK CONTENT" MODALS  (specific names only)
+   Scraped-content overlays that hide the page behind a fake unlock/countdown.
+   Matched by explicit class names, NOT by broad [class*="modal"] wildcards.
    ============================================================================ */
-
-/* Block specific ad network modals */
-.adsbygoogle-noablate,
-.propeller-ads,
-.popcash,
-.adsterra,
-.popads,
-.popup-ad,
-.ad-popup,
-#ad-overlay,
-.ad-modal,
-.ad-overlay,
-.sponsored-modal,
-[class*="propeller"],
-[class*="popcash"],
-[class*="adsterra"],
-[id*="propeller"],
-[id*="popcash"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-}
-
-/* ============================================================================
-   COUNTDOWN & CONTENT GATE BLOCKING
-   ============================================================================ */
-
-/* Block countdown/timer modals */
-[class*="countdown"],
-[class*="timer-modal"],
-[class*="content-lock"],
-[class*="content-gate"],
-[class*="paywall"],
+.unlock-modal,
 .unlock-content,
 .content-lock,
 .gate-content,
+.content-gate,
+.paywall,
 .timer-overlay,
-[id*="countdown"],
-[id*="timer"] {
+[class*="content-lock"],
+[class*="content-gate"],
+[class*="paywall"] {
     display: none !important;
     visibility: hidden !important;
     opacity: 0 !important;
+    pointer-events: none !important;
 }
 
-/* ============================================================================
-   BACKDROP & OVERLAY BLOCKING
-   ============================================================================ */
-
-/* Block backdrop/curtain elements */
-[class*="backdrop"],
-[class*="curtain"],
-[class*="veil"],
-.modal-backdrop,
-.overlay-backdrop,
-.popup-backdrop,
-.modal-background,
-[id*="backdrop"],
-[id*="curtain"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-}
-
-/* ============================================================================
-   NEWSLETTER & SUBSCRIPTION POPUP BLOCKING
-   ============================================================================ */
-
-/* Block newsletter/subscription popups */
-.newsletter-popup,
-.email-popup,
-.subscribe-modal,
-.subscribe-popup,
-.subscription-modal,
-[class*="newsletter-modal"],
-[class*="subscribe-popup"],
-[class*="email-popup"],
-[id*="newsletter-popup"],
-[id*="subscribe-modal"] {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-}
-
-/* ============================================================================
-   PREVENT BODY SCROLL LOCKING
-   ============================================================================ */
-
-/* Ensure body remains scrollable */
-body {
-    overflow: auto !important;
-    position: static !important;
-    height: auto !important;
-}
-
-/* Ensure html remains scrollable */
-html {
-    overflow: auto !important;
-    height: auto !important;
-}
-
-/* Remove modal-open class effects */
-body.modal-open,
-body.no-scroll,
-body.overflow-hidden,
-body.popup-open {
-    overflow: auto !important;
-    position: static !important;
-}
-
-html.modal-open,
-html.no-scroll,
-html.overflow-hidden {
-    overflow: auto !important;
-}
-
-/* ============================================================================
-   BLOCK FIXED POSITION AD OVERLAYS
-   ============================================================================ */
-
-/* Block fixed position overlays with high z-index */
-body > div[style*="position: fixed"][style*="z-index"],
-body > div[style*="position:fixed"][style*="z-index"] {
-    display: none !important;
-}
-
-/* Block specific z-index ranges used by ad networks */
-body > div[style*="z-index: 999"],
-body > div[style*="z-index: 9999"],
-body > div[style*="z-index: 99999"],
-body > div[style*="z-index:999"],
-body > div[style*="z-index:9999"],
-body > div[style*="z-index:99999"],
-[style*="z-index: 2147483647"] {
-    display: none !important;
-}
-
-/* ============================================================================
-   BLOCK COMMON AD CONTAINERS
-   ============================================================================ */
-
-/* Block by ID patterns */
-div[id^="ad-"],
-div[id*="-ad-"],
-div[id$="-ad"],
-div[id^="popup"],
-div[id^="modal"],
-div[id*="interstitial"],
-[id*="ad-overlay"],
-[id*="popup-overlay"] {
-    display: none !important;
-}
-
-/* Block by class patterns */
-div[class^="ad-"],
-div[class*="-ad-"],
-div[class$="-ad"],
-[class*="ad-container"],
-[class*="ad-wrapper"] {
-    display: none !important;
-}
-
-/* ============================================================================
-   ENSURE CONTENT REMAINS ACCESSIBLE
-   ============================================================================ */
-
-/* Ensure main content is never blocked or blurred */
-.site-content,
-.entry-content,
-article,
-main,
-#content,
-#main,
-.content,
-.main-content {
-    filter: none !important;
-    pointer-events: auto !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-}
-
-/* Remove blur effects that some content gates use */
+/* Un-blur content that a gate may have blurred */
 .site-content.blurred,
 .entry-content.blurred,
 article.blurred,
@@ -234,18 +106,38 @@ article.blurred,
 }
 
 /* ============================================================================
-   WORDPRESS SPECIFIC FIXES
+   3. NEWSLETTER / SUBSCRIPTION POPUPS  (specific names only)
    ============================================================================ */
-
-/* Ensure WordPress admin bar is not affected */
-#wpadminbar {
-    display: block !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
+.newsletter-popup,
+.email-popup,
+.subscribe-modal,
+.subscribe-popup,
+.subscription-modal {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
 }
 
-/* Ensure legitimate WordPress modals (like media library) still work */
+/* ============================================================================
+   4. KEEP THE PAGE SCROLLABLE  (popups often lock body scroll)
+   ============================================================================ */
+body.modal-open,
+body.no-scroll,
+body.overflow-hidden,
+body.popup-open,
+html.modal-open,
+html.no-scroll,
+html.overflow-hidden {
+    overflow: auto !important;
+    position: static !important;
+}
+
+/* ============================================================================
+   5. DON'T BREAK LEGITIMATE WORDPRESS / GOOGLE UI
+   ============================================================================ */
+#wpadminbar,
 .media-modal,
+.media-modal-backdrop,
 .wp-dialog,
 #TB_window,
 .ui-dialog {
@@ -255,111 +147,31 @@ article.blurred,
     pointer-events: auto !important;
 }
 
-/* Ensure WordPress media modal backdrop works */
-.media-modal-backdrop {
-    display: block !important;
+/* Block scripts hidden in <noscript> some popunders abuse */
+noscript { display: none !important; }
+
+/* ============================================================================
+   6. GOOGLE ADSENSE ALLOW-LIST  (repeated LAST so it wins the cascade)
+   Belt-and-braces: even if any rule above accidentally matched an ad wrapper,
+   these force every Google ad unit back to visible.
+   ============================================================================ */
+ins.adsbygoogle,
+.adsbygoogle,
+iframe[id^="aswift_"],
+iframe[name^="aswift_"],
+iframe[name^="google_ads"],
+[data-google-query-id],
+[data-ad-client],
+[data-ad-slot],
+[aria-label="Advertisement"],
+#google_vignette,
+.google-auto-placed {
+    display: revert !important;
     visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
 }
 
 /* ============================================================================
-   RESPONSIVE FIXES
+   END — AdSense-safe modal/popunder blocker
    ============================================================================ */
-
-/* Ensure blocking works on all screen sizes */
-@media screen and (max-width: 768px) {
-    /* Mobile-specific modal blocking */
-    .mobile-modal,
-    .mobile-popup,
-    [class*="mobile-overlay"] {
-        display: none !important;
-        visibility: hidden !important;
-    }
-
-    /* Prevent mobile body scroll lock */
-    body {
-        overflow: auto !important;
-        touch-action: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-    }
-}
-
-/* ============================================================================
-   PRINT MEDIA FIX
-   ============================================================================ */
-
-/* Ensure modals don't affect printing */
-@media print {
-    .modal,
-    .popup,
-    .overlay,
-    [class*="modal"],
-    [class*="popup"],
-    [class*="overlay"] {
-        display: none !important;
-    }
-}
-
-/* ============================================================================
-   ACCESSIBILITY FIXES
-   ============================================================================ */
-
-/* Ensure focus is not trapped */
-body *:focus {
-    outline: auto !important;
-}
-
-/* Remove focus traps */
-[aria-modal="true"] {
-    display: none !important;
-}
-
-/* ============================================================================
-   ADDITIONAL SAFETY RULES
-   ============================================================================ */
-
-/* Block iframes that might contain popups */
-iframe[src*="propellerads"],
-iframe[src*="popcash"],
-iframe[src*="popads"],
-iframe[src*="adsterra"],
-iframe[src*="interstitial"] {
-    display: none !important;
-}
-
-/* Block scripts in noscript tags (some ads use this trick) */
-noscript {
-    display: none !important;
-}
-
-/* ============================================================================
-   PERFORMANCE OPTIMIZATION
-   ============================================================================ */
-
-/* Use CSS containment for better performance */
-.modal,
-.popup,
-.overlay,
-[class*="modal"],
-[class*="popup"] {
-    contain: size layout style paint !important;
-}
-
-/* ============================================================================
-   END OF MODAL BLOCKER CSS
-   ============================================================================ */
-
-/* Debug indicator (remove in production) */
-/*
-body::before {
-    content: "TechJobs360 Modal Blocker Active";
-    position: fixed;
-    bottom: 10px;
-    right: 10px;
-    background: #298c07;
-    color: white;
-    padding: 5px 10px;
-    font-size: 12px;
-    z-index: 99999;
-    border-radius: 4px;
-}
-*/
