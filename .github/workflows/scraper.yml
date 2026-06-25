@@ -38,6 +38,21 @@ jobs:
           python -m pip install --upgrade pip
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
 
+      - name: Restore dedup ledger from scraper-data branch
+        run: |
+          set -uo pipefail
+          # The dedup ledger lives on a dedicated 'scraper-data' branch (a single
+          # rolling commit) instead of bloating main's history. Restore the latest
+          # copy; on the very first run the branch won't exist yet, so fall back to
+          # the seed committed in the repo.
+          if git fetch origin scraper-data --depth=1 2>/dev/null \
+             && git cat-file -e origin/scraper-data:posted_jobs.json 2>/dev/null; then
+            git show origin/scraper-data:posted_jobs.json > posted_jobs.json
+            echo "Restored dedup ledger from scraper-data ($(wc -c < posted_jobs.json) bytes)."
+          else
+            echo "No scraper-data ledger yet; using the seed committed in the repo."
+          fi
+
       - name: Run FREE job scraper
         env:
           WP_URL: ${{ secrets.WP_URL }}
@@ -151,28 +166,17 @@ jobs:
           print(f"Submitted {submitted} URLs to Google Indexing API")
           PYEOF
 
-      - name: Commit and push dedup file if changed
+      - name: Publish updated dedup ledger to scraper-data branch
         run: |
           set -euo pipefail
           git config --global user.name "GitHub Actions Bot"
           git config --global user.email "actions@github.com"
 
-          git add posted_jobs.json || true
-
-          if git diff --cached --quiet; then
-            echo "No new jobs to commit."
-            exit 0
-          fi
-
-          git commit -m "📊 Update job dedup list"
-
-          # fetch & rebase to avoid non-fast-forward pushes
-          git fetch origin main
-          if git rev-parse --verify origin/main >/dev/null 2>&1; then
-            if ! git pull --rebase origin main; then
-              git rebase --abort || true
-              git pull origin main
-            fi
-          fi
-
-          git push origin HEAD:main
+          # Store the ledger as a single rolling ORPHAN commit on 'scraper-data'
+          # (force-pushed) so it never accumulates history and never touches main.
+          # This replaces the old 4×/day commit-to-main that bloated history.
+          BLOB=$(git hash-object -w posted_jobs.json)
+          TREE=$(printf '100644 blob %s\tposted_jobs.json\n' "$BLOB" | git mktree)
+          COMMIT=$(git commit-tree "$TREE" -m "Update job dedup ledger ($(date -u +%FT%TZ))")
+          git push -f origin "$COMMIT:refs/heads/scraper-data"
+          echo "Published dedup ledger to scraper-data ($(wc -c < posted_jobs.json) bytes)."
