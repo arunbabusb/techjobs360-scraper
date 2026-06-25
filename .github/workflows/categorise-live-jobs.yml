@@ -148,6 +148,16 @@ jobs:
               r"\b(product marketing|marketing manager|growth manager|content writer|copywriter|brand manager)\b",
               r"\b(business operations coordinator|partnerships manager)\b",
           ]
+          # Clearly non-tech roles that slip in from broad queries (e.g. HR /
+          # heritage / charity "Programme Manager", nurse, retail). Matched on the
+          # TITLE ONLY so a tech job that merely mentions these words in its
+          # description is never deleted; tech-signal titles are kept by the
+          # TECHNICAL_OVERRIDES guard above.
+          NON_TECH_TITLE_PATTERNS = [
+              r"\b(hr|human resources|heritage|charity|fundraising|volunteer|lifestyle|wellbeing|wellness|audience|peer support|hospitality)\b.{0,20}\bprogram(me|mes|s|ming)?\s+(manager|management|lead|officer|coordinator)\b",
+              r"\b(registered nurse|care worker|social worker|support worker|teaching assistant|delivery driver|hgv driver|warehouse operative|housekeeper|receptionist|barista|bartender|sales assistant|retail assistant)\b",
+              r"\b(hr|human resources) (manager|officer|advisor|administrator|business partner|generalist)\b",
+          ]
 
           def request(method, url, **kwargs):
               kwargs.setdefault("timeout", 35)
@@ -284,10 +294,15 @@ jobs:
               return terms
 
           def is_off_target(post):
+              title = fold(field_text(post, "title"))
               hay = fold(f"{field_text(post, 'title')} {field_text(post, 'content')[:800]}")
               if any(term in hay for term in TECHNICAL_OVERRIDES):
                   return False
-              return any(re.search(pattern, hay) for pattern in OFF_TARGET_PATTERNS)
+              if any(re.search(pattern, hay) for pattern in OFF_TARGET_PATTERNS):
+                  return True
+              # Non-tech roles: title-only so a tech listing that mentions these
+              # words in its body is never wrongly deleted.
+              return any(re.search(pattern, title) for pattern in NON_TECH_TITLE_PATTERNS)
 
           def delete_post(post):
               title = visible_text(field_text(post, "title"))[:100]
