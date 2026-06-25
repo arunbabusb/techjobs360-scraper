@@ -118,7 +118,7 @@ jobs:
           page, submitted = 1, 0
           while True:
               r = requests.get(
-                  f"{WP_URL}/wp-json/wp/v2/job_listing",
+                  f"{WP_URL}/wp-json/wp/v2/job-listings",
                   auth=(WP_USER, WP_PASS),
                   params={"per_page": 50, "page": page, "status": "publish",
                           "after": since, "orderby": "date", "order": "desc"},

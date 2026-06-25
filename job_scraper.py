@@ -914,6 +914,54 @@ _SECTION_HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 
+# ── HTML sanitization (defence against stored XSS from untrusted feeds) ──────
+# Job descriptions come from third-party feeds (RemoteOK, Arbeitnow, employer
+# HTML, …) and are posted as WordPress post_content by an account that may hold
+# `unfiltered_html` (so wp_kses will NOT strip them server-side). We therefore
+# allowlist-sanitize every description before posting.
+_ALLOWED_DESC_TAGS = {
+    "p", "br", "hr", "ul", "ol", "li", "strong", "b", "em", "i", "u",
+    "h2", "h3", "h4", "h5", "blockquote", "a", "span", "div",
+    "code", "pre", "table", "thead", "tbody", "tr", "td", "th",
+}
+# Removed WITH their contents (not merely unwrapped).
+_DANGEROUS_DESC_TAGS = {
+    "script", "style", "iframe", "object", "embed", "form", "input",
+    "button", "textarea", "select", "option", "link", "meta", "base",
+    "svg", "math", "noscript", "template", "frame", "frameset", "applet",
+}
+# Per-tag attribute allowlist; any attribute not listed (and every on* handler)
+# is stripped.
+_ALLOWED_DESC_ATTRS = {
+    "a": {"href", "title", "target", "rel"},
+    "td": {"colspan", "rowspan"},
+    "th": {"colspan", "rowspan"},
+}
+_UNSAFE_URI_SCHEMES = ("javascript:", "data:", "vbscript:")
+
+
+def _sanitize_description_soup(soup) -> None:
+    """Reduce a parsed description to an allowlisted, XSS-safe subset in place."""
+    # 1) Drop dangerous tags entirely (with their contents).
+    for t in soup.find_all(list(_DANGEROUS_DESC_TAGS)):
+        t.decompose()
+    # 2) Unwrap non-allowlisted tags (keep their text); strip stray attributes.
+    for tag in soup.find_all(True):
+        name = (tag.name or "").lower()
+        if name not in _ALLOWED_DESC_TAGS:
+            tag.unwrap()
+            continue
+        allowed = _ALLOWED_DESC_ATTRS.get(name, set())
+        for attr in list(tag.attrs):
+            la = attr.lower()
+            if la not in allowed or la.startswith("on"):
+                del tag.attrs[attr]
+            elif la == "href":
+                low = re.sub(r"\s+", "", (tag.get(attr) or "")).lower()
+                if low.startswith(_UNSAFE_URI_SCHEMES):
+                    del tag.attrs[attr]
+
+
 def clean_description_html(raw: str) -> str:
     """
     Normalize job description for clean rendering.
@@ -932,13 +980,17 @@ def clean_description_html(raw: str) -> str:
         parts: List[str] = []
         for para in paras:
             if _SECTION_HEADING_RE.match(para):
-                parts.append(f'<h3 class="tjobs-section-h">{para.rstrip(":")}</h3>')
+                parts.append(f'<h3 class="tjobs-section-h">{html.escape(para.rstrip(":"))}</h3>')
             else:
-                inner = para.replace('\n', '<br>')
+                inner = html.escape(para).replace('\n', '<br>')
                 parts.append(f'<p>{inner}</p>')
         return '\n'.join(parts) if parts else ""
 
     soup = BeautifulSoup(raw, 'html.parser')
+
+    # Strip anything unsafe BEFORE the structural transforms below, so the
+    # classes we add (e.g. h3.tjobs-section-h) survive the attribute allowlist.
+    _sanitize_description_soup(soup)
 
     # Unwrap <strong> that wraps the entire content of a block element
     for tag in soup.find_all(['p', 'li', 'td']):
@@ -1037,49 +1089,32 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # cleanup workflow can delete them. Without an expiry, jobs stay indexed forever.
     expiry_days = int((posting_cfg or {}).get("job_expiry_days") or 30)
     posted_dt = datetime.utcnow()
-    date_posted = posted_dt.strftime("%Y-%m-%d")
     valid_through = (posted_dt + timedelta(days=expiry_days)).strftime("%Y-%m-%d")
 
-    # schema.org JobPosting JSON-LD (Google Jobs / rich results)
-    schema: Dict = {
-        "@context": "https://schema.org",
-        "@type": "JobPosting",
-        "title": title,
-        "description": plain_desc,
-        "hiringOrganization": {"@type": "Organization", "name": company},
-        "jobLocation": {
-            "@type": "Place",
-            "address": {"@type": "PostalAddress", "addressLocality": location}
-        },
-        "datePosted": date_posted,
-        "validThrough": valid_through,
-        "employmentType": "FULL_TIME",
-        "directApply": True,
-    }
-    if apply_url:
-        schema["url"] = apply_url
-    if work_type == "remote":
-        schema["jobLocationType"] = "TELECOMMUTE"
-        schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
+    # NOTE: JobPosting JSON-LD is intentionally NOT emitted here. The
+    # techjobs360-seo-enhancer.php plugin renders a single, richer JobPosting
+    # schema (with baseSalary + accurate employmentType) in wp_head for every
+    # job listing. Emitting a second block from the scraper produced duplicate,
+    # conflicting JobPosting structured data on each page — see AUDIT_2026-06-25.md.
 
     # Header card badges
     badges = ""
     if location:
-        badges += f'<span class="tjobs-badge tjobs-loc">&#128205; {location}</span>'
+        badges += f'<span class="tjobs-badge tjobs-loc">&#128205; {html.escape(location)}</span>'
     if work_type == "remote":
         badges += '<span class="tjobs-badge tjobs-remote">Remote</span>'
     elif work_type == "hybrid":
         badges += '<span class="tjobs-badge tjobs-hybrid">Hybrid</span>'
     if seniority:
-        badges += f'<span class="tjobs-badge tjobs-level">{seniority.title()}</span>'
+        badges += f'<span class="tjobs-badge tjobs-level">{html.escape(seniority.title())}</span>'
     if continent_id:
         region_label = continent_id.replace("_", " ").title()
-        badges += f'<span class="tjobs-badge tjobs-region">{region_label}</span>'
+        badges += f'<span class="tjobs-badge tjobs-region">{html.escape(region_label)}</span>'
 
     # Skills tags
     skills_html = ""
     if skills:
-        tags = "".join(f'<span class="tjobs-skill">{s}</span>' for s in skills[:8])
+        tags = "".join(f'<span class="tjobs-skill">{html.escape(str(s))}</span>' for s in skills[:8])
         skills_html = f'<div class="tjobs-skills">{tags}</div>'
 
     # Apply CTA block (at bottom)
@@ -1088,7 +1123,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         apply_html = (
             f'<div class="tjobs-apply-cta">'
             f'<p class="tjobs-apply-msg">Ready to apply? Click below to view the full job posting on the company\'s website.</p>'
-            f'<a href="{apply_url}" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
+            f'<a href="{html.escape(apply_url, quote=True)}" target="_blank" rel="noopener nofollow" class="tjobs-apply-btn">'
             f'Apply for this Position &#8594;'
             f'</a>'
             f'</div>'
@@ -1172,9 +1207,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     content = (
         f'{inline_css}\n'
-        f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         f'<div class="tjobs-header-card">'
-        f'<div class="tjobs-company-name">{company}</div>'
+        f'<div class="tjobs-company-name">{html.escape(company)}</div>'
         f'<div class="tjobs-badges">{badges}</div>'
         f'</div>\n'
         f'{skills_html}\n'
