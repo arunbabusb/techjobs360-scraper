@@ -6,6 +6,15 @@ on:
     paths:
       - ".github/workflows/categorise-live-jobs.yml"
   workflow_dispatch:
+    inputs:
+      write_limit:
+        description: 'Max category writes this run (raise for a one-shot full consolidation, e.g. 2000)'
+        required: false
+        default: '90'
+      delete_limit:
+        description: 'Max off-target deletes this run'
+        required: false
+        default: '80'
   schedule:
     - cron: "15 2 * * *"
 
@@ -37,8 +46,9 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           PYTHONUNBUFFERED: "1"
-          CATEGORY_WRITE_LIMIT: "90"
-          OFFTARGET_DELETE_LIMIT: "80"
+          # Manual runs can override these; push/schedule events fall back to the defaults.
+          CATEGORY_WRITE_LIMIT: ${{ inputs.write_limit || '90' }}
+          OFFTARGET_DELETE_LIMIT: ${{ inputs.delete_limit || '80' }}
         run: |
           python3 - <<'PY'
           import os
