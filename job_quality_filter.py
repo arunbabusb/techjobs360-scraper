@@ -110,6 +110,22 @@ PROFESSIONAL_TITLE_INDICATORS = [
     'lead', 'senior', 'junior', 'principal', 'staff'
 ]
 
+# Clearly non-tech roles that slip in from broad scraper queries (e.g.
+# "Programme Manager" pulls HR / heritage / charity PM roles). Matched on the
+# TITLE only and skipped whenever the listing carries a real tech signal, so a
+# "Device Driver Engineer" or a healthcare-TECH role is never dropped.
+NON_TECH_ROLE_PATTERNS = [
+    re.compile(r"\b(hr|human resources|heritage|charity|fundraising|volunteer|lifestyle|wellbeing|wellness|audience|peer support|hospitality)\b.{0,20}\bprogram(me|mes|s|ming)?\s+(manager|management|lead|officer|coordinator)\b"),
+    re.compile(r"\b(registered nurse|care worker|social worker|support worker|teaching assistant|delivery driver|hgv driver|warehouse operative|housekeeper|receptionist|barista|bartender|sales assistant|retail assistant)\b"),
+    re.compile(r"\b(hr|human resources) (manager|officer|advisor|administrator|business partner|generalist)\b"),
+]
+TECH_SIGNAL_TERMS = (
+    "engineer", "developer", "software", "devops", "cloud", "programmer", "sre",
+    "cybersecurity", "data engineer", "data scientist", "machine learning",
+    "frontend", "backend", "full stack", "fullstack", "technology", "technical",
+    "qa engineer", "sdet",
+)
+
 # A bare "City, ST" (or "City, ST + extra") string with no professional-title
 # word is a location field that leaked into the title — seen live from the
 # WP-side scraping pipeline (e.g. "Chattanooga, TN + deployed at customer
@@ -285,6 +301,15 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     if LOCATION_AS_TITLE_PATTERN.match(title) and not any(
             ind in title_lower for ind in PROFESSIONAL_TITLE_INDICATORS):
         return False, f"Title looks like a location, not a job role: {title[:60]}", 0
+
+    # Check 3h: Clearly non-tech role for a TECH job board (HR/heritage Programme
+    # Manager, nurse, retail, …). Skipped when a real tech signal is present so
+    # genuine tech roles (and healthcare/retail-TECH roles) are never dropped.
+    nontech_hay = f"{title_lower} {description[:400].lower()}"
+    if not any(sig in nontech_hay for sig in TECH_SIGNAL_TERMS):
+        for pat in NON_TECH_ROLE_PATTERNS:
+            if pat.search(title_lower):
+                return False, f"Non-tech role for a tech job board: {title[:60]}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
