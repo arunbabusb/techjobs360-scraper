@@ -92,8 +92,15 @@ def main():
         config = load_config()
         print("✅ config.yaml loaded successfully")
 
-        sources = config.get('sources', [])
-        enabled_sources = [s['type'] for s in sources if s.get('enabled')]
+        sources = config.get('sources', {})
+        if isinstance(sources, dict):
+            # config.yaml stores sources as a mapping: {name: {enabled, limit, ...}}
+            enabled_sources = [name for name, cfg in sources.items()
+                               if isinstance(cfg, dict) and cfg.get('enabled')]
+        else:
+            # Legacy list format: [{type, enabled, ...}]
+            enabled_sources = [s.get('type') for s in sources
+                               if isinstance(s, dict) and s.get('enabled')]
         print(f"✓ Enabled sources: {', '.join(enabled_sources)}")
     except Exception as e:
         print(f"❌ Failed to load config.yaml: {e}")

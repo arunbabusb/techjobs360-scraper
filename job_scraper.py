@@ -1047,7 +1047,6 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # kept as a secondary attempt for setups without that WAF rule.
     job_manager_endpoint = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-listings"
     job_manager_endpoint_direct = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
-    posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
     # Truncate titles > 100 chars — prevents card overflow; very long titles are usually spam
@@ -1271,19 +1270,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         }
     }
 
-    # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
-    posts_payload = {
-        "title": title,
-        "content": content,
-        "excerpt": excerpt,
-        "slug": slug,
-        "status": post_status,
-    }
-
     if job.get("_featured_media_id"):
         media_id = job.get("_featured_media_id")
         job_manager_payload["featured_media"] = media_id
-        posts_payload["featured_media"] = media_id
         # WP Job Manager renders the listing logo from the _company_logo meta
         # (an attachment ID), NOT the post's featured image. Without it the
         # theme prints <img class="company_logo" src> with an empty src, which
@@ -1300,10 +1289,8 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     sess = wp_session()
 
-    # Try WP Job Manager: WAF-safe ?rest_route= form first, then the direct
-    # /wp-json path. Only if BOTH fail do we fall back to a regular post — that
-    # fallback is exactly the "Uncategorized blog post" failure mode we want to
-    # avoid, so it now logs at WARNING so a recurrence is visible in the run log.
+    # Post as a WP Job Manager job_listing: WAF-safe ?rest_route= form first,
+    # then the direct /wp-json path.
     for label, endpoint in (("rest_route", job_manager_endpoint),
                             ("wp-json", job_manager_endpoint_direct)):
         try:
@@ -1316,15 +1303,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         except Exception as e:
             logger.warning("WP Job Manager (%s) post exception for %r: %s", label, title, e)
 
-    # Last resort: regular post (creates an "Uncategorized" post, not a job_listing)
-    try:
-        resp = sess.post(posts_endpoint, json=posts_payload, timeout=30)
-        resp.raise_for_status()
-        logger.warning("Fell back to a regular WP post (Uncategorized) for: %s", title)
-        return resp.json().get("id")
-    except Exception as e:
-        logger.error("Failed to post job to WP: %s", e)
-        return None
+    # Deliberately NO regular-post fallback. A regular post lands under
+    # "Uncategorized", at a /slug/ URL, is absent from the /jobs/ search and
+    # carries no job-category — the exact junk this scraper used to leak (see
+    # migrate_uncategorized_jobs.py + AUDIT_2026-06-25.md). When both job-listing
+    # writes fail we skip the job: the caller does NOT add it to dedup, so it is
+    # retried on the next run instead of polluting the blog feed.
+    logger.error("Both job-listing endpoints failed; skipping (will retry next run): %s", title)
+    return None
 
 # -------------------------
 # Simple AI classification
