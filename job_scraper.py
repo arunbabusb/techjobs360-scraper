@@ -1326,7 +1326,7 @@ ROLE_KEYWORDS = {
     "hardware": ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"],
     "design": ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma"],
     "engineering_management": ["engineering manager", "engineering management", "head of engineering", "director of engineering", "engineering director", "vp of engineering", "vp engineering"],
-    "project_management": ["project manager", "program manager", "technical program manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "delivery manager", "project management"],
+    "project_management": ["project manager", "project management", "programme manager", "program manager", "program management", "programme management", "technical program manager", "technical programme manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "pmo", "delivery manager", "delivery lead"],
     "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"],
 }
 
