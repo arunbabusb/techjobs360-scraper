@@ -1315,17 +1315,38 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # /wp-json path. Only if BOTH fail do we fall back to a regular post — that
     # fallback is exactly the "Uncategorized blog post" failure mode we want to
     # avoid, so it now logs at WARNING so a recurrence is visible in the run log.
-    for label, endpoint in (("rest_route", job_manager_endpoint),
-                            ("wp-json", job_manager_endpoint_direct)):
+    #
+    # rest_route is retried on transient failures (timeouts, connection errors,
+    # 5xx) before moving on — a momentary host hiccup here used to fall straight
+    # through to wp-json, which the WAF always 403s, guaranteeing an unnecessary
+    # drop to the regular-post fallback for what was really just one slow request.
+    for retry in range(3):
         try:
-            resp = sess.post(endpoint, json=job_manager_payload, timeout=30)
+            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
             if resp.status_code == 201:
-                logger.info("Posted to WP Job Manager (%s): %s", label, title)
+                logger.info("Posted to WP Job Manager (rest_route): %s", title)
                 return resp.json().get("id")
-            logger.warning("WP Job Manager (%s) returned %s for %r — body: %s",
-                           label, resp.status_code, title, (resp.text or "")[:200])
+            if resp.status_code < 500:
+                logger.warning("WP Job Manager (rest_route) returned %s for %r — body: %s",
+                               resp.status_code, title, (resp.text or "")[:200])
+                break
+            logger.warning("WP Job Manager (rest_route) returned %s for %r (retry %d/3)",
+                           resp.status_code, title, retry + 1)
         except Exception as e:
-            logger.warning("WP Job Manager (%s) post exception for %r: %s", label, title, e)
+            logger.warning("WP Job Manager (rest_route) post exception for %r (retry %d/3): %s",
+                           title, retry + 1, e)
+        if retry < 2:
+            time.sleep(2 * (retry + 1))
+
+    try:
+        resp = sess.post(job_manager_endpoint_direct, json=job_manager_payload, timeout=30)
+        if resp.status_code == 201:
+            logger.info("Posted to WP Job Manager (wp-json): %s", title)
+            return resp.json().get("id")
+        logger.warning("WP Job Manager (wp-json) returned %s for %r — body: %s",
+                       resp.status_code, title, (resp.text or "")[:200])
+    except Exception as e:
+        logger.warning("WP Job Manager (wp-json) post exception for %r: %s", title, e)
 
     # Last resort: regular post (creates an "Uncategorized" post, not a job_listing)
     try:
