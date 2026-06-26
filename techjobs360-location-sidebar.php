@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Location Sidebar for /jobs/
  * Description: Adds a "Location" section (continent > country) to the /jobs/ archive page's existing sidebar, deep-linking each term to its job_listing_region taxonomy archive. Every scraped job already carries a region term; this just makes that data browsable from the jobs page itself instead of only reachable via static homepage links.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -34,6 +34,16 @@ if (!defined('ABSPATH')) exit;
 // enough that this anchor no longer matches, the splice is a no-op (the
 // page renders exactly as before) rather than breaking anything.
 //
+// v1.1.0: the buffer used to start on template_redirect (priority 1), which
+// is too early to survive on this site's snippet manager (WPCode) -- when a
+// PHP snippet is set to run on every page load, template_redirect has
+// already fired by the time the snippet's top-level code executes, so the
+// add_action() call registering the buffer was a permanent no-op and
+// ob_start() never ran. Confirmed live: the wp_head-hooked CSS below was
+// rendering fine while the body splice silently never fired. Fix: start the
+// buffer from wp_head instead (priority 9000, just before the CSS at 9999),
+// the one hook empirically proven to still fire when this file loads.
+//
 // HOW TO DEPLOY (pick one), then PURGE the page cache:
 //   - Code Snippets / WPCode: new PHP snippet, paste this whole file, Run
 //     everywhere, Activate.
@@ -61,7 +71,7 @@ function tj360_loc_sidebar_buffer_start() {
     }
     ob_start('tj360_loc_sidebar_inject_html');
 }
-add_action('template_redirect', 'tj360_loc_sidebar_buffer_start', 1);
+add_action('wp_head', 'tj360_loc_sidebar_buffer_start', 9000);
 
 /**
  * Splice the Location section into the sidebar. A cheap strpos() guards the
