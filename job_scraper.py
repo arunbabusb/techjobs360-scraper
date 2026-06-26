@@ -914,13 +914,42 @@ _SECTION_HEADING_RE = re.compile(
     re.IGNORECASE,
 )
 
-def clean_description_html(raw: str) -> str:
+_ABOUT_INTRO_RE = re.compile(
+    r"^About\s+([A-Z][A-Za-z0-9&.,'’-]*(?:\s+[A-Z][A-Za-z0-9&.,'’-]*){0,5})\b"
+)
+
+
+def _normalize_company_token(name: str) -> str:
+    folded = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode("ascii")
+    return re.sub(r'[^a-z0-9]', '', folded.lower())
+
+
+def _about_intro_mismatches_company(text: str, company: str) -> bool:
+    """True if a leading "About <Other Company>" paragraph names a company
+    that isn't this listing's employer — a sign the description text was
+    cross-contaminated with a different job's "About us" boilerplate (seen on
+    aggregator-sourced listings where two postings sit back to back on the
+    source page and the wrong company's blurb gets attached)."""
+    if not company:
+        return False
+    m = _ABOUT_INTRO_RE.match(text.strip())
+    if not m:
+        return False
+    named = _normalize_company_token(m.group(1))
+    ours = _normalize_company_token(company)
+    if not named or not ours:
+        return False
+    return named not in ours and ours not in named
+
+
+def clean_description_html(raw: str, company: str = "") -> str:
     """
     Normalize job description for clean rendering.
     - Converts plain-text to <p> paragraphs
     - Upgrades standalone section labels to <h3> headings
     - Strips whole-paragraph <strong> wrappers that cause bold blocks
     - Removes redundant "Job Description:" prefix
+    - Drops a leading "About <Company>" paragraph naming a different company
     """
     if not raw:
         return ""
@@ -929,6 +958,8 @@ def clean_description_html(raw: str) -> str:
 
     if not has_tags:
         paras = [p.strip() for p in re.split(r'\n{2,}', raw) if p.strip()]
+        if paras and _about_intro_mismatches_company(paras[0], company):
+            paras = paras[1:]
         parts: List[str] = []
         for para in paras:
             if _SECTION_HEADING_RE.match(para):
@@ -956,6 +987,13 @@ def clean_description_html(raw: str) -> str:
                 first_p.string = cleaned
             else:
                 first_p.decompose()
+
+    # Drop a leading "About <Other Company>" paragraph that doesn't name this
+    # listing's employer (re-fetch: the prefix strip above may have replaced
+    # or decomposed the original first <p>).
+    first_p = soup.find('p')
+    if first_p and _about_intro_mismatches_company(first_p.get_text(), company):
+        first_p.decompose()
 
     # Upgrade lone section labels inside <p> to <h3>
     for p in soup.find_all('p'):
@@ -1015,7 +1053,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     slug = slugify(f"{title}-{company}")[:180]
 
     # Clean and structure the description HTML
-    description_html = clean_description_html(description_raw)
+    description_html = clean_description_html(description_raw, company)
 
     # Plain-text excerpt for meta description (160 chars, no HTML)
     plain_desc = re.sub(r'<[^>]+>', ' ', description_html)
@@ -1062,19 +1100,29 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         schema["jobLocationType"] = "TELECOMMUTE"
         schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
 
-    # Header card badges
-    badges = ""
+    # Location → WP job_listing_region term (country read from the location
+    # string, else Remote/Global, else the continent being processed). Computed
+    # here, before the badges below, so the header-card region badge names the
+    # same place as the official taxonomy term — previously it always named
+    # whichever continent's query list happened to surface the job (a generic
+    # query like "manufacturing engineer" run under the Africa query batch can
+    # return an India-based listing; every such job was mislabelled "Africa").
+    region_slug, region_name = classify_region(location, continent_id, work_type == "remote")
+
+    # Header card badges — joined with a space so a badge never visually fuses
+    # with its neighbour if the theme's CSS ever overrides the .tjobs-badges gap.
+    badge_list: List[str] = []
     if location:
-        badges += f'<span class="tjobs-badge tjobs-loc">&#128205; {location}</span>'
+        badge_list.append(f'<span class="tjobs-badge tjobs-loc">&#128205; {location}</span>')
     if work_type == "remote":
-        badges += '<span class="tjobs-badge tjobs-remote">Remote</span>'
+        badge_list.append('<span class="tjobs-badge tjobs-remote">Remote</span>')
     elif work_type == "hybrid":
-        badges += '<span class="tjobs-badge tjobs-hybrid">Hybrid</span>'
+        badge_list.append('<span class="tjobs-badge tjobs-hybrid">Hybrid</span>')
     if seniority:
-        badges += f'<span class="tjobs-badge tjobs-level">{seniority.title()}</span>'
-    if continent_id:
-        region_label = continent_id.replace("_", " ").title()
-        badges += f'<span class="tjobs-badge tjobs-region">{region_label}</span>'
+        badge_list.append(f'<span class="tjobs-badge tjobs-level">{seniority.title()}</span>')
+    if region_name and region_name.lower() not in location.lower():
+        badge_list.append(f'<span class="tjobs-badge tjobs-region">{region_name}</span>')
+    badges = " ".join(badge_list)
 
     # Skills tags
     skills_html = ""
@@ -1201,12 +1249,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         if sid and sid not in category_ids:
             category_ids.append(sid)
 
-    # Location → WP job_listing_region term. The scraper used to file no region
-    # at all (location lived only in meta), so jobs were invisible to location
-    # browsing. Assign the country (read from the location string), else
-    # Remote/Global, else the continent being processed.
+    # job_listing_region term IDs (region_slug/region_name were computed above,
+    # alongside the header-card badge, so both stay in sync).
     region_ids: List[int] = []
-    region_slug, region_name = classify_region(location, continent_id, work_type == "remote")
     if region_name:
         reg_id = _get_or_create_region_id(region_name, region_slug)
         if reg_id:
@@ -1825,6 +1870,17 @@ def _fold(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip().lower()
 
 
+def _word_in_text(keyword: str, text: str) -> bool:
+    """Whole-word containment check (text must already be lowercased).
+
+    A plain `keyword in text` substring check false-positives on short
+    seniority keywords like "lead" or "mid" matching inside unrelated words
+    ("leading", "middle") — e.g. a company blurb saying "a leading provider"
+    was enough to mislabel an unrelated listing "Senior".
+    """
+    return re.search(r'(?<![a-z0-9])' + re.escape(keyword) + r'(?![a-z0-9])', text) is not None
+
+
 def classify_job(title: str, description: str) -> Dict:
     """Classify a job into a role + seniority for WP job-category assignment.
 
@@ -1841,7 +1897,7 @@ def classify_job(title: str, description: str) -> Dict:
 
     seniority = "unspecified"
     for level, kws in SENIORITY_KEYWORDS.items():
-        if any(k in txt for k in kws):
+        if any(_word_in_text(k, txt) for k in kws):
             seniority = level
             break
 
