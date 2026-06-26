@@ -91,6 +91,13 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    search-form dropdown (which filters the `/jobs/` results themselves); the
    two can be deployed together.
 
+   Steps 3 and 4 can also be deployed automatically by running the **Deploy
+   TechJobs360 PHP Snippets** workflow (Actions tab) instead of pasting them in
+   by hand — it installs/activates each file as its own plugin via the WP
+   Plugins REST API (`deploy_php_snippets.py`), and re-running it after an edit
+   redeploys only the files whose `Version` header changed. Still purge the
+   page cache afterward.
+
 ## Listing Quality Fixes (header badges, descriptions)
 
 Three bugs in the per-job header card and description were fixed in
