@@ -75,5 +75,26 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    keyword. Point any matching nav-menu items at the same URLs by hand — the
    snippet only rewrites the front page.
 
+## Listing Quality Fixes (header badges, descriptions)
+
+Three bugs in the per-job header card and description were fixed in
+`job_scraper.py` and `run_scraper_enriched.py`:
+- the location/region badge could name the wrong continent instead of the
+  job's actual location,
+- badges could visually fuse together (e.g. "KarnatakaSeniorAfrica") because
+  they weren't separated by whitespace,
+- a company blurb containing a word like "leading" could false-match the
+  "lead" seniority keyword and mislabel a listing "Senior",
+- JSearch occasionally serves one company's "About Us" boilerplate on a
+  different company's job; a leading paragraph that doesn't name the actual
+  employer is now stripped.
+
+These fixes apply automatically to new jobs. To correct the existing
+backlog, run the **Backfill Listing Badges & Description Fixes** workflow
+(Actions tab) — dry-run first, then with `execute = true`. Note: it cannot
+upgrade already-published short/truncated JSearch descriptions to the full
+text (that requires the original JSearch job_id, which isn't stored on
+already-published posts) — only newly scraped jobs get the full description.
+
 ## Compliance Notes
 This project strictly avoids scraping or publishing any personal, sensitive, or user-identifiable data. Only open employment/listing information is processed, with full attribution and deletion of expired content.
