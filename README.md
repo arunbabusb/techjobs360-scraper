@@ -74,6 +74,29 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    India** to `/?job_listing_region=india`, and the skill chips to their matching
    keyword. Point any matching nav-menu items at the same URLs by hand — the
    snippet only rewrites the front page.
+3. Deploy **`techjobs360-location-filter.php`** (Code Snippets / mu-plugins),
+   then purge the page cache. Every scraped job already carries a
+   `job_listing_region` term, but the only way to reach it was a static
+   homepage link to its taxonomy archive — the job search page itself had no
+   way to filter by location. This snippet adds a "Location" dropdown to the
+   `[jobs]` search form (continents with countries nested underneath); picking
+   a continent also matches jobs tagged with countries nested under it.
+4. Deploy **`techjobs360-location-sidebar.php`** (Code Snippets / mu-plugins),
+   then purge the page cache. Adds a "Location" section (continent > country)
+   to the `/jobs/` page's existing sidebar, next to "Category" and "Job Type" —
+   each link goes to that region's `/?job_listing_region={slug}` taxonomy
+   archive (the same destinations the homepage chips already use), so visitors
+   browsing `/jobs/` can discover those archives instead of only reaching them
+   via the homepage. This is separate from `techjobs360-location-filter.php`'s
+   search-form dropdown (which filters the `/jobs/` results themselves); the
+   two can be deployed together.
+
+   Steps 3 and 4 can also be deployed automatically by running the **Deploy
+   TechJobs360 PHP Snippets** workflow (Actions tab) instead of pasting them in
+   by hand — it installs/activates each file as its own plugin via the WP
+   Plugins REST API (`deploy_php_snippets.py`), and re-running it after an edit
+   redeploys only the files whose `Version` header changed. Still purge the
+   page cache afterward.
 
 ## Listing Quality Fixes (header badges, descriptions)
 
