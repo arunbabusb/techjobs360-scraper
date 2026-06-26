@@ -74,6 +74,13 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    India** to `/?job_listing_region=india`, and the skill chips to their matching
    keyword. Point any matching nav-menu items at the same URLs by hand — the
    snippet only rewrites the front page.
+3. Deploy **`techjobs360-location-filter.php`** (Code Snippets / mu-plugins),
+   then purge the page cache. Every scraped job already carries a
+   `job_listing_region` term, but the only way to reach it was a static
+   homepage link to its taxonomy archive — the job search page itself had no
+   way to filter by location. This snippet adds a "Location" dropdown to the
+   `[jobs]` search form (continents with countries nested underneath); picking
+   a continent also matches jobs tagged with countries nested under it.
 
 ## Listing Quality Fixes (header badges, descriptions)
 
