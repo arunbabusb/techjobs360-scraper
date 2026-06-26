@@ -21,7 +21,6 @@ import job_scraper as scraper
 
 
 FULL_DESCRIPTION_TARGET_CHARS = 1200
-DEFAULT_JSEARCH_DETAILS_LIMIT = 3
 
 EXTRA_ENGINEERING_QUERIES = [
     "embedded software engineer",
@@ -165,56 +164,77 @@ def _merge_jsearch_detail(job: Dict, detail_item: Dict) -> None:
     job["raw"] = raw
 
 
-def _enrich_jsearch_details(jobs: List[Dict], details_limit: int) -> List[Dict]:
-    if not scraper.JSEARCH_API_KEY or details_limit <= 0:
-        return jobs
+_jsearch_details_rate_limited = False
+
+
+def _enrich_jsearch_job(job: Dict) -> bool:
+    """Fetch the full /job-details record for a single JSearch job and merge
+    it in, upgrading the short /search-endpoint snippet to the full
+    description, highlights, skills, benefits and salary.
+
+    Called from post_to_wp() (below) on the one job that's actually about to
+    be published, rather than on the first few jobs of every search query
+    regardless of whether they survive quality filtering and dedup. That
+    used to cap enrichment at DEFAULT_JSEARCH_DETAILS_LIMIT (3) jobs per
+    query, so most posted jobs kept the truncated search snippet as their
+    full description. Tying enrichment to "about to be posted" instead gives
+    every published JSearch job a full description while keeping the number
+    of /job-details calls bounded by posting.max_results_per_run (which the
+    site owner already controls), not by how many jobs a query happened to
+    return.
+    """
+    global _jsearch_details_rate_limited
+    if not scraper.JSEARCH_API_KEY or _jsearch_details_rate_limited:
+        return False
+    job_id = job.get("id")
+    if not job_id:
+        return False
+
+    raw = job.get("raw") if isinstance(job.get("raw"), dict) else {}
+    if raw.get("job_highlights") and _html_text_length(job.get("description") or "") >= FULL_DESCRIPTION_TARGET_CHARS:
+        return False
 
     headers = {
         "X-RapidAPI-Key": scraper.JSEARCH_API_KEY,
         "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
         "Accept": "application/json",
     }
-    enriched = 0
-    for job in jobs:
-        if enriched >= details_limit:
-            break
-        job_id = job.get("id")
-        if not job_id:
-            continue
-
-        raw = job.get("raw") if isinstance(job.get("raw"), dict) else {}
-        has_highlights = bool(raw.get("job_highlights"))
-        if has_highlights and _html_text_length(job.get("description") or "") >= FULL_DESCRIPTION_TARGET_CHARS:
-            continue
-
-        try:
-            resp = scraper.http_request(
-                "GET",
-                "https://jsearch.p.rapidapi.com/job-details",
-                headers=headers,
-                params={"job_id": job_id, "extended_publisher_details": "false"},
-            )
-            if resp.status_code == 429:
-                scraper.logger.warning("JSearch detail enrichment hit rate limit; keeping search descriptions")
-                break
-            if resp.status_code != 200:
-                scraper.logger.debug("JSearch details returned %s for job_id=%s", resp.status_code, job_id)
-                continue
-            items = (resp.json().get("data") or [])
-            if items:
-                _merge_jsearch_detail(job, items[0])
-                enriched += 1
-                time.sleep(0.2 + random.random() * 0.2)
-        except Exception as exc:
-            scraper.logger.debug("JSearch detail enrichment failed for job_id=%s: %s", job_id, exc)
-
-    if enriched:
-        scraper.logger.info("JSearch detail enrichment upgraded %d jobs", enriched)
-    return jobs
+    try:
+        resp = scraper.http_request(
+            "GET",
+            "https://jsearch.p.rapidapi.com/job-details",
+            headers=headers,
+            params={"job_id": job_id, "extended_publisher_details": "false"},
+        )
+        if resp.status_code == 429:
+            scraper.logger.warning("JSearch detail enrichment hit rate limit; keeping search descriptions for the rest of this run")
+            _jsearch_details_rate_limited = True
+            return False
+        if resp.status_code != 200:
+            scraper.logger.debug("JSearch details returned %s for job_id=%s", resp.status_code, job_id)
+            return False
+        items = resp.json().get("data") or []
+        if not items:
+            return False
+        _merge_jsearch_detail(job, items[0])
+        time.sleep(0.2 + random.random() * 0.2)
+        return True
+    except Exception as exc:
+        scraper.logger.debug("JSearch detail enrichment failed for job_id=%s: %s", job_id, exc)
+        return False
 
 
-def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20,
-                  details_limit: int = DEFAULT_JSEARCH_DETAILS_LIMIT) -> List[Dict]:
+_original_post_to_wp = scraper.post_to_wp
+
+
+def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict):
+    if job.get("source") == "jsearch" and _html_text_length(job.get("description") or "") < FULL_DESCRIPTION_TARGET_CHARS:
+        if _enrich_jsearch_job(job):
+            scraper.logger.info("JSearch detail enrichment upgraded description for %r", job.get("title"))
+    return _original_post_to_wp(job, continent_id, country_code, posting_cfg)
+
+
+def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20) -> List[Dict]:
     results: List[Dict] = []
 
     if scraper.JSEARCH_API_KEY:
@@ -229,7 +249,6 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
             resp = scraper.http_request("GET", "https://jsearch.p.rapidapi.com/search", headers=headers, params=params)
             if resp.status_code == 200:
                 results = [_jsearch_job_from_item(item, location) for item in resp.json().get("data", [])]
-                results = _enrich_jsearch_details(results, details_limit or DEFAULT_JSEARCH_DETAILS_LIMIT)
                 scraper.logger.info("RapidAPI JSearch returned %d jobs", len(results))
                 return results
             if resp.status_code == 429:
@@ -259,10 +278,6 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
 
 def load_config_with_global_engineering_queries() -> Dict:
     config = _original_load_config()
-    sources = config.get("sources") or {}
-    jsearch = sources.get("jsearch")
-    if isinstance(jsearch, dict):
-        jsearch.setdefault("details_limit", DEFAULT_JSEARCH_DETAILS_LIMIT)
 
     for continent in (config.get("continents") or {}).values():
         if not isinstance(continent, dict):
@@ -284,6 +299,7 @@ def load_config_with_global_engineering_queries() -> Dict:
 def install_runtime_enhancements() -> None:
     scraper.query_jsearch = query_jsearch
     scraper.load_config = load_config_with_global_engineering_queries
+    scraper.post_to_wp = post_to_wp
     for role, keywords in ROLE_KEYWORD_EXTENSIONS.items():
         role_keywords = scraper.ROLE_KEYWORDS.setdefault(role, [])
         for keyword in keywords:
