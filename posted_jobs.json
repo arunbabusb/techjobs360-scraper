@@ -122878,5 +122878,2405 @@
     "location": "US",
     "url": "https://www.adzuna.com/details/5766684945?utm_medium=api&utm_source=54182324",
     "first_seen": 1782494509
+  },
+  {
+    "hash": "041d502ab17457aac62edb49dbd7c4dd40091889",
+    "title": "GhostDraft Developer - REMOTE",
+    "company": "Synersys Technologies",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5777939021?se=nK9twpJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F40972355F7623CE88822A8AB7FBA673D67B0509",
+    "first_seen": 1782501133
+  },
+  {
+    "hash": "7af4ac3ade61bb6efbad53b163d911a0d1e721cd",
+    "title": "Independant Consultant - Online Education & Leadership Development (Remote)",
+    "company": "RISE ABOVE AND BEYOND LIFE",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5776596360?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782501184
+  },
+  {
+    "hash": "55855b72f96446bd13a47b15f71c345b1205b968",
+    "title": "Teacher - Primary, Prep/1, Park Avenue State School - (Rockhampton)",
+    "company": "Queensland Department of Education",
+    "location": "Frenchville, Rockhampton",
+    "url": "https://www.adzuna.com.au/details/5769923364?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782501230
+  },
+  {
+    "hash": "a1694b17850fa949d19b6bd0b0091b674f433d37",
+    "title": "Bogger Operators | Production & Development",
+    "company": "Nobul",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5775116948?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782501274
+  },
+  {
+    "hash": "5e5865b1ec3c2b62b3fa03be6765d84eca7148fb",
+    "title": "Unix Engineer",
+    "company": "Russell Tobin",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777755820?se=rsJaxJJx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=DA3F85AF443A47F3D029A9F78028ABADAD64FF04",
+    "first_seen": 1782501318
+  },
+  {
+    "hash": "69d36432c07b83bca38428b823961acf19de76fa",
+    "title": "AI Engineer / AI Developer (AI Model Training)",
+    "company": "ARSoft Consulting",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777756208?se=rsJaxJJx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=7968E735536D7ED394A80DBE9D99DA7E1F1F8C9A",
+    "first_seen": 1782501369
+  },
+  {
+    "hash": "dcb27b0f33c8f61fd6b82262b3120a3af8f69406",
+    "title": "Frontend Developer",
+    "company": "Adaptiva",
+    "location": "Kirkland, Yavapai County",
+    "url": "https://www.adzuna.com/land/ad/5777409330?se=yF-mf5Nx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=6FBD0AC11991C185CE7093BEE4DACC2C4A2181A2",
+    "first_seen": 1782501431
+  },
+  {
+    "hash": "6aefe7ab6e045588d13dbb3ba6606e891152bb9c",
+    "title": "Frontend Developer",
+    "company": "Aditi Consulting",
+    "location": "Hayes Valley, San Francisco",
+    "url": "https://www.adzuna.com/land/ad/5778018236?se=yF-mf5Nx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=F710E71EC0C83BB5B4A4CC70B0513BFB1F387C0B",
+    "first_seen": 1782501475
+  },
+  {
+    "hash": "acd7d4b850e7ac527c712539afdb87f5000275cd",
+    "title": "Frontend Lead, Senior Angular Developer 69110",
+    "company": "PRIMUS Global Services Inc.",
+    "location": "Perkiomenville, Montgomery County",
+    "url": "https://www.adzuna.com/land/ad/5777982267?se=yF-mf5Nx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=7EBDA864F40D06603552E76FBD1B414D276B5667",
+    "first_seen": 1782501519
+  },
+  {
+    "hash": "2b8dd7244d07655666a0ff96e481383c7239ab97",
+    "title": "Senior Software Engineer",
+    "company": "Uniting Ambition",
+    "location": "Crewe, Cheshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777966005?se=MPj1f5Nx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=5D2935653422D7BCBB08FA7D172CD9B18F82A4D9",
+    "first_seen": 1782501563
+  },
+  {
+    "hash": "d24a72a60430f406f0d020ab9105504dc91dea48",
+    "title": "Frontend Engineer",
+    "company": "Varaha",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5777756451?se=uiEAgZNx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=F39F10D9B8A03E149A058A105C450396FF0AB8D0",
+    "first_seen": 1782501606
+  },
+  {
+    "hash": "3aa0e491704db8369998011efbac7a0f98e68e3e",
+    "title": "API (Backend Developer)",
+    "company": "Infinite Computer Solutions ",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5778015537?se=YLOvDJRx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=78198FE25A01F1E60A8B1C250B18F71865103B03",
+    "first_seen": 1782501666
+  },
+  {
+    "hash": "0a4e3789e0666acfbad9b3030d8c34b2fa363f8f",
+    "title": "Sr.Java Backend Developer",
+    "company": "A3N consulting Llc",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5778018263?se=YLOvDJRx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CB2825B643575497A05DF8D78162CA1DCFA3773E",
+    "first_seen": 1782501710
+  },
+  {
+    "hash": "d87ff64542487c04d950fa747532e72b3bd2e94b",
+    "title": "Software Engineer, Developer, Backend Java Identity - IAM",
+    "company": "PeopleWorks Consultancy Limited",
+    "location": "Basildon, Essex",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777969204?se=fO4qDZRx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=86B1DA9038A52C67DDB4620578EAF4077517AFAC",
+    "first_seen": 1782501757
+  },
+  {
+    "hash": "476f453815228624793b1a447ed7855d8125a42b",
+    "title": "Software Engineer Senior - Angular/Java Full Stack Development",
+    "company": "PNC Financial Services Group",
+    "location": "Farmers Branch, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5777973018?se=RmoIZ5Rx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=7BD8AFA0E9A73F23E7918A5F605FC55C8D9B17A3",
+    "first_seen": 1782501820
+  },
+  {
+    "hash": "aa554968f34d595401743eb8468970d800009d27",
+    "title": "Full Stack Developer",
+    "company": "Infinite Computer Solutions ",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5778015178?se=RmoIZ5Rx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=76B9EC64BB7841E77BC6D491A23853DD0140127B",
+    "first_seen": 1782501862
+  },
+  {
+    "hash": "5096894bbdb078eb09f566f0362312459206b3e4",
+    "title": "Full Stack Developer",
+    "company": "Fazer Recruitment",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777965813?se=lvJ1Z5Rx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=8659E2AF8EDCDD61587BCD441244F8558BA9A478",
+    "first_seen": 1782501905
+  },
+  {
+    "hash": "adc15fac25de50f85f9c4d6d8de0bf70c35d19ee",
+    "title": "Software Architect",
+    "company": "Peoplebank Asia",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5776595262?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782501948
+  },
+  {
+    "hash": "6af08adaefb8e3186c082acb998f68732a4d50e2",
+    "title": "Full Stack .NET Developer",
+    "company": "Avanti",
+    "location": "Newcastle upon Tyne, UK",
+    "url": "https://www.reed.co.uk/jobs/full-stack-net-developer/57064459",
+    "first_seen": 1782501990
+  },
+  {
+    "hash": "fdc6f27eb5c026a8e206e7295e6e4c2d0690ea11",
+    "title": "Full Stack Engineer",
+    "company": "Fazer Recruitment",
+    "location": "Manchester",
+    "url": "https://www.reed.co.uk/jobs/full-stack-engineer/57063985",
+    "first_seen": 1782502032
+  },
+  {
+    "hash": "b5ef0fb10201f0ae40615bce03d3e7c834a7882f",
+    "title": "Senior Full Stack Developer | Java / React (f/m/d)",
+    "company": "Accurids GmbH",
+    "location": "Cologne",
+    "url": "https://www.arbeitnow.com/jobs/companies/accurids-gmbh/senior-full-stack-developer-java-react-cologne-317420",
+    "first_seen": 1782502075
+  },
+  {
+    "hash": "3628744414a8ed5c1d31ddca267610ce48ccb423",
+    "title": "Python Developer",
+    "company": "Citadel Information Services Inc",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/land/ad/5766989887?se=7J3UJJVx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=ACF933BFBA60E6351D5DC328D80A0356895EA020",
+    "first_seen": 1782502140
+  },
+  {
+    "hash": "866d4d8f2d177cdb52241efa3db15c035c1a7498",
+    "title": "Sr Python Developers",
+    "company": "Reuben Cooley Inc",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5777979824?se=7J3UJJVx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=23ECA451E67E2047C06B84635F35DB6EB3455725",
+    "first_seen": 1782502186
+  },
+  {
+    "hash": "c341def6c2b6bbf13a65b65c5db770658fb3d471",
+    "title": "Sr. Python Developer",
+    "company": "Apex Systems",
+    "location": "Durham, Durham County",
+    "url": "https://www.adzuna.com/land/ad/5777939076?se=7J3UJJVx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=1AA536A9F54DD65683B9D9754FFFE2A28EAB4ADF",
+    "first_seen": 1782502232
+  },
+  {
+    "hash": "fb3a8100c7d47d6f95ce2c12794b0e369debb696",
+    "title": "Jr python developer",
+    "company": "Skywaves MP LLC",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5775150788?se=7J3UJJVx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CF47E4734F2E30B24FABD4E7BF3622456EC36F87",
+    "first_seen": 1782502275
+  },
+  {
+    "hash": "face46fa77664b4da6b35ebd31e754cb936d3c77",
+    "title": "Senior Software Engineer, Python (Toronto)",
+    "company": "Fitch Group, Inc., Fitch Ratings, Inc., Fitch Solutions Group",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5776269375?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502319
+  },
+  {
+    "hash": "41e7ae652165ff6d53e7b1d4b0288a84df1a61f4",
+    "title": "Senior Python Engineer",
+    "company": "Ikhoi Recruitment",
+    "location": "Oxford, UK",
+    "url": "https://www.reed.co.uk/jobs/senior-python-engineer/56491734",
+    "first_seen": 1782502362
+  },
+  {
+    "hash": "8113a873fb73a9e70ed1a91942044ef9b67c171b",
+    "title": "React Developer with AI/Python",
+    "company": "Bright Sol",
+    "location": "Phoenix, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5777934251?se=fMDkz5Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=E5D2772C6D2D6B0A1E41190E0DEC3114D61B0CD6",
+    "first_seen": 1782502424
+  },
+  {
+    "hash": "f8f81cc53a6bfdc8d57c0d8bd0aed59e0dff0f40",
+    "title": "Full Stack React Developer",
+    "company": "Apex Systems",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/land/ad/5777934294?se=fMDkz5Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=AB05DA7B3CE40F42FAEAB6E0C96BE4CADF9E2BF3",
+    "first_seen": 1782502470
+  },
+  {
+    "hash": "66c23dbab580c198f7d6a5911129ed3a5497427f",
+    "title": "React JS developer",
+    "company": "Ztek Consulting",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5777997336?se=fMDkz5Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=4AEAF76F61ACCBC0C9BB179A299AB66F7322CF91",
+    "first_seen": 1782502514
+  },
+  {
+    "hash": "dee2885e837cb1993bcb57290693429e861523ea",
+    "title": "React Developer",
+    "company": "Business Needs Inc",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5775043573?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502556
+  },
+  {
+    "hash": "f5a711f696d56cca3a898d7055bef0284295d923",
+    "title": "Senior React UI Developer",
+    "company": "Astra North Infoteck Inc.",
+    "location": "Montréal, Québec",
+    "url": "https://www.adzuna.ca/details/5778005818?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502600
+  },
+  {
+    "hash": "a7ef54f9bf2ee9463ca80121dba19ced16684a6c",
+    "title": "Senior Full-Stack Developer (React Native, Node.js, AWS Serverless)",
+    "company": "Astra North Infoteck Inc.",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5778005821?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502645
+  },
+  {
+    "hash": "cac97447cacc076b7b9e8c2e3a11fca147a17fe5",
+    "title": "Frontend Developer",
+    "company": "Tata Consultancy Services",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/land/ad/5777756114?se=FhTS0ZVx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=554FE7E163BC783D59B65B09F2A7672C6A6A34FE",
+    "first_seen": 1782502687
+  },
+  {
+    "hash": "c29c185c1509c45ee077541a56dda88a63502884",
+    "title": "Senior Backend Developer",
+    "company": "Imaging Endpoints",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5774749898?se=FhTS0ZVx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=110638FAB5E0BAD2B4C378621CE3CBB5855AB462",
+    "first_seen": 1782502728
+  },
+  {
+    "hash": "960818b924aa2e0e6b48dc6a493ada2f8439873b",
+    "title": "Full Stack Software Engineer",
+    "company": "Ncounter Limited",
+    "location": "Arlingham, Gloucester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777900152?se=yK4QqpZx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=28E7FBD2E86E686F8D4F8ABFCD58792329FB3CF1",
+    "first_seen": 1782502792
+  },
+  {
+    "hash": "c4d4cd52e6f262c064ad46981cde9b3d40d83343",
+    "title": "Geospatial Software Engineer",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5773125375?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502836
+  },
+  {
+    "hash": "5913af52597aaab605e735facd6a706c48b5eb38",
+    "title": "Application Developer Lead",
+    "company": "Multiplex",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5777859948?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782502882
+  },
+  {
+    "hash": "07573637be52c055acade84c4b83ea7cc1eb71b5",
+    "title": "Javascript Developer",
+    "company": "Data Eminence",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777490985?se=lhxWq5Zx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CA67400CFBE04F65BAF10CF2F9657E1F26D90D14",
+    "first_seen": 1782502923
+  },
+  {
+    "hash": "9185a0d0192943d43ceaf067933e4d8513c90397",
+    "title": "Javascript Developer",
+    "company": "WhiteLotus Talent Partners",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5776259107?se=lhxWq5Zx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=06830BA3256A6E7965E54D225F19A21ABA3C306D",
+    "first_seen": 1782502968
+  },
+  {
+    "hash": "3caf90957b730ef169a8c6b24f4b2c4cee210722",
+    "title": "Back End Developer (Nodejs)",
+    "company": "HabileLabs",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/land/ad/5776258929?se=lhxWq5Zx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=4C24DCF36B80C7A549650BD7FAA90B50AA7E93B7",
+    "first_seen": 1782503013
+  },
+  {
+    "hash": "4cf08567e8082cdff8d64c594a2ca3749f9d8d77",
+    "title": "User Interface Designer",
+    "company": "Adtech Corp",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5776257860?se=lhxWq5Zx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=0B723299F5BB51E37F7A7558F4876340E17AB9B3",
+    "first_seen": 1782503055
+  },
+  {
+    "hash": "c3871680cc4bdeff283e9c26267014b5f75365c9",
+    "title": "Senior Data Engineer",
+    "company": "Adecco",
+    "location": "Solihull, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775038415?se=gNFTbZdx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=9D33A9D400601618B044002B549ED87BAA9B0991",
+    "first_seen": 1782503118
+  },
+  {
+    "hash": "e8cc4be1eee31d5fd9f5dda812fd681483425ae0",
+    "title": "Staff Data Engineer",
+    "company": "Bazaarvoice",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5773739254?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503162
+  },
+  {
+    "hash": "08d0c1263f0da8be4dc9f72d9b03ce1fbebafce6",
+    "title": "Staff Data Engineer (Backend Data Specialist)",
+    "company": "Ocho",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5768175051?se=gNFTbZdx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=38012DC44FED2143A763814470EB81880ECD40CF",
+    "first_seen": 1782503205
+  },
+  {
+    "hash": "7a9aee002c0a88d8363078b1e80e2315f9ee0a2b",
+    "title": "Senior Data Engineer",
+    "company": "Parent Organization",
+    "location": "Regent Park, City of Toronto",
+    "url": "https://www.adzuna.ca/details/5773788605?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503249
+  },
+  {
+    "hash": "a503b622f6bd84df2ed003eacd689e3d7dd7b01d",
+    "title": "Data Engineer",
+    "company": "Strategic Partners Australia",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5774129670?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503290
+  },
+  {
+    "hash": "c353d7c94c5113cf31a162e5cc3069957b661e42",
+    "title": "Data Engineering Lead",
+    "company": "Westpac Group",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5777859950?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503332
+  },
+  {
+    "hash": "bde9724f53c066064e409435353a8b7f1302682d",
+    "title": "Principal Data Engineer",
+    "company": "Department for Health and Wellbeing SA",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5767014552?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503375
+  },
+  {
+    "hash": "f63d58b9b98e924e1774a1a5a723d883abfd12b4",
+    "title": "Principal Data Engineer",
+    "company": "SA Health",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5767014395?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782503421
+  },
+  {
+    "hash": "3e8351a83b7436924a40beb615194f7c54d0f3fe",
+    "title": "Data Engineer",
+    "company": "Softkode Technologies",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/land/ad/5777755474?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=F51814E587F25A65FCDDB648DACB7EF6567F3793",
+    "first_seen": 1782503465
+  },
+  {
+    "hash": "326db62772d708bb78d45c1d5953a40aacdcce19",
+    "title": "Data Engineer",
+    "company": "ConveGenius.AI",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/land/ad/5774750738?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CA51BE9066C4A1ECA8C2F2FDBDE55AAF21748F76",
+    "first_seen": 1782503507
+  },
+  {
+    "hash": "1dd19559a84d80eb6e35d06c782fa25c1962e869",
+    "title": "Data Engineer",
+    "company": "Live Connections",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5774751936?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=90773AF3831182DF88A369595C1FEC4958CAA033",
+    "first_seen": 1782503548
+  },
+  {
+    "hash": "da0df45dd2fce1a0c8eec1f9a54c9d460a1e1de2",
+    "title": "Data Engineer",
+    "company": "Wissen Technology",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5774751696?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=611E48D4014BF0E58E572B5149F6B09A16FE8FDE",
+    "first_seen": 1782503592
+  },
+  {
+    "hash": "1e517dd5a1fc336063632c608d33b0d47b07afb8",
+    "title": "Data Engineer",
+    "company": "DynaTech Systems",
+    "location": "Ahmedabad, Gujarat",
+    "url": "https://www.adzuna.in/land/ad/5777755555?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=ED1D6B74DE8D129F51F82DEE94C0847F52C4302D",
+    "first_seen": 1782503633
+  },
+  {
+    "hash": "553141bd0869270a22f413de33abc10f84ce3dbc",
+    "title": "Data Engineer",
+    "company": "SHI Solutions India Pvt. Ltd.",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5777756336?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=B54FAB2D5679735962F5046A19E429AE619008FE",
+    "first_seen": 1782503678
+  },
+  {
+    "hash": "ee271152209e1818dbfc7ac38ad5ce6543512879",
+    "title": "Data Engineer",
+    "company": "Providence India",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5777755570?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=D772DADAD36F975BFCA868615787B67EE49A8DD5",
+    "first_seen": 1782503722
+  },
+  {
+    "hash": "67af916acd47ab32a1eb73bcce7f5a451ea99f6a",
+    "title": "Data Engineer",
+    "company": "CloudThat",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/land/ad/5777756131?se=nszZbpdx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=04149ACCCB4B65835CEC03531590D6D9CBA9DBD2",
+    "first_seen": 1782503767
+  },
+  {
+    "hash": "efb673ffd6ebb67b18390ab070a1a0e167daa077",
+    "title": "BMS Commissioning Engineer",
+    "company": "Pertemps Heathrow",
+    "location": "North Acton",
+    "url": "https://www.reed.co.uk/jobs/bms-commissioning-engineer/57064305",
+    "first_seen": 1782503810
+  },
+  {
+    "hash": "00217c59cdcf5fb11c591d439e324b5d352aa35d",
+    "title": "DevOps Engineer",
+    "company": "Trail Blazer Consulting LLC",
+    "location": "Mount Rainier, Prince George's County",
+    "url": "https://www.adzuna.com/land/ad/5777934252?se=FmZ_Lplx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=4AFA2EA2B7D69E1A176C1DDCF1B16ADF907D064B",
+    "first_seen": 1782503880
+  },
+  {
+    "hash": "5c10c08e84da0a3827019f3f10a549fb4bb6d7af",
+    "title": "DevOps Engineer",
+    "company": "Synapse Business Systems",
+    "location": "Mount Rainier, Prince George's County",
+    "url": "https://www.adzuna.com/land/ad/5777983601?se=FmZ_Lplx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CC8D05F10590181B2B695DEDCA04175920EACEB5",
+    "first_seen": 1782503923
+  },
+  {
+    "hash": "c2b1805539beb2f607e13539e29cfd37135f5546",
+    "title": "DevOps Engineer",
+    "company": "AIT Global, Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5777895524?se=FmZ_Lplx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=BE8A0BDED3043EC138C5B363673BB21C2C5630F5",
+    "first_seen": 1782503966
+  },
+  {
+    "hash": "e143027dc0ff8d4a51783bcdd710311f585aba16",
+    "title": "DevOps Engineer",
+    "company": "ADG Tech Consulting, LLC.",
+    "location": "Sterling, Loudoun County",
+    "url": "https://www.adzuna.com/land/ad/5777982265?se=FmZ_Lplx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=0FB6C25A165083AB03E3CC24862CEAC5729087F6",
+    "first_seen": 1782504009
+  },
+  {
+    "hash": "1d9efff8842e3ca281ffce7564eca3c2a2619cba",
+    "title": "Senior DevOps Engineer",
+    "company": "Ocho",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777758757?se=kI0KL5lx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=0E533250A7229B20B56A3D42C91532A70C8ADC15",
+    "first_seen": 1782504052
+  },
+  {
+    "hash": "e7ada04025f51411fc6195ac671b6e635acd82d4",
+    "title": "DevOps Engineer",
+    "company": "Southern Water",
+    "location": "Brighton, UK",
+    "url": "https://www.reed.co.uk/jobs/devops-engineer/57063733",
+    "first_seen": 1782504094
+  },
+  {
+    "hash": "9d4d56d7e62b00bd99e14d60f3a6e70fba2033d9",
+    "title": "Mobile App Developer",
+    "company": "RightTalents",
+    "location": "Queens, New York City",
+    "url": "https://www.adzuna.com/land/ad/5777994885?se=LIXR2Jlx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=3E0FE14AACAF50FED62E4CACDFAAE0F761D9B3CF",
+    "first_seen": 1782504166
+  },
+  {
+    "hash": "289461d8f185f2d1cc94cb8812c23f4d5795cc69",
+    "title": "Sales Development Representative",
+    "company": "Solvornx",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5778043171?se=lB7235lx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=721F79CAB5C7E93AA8B00B26B02062C618957942",
+    "first_seen": 1782504209
+  },
+  {
+    "hash": "e5d09f0f1232fa578fa8a1deb31d95eaf2fbed3d",
+    "title": "Senior Front-End Engineer – Mobile & Web (Flutter, React | AI-Native) - Immediate Opening",
+    "company": "Valari Solutions",
+    "location": "Panaji, North Goa",
+    "url": "https://www.adzuna.in/land/ad/5778043505?se=lB7235lx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=6ECB04247A91A67D434FEB5CA6CDA4E3EDBDC50A",
+    "first_seen": 1782504253
+  },
+  {
+    "hash": "1448f62fd7bb6edc80c0e13b944994584d8d8ca0",
+    "title": "Lead UI/UX Product Designer",
+    "company": "CirrusLabs",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5773538850?se=lB7235lx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=981D831A4FEBE81F9D943F0B1557F4AF57083629",
+    "first_seen": 1782504296
+  },
+  {
+    "hash": "aeafd4ed9515118b96e5c4bbf6e3cef3fda9f569",
+    "title": "AEO Specialist",
+    "company": "Leeway Softech Pvt Ltd",
+    "location": "Bhavnagar, Gujarat",
+    "url": "https://www.adzuna.in/land/ad/5778043282?se=lB7235lx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=ABBD65257C3709F3D52A8F54AC04D3639AB9FE97",
+    "first_seen": 1782504339
+  },
+  {
+    "hash": "467c5974566ae1bdbff48efc23111ea7bec00cee",
+    "title": "Junior Cybersecurity / Network Engineer — Maritime OT/IT Security",
+    "company": "eDOT Solutions",
+    "location": "South Goa, Goa",
+    "url": "https://www.adzuna.in/land/ad/5777755955?se=lB7235lx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=0B292497C65742C24D5BD6F7B2CD8EE238590B11",
+    "first_seen": 1782504383
+  },
+  {
+    "hash": "0039b04f67a866a883d014f4a6804b1844b6df94",
+    "title": "Cloud Engineer Specialist",
+    "company": "Thoughtwave Software and Solutions",
+    "location": "Pimmit, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5777997309?se=DORyhJpx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=86C910E69F50E1D083199676D6F04CF54BA95752",
+    "first_seen": 1782504447
+  },
+  {
+    "hash": "de8e800dce16da19fa76b8bc252debdb204b746b",
+    "title": "RQ00684 - DevOPS/Cloud Engineer - Senior",
+    "company": "Maarut",
+    "location": "East York, Toronto",
+    "url": "https://www.adzuna.ca/details/5778005226?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504488
+  },
+  {
+    "hash": "c2c463dab0bee3937889152b23b0894c76de0a61",
+    "title": "Cloud Engineer",
+    "company": "St John of God Health Care",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5774128664?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504531
+  },
+  {
+    "hash": "ca372f942fb8928db7d65099c3b1d01fb9ef7803",
+    "title": "AWS Cloud Engineer: Design, Automate & Optimize Cloud",
+    "company": "Accenture",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5769923766?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504574
+  },
+  {
+    "hash": "b798a7c94f9d93785852ce4c9df7a6195a47db61",
+    "title": "Head of Cloud & Platform Engineering",
+    "company": "Latitude IT",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5777723666?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504616
+  },
+  {
+    "hash": "a18eb61d861f7ac2c78692d849a30c5f5e6f80b2",
+    "title": "MS AZURE Cloud / RHEL Engineer",
+    "company": "Find My New Job",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5774128912?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504659
+  },
+  {
+    "hash": "d51dea8fbe719326fe05fd1ab8fa28e4968ccd55",
+    "title": "Freelance Opportunity – Cloud Security Engineer",
+    "company": "ThreatXIntel",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777756310?se=CF4ohppx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F8333795AB65D7FB3206A882925DB83F78C42D71",
+    "first_seen": 1782504704
+  },
+  {
+    "hash": "06850b6f75750e0d56f6b756401436323c27829b",
+    "title": "Senior Cloud Engineer",
+    "company": "Addition",
+    "location": "Warrington",
+    "url": "https://www.reed.co.uk/jobs/senior-cloud-engineer/57064505",
+    "first_seen": 1782504748
+  },
+  {
+    "hash": "57fd48a60c364b6db946109ae57378c4fc4ce362",
+    "title": "Mechanical Engineer",
+    "company": "Hyperion Solutions",
+    "location": "Richmond Square, Wayne County",
+    "url": "https://www.adzuna.com/details/5778023882?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782504812
+  },
+  {
+    "hash": "b9bc061a3f62597dc74149ab13a8741918169d7f",
+    "title": "Sr. Mechanical Engineer",
+    "company": "Judge Group, Inc.",
+    "location": "Fountain Inn, Greenville County",
+    "url": "https://www.adzuna.com/land/ad/5777137439?se=oMfuXZtx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=8D3D9646D95D4130650E10A7879F889884D0B89F",
+    "first_seen": 1782504858
+  },
+  {
+    "hash": "422b57bb5bfce549ef122f4d749f3fe3818c466c",
+    "title": "Sr Mechanical Engineer",
+    "company": "Wabtec",
+    "location": "South Waltham, Middlesex County",
+    "url": "https://www.adzuna.com/land/ad/5776995890?se=oMfuXZtx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=67076BF36FC983FE0AE29293FDC796615300E724",
+    "first_seen": 1782504922
+  },
+  {
+    "hash": "a2727650bd1cf92800ffa18b5000885e7c7d9a16",
+    "title": "Lead Mechanical Engineer",
+    "company": "Lockheed Martin Corporation",
+    "location": "Moorestown, Burlington County",
+    "url": "https://www.adzuna.com/land/ad/5764811076?se=oMfuXZtx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=C27A05BDD50685FB92F1C61AFE01010F5A42F250",
+    "first_seen": 1782504965
+  },
+  {
+    "hash": "beb8d37a8e0831cea31a64b041aba64cefb8c544",
+    "title": "Mechanical Engineer",
+    "company": "First Military Recruitment",
+    "location": "Sleaford, Lincolnshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777965821?se=aBp-Xptx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=F9950394F7E63EE576A5885CF5D7DC2362C1303A",
+    "first_seen": 1782505008
+  },
+  {
+    "hash": "c45300ade7c8b20567b536c4455153fcb0dcadaa",
+    "title": "Principal Mechanical Engineer",
+    "company": "Quattro Project Engineering",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5775115857?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782505053
+  },
+  {
+    "hash": "c904aa2d880414dcef7372894b343ea8e7ead0c1",
+    "title": "Principal Mechanical Engineer",
+    "company": "WSP in Australia",
+    "location": "The Hill, Newcastle Area",
+    "url": "https://www.adzuna.com.au/details/5776596413?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782505096
+  },
+  {
+    "hash": "8a3cd3a602740632f85c78de33ce56a450531e1d",
+    "title": "Lean Consultant",
+    "company": "Infocareer",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5778043201?se=iqsAYJtx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=16E1DADE6C4E76380B0B2B40CC683AA9F1EF1D44",
+    "first_seen": 1782505138
+  },
+  {
+    "hash": "1bd87090bb8f884ca8a279c98a4b43f382f1d275",
+    "title": "US IT/Engineering Recruiter",
+    "company": "blueStone Solutions Group",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/land/ad/5777491168?se=iqsAYJtx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=5D2D20A0BE6A9457E6B02C84C37EDF19AA63DB1F",
+    "first_seen": 1782505181
+  },
+  {
+    "hash": "5c784fd4cf5bf5a3304c4b2fd39cad0e55843278",
+    "title": "Maintenance Engineer",
+    "company": "ASDA",
+    "location": "Normanton",
+    "url": "https://www.reed.co.uk/jobs/maintenance-engineer/57063999",
+    "first_seen": 1782505220
+  },
+  {
+    "hash": "02a993fd04809b7931003050c053f4361cd6b48b",
+    "title": "Electrical Engineer, Senior",
+    "company": "Zebra Technologies",
+    "location": "Holtsville, Suffolk County",
+    "url": "https://www.adzuna.com/land/ad/5777436355?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=EE759F569B4DC4A0D3515E4B22B1964E5A5F898E",
+    "first_seen": 1782505284
+  },
+  {
+    "hash": "d27c146c224cc47f834c5b3cb32e6a348a784921",
+    "title": "Sr Transformer Electrical Engineer",
+    "company": "Vital Chemicals USA LLC",
+    "location": "Cupertino, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5763274292?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=75CD7DD278FBCB2A1E07C426C74F087C47096307",
+    "first_seen": 1782505326
+  },
+  {
+    "hash": "f4c8684d1164d4f56ccae002912e5d7a253c56bc",
+    "title": "Sr Electrical Engineer, Robotics",
+    "company": "Imperative Care",
+    "location": "Campbell, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5777928035?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=EE1D2D9282FBB51E56A63F888BF1EFC473D80A70",
+    "first_seen": 1782505368
+  },
+  {
+    "hash": "76de65779798dabb2d756fd629ad312493ab4586",
+    "title": "Electrical Engineer - Semiconductor Facilities",
+    "company": "WGNSTAR",
+    "location": "Santa Clara, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5777929524?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=3C242AB183C6BD6680559C55CA412FAD5EA9ED25",
+    "first_seen": 1782505412
+  },
+  {
+    "hash": "392382a4d1252b9a04ad1e21e42d0b785796d249",
+    "title": "Electrical Engineer",
+    "company": "Milhouse Engineering and Construction",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5764033949?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=51A5DDA202F6B0FF63AC8080BC55CCA120AF16A0",
+    "first_seen": 1782505456
+  },
+  {
+    "hash": "ec745d1f112e2f6e04e8aedccd9e4eec97a6a5c4",
+    "title": "AI/Electrical Engineer (R&D)",
+    "company": "AMAX",
+    "location": "Fremont, Alameda County",
+    "url": "https://www.adzuna.com/land/ad/5771803292?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=8F67261C972BB02AFCB735713A3C6E5217BCEC39",
+    "first_seen": 1782505499
+  },
+  {
+    "hash": "2c9a729186f8d136a52714ad5343f2622c920c1a",
+    "title": "Electrical Engineer",
+    "company": "One Tech Engineering",
+    "location": "Maple Grove, Hennepin County",
+    "url": "https://www.adzuna.com/land/ad/5763713236?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=7770800DCBDE139633E1B4DD282E4EE32636893B",
+    "first_seen": 1782505540
+  },
+  {
+    "hash": "e6121f38a926b3a7556818c459c2072a638e07cb",
+    "title": "Electrical Engineer",
+    "company": "Fort Point",
+    "location": "Birmingham, Jefferson County",
+    "url": "https://www.adzuna.com/land/ad/5777931249?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=8D48F6A7ACE6053790D79248796C337406026E1C",
+    "first_seen": 1782505583
+  },
+  {
+    "hash": "4ec946becf277fe44569540fb4b5a356add23fdf",
+    "title": "Electrical Engineer",
+    "company": "Essel",
+    "location": "Santa Fe Springs, Los Angeles County",
+    "url": "https://www.adzuna.com/land/ad/5764113204?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=79047E5D15DB2CA91259FDAD23CA4B71F18228BD",
+    "first_seen": 1782505626
+  },
+  {
+    "hash": "616a94608ca01423f0dd36bca72cf73af97d1182",
+    "title": "Electrical Engineer",
+    "company": "Parette Somjen Architects LLC",
+    "location": "Rockaway, Morris County",
+    "url": "https://www.adzuna.com/land/ad/5773171806?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=EF873C677F4A559019620629ECF7FE536550B499",
+    "first_seen": 1782505668
+  },
+  {
+    "hash": "04f6be5cfb6c46ee678e5822a38ce3d1a60bc6f6",
+    "title": "Electrical Engineer",
+    "company": "ApolloTech MSI",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5768247544?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=AB70CB6A9F78F636C571CAF948F2FB76F946F063",
+    "first_seen": 1782505711
+  },
+  {
+    "hash": "91e96450f6dd3b3f2b762885008572934febcc91",
+    "title": "Electrical Engineer",
+    "company": "Waldemar S. Nelson",
+    "location": "New Orleans, Orleans Parish",
+    "url": "https://www.adzuna.com/land/ad/5767678569?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=C0881154F3EC779A99B5025E2F5B2CBD8127C8F7",
+    "first_seen": 1782505753
+  },
+  {
+    "hash": "28e563899d8dba059788d42e69f53c70ceb3b0c7",
+    "title": "Electrical Engineer",
+    "company": "Enhance Recruiting",
+    "location": "Biddeford, York County",
+    "url": "https://www.adzuna.com/land/ad/5777929596?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=8C3680C263092EFD46B4DA9C0E5D25AB3D620C3D",
+    "first_seen": 1782505797
+  },
+  {
+    "hash": "6a105c4d1b743e9037b073a9056d81344140ea15",
+    "title": "Electrical Engineer",
+    "company": "Coilcraft",
+    "location": "Cary, McHenry County",
+    "url": "https://www.adzuna.com/land/ad/5768253859?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=0CC8BBDFFD00AB4DF4BCEAEBAE0D35035243C48A",
+    "first_seen": 1782505840
+  },
+  {
+    "hash": "41c5921e6aa4316452428ccac83a278eda07f609",
+    "title": "Electrical Engineer",
+    "company": "The Weitz Company",
+    "location": "Mc Lean, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5772256868?se=rAZId5xx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=E2308EC94F9035A6CB2ADC3B3C97081BE78B4E23",
+    "first_seen": 1782505883
+  },
+  {
+    "hash": "d8a835905ae95b0efa22f9efa650de6d0d1abe8b",
+    "title": "EVC Electrical Engineer Renewables",
+    "company": "Beautiful Recruitment LLP",
+    "location": "Stevenage, Hertfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5770324839?se=QPbDd5xx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=A058C992C2A1DA4426EFE9B4EAB7F987420DBD04",
+    "first_seen": 1782505924
+  },
+  {
+    "hash": "2734328ec598df620d81fe2e16ad69858c6665d9",
+    "title": "Electrical Engineer",
+    "company": "Global Testing Services",
+    "location": "White Gum Valley, Fremantle Area",
+    "url": "https://www.adzuna.com.au/details/5775115423?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782505965
+  },
+  {
+    "hash": "90e0ca51447362acb2079430f088586b136a6605",
+    "title": "Electrical Engineer",
+    "company": "Aurecon Australasia Pty Ltd",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5777859566?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782506011
+  },
+  {
+    "hash": "1687709710ed7bc357b9848205f6a80c2b1ae47b",
+    "title": "Electrical Engineer",
+    "company": "BAE Systems Australia",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5774129672?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782506051
+  },
+  {
+    "hash": "21bf61e1d3388ce4ff9b1ea63f85aa37a8f0abf5",
+    "title": "Senior Electrical Engineer",
+    "company": "Airswift",
+    "location": "Bayswater, Bayswater Area",
+    "url": "https://www.adzuna.com.au/details/5777859809?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782506095
+  },
+  {
+    "hash": "039086f00394ebfaf8aeade5740ff194c98b8927",
+    "title": "Job openings for Senior/Lead Pre-Silicon/ Emulation Engineer at Tech Mahindra",
+    "company": "Tech Mahindra",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5776591121?se=9PI0eZxx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=49607D62171F55F8C54AAD113B3D7752FEACB0E8",
+    "first_seen": 1782506135
+  },
+  {
+    "hash": "62f7338808d74b17902f0490e51ade9f6c4d3cbd",
+    "title": "Design Engineer",
+    "company": "Asahi India Glass Limited ",
+    "location": "Rewari, Haryana",
+    "url": "https://www.adzuna.in/land/ad/5775137011?se=9PI0eZxx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=3ABB8560E203BD1BFA9D87D27F23A283F3DD7429",
+    "first_seen": 1782506182
+  },
+  {
+    "hash": "dfeeb36e538662566c3dd884378d6e80110598b6",
+    "title": "Hardware Engineer / Customer Support Executive",
+    "company": "Cybernet IT Private Limited",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777755879?se=9PI0eZxx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=0CFF9E8329C63BFF458CF8C380617D8748938710",
+    "first_seen": 1782506225
+  },
+  {
+    "hash": "bc64570727182a7939d6e156220a2be7e7dfa2c3",
+    "title": "Lead Synthesis Engineer",
+    "company": "LeadSoc Technologies Pvt Ltd",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5776591107?se=9PI0eZxx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=F0A889D60DDC9F3F64E6B57DD9B3171055F2BAF5",
+    "first_seen": 1782506269
+  },
+  {
+    "hash": "f1390a0393a56d8a15df48dae36839b5214dc480",
+    "title": "Civil Engineering Technician",
+    "company": "HAYS Specialist Recruitment",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777758788?se=AAJ16Z5x8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=F99C9B9660CF0453F03CF5191DE3E98978322D9C",
+    "first_seen": 1782506332
+  },
+  {
+    "hash": "0b6222e5a9d2e44a26f53eaaee6514e06315cae7",
+    "title": "Senior Civil Engineer",
+    "company": "Arcadis",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773594147?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782506374
+  },
+  {
+    "hash": "89af7370df9ee23e8d7a90721156ae0908028b8f",
+    "title": "Billing Engineer",
+    "company": "SAI KRIPA REAL ESTATE PRIVATE LIMITED",
+    "location": "Patna, Bihar",
+    "url": "https://www.adzuna.in/land/ad/5778043390?se=kM6j6p5x8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=071B37F27CB4A426340231962AE5B261416A5AD9",
+    "first_seen": 1782506417
+  },
+  {
+    "hash": "4a1dff6ed8b46d01f7ff5918f868e6e76571630b",
+    "title": "Facade BIM Modeler",
+    "company": "Tekance",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5778043248?se=kM6j6p5x8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=71210EE10EC8D033DA35B85BF21E1806892564A8",
+    "first_seen": 1782506459
+  },
+  {
+    "hash": "d8eb1b87b0bbdc34d0e38a8c770b7dcc81055c32",
+    "title": "Civil Engineer / Civil Technician",
+    "company": "Additional Resources Ltd",
+    "location": "Leeds, UK",
+    "url": "https://www.reed.co.uk/jobs/civil-engineer-civil-technician/57064581",
+    "first_seen": 1782506502
+  },
+  {
+    "hash": "89d99c7930a4fd4f41812af91de2611127fae15e",
+    "title": "Manufacturing Engineer",
+    "company": "BERGKAMP INCORPORATED",
+    "location": "Salina, Saline County",
+    "url": "https://www.adzuna.com/land/ad/5777933500?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F3CD8B318FC264E8329457E0E525C0F2C9E1CA22",
+    "first_seen": 1782506563
+  },
+  {
+    "hash": "bd80283f1c4d248d07077a35e1f4b771fe2f2a1d",
+    "title": "Manufacturing Engineer",
+    "company": "INFOSYS NOVA HOLDINGS LLC",
+    "location": "Tallassee, Elmore County",
+    "url": "https://www.adzuna.com/land/ad/5777931813?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=7382405915588005FC26085F20CB18BD63814250",
+    "first_seen": 1782506606
+  },
+  {
+    "hash": "6ab9eb6cbcbe9314f30b8781678a6f6d0ef86d87",
+    "title": "Senior Programmer Manufacturing Engineer",
+    "company": "Allient Incorporated",
+    "location": "Dothan, Houston County",
+    "url": "https://www.adzuna.com/land/ad/5777931886?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=98254B6A0BFEE93B0521D18F2C1DFC5B4F681E3B",
+    "first_seen": 1782506649
+  },
+  {
+    "hash": "8e4459003e0cb6b16012e534c4817f41203c0738",
+    "title": "Manufacturing Engineer",
+    "company": "Decision Six Inc.",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5772655691?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=52259E0D0546589BCB4A57F34C54C7A49641FF22",
+    "first_seen": 1782506693
+  },
+  {
+    "hash": "43dbc0d7579546b7bbc3c08f62bc1b9f5f200d03",
+    "title": "Manufacturing Engineering",
+    "company": "Tanisha Systems, Inc.",
+    "location": "Santa Rosa Valley, Ventura County",
+    "url": "https://www.adzuna.com/land/ad/5777939249?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=E3594FBDA8854D133158CCBD1B469BBE6A9E5189",
+    "first_seen": 1782506734
+  },
+  {
+    "hash": "fa3d7d7017602622470a710dab56efee98d6f038",
+    "title": "MANUFACTURING ENGINEER",
+    "company": "Yates Industries Inc",
+    "location": "Saint Clair Shores, Macomb County",
+    "url": "https://www.adzuna.com/land/ad/5777928791?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=8FDCF25AD8FA144E758DC3CEA5C21A8BF2DFCB49",
+    "first_seen": 1782506778
+  },
+  {
+    "hash": "6e389fdaed087223a25d141f63a59022135b9d7f",
+    "title": "Manufacturing Engineer",
+    "company": "Orbion Space Technology Inc",
+    "location": "Houghton, Houghton County",
+    "url": "https://www.adzuna.com/land/ad/5777928341?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=752E102F235A1D459981E790AD69776507EF6B06",
+    "first_seen": 1782506822
+  },
+  {
+    "hash": "211997e8483af7b3ed37b932868a5ba5b8c7c4ee",
+    "title": "Manufacturing Engineer",
+    "company": "KERN-LIEBERS",
+    "location": "Holland, Lucas County",
+    "url": "https://www.adzuna.com/land/ad/5777929962?se=wv6tc59x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=D7B545B1B221B10C7E86F9F41DE90B3C44FE7D55",
+    "first_seen": 1782506866
+  },
+  {
+    "hash": "07fb967f80e7449caadf4847a63443a6ad770352",
+    "title": "Manufacturing Engineering Technician",
+    "company": "Gerrell & Hard",
+    "location": "Southampton, Hampshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777536484?se=vhYcdJ9x8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=5006B7C667FF1380225BB03981703FB5F54717CC",
+    "first_seen": 1782506908
+  },
+  {
+    "hash": "075cc4b43a9b21dccafa043a2d31c17acdcecd0e",
+    "title": "Manufacturing Engineer - Assembly and Integration",
+    "company": "Guidant Global",
+    "location": "Stevenage, Hertfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776292600?se=vhYcdJ9x8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=0D04B8789F49731625CDD78DEBA794DF4FA67BEA",
+    "first_seen": 1782506952
+  },
+  {
+    "hash": "cbd2c482d50df9a7bb53e8671a215e6d30de656e",
+    "title": "Senior Manufacturing Engineer",
+    "company": "Jackie Kerr Recruitment Ltd",
+    "location": "Walsall, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5773794705?se=vhYcdJ9x8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=E3921909655AB0D5C18A41AE864C3A150692EAFB",
+    "first_seen": 1782507000
+  },
+  {
+    "hash": "c0510f20483e48540f114a4306d4f1e1dd697058",
+    "title": "Mechatronic Manufacturing Engineer",
+    "company": "Adecco",
+    "location": "Blackburn, Lancashire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775038184?se=vhYcdJ9x8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=3A8A60247279AEA61481DCF5D82E2695876490DD",
+    "first_seen": 1782507040
+  },
+  {
+    "hash": "5cad7454ab4a1ab89b8986cd15adad33cda53623",
+    "title": "Manufacturing Engineer",
+    "company": "BAE Systems",
+    "location": "Osborne, Port Adelaide Area",
+    "url": "https://www.adzuna.com.au/details/5777859632?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782507094
+  },
+  {
+    "hash": "4dae0f453a52584910bbd12038434da67e16cdfd",
+    "title": "Senior Product Designer",
+    "company": "Bradken",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5770259730?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782507140
+  },
+  {
+    "hash": "f19fd986278830f00dce5224558ae8b07200b777",
+    "title": "Head Purchase / Procurement (Heavy Engineering Equipment Manufacturing)",
+    "company": "SG OASIS HR CONSULTANCY PVT LTD",
+    "location": "Haryana, India",
+    "url": "https://www.adzuna.in/land/ad/5778043178?se=hubDdZ9x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=96AF7126A7FE869F4E0F6A41D94F2A68A1BFDD1F",
+    "first_seen": 1782507195
+  },
+  {
+    "hash": "d02d7cf1131b9aebc81d4d5cb2a8d23e3791c97f",
+    "title": "Senior Engagement Manager",
+    "company": "Algo8 AI",
+    "location": "Mysore, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5772526014?se=hubDdZ9x8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=16A9AE67748A86D5982AB6EEA0FC5FAEEFE7EE38",
+    "first_seen": 1782507238
+  },
+  {
+    "hash": "90d03a47a712b531c43976296ab6165c4fa588e6",
+    "title": "Hardware Engineer",
+    "company": "Unisys",
+    "location": "Mount Rainier, Prince George's County",
+    "url": "https://www.adzuna.com/land/ad/5774994819?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=F58EC75C962F2FEAA9F3440C83385CB728583358",
+    "first_seen": 1782507300
+  },
+  {
+    "hash": "3b8da9868fa603352579192578b290778d9db1c7",
+    "title": "Computer Hardware Engineer",
+    "company": "Vergence",
+    "location": "Franklin, Johnson County",
+    "url": "https://www.adzuna.com/land/ad/5777931170?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=6516BFBEA0E827344D0C04DCB2CAB0AE890AC415",
+    "first_seen": 1782507341
+  },
+  {
+    "hash": "0f7846762a98ca6a785da51bc17b4f2cddea366f",
+    "title": "Mechanical/Hardware Engineer",
+    "company": "Rudra Technologies",
+    "location": "Cupertino, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5777982257?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=D4A6D97DA6617B22105CB148E3494503D5E12339",
+    "first_seen": 1782507383
+  },
+  {
+    "hash": "2ec820b14bd0a46cd31c8706b24cd701799b4d43",
+    "title": "Electrical Hardware Engineer",
+    "company": "Apex Bridge Talent Group INC",
+    "location": "Eau Gallie, Brevard County",
+    "url": "https://www.adzuna.com/land/ad/5778005322?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=BC1ED54BE538E23D5155543EAE172B801CE9C437",
+    "first_seen": 1782507424
+  },
+  {
+    "hash": "1e0322025b9855ebdaabcbfdf18123053c33683b",
+    "title": "Network/Operations - Hardware Engineer",
+    "company": "Apex Systems",
+    "location": "New Albany, Franklin County",
+    "url": "https://www.adzuna.com/land/ad/5765464768?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=986609C30562779CA70846D59F8A8AE63511660F",
+    "first_seen": 1782507469
+  },
+  {
+    "hash": "fc7239372d3c3f91b2c43f088d694c69dc80bb6f",
+    "title": "Linux Systems / Hardware Engineer",
+    "company": "RIIM",
+    "location": "Campbell, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5777938852?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=DC057C4A678C6210B718DC1541D68B30A1984456",
+    "first_seen": 1782507509
+  },
+  {
+    "hash": "d1d6dd70ab4fb2a5bc9cb2db3ee1105f06564004",
+    "title": "Hardware Engineering Lead - (expat to Australia)",
+    "company": "Lockheed Martin Corporation",
+    "location": "Colorado Springs, El Paso County",
+    "url": "https://www.adzuna.com/land/ad/5764817097?se=bJ0-KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=6385AC961CF36BA7BF940EECB71B758E3754BD82",
+    "first_seen": 1782507557
+  },
+  {
+    "hash": "998042d808d8f5ce2f03c8cc8913b80d477eb072",
+    "title": "Electronic/Hardware Engineer",
+    "company": "MCS Group",
+    "location": "Lisburn, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777758752?se=yJ20KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=75EF8B82D6F483E68142CF48F3DA0987C5ECEA7E",
+    "first_seen": 1782507598
+  },
+  {
+    "hash": "77c7836bf07ca4550f790df15502217b5cd91b7f",
+    "title": "Senior Hardware Engineer",
+    "company": "SoCode Limited",
+    "location": "Pampisford, Cambridge",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777947196?se=yJ20KqFx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=891098A2F6AA5E5CBE92621D496A517D74F903F6",
+    "first_seen": 1782507641
+  },
+  {
+    "hash": "d75934b6443e937099318bbf0a23ba18289d0984",
+    "title": "Hardware Test Engineering Manager",
+    "company": "Linuxconfig",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5777898601?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782507686
+  },
+  {
+    "hash": "9c074a3e854d141738a35412854495762ac7c668",
+    "title": "Business Development Manager - IoT | Electronics | OEM | Industrial | Mining",
+    "company": "iCHGROUP",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5771946227?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782507729
+  },
+  {
+    "hash": "57f18ff2cce2ffd4c5105f4192ec299acf49ff57",
+    "title": "Senior Software Test Engineer",
+    "company": "Epiroc",
+    "location": "Bayswater, Bayswater Area",
+    "url": "https://www.adzuna.com.au/details/5777859668?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782507775
+  },
+  {
+    "hash": "7938694326395bcd331b89964fb09abe99f0497b",
+    "title": "Hardware Engineer",
+    "company": "Edgecore Networks Corporation",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5776257989?se=3OZBLKFx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=A1323727B29CBA8EA04D1AB1500CDA66C3B97638",
+    "first_seen": 1782507821
+  },
+  {
+    "hash": "0a471439de8aad28fed3bfe7ca7b823bf1bb372f",
+    "title": "Drone Technician",
+    "company": "SVS Techforge Private Limited",
+    "location": "Delhi, India",
+    "url": "https://www.adzuna.in/land/ad/5778043218?se=3OZBLKFx8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=03381EFB437D9D2FACAB9948382722B0DD7B6216",
+    "first_seen": 1782507863
+  },
+  {
+    "hash": "1a3e5d6a9951bdc3aed3183fd9580037801fde51",
+    "title": "Senior Project Manager",
+    "company": "Dynamic Systems, Inc.",
+    "location": "Arlington, Dutchess County",
+    "url": "https://www.adzuna.com/land/ad/5778044204?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=2DF113939DB45DEB2D85271A03FDBEA46840C089",
+    "first_seen": 1782507928
+  },
+  {
+    "hash": "ea22ad7c815f210c2871701fda94548ed4f1e0d8",
+    "title": "Project Manager (Electrical Project Manager)",
+    "company": "Veracity Electric LLC",
+    "location": "Joplin, Jasper County",
+    "url": "https://www.adzuna.com/land/ad/5770191304?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=43C59998B90B5F24D57514D6A7350396DA37ADE6",
+    "first_seen": 1782507971
+  },
+  {
+    "hash": "a9375ab7f831851d874d7607d2c5dfaef390bbb5",
+    "title": "Land Surveyor Project Manager/Office Lead",
+    "company": "Cybercoders",
+    "location": "Leominster, Worcester County",
+    "url": "https://www.adzuna.com/land/ad/5774747409?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=87050575D5DCEF615CB3890A0F29AD4D09E04DDD",
+    "first_seen": 1782508014
+  },
+  {
+    "hash": "308538b881e7ced42e3d03f4cfd40f2f29788d6b",
+    "title": "Civil Project Manager",
+    "company": "LDC Inc",
+    "location": "Olympia, Thurston County",
+    "url": "https://www.adzuna.com/land/ad/5777930880?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=E8F7C74BD9AF0EA0BFD9BB8C1BAB5A8F8CD1DA9F",
+    "first_seen": 1782508072
+  },
+  {
+    "hash": "2610c91307adfd84a16c4d7d31c1f44bacf2b4d5",
+    "title": "Facilities Project Manager",
+    "company": "Innovative Consulting & Management Services",
+    "location": "Houston, Harris County",
+    "url": "https://www.adzuna.com/land/ad/5761458887?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=0A2A6D73ED86E5620583F2181C9E7BC8D8D58BB5",
+    "first_seen": 1782508116
+  },
+  {
+    "hash": "70cc2f42581519c9451fc254ce900290b82b28bc",
+    "title": "Project Manager (Construction)",
+    "company": "Peckham Industries",
+    "location": "Palmer, Hampden County",
+    "url": "https://www.adzuna.com/land/ad/5774151906?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F0E85CE72B5865DA2C5E6E1ED3F40753EE84A08E",
+    "first_seen": 1782508157
+  },
+  {
+    "hash": "b28fa142eb039ddce4a7752d6d5b77b844b09e22",
+    "title": "Residential Estimator- Project Manager",
+    "company": "Cask Construction",
+    "location": "Saint Petersburg, Pinellas County",
+    "url": "https://www.adzuna.com/land/ad/5769916983?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=FFC4C64B2AB3F43E275F0A041EFF9AAE887FE093",
+    "first_seen": 1782508202
+  },
+  {
+    "hash": "e9e80843be9f36be9e475c5d7fe1c396a26fcd9a",
+    "title": "Senior Demolition Project Manager",
+    "company": "Twin Town Demolition",
+    "location": "Ham Lake, Anoka County",
+    "url": "https://www.adzuna.com/land/ad/5777457410?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=EF2B79C0A3F15EC6CADA3C0B5A4D030193C69310",
+    "first_seen": 1782508245
+  },
+  {
+    "hash": "1e868e51ffe0f1d6082d54b7c03e3bfb505d16a8",
+    "title": "Facilities and Projects Manager",
+    "company": "Ocaquatics Swim School",
+    "location": "Miami, Miami-Dade County",
+    "url": "https://www.adzuna.com/land/ad/5777409446?se=3kSvnqJx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=A9CC06EDDD4D2A98DB54C651DF578D1880F03FE8",
+    "first_seen": 1782508288
+  },
+  {
+    "hash": "2cadc81de472107a203c02bcb58aa9b8aa832e9f",
+    "title": "Electrical Project Manager",
+    "company": "TREVETT PROFESSIONAL SERVICES LTD",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776199858?se=ODQpn6Jx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=675BB589A259F56840FD54DD76144F7E78D3FF4B",
+    "first_seen": 1782508329
+  },
+  {
+    "hash": "3beb528ff39765d0c36966a6de11c76bfafeb12b",
+    "title": "Electrical Project Manager",
+    "company": "Niyaa People",
+    "location": "North Hykeham, Lincoln",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777193865?se=ODQpn6Jx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=AC6294F87D6EEE83E7A481E2FA0F5AD6F1EDCBAB",
+    "first_seen": 1782508376
+  },
+  {
+    "hash": "8b87ca3ab774bd3aeb7943e2321a7d66cb61338a",
+    "title": "Project Manager",
+    "company": "KINETECH RECRUITMENT LTD",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776858887?se=ODQpn6Jx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=2BD4E112A7D799CF7ED75F982C8BD2CEFF86A438",
+    "first_seen": 1782508418
+  },
+  {
+    "hash": "04588d0afc4fd75969af4e9c7751fa4d667acf7b",
+    "title": "Project Manager",
+    "company": "Ideal Personnel and Recruitment Solutions",
+    "location": "Milton Keynes, Buckinghamshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772655284?se=ODQpn6Jx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=AF82AE96BE6A132CCBF2386647535A285AC4B81C",
+    "first_seen": 1782508461
+  },
+  {
+    "hash": "c04b1a61b67bc5d756be8b882ed6d687412e56bf",
+    "title": "Project Manager",
+    "company": "hireful.",
+    "location": "Oxford, Oxfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5774788892?se=ODQpn6Jx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=6238FF842175C0F5C2045F2E47BE729A08B5EC9A",
+    "first_seen": 1782508504
+  },
+  {
+    "hash": "d0f014879913202aaa94f5d91fcd76edfeb87a35",
+    "title": "Senior Project Manager / Project Manager",
+    "company": "Revo Fitness",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5775117088?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508547
+  },
+  {
+    "hash": "ad0560081028056ee4da34a30c9e7bd12a1ba222",
+    "title": "Auxiliary Programs Operations Manager",
+    "company": "Pike School",
+    "location": "Andover, Essex County",
+    "url": "https://www.adzuna.com/details/5778023905?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508611
+  },
+  {
+    "hash": "1b61b0e6da7a634ffe784eee8ae6b01555835373",
+    "title": "Program Manager",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Choctaw Beach, Okaloosa County",
+    "url": "https://www.adzuna.com/land/ad/5771772340?se=yAQRN6Rx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=7D8C101927E4A370B325A177C2C12827DF62F354",
+    "first_seen": 1782508653
+  },
+  {
+    "hash": "910a7ffe28b2181ce7187515581aa977032df85b",
+    "title": "Program Manager",
+    "company": "mHUB",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5775045748?se=yAQRN6Rx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=299FAA0E38BFA79BCAFE01A75026D380D45D9168",
+    "first_seen": 1782508695
+  },
+  {
+    "hash": "45ae49b2fd18138a83284c059c53658298e3b35a",
+    "title": "Programme Manager",
+    "company": "Connect2Luton",
+    "location": "Luton, Bedfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775085741?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508737
+  },
+  {
+    "hash": "8ff25133341ce37c77f024cdb95d07acb49126b3",
+    "title": "Programme Manager",
+    "company": "Holt Engineering",
+    "location": "Bournemouth, Dorset",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5766968311?se=cLqeN6Rx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=DDA73185D057CC801FA60360EEBC6595DEA9EA97",
+    "first_seen": 1782508780
+  },
+  {
+    "hash": "bc4168fd88ea3a5cec06da50af3f7539486fa530",
+    "title": "Programme Manager",
+    "company": "Progressive Recruitment",
+    "location": "Stevenage, Hertfordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5773749238?se=cLqeN6Rx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=A2435F1418D71DBCDA29EDAB828894F0A3A66EE8",
+    "first_seen": 1782508825
+  },
+  {
+    "hash": "7114600bfa50f184154d393d6cbc9919a5b4269c",
+    "title": "Programme Manager",
+    "company": "Ernest Gordon Recruitment Limited",
+    "location": "Crownhill, Milton Keynes",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777947180?se=cLqeN6Rx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=2850AECE3E3FCE2B6A304F9F5F87D1E8249B24B7",
+    "first_seen": 1782508869
+  },
+  {
+    "hash": "54fb04e7af71eb9045aecf79ed8295ac0e1c1f0a",
+    "title": "Senior Program Manager",
+    "company": "MDA Space Canada",
+    "location": "Victoria-Fraserview, Vancouver",
+    "url": "https://www.adzuna.ca/details/5776698470?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508910
+  },
+  {
+    "hash": "78b86acd29008dafb0adbd260720129e5632266c",
+    "title": "Clinical Program Manager",
+    "company": "Australian Department of Veterans' Affairs",
+    "location": "Rockingham, Rockingham Area",
+    "url": "https://www.adzuna.com.au/details/5778188398?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508951
+  },
+  {
+    "hash": "c2c3196a354fd11d5a2ae5cfc7bc0b56c04e752c",
+    "title": "Program Manager, Government Relations",
+    "company": "AHPRA ",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5778204432?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782508994
+  },
+  {
+    "hash": "db5e08660d9038fbceeb3cd8c377e121e2078707",
+    "title": "Open Space Program Manager",
+    "company": "City of Gold Coast",
+    "location": "Bundall, Gold Coast",
+    "url": "https://www.adzuna.com.au/details/5776596434?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509034
+  },
+  {
+    "hash": "9ffef818c15ea161e8144fffaeeb3282231090fc",
+    "title": "Senior Technical Program Manager",
+    "company": "Tech Mahindra",
+    "location": "Navi Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/land/ad/5778043186?se=Cl8xOaRx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=F161D4905930C95AC1351C2BCF02B6B7352EC91C",
+    "first_seen": 1782509078
+  },
+  {
+    "hash": "d7e4638219dc35b855d1e33af40d7f41e68a564c",
+    "title": "Product Manager",
+    "company": "Apex Systems",
+    "location": "Plano, Collin County",
+    "url": "https://www.adzuna.com/land/ad/5777939064?se=UjpVc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CC0B282A152F43A3865556467D7DA2D038CCC03F",
+    "first_seen": 1782509141
+  },
+  {
+    "hash": "96a701d9f2edef293628bea72df781ca7d02cbf4",
+    "title": "Digital Platforms Product Manager - Alpharetta, GA",
+    "company": "Avanos Medical",
+    "location": "Alpharetta, Fulton County",
+    "url": "https://www.adzuna.com/land/ad/5777984165?se=UjpVc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=793E1D4025A4FD019CAD2BFCDC55A4953918B6D7",
+    "first_seen": 1782509185
+  },
+  {
+    "hash": "513bea8797fc5eaf84e0996f7c1c96562b52c3b9",
+    "title": "Lead Product Manager",
+    "company": "Kforce Technology Staffing",
+    "location": "Windsor, Hartford County",
+    "url": "https://www.adzuna.com/land/ad/5767389095?se=UjpVc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=CA3A435699AE7215B69511335B73DCF232065237",
+    "first_seen": 1782509227
+  },
+  {
+    "hash": "6aa1ab8c16613bcbc5458d0f3af95850f0683b13",
+    "title": "Product Safety Manager",
+    "company": "Short Brothers a Boeing Company",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776259751?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=599B7D9EA74A8ED846DCEFD33505439D1E82C2D6",
+    "first_seen": 1782509269
+  },
+  {
+    "hash": "9d62b70e1289ea58be16d95e862c8026463a938b",
+    "title": "Product Manager (Satellite Communications / SC Clearance)",
+    "company": "Ernest Gordon Recruitment",
+    "location": "Redhill, Surrey",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772892825?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=51FA2B2ED1E95B20DEB1CABDDD4C8EA5B792489D",
+    "first_seen": 1782509311
+  },
+  {
+    "hash": "204d36d316f682dd48cc2f1370c3e7ef45abc9c1",
+    "title": "Product Manager - Digital Health Screening Technology",
+    "company": "Salt",
+    "location": "South East London, London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777071578?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=AA41558272CBE3573483DF3E572524C414077AD0",
+    "first_seen": 1782509351
+  },
+  {
+    "hash": "59067f0bf1be8b4f9b8e9eec39e63234c0782052",
+    "title": "Insurance Product Manager",
+    "company": "Recruitment Solutions",
+    "location": "East Grinstead, West Sussex",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5773419404?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=10CB055AFD3536251260E7D7863D3559E55C0251",
+    "first_seen": 1782509395
+  },
+  {
+    "hash": "cdc05cd6850d8a505d2090749b0efb5c578bb15b",
+    "title": "Product Manager - Locally Founded Tech For Good Company",
+    "company": "Adepta Partners Limited",
+    "location": "Antrim, County Antrim",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772782489?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=B917CA565717E6D163D6A2499C9FC6679EFD4658",
+    "first_seen": 1782509437
+  },
+  {
+    "hash": "c420a887490bcecc1bb19aca3483e4d6832eedfe",
+    "title": "Technical Product Manager (Engineering, Manufacturing)",
+    "company": "Michael Page Procurement & Supply Chain",
+    "location": "Stockport, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775807211?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=EEEFD688C03A212EB47874ABE6D76EF2D1EDC723",
+    "first_seen": 1782509480
+  },
+  {
+    "hash": "9eff59150cd4aeca33d0b423df1d4b163c3e647a",
+    "title": "Technical Product Manager - Satellite Connectivity",
+    "company": "Elvis Eckardt Recruitment",
+    "location": "Redhill, Surrey",
+    "url": "https://www.adzuna.co.uk/jobs/details/5772526378?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509524
+  },
+  {
+    "hash": "74a8b9d958881df21089ddec1cd4bb9d7c6177e9",
+    "title": "Gen AI Product Manager - Lorien Impellam",
+    "company": "Lorien Impellam",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775086232?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=8C2178E109F6FE38D651261793BE6A6B8EFA8E99",
+    "first_seen": 1782509569
+  },
+  {
+    "hash": "2e2b4f61bd3ec4a251f21507e450e01d6a42f967",
+    "title": "Product Manager - Apparel & Footwear",
+    "company": "Michael Page Business Support",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772618551?se=oijkc6Vx8RGXvq6ZgO1S5g&utm_medium=api&utm_source=54182324&v=203768166ECF2185AAFF0EEF5971EC7ED21A4BC7",
+    "first_seen": 1782509611
+  },
+  {
+    "hash": "1d7d945c8b4f1c25af8f59b15a92645e743fc432",
+    "title": "Product Manager",
+    "company": "DNV",
+    "location": "Berczy Park, City of Toronto",
+    "url": "https://www.adzuna.ca/details/5778260822?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509653
+  },
+  {
+    "hash": "d7d6fc533b56a77714e719a9b97b5e773dba8fbd",
+    "title": "Product Manager",
+    "company": "AlphaSense",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5778183419?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509697
+  },
+  {
+    "hash": "21afa0e98bbec065ae4dbeb509047eb3f74bb75d",
+    "title": "Director, Product Management",
+    "company": "Canadian Imperial Bank of Commerce",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5778219586?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509739
+  },
+  {
+    "hash": "b4872786f6272859525fda02aec59866828bf381",
+    "title": "Product Manager",
+    "company": "Talent",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5778194182?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782509785
+  },
+  {
+    "hash": "3f9191523759d9ae240d38b7428a31e3418b4a6d",
+    "title": "AI Product Manager",
+    "company": "Tredence Inc.",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5770622693?se=hvKddaVx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F9C73D41F58271A414179409A20DA6292621BFC0",
+    "first_seen": 1782509828
+  },
+  {
+    "hash": "24d77214e890e78ecb3f8e0378bbd8f5b598d248",
+    "title": "Assistant Product Manager",
+    "company": "Times Internet",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/land/ad/5771700556?se=hvKddaVx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=C747DE76C94DE4C4B81415EDAEDD08942959822B",
+    "first_seen": 1782509872
+  },
+  {
+    "hash": "8b1b6cbcec55a5af744a9d4643f63c81047ea805",
+    "title": "Senior Product Manager",
+    "company": "Sequoia",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5770622618?se=hvKddaVx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=181F58CE1639016F8049638AB7B4436F0FF93658",
+    "first_seen": 1782509921
+  },
+  {
+    "hash": "42420c0e50d38fa66f226d573ac82c4811730519",
+    "title": "Product Line Lead Planning",
+    "company": "McCormick UK Limited",
+    "location": "Haddenham",
+    "url": "https://www.reed.co.uk/jobs/product-line-lead-planning/56978357",
+    "first_seen": 1782509963
+  },
+  {
+    "hash": "a966d07d61fa382896c8962608e9a3e159c25781",
+    "title": "Nuotc - 2Ic Jnr Div",
+    "company": "Serve",
+    "location": "Newcastle Upon Tyne, Tyne & Wear",
+    "url": "https://www.adzuna.co.uk/jobs/details/5772657806?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510026
+  },
+  {
+    "hash": "54b97dbf3d68dc35f4d3a1a4386ff373512a17dd",
+    "title": "Principal Software Engineer, MADS",
+    "company": "Amazon",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5778259853?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510073
+  },
+  {
+    "hash": "1113f0ffebf555d09c6d2eb566d9a57d41baf3bd",
+    "title": "QA Technician - DAY SHIFT / Yatala",
+    "company": "Real Pet Food Company",
+    "location": "Pimpama, Gold Coast North",
+    "url": "https://www.adzuna.com.au/details/5778093503?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510116
+  },
+  {
+    "hash": "6fe4ff87770824ae6b43939b6ad29fb9206ae7a1",
+    "title": "Freshers - SAP Associate Consultant",
+    "company": "Work360.ai",
+    "location": "Faridabad, Haryana",
+    "url": "https://www.adzuna.in/land/ad/5776591366?se=lCaNg6dx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=9E0B195D19DCA73E74BDB6A2943CE229A5F61C1A",
+    "first_seen": 1782510158
+  },
+  {
+    "hash": "8f73387e15f0927362d02ed55608f1757b73d130",
+    "title": "Enterprise Sales Executive ( Freshers Can Apply)",
+    "company": "TeamLease Edtech",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/land/ad/5778043428?se=lCaNg6dx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=4B8A62EDD862BDAE156417FEE00F6D5BA9E5202A",
+    "first_seen": 1782510201
+  },
+  {
+    "hash": "f28f6e36429fb2e7fec89c00fad9adb4cfe303ed",
+    "title": "Social Media Manager — Hyderabad | Junior / Fresher",
+    "company": "CGxperts - Creative Growth Partners",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5778043157?se=lCaNg6dx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=280ED8A70FBA110507B9929BF1AD92ACA55488CA",
+    "first_seen": 1782510245
+  },
+  {
+    "hash": "67f09fa92be0abcdbec69bc7b81377155a83408b",
+    "title": "Graduate Engineering Trainee - Design Engg",
+    "company": "Milacron",
+    "location": "Ahmedabad, Gujarat",
+    "url": "https://www.adzuna.in/details/5778191706?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510336
+  },
+  {
+    "hash": "8af2175f51db49e6db8d2885a85965faaedd7fa5",
+    "title": "Post Graduate Engineer Trainee - Structural Engineering",
+    "company": "RTX",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778180251?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510379
+  },
+  {
+    "hash": "e3ace89f1ebee356c26a8a5fd23b129fea7207a7",
+    "title": "Post Graduate Engineer Trainee - Design Enigneering",
+    "company": "RTX",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778261430?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510422
+  },
+  {
+    "hash": "e48ce82de878e70fc002aaf3d563a3019bac0216",
+    "title": "Graduate Trainee Engineer",
+    "company": "News Corp",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5778125451?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510465
+  },
+  {
+    "hash": "20da0d5bc1ac67243580494ecb2c502e3bc4663c",
+    "title": "Get Fresher/Executive For Dri Steel Plant - Gujarat",
+    "company": "Vinayak Outsourcing Works",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778263798?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510507
+  },
+  {
+    "hash": "7ba5c83ec68b5e40010dc93859a5858111745730",
+    "title": "Associate Engineer Structural",
+    "company": "Vertiv Group",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5778226134?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510551
+  },
+  {
+    "hash": "49c4f7e268645b4087dbfc36d3a33cc78ebb21ad",
+    "title": "Licensed Practical Nurse (LPN)",
+    "company": "Masonic Village at Warminster",
+    "location": "Ivyland, Bucks County",
+    "url": "https://www.adzuna.com/details/5769617605?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510612
+  },
+  {
+    "hash": "8c30a113011c95127d91f3da7357ab4350b88918",
+    "title": "Residence and Student Life Manager",
+    "company": "Bellevue University",
+    "location": "Bellevue, Sarpy County",
+    "url": "https://www.adzuna.com/details/5774334742?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510655
+  },
+  {
+    "hash": "923c41ce79dadadd25300c612e93f9b6b083e4f5",
+    "title": "Practice Manager - Managed Services",
+    "company": "Baker Tilly Advisory Group, LP",
+    "location": "Springfield, Sangamon County",
+    "url": "https://www.adzuna.com/details/5774225949?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510698
+  },
+  {
+    "hash": "33bce1d2052fef13f95197b373fffa2c6fe2f722",
+    "title": "Talent Acquisition Sourcer",
+    "company": "Manpower",
+    "location": "Southampton, Hampshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775918311?se=4Iqv4ahx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=CF86131AC14C785E0FE9E13F78B043E1AF507C2B",
+    "first_seen": 1782510748
+  },
+  {
+    "hash": "1dac8ab7b44581ab350c00cf866843d3118343e6",
+    "title": "Trainee Venue Manager",
+    "company": "Bucks Students Union",
+    "location": "Hughenden, High Wycombe",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5763619622?se=4Iqv4ahx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=3F659C0C71951BA366FEB92FBFD125846D4DB94F",
+    "first_seen": 1782510790
+  },
+  {
+    "hash": "7b2bc0d539da1d98085b54dff3aeb206279a8e78",
+    "title": "Talent Acquisition Manager",
+    "company": "Creideas",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772682474?se=4Iqv4ahx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=D70BEC590B9858F723307DD481DC57AEF8956FC9",
+    "first_seen": 1782510831
+  },
+  {
+    "hash": "84e207571976bf567289541cc4b525890c6b3455",
+    "title": "Regional UR Engagement Lead - EMEA",
+    "company": "GE Vernova",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5765516083?se=4Iqv4ahx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=A4BF1E16D1697CEAC861A0BE4C9C70DF3B85B92F",
+    "first_seen": 1782510877
+  },
+  {
+    "hash": "80632071fae831c3345635e352eb04a50282564e",
+    "title": "Campus Recruiter - Corporate Finance EMEA",
+    "company": "Houlihan Lokey",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5761398467?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510918
+  },
+  {
+    "hash": "798b7a321e13c997b3e819510816060b77fbc40e",
+    "title": "Recruiter I (German Speaking)",
+    "company": "London North Greenwich Office",
+    "location": "Leamouth, East London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5766851899?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782510960
+  },
+  {
+    "hash": "d10b57fe2202187caa2eab505bf94b200c85b757",
+    "title": "Senior Human Resources Generalist",
+    "company": "Dore Partnership",
+    "location": "Haymarket, South West London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5769441316?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511001
+  },
+  {
+    "hash": "cb0416d3b96c5a096bf41c20b62093f38ed797a7",
+    "title": "Talent Recruitment Coordinator | London",
+    "company": "AlixPartners",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5762592432?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511044
+  },
+  {
+    "hash": "2197c70f1543f5c2e68e8e5c1e7334a46736882d",
+    "title": "Senior Early Careers Recruiter",
+    "company": "JD.com",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5768106026?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511086
+  },
+  {
+    "hash": "1376dd204a0b8dd65571dc0fac47aba0d78ba87e",
+    "title": "Human Capital Coordinator - Learning & Talent Development",
+    "company": "Charles River Associates",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5776441851?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511130
+  },
+  {
+    "hash": "036933782a513aec5607015b4339df3609977fd8",
+    "title": "Talent Acquisition Manager",
+    "company": "Lincoln International",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5763607660?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511178
+  },
+  {
+    "hash": "ad539e8f3117092586e3512f3917e9d4ef34793a",
+    "title": "Talent Acquisition Partner - Canada (On-Site)",
+    "company": "G&W Electric Co",
+    "location": "Brampton, Peel region",
+    "url": "https://www.adzuna.ca/details/5773598328?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511223
+  },
+  {
+    "hash": "c58b8dc0ecb9100ec3da0f0cfbc0ecc080f52a1b",
+    "title": "Director, Talent Acquisition",
+    "company": "Isaac Operations",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5771654859?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511265
+  },
+  {
+    "hash": "ed596c4876c34e71cb2d242cbfe92c0bc6727c9d",
+    "title": "Operations Director",
+    "company": "GEODIS Career",
+    "location": "Oshawa, Durham region",
+    "url": "https://www.adzuna.ca/details/5770983173?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511309
+  },
+  {
+    "hash": "3389a99a0ea3fba7bf184628e8cdd688bd5a58d4",
+    "title": "Communications Assistant A - AskMcGill Student Navigator",
+    "company": "McGill University",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5767215502?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511351
+  },
+  {
+    "hash": "ecb849a49650d6c690c45e9301af5efd5fa0a616",
+    "title": "Campus Security Guard - Kelowna",
+    "company": "Securiguard",
+    "location": "Kelowna, Central Okanagan",
+    "url": "https://www.adzuna.ca/details/5770558280?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511394
+  },
+  {
+    "hash": "6856450b0de67682f2a2ddda3027461d10b01e41",
+    "title": "Youth Program Teaching Asistant",
+    "company": "Circuit Stream Online Programs",
+    "location": "Calgary, Calgary region",
+    "url": "https://www.adzuna.ca/details/5765998428?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511437
+  },
+  {
+    "hash": "f39c80ce11f8ea2a071ec397478df4e6190f1b03",
+    "title": "Advocacy & Policy Associate (Municipal, Provincial & Federal Affairs)",
+    "company": "Centennial College Student Association",
+    "location": "Scarborough, Toronto",
+    "url": "https://www.adzuna.ca/details/5775380343?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511480
+  },
+  {
+    "hash": "a35e3f302ed6625047c4b0378660bc67726b6978",
+    "title": "Talent Acquisition Specialist",
+    "company": "Entuitive",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5776121860?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511523
+  },
+  {
+    "hash": "b26b916e520efa11adfaec3ae2869e93ecd64847",
+    "title": "Recruitment and Employer Branding Specialist",
+    "company": "Siemens",
+    "location": "Oakville, Halton",
+    "url": "https://www.adzuna.ca/details/5764747908?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511565
+  },
+  {
+    "hash": "39d773601a7123b8401cb90fababbe6d94bc2a38",
+    "title": "Director of Engagement",
+    "company": "University of the Pacific",
+    "location": "Stockton, South West",
+    "url": "https://www.adzuna.ca/details/5773590389?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511609
+  },
+  {
+    "hash": "289e973c350ceed7460359b1de38a3c614f4050c",
+    "title": "QCE Tutor [All Subjects]",
+    "company": "Padea Education",
+    "location": "Bundall, Gold Coast",
+    "url": "https://www.adzuna.com.au/details/5767413069?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511652
+  },
+  {
+    "hash": "76bec10c26eefa0b97a2eeb729a6a9347639710b",
+    "title": "Hospital Finance Manager",
+    "company": "Ramsay Health Care",
+    "location": "Heathridge, Joondalup Area",
+    "url": "https://www.adzuna.com.au/details/5778194807?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511696
+  },
+  {
+    "hash": "da071abcba3e415ad27af3ba2858a6d7b4e49f08",
+    "title": "Administrator",
+    "company": "Himalayan Group Of Professional Institutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5763492720?se=-kEk4qhx8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=D2D8DBC631AD6DF5E01B053775F8354A20440971",
+    "first_seen": 1782511737
+  },
+  {
+    "hash": "b9d8e1fbfbce4647694d2aadcf0b679173de6f5b",
+    "title": "Regional HR",
+    "company": "Mancraft Consulting",
+    "location": "Moga, Punjab",
+    "url": "https://www.adzuna.in/details/5767173192?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511781
+  },
+  {
+    "hash": "63904c271f727c2ac2a97dbfbad65bc219fc010f",
+    "title": "Talent Acquisition Specialist",
+    "company": "Unistring Tech Solutions",
+    "location": "Kyasaram, Hyderabad",
+    "url": "https://www.adzuna.in/details/5774999993?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511823
+  },
+  {
+    "hash": "926b29c3b9e627a8d57404e6d6b135db583381a9",
+    "title": "Senior Recruiter, University Relations - Nike India",
+    "company": "Nike",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5762944851?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511865
+  },
+  {
+    "hash": "4ff4a81d2af2c242e5cf6bddd32198b345f6e3d8",
+    "title": "Human Resource Manager",
+    "company": "Sindhu Hospitals",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5772546128?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511907
+  },
+  {
+    "hash": "ae8f398c4f0dd66c54925ad4530d06affd6ca66f",
+    "title": "HR Associate",
+    "company": "Playto Labs",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5777694199?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511950
+  },
+  {
+    "hash": "be797b613629d14bdc6566a1d87a562ad2bd3c7b",
+    "title": "Talent Acquisition Intern",
+    "company": "Noise",
+    "location": "Gurgaon, Haryana",
+    "url": "https://www.adzuna.in/details/5760695487?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782511993
+  },
+  {
+    "hash": "29f8d8566fd8d1f0005f3a070b886de591032b73",
+    "title": "Sr Manager- Campus Talent Acquisition",
+    "company": "CIBC India",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5770237940?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512035
+  },
+  {
+    "hash": "0ab3fe12cdb2ddc9424d2695ae8733f50e01be7f",
+    "title": "Talent Acquisition Intern",
+    "company": "Paytm",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5760367447?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512078
+  },
+  {
+    "hash": "7e6c27cc19c22d046a8c8151cf04a712b8445f9f",
+    "title": "Talent Acquisition Manager",
+    "company": "WEN WOMENTECH PRIVATE LIMITED",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5767397615?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512121
+  },
+  {
+    "hash": "dc8b33ccb3566156068e6172fef6a166a336e6b6",
+    "title": "Associate III Software Engineering-SUPPORT SERVICES-CTO - In House Engineering",
+    "company": "Kotak Mahindra Bank",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5762844046?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512163
+  },
+  {
+    "hash": "28dc3a22e5e2025127df8958da95f57dd790904a",
+    "title": "Senior Recruiting Analyst",
+    "company": "Huron Consulting Services",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776676987?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512206
+  },
+  {
+    "hash": "c26259da53e91b5dbccf236b5228b953fb88935b",
+    "title": "Human Resource Business Partner",
+    "company": "Fibe",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5760757201?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512250
+  },
+  {
+    "hash": "fe38b3ca37bf78a4dcd618c74e5812ca47d3aaf2",
+    "title": "Clinical Talent Acquisition",
+    "company": "Sir H.N. Reliance Foundation Hospital & Research Centre",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5773053151?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512291
+  },
+  {
+    "hash": "14ad7e25a16eba67e7f25a69006952496895f501",
+    "title": "University Talent Acquisition Specialist",
+    "company": "Appian Corporation",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5775249008?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512337
+  },
+  {
+    "hash": "a5dca1b1ac703597482160931713a1f6759a940d",
+    "title": "Senior Specialist -Talent Acquisition",
+    "company": "MarketStar",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767258162?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512379
+  },
+  {
+    "hash": "db7d67d1dd99e73945dd8bf941f1167552e73044",
+    "title": "Sales & Management Recruiter",
+    "company": "Advance Stores Company",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5776787432?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512430
+  },
+  {
+    "hash": "7096f2d2a126959406d0d999c6c0c98de856da80",
+    "title": "Assistant Manager",
+    "company": "Guidehouse",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5764674668?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512474
+  },
+  {
+    "hash": "f678f31fea899c24af3922e55d4bf46853b31009",
+    "title": "Talent Acquisition Specialist",
+    "company": "TRU",
+    "location": "Mohali, Punjab",
+    "url": "https://www.adzuna.in/details/5763829498?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512516
+  },
+  {
+    "hash": "ec929502d0a9f8819a551d78f0823e6e58649bc1",
+    "title": "Senior TA Expert",
+    "company": "DHL",
+    "location": "Indore, Madhya Pradesh",
+    "url": "https://www.adzuna.in/details/5773546452?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512561
+  },
+  {
+    "hash": "20fd7351991923c663fdb0d5ab3e30a57bb33740",
+    "title": "Talent Acquisition Executive",
+    "company": "Bayer",
+    "location": "Thane, Maharashtra",
+    "url": "https://www.adzuna.in/details/5774773141?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512604
+  },
+  {
+    "hash": "7f9044d3271d09594053a9401ae0053a53634b8b",
+    "title": "Director Talent Acquisition",
+    "company": "TJMaxx",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5771062015?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512646
+  },
+  {
+    "hash": "123a990cbb350c42ce220a3ec90f5b2fc679c55e",
+    "title": "Assistant Manager/Deputy Manager - Human Resources (Talent Acquisition)",
+    "company": "MHC",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5770997045?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512689
+  },
+  {
+    "hash": "132034a15e66c098eb344f2d715875caa922dba5",
+    "title": "Talent Acquisition",
+    "company": "Infocom Network",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5761954368?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512733
+  },
+  {
+    "hash": "8ec8fb2c1b3e61a0405e5cfb21e6e393b88a5950",
+    "title": "Operations Manager",
+    "company": "Dodge Construction Network",
+    "location": "Kochi, Ernakulam",
+    "url": "https://www.adzuna.in/details/5760977266?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512775
+  },
+  {
+    "hash": "ad10098a698e057fbbde3ec468ab176a26f3be04",
+    "title": "Global Investment Research-Q&V- Associate/VP-Bengaluru",
+    "company": "Goldman Sachs",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5778205151?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512819
+  },
+  {
+    "hash": "f0d08dd19344549d2f3cbfa90e6c8bf29288060a",
+    "title": "Resource Management Senior Associate",
+    "company": "Crowe",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5775398073?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512863
+  },
+  {
+    "hash": "c6053ed46a832e01c93e4c24307180e9d450e208",
+    "title": "Sourcer-Talent Acquisition-Associate",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5771925803?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512905
+  },
+  {
+    "hash": "aa59d271b619906d7c5d88a005132816693328a8",
+    "title": "Senior Business & Strategy Program Manager",
+    "company": "Microsoft",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5763466918?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512947
+  },
+  {
+    "hash": "86deff6dab777996c0b9d93d33a72e47b9fb9877",
+    "title": "Executive Assistant",
+    "company": "LiveRamp",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5769827929?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782512991
+  },
+  {
+    "hash": "d18e00abd3c34f6ad3e58d816567b6ee77726073",
+    "title": "Senior TA Partner",
+    "company": "Jobgether",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5770920716?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782513034
+  },
+  {
+    "hash": "31a86cf613c8cea28806d9c8971cf12f719f5060",
+    "title": "Specialist Recruiter, Talent Acquisition",
+    "company": "Ryan",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5769828362?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782513076
+  },
+  {
+    "hash": "d4b2a99a85973ac6f049d3947f8bc4afb3e0469f",
+    "title": "Mumbai Career Fair 1st & 2nd Aug - Facilities/Process Design Engineer",
+    "company": "ExxonMobil",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5767394496?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782513120
+  },
+  {
+    "hash": "cf34b91965d37b7342cd16bb732130250eacaf18",
+    "title": "Campus Estates Manager",
+    "company": "Reed",
+    "location": "Sheffield, UK",
+    "url": "https://www.reed.co.uk/jobs/campus-estates-manager/56918577",
+    "first_seen": 1782513160
+  },
+  {
+    "hash": "07e01418741ee7a65254984d8fd0c9abb09ff219",
+    "title": "Senior Regional Recruitment and Outreach Officer",
+    "company": "University College Birmingham",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/senior-regional-recruitment-and-outreach-officer/56986829",
+    "first_seen": 1782513206
+  },
+  {
+    "hash": "f0115b02b1be686f67f33e58f3429aa78d766832",
+    "title": "Shunter Driver",
+    "company": "Howdens Joinery",
+    "location": "Wellingborough",
+    "url": "https://www.reed.co.uk/jobs/shunter-driver/57033800",
+    "first_seen": 1782513249
+  },
+  {
+    "hash": "4c7e89b40d60524ed9fb5ff67cd5707e0d78dc70",
+    "title": "Logistics Team leader",
+    "company": "Greencore",
+    "location": "Northampton",
+    "url": "https://www.reed.co.uk/jobs/logistics-team-leader/57063554",
+    "first_seen": 1782513290
+  },
+  {
+    "hash": "3401748e35467f8fc08a649e636a446a9c3c1097",
+    "title": "Senior Packaging Designer",
+    "company": "Protein Works",
+    "location": "Liverpool",
+    "url": "https://www.reed.co.uk/jobs/senior-packaging-designer/57054597",
+    "first_seen": 1782513334
+  },
+  {
+    "hash": "e29480ec06df11d3e0f3429175d269658fc91eb7",
+    "title": "Foundation Learning Lecturer",
+    "company": "Reed",
+    "location": "Uxbridge, UK",
+    "url": "https://www.reed.co.uk/jobs/foundation-learning-lecturer/56828820",
+    "first_seen": 1782513378
+  },
+  {
+    "hash": "c2c305b532c1774e0a034a6cc19bbbaeeafd735d",
+    "title": "Senior Learning Care Support Assistant",
+    "company": "Reed",
+    "location": "Uxbridge, UK",
+    "url": "https://www.reed.co.uk/jobs/senior-learning-care-support-assistant/56840663",
+    "first_seen": 1782513421
+  },
+  {
+    "hash": "e47390823b6b07e50717208e2d86af5f9d5f793e",
+    "title": "Personal Care Assistant",
+    "company": "Reed",
+    "location": "Uxbridge, UK",
+    "url": "https://www.reed.co.uk/jobs/personal-care-assistant/56840709",
+    "first_seen": 1782513464
+  },
+  {
+    "hash": "056204521abd7b056f7a08677b63d035e5f1350c",
+    "title": "Senior SEND Transition Worker",
+    "company": "Reed",
+    "location": "Uxbridge, UK",
+    "url": "https://www.reed.co.uk/jobs/senior-send-transition-worker/56945479",
+    "first_seen": 1782513509
+  },
+  {
+    "hash": "82d22f5014d6e004d075936de17a907a0081053f",
+    "title": "Learning and Skills Coach in Early Years",
+    "company": "Dovetail & Slate",
+    "location": "Worcestershire",
+    "url": "https://www.reed.co.uk/jobs/learning-and-skills-coach-in-early-years/57060672",
+    "first_seen": 1782513556
+  },
+  {
+    "hash": "94c8211f30c70f97852cdfa7d19d8fd63a44c5f7",
+    "title": "Maintenance Electrician",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Reading",
+    "url": "https://www.reed.co.uk/jobs/maintenance-electrician/57023445",
+    "first_seen": 1782513602
+  },
+  {
+    "hash": "fef2ecd09823c8549a2a166c6bd23efd9ccf8790",
+    "title": "Plumbing and Heating Supervisor / Mechanical Supervisor",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Cambridge",
+    "url": "https://www.reed.co.uk/jobs/plumbing-and-heating-supervisor-mechanical-supervisor/56981047",
+    "first_seen": 1782513643
+  },
+  {
+    "hash": "7810e0d5fbd3b7577719e45f017b238a0adeb894",
+    "title": "Networking Specialist",
+    "company": "Ncounter",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/networking-specialist/56939775",
+    "first_seen": 1782513688
+  },
+  {
+    "hash": "62d4575946d255ec0873f9ac0709a4e25579cfe3",
+    "title": "Head of Estates",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Tonbridge",
+    "url": "https://www.reed.co.uk/jobs/head-of-estates/57015400",
+    "first_seen": 1782513734
+  },
+  {
+    "hash": "f5a2d514aabf9092c2b0742ee1042425cfbeae27",
+    "title": "Sports Centre Supervisor",
+    "company": "The King's School in Macclesfield",
+    "location": "Macclesfield",
+    "url": "https://www.reed.co.uk/jobs/sports-centre-supervisor/56936673",
+    "first_seen": 1782513778
+  },
+  {
+    "hash": "5912263a158e6c3c669ee2d8ea3fc0e52a87ed2f",
+    "title": "Agriculture Trainer",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Northampton",
+    "url": "https://www.reed.co.uk/jobs/agriculture-trainer/56998806",
+    "first_seen": 1782513822
+  },
+  {
+    "hash": "fe2dfae166e483257ed90d5335a532875ebc078a",
+    "title": "Director of Estates",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Dartford",
+    "url": "https://www.reed.co.uk/jobs/director-of-estates/57015416",
+    "first_seen": 1782513865
+  },
+  {
+    "hash": "6c915789e43db226766396a9810ddeb409ff456d",
+    "title": "Science Teacher + 2iC Science",
+    "company": "EdEx - Education Recruitment",
+    "location": "Brent",
+    "url": "https://www.reed.co.uk/jobs/science-teacher--2ic-science/57019296",
+    "first_seen": 1782513908
+  },
+  {
+    "hash": "f5034b66215f441fa37809e69622794e2e9edaa7",
+    "title": "Welding & Fabrication Instructor",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "King's Lynn",
+    "url": "https://www.reed.co.uk/jobs/welding-fabrication-instructor/56970180",
+    "first_seen": 1782513952
+  },
+  {
+    "hash": "aeeb7bc6db798c70a96065d14939913fbc604c40",
+    "title": "Forestry Lecturer",
+    "company": "Reed",
+    "location": "Crewe, UK",
+    "url": "https://www.reed.co.uk/jobs/forestry-lecturer/56866833",
+    "first_seen": 1782513996
+  },
+  {
+    "hash": "f33362fa4b0e8d090e2495a32cb513fe1d2d8a76",
+    "title": "Controls & Systems Technician / BMS Technician",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Loughborough",
+    "url": "https://www.reed.co.uk/jobs/controls-systems-technician-bms-technician/56994407",
+    "first_seen": 1782514037
+  },
+  {
+    "hash": "09ccd56e6fd684d1356b7b954e4dd68fa11a4705",
+    "title": "Motor Vehicle Trainer (Full training provided)",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "York",
+    "url": "https://www.reed.co.uk/jobs/motor-vehicle-trainer-full-training-provided/56967117",
+    "first_seen": 1782514081
+  },
+  {
+    "hash": "ab61d7790c06cf63253453fda02de62041ce9c27",
+    "title": "CFO (land, energy, infrastructure)",
+    "company": "Redhat",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/cfo-land-energy-infrastructure/57056169",
+    "first_seen": 1782514122
+  },
+  {
+    "hash": "7689788a29267095eb25e575ad8cf3b475f2db03",
+    "title": "Early Years Practitioner",
+    "company": "Reed",
+    "location": "Doncaster, UK",
+    "url": "https://www.reed.co.uk/jobs/early-years-practitioner/56865362",
+    "first_seen": 1782514167
+  },
+  {
+    "hash": "f979e51ea6cb0d51988bc314d3e52cce966545ad",
+    "title": "Facilities Manager",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Watford",
+    "url": "https://www.reed.co.uk/jobs/facilities-manager/57037335",
+    "first_seen": 1782514209
+  },
+  {
+    "hash": "e1d0a4b75f1955d5e2001acc20133c06413d9801",
+    "title": "Advanced Technical Trainer – Rail Engineering",
+    "company": "Reed",
+    "location": "Crewe, UK",
+    "url": "https://www.reed.co.uk/jobs/advanced-technical-trainer--rail-engineering/56000982",
+    "first_seen": 1782514254
+  },
+  {
+    "hash": "80fcd7fc9284c5e21ba333bd4fec163a3ea026b3",
+    "title": "Talent Acquisition and Workforce Planning Executive",
+    "company": "Randstad Delivery (GBS)",
+    "location": "Ireland",
+    "url": "https://www.reed.co.uk/jobs/talent-acquisition-and-workforce-planning-executive/57012301",
+    "first_seen": 1782514300
+  },
+  {
+    "hash": "68cfab7a15ac1979904b8a224aff1f90309a963e",
+    "title": "High Skills Technician- Electrical/Electronic Engineering",
+    "company": "Rise Technical Recruitment Limited",
+    "location": "Uxbridge",
+    "url": "https://www.reed.co.uk/jobs/high-skills-technician-electrical-electronic-engineering/56989866",
+    "first_seen": 1782514343
+  },
+  {
+    "hash": "627d0af72aad28fe494c49740a80f9ba8e67237b",
+    "title": "Science Teacher 2iC Science",
+    "company": "The Guardian",
+    "location": "Harrow",
+    "url": "https://www.reed.co.uk/jobs/science-teacher-2ic-science/57059286",
+    "first_seen": 1782514386
+  },
+  {
+    "hash": "a052f3cd32c97079a6e5de66177dea3bcda2f7dd",
+    "title": "Shift Technician",
+    "company": "Appcast Enterprise",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/shift-technician/56973553",
+    "first_seen": 1782514430
+  },
+  {
+    "hash": "379ccab48c42c87181e0aa6a16d933e9c7f8ebbc",
+    "title": "Embedded Software Engineer",
+    "company": "Lockheed Martin Corporation",
+    "location": "Fort Worth, Tarrant County",
+    "url": "https://www.adzuna.com/land/ad/5764817201?se=6lBS6LFx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=0A850285D896EF4DAC22D4D439C4433E5D3589E3",
+    "first_seen": 1782514491
+  },
+  {
+    "hash": "8807a2eb695db04b78edd20063cba3e2ff10f55f",
+    "title": "Embedded Software Engineer",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Troy, Oakland County",
+    "url": "https://www.adzuna.com/land/ad/5777892693?se=6lBS6LFx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=A5A94811C39FA478F1B6B672D61CFD352EF585B5",
+    "first_seen": 1782514536
+  },
+  {
+    "hash": "093b4f0eba2bc1ffdf43105ddbe54ea51c6506a5",
+    "title": "Embedded Software Engineer",
+    "company": "Randstad Digital",
+    "location": "Illinois, US",
+    "url": "https://www.adzuna.com/land/ad/5775150687?se=6lBS6LFx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=C640F0C40673ECC5ED1202823E2735C92EFE0DC3",
+    "first_seen": 1782514582
+  },
+  {
+    "hash": "65fef6933d179bd5cf8c60b80ad5d6c561ae143b",
+    "title": "Embedded Software Engineer",
+    "company": "ARi",
+    "location": "Peoria, Peoria County",
+    "url": "https://www.adzuna.com/land/ad/5768933472?se=6lBS6LFx8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=96CA164D1B4109F8BD5D58B585EF403310CFE7FD",
+    "first_seen": 1782514626
   }
 ]
