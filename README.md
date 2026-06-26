@@ -81,6 +81,15 @@ Every posted job is filed under WP Job Manager `job-categories` terms:
    way to filter by location. This snippet adds a "Location" dropdown to the
    `[jobs]` search form (continents with countries nested underneath); picking
    a continent also matches jobs tagged with countries nested under it.
+4. Deploy **`techjobs360-location-sidebar.php`** (Code Snippets / mu-plugins),
+   then purge the page cache. Adds a "Location" section (continent > country)
+   to the `/jobs/` page's existing sidebar, next to "Category" and "Job Type" —
+   each link goes to that region's `/?job_listing_region={slug}` taxonomy
+   archive (the same destinations the homepage chips already use), so visitors
+   browsing `/jobs/` can discover those archives instead of only reaching them
+   via the homepage. This is separate from `techjobs360-location-filter.php`'s
+   search-form dropdown (which filters the `/jobs/` results themselves); the
+   two can be deployed together.
 
 ## Listing Quality Fixes (header badges, descriptions)
 
