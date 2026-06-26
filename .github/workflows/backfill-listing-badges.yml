@@ -1,0 +1,39 @@
+name: Backfill Listing Badges & Description Fixes
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Apply changes (false = dry-run, logs only)"
+        type: boolean
+        default: false
+      limit:
+        description: "Process at most N posts (0 = all)"
+        type: string
+        default: "0"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Re-derive location/seniority badges + strip mismatched company intros
+        env:
+          WP_URL:          ${{ secrets.WP_URL }}
+          WP_USERNAME:     ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          ARGS="--limit ${{ inputs.limit }}"
+          if [ "${{ inputs.execute }}" = "true" ]; then
+            python3 backfill_listing_badges.py --execute $ARGS
+          else
+            python3 backfill_listing_badges.py $ARGS
+          fi
