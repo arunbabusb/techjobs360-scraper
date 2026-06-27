@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Location Sidebar for /jobs/
  * Description: Adds a "Location" section (continent > country) to the /jobs/ archive page's existing sidebar, deep-linking each term to its job_listing_region taxonomy archive. Every scraped job already carries a region term; this just makes that data browsable from the jobs page itself instead of only reachable via static homepage links.
- * Version: 1.0.0
+ * Version: 2.0.0
  * Author: TechJobs360
  */
 
@@ -34,6 +34,26 @@ if (!defined('ABSPATH')) exit;
 // enough that this anchor no longer matches, the splice is a no-op (the
 // page renders exactly as before) rather than breaking anything.
 //
+// v1.1.0: the buffer used to start on template_redirect (priority 1), which
+// is too early to survive on this site's snippet manager (WPCode) -- when a
+// PHP snippet is set to run on every page load, template_redirect has
+// already fired by the time the snippet's top-level code executes, so the
+// add_action() call registering the buffer was a permanent no-op and
+// ob_start() never ran. Confirmed live: the wp_head-hooked CSS below was
+// rendering fine while the body splice silently never fired. Fix: start the
+// buffer from wp_head instead (priority 9000, just before the CSS at 9999),
+// the one hook empirically proven to still fire when this file loads.
+//
+// v2.0.0: an interim rewrite hooked job_manager_job_filters_end instead of
+// buffering, on the assumption /jobs/ renders WP Job Manager's [jobs]
+// shortcode filters markup. It doesn't -- confirmed live (see
+// techjobs360-location-filter.php v2.0.0's notes) /jobs/ is a custom archive
+// template with its own plain GET search form, not the WPJM shortcode, so
+// job_manager_job_filters_end never fires there and that hook would have been
+// a silent no-op exactly like the original template_redirect bug. Reverted to
+// the proven wp_head-buffer + literal-anchor-splice technique below, kept in
+// sync with techjobs360-location-filter.php v2.0.0's same approach.
+//
 // HOW TO DEPLOY (pick one), then PURGE the page cache:
 //   - Code Snippets / WPCode: new PHP snippet, paste this whole file, Run
 //     everywhere, Activate.
@@ -47,7 +67,9 @@ define('TJ360_LOC_SIDEBAR_ANCHOR', '</a></aside><div class="tj-jobs-main">');
 /**
  * Buffer front-end HTML so the Location section can be spliced into the
  * final markup. Scoped to GET front-end requests (skips admin / feeds /
- * AJAX / REST), same guard as techjobs360-homepage-chips-fix.php.
+ * AJAX / REST), same guard as techjobs360-homepage-chips-fix.php. wp_head
+ * (not template_redirect) is the hook proven to still fire when WPCode runs
+ * a "Run Everywhere" PHP snippet on this site.
  */
 function tj360_loc_sidebar_buffer_start() {
     if (is_admin() || is_feed() || wp_doing_ajax()) {
@@ -61,7 +83,7 @@ function tj360_loc_sidebar_buffer_start() {
     }
     ob_start('tj360_loc_sidebar_inject_html');
 }
-add_action('template_redirect', 'tj360_loc_sidebar_buffer_start', 1);
+add_action('wp_head', 'tj360_loc_sidebar_buffer_start', 9000);
 
 /**
  * Splice the Location section into the sidebar. A cheap strpos() guards the
