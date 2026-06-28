@@ -134878,5 +134878,2405 @@
     "location": "Allen Park, Wayne County",
     "url": "https://www.adzuna.com/land/ad/5772767695?se=2MJJZHly8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=3F5B8395FE9C0D5DDCF5CE052399B1E88AE4A23B",
     "first_seen": 1782600430
+  },
+  {
+    "hash": "8a5f787dcad5ce996d32dcb4f7dd325891aab33d",
+    "title": "Principal Software Engineer - Remote",
+    "company": "UnitedHealth Group",
+    "location": "Eden Prairie, Hennepin County",
+    "url": "https://www.adzuna.com/details/5779567776?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610257
+  },
+  {
+    "hash": "ea60ebfb6259b6797ad2edb075a4d5e4d974d3ea",
+    "title": "Intermediate Software Developer",
+    "company": "Assetworks",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5779456334?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610301
+  },
+  {
+    "hash": "e833a690c79ca3b4c27756e89fe56f0cbb978c3a",
+    "title": "Senior Software Engineer (Remote, Full-Time) [AS264]",
+    "company": "Smart Working Solutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5779390176?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610343
+  },
+  {
+    "hash": "4b9bd8dd50a686ebe334ac1ed9b4056bbf98fa44",
+    "title": "SDE III - Backend",
+    "company": "Sun King",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5779487040?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610388
+  },
+  {
+    "hash": "8c7053b6f9b7f8f8e7f567984c2d44dca29b506d",
+    "title": "Mongo DB Developer Remote Location",
+    "company": "Sierra Business Solution LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5773050677?se=oKixVJFy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=4F7742D67617EF7D342E6DDE1CECC9037717E11A",
+    "first_seen": 1782610454
+  },
+  {
+    "hash": "29d75717e5f512c933dac21fc7c4495a687efda7",
+    "title": "Oracle FCCS Developer Remote Location",
+    "company": "Sierra Business Solution LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5774147390?se=oKixVJFy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=EDC0EB95D36B6B7041160755C8BED904905F89F6",
+    "first_seen": 1782610498
+  },
+  {
+    "hash": "302697bf2dcfbbc9f32c3680ca7ed71c024a680e",
+    "title": "Part Time Remote Assay Development Scientist",
+    "company": "Actalent",
+    "location": "East Windsor, Mercer County",
+    "url": "https://www.adzuna.com/land/ad/5770111412?se=oKixVJFy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=12C0A453E711B6B258541437F7E05D3AE6D12FF7",
+    "first_seen": 1782610542
+  },
+  {
+    "hash": "b6172964ce8cd595a33cc8b0b66d78c11c38bcb6",
+    "title": "Remote Sales with Leadership Development",
+    "company": "Fisher Organization",
+    "location": "Geneseo, Livingston County",
+    "url": "https://www.adzuna.com/land/ad/5766191384?se=oKixVJFy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=0C87CF6263D2164BBDF2E7B8470B92EB53D8DAC7",
+    "first_seen": 1782610587
+  },
+  {
+    "hash": "8c46e4b230d06246729a32b8e12e99a711d05fa7",
+    "title": "Android Developer",
+    "company": "Conch Technologies Inc",
+    "location": "Ontario, Canada",
+    "url": "https://www.adzuna.ca/details/5772705655?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610634
+  },
+  {
+    "hash": "719f31a4f7a5cee584905c70e3c3d40d887793bf",
+    "title": "accommodations manager",
+    "company": "Super 8 by Wyndham Prince George",
+    "location": "Prince George, Fraser-Fort George",
+    "url": "https://www.adzuna.ca/details/5776081925?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610680
+  },
+  {
+    "hash": "e284b6b823e722f10f9c11aa60f6c7aef3fc512d",
+    "title": "Hotel Business Development Manager | Flexible & Remote",
+    "company": "at",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5779550032?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610727
+  },
+  {
+    "hash": "e03f8316e9ee2082e4d53d794d4cd720f3314eb2",
+    "title": "Remote ICT Solutions Lead - Development & Implementation (NV2/PV)",
+    "company": "Compas",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5779545080?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610776
+  },
+  {
+    "hash": "24da0f953ef0937809ab8627ef447c472ba1ca11",
+    "title": "Senior Full Stack Developer (Remote, Contractual) [HR187]",
+    "company": "Smart Working Solutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5779438186?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610817
+  },
+  {
+    "hash": "342f65e5d5c826b1af1d1e3788481ea7e9e08acb",
+    "title": "Business Development Officer- Only Female (WFH)",
+    "company": "KDK Software India Private Limited",
+    "location": "Surat, Gujarat",
+    "url": "https://www.adzuna.in/details/5767375818?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610859
+  },
+  {
+    "hash": "723aa1228d351f7314f6da31f9e4ec2a7b4ed056",
+    "title": "Business_Development_Executive",
+    "company": "Burgeon IT Services-Client based",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5767375808?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610904
+  },
+  {
+    "hash": "6067374239ba8ca30c3039aff599e29887d16fc8",
+    "title": "Manager , Business Applications",
+    "company": "Arctic Wolf Networks",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5762907908?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782610949
+  },
+  {
+    "hash": "a648b3e84dd1cc7707d70e1c729254eee47a132b",
+    "title": "Appian Software Developer/Integrator",
+    "company": "Leidos",
+    "location": "Washington, Washington, D.C.",
+    "url": "https://www.adzuna.com/land/ad/5773749647?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=7D641AF60915A4D30800A39BCED216D75E6063CA",
+    "first_seen": 1782611011
+  },
+  {
+    "hash": "30687079f0a2f9f978ed1659d3fdc58b2abb5371",
+    "title": "Python Software Developer",
+    "company": "ManTech International",
+    "location": "Herndon, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5773517506?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=7D8A3AA587BD81C8D3EC6535C7FE7012BC3A692A",
+    "first_seen": 1782611053
+  },
+  {
+    "hash": "40f8cf0bce656ce1c19b9e893cabe68e39f4717a",
+    "title": "Software Developer",
+    "company": "Epic Systems Corporation",
+    "location": "Verona, Dane County",
+    "url": "https://www.adzuna.com/land/ad/5777302235?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=F997FBE1BA474135E6904BDF25B4DFD898C302DF",
+    "first_seen": 1782611098
+  },
+  {
+    "hash": "4bd008d9d07b6e99f513b2eaefb9467f3946134e",
+    "title": "Software Developer",
+    "company": "Eliassen Group",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5774764531?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=8E97C7F3032F688BEAA060811BA66D724B1B67E6",
+    "first_seen": 1782611140
+  },
+  {
+    "hash": "60b253353e904a67a761158c7c314a396481d2ef",
+    "title": "Software Developer",
+    "company": "Randstad Digital",
+    "location": "Hayes Valley, San Francisco",
+    "url": "https://www.adzuna.com/land/ad/5775150938?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=B07BD6D43F144B7CEC66F2FA04A93E01B20151F8",
+    "first_seen": 1782611185
+  },
+  {
+    "hash": "31587e17033b6e4216d77f6cb0a417d62e1c0c19",
+    "title": "Software Developer",
+    "company": "Dice US Sales Demo Account",
+    "location": "West Des Moines, Polk County",
+    "url": "https://www.adzuna.com/land/ad/5772872814?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=E27C96727A2FA7D936E74178E4549528C8870579",
+    "first_seen": 1782611227
+  },
+  {
+    "hash": "1cc3a0da734ad168b1b1b464cc7c2580055234cd",
+    "title": "Software Developer",
+    "company": "Tecnics Consulting Inc",
+    "location": "Trammells, Harris County",
+    "url": "https://www.adzuna.com/land/ad/5777881362?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=259225200E1B5A0B9333649287A3924975EE8290",
+    "first_seen": 1782611272
+  },
+  {
+    "hash": "604302f6aad64b689fbd084938d42d5fa981724a",
+    "title": "Software Developer",
+    "company": "Acadia Technologies, Inc.",
+    "location": "Panama City, Bay County",
+    "url": "https://www.adzuna.com/land/ad/5778379228?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=DF2ACA26C5F9FD715FB720B294C70BBAFBE28D5E",
+    "first_seen": 1782611315
+  },
+  {
+    "hash": "c3a4010d38ea697cfed13c697f0e687be14593aa",
+    "title": "Software Developer",
+    "company": "CCS Global Tech",
+    "location": "Textile Finance, Los Angeles County",
+    "url": "https://www.adzuna.com/land/ad/5778006018?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=79549B6AD6A1A7553B521258D3EA5FBC90631D2D",
+    "first_seen": 1782611360
+  },
+  {
+    "hash": "ababf5feb43f8e2537b936dd24a91ffbfb70b8a5",
+    "title": "Software Developer",
+    "company": "47Billion",
+    "location": "Elkins Park, Montgomery County",
+    "url": "https://www.adzuna.com/land/ad/5776992932?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=39D75E27AE284E540A2223D622001D9C2EC5ED58",
+    "first_seen": 1782611402
+  },
+  {
+    "hash": "4095aad3db9a3cbd79a0a3255d08a83bce29910e",
+    "title": "Software Developer",
+    "company": "Talent Software Services, Inc",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5778057277?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=DC36498867A86765B204196C195BB9AC1A4D3B9B",
+    "first_seen": 1782611447
+  },
+  {
+    "hash": "8940ed582bb9f5650537e8be6bcce57d58cd1213",
+    "title": "Software Developer",
+    "company": "STAND 8",
+    "location": "California, US",
+    "url": "https://www.adzuna.com/land/ad/5776545382?se=VJrQopJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=363BA9A320F8BF729EB68FEB55CE3DD24F829050",
+    "first_seen": 1782611492
+  },
+  {
+    "hash": "5a53b19b64cc01c054d29fd5429dc6b9ab48d954",
+    "title": "Senior Software Developer",
+    "company": "Leidos",
+    "location": "Leominster, Herefordshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777968103?se=WCRqo5Jy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=94B1B3C1E393F95987A8030EE869C509F1FF8BE2",
+    "first_seen": 1782611535
+  },
+  {
+    "hash": "bf4c77d338aac330db41bbb057ac48fe519e1885",
+    "title": "Software Developer",
+    "company": "NonStop Consulting Ltd",
+    "location": "Bristol, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5772918771?se=WCRqo5Jy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=C198123673BAF41F3854013AE237EA6F8AFAA9D6",
+    "first_seen": 1782611582
+  },
+  {
+    "hash": "072db1fe08b31a14c62129d4eec873d96d1f2af9",
+    "title": "Senior Software Developer",
+    "company": "Profectus Recruitment",
+    "location": "Reading, Berkshire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776259554?se=WCRqo5Jy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=81E58D6C64DAC3B3F76E7C24829ADDD732946B58",
+    "first_seen": 1782611625
+  },
+  {
+    "hash": "30d7606e2310d707b2aeb2e6dc502318939c4b44",
+    "title": "Software Developer (Ref: 0626SD)",
+    "company": "DotSys",
+    "location": "Coleraine, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775137654?se=WCRqo5Jy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=052503DD62B4B5EC895C285B190A57D9CB04C9AF",
+    "first_seen": 1782611671
+  },
+  {
+    "hash": "01cbb2b0a83931d254e5a8215f8675fce12097de",
+    "title": "Software Developer",
+    "company": "Mycanadapayday.com",
+    "location": "Dartmouth, Halifax region",
+    "url": "https://www.adzuna.ca/details/5777537414?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611716
+  },
+  {
+    "hash": "1e56f6b6cc988f67502bb18a6b692ac3af1fb55a",
+    "title": "Software Developer",
+    "company": "Tempo",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5779474412?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611759
+  },
+  {
+    "hash": "9e58691083fe13d3550b16897659cdf6080e7abf",
+    "title": "Software Developer",
+    "company": "Exioms Canada",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5776088596?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611804
+  },
+  {
+    "hash": "0eb7f57907a29db095005c2dce143a140ae2435a",
+    "title": "Software Developer",
+    "company": "XYZ STUDIO LTD",
+    "location": "Greater Vancouver, British Columbia",
+    "url": "https://www.adzuna.ca/details/5776085610?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611847
+  },
+  {
+    "hash": "bf4723fcbd52cf0cd5b94fadbe9214e299b77766",
+    "title": "Software Developer",
+    "company": "Sapphiretech",
+    "location": "Fergus, Wellington region",
+    "url": "https://www.adzuna.ca/details/5776080975?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611894
+  },
+  {
+    "hash": "9c321fd2267103e9b04bcdce15eff6f609e2a4b4",
+    "title": "Software Developer",
+    "company": "Modular Solutions",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5777541906?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611938
+  },
+  {
+    "hash": "1a6d670fa149c592c822ed1d9ad62fac6d042b34",
+    "title": "Software developer",
+    "company": "Tokyo Express",
+    "location": "Edmonton, Edmonton region",
+    "url": "https://www.adzuna.ca/details/5776087591?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782611983
+  },
+  {
+    "hash": "9b5dc3a70fbeece4d4d0f59f3f9edacc8418f5bb",
+    "title": "Software Developer",
+    "company": "ZTR",
+    "location": "London, Middlesex",
+    "url": "https://www.adzuna.ca/details/5772461285?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612023
+  },
+  {
+    "hash": "aa38d08de63d92d5b56ae4e103cbb6d7fa609e0a",
+    "title": "Senior Software Developer",
+    "company": "vTech Solution",
+    "location": "Regent Park, City of Toronto",
+    "url": "https://www.adzuna.ca/details/5776518825?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612067
+  },
+  {
+    "hash": "de1445d59e435414c1b9dd07e262a1b33a0424c9",
+    "title": "Software Developer (IT)",
+    "company": "Zaber Technologies",
+    "location": "Vancouver, Greater Vancouver",
+    "url": "https://www.adzuna.ca/details/5771661498?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612110
+  },
+  {
+    "hash": "08492bffaeba7502a57d2066d592695e759e0a55",
+    "title": "AVP, Software Development",
+    "company": "LHH Knightsbridge",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773585813?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612155
+  },
+  {
+    "hash": "9a426bfad89a6e57dbc4100e10431c9779a73356",
+    "title": "Junior Software Developer",
+    "company": "HUB International",
+    "location": "Saskatoon, Saskatchewan",
+    "url": "https://www.adzuna.ca/details/5777302144?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612198
+  },
+  {
+    "hash": "dbf4270bd8a257ee32ee9c603c4545461594ab42",
+    "title": "Software Developer",
+    "company": "Profectus",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5774129353?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612243
+  },
+  {
+    "hash": "5599d1487821cdd2a0f4600f11e7d7d9d8c531f5",
+    "title": "Software Developer",
+    "company": "Ozgene",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5767413053?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612286
+  },
+  {
+    "hash": "742959125b8466778c3495f235e5a4c586fbc9cc",
+    "title": "Software Developer",
+    "company": "Global Payment Holding Company",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5772117623?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612330
+  },
+  {
+    "hash": "cb18b06cd613b64c71f606498dabdc3e0e449407",
+    "title": "Software Development Manager",
+    "company": "Amazon",
+    "location": "East Brisbane, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5777038449?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612373
+  },
+  {
+    "hash": "a15da7b2acbc2a2b9c12c966b93f33588161a4fd",
+    "title": "Lead Software Developer",
+    "company": "Singtel",
+    "location": "Macquarie Park, Ryde Area",
+    "url": "https://www.adzuna.com.au/details/5774446545?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612417
+  },
+  {
+    "hash": "63cb9b77e6b2e4384da1bd13b3961033f547ad5a",
+    "title": "SENIOR SOFTWARE DEVELOPER",
+    "company": "Just Digital People",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5774060697?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612457
+  },
+  {
+    "hash": "ca3df45a4b961c3bccce973e070099596c9e4a49",
+    "title": "Technical Delivery Manager - Software Development - Federal",
+    "company": "Charterhouse",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5775115567?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612501
+  },
+  {
+    "hash": "e98d014e2af86175b3ca57ecc4cf42ac59bb762e",
+    "title": "Software Developer l Disability & Aged Care",
+    "company": "DevHub",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5779544912?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612544
+  },
+  {
+    "hash": "ef34f7e0c2ba91b5dbf687329e4ec33751b3a8e5",
+    "title": "Objectstar Software Engineer (Developer)",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5776592828?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612582
+  },
+  {
+    "hash": "f27c7dffaae14c91404d9b531bc319a86895f2f5",
+    "title": "Multimedia Specialist",
+    "company": "Ital Biscuits & Cakes",
+    "location": "Campbellfield, Hume Area",
+    "url": "https://www.adzuna.com.au/details/5774229616?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612618
+  },
+  {
+    "hash": "5597e623da8844ad1a40fa2ec6ab262985327fab",
+    "title": "Senior Software Engineer/Developer (Acurity)",
+    "company": "Novigi",
+    "location": "Melbourne CBD, Melbourne",
+    "url": "https://www.adzuna.com.au/details/5777039741?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612662
+  },
+  {
+    "hash": "7e0dce6bf43a26375811eb6122f7b55c56c60005",
+    "title": "Copy of Superannuation (Acurity) Software Engineer/Administrator/Developer",
+    "company": "Novigi",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5777038981?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612709
+  },
+  {
+    "hash": "36dff85d8db25006920d962fcecc1f7a27c32419",
+    "title": "Software Engineer (AI-Enabled & Agentic Development)",
+    "company": "luvo",
+    "location": "Melbourne, Melbourne Region",
+    "url": "https://www.adzuna.com.au/details/5766009506?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612754
+  },
+  {
+    "hash": "49e05392176b879f862174118a6eebe7e8c2c1c6",
+    "title": "Business Development Manager - EdTech - Software Sales",
+    "company": "Jenkin Beattie",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5779544151?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782612799
+  },
+  {
+    "hash": "ded9a74be1fd21a06e59821518b646e5f7a33b85",
+    "title": "Senior Network Software Development Engineer - Segment Routing (SRv6/FRR)",
+    "company": "ACL Digital",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5778043452?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=0AB50A5EF15E2A9A3923894F5F8847E94D3A4CD8",
+    "first_seen": 1782612844
+  },
+  {
+    "hash": "ac95469968411638f5ba900ee10f1071015f9430",
+    "title": "Software Product Development - Tech Lead (AI)_100153",
+    "company": "MyCareernet",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5777490922?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=5B1EC9F143E182867D1C3218FFA4B04E46A88807",
+    "first_seen": 1782612887
+  },
+  {
+    "hash": "d5b1807d8ffb09f36de45e7ae526a298dbb153f2",
+    "title": "Technical Project Manager",
+    "company": "Kanerika Inc",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5775137511?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=1A9B5C9F11AA52E37C237AB607CC9E8700113411",
+    "first_seen": 1782612932
+  },
+  {
+    "hash": "442b4f36591b18720cc678a217322753dc689aae",
+    "title": "Technical Project Manager",
+    "company": "Egnoto",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/land/ad/5778043203?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=F90001EE5C44257140E29D338F4C95AAA8EFF2E4",
+    "first_seen": 1782612976
+  },
+  {
+    "hash": "dabcd79496f37be9256dc1640b7669a9dc8934e7",
+    "title": "Sales & AI Technology Intern",
+    "company": "Innopas",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5775137531?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=9E121111E8E9E6906A8D1C90F514DA2993C084BE",
+    "first_seen": 1782613019
+  },
+  {
+    "hash": "eaffe9a1f2c45d1642fcb7cbe4f43993417f10e1",
+    "title": "Practice Director - AI Automation",
+    "company": "Birlasoft",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5776258952?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=3E61408897C2AA556E3AAA3E4BC49699476CC4FC",
+    "first_seen": 1782613062
+  },
+  {
+    "hash": "c3ef32054a4275a8edbd5a851d4f05e86ce01884",
+    "title": "Team Leader - IT Software Engineering",
+    "company": "Garmin Hyderabad",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5772526064?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=0FDEAB6B87D758618CE78C32B791ABEDC093443B",
+    "first_seen": 1782613106
+  },
+  {
+    "hash": "410d4f74ce654b5e817eaa755762c2e7cb01e3c6",
+    "title": "Assistant Professor",
+    "company": "Sunstone",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5778924358?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=9C168972A8968EC467576ED6F703F93520FE9D90",
+    "first_seen": 1782613151
+  },
+  {
+    "hash": "e5b92f8fa29499c3de926e86dc2d07aead5ba946",
+    "title": "Software Developer",
+    "company": "Emerson",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5779410451?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613197
+  },
+  {
+    "hash": "cf87676ed013fac80030e4a897af8d3e67ea8f21",
+    "title": "Software Developer",
+    "company": "AtiSunya Infotech Private Limited",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5773361106?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613241
+  },
+  {
+    "hash": "6a6a134827544b719d3fb7249a662e9fdb5dc4a6",
+    "title": "Software Developer",
+    "company": "CBTS Technology Solutions India LLP",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5778430968?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613290
+  },
+  {
+    "hash": "cfbfba05f2d9641d707588f93afb93bfd35e8100",
+    "title": "Software Developer",
+    "company": "Barclays",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776718654?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613333
+  },
+  {
+    "hash": "bd4999490cd1b7d3aa5198af815a470b3c7eb7e9",
+    "title": "Software Developer",
+    "company": "Imarque Solutions Private Limited",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5774223612?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613377
+  },
+  {
+    "hash": "c7292426ff84341366d79b8e844250398bfa867b",
+    "title": "Senior Manager, Quality Assurance, Cybersecurity Asset Management",
+    "company": "Qualys",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5774752645?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=002F6923A336FD6CFF2A60B981A541D5B2BC6563",
+    "first_seen": 1782613422
+  },
+  {
+    "hash": "584a35125a97c96ae20da1582cf827f248d11024",
+    "title": "Quality Assurance Automation Engineer",
+    "company": "Exato Software Pvt. Ltd.",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/land/ad/5778043451?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=6FC55F231C52EF9A6DF3A89DE44106A0C5B1F849",
+    "first_seen": 1782613465
+  },
+  {
+    "hash": "94ecf84aecfe9a7be50ef90943044297f1591b2c",
+    "title": "Member of Technical Staff",
+    "company": "Pure Storage",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5773100084?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=7915CD555267EC696B558C3B1D98E77A8509AFA4",
+    "first_seen": 1782613509
+  },
+  {
+    "hash": "8774600893a72ff11e4013d7a85d59806341ac23",
+    "title": "Technical Project Manager -Korean Fluency (Azure/SDLC)",
+    "company": "Live Connections",
+    "location": "Maharashtra, India",
+    "url": "https://www.adzuna.in/land/ad/5779300465?se=LMwepZJy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=2A7BFEB4EE4C00EB10B93C7F0BD139B55B54EE47",
+    "first_seen": 1782613557
+  },
+  {
+    "hash": "acd9fdb4168b85d9c991f313e7ae72befc9a76a4",
+    "title": "Head of Software Engineering",
+    "company": "DVSA",
+    "location": "Newcastle Upon Tyne",
+    "url": "https://www.reed.co.uk/jobs/head-of-software-engineering/57050740",
+    "first_seen": 1782613603
+  },
+  {
+    "hash": "a5eb01cf137f0d5a46ebee5fe9cffc9c8547cd4f",
+    "title": "Senior Cloud AI Software Developer",
+    "company": "TELUS",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/143127-senior-cloud-ai-software-developer",
+    "first_seen": 1782613647
+  },
+  {
+    "hash": "9d33f3c13ea929721bfe1791ebdbfa6f57829fa4",
+    "title": "Software Developer III",
+    "company": "Dayforce",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143676-software-developer-iii",
+    "first_seen": 1782613691
+  },
+  {
+    "hash": "0dbc9530ebd29bb70aeedbe4c0cadef4594f4f3c",
+    "title": "Mid-Sr React/Redux FrontEnd Developer (Remote)",
+    "company": "GovCIO",
+    "location": "Annapolis, Anne Arundel County",
+    "url": "https://www.adzuna.com/land/ad/5779533957?se=cs_JBJly8RG1kYSw9McmoA&utm_medium=api&utm_source=54182324&v=2F8E6D6321DA403D5FB1EB07F03EC3F63A3EF6EC",
+    "first_seen": 1782613756
+  },
+  {
+    "hash": "344293a3e5bc82f8c53607ad75f4df1077a23ff9",
+    "title": "Senior Engineer",
+    "company": "VGW",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5779546552?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613808
+  },
+  {
+    "hash": "950b9714fe8ee135f43c4f331d216f9e9ff5d978",
+    "title": "Frontend Developer Junior",
+    "company": "Universia PerÃº",
+    "location": "San Isidro, San Isidro, PerÃº",
+    "url": "https://remoteOK.com/remote-jobs/remote-frontend-developer-junior-universia-peru-1134158",
+    "first_seen": 1782613845
+  },
+  {
+    "hash": "07f59a0896a02057ccd096c25a1fe10aa108666a",
+    "title": "Consultant, Application Development- Backend, Workflow & MicroServices",
+    "company": "Canadian Imperial Bank of Commerce",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5776838668?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613911
+  },
+  {
+    "hash": "2a60e676b683731827b9e9acaaa1a3dddd2dc3b4",
+    "title": "Senior Software Engineer at BitGo (Winnipeg)",
+    "company": "Important Group",
+    "location": "Winnipeg region, Manitoba",
+    "url": "https://www.adzuna.ca/details/5773586418?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782613956
+  },
+  {
+    "hash": "62ee2eaae8f1ae3f1da3662fe8b947d6e19614ec",
+    "title": "Senior Backend Engineer (CFG)",
+    "company": "CommIT",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5778949920?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614000
+  },
+  {
+    "hash": "3568b733e0255b1dd0337f84516a3cf4c02f6b2c",
+    "title": "Full-Stack Product Developer (Flutter  Backend)",
+    "company": "Shizzy",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5779300399?se=lBWKY5ly8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=D894EFCB2F375A439B86E7F2A4DF8065BB0BF188",
+    "first_seen": 1782614056
+  },
+  {
+    "hash": "60dc9723a9cab66520080121241f17e6437d1cb7",
+    "title": "Senior Programmer / Team Lead",
+    "company": "Kumaran Systems",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/land/ad/5777486846?se=lBWKY5ly8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=C00FADB1406932D300F9900667D08751674C1B15",
+    "first_seen": 1782614099
+  },
+  {
+    "hash": "2cd2de1cd06b244584a11cef5285b12b32c3fc72",
+    "title": "Full Stack Developer",
+    "company": "Qantas Airways",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5779548869?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614162
+  },
+  {
+    "hash": "9fa01941d17b83fba9fbefdc9cba51eaa6359788",
+    "title": "Full Stack Developer",
+    "company": "FE International",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5779497397?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614206
+  },
+  {
+    "hash": "bca5e16fe0df5a554a1774d5f4ca3ef1247c67fe",
+    "title": "Full Stack Developer",
+    "company": "Quinnox Consultancy Services Limited",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779642421?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614248
+  },
+  {
+    "hash": "7f6fe506a03f2bbb8696c600f95ab2ba36ffba44",
+    "title": "Senior Full Stack Developer",
+    "company": "Ashra Technologies Private Limited",
+    "location": "Chauth Ka Barwara, Sawai Madhopur",
+    "url": "https://www.adzuna.in/details/5775043590?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614292
+  },
+  {
+    "hash": "f21bd4c1e98be6378fd67dcf53f615537cfc7076",
+    "title": "IoT Full Stack Developer",
+    "company": "Orbion Infotech",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5775538752?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614339
+  },
+  {
+    "hash": "9d90a693a5dc52cb772ba3e5c25e6c35fa8c6526",
+    "title": "Senior / Full Stack Developer",
+    "company": "Sisco Jobs",
+    "location": "Kannur, Kerala",
+    "url": "https://www.adzuna.in/details/5774999824?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614383
+  },
+  {
+    "hash": "ce0aa61387ed06c6b4f518a0cb59a49cb5448d22",
+    "title": "Java Full Stack Developer",
+    "company": "Weekday AI",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5765440641?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614427
+  },
+  {
+    "hash": "781b9ffb6747158192adeec1717a492c5429cfda",
+    "title": "ADM_ Full Stack Developer",
+    "company": "Trigent Software Private Limited",
+    "location": "Warje, Pune",
+    "url": "https://www.adzuna.in/details/5775043392?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614469
+  },
+  {
+    "hash": "e64ba0f30be185b182daf921031a972578b75af3",
+    "title": "Engineering Leader",
+    "company": "Digy4",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5779300310?se=RrFA-ply8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=B8F0CF30EFDAB0E7854B8F18EE7AADEB3B6E6E39",
+    "first_seen": 1782614517
+  },
+  {
+    "hash": "0d1f4a5dd07fd082e69ff0321d2bfb7c6a95f9a4",
+    "title": "Golang Full-Stack Developer",
+    "company": "Capco",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5776674198?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614559
+  },
+  {
+    "hash": "509ddf9b49e4e0454c916a13c425a54323978b1b",
+    "title": "Java Full Stack Developers",
+    "company": "Concentrix",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776793651?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614601
+  },
+  {
+    "hash": "aa22d89891ce9811104dce37f5dc9085832c8412",
+    "title": "Fullstack Engineer",
+    "company": "Entrust",
+    "location": "Shakopee, Scott County",
+    "url": "https://www.adzuna.com/land/ad/5777159074?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=5122768F635715985E4799068A1FED28AAF404E6",
+    "first_seen": 1782614659
+  },
+  {
+    "hash": "feb4d6c70058fa5e0aed8635c577cae452b2f7ed",
+    "title": "Senior Java Fullstack Engineer :: Hybrid :: W2 Position",
+    "company": "Trebecon LLC",
+    "location": "Durham, Durham County",
+    "url": "https://www.adzuna.com/land/ad/5776561631?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=919E140085B0A21556CCD9E7252ACE281E497CAC",
+    "first_seen": 1782614704
+  },
+  {
+    "hash": "5e81b7e40da6bb9b0244063eed54e5adf86a70b0",
+    "title": "Senior Java FullStack Engineer with strong Angular (v17)",
+    "company": "People Force Consulting Inc",
+    "location": "Schiller Park, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5778058491?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=ED5EC8A92E682CEF92DD21641DB0C5B98CE9B298",
+    "first_seen": 1782614745
+  },
+  {
+    "hash": "6d5c74721f2262fbbcdec756d8132b554606bf9b",
+    "title": "Fullstack Engineer",
+    "company": "General Intuition & Medal",
+    "location": "New York City, New York",
+    "url": "https://www.adzuna.com/details/5770171683?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614783
+  },
+  {
+    "hash": "8df2395a806807431f3d27d6bd3f19cf9dfce40b",
+    "title": "*Senior Fullstack Engineer (Nodejs, Javascript, AWS exp.) - W2 role",
+    "company": "Kellton",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5772979006?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=1BAAC4E4F970703B29E0A7D0860FD9CC0E25B86A",
+    "first_seen": 1782614826
+  },
+  {
+    "hash": "5ff020465ea012e16ac8b9a162fc3f6ecbe1be36",
+    "title": "Java Fullstack Engineer with AI",
+    "company": "Openkyber",
+    "location": "Delaware, Delaware County",
+    "url": "https://www.adzuna.com/details/5773019232?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614871
+  },
+  {
+    "hash": "512678b878cb418b8b7159e7177f44c2e179a257",
+    "title": "Fullstack Engineer, Creator Home",
+    "company": "Patreon",
+    "location": "Hayes Valley, San Francisco",
+    "url": "https://www.adzuna.com/details/5773769412?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614914
+  },
+  {
+    "hash": "5fa9160df05f1789ae4ecbb0c22b3d73de99a431",
+    "title": "Senior Fullstack Engineer, Creation",
+    "company": "Patreon",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/details/5766903132?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614957
+  },
+  {
+    "hash": "109dbb9acfcca5b68a1971dc8c579368df656a25",
+    "title": "Fullstack Engineer (Senior and Staff)",
+    "company": "Gametime United",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5770263901?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782614995
+  },
+  {
+    "hash": "9ba8d7b036c34cc6b181d004babc9581869a31ec",
+    "title": "React/WebSocket Fullstack Architect/Engineer",
+    "company": "Case Interactive",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5770014101?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=1B2F4BF515748037932BD8C3EA39702E8AE47B61",
+    "first_seen": 1782615039
+  },
+  {
+    "hash": "b7b4c9443215fea61c2f6488fa7097f67de005f2",
+    "title": "Senior Fullstack Engineer, Studio Experience",
+    "company": "Recruiting From Scratch",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5774559401?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615086
+  },
+  {
+    "hash": "d1b044177591e8d71398792f42bf98707a26ef23",
+    "title": "Staff Fullstack Engineer, Agentic Applications",
+    "company": "Databricks",
+    "location": "Mountain View, Santa Clara County",
+    "url": "https://www.adzuna.com/details/5765044463?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615130
+  },
+  {
+    "hash": "6d95620755472984e4f141a414e7066cefb142be",
+    "title": "Staff Fullstack Engineer - Camber Health",
+    "company": "G2i",
+    "location": "New York City, New York",
+    "url": "https://www.adzuna.com/details/5767690501?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615171
+  },
+  {
+    "hash": "f8f5a90d16d0e33d43dd1ba0eae75e5a591d3061",
+    "title": "Principal Fullstack Engineer (AI) - Boston",
+    "company": "Pragmatike",
+    "location": "Cambridge, Middlesex County",
+    "url": "https://www.adzuna.com/details/5769181746?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615217
+  },
+  {
+    "hash": "ef3dc801036c4f8a2a976d089488c4d4d6ea06a6",
+    "title": "Software Engineer, Fullstack",
+    "company": "QXO",
+    "location": "International, King County",
+    "url": "https://www.adzuna.com/land/ad/5770257239?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=161339367F3BA0E0D513C1A0580BECA8BAD596F2",
+    "first_seen": 1782615260
+  },
+  {
+    "hash": "26cc701ae6c71144aa71fd8a2be6b3f1ab8d2229",
+    "title": "Fullstack Software Engineer",
+    "company": "American IT Systems",
+    "location": "San Francisco, California",
+    "url": "https://www.adzuna.com/details/5775522467?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615307
+  },
+  {
+    "hash": "fb2c3961a1679a73155fc9d9753d49b5ecb2858b",
+    "title": "Fullstack AI Engineer",
+    "company": "Noblesoft Technologies",
+    "location": "Washington, Washington, D.C.",
+    "url": "https://www.adzuna.com/details/5769944938?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615353
+  },
+  {
+    "hash": "09968f8ef116214406035521d5eb10f861bb78ca",
+    "title": "Fullstack AI Engineer",
+    "company": "Programmers.io",
+    "location": "Washington, Washington, D.C.",
+    "url": "https://www.adzuna.com/details/5773018271?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615397
+  },
+  {
+    "hash": "675b9c2b574343f3639fbffff2125b7cd1f05b31",
+    "title": "Fullstack Design Engineer",
+    "company": "Blaxel",
+    "location": "San Francisco, California",
+    "url": "https://www.adzuna.com/details/5763408852?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615441
+  },
+  {
+    "hash": "5d11f8eaeef73e538d0622a05cf9bcfe93ad75da",
+    "title": "Fullstack Software Engineer",
+    "company": "Recruiting From Scratch",
+    "location": "Nob Hill, San Francisco",
+    "url": "https://www.adzuna.com/details/5770373577?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615484
+  },
+  {
+    "hash": "8a3616309e945bc2d71bd69c329e983cfce90ff2",
+    "title": "FullStack Software Engineer",
+    "company": "Apple",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5764072201?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615528
+  },
+  {
+    "hash": "851fa33e0f31757ed57112fb90ceff729a8dd63b",
+    "title": "Fullstack Product Engineer",
+    "company": "Single Grain",
+    "location": "Foy, Los Angeles County",
+    "url": "https://www.adzuna.com/details/5769313044?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615572
+  },
+  {
+    "hash": "ca6bc6c11de107f975cfd9cb022cad46fadfb31f",
+    "title": "Sr. Fullstack Node/Angular Engineer",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5774934163?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=6F9B28D124F76EAC45AD3BF9770751AC2B8FC4E3",
+    "first_seen": 1782615615
+  },
+  {
+    "hash": "92d090e24f37274c2906f458843fa6ed98eac610",
+    "title": "Fullstack Agentic AI Engineer",
+    "company": "Kyndryl",
+    "location": "Lansing, Ingham County",
+    "url": "https://www.adzuna.com/land/ad/5778539996?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=7075BB64BCE00907A0409DC9549548CDD762B71D",
+    "first_seen": 1782615663
+  },
+  {
+    "hash": "03dffd6191da443733c0d7b22da5ec5db856c7ac",
+    "title": "Staff Software Engineer, Fullstack",
+    "company": "QXO",
+    "location": "International, King County",
+    "url": "https://www.adzuna.com/land/ad/5770257213?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=C2D0359B83663FB9AD97D0E6D4DCDDEFE8632871",
+    "first_seen": 1782615707
+  },
+  {
+    "hash": "ab8c158ff3ba563bb22939511d3fd1076231555e",
+    "title": "Staff Fullstack Software Engineer",
+    "company": "LVT",
+    "location": "American Fork, Utah County",
+    "url": "https://www.adzuna.com/details/5775985737?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615751
+  },
+  {
+    "hash": "d835da335a3a80268cd6097a58ef860066d30fe5",
+    "title": "Senior Fullstack Software Engineer",
+    "company": "Realtor.com Careers",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5769135566?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615797
+  },
+  {
+    "hash": "16daf9ee3bbc5d32285061a91ae6fcd4d5788518",
+    "title": "Staff Fullstack Software Engineer",
+    "company": "Realtor.com Careers",
+    "location": "Austin, Travis County",
+    "url": "https://www.adzuna.com/details/5769346265?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782615841
+  },
+  {
+    "hash": "bedd3e53556901fb0b451b37963d7255c68079b9",
+    "title": "Fullstack developer (GRC Engineering) - W2 Only",
+    "company": "Nasscomm, Inc.",
+    "location": "Campbell, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5764528707?se=rEasI5ty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=B19B9526D7B476CA8ADA7643C8CE7BBEA62ADB47",
+    "first_seen": 1782615885
+  },
+  {
+    "hash": "06d290c806417872f7e3665dcda31336541b2615",
+    "title": "Senior Fullstack Engineer",
+    "company": "Malt",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5777921930?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616106
+  },
+  {
+    "hash": "77d1ffb467b7f0d723d5d7fa8b4ff99d4285d656",
+    "title": "Senior Fullstack Software Engineer",
+    "company": "Sanderson Government and Defence",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775743778?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616153
+  },
+  {
+    "hash": "75cf931a6583e0d81d7fb9739f415ee7325dfbd9",
+    "title": "Lead Fullstack Software Engineer",
+    "company": "Sanderson Government and Defence",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775745007?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616196
+  },
+  {
+    "hash": "be4439763caccfac510e1ec2049e4372d08a8d54",
+    "title": "Lead Fullstack Software Engineer - Java, Springboot, Microservices",
+    "company": "TPXImpact Holdings Plc",
+    "location": "East London, London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5773869877?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616241
+  },
+  {
+    "hash": "d285174535150e499cb5201c9e0615b92137e711",
+    "title": "Senior Software Engineer",
+    "company": "Maxwell Bond",
+    "location": "Higher Ferry, Chester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776252377?se=jGpmJJty8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=51E272E0F3DF979F74E4632527B597936FED752A",
+    "first_seen": 1782616285
+  },
+  {
+    "hash": "c509d642805ff910b91b4553aa76736bc28a617e",
+    "title": "Senior Full Stack Engineer",
+    "company": "Macrobond Financial AB",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5777922361?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616321
+  },
+  {
+    "hash": "a9954822ceec78fbc972365f81b2100cc37fe539",
+    "title": "Senior Fullstack Engineer",
+    "company": "NimbleRx",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773582945?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616367
+  },
+  {
+    "hash": "c7f189536d0cf38714acf3b1955e9ceb026411b8",
+    "title": "Javascript Fullstack Engineer - Senior",
+    "company": "Lumenalta",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773586142?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616410
+  },
+  {
+    "hash": "68a98fd210fee8e0e221121a91637c157cfdc23c",
+    "title": "Founding Engineer (AI)",
+    "company": "HRB",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773581881?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616448
+  },
+  {
+    "hash": "8f40599038d3ae849a5caf10fc383cd0c15e5d91",
+    "title": "Senior Software Engineer, Payments & Fraud",
+    "company": "Lime",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5773584896?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616493
+  },
+  {
+    "hash": "ba810a8160339c2ba0fb1d38e918109c4ff11abf",
+    "title": "Senior Software Engineer",
+    "company": "H2 Analytics",
+    "location": "Ottawa, Ottawa region",
+    "url": "https://www.adzuna.ca/details/5773581281?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616536
+  },
+  {
+    "hash": "e24608347ced90511c899fe0b500057005797aa8",
+    "title": "Senior Software Engineer - Observability Real User Monitoring (RUM) | Canada | Remote",
+    "company": "Grafana Labs",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5773593476?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616580
+  },
+  {
+    "hash": "bf930875879aa95eef9827777853a445b308b693",
+    "title": "Fullstack Engineer",
+    "company": "Karbon",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5775541620?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616623
+  },
+  {
+    "hash": "9c66f992873ab45dbe6068e34db1fc6b48165b2c",
+    "title": "Fullstack Engineer",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5779546062?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616658
+  },
+  {
+    "hash": "bcde9b2e474b9fb0586bdae8015d593ceb26e6ba",
+    "title": "Senior Fullstack Engineer",
+    "company": "Karbon",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5775536267?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616703
+  },
+  {
+    "hash": "228064a47996cc2dff807abd11e9eb0297ecd8d6",
+    "title": "Java Fullstack Engineer",
+    "company": "ascendion",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5773094607?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616751
+  },
+  {
+    "hash": "2582c4d3097fcafb38b4d95a8d904ad2b2b84ef7",
+    "title": "Senior Fullstack Engineer",
+    "company": "Aptiv",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776734636?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616796
+  },
+  {
+    "hash": "78a6df426cd4fd456f6c66d0002d054d153d768f",
+    "title": "Senior Fullstack Engineer (react/.net)",
+    "company": "3Pillar",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776719182?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616839
+  },
+  {
+    "hash": "3a645f052e3689343488407722c3a0d3a729713a",
+    "title": ".Net Fullstack (Angular) Engineer",
+    "company": "Infosys Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5773093557?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616884
+  },
+  {
+    "hash": "cefc7abadadaa0f9d96a8e2424e45b955458ccbb",
+    "title": "Java Fullstack (React) Engineer",
+    "company": "Infosys Limited",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5773093516?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616930
+  },
+  {
+    "hash": "6f5f1741e495ed06dac1bf51c38ecf68509d6804",
+    "title": "Senior Software Engineer Fullstack",
+    "company": "Okta",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774015172?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782616974
+  },
+  {
+    "hash": "e5ac00ad6f2a520b196083462fcdf40d26c008df",
+    "title": "Software Engineer, Fullstack – AI Platform",
+    "company": "Addepar",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779403365?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617018
+  },
+  {
+    "hash": "33ae7de0e79f08f6c28557145380b4a9ff9d7a73",
+    "title": "Staff Engineer- Fullstack,(LIVE Team)",
+    "company": "Warner Bros. Discovery",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774235296?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617063
+  },
+  {
+    "hash": "bfedd6f0a64c0e4428ff44fc74805a41ccbf3bb4",
+    "title": "Software Engineer- Python Fullstack",
+    "company": "Hewlett Packard Enterprise",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779379144?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617106
+  },
+  {
+    "hash": "18b2dfd36cdd901faf416f637c002684abbcc65a",
+    "title": "Software Engineer 2 - Fullstack",
+    "company": "Microsoft",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5776242207?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617154
+  },
+  {
+    "hash": "30c87402959dee5a8d462768aeb03601ea05769b",
+    "title": "Software Engineer - Java Fullstack",
+    "company": "Interactive Brokers",
+    "location": "Kolkata, West Bengal",
+    "url": "https://www.adzuna.in/details/5777066623?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617200
+  },
+  {
+    "hash": "0639b3b68d1185b4dddc213f96ab0af60fa11f2f",
+    "title": "Software Engineer - Java Fullstack",
+    "company": "DTCC",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5778435933?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617244
+  },
+  {
+    "hash": "2022489d15aaab57baabd65ee1e7ab2bf4b1a08b",
+    "title": "Principal Engineer, Python fullstack (ReactGenai)",
+    "company": "Nagarro",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778381968?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617289
+  },
+  {
+    "hash": "8801bb97133679aad382e9b14593f4f58ea68040",
+    "title": "Staff Engineer, Dotnet Fullstack (Angular)",
+    "company": "Nagarro",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5776234557?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617333
+  },
+  {
+    "hash": "8b6cc505a89b3d160caaf355c371f8fd0ef50aa3",
+    "title": "Senior Software Engineer -Fullstack, LIVE Team",
+    "company": "Warner Bros. Discovery",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774235260?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617378
+  },
+  {
+    "hash": "7d9d374aa9d26d02a67bf170ddb2446f02e78d61",
+    "title": "Full Stack Engineer",
+    "company": "EXL",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5778224546?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617422
+  },
+  {
+    "hash": "23bb22b68cb22924901a17862d210168eec0e913",
+    "title": "Sr Software Engineer - .Net Fullstack",
+    "company": "CleanHarbors",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5770920588?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617466
+  },
+  {
+    "hash": "ac4651e642b7e3ff250ae5f308623a8b24d0850c",
+    "title": "Senior Software Engineer - RoR (Fullstack)",
+    "company": "Onit",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5762903664?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617511
+  },
+  {
+    "hash": "ab90110d5ccd0c9cfbd8998c815eba4378553b2b",
+    "title": "SW Staff Engineer - Java Fullstack",
+    "company": "Candescent",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5765997441?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617554
+  },
+  {
+    "hash": "358d25855f6f18392e46bc9063b5209ca2377169",
+    "title": "Senior Engineer- Angular Fullstack, Springboot",
+    "company": "Thales India Private Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768784843?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617598
+  },
+  {
+    "hash": "75001808be141e1509ff6cfade7d79aa58ab59d3",
+    "title": "Software Development Engineer II - Fullstack",
+    "company": "HighLevel",
+    "location": "Delhi, India",
+    "url": "https://www.adzuna.in/details/5778263372?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617644
+  },
+  {
+    "hash": "2e807c59b80f789ada109365e1fe603e42bab087",
+    "title": "Lead Software Engineer- Java Fullstack",
+    "company": "JPMorganChase",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779394747?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617692
+  },
+  {
+    "hash": "4a7ea826c83a5cbf62a3f77c77d211584dc568e4",
+    "title": "SE II - Python-React (FullStack)",
+    "company": "Uplight",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5775397299?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617735
+  },
+  {
+    "hash": "1dad550e0e5684f33a06d05a6e25552967b34291",
+    "title": "Team Lead Data Engineering and Data Science",
+    "company": "Aumni Techworks",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767397723?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617777
+  },
+  {
+    "hash": "30ea89d16d628c9d6f081ed97bcffaf8d8a911f8",
+    "title": "Engineer 3 - Java Fullstack",
+    "company": "Bread Financial",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5778258390?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617821
+  },
+  {
+    "hash": "43b7b7e25c5ad8354c7b75ec305c90b58a856012",
+    "title": "Senior Staff Engineer, Dotnet Fullstack (AngularElastic search)",
+    "company": "Nagarro",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5776994249?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617865
+  },
+  {
+    "hash": "14ca284b2709ed71fb0491541e9c3a8f981af7c3",
+    "title": "Senior Fullstack Engineer (Java / React)",
+    "company": "Zartis",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/147648-senior-fullstack-engineer-java-react",
+    "first_seen": 1782617911
+  },
+  {
+    "hash": "91d110e20a961123b1310d4c4d81c886a4a012a8",
+    "title": "Senior Full‑Stack Software Engineer - Data‑Driven Applications",
+    "company": "Nexasphere",
+    "location": "Montréal, Québec",
+    "url": "https://www.adzuna.ca/details/5770268188?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782617974
+  },
+  {
+    "hash": "792f8ba65957df3c1d3a1790ecdc6088133c2f3c",
+    "title": "Python Developer",
+    "company": "Euclid Innovations Private Limited",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5779642487?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618019
+  },
+  {
+    "hash": "9e92c49a78aea5a518bc396bac56894404e6f439",
+    "title": "WIF Python Developer",
+    "company": "Euclid Innovations Private Limited",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5779642474?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618063
+  },
+  {
+    "hash": "79199a4002c7f2ad773ac7740bdac7fe293ddb90",
+    "title": "Angular & Python Developer",
+    "company": "Quinnox Consultancy Services Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779642236?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618107
+  },
+  {
+    "hash": "08df906317658dee3851764f07ad69c24fe9cc63",
+    "title": ".Net and Python Developer",
+    "company": "Quinnox Consultancy Services Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779642231?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618151
+  },
+  {
+    "hash": "8e6307d0a3ef8f9dc6bfc513add7863572d15b6b",
+    "title": "Generative AI Engineer",
+    "company": "AS Technology Corporation",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5778920289?se=Op6e2qJy8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=D41E5FBC91D2C3F3ECC26963DB3770F453A365B1",
+    "first_seen": 1782618195
+  },
+  {
+    "hash": "b54d0c88b612049100439908c5021c2c56668390",
+    "title": "Senior JavaScript Full Stack Developer",
+    "company": "Rose International",
+    "location": "Clarkson Valley, Saint Louis County",
+    "url": "https://www.adzuna.com/land/ad/5778545713?se=2up9gaNy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=E96DC507925A57E412D9AF779D6B2FD29183EDE4",
+    "first_seen": 1782618256
+  },
+  {
+    "hash": "a417146b49c08829906a5db98d64c0440a462783",
+    "title": "Sr Full Stack Software Developer with Security Clearance",
+    "company": "CACI",
+    "location": "Federal Heights, Adams County",
+    "url": "https://www.adzuna.com/land/ad/5778615369?se=2up9gaNy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=0DB41C852659EA002CBBB312ED7E4A5A1A959746",
+    "first_seen": 1782618297
+  },
+  {
+    "hash": "839a5e2e36ef350fcfa38cf428cd669f49f10766",
+    "title": "Senior Software Developer, Front-end with Security Clearance",
+    "company": "CACI",
+    "location": "Federal Heights, Adams County",
+    "url": "https://www.adzuna.com/land/ad/5778612095?se=2up9gaNy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=887D54937DB61B7B04918453878B708D0D487103",
+    "first_seen": 1782618339
+  },
+  {
+    "hash": "f7a086d6153d80e38fab29f818304798b2329cf0",
+    "title": "Sr Developer, Salesforce",
+    "company": "Pilot Company",
+    "location": "Sandy Plains, Fulton County",
+    "url": "https://www.adzuna.com/land/ad/5779731148?se=2up9gaNy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=340E975F7F5868A60C116AA841D38620246E86DD",
+    "first_seen": 1782618380
+  },
+  {
+    "hash": "96c360debe21ea9951298c748b2ec07a80a75906",
+    "title": "RQ11061 - Sr. Solutions Designer - CRM",
+    "company": "Source Code",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5777541878?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618425
+  },
+  {
+    "hash": "aa86d5506987ef77942168b40333afda4eb8b1e0",
+    "title": "Full Stack Developer (Java  Angular/Node)",
+    "company": "Tangentia",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5779367006?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618474
+  },
+  {
+    "hash": "b8e5134ff0a73f39a4008efa46c3b7b0d7083966",
+    "title": "Front End Developer - Senior",
+    "company": "Cleo Consulting",
+    "location": "Regent Park, City of Toronto",
+    "url": "https://www.adzuna.ca/details/5779252764?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618517
+  },
+  {
+    "hash": "5415a5f64fa87ecd2d7aeb832b89160c4b9c479b",
+    "title": "Sr. Consultant, Application Development",
+    "company": "Canadian Imperial Bank of Commerce",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5778264138?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618564
+  },
+  {
+    "hash": "c71fcaa03611107d8be03656cf286c6f19cb4eee",
+    "title": "Data and AI Engineering Associate (Co-op 8 Months Preferred)",
+    "company": "FluidAI Medical",
+    "location": "Kitchener, Waterloo region",
+    "url": "https://www.adzuna.ca/details/5779442829?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618609
+  },
+  {
+    "hash": "f2ae7fbf9afe0f068a7eb7f4d64a6fe7f98a9e6a",
+    "title": "Senior Software Engineer-DevOps",
+    "company": "PlayStation",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5773583046?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618652
+  },
+  {
+    "hash": "ad87d7c154fbb18d3275b2f1559be5a708e505bb",
+    "title": "Front-End Engineer, AWS Partner Registration & Onboarding",
+    "company": "Amazon",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5779493026?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618696
+  },
+  {
+    "hash": "bfc07a0e43b3f29548bb091788b3b2e3199e3e50",
+    "title": "ResponsiveAds Senior UI/UX Design Developer - Creative Tools & AI Integration",
+    "company": "ResponsiveAds, Inc.",
+    "location": "Greater Vancouver, British Columbia",
+    "url": "https://www.adzuna.ca/details/5769967261?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618743
+  },
+  {
+    "hash": "3693a83be89a450054388fe8e7f8a8800f6b2729",
+    "title": "Software Engineer",
+    "company": "APM",
+    "location": "Dennington, Warrnambool",
+    "url": "https://www.adzuna.com.au/details/5778202176?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618787
+  },
+  {
+    "hash": "043ecedefd573c929584801e3860086b3c8a5edc",
+    "title": "Frontend Developer",
+    "company": "Euclid Innovations Private Limited",
+    "location": "Warangal, Telangana",
+    "url": "https://www.adzuna.in/details/5779642493?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618830
+  },
+  {
+    "hash": "56887f12c46fa45cdec0032a0e7fbe17804ef04d",
+    "title": "React Native Developer",
+    "company": "TRU",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5779412735?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618894
+  },
+  {
+    "hash": "0cb7e90b83e960afde7a85989e389558cd9dac7e",
+    "title": "React Developer",
+    "company": "ThoughtFocus",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779644570?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618939
+  },
+  {
+    "hash": "98b1a6bd538d947769706e25f77273007a035887",
+    "title": "React JS Developer",
+    "company": "Quinnox Consultancy Services Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779642144?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782618983
+  },
+  {
+    "hash": "311d43ca821fb55e76378527182a6e86ff188d6b",
+    "title": "Node.js Developer",
+    "company": "Cliff Services Inc",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5777939119?se=0P7hV6Vy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=757ECF32724F8B9ABF62DD588E40B8B21349706E",
+    "first_seen": 1782619045
+  },
+  {
+    "hash": "07222d5c293c0871ef43e5072f055188e38bc437",
+    "title": "Lead Node.Js Developer",
+    "company": "PeopleNTech",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5778057160?se=0P7hV6Vy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=668843A2C01E78E51E43B387E010328791BE1032",
+    "first_seen": 1782619088
+  },
+  {
+    "hash": "acd328d594efe136b51438539cbf266cef336a8e",
+    "title": "Lead Node JS Developer",
+    "company": "NMK Global Inc.",
+    "location": "Northlake, DeKalb County",
+    "url": "https://www.adzuna.com/land/ad/5778341751?se=0P7hV6Vy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=8CACFF2B78E2649D95126110C84D248B276BF140",
+    "first_seen": 1782619131
+  },
+  {
+    "hash": "3aa00228badadae5955fdba0453adf5b2002d1ff",
+    "title": "Sr Full Stack Node.js developer",
+    "company": "TekWissen LLC",
+    "location": "Chesterfield, Saint Louis County",
+    "url": "https://www.adzuna.com/details/5778391635?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619175
+  },
+  {
+    "hash": "79039d72686494f19b936464a4427c1fa1424f9f",
+    "title": "NodeJS Application Developer",
+    "company": "Hansen Talent Group",
+    "location": "Pineridge, Lexington County",
+    "url": "https://www.adzuna.com/land/ad/5776964635?se=0P7hV6Vy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=A1D8ECF8CCAB2C0D0A8A78AD948056E9B380DDEA",
+    "first_seen": 1782619227
+  },
+  {
+    "hash": "5d730c5a08b3080ceab068967939fe9d8c1592e3",
+    "title": "Software developer with Node.js and Vue.js",
+    "company": "iPeople Infosystems LLC",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5778380183?se=0P7hV6Vy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=C54678290660118BA4DBCC902FBCA38583BF826A",
+    "first_seen": 1782619270
+  },
+  {
+    "hash": "ffc48e13ca50eddbe19c3bf1e276ed6802463c2a",
+    "title": "Senior Node.js Developer (Full Stack)",
+    "company": "Ocho",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5777758762?se=qE_CWKVy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=AB7B5AD611B790834526C481CB9082AB02E4BB40",
+    "first_seen": 1782619315
+  },
+  {
+    "hash": "e4d538c3dd1db289189b1026ae30aab48b429bdd",
+    "title": "Node JS / Typescript Full Stack Developer",
+    "company": "J&T Business Consulting",
+    "location": "Ballynamore, Londonderry",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775688579?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619360
+  },
+  {
+    "hash": "44600966cabb56a3682c0125d385acaf68ccbd1e",
+    "title": "Node JS / Typescript Full Stack Developer - IOT Systems",
+    "company": "J&T Business Consulting",
+    "location": "Ballynamore, Londonderry",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775688522?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619405
+  },
+  {
+    "hash": "6f79e356b1bb70e5582f3feefe4a5a34cce921ac",
+    "title": "Senior Software Engineer",
+    "company": "MCS Group",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776259786?se=qE_CWKVy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=08AA5A8A06A9FCBD975F06DFA6398DD19B249CAF",
+    "first_seen": 1782619449
+  },
+  {
+    "hash": "e9ac250ac9748ac6d57e431890c7b0c719b51350",
+    "title": "AWS Application Developer",
+    "company": "Infinity Quest UK",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5769543104?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619493
+  },
+  {
+    "hash": "3e4f848d0a2cc23110529ac56582789d759d7790",
+    "title": "Senior Software Developer with Angular – Central London (IT)",
+    "company": "Nexus Jobs Limited",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5775152540?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619538
+  },
+  {
+    "hash": "64746cb95cd53143fbfd2e3734d0ebe1899680e4",
+    "title": "Senior Typescript Engineer",
+    "company": "Ocho People",
+    "location": "Belfast, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5778383686?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619582
+  },
+  {
+    "hash": "ecf2767f6a95d75e54efb268f4d141b8327271bd",
+    "title": "Software Engineer",
+    "company": "Motability Operations",
+    "location": "Bristol, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776053405?se=qE_CWKVy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=D533D8D7629AD210891657AFB63B992D14036133",
+    "first_seen": 1782619635
+  },
+  {
+    "hash": "c785cf7218410e705119175429b2b604b5a53cfc",
+    "title": "NodeJs Developer",
+    "company": "Tata Consultancy Services",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773583306?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619678
+  },
+  {
+    "hash": "01b947d021af8e998a969b7a61d9b1b0447b16a5",
+    "title": "Lead NodeJS Developer",
+    "company": "CI Financial",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773584272?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619726
+  },
+  {
+    "hash": "8d0d339a16f7cdda985fe6aae3a4d61f8e9a5e0f",
+    "title": "AWS Technical Lead – Node.js, TypeScript and AI",
+    "company": "Astra-North Infoteck Inc. ~ Conquering today’s challenges, achieving tomorrow’s vision!",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5779164091?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619771
+  },
+  {
+    "hash": "9faea142c80bf1eac3a77c3e9764b350584ce6ea",
+    "title": "Technical Lead",
+    "company": "NTT America, Inc.",
+    "location": "Halifax region, Nova Scotia",
+    "url": "https://www.adzuna.ca/details/5775817971?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619815
+  },
+  {
+    "hash": "a84e088c884999835a6a491b6fe7b1fc8e5b640b",
+    "title": "Senior Software Engineer",
+    "company": "Applied Systems, Inc.",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5767490790?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619862
+  },
+  {
+    "hash": "e575a0a331905d3b2827952677bc8ba9359190c9",
+    "title": "Senior Full Stack developer- Conversational AI",
+    "company": "Royal Bank of Canada",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5776843614?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619906
+  },
+  {
+    "hash": "0ce2831f1aa30d3cdbe273d99da20a1c68d420dd",
+    "title": "Senior Engineer",
+    "company": "Royal Bank of Canada",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5779399020?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619954
+  },
+  {
+    "hash": "61e7b4ca1f13473360fecbe1e1bb84b9f50ec44f",
+    "title": "RQ11143 - Software Developer - Back End - Senior",
+    "company": "Maarut",
+    "location": "East York, Toronto",
+    "url": "https://www.adzuna.ca/details/5773864314?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782619997
+  },
+  {
+    "hash": "b1170900fdd029df82562ca6fd5a52b24ca496d6",
+    "title": "Deputy Director of Technology (Remote, Contract)",
+    "company": "INFUSE",
+    "location": "Québec, Canada",
+    "url": "https://www.adzuna.ca/details/5778966745?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620038
+  },
+  {
+    "hash": "2e83fa10aa27c943230c8226e96306482a820549",
+    "title": "Software Engineer",
+    "company": "Cisco Systems Australia Pty Limited",
+    "location": "North Sydney Area, North Shore",
+    "url": "https://www.adzuna.com.au/details/5779626281?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620083
+  },
+  {
+    "hash": "48a399a2c31fa4af41549f9e3417ff1aa623d567",
+    "title": "Node Js Developer",
+    "company": "Artech Infosystems Private Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779642164?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620130
+  },
+  {
+    "hash": "5571a8083b816d45ff9a773f60a128d44537388b",
+    "title": "Node Js Developer",
+    "company": "Encora Technologies Pte Ltd",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5777053477?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620187
+  },
+  {
+    "hash": "ce043158278771c200bbfdf03e6617b331eec91c",
+    "title": "Fullstack (React JS  Node JS) Developer",
+    "company": "Infosys Limited",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5773093532?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620234
+  },
+  {
+    "hash": "943ebd7afe2d99eec7bf0de24d8058bdeb451ad7",
+    "title": "Middle Node.js Backend Developer",
+    "company": "Jobgether",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778264230?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620279
+  },
+  {
+    "hash": "84e92305800ccbc8ab73470a77e6d15f217e00fc",
+    "title": "Senior Software Engineer - Node JS & Cloud",
+    "company": "Arrow",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5775394730?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620322
+  },
+  {
+    "hash": "d6f5126c56a075ceb56a829e4e29665f705b307b",
+    "title": "Node.js / .NET Full Stack Developer",
+    "company": "Pratiti Technologies Pvt. Ltd.",
+    "location": "Baner, Pune",
+    "url": "https://www.adzuna.in/details/5776919735?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620368
+  },
+  {
+    "hash": "325dc0618cc571dc5bd753105bb09551f82f871e",
+    "title": "AES - DE - FS - Full-Stack Developer (React  Node.js)",
+    "company": "Zensar Technologies",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5778174158?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620412
+  },
+  {
+    "hash": "eab35ada03bdbeddd95342ee1fa7f6148e5a4320",
+    "title": "Technical Project Manager",
+    "company": "Enormous Enterprise LLC",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/details/5775513841?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620455
+  },
+  {
+    "hash": "6eafd0835006d16f80098bbef67e036591988a22",
+    "title": "Senior Software Engineer",
+    "company": "Mahindra Group",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776791812?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620501
+  },
+  {
+    "hash": "aa11fbf946ff509f6c2b701d1fc59fac6204403a",
+    "title": "Senior Software Developer",
+    "company": "HDFC ERGO General Insurance",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5762946456?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620548
+  },
+  {
+    "hash": "25454d8d9e7e1c94b92debd983441f497be5261e",
+    "title": "ELIITE Java Developer | Développeur Java ELIITE",
+    "company": "WorkJam, Inc.",
+    "location": "Victoria, Capital",
+    "url": "https://www.adzuna.ca/details/5779515640?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620611
+  },
+  {
+    "hash": "78cd0f674c3e96badd3aaacceeb86c67a154a79d",
+    "title": "Senior Full Stack Java Developer - Citi Velocity",
+    "company": "Citigroup Inc.",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5773586053?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620655
+  },
+  {
+    "hash": "3890253bc47084b5fd431607a05d7286e072e3d6",
+    "title": "Technical Account Manager, Splunk - Core",
+    "company": "Cisco Systems Australia Pty Limited",
+    "location": "Melbourne, Melbourne Region",
+    "url": "https://www.adzuna.com.au/details/5779628605?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620696
+  },
+  {
+    "hash": "cbd3e8b5d2ca3d6c4651f0979c6c49997229fcf8",
+    "title": "TSPV Software Engineer",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5779545774?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620740
+  },
+  {
+    "hash": "2408f54999c323776d390565d2c9c1804f7f9253",
+    "title": "Java Developer",
+    "company": "Euclid Innovations Private Limited",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5779642457?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620784
+  },
+  {
+    "hash": "ff743e0c025bc3be57422b15a8f9d002a9aeee74",
+    "title": "Java Developer",
+    "company": "N Consulting Global",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779645976?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620828
+  },
+  {
+    "hash": "2a47437a0058acd27c783592eac8eb027f83b462",
+    "title": "Java Developer",
+    "company": "Quinnox Consultancy Services Limited",
+    "location": "Navi Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779642434?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620874
+  },
+  {
+    "hash": "349e0ae9b18bb0dc6c6651517aec71e962dacd3d",
+    "title": "Java Developer",
+    "company": "Quadrant Resources Private Limited",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5767420139?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620916
+  },
+  {
+    "hash": "f9043b19182dc05aef085925062eedd52e3d9ab4",
+    "title": "DevOps Engineer",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5779545950?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782620983
+  },
+  {
+    "hash": "ea75bc84718e851510d28469733ebb3096e82cd8",
+    "title": "DevOps Engineer",
+    "company": "Onactive Consulting",
+    "location": "Ernakulam, Kerala",
+    "url": "https://www.adzuna.in/details/5778443460?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621031
+  },
+  {
+    "hash": "8b68a8e8e3c7c61df79f96a4f6d6c4403112df3e",
+    "title": "Data Engineer",
+    "company": "PYC Therapeutics",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5779550756?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621099
+  },
+  {
+    "hash": "6f7fbd6db50cc219fbd147bb9901e364e85ceba5",
+    "title": "Data Engineer",
+    "company": "Shift",
+    "location": "North Sydney Area, North Shore",
+    "url": "https://www.adzuna.com.au/details/5779627663?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621149
+  },
+  {
+    "hash": "4f13151a1a43d9cebce127a153cd853176c8dfe5",
+    "title": "Data Scientist",
+    "company": "Toyota Motor North America",
+    "location": "Plano, Collin County",
+    "url": "https://www.adzuna.com/land/ad/5778541476?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=6F831EC48FAF63D2F21AA11A4FF473BAF54B47D0",
+    "first_seen": 1782621214
+  },
+  {
+    "hash": "8a33aa1b46b731e5cd093a30ee1154694330bc40",
+    "title": "Data Scientist - Mid",
+    "company": "Vantor",
+    "location": "Reston, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5779036637?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=3ECF77A989FB630D182860B72B4D0594AF7D15C2",
+    "first_seen": 1782621257
+  },
+  {
+    "hash": "4fb2e67e8cfd75f95ae00118d5a6fa5917c338d9",
+    "title": "Data Scientist",
+    "company": "Jerry Insurance Agency, LLC",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5775501131?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=0B1F9549C687E774876CBD4FCB5D4A1A3B81A717",
+    "first_seen": 1782621299
+  },
+  {
+    "hash": "5c4ae0a47df38d1b62da7039c95a4a13a5fa2e9a",
+    "title": "Data Scientist",
+    "company": "BayOne Solutions",
+    "location": "Sunnyvale, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5779215341?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=73768AC1A2AD31E9778E6B41D6B350C683176D13",
+    "first_seen": 1782621358
+  },
+  {
+    "hash": "cedab6bc4d1c565e0490fb5f8ca34663daaf5fc1",
+    "title": "Data Scientist",
+    "company": "USG, Inc.",
+    "location": "Five Corners, Hudson County",
+    "url": "https://www.adzuna.com/land/ad/5776995957?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=B8A1DBA32DB458ED36330949EF6C4E87424998DD",
+    "first_seen": 1782621425
+  },
+  {
+    "hash": "fcea59b8b514689a9214f9b798e33f5202d11af3",
+    "title": "Data Scientist",
+    "company": "Rivago infotech inc",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5778057059?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=50222358472C28FAA1BDB740DA0A1C98877FDA38",
+    "first_seen": 1782621470
+  },
+  {
+    "hash": "b1792b0842979baf86cd77aa96a93c526a1130d3",
+    "title": "Data Scientist",
+    "company": "Puresoft, Inc.",
+    "location": "Orlando, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5778018020?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=F2D32AB830926E393204282872B251EAA948901F",
+    "first_seen": 1782621519
+  },
+  {
+    "hash": "1f18eea60df40c473377398bc4824399ac0a5081",
+    "title": "Data Scientist",
+    "company": "System One",
+    "location": "Pimmit, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5776992743?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=D4A1C571AF2D0F3C61C46263C43EE627D921A97E",
+    "first_seen": 1782621571
+  },
+  {
+    "hash": "38cf12c6d18c9e6d83f2b5d7605606b2c2e9627f",
+    "title": "Senior Data Scientist",
+    "company": "Redhorse Corporation",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5778763225?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=4EC66023DD6C55B3507CE26F38589E9507CD05E4",
+    "first_seen": 1782621613
+  },
+  {
+    "hash": "41abc1511b1381a6d49744dbd077183ecf2504d3",
+    "title": "Junior Data Scientist",
+    "company": "Booz Allen Hamilton",
+    "location": "North Springfield, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5774147990?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=76E1BF8D1E19FC487608E303F103453A7F04AA4E",
+    "first_seen": 1782621654
+  },
+  {
+    "hash": "32ac58fac02fc10169e37cff4edc45559e92bbb0",
+    "title": "Senior Data Scientist",
+    "company": "Justworks",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5775501475?se=qGb7Yqpy8RGe4ZwL0wNS6w&utm_medium=api&utm_source=54182324&v=E721F8B555DFBCEBE58B833D3C2662850A1FF45A",
+    "first_seen": 1782621701
+  },
+  {
+    "hash": "fb28beddd82d4aeb09631ff54f1b5637452e644d",
+    "title": "Data Scientist",
+    "company": "Searchability NS&D",
+    "location": "Cheltenham, Gloucestershire",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776259155?se=GJWTY6py8RGEMZNKqx6uLw&utm_medium=api&utm_source=54182324&v=5CFF643770F7466E30F78AD525CEDF7DA47E8833",
+    "first_seen": 1782621744
+  },
+  {
+    "hash": "f5352e2df4ed19f7440cb7c5296f8c322bfd62a8",
+    "title": "Data Scientist",
+    "company": "Achievers",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773594373?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621788
+  },
+  {
+    "hash": "fda82c3139c42840d21f7264d081122f8e1843b7",
+    "title": "Data Scientist",
+    "company": "iA Financial Group",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5776735501?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621830
+  },
+  {
+    "hash": "3bac085d1989ccfb4db99637c6c7bbd04fa00237",
+    "title": "Data Scientist",
+    "company": "Royal Bank of Canada",
+    "location": "Halifax region, Nova Scotia",
+    "url": "https://www.adzuna.ca/details/5779438756?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621873
+  },
+  {
+    "hash": "797b00492f15b5b920377a46b5bb5a767bca99c9",
+    "title": "Data Scientist III",
+    "company": "TD Bank",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5777300407?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782621916
+  },
+  {
+    "hash": "c4f74b376433e8570267c8fe63952364b7b2bd9e",
+    "title": "Data Scientist/Engineer",
+    "company": "hireVouch",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5773591206?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622202
+  },
+  {
+    "hash": "e67c3a4a755ca4f08374bea31b01f3492ff8c6e2",
+    "title": "Senior Data Scientist",
+    "company": "Gore Mutual Insurance",
+    "location": "Cambridge, Waterloo region",
+    "url": "https://www.adzuna.ca/details/5772460979?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622246
+  },
+  {
+    "hash": "8e3e8ce9de4676231bc2a15cc768d19da930de2d",
+    "title": "Geo-Data Scientist",
+    "company": "Imdex",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5778201492?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622290
+  },
+  {
+    "hash": "81499fd174cba89e32838b0bfd99bf73dbd08669",
+    "title": "Senior Data Scientist",
+    "company": "Professional Recruitment Australia",
+    "location": "Victoria, Australia",
+    "url": "https://www.adzuna.com.au/details/5776884513?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622332
+  },
+  {
+    "hash": "254c7b1234decc91e8ae1052a8881eb3ca2fcb90",
+    "title": "Data Scientist - Personalisation",
+    "company": "Canva",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776385608?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622375
+  },
+  {
+    "hash": "6cfe8a2948341aa8a217a95e3ccd627e355d059a",
+    "title": "Lead Data Scientist",
+    "company": "GHD Group",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5778197782?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622417
+  },
+  {
+    "hash": "463008da570c6295dd3e1b6a38260ada138619c3",
+    "title": "Lead Data Scientist, Data Analytics",
+    "company": "Lenovo",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5775824039?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622458
+  },
+  {
+    "hash": "bbbcd7145609e23e2f382799a76970c97427fef7",
+    "title": "Graduate Engineer - Data Science",
+    "company": "WGA - Wallbridge Gilbert Aztec",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5762723156?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622500
+  },
+  {
+    "hash": "cef6c34575e52ce1f8662e0804c4d96423f33b7a",
+    "title": "Senior Data Scientist - Design Experience Growth",
+    "company": "Canva",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776385695?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622542
+  },
+  {
+    "hash": "dd818207be92d9d51676e9708bac869345ff0c15",
+    "title": "Postdoctoral Research Fellow in Data Science for Smart Horticulture",
+    "company": "Western Sydney University",
+    "location": "Grose Wold, Hawkesbury Area",
+    "url": "https://www.adzuna.com.au/details/5769925027?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622585
+  },
+  {
+    "hash": "d63f493229ee2123d2a0d414183b5a14cabb5645",
+    "title": "Senior Manager, Financial Crime Compliance Data, Insights & AI Enablement",
+    "company": "Commonwealth Bank of Australia",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776382962?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622632
+  },
+  {
+    "hash": "e790e2183878926b91964cde5141560a19e898f1",
+    "title": "Value Analytics Specialist",
+    "company": "Hastings Deering  Ltd",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5772899847?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622679
+  },
+  {
+    "hash": "34d74d348cb276430128dcc1a57a8f54ac310f95",
+    "title": "Legal Subject Matter Expert",
+    "company": "RELX INC",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5768871997?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622723
+  },
+  {
+    "hash": "5be4a577315b25bc838b9e1eea8d93bc6b82c06f",
+    "title": "Associate Lecturer/Lecturer",
+    "company": "Curtin University",
+    "location": "Perth CBD, Perth",
+    "url": "https://www.adzuna.com.au/details/5774129037?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782622768
+  },
+  {
+    "hash": "6f4ab95b9cf67b395a0ea16b4596bfa6a5544aac",
+    "title": "Data Scientist",
+    "company": "Ananta Altitude",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777755525?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=ED7AB142000A565C5897CE52E8F327D08C913E13",
+    "first_seen": 1782622811
+  },
+  {
+    "hash": "0d58318e757dcade9a4973f46b7ca06fba674ad6",
+    "title": "Data Scientist",
+    "company": "Valiance Solutions",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5777486742?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=A10F7050275C86DA3B2AFCF79C7046DFF5322730",
+    "first_seen": 1782622846
+  },
+  {
+    "hash": "f48f094180a09e8c7df6fb86426248e0627b61fa",
+    "title": "Data Scientist",
+    "company": "Affinity Global",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/land/ad/5777487001?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=86EEC403A661967B64739BB83D5A793B907FECB6",
+    "first_seen": 1782622885
+  },
+  {
+    "hash": "579a5293c8ea853a46c5d7fedae6e1b1e52b9237",
+    "title": "Data Scientist",
+    "company": "BNP Paribas",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5776258218?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=58D68F2F1855678EB42D60402D751F44D27DF020",
+    "first_seen": 1782622927
+  },
+  {
+    "hash": "93b7777b402211d41977c24e06a815c2b25d6638",
+    "title": "Data Scientist",
+    "company": "Scapia",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5776258961?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=972BE7B7E548096A8DB30C060D1F06808DC08B34",
+    "first_seen": 1782622970
+  },
+  {
+    "hash": "bc70d6978b655e0d2a19b0f95cb8c35d61e19586",
+    "title": "Data Scientist",
+    "company": "Ujjivan Small Finance Bank",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5776257982?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=23CF79D4BC5177CF1659CB466452595A55B2A2C5",
+    "first_seen": 1782623014
+  },
+  {
+    "hash": "1e3650e1b1b4180cac0b29fc14e1ebfc85116652",
+    "title": "Senior Data Scientist",
+    "company": "MyRemoteTeam Inc",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5778925816?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=8697AA170A65A17046D56EBBA0CFEA5A044E701C",
+    "first_seen": 1782623067
+  },
+  {
+    "hash": "93ceca90c05eb585a9c7a39b98b0f92227e64339",
+    "title": "Senior Data Scientist",
+    "company": "InfoVision Inc.",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5774749955?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=F958236AB980B5330B5032DF4D524FA1D6A151FA",
+    "first_seen": 1782623112
+  },
+  {
+    "hash": "66cd07fa664f4647cbd973b898882b3cd8c702e9",
+    "title": "Data Science Instructor",
+    "company": "upGrad",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/land/ad/5777486702?se=bJR_Zapy8RG03p_b2NRIZw&utm_medium=api&utm_source=54182324&v=4073FDDEF9A3E7CF88B044F254E3E9ABDDED912C",
+    "first_seen": 1782623153
+  },
+  {
+    "hash": "b2d6f3e303ef71a596b376486d264990ab19b7a3",
+    "title": "Senior Data Analyst",
+    "company": "William Reed",
+    "location": "London, UK",
+    "url": "https://www.reed.co.uk/jobs/senior-data-analyst/57059876",
+    "first_seen": 1782623196
+  },
+  {
+    "hash": "5532e96d5263f3f3a41eb90079098be86cbc3908",
+    "title": "Data Scientist, Analytics (Technical Leadership)",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/141971-data-scientist-analytics-technical-leadership",
+    "first_seen": 1782623239
+  },
+  {
+    "hash": "34877010ec4ad136dabf9aae5dab5de1aa39284c",
+    "title": "Staff Data Scientist, Ads Delivery",
+    "company": "Pinterest",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147851-staff-data-scientist-ads-delivery",
+    "first_seen": 1782623285
+  },
+  {
+    "hash": "7bbeba1166a0f7359b970c2d64bd9d571765b2b1",
+    "title": "Senior Data Scientist",
+    "company": "Clover Health",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142519-senior-data-scientist-3",
+    "first_seen": 1782623328
+  },
+  {
+    "hash": "f229f6978a218a4de3dcb7c2fca5863819e2e42c",
+    "title": "Senior Data Scientist, RC Capital",
+    "company": "RevenueCat",
+    "location": "LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/143120-senior-data-scientist-rc-capital",
+    "first_seen": 1782623376
+  },
+  {
+    "hash": "0fc213d0ebe304a31eb7d5a832aab4bf49d6d5e3",
+    "title": "Senior Machine Learning Engineer",
+    "company": "Faculty AI",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5776437345?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623439
+  },
+  {
+    "hash": "edf4b85f957a6fc141d5426037ed650b8ce1191c",
+    "title": "Lead Machine Learning Engineer",
+    "company": "Faculty AI",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5774977066?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623482
+  },
+  {
+    "hash": "3a0847951197afc61a602fa72b47781aa938660a",
+    "title": "Manager, Machine Learning Engineering (Repayment & Recovery)",
+    "company": "Affirm",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5776439775?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623524
+  },
+  {
+    "hash": "450fc5c648a83815306d6d61a9bd126c806ed652",
+    "title": "Machine Learning Platform Engineer",
+    "company": "Monzo",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5773720138?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623568
+  },
+  {
+    "hash": "9cde819fddbac77aa7cdda142da8278483618798",
+    "title": "Staff Machine Learning Ops Engineer",
+    "company": "Preply",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5777924249?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623612
+  },
+  {
+    "hash": "9fd8a331d1da1951754936ad8b7b200b1fad7413",
+    "title": "Intermediate Machine Learning Engineer",
+    "company": "Aviva Canada",
+    "location": "Markham, York region",
+    "url": "https://www.adzuna.ca/details/5773592326?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623654
+  },
+  {
+    "hash": "660a427209c3d5509e2bb1085f10feeb19db7e47",
+    "title": "Cert III in Engineering Mechanical",
+    "company": "AI Group Apprentice & Trainee Centre",
+    "location": "Coburg North, Moreland Area",
+    "url": "https://www.adzuna.com.au/details/5774038490?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623698
+  },
+  {
+    "hash": "fc15c634b9ead04ccb42f15c44a284958597cedc",
+    "title": "Strategic Finance Analyst",
+    "company": "Neara",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5768190286?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623740
+  },
+  {
+    "hash": "9df65c8e8c230beda3cc3d18443b3fedb2d4a30e",
+    "title": "Principal Product Manager",
+    "company": "Neara",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5779621522?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623785
+  },
+  {
+    "hash": "66cea4b7f23aab69bf21a4ec1c200c7a9ececaa3",
+    "title": "Technical Solutions Consultant, Google Photos",
+    "company": "Google",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5774191181?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623827
+  },
+  {
+    "hash": "52a8e04ee25fc8e939940f04b3479cbef5ceabbf",
+    "title": "Forward Deployed Engineering Manager, Gen AI",
+    "company": "Google",
+    "location": "Sydney CBD, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776884547?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623868
+  },
+  {
+    "hash": "9879b2d8d62e8fbf1e3849283d576f1d81b15692",
+    "title": "Stakeholder Engagement and Communications Manager",
+    "company": "JobRadars - AU",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5778199057?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782623903
+  },
+  {
+    "hash": "62004ef2979e42059b9912d3763d60386b2200b3",
+    "title": "Machine Learning Engineer",
+    "company": "Agratas – A Tata Enterprise",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5772711975?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=1B5151DB663556856B9AE3210234BAE3EC60C7B8",
+    "first_seen": 1782623947
+  },
+  {
+    "hash": "3ca3569308db58cedc7781e568e1ccbe772e0974",
+    "title": "Machine Learning Engineer",
+    "company": "Votary Softech Solutions Pvt. Ltd.",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/land/ad/5779300443?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=186A908A96E2B33417F1F8BD665048A2CCA40039",
+    "first_seen": 1782623991
+  },
+  {
+    "hash": "32c241e1b8a39c82526653224be2ad22213c660e",
+    "title": "Walk-In || Machine Learning Engineer – AI Search",
+    "company": "Eastern Book Company",
+    "location": "Lucknow, Uttar Pradesh",
+    "url": "https://www.adzuna.in/land/ad/5779300312?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=036930901E87BFB97C31B5FB3C1EA6B7F70A227D",
+    "first_seen": 1782624028
+  },
+  {
+    "hash": "b74177b9968c9f2a6ba80bc0138ccdc3ae116243",
+    "title": "Senior Machine Learning Engineer (Azure ML & MLOps)",
+    "company": "GreatHR Solutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5777755817?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=545858D61A8319B60620AC4B6030FBEBA45DA997",
+    "first_seen": 1782624071
+  },
+  {
+    "hash": "154050d7ebc86c71586bb0b22147d2b0beed2c25",
+    "title": "Machine Learning / AI Engineer",
+    "company": "Adecco",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5772714708?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=B63D37E3519BCFE856C8B1AEB519B93E582081BA",
+    "first_seen": 1782624115
+  },
+  {
+    "hash": "50517a6e6400865e99b11de9d664250f66f63c69",
+    "title": "GCP Data Engineer",
+    "company": "Judge India Solutions",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/land/ad/5777489075?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=DB190C853B9F1340BCF51CE0E83B61973903C3ED",
+    "first_seen": 1782624158
+  },
+  {
+    "hash": "026eaa4d439c35b8c9632c9f6d9bb2b23c4673bd",
+    "title": "AI ML & Data Architect",
+    "company": "Ishan Technologies",
+    "location": "India",
+    "url": "https://www.adzuna.in/land/ad/5778927862?se=Wi4UlK9y8RGiVqWJe_bADg&utm_medium=api&utm_source=54182324&v=A7F438D98A82E2392AAA14BD2BAC252FE55AD91A",
+    "first_seen": 1782624202
   }
 ]
