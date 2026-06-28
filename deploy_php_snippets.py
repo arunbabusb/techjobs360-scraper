@@ -56,6 +56,7 @@ HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 SNIPPETS = [
     "techjobs360-location-filter.php",
     "techjobs360-location-sidebar.php",
+    "techjobs360-performance-boost.php",
 ]
 
 
