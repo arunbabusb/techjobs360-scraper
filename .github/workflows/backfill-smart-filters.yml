@@ -1,0 +1,59 @@
+name: Backfill Smart-Filter Meta
+
+# Populates _tj_work_mode / _tj_seniority on already-published job listings so
+# the TechJobs360 Smart Filters plugin's Work-mode and Experience facets have
+# data for the existing backlog. Re-runnable and idempotent (only writes keys
+# that are missing or wrong).
+#
+# PREREQUISITE: techjobs360-smart-filters.php must be ACTIVE on the site first —
+# it registers these protected meta keys for REST, otherwise the writes are
+# silently dropped and every post reports "failed".
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Apply changes (false = dry-run, logs only)"
+        type: boolean
+        default: false
+      limit:
+        description: "Process at most N posts (0 = all)"
+        type: string
+        default: "0"
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # This job runs repo-controlled Python and needs no git auth, so don't
+          # leave the workflow token sitting in .git/config for it to reach.
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r requirements.txt
+
+      - name: Backfill work-mode / experience meta
+        env:
+          WP_URL:          ${{ secrets.WP_URL }}
+          WP_USERNAME:     ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass workflow inputs through the environment (never interpolated into
+          # the script body) so a crafted value can't break out into shell.
+          EXECUTE: ${{ inputs.execute }}
+          LIMIT:   ${{ inputs.limit }}
+        run: |
+          # Validate LIMIT is purely numeric before it reaches the command line.
+          case "$LIMIT" in
+            ''|*[!0-9]*) echo "Invalid limit: '$LIMIT' (must be digits only)"; exit 1 ;;
+          esac
+          if [ "$EXECUTE" = "true" ]; then
+            python3 backfill_smart_filter_meta.py --execute --limit "$LIMIT"
+          else
+            python3 backfill_smart_filter_meta.py --limit "$LIMIT"
+          fi
