@@ -140,7 +140,23 @@ Selecting options should refresh results instantly and update counts + chips +
 the URL.
 
 ### Step 3 — Backfill the meta-backed facets
-1. Ensure the plugin is active (Step 1).
+**Prerequisite — configure the repository secrets the backfill authenticates
+with.** The **Backfill Smart-Filter Meta** workflow runs
+`backfill_smart_filter_meta.py`, which (via `job_scraper.py`) reads these exact
+env names for WordPress REST auth — set them under *Settings → Secrets and
+variables → Actions* before running:
+
+| Secret | Value |
+|--------|-------|
+| `WP_URL` | Site URL, e.g. `https://www.techjobs360.com` |
+| `WP_USERNAME` | A WordPress user that can edit job listings |
+| `WP_APP_PASSWORD` | That user's Application Password |
+
+(These are the same secrets the existing scraper/backfill workflows already use,
+so on this repo they're likely set — confirm before proceeding.)
+
+1. Ensure the plugin is active (Step 1) — it registers the `_tj_*` meta for REST,
+   without which the writes are silently dropped.
 2. Run the **Backfill Smart-Filter Meta** workflow with `execute=false` (dry
    run) and review the log.
 3. Re-run with `execute=true`. **Work mode** and **Experience** facets now fill

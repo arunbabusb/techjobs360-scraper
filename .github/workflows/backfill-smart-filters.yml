@@ -27,6 +27,10 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This job runs repo-controlled Python and needs no git auth, so don't
+          # leave the workflow token sitting in .git/config for it to reach.
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -39,10 +43,17 @@ jobs:
           WP_URL:          ${{ secrets.WP_URL }}
           WP_USERNAME:     ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Pass workflow inputs through the environment (never interpolated into
+          # the script body) so a crafted value can't break out into shell.
+          EXECUTE: ${{ inputs.execute }}
+          LIMIT:   ${{ inputs.limit }}
         run: |
-          ARGS="--limit ${{ inputs.limit }}"
-          if [ "${{ inputs.execute }}" = "true" ]; then
-            python3 backfill_smart_filter_meta.py --execute $ARGS
+          # Validate LIMIT is purely numeric before it reaches the command line.
+          case "$LIMIT" in
+            ''|*[!0-9]*) echo "Invalid limit: '$LIMIT' (must be digits only)"; exit 1 ;;
+          esac
+          if [ "$EXECUTE" = "true" ]; then
+            python3 backfill_smart_filter_meta.py --execute --limit "$LIMIT"
           else
-            python3 backfill_smart_filter_meta.py $ARGS
+            python3 backfill_smart_filter_meta.py --limit "$LIMIT"
           fi

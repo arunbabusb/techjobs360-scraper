@@ -2011,8 +2011,13 @@ def _annualise_salary(value, period) -> Optional[float]:
         "month": 12, "monthly": 12,
         "year": 1, "yearly": 1, "annum": 1, "annual": 1,
     }
+    # Skip unknown/blank periods rather than assuming yearly: storing an hourly
+    # raw amount as if it were annual writes incomparable units into the salary
+    # meta, and the original raw figure isn't persisted to repair it later.
     p = str(period or "").strip().lower()
-    return round(v * mult.get(p, 1), 2)
+    if p not in mult:
+        return None
+    return round(v * mult[p], 2)
 
 # -------------------------
 # Main orchestration

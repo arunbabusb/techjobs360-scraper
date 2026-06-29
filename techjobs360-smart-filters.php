@@ -881,11 +881,14 @@ function tj360_sf_inline_js() {
   // Pull live counts + total from our endpoint and paint them in.
   function refreshCounts(){
     var data = { action:'tj360_sf_counts' };
-    \$form.find('[data-tj-sf-input]:checked, [data-tj-sf-company]').each(function(){
+    \$form.find('[data-tj-sf-input]:checked').each(function(){
       var n=this.name; if(!n) return;
-      if(this.type==='checkbox'||this.type==='radio'){ if(!this.checked) return; }
       (data[n]=data[n]||[]); if($.isArray(data[n])) data[n].push(this.value); else data[n]=this.value;
     });
+    // Company is a scalar server-side (tj360_sf_company_term casts to string),
+    // so send it as one value — not folded into the array-building loop above.
+    var company=\$panel.find('[data-tj-sf-company]').val();
+    if(company && company.trim()!=='') data.tjf_company=company;
     $.post(CFG.ajax, data).done(function(res){
       if(!res || !res.success) return;
       var counts = res.data.counts || {};
@@ -1004,7 +1007,11 @@ function tj360_sf_inline_js() {
     var params=new URLSearchParams(location.search);
     if(![...params.keys()].length) return;
     \$panel.find('[data-tj-sf-input]').each(function(){
-      var key=this.name.replace('[]',''); var vals=params.getAll(key);
+      // syncUrl() writes multi-select inputs under their bracketed name
+      // (tjf_mode[]), so read both that and the stripped key to restore a
+      // shared URL's checkboxes, not just single-select radios.
+      var key=this.name.replace('[]','');
+      var vals=params.getAll(this.name).concat(params.getAll(key));
       if(vals.indexOf(this.value)>-1) this.checked=true;
     });
     if(params.get('tjf_company')) \$panel.find('[data-tj-sf-company]').val(params.get('tjf_company'));
