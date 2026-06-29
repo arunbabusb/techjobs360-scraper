@@ -193,29 +193,24 @@ function tjf_render_sections() {
     return $out;
 }
 
-// ---- output-buffer splice into tj-sidebar (same technique as the working
-//      techjobs360-location-sidebar.php) ----
-function tjf_buffer_start() {
-    if (is_admin() || is_feed() || wp_doing_ajax()) return;
-    if (defined('REST_REQUEST') && REST_REQUEST) return;
-    if (!isset($_SERVER['REQUEST_METHOD']) || strtoupper($_SERVER['REQUEST_METHOD']) !== 'GET') return;
-    ob_start('tjf_inject');
-}
-add_action('template_redirect', 'tjf_buffer_start', 1);
-
-function tjf_inject($html) {
-    if (!is_string($html) || $html === '' || strpos($html, TJF_SIDEBAR_ANCHOR) === false) return $html;
-    $sections = tjf_render_sections();
-    if ($sections === '') return $html;
-    return str_replace(TJF_SIDEBAR_ANCHOR, $sections . TJF_SIDEBAR_ANCHOR, $html);
-}
-
 // ============================================================
-// Minimal CSS — inherits the theme's .tj-sidebar a / .count styling; only adds
-// the section-heading spacing and an active-state highlight.
+// INJECT the sections into the sidebar via JavaScript.
+// ------------------------------------------------------------
+// Why JS, not an output-buffer splice: techjobs360-location-sidebar.php already
+// output-buffers and rewrites the same sidebar anchor, and LiteSpeed/Perfmatters
+// add their own buffers + HTML minification. That made a second str_replace
+// splice unreliable (it silently no-op'd — the sections never appeared). A tiny
+// DOM insert into .tj-sidebar is deterministic regardless of buffer order,
+// minification, or which other plugin touched the markup. The options are still
+// real links that filter via the URL (pre_get_posts), so a crawler/no-JS visitor
+// still gets fully working filtered pages by URL — only the sidebar UI is JS-built.
 // ============================================================
-function tjf_css() {
-    wp_register_style('tjf', false, array(), '3.0.0');
+function tjf_assets() {
+    if (is_admin()) return;
+
+    // Inherit the theme's .tj-sidebar a / .count styling; only add heading
+    // spacing + an active-state highlight.
+    wp_register_style('tjf', false, array(), '4.0.0');
     wp_enqueue_style('tjf');
     wp_add_inline_style('tjf', <<<CSS
 .tj-sidebar h3.tjf-h3{margin-top:18px}
@@ -223,5 +218,24 @@ function tjf_css() {
 .tj-sidebar a.tjf-link.active{font-weight:700}
 .tj-sidebar a.tjf-link.active::before{content:"\\2713\\00a0";color:#3b82f6}
 CSS);
+
+    $sections = tjf_render_sections();
+    if ($sections === '') return;   // nothing to add (no data) → don't load JS
+
+    wp_register_script('tjf', false, array(), '4.0.0', true);
+    wp_enqueue_script('tjf');
+    $json = wp_json_encode(array('html' => $sections));
+    wp_add_inline_script('tjf', <<<JS
+(function(){
+  var D = $json;
+  if(!D || !D.html) return;
+  function go(){
+    var sb = document.querySelector('.tj-sidebar');
+    if(sb && !sb.querySelector('.tjf-h3')) sb.insertAdjacentHTML('beforeend', D.html);
+  }
+  if(document.readyState !== 'loading') go();
+  else document.addEventListener('DOMContentLoaded', go);
+})();
+JS);
 }
-add_action('wp_enqueue_scripts', 'tjf_css', 20);
+add_action('wp_enqueue_scripts', 'tjf_assets', 20);
