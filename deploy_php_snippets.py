@@ -56,6 +56,11 @@ HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 SNIPPETS = [
     "techjobs360-location-filter.php",
     "techjobs360-location-sidebar.php",
+    # Naukri/LinkedIn-grade faceted search for the [jobs] page. Supersedes the
+    # two location helpers above as the primary filter UI (it adds its own
+    # Location facet), but coexists with them harmlessly — they use different
+    # field names and hooks. Registers the _tj_* meta the scraper writes.
+    "techjobs360-smart-filters.php",
 ]
 
 
