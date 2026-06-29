@@ -76,18 +76,13 @@ function tjf_value($param) {
     return ($param === 'tjf_fresh') ? preg_replace('/[^0-9]/', '', $v) : sanitize_key($v);
 }
 
-// ============================================================
-// FILTER the job_listing archive (works on the post-type archive AND any
-// job taxonomy archive, so these facets combine with the theme's Category/
-// Location/Type links).
-// ============================================================
-function tjf_pre_get_posts($q) {
-    if (is_admin() || !$q->is_main_query()) return;
-    $is_jobs = $q->is_post_type_archive(TJF_POST_TYPE)
-        || $q->is_tax(array('job_listing_category','job_listing_region','job_listing_type'))
-        || ($q->is_search() && $q->get('post_type') === TJF_POST_TYPE);
-    if (!$is_jobs) return;
+/** True when any tjf_* facet is active in the request. */
+function tjf_active() {
+    return tjf_value('tjf_mode') !== '' || tjf_value('tjf_exp') !== '' || (int) tjf_value('tjf_fresh') > 0;
+}
 
+/** Apply the meta/date narrowing to a query object. */
+function tjf_apply($q) {
     $meta = (array) $q->get('meta_query');
     foreach (array('tjf_mode'=>'_tj_work_mode', 'tjf_exp'=>'_tj_seniority') as $param => $key) {
         $val = tjf_value($param);
@@ -99,7 +94,52 @@ function tjf_pre_get_posts($q) {
     $fresh = (int) tjf_value('tjf_fresh');
     if ($fresh > 0) $q->set('date_query', array(array('after' => $fresh . ' days ago', 'inclusive' => true)));
 }
+
+// ============================================================
+// FILTER the job listings. The /jobs/ page renders its list through a custom
+// SECONDARY WP_Query (not the main query — confirmed live: tjf_* changed the
+// counts on real taxonomy archives but not on /jobs/), so we narrow:
+//   1. the main query on the job_listing post-type archive / job taxonomy
+//      archives / a job search, AND
+//   2. ANY job_listing query (incl. the theme's secondary /jobs/ loop) while a
+//      tjf_* facet is active — gated on tjf_active() so normal browsing and
+//      unrelated job_listing queries are never touched unless the user actually
+//      clicked a facet.
+// ============================================================
+function tjf_pre_get_posts($q) {
+    if (is_admin() || is_feed() || !tjf_active()) return;
+
+    $pt = $q->get('post_type');
+    $is_job_query = ($pt === TJF_POST_TYPE) || (is_array($pt) && in_array(TJF_POST_TYPE, $pt, true));
+
+    $is_archive_main = $q->is_main_query() && (
+        $q->is_post_type_archive(TJF_POST_TYPE)
+        || $q->is_tax(array('job_listing_category','job_listing_region','job_listing_type'))
+        || ($q->is_search() && $pt === TJF_POST_TYPE)
+    );
+
+    // The theme's /jobs/ listing is a secondary query with post_type=job_listing.
+    $is_secondary_job_loop = $is_job_query && !$q->is_main_query() && !$q->is_singular();
+
+    if (!$is_archive_main && !$is_secondary_job_loop) return;
+    tjf_apply($q);
+}
 add_action('pre_get_posts', 'tjf_pre_get_posts');
+
+// Belt-and-braces: if any list IS the WP Job Manager [jobs] shortcode, narrow it too.
+function tjf_shortcode($args) {
+    if (!tjf_active()) return $args;
+    $meta = !empty($args['meta_query']) ? (array) $args['meta_query'] : array();
+    foreach (array('tjf_mode'=>'_tj_work_mode','tjf_exp'=>'_tj_seniority') as $param=>$key) {
+        $val = tjf_value($param);
+        if ($val !== '') $meta[] = array('key'=>$key,'value'=>$val,'compare'=>'=');
+    }
+    if ($meta) { if (count(array_filter($meta,'is_array'))>1 && empty($meta['relation'])) $meta['relation']='AND'; $args['meta_query']=$meta; }
+    $fresh = (int) tjf_value('tjf_fresh');
+    if ($fresh > 0) $args['date_query'] = array(array('after'=>$fresh.' days ago','inclusive'=>true));
+    return $args;
+}
+add_filter('job_manager_get_listings', 'tjf_shortcode', 20);
 
 // ============================================================
 // RENDER the missing facets into the theme's left sidebar.
