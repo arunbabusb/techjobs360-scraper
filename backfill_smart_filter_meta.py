@@ -168,6 +168,8 @@ def main():
 
     posts = []
     page = 1
+    page_failures = 0          # consecutive non-200s on the SAME page
+    MAX_PAGE_FAILURES = 5
     while True:
         r = req("GET", JOBS_GET, params={
             "context": "edit", "per_page": 50, "page": page, "status": "publish,draft",
@@ -179,9 +181,21 @@ def main():
         if r.status_code == 400 and "invalid_page_number" in r.text:
             break
         if r.status_code != 200:
+            # Auth/permission failures will never recover by retrying, so fail
+            # fast; transient 5xx/429 get a bounded number of re-attempts on the
+            # same page before we abort rather than spinning until GitHub's
+            # job timeout kills the workflow.
             print(f"page {page}: HTTP {r.status_code} {r.text[:120]}", flush=True)
+            if r.status_code in (401, 403):
+                print("  non-retryable auth error — aborting.", flush=True)
+                break
+            page_failures += 1
+            if page_failures >= MAX_PAGE_FAILURES:
+                print(f"  page {page} failed {page_failures}x — aborting.", flush=True)
+                break
             time.sleep(5)
             continue
+        page_failures = 0
         batch = r.json()
         if not batch:
             break
