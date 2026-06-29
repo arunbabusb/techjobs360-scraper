@@ -1257,6 +1257,47 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         if reg_id:
             region_ids.append(reg_id)
 
+    # ── Smart-filter meta (powers techjobs360-smart-filters.php) ─────────────
+    # Fast, queryable copies of the dimensions candidates filter by. The plugin
+    # reads these directly via meta_query instead of re-parsing the rendered
+    # card HTML, so faceted search stays cheap. Every value is optional: a job
+    # missing one simply won't appear under that facet option (the facet hides
+    # itself entirely until at least one job carries it).
+    filter_meta: Dict[str, object] = {}
+
+    # Work mode: remote / hybrid / onsite. classify_job only distinguishes
+    # remote vs onsite, so re-check the text for "hybrid" here.
+    wt_txt = f"{title} {description_raw}".lower()
+    if work_type == "hybrid" or "hybrid" in wt_txt:
+        filter_meta["_tj_work_mode"] = "hybrid"
+    elif work_type == "remote" or "remote" in wt_txt or "work from home" in wt_txt:
+        filter_meta["_tj_work_mode"] = "remote"
+    else:
+        filter_meta["_tj_work_mode"] = "onsite"
+
+    # Experience bucket: fresher / junior / mid / senior. Fresher wins over
+    # junior — an entry-level role is what a fresher searches for even when the
+    # listing also reads as "junior" — reusing the same fresher detection that
+    # files the job under the "fresher" category above.
+    is_fresher = any(slug == "fresher"
+                     for _n, slug in seniority_category_terms(title, description_raw, seniority))
+    if is_fresher:
+        filter_meta["_tj_seniority"] = "fresher"
+    elif seniority in ("junior", "mid", "senior"):
+        filter_meta["_tj_seniority"] = seniority
+
+    # Salary (only when JSearch disclosed it), annualised so the "Salary
+    # disclosed" facet and any future range filter compare like for like.
+    _raw = job.get("raw") if isinstance(job.get("raw"), dict) else {}
+    _sal_min = _annualise_salary(_raw.get("job_min_salary"), _raw.get("job_salary_period"))
+    _sal_max = _annualise_salary(_raw.get("job_max_salary"), _raw.get("job_salary_period"))
+    if _sal_min:
+        filter_meta["_tj_salary_min"] = _sal_min
+    if _sal_max:
+        filter_meta["_tj_salary_max"] = _sal_max
+    if _raw.get("job_salary_currency"):
+        filter_meta["_tj_salary_currency"] = str(_raw.get("job_salary_currency"))[:8]
+
     # WP Job Manager payload
     job_manager_payload = {
         "title": title,
@@ -1281,6 +1322,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "fsp_summary": social_summary,
         }
     }
+    job_manager_payload["meta"].update(filter_meta)
 
     # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
     posts_payload = {
@@ -1946,6 +1988,31 @@ def classify_job(title: str, description: str) -> Dict:
             if k in txt and k not in skills:
                 skills.append(k)
     return {"seniority": seniority, "role": role, "work_type": remote, "skills": skills[:6]}
+
+
+def _annualise_salary(value, period) -> Optional[float]:
+    """Normalise a JSearch salary figure to an annual amount.
+
+    The "Salary disclosed" smart filter (and any future salary-range facet) needs
+    a single comparable number; JSearch reports pay in whatever period the source
+    used (hour/day/week/month/year). Returns None for missing/zero/garbage values
+    so callers can simply skip writing the meta when there's nothing to store.
+    """
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return None
+    if v <= 0:
+        return None
+    mult = {
+        "hour": 40 * 52, "hourly": 40 * 52,
+        "day": 5 * 52, "daily": 5 * 52,
+        "week": 52, "weekly": 52,
+        "month": 12, "monthly": 12,
+        "year": 1, "yearly": 1, "annum": 1, "annual": 1,
+    }
+    p = str(period or "").strip().lower()
+    return round(v * mult.get(p, 1), 2)
 
 # -------------------------
 # Main orchestration
