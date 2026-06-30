@@ -42,19 +42,33 @@ SLEEP_BETWEEN_WRITES = 0.3   # be polite to the WP host
 PROGRESS_EVERY = 50
 
 
+# Transient HTTP statuses the WP host (Cloudflare/WAF/origin) returns under
+# load. These are retried with backoff instead of crashing the run — a single
+# 503 on one page of a multi-hour, multi-thousand-listing backfill must not
+# abort the whole job and lose all progress.
+_RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+_MAX_ATTEMPTS = 6
+
 def _request_with_retry(session, method: str, url: str, **kwargs):
-    """HTTP with exponential backoff on transient connection errors."""
+    """HTTP with exponential backoff on transient connection errors AND on
+    transient 5xx/429 responses, so one hiccup from the WP host doesn't abort
+    the backfill. Returns the final response (caller still handles non-200)."""
     kwargs.setdefault("timeout", 45)
-    delay = 1.0
-    for attempt in range(1, 5):
+    delay = 2.0
+    for attempt in range(1, _MAX_ATTEMPTS + 1):
         try:
-            return session.request(method, url, **kwargs)
+            resp = session.request(method, url, **kwargs)
         except js.requests.exceptions.RequestException as e:
-            logger.warning("HTTP %s failed (%d/4): %s", method, attempt, e)
-            if attempt == 4:
+            logger.warning("HTTP %s failed (%d/%d): %s", method, attempt, _MAX_ATTEMPTS, e)
+            if attempt == _MAX_ATTEMPTS:
                 raise
-            time.sleep(delay)
-            delay *= 2
+        else:
+            if resp.status_code not in _RETRY_STATUSES or attempt == _MAX_ATTEMPTS:
+                return resp
+            logger.warning("HTTP %s -> %s (%d/%d); retrying in %.0fs",
+                           method, resp.status_code, attempt, _MAX_ATTEMPTS, delay)
+        time.sleep(delay)
+        delay = min(delay * 2, 30.0)
     raise RuntimeError("unreachable")
 
 
