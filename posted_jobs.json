@@ -151678,5 +151678,2405 @@
     "location": "McLean, VA",
     "url": "https://www.whatjobs.com/jobs/front-end-focused-developer-react-typescript/mclean-virginia?id=2841838947",
     "first_seen": 1782774491
+  },
+  {
+    "hash": "902f9477a5071dc2e0c37bbc0d5fb761296370db",
+    "title": "Software Engineer - Remote / Telecommute",
+    "company": "Cynet Systems",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5781500596?se=QJWckCJ08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=D7751A8E83DA3883A4BE9D7FB7C980527A856558",
+    "first_seen": 1782782779
+  },
+  {
+    "hash": "9aa7b0b5a065930190c08fc77edff7bbefa00aff",
+    "title": "Software Engineer Backend Python Remote Hybrid",
+    "company": "Nuvola Resourcing Ltd",
+    "location": "The City, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781382234?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782782822
+  },
+  {
+    "hash": "3de471d23d58bdce122f28a551f417e4d29552fe",
+    "title": "Sr. Power Apps Developer. ( W2 Only )",
+    "company": "Iris Software Inc.",
+    "location": "Anywhere",
+    "url": "https://www.linkedin.com/jobs/view/sr-power-apps-developer-w2-only-at-iris-software-inc-4434131950",
+    "first_seen": 1782782898
+  },
+  {
+    "hash": "685569e2a884546e87d3aa114a2d768eec0ae2e5",
+    "title": "Software Developer (Open Source) (Remote)",
+    "company": "Xora",
+    "location": "Anywhere",
+    "url": "https://bebee.com/us/jobs/software-developer-open-source-remote-xora-state-college--ss-us-ptczk0",
+    "first_seen": 1782782940
+  },
+  {
+    "hash": "78fb71bbbf7b2d3e302a4c985aa38559ac86fc1f",
+    "title": "EDI / EDIFECS Developer_ Remote",
+    "company": "Arbor Tek Systems",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781243660?se=ThDg1yJ08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=82D230584D57571E0D419B9AF4A330994BE5380D",
+    "first_seen": 1782782984
+  },
+  {
+    "hash": "dcc5044f74b65476177a4c09d44bd2e8d82379e7",
+    "title": "Java Developer - Remote (Active SC Clearance Required)",
+    "company": "Amber Labs",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781286805?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783030
+  },
+  {
+    "hash": "767dd14cf22803b04f9487bd8d162e9c6dae7422",
+    "title": "Product Success Analyst Intern",
+    "company": "ServiceNow",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5781275112?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783074
+  },
+  {
+    "hash": "727d8268d8b08d89823cb7c1cf1f01baff01a31f",
+    "title": "Software Engineer (Backend - SDE 2)",
+    "company": "Databricks",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5781442722?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783116
+  },
+  {
+    "hash": "c14aba51de46eed2d90fd14ccec8a365000a66eb",
+    "title": "Team Lead, Data Analytics",
+    "company": "ASB Resources",
+    "location": "Khar Delivery, Mumbai",
+    "url": "https://www.adzuna.in/details/5777968713?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783160
+  },
+  {
+    "hash": "b08e1b343e2715120674c713ce9515c8c7db202c",
+    "title": "Revenue Controller",
+    "company": "Careers at Tide",
+    "location": "Delhi, India",
+    "url": "https://www.adzuna.in/details/5775395218?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783203
+  },
+  {
+    "hash": "8084c11c55094d35e08e9456e5d4bd835723681b",
+    "title": "Front End Developer",
+    "company": "Intone Networks",
+    "location": "McLean, VA",
+    "url": "https://www.indeed.com/viewjob?jk=555381bc9b6fe4ef",
+    "first_seen": 1782783272
+  },
+  {
+    "hash": "2530e77bd6fa9bd238af527d999638e9d971eaee",
+    "title": "Federal Front-End Developer: USWDS, Accessible UI, Remote",
+    "company": "International Executive Service Corps",
+    "location": "Washington, DC",
+    "url": "https://www.jobleads.com/us/job/federal-front-end-developer-uswds-accessible-ui-remote--washington--eaa6237c5304a9c6b55e3bfa167e50434",
+    "first_seen": 1782783318
+  },
+  {
+    "hash": "1191e5dee12a87977a9689613df15b897899e732",
+    "title": "Frontend Software Developer",
+    "company": "Ohm Systems, Inc",
+    "location": "East Case, Baltimore",
+    "url": "https://www.adzuna.com/land/ad/5781560172?se=zv12tCN08RGtLvuzsTBRaA&utm_medium=api&utm_source=54182324&v=9D28E759F50437CBDB7B910ACCE7144E772B34D5",
+    "first_seen": 1782783361
+  },
+  {
+    "hash": "70d0c48f784461d360865f9fc275ed69ce00155c",
+    "title": "Frontend Developer - Industrial IoT / Data Visualization",
+    "company": "Orangepeople",
+    "location": "Murphy, Collin County",
+    "url": "https://www.adzuna.com/details/5781534745?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783406
+  },
+  {
+    "hash": "e12b8b7b4de82817e42c3c93f58f26dc61dedb77",
+    "title": "Software Engineer II - Organic Growth",
+    "company": "Microsoft",
+    "location": "Queensland, Australia",
+    "url": "https://www.adzuna.com.au/details/5781480805?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783448
+  },
+  {
+    "hash": "18f0cabc56018ab360b8c40001402a4e612584cc",
+    "title": "Jr./ Sr. Java Backend Developer",
+    "company": "Enexus Global",
+    "location": "Mountain View, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5781430473?se=1kQcUSR08RGtLvuzsTBRaA&utm_medium=api&utm_source=54182324&v=C42F40FD089246C7E94C9C2BBAC621B42D4E3678",
+    "first_seen": 1782783530
+  },
+  {
+    "hash": "39444c92012174ccc5fb610d2e9fbe26098d50cf",
+    "title": "Senior Java Backend Developer - W2 Only",
+    "company": "Wise Equation Solutions Inc.",
+    "location": "Minerva Park, Franklin County",
+    "url": "https://www.adzuna.com/land/ad/5781499925?se=1kQcUSR08RGtLvuzsTBRaA&utm_medium=api&utm_source=54182324&v=B8B7DA090ACBA1D703B1DEBF389738E424DCA865",
+    "first_seen": 1782783572
+  },
+  {
+    "hash": "b3b97a3f2f9c061fc4101d7053ae6e20e2f05dd3",
+    "title": "Senior Python Developer TypeScript Rust Security",
+    "company": "Client Server",
+    "location": "Milton, Cambridge",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781297544?se=1gp-USR08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=78673E9B4BFD215E3538E0DD48509F359D7C573D",
+    "first_seen": 1782783614
+  },
+  {
+    "hash": "e9a70c958e43e40548ea903ec80a390e36bde3c0",
+    "title": "Senior Engineers x 4 - Full Stack (React/.Net)",
+    "company": "Reapit ANZ",
+    "location": "Paddington, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5781373481?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783658
+  },
+  {
+    "hash": "744511bcbbf5df0bf5364c49fe9ff0d7a87450c8",
+    "title": "BACK END DEVELOPER",
+    "company": "Study And Work",
+    "location": "Victoria, Australia",
+    "url": "https://www.adzuna.com.au/details/5781481690?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783700
+  },
+  {
+    "hash": "afb7bd4fb2e6c0f86052bb40cfc58e9f8edf3c08",
+    "title": "Java Backend Developer — Spring Boot (Telecom Domain)",
+    "company": "Team Geek Solutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5781559667?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783735
+  },
+  {
+    "hash": "80664830aae3df32d24ef2ea7c23df37caf67377",
+    "title": "Java Sr. Developer- Backend",
+    "company": "Matrix Global",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5768772484?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783778
+  },
+  {
+    "hash": "93e80f3c9350d0a0f68d86501183fec4e7e0e94d",
+    "title": "Software Developer (Backend) - .Net with Microservices & Cloud",
+    "company": "Arcitech",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5765327460?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782783820
+  },
+  {
+    "hash": "1c46452573ed3ba0323da5bade920e4ca07c8cb6",
+    "title": "Full Stack Developer (Angular/NodeJS)",
+    "company": "Syms Strategic Group, LLC (SSG)",
+    "location": "Silver Spring, MD",
+    "url": "https://www.linkedin.com/jobs/view/full-stack-developer-angular-nodejs-at-syms-strategic-group-llc-ssg-4434742887",
+    "first_seen": 1782783898
+  },
+  {
+    "hash": "a2443517955b0d65a51f3f61c14fd258940c21ab",
+    "title": "Full Stack Developer",
+    "company": "Halvik",
+    "location": "Vienna, VA",
+    "url": "https://www.linkedin.com/jobs/view/full-stack-developer-at-halvik-4434783453",
+    "first_seen": 1782783942
+  },
+  {
+    "hash": "521f699877886fdd5435ace6f1f454afd6091eeb",
+    "title": "Full Stack Developer",
+    "company": "Vantor",
+    "location": "Pimmit, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5781526639?se=aG2BKyV08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=BD052CFE6868D16D62CD69E70C8FF67057CCA348",
+    "first_seen": 1782784037
+  },
+  {
+    "hash": "308ceed2601c5d6ca23e917d0b752a9b7e247680",
+    "title": "Full Stack Developer",
+    "company": "Helishores Inc",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5781498972?se=aG2BKyV08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=E97A13F3B8846FD69187A827B637C4000B62E6DD",
+    "first_seen": 1782784080
+  },
+  {
+    "hash": "c86bd95c6dda1fc5117829c1aedb671c61208deb",
+    "title": "Full Stack Developer",
+    "company": "Genesis10",
+    "location": "Brooklyn, Cuyahoga County",
+    "url": "https://www.adzuna.com/land/ad/5781500478?se=aG2BKyV08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=F0A5044E1CB684D951C8096F23168FE1C1CF2715",
+    "first_seen": 1782784123
+  },
+  {
+    "hash": "8b1899cb36f64b5ea1958749b473e2f05029fcae",
+    "title": "Full Stack Developer",
+    "company": "Arthur Lawrence",
+    "location": "Dimondale, Eaton County",
+    "url": "https://www.adzuna.com/land/ad/5781432143?se=aG2BKyV08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=F2D9E0FF160D355950C2BE29BEECF6322CA37DF6",
+    "first_seen": 1782784167
+  },
+  {
+    "hash": "c6864d7a7a594d129dcd47d67e574add4eaf8572",
+    "title": "Full Stack Developer",
+    "company": "GTSS Inc",
+    "location": "Goodview, Winona County",
+    "url": "https://www.adzuna.com/land/ad/5781430459?se=aG2BKyV08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=417B96684D98536501B7DD998D0421018905EFFA",
+    "first_seen": 1782784211
+  },
+  {
+    "hash": "3febc5c4df72ee23be91a3f0e8f080711d3c5f8e",
+    "title": "Senior Full-Stack Developer",
+    "company": "Flinks",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5781489225?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784254
+  },
+  {
+    "hash": "61c9a881a933f440c1904d0bbd8af62d536341c5",
+    "title": "Senior Full Stack Developer",
+    "company": "Planit",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5781565213?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784296
+  },
+  {
+    "hash": "ad87ae9f3222bb71d9bf690cae8cc4361952493d",
+    "title": "Lead Engineer",
+    "company": "Corto Pty Ltd",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5781569410?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784342
+  },
+  {
+    "hash": "d29ebe4fa0ce4d10dec562254de9c3c609eb1f3a",
+    "title": "Java Full Stack Developer",
+    "company": "Barclays",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776807247?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784386
+  },
+  {
+    "hash": "7026e34dc76b89ccb176a91bd6565f0d7f535604",
+    "title": "Python Developer",
+    "company": "Infosat IT Services LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781495258?se=nttAgCZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=C59DD9008C0945D3F6A14F53638B8F48E17DA895",
+    "first_seen": 1782784470
+  },
+  {
+    "hash": "8a98fed6dc49310d7ab9e34412768592bac57836",
+    "title": "AI Python Developer",
+    "company": "Purplejack Technologies LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781560183?se=nttAgCZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=FCBC4EE65B280AFB6EC32FFFB38B830EE5E91771",
+    "first_seen": 1782784514
+  },
+  {
+    "hash": "e15ce8b10a879962558091c0389802fb0e99344f",
+    "title": "Senior Python Developer",
+    "company": "Rose International",
+    "location": "Tampa Palms, Hillsborough County",
+    "url": "https://www.adzuna.com/land/ad/5781560434?se=nttAgCZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=9A04C7955B8BC4EBF44BD188B2A4A4B618705CF4",
+    "first_seen": 1782784556
+  },
+  {
+    "hash": "addc3d7d3b1aab43a74fa976e0eb7ce7519f8998",
+    "title": "Allvue/Python Developer",
+    "company": "Transcend IT Solutions",
+    "location": "Texas City, Galveston County",
+    "url": "https://www.adzuna.com/land/ad/5781432223?se=nttAgCZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=5A2F6966C6519B9C01656806C90E698D3BBB9C07",
+    "first_seen": 1782784598
+  },
+  {
+    "hash": "9b498c3703141dd94b3167bd4dda5e9cb78bbb4f",
+    "title": "Java/Python Developer",
+    "company": "Reign Mark Consulting Services, LLC",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781433858?se=nttAgCZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=81BBAE8D5A54AFFD384B80FF807B833574E2F22C",
+    "first_seen": 1782784640
+  },
+  {
+    "hash": "29d0808a4153518a9d4550ff330b3d9af7eaef63",
+    "title": "Python Developers (IT)",
+    "company": "CGI",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781507298?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784684
+  },
+  {
+    "hash": "2bcdbebcce4e56ae606b470cc252c920f69444e5",
+    "title": "Manager, Platform Professional Services (Remote, AUS)",
+    "company": "CrowdStrike Australia Pty Limited",
+    "location": "Queensland, Australia",
+    "url": "https://www.adzuna.com.au/details/5781481488?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784728
+  },
+  {
+    "hash": "e12ba9cba56949fe98ef2fc022e90a2938c4da04",
+    "title": "Tech Lead - Python Developer",
+    "company": "Aristocrat Technologies",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5781439175?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784769
+  },
+  {
+    "hash": "55735cc1ee219789f5aa6a56241db3916e179fed",
+    "title": "Senior React Developer",
+    "company": "Calsoft Pvt Ltd",
+    "location": "East Irvine, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5781500582?se=fKxpXCd08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=FAF52D90937D32AB47B9CBB4BAA5C1385EABFD95",
+    "first_seen": 1782784840
+  },
+  {
+    "hash": "b715191d7e925fedcb26b98a80657322c6c8bc65",
+    "title": "Sr .Net React Developer - Jersey City, NJ (Hybrid)",
+    "company": "LTIMindtree",
+    "location": "Five Corners, Hudson County",
+    "url": "https://www.adzuna.com/land/ad/5781432224?se=fKxpXCd08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=0360AC329D58438A1AFE5211AD4025CD4E3E456D",
+    "first_seen": 1782784883
+  },
+  {
+    "hash": "160e6789b60e919d0a10e782c7a82459bcedff34",
+    "title": "React Native Developer",
+    "company": "Beyond Finance",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5777191772?se=fKxpXCd08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=FD283B7E0816CABEF60243C21EE1CFE8E910A953",
+    "first_seen": 1782784925
+  },
+  {
+    "hash": "2bc8097921c80361bf8df848fe853849455e3cfd",
+    "title": "App Developer (React Native)",
+    "company": "Pets At Home",
+    "location": "Cheadle, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781488736?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782784970
+  },
+  {
+    "hash": "35fee2f78945954e1524ea38bbbb83f3cea31dfe",
+    "title": "Principal Engineer (Payments)",
+    "company": "INTEC SELECT LIMITED",
+    "location": "Wolverhampton, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781463589?se=4iXfXCd08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=F8967E631D5A951E3E065B61C1C75655990B0266",
+    "first_seen": 1782785011
+  },
+  {
+    "hash": "b75da44af58663dc8292da479d77fb6c62b5dd7a",
+    "title": "Senior Engineers x 4 - Full Stack (React/Kotlin)",
+    "company": "Reapit ANZ",
+    "location": "Paddington, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5781374208?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785054
+  },
+  {
+    "hash": "17b54dc6233db4d387843fc862dd38b0a571dc9a",
+    "title": "Full Stack Software Developer – Node.js & React (Bulgaria based)",
+    "company": "Sutherland",
+    "location": "Bulgaria",
+    "url": "https://jobicy.com/jobs/143731-full-stack-software-developer-node-js-react-bulgaria-based",
+    "first_seen": 1782785097
+  },
+  {
+    "hash": "9f1c0089f5a904ef3e0a24f434b886d4acb59500",
+    "title": "DevOps Engineer",
+    "company": "Generis TEK Inc.",
+    "location": "Textile Finance, Los Angeles County",
+    "url": "https://www.adzuna.com/land/ad/5781495053?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=FF133088594975B3B8FD020FF8AF9BE631C0FC09",
+    "first_seen": 1782785170
+  },
+  {
+    "hash": "81a97585793ad0b6c0717ad2e6f7cf3507b9de80",
+    "title": "Senior DevOps Engineer",
+    "company": "Upstart",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5779576764?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=7961940DC19B883B7871C15DD5AB068D9E5CC70F",
+    "first_seen": 1782785213
+  },
+  {
+    "hash": "be1ffc75bf2636808fbef4e4a7f6ea888a698a31",
+    "title": "Senior DevOps Engineer",
+    "company": "London Stock Exchange Group",
+    "location": "Saint Louis, Saint Louis County",
+    "url": "https://www.adzuna.com/land/ad/5768197145?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=C3B265153DCBB7B5E0B7CD7ABB557147C69C2212",
+    "first_seen": 1782785256
+  },
+  {
+    "hash": "eec2c1d96b522234e31e58729c13197d0aa5fc20",
+    "title": "Principal DevOps Engineer",
+    "company": "Randstad Digital",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/land/ad/5775150931?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=4834296DDBB81F35C56C47783034B91FCA4D5A29",
+    "first_seen": 1782785299
+  },
+  {
+    "hash": "5e7ca1b28ba5bc1a25530e060fb1ce8e4d78ba4c",
+    "title": "Cloud DevOps Engineer",
+    "company": "London Stock Exchange Group",
+    "location": "Saint Louis, Saint Louis County",
+    "url": "https://www.adzuna.com/land/ad/5768197070?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=C68427BE62AAE2CC7F9238CB144840F302691204",
+    "first_seen": 1782785342
+  },
+  {
+    "hash": "b92181ed25e3a17898552b5cbc7b390a2fdc32b4",
+    "title": "DevOps Engineer/ Azure DevOps",
+    "company": "Motion Recruitment Partners, LLC",
+    "location": "Bolingbrook, Will County",
+    "url": "https://www.adzuna.com/land/ad/5781562047?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=59AE56E4B96E9859A93A49ABB29B229DB0869FE0",
+    "first_seen": 1782785455
+  },
+  {
+    "hash": "7ba210f97aebae9b26e1d63c311d5f0215829a17",
+    "title": "AWS DEVOPS ENGINEER",
+    "company": "AS TRADE LLC",
+    "location": "Grand Central, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5777934180?se=usAHICh08RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=67F27F5B4B6E32875956ADD535482F967560F80B",
+    "first_seen": 1782785498
+  },
+  {
+    "hash": "6241241949befcfa968359ba1553caeac1486a10",
+    "title": "Azure DevOps Engineer IaC AKS SaaS",
+    "company": "Client Server",
+    "location": "Sidlow, Reigate",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781467316?se=CgqMICh08RGtLvuzsTBRaA&utm_medium=api&utm_source=54182324&v=ED64D219058E4DF7984D12CE7AF76F2ACBF70931",
+    "first_seen": 1782785540
+  },
+  {
+    "hash": "cc7814be22ebebef9914572ccd777d2d760afa28",
+    "title": "DevOps Engineer",
+    "company": "VIQU Limited",
+    "location": "Bishopsgate, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781439408?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785583
+  },
+  {
+    "hash": "e38b7a34942ee5c1412647ba0a65a6aa5a9df316",
+    "title": "EOI - Contracting Opportunities for TSPV Professionals",
+    "company": "Kinexus",
+    "location": "Canberra Region, Australian Capital Territory",
+    "url": "https://www.adzuna.com.au/details/5781574952?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785630
+  },
+  {
+    "hash": "d943f4e522255a7a13b69ebe0225bd5d14d3f0b6",
+    "title": "Graduate - Software Engineer - Melbourne",
+    "company": "Alinta Energy",
+    "location": "Victoria, Australia",
+    "url": "https://www.adzuna.com.au/details/5781480739?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785675
+  },
+  {
+    "hash": "29953d380330d01dd637620b8757494ffc2de495",
+    "title": "Senior Infrastructure Engineer",
+    "company": "Nine Radio Operations Pty",
+    "location": "Pyrmont, Sydney",
+    "url": "https://www.adzuna.com.au/details/5766188988?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785718
+  },
+  {
+    "hash": "065bff9199d10a0630cce558e1c13eaf36318d8b",
+    "title": "Data Engineer / Data Architect III",
+    "company": "Oceaneering",
+    "location": "Suitland-Silver Hill, MD",
+    "url": "https://www.linkedin.com/jobs/view/data-engineer-data-architect-iii-at-oceaneering-4434725557",
+    "first_seen": 1782785792
+  },
+  {
+    "hash": "051c6eaf2d4964a773783c60a17b600d71e16286",
+    "title": "Senior Data Engineer AI & Data Platform",
+    "company": "Ex Parte",
+    "location": "Bethesda, MD",
+    "url": "https://bebee.com/us/jobs/senior-data-engineer-ai-data-platform-ex-parte-bethesda--lensa-7428_d9d6fc70c8877776fbf9cdf061e45779a2dfda21d84865fda8472bafd9ebc355",
+    "first_seen": 1782785835
+  },
+  {
+    "hash": "d431f7eba107be5bd81e6e026c5f73644ff03a45",
+    "title": "Senior Data Engineer",
+    "company": "MealSuite",
+    "location": "Cambridge, Waterloo region",
+    "url": "https://www.adzuna.ca/details/5771657759?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785877
+  },
+  {
+    "hash": "457f02ac30b2448921b263d9604ab752ea7c133f",
+    "title": "Data Engineer - Fully Remote",
+    "company": "Mercor",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5770267526?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782785923
+  },
+  {
+    "hash": "854718fc717d35feb92db3d2c7ad0891f72e3b18",
+    "title": "Senior Cloud Engineer",
+    "company": "Leidos",
+    "location": "Vienna, VA",
+    "url": "https://www.monster.com/job-openings/senior-cloud-engineer-vienna-va--ec8be928-35c2-488b-a3ca-3c1fe72bec1e?mstr_dist=true",
+    "first_seen": 1782785988
+  },
+  {
+    "hash": "6e5902163574198ac6c0428ea2f2cf7c1db3e2eb",
+    "title": "GCP Cloud Engineering Consultant (Dynatrace)",
+    "company": "CGI",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5768582418?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786032
+  },
+  {
+    "hash": "f84729887aab2b3468b93091663e1ad26297d9d2",
+    "title": "Platform Engineer - Windows & Cloud",
+    "company": "Davidson",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5781481506?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786076
+  },
+  {
+    "hash": "ddfe5bc5dfb9e00439160eb52a81b7b2a086e1ee",
+    "title": "Google Cloud Engineer - SSE",
+    "company": "CGI",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5781440063?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786119
+  },
+  {
+    "hash": "cff8c2a94869f7e58995be93cb30313a8eee2fd5",
+    "title": "GCP & DB Cloud Engineer - SSE",
+    "company": "CGI",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5776807055?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786164
+  },
+  {
+    "hash": "0319b98aa29596bb7118770b168e05ab6d6450c3",
+    "title": "Pre-Sales Engineer/Pre-Sales Cloud Engineer- Qualispace",
+    "company": "Vertoz",
+    "location": "Rabale, Thane",
+    "url": "https://www.adzuna.in/details/5774999962?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786227
+  },
+  {
+    "hash": "13beba7bce32350d816af915fa490003bf923f1c",
+    "title": "Cloud Security Engineer",
+    "company": "Revybe IT Recruitment Ltd",
+    "location": "Manchester, UK",
+    "url": "https://www.reed.co.uk/jobs/cloud-security-engineer/56957240",
+    "first_seen": 1782786269
+  },
+  {
+    "hash": "0b4585d621304c7d35159330fe9d47fd8f5d9993",
+    "title": "Senior Java Developer Specialist - McLean VA",
+    "company": "Mindlance",
+    "location": "McLean, VA",
+    "url": "https://www.dice.com/job-detail/11339b92-e196-4ea2-86be-5257fc25cbd0",
+    "first_seen": 1782786340
+  },
+  {
+    "hash": "a38b53ac71e505c1f5c29c77a2f6f6c390f1f704",
+    "title": "Java Developer",
+    "company": "Innova Solutions, Inc",
+    "location": "Phoenix, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5781432215?se=2nB02yp08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=9BD72ECD1BE7D405879AA84D7BBDC1340CB5FAD1",
+    "first_seen": 1782786382
+  },
+  {
+    "hash": "0c379574f1c06274e16261acc99a324e7885449c",
+    "title": "Junior Java Developer",
+    "company": "RG Talent Inc",
+    "location": "New York City, New York",
+    "url": "https://www.adzuna.com/land/ad/5779226939?se=2nB02yp08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=CB0F61CF08F32ECC430C07EB8F18C00622C6EF03",
+    "first_seen": 1782786425
+  },
+  {
+    "hash": "b2a583114a1adc30ea45f5577a617e84d3d61e47",
+    "title": "Lead Java Developer",
+    "company": "Indotronix Avani Group",
+    "location": "Pittsburgh, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5779214619?se=2nB02yp08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=A8A0CE8DB94A10D45183B29BD19B7356832CCF44",
+    "first_seen": 1782786468
+  },
+  {
+    "hash": "7d05ed5ac95c7ab47b9a260a95eda20f364648ed",
+    "title": "Java Developer",
+    "company": "TXP",
+    "location": "Oakengates, Telford",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781286786?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786511
+  },
+  {
+    "hash": "4010e3f4d0bafedb639640c3df5a7708585e56f4",
+    "title": "Senior Full Stack Java Developer – Assistant Vice President",
+    "company": "Citigroup Inc.",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5773583846?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786555
+  },
+  {
+    "hash": "b80c3661be3f47c5501ee2e7fbbc762618f54b9e",
+    "title": "Senior Full Stack Java Developer – Assistant Vice President",
+    "company": "Citi",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5773582233?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786601
+  },
+  {
+    "hash": "903806b5353da45e0fcd9e33b5552787819119f3",
+    "title": "Senior Java Developer",
+    "company": "Zensar Technologies",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5769708799?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786643
+  },
+  {
+    "hash": "8c0290ee85c774d0a3a622527686ede52c926270",
+    "title": "GraphQL Developer — TypeScript, AWS & Kafka (Onsite VA)",
+    "company": "Trident Consulting",
+    "location": "McLean, VA",
+    "url": "https://www.mediabistro.com/jobs/3541066511-graphql-developer-typescript-aws-and-kafka-onsite-va",
+    "first_seen": 1782786721
+  },
+  {
+    "hash": "c423625146bd1fa9dbc747fdb0e71f14641fc9dd",
+    "title": "Senior Full-Stack TypeScript & DevOps Engineer - Remote",
+    "company": "Ten Mile Square Technologies",
+    "location": "Arlington, VA",
+    "url": "https://www.jobleads.com/us/job/senior-full-stack-typescript-devops-engineer-remote--arlington--e0848a05621458de9e65d35c631b5f1c0",
+    "first_seen": 1782786763
+  },
+  {
+    "hash": "7ff3b7a46732b0627fda163ea084128b7fb2222d",
+    "title": "Mid-level Full Stack Developer (Typescript and Azure)",
+    "company": "Leidos",
+    "location": "Washington, DC",
+    "url": "https://www.zippia.com/job-listing/washington-dc/job-developer/adcd39f4ce26bc3cf5ed7e0909c715a482aa851d/",
+    "first_seen": 1782786807
+  },
+  {
+    "hash": "6d6d9fd61208395b8ec1724010a9c0716ca78d4a",
+    "title": "Senior Frontend Engineer: Angular/TypeScript",
+    "company": "Eliassen Group",
+    "location": "Washington, DC",
+    "url": "https://us.trabajo.org/job-2283-a2fae6fec31f3de09bc8d74e6338486c",
+    "first_seen": 1782786851
+  },
+  {
+    "hash": "c6fe2bae02a3a45df00799092360ac20338d1151",
+    "title": "Full Stack Typescript Developer",
+    "company": "Ten Mile Square Technologies",
+    "location": "Arlington, Arlington County",
+    "url": "https://www.adzuna.com/details/5781273219?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786892
+  },
+  {
+    "hash": "39406640fc1666be0d0a7cd125fdb4b3e67c5cbe",
+    "title": "Lead Typescript Developer Jobs in USA, IL, Peoria | Rose International Job",
+    "company": "Rose International",
+    "location": "Peoria, Peoria County",
+    "url": "https://www.adzuna.com/details/5781059420?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786937
+  },
+  {
+    "hash": "9a291c745d819ad93be02fbb710caa96e22e6b58",
+    "title": "GraphQL, typescript, Nodejs sr developer",
+    "company": "Pyramid, Inc",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/details/5781063872?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782786981
+  },
+  {
+    "hash": "962d496d675fdbcc1292fbe839a3296a177cefb2",
+    "title": "Full Stack UI Developer",
+    "company": "Talent Groups",
+    "location": "Redmond, King County",
+    "url": "https://www.adzuna.com/land/ad/5781495466?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=36B6F49F4E97E25AD2414029D4D8CB6E382A8486",
+    "first_seen": 1782787026
+  },
+  {
+    "hash": "8276c7fb66d59f222798ee0fcb893ed9e2343f37",
+    "title": "Senior Java Full Stack Developer",
+    "company": "Codinix Technologies Inc.",
+    "location": "Five Corners, Hudson County",
+    "url": "https://www.adzuna.com/land/ad/5781283887?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=05A3EB2480F331A7DF089D3C0AF726DEBF5E7953",
+    "first_seen": 1782787069
+  },
+  {
+    "hash": "7cc2327c010dcc3f73a0888bd3931b4146a7a1f5",
+    "title": "Sr . Full Stack Engineer",
+    "company": "Enexus Global",
+    "location": "Mountain View, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5781423415?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=D4BA47E82950DCFC5A0F81C09584B56BDD9E0603",
+    "first_seen": 1782787111
+  },
+  {
+    "hash": "ecc17e4a169f59f28b7166372f1f77d48579babf",
+    "title": "Automation Platform Developer",
+    "company": "ClifyX",
+    "location": "Plano, Collin County",
+    "url": "https://www.adzuna.com/land/ad/5781282461?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=2D5BE0104F841C8F14514BB61C108A93021ADDCA",
+    "first_seen": 1782787158
+  },
+  {
+    "hash": "ffde7e3b7d2e6ff333a5546bbbaaa5224eb66ae4",
+    "title": "Senior Full Stack Engineer",
+    "company": "PTR Global",
+    "location": "Durham, Durham County",
+    "url": "https://www.adzuna.com/land/ad/5781562054?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=13A644167E2AAF08F7EA6F01F3F13DAAD7EEF835",
+    "first_seen": 1782787203
+  },
+  {
+    "hash": "4fc881a8d05c6409f29caafd6cf4f9e3769a0f6e",
+    "title": "Senior AI Engineer (Java,Python, GenAI)",
+    "company": "Tror",
+    "location": "Fort Worth, Tarrant County",
+    "url": "https://www.adzuna.com/land/ad/5781243500?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=87D481E9CDA71F8E0A69E1B040E0B531C8E07ED4",
+    "first_seen": 1782787249
+  },
+  {
+    "hash": "05adfe979c6285cd1cf7a8570a4026c67ef793b4",
+    "title": "Senior Software Engineer – Identity Platform/Remote",
+    "company": "Apetan Consulting",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781495439?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=67888BD2E07686A05B2CE6D1139ACB1C360FAE55",
+    "first_seen": 1782787293
+  },
+  {
+    "hash": "83ce1d7dd79bda3eed5e9778db650b345221ebb8",
+    "title": "Software Engineer 2",
+    "company": "Rivian",
+    "location": "Stanford, Santa Clara County",
+    "url": "https://www.adzuna.com/land/ad/5781499846?se=HhdwvSt08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=7C9F975A899DAA7CBEC4DF38869D3F018518D65D",
+    "first_seen": 1782787335
+  },
+  {
+    "hash": "6ba9ebfa9ffce529e70e45fda3fbb0c2476519e1",
+    "title": "Software Engineer",
+    "company": "Assetworks",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5781440277?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787378
+  },
+  {
+    "hash": "eba8d013520c2038fb0496c4da2f3808063e2d8f",
+    "title": "Senior Consultant",
+    "company": "Virtusa",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5780528824?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787422
+  },
+  {
+    "hash": "2fee44e203b8b9779de8c6714823ac348f2fbf3e",
+    "title": "Senior Software Engineer (Frontend)",
+    "company": "Writesonic",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5773554662?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787467
+  },
+  {
+    "hash": "6533377c86f635b920becbbab0ca49af5031b903",
+    "title": "AI Engineer",
+    "company": "FutureSoft Consulting Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781498925?se=piGSpy108RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=491665252F148A1A6DC650729AA7711443E48174",
+    "first_seen": 1782787546
+  },
+  {
+    "hash": "9b96754d71aaf8d6d39ff295ac6f7e38a4f98ffd",
+    "title": "AI Engineer",
+    "company": "BAE Systems",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5781474520?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787589
+  },
+  {
+    "hash": "99f5636a59e960879800da0ec3e6b67af77bf908",
+    "title": "AI Implementation Engineer",
+    "company": "Trustana Singapore Pte. Ltd",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5781565275?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787633
+  },
+  {
+    "hash": "da6cb8a29581121427928b8a868a040fa37720b4",
+    "title": "AI Engineer",
+    "company": "Scout Incorporation",
+    "location": "New Delhi, Delhi",
+    "url": "https://www.adzuna.in/details/5781559706?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787676
+  },
+  {
+    "hash": "728553d8fd70995cd7c74d4250e2d17adc9c75e5",
+    "title": "AI Engineer (Chennai)",
+    "company": "OneMagnify",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5773940926?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787723
+  },
+  {
+    "hash": "86a8ab129a236379a475d2aab19b1575b94e8f11",
+    "title": "Junior AI Engineer",
+    "company": "Infosys Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5773093473?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787766
+  },
+  {
+    "hash": "871874eb69363f6993e9bb9db8ede940ab1a603e",
+    "title": "Applied AI Engineer",
+    "company": "Cognite",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5771985389?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787814
+  },
+  {
+    "hash": "616cb472e15048d79116718593a3c9a7fc40a782",
+    "title": "Generative AI & Machine Learning Engineer",
+    "company": "USA015 Thomson Reuters Special Services LLC",
+    "location": "Anywhere",
+    "url": "https://thomsonreuters.wd5.myworkdayjobs.com/fr-FR/External_Career_Site/job/Generative-AI---Machine-Learning-Engineer_JREQ193871",
+    "first_seen": 1782787887
+  },
+  {
+    "hash": "42034fb4969f0aff383d13d792ba1b8b955dba5a",
+    "title": "Machine Learning Engineer 1",
+    "company": "Aioi Nissay Dowa Europe",
+    "location": "Oxford Airport, Kidlington",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781296527?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787936
+  },
+  {
+    "hash": "6bcaa21991bc9ab8168e10f420c8fd4fb91ceb4f",
+    "title": "MLOps Engineer",
+    "company": "RED Global",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781530670?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782787983
+  },
+  {
+    "hash": "e07502885e3eb8d344c9cba18493c1468334c424",
+    "title": "ML Engineer - Coding Agent Expert",
+    "company": "Mercor",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5774223530?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788030
+  },
+  {
+    "hash": "9d8ad0a4391603e8d5f4a053dd26a44238f97290",
+    "title": "Lecturer in Computing and Information Technology",
+    "company": "University of Newcastle",
+    "location": "Birmingham Gardens, Newcastle Area",
+    "url": "https://www.adzuna.com.au/details/5781554403?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788074
+  },
+  {
+    "hash": "a52fd457923c08e12742eb311eba9e8b9fd1168f",
+    "title": "Senior Staff Machine Learning Engineer (Java  LLM)",
+    "company": "ServiceNow",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5781273739?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788119
+  },
+  {
+    "hash": "b295a0f0f31a07c5b4c08932f46bfe2d934a4fe7",
+    "title": "Site Reliability Engineer",
+    "company": "Peraton",
+    "location": "Washington, DC",
+    "url": "https://www.careers.peraton.com/jobs/site-reliability-engineer-washington-d-c-167536-jobs--engineering--",
+    "first_seen": 1782788205
+  },
+  {
+    "hash": "000e0fa02b31b078e6c614597ca9f77bea2d3718",
+    "title": "Sr. Site Reliability Engineer (SRE) III",
+    "company": "Seneca Resources Company, LLC",
+    "location": "Alexandria, VA",
+    "url": "https://www.linkedin.com/jobs/view/sr-site-reliability-engineer-sre-iii-at-seneca-resources-company-llc-4427119581",
+    "first_seen": 1782788250
+  },
+  {
+    "hash": "50cd1ea87e35bc4a46540cb0490d7fd9678ac133",
+    "title": "Site Reliability Engineer (SRE) (TS)",
+    "company": "Koniag Government Services",
+    "location": "Washington, DC",
+    "url": "https://www.indeed.com/viewjob?jk=10ed2a2a0882a3a0",
+    "first_seen": 1782788294
+  },
+  {
+    "hash": "a1e8a54d0f9a6f112667287cf16cc95a44d765c8",
+    "title": "Software Engineer- Site Reliability Engineering (SRE)",
+    "company": "Noctua Technology",
+    "location": "Washington, DC",
+    "url": "https://jobright.ai/jobs/info/6a424314adab21425e9fd2ff?visit=site-reliability-engineering-%28sre%29-level-ii-jobs-in-arlington%2C-tx",
+    "first_seen": 1782788339
+  },
+  {
+    "hash": "d25d33f5e1071d715dd47ac7212fce99bc070577",
+    "title": "Site Reliability Engineer Jobs in Washington, D.C.",
+    "company": "TalnFlo",
+    "location": "Washington, DC",
+    "url": "https://talnflo.com/engineers/site-reliability-engineer/washington-dc",
+    "first_seen": 1782788376
+  },
+  {
+    "hash": "29455bd84001d2737733c4aa9cc1cf6dbf1e7b82",
+    "title": "Senior Site Reliability Engineer, TS Clearance",
+    "company": "Anduril Industries",
+    "location": "Washington, DC",
+    "url": "https://www.linkedin.com/jobs/view/senior-site-reliability-engineer-ts-clearance-at-anduril-industries-4432019837",
+    "first_seen": 1782788419
+  },
+  {
+    "hash": "3550f3bce5c9356bbc4b2273045d472489761037",
+    "title": "Lead Deployment Engineer — DevSecOps / Site Reliability Engineer",
+    "company": "Bridge Defense",
+    "location": "Washington, DC",
+    "url": "https://www.linkedin.com/jobs/view/lead-deployment-engineer-%E2%80%94-devsecops-site-reliability-engineer-at-bridge-defense-4434090991",
+    "first_seen": 1782788462
+  },
+  {
+    "hash": "2fdab174e43114ab6116f4ca01857b3db17c4308",
+    "title": "Senior Site Reliability Engineer — Starshield Cloud & Ops",
+    "company": "SpaceX",
+    "location": "Washington, DC",
+    "url": "https://www.jobleads.com/us/job/senior-site-reliability-engineer-starshield-cloud-ops--washington--eb677ef128776c8626f06a4b097f47e1e",
+    "first_seen": 1782788505
+  },
+  {
+    "hash": "2ea1812f9bbf258a82f4b4829faec6513f608067",
+    "title": "Principal Site Reliability Engineer",
+    "company": "PaloAlto Networks",
+    "location": "California, US",
+    "url": "https://www.adzuna.com/land/ad/5781498960?se=sP2vKS908RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=844CBC81E9DE02777B1184C2D59211028E409DFD",
+    "first_seen": 1782788552
+  },
+  {
+    "hash": "8b12b010555cd5fc3de642acabde8b3e9cbcdacb",
+    "title": "Site Reliability Engineer",
+    "company": "IBM",
+    "location": "Bellevue, King County",
+    "url": "https://www.adzuna.com/details/5778720622?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788602
+  },
+  {
+    "hash": "982f491fb3ac7d17632a331022eb7bed848921da",
+    "title": "Senior Site Reliability Engineer (SRE)",
+    "company": "Up2date Technologies",
+    "location": "Orlando, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5778058051?se=sP2vKS908RG5wqNxUkLhAA&utm_medium=api&utm_source=54182324&v=4A849D2673AA575FAAFB97757C84FCDB6D9C4E99",
+    "first_seen": 1782788659
+  },
+  {
+    "hash": "4339de061dc3fbf06314d12323d95b929cb6f0bb",
+    "title": "Site Reliability Engineer - Technical Lead (initial 12 month FTC)",
+    "company": "BTGPactual International",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5780346977?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788698
+  },
+  {
+    "hash": "fc276a0ca917a4fc9ef8d4ba877ee8f3c8c84451",
+    "title": "Engineer - Site Reliability",
+    "company": "Cboe Global Markets",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5779211751?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788745
+  },
+  {
+    "hash": "1c38b6543ff89e81b0b4aa37cf0b4b50b43ef038",
+    "title": "Cloud Site Reliability Engineer",
+    "company": "Solace Corporation",
+    "location": "Kanata, Ottawa region",
+    "url": "https://www.adzuna.ca/details/5780128170?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788786
+  },
+  {
+    "hash": "f21979f38b07b368df6ec971dd62e7735c2c1828",
+    "title": "Senior Cloud Site Reliability Engineer",
+    "company": "Solace Corporation",
+    "location": "Kanata, Ottawa region",
+    "url": "https://www.adzuna.ca/details/5780128943?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788845
+  },
+  {
+    "hash": "57d32da912d3560911d18b96b2a0af2ac022b9ef",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Megaport",
+    "location": "Queensland, Australia",
+    "url": "https://www.adzuna.com.au/details/5781481380?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788887
+  },
+  {
+    "hash": "147c269e50eab5a921063136b2b4edc78a3de7ba",
+    "title": "Site Reliability Engineer",
+    "company": "London Stock Exchange Group",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5780540596?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788931
+  },
+  {
+    "hash": "0cf44e1d2a4550e2a2ec04575da2d5427095c9f8",
+    "title": "Lead Site reliability Engineer",
+    "company": "MM Staffing & Career Consultants",
+    "location": "Secunderabad, Hyderabad",
+    "url": "https://www.adzuna.in/details/5771989912?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782788975
+  },
+  {
+    "hash": "9b90a8964b79c1c7518aa14c87b445cf54d47241",
+    "title": "Site Reliability Engineer (SRE)",
+    "company": "Philips",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5764667403?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789018
+  },
+  {
+    "hash": "155e387c3807c3283c3f83df9975639102965ee4",
+    "title": "Lead Site Reliability Engineer",
+    "company": "Augusta Infotech",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774235932?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789059
+  },
+  {
+    "hash": "465e5774064e65bca5d1eb87b17305d9ca4c4288",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Stryker",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767221982?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789103
+  },
+  {
+    "hash": "447ea5e8aa9069d5b5ce70900b8484f915734acf",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Boomi Software",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5773091526?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789145
+  },
+  {
+    "hash": "cb43f49497cbe51938e561933020f913800778e1",
+    "title": "Principal Site Reliability Engineer",
+    "company": "Mastercard",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779828830?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789189
+  },
+  {
+    "hash": "642f75d2d7d82ee346b26cbbcebe3ca23c6f079b",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Ashra Technologies Private Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774223871?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789232
+  },
+  {
+    "hash": "8c3585888f128171d1c2b2c82284a26e6c408eef",
+    "title": "Senior Site Reliability Engineer",
+    "company": "JLL",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767195222?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789274
+  },
+  {
+    "hash": "0ba2faf2565a896d6074c3cc2345e6337d7dde04",
+    "title": "Principal Site Reliability Engineer",
+    "company": "SimCorp A/S",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5770461135?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789318
+  },
+  {
+    "hash": "25537466af699565ec4569413c1d9576be3fa925",
+    "title": "Site Reliability Engineer 2",
+    "company": "JLL",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767140447?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789364
+  },
+  {
+    "hash": "ca2c2eedb5ccf4a926658e9a66960fd8455e0141",
+    "title": "Senior Site Reliability Engineer",
+    "company": "GoGuardian",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5778265166?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789407
+  },
+  {
+    "hash": "0444a6d8635fea2c369ebecad210feb3ee1b7851",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Oracle",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5779496844?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789452
+  },
+  {
+    "hash": "a3142e6f6bcfff158d573110786c0022f50f386f",
+    "title": "Site Reliability Engineer 3",
+    "company": "eBay",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5780528540?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789494
+  },
+  {
+    "hash": "0a07271e2466cdaa8907e6086771ee6f8c53d2fe",
+    "title": "Site Reliability Engineer - I",
+    "company": "Calix",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5779475495?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789538
+  },
+  {
+    "hash": "df03329cb77952af79144519fe0feb30684db780",
+    "title": "Principal Site Reliability Engineer",
+    "company": "Okta",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5765997268?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789585
+  },
+  {
+    "hash": "5ab7bdb1c604492770a7c754ca2190aadb724114",
+    "title": "Cloud Site Reliability Engineer",
+    "company": "NICE",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5775401298?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789628
+  },
+  {
+    "hash": "9596d6d5cefc2311a7eed0c095be8e4136b3e530",
+    "title": "Lead Site Reliability Engineer",
+    "company": "SimCorp",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5780539150?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789674
+  },
+  {
+    "hash": "f8508d853ecf2807fa09d87fa9df2e6fd683b5f3",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Lloyds Bank",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767105757?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789715
+  },
+  {
+    "hash": "11287454ebceebc849ed279f10aa4cc69ba878b9",
+    "title": "Staff Site Reliability Engineer",
+    "company": "Okta",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5769745291?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789757
+  },
+  {
+    "hash": "377666d9cd9ce7ff03c83b7424c1288d75302946",
+    "title": "Expert Site Reliability Engineer",
+    "company": "Altera Digital Health  LLP",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5780684096?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789800
+  },
+  {
+    "hash": "6c34b051d2dc9e2c4995fa23d56a3e9e6528aeec",
+    "title": "Senior Site Reliability Engineer Lead",
+    "company": "HCLTech",
+    "location": "Madurai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5767896718?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789847
+  },
+  {
+    "hash": "7010bdf27478520fb5186de820a4023ed4a42daa",
+    "title": "Site Reliability Engineering Senior Lead",
+    "company": "FIS Capital Markets",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5770919146?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782789897
+  },
+  {
+    "hash": "aba9e5d35c443a374130da192c11b7f4a29d6be9",
+    "title": "Site Maintenance Engineer",
+    "company": "Adecco ",
+    "location": "Widnes",
+    "url": "https://www.reed.co.uk/jobs/site-maintenance-engineer/57005916",
+    "first_seen": 1782789940
+  },
+  {
+    "hash": "088a196d76303717a1e764b60881357e29f893de",
+    "title": "Site Maintenance Engineer",
+    "company": "pyramid8",
+    "location": "Wakefield, UK",
+    "url": "https://www.reed.co.uk/jobs/site-maintenance-engineer/57062661",
+    "first_seen": 1782789984
+  },
+  {
+    "hash": "a1cfd1a6dbd8f3890251d659c774538c6e574f97",
+    "title": "Business Development Executive - Industrial",
+    "company": "Millers Oils",
+    "location": "Brighouse",
+    "url": "https://www.reed.co.uk/jobs/business-development-executive-industrial/57001538",
+    "first_seen": 1782790031
+  },
+  {
+    "hash": "6758ebabd64f75cb00915b3d85dba69b526e1fca",
+    "title": "Electrical Reliability Engineer (E&I)",
+    "company": "Michael Page Engineering & Manufacturing",
+    "location": "Manchester",
+    "url": "https://www.reed.co.uk/jobs/electrical-reliability-engineer-e-i/56925439",
+    "first_seen": 1782790081
+  },
+  {
+    "hash": "2bcd93ccffd682beabf1c6e0829cbeca1f2dd39f",
+    "title": "HGV Plant Fitter",
+    "company": "AE Faulks",
+    "location": "Leicester, UK",
+    "url": "https://www.reed.co.uk/jobs/hgv-plant-fitter/57029042",
+    "first_seen": 1782790124
+  },
+  {
+    "hash": "9c1c0c80111ac82f065d84a35eaa55b19e6c8c06",
+    "title": "Site Electrical Test Engineer",
+    "company": "Reed",
+    "location": "Leeds, UK",
+    "url": "https://www.reed.co.uk/jobs/site-electrical-test-engineer/57008106",
+    "first_seen": 1782790168
+  },
+  {
+    "hash": "e76176195f3f83b7dfbceb95181320d779b9cf76",
+    "title": "Operations & Maintenance Technician - Agritech",
+    "company": "Intelligent Growth Solutions Limited",
+    "location": "Dundee",
+    "url": "https://www.reed.co.uk/jobs/operations-maintenance-technician-agritech/56937278",
+    "first_seen": 1782790211
+  },
+  {
+    "hash": "88b8f876a0151d897d6f2b994d02345808d2a81a",
+    "title": "Software Architect",
+    "company": "Booz Allen Hamilton",
+    "location": "Arlington, VA",
+    "url": "https://www.linkedin.com/jobs/view/software-architect-at-booz-allen-hamilton-4427647019",
+    "first_seen": 1782790291
+  },
+  {
+    "hash": "681bd643924ae864bf1fbc591ff4f1be9c43f722",
+    "title": "Sr. Salesforce Solution/Software Architect II (6635)",
+    "company": "MetroStar",
+    "location": "Washington, DC",
+    "url": "https://www.indeed.com/viewjob?jk=d49a7934675b22dd",
+    "first_seen": 1782790333
+  },
+  {
+    "hash": "fb97d74c84d887c9f6a829d5219a2c18703f3b42",
+    "title": "🚀 Amdocs Solution Architect (Telecom BSS) – Hybrid (Philadelphia, PA)",
+    "company": "Avi Technologies Inc.",
+    "location": "Herndon, VA",
+    "url": "https://www.linkedin.com/jobs/view/%F0%9F%9A%80-amdocs-solution-architect-telecom-bss-%E2%80%93-hybrid-philadelphia-pa-at-avi-technologies-inc-4434706350",
+    "first_seen": 1782790376
+  },
+  {
+    "hash": "93755a365e06d4c3a0ec30ace9aa1a2d39d81b6d",
+    "title": "Software Architect - Full-time / Part-time",
+    "company": "Two95 International Inc.",
+    "location": "Bethesda, MD",
+    "url": "https://www.snagajob.com/jobs/1107025663",
+    "first_seen": 1782790420
+  },
+  {
+    "hash": "e14433bbeaf331e0878f7f6a353e188b85d08f5e",
+    "title": "Software Solutions Architect / Part-time / TS",
+    "company": "Peraton",
+    "location": "Washington, DC",
+    "url": "https://www.ziprecruiter.com/c/Peraton/Job/Software-Solutions-Architect-Part-time-TS-with-Security-Clearance/-in-Washington,DC?jid=76d05e4dc1732683",
+    "first_seen": 1782790466
+  },
+  {
+    "hash": "806d822995d4221d7120b29074f769bac3017277",
+    "title": "Senior Computer Systems Engineer/Architect 🏆",
+    "company": "MANTECH",
+    "location": "Washington, DC",
+    "url": "https://devitjobs.com/jobs/MANTECH-Senior-Computer-Systems-EngineerArchitect",
+    "first_seen": 1782790507
+  },
+  {
+    "hash": "2066e6beabf4453517c919d2ffd7b10327d2a6c8",
+    "title": "Hybrid Senior Software Architect - Systems & Workflow",
+    "company": "Hubbell",
+    "location": "Herndon, VA",
+    "url": "https://www.whatjobs.com/jobs/hybrid-senior-software-architect/herndon-virginia?id=2844150588",
+    "first_seen": 1782790551
+  },
+  {
+    "hash": "744e768a9df3c129be4ac9165cd0d06ee02f3da3",
+    "title": "Software Architect",
+    "company": "Apotheosis",
+    "location": "Springfield, VA",
+    "url": "https://career.io/job/software-architect-springfield-apotheosis-6c3e5d356cdc9ff25f236285b5f38626",
+    "first_seen": 1782790594
+  },
+  {
+    "hash": "7166b26cbd173eb1641efb402fe683ab16393951",
+    "title": "Sr. Software Architect",
+    "company": "System One",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5781242851?se=zBbUDDR08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=0BAF81CD5380920D1CE7549745D53E940FAEAA2A",
+    "first_seen": 1782790637
+  },
+  {
+    "hash": "23a0c75f22fe70669423df3e0b80ec98d95da5c0",
+    "title": "Software Architect Senior Staff",
+    "company": "Lockheed Martin Corporation",
+    "location": "Triana, Madison County",
+    "url": "https://www.adzuna.com/land/ad/5781495399?se=zBbUDDR08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=9C60D6E6B2ADB47BC95D35BF9B3B068B510E4942",
+    "first_seen": 1782790681
+  },
+  {
+    "hash": "81e7708b0025dcf550913de119a5ddf8fb07ff0c",
+    "title": "Senior Software Architect - JAVA",
+    "company": "VLink Inc",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5781500057?se=zBbUDDR08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=5A5214207672A0A459381534E38C47FFA4CE0EED",
+    "first_seen": 1782790724
+  },
+  {
+    "hash": "a34ad4f039e4d58e19c64cf81704778419fccb7b",
+    "title": "Sr. Software Architect - Java",
+    "company": "System One",
+    "location": "Farmers Branch, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5781242852?se=zBbUDDR08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=32B358D27299ADA5344A789EA133DC7F2F5CE31C",
+    "first_seen": 1782790770
+  },
+  {
+    "hash": "a6295822427f0186f6114440419acb2d71bf12fe",
+    "title": "Principal Solution Architect",
+    "company": "Daniel James Resourcing Ltd",
+    "location": "Ardwick, Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781268675?se=dlSlDTR08RGtLvuzsTBRaA&utm_medium=api&utm_source=54182324&v=EE1901AFFA26448AC97058FDF637DC7FDC1FE874",
+    "first_seen": 1782790830
+  },
+  {
+    "hash": "abc4110733045d5496b31def5245590370775a75",
+    "title": "Senior Software Engineer",
+    "company": "Intec Select Ltd",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781217109?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782790876
+  },
+  {
+    "hash": "87b696bb589f176ffe1efb090eac23effec55eba",
+    "title": "Systems Design Engineer",
+    "company": "MBDA UK",
+    "location": "Bristol, South West England",
+    "url": "https://www.adzuna.co.uk/jobs/details/5781091773?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782790922
+  },
+  {
+    "hash": "5fdc35f8b2997e9a567d8a3e11f0ee29fc7cc2e4",
+    "title": "Principal Software Architect, AI",
+    "company": "JobPath Partners LLC",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5781165337?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782790964
+  },
+  {
+    "hash": "65d198611c26db349a9f9ee85bfcfd1e039411f7",
+    "title": "Software Architect, Salesforce Sales",
+    "company": "PAR Technology",
+    "location": "Jaipur, Rajasthan",
+    "url": "https://www.adzuna.in/details/5781141392?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791008
+  },
+  {
+    "hash": "63829526cdf8e2efe8664d59c8623e771c5e2fcd",
+    "title": "Architect for Airbag Platform",
+    "company": "Bosch Group",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5781273914?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791052
+  },
+  {
+    "hash": "7c6986ab910a6f47b32c6323aeb6129bf813f91f",
+    "title": "Java Architect",
+    "company": "Virtusa",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767195792?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791095
+  },
+  {
+    "hash": "bb37e5c6d15e27b996d310ce1f2d1b733f78fb62",
+    "title": "Engineering Manager (Agent)",
+    "company": "Trintech Solutions",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5765948498?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791141
+  },
+  {
+    "hash": "bc988dc4ff7f8fea0d4ba2ba79867acaf345401e",
+    "title": "Lead - Software Development & Research Informatics",
+    "company": "Augusta Infotech",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774236590?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791184
+  },
+  {
+    "hash": "1e62d41e5144142c866328918f03dd8fbe23babe",
+    "title": "Senior Java Software Developer",
+    "company": "FreeBalance",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767257318?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791226
+  },
+  {
+    "hash": "400df52620d489a92479ba8fa3d0159031f26635",
+    "title": "Silicon RTL Design Engineer, PhD, Google Cloud",
+    "company": "Google",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5771985693?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791269
+  },
+  {
+    "hash": "049580a9a8efe118caaa516a117dea0f08993897",
+    "title": "Software Engineer II",
+    "company": "Videojet",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5768574576?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791312
+  },
+  {
+    "hash": "bafa8428a2f05e9b61563c8be3d917fa4dc9a8e1",
+    "title": "Senior Technical Architect",
+    "company": "Augusta Infotech",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5774236691?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791353
+  },
+  {
+    "hash": "0758ac1d0b620ca6a79e15f0bc7e441512fd3a6d",
+    "title": "Senior Software Engineer II",
+    "company": "Videojet",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5768623664?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791397
+  },
+  {
+    "hash": "aff316484c1affa1325a45ce944a2f7c2a753336",
+    "title": "Sr. Staff Engineer Cloud",
+    "company": "Enphase Energy",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774233716?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791438
+  },
+  {
+    "hash": "76630eefa6f102e92c3bfe86d979be4cd8dcb75d",
+    "title": "AI/Systems Engineer: Offensive Cybersecurity",
+    "company": "David Joseph & Company",
+    "location": "Washington, DC",
+    "url": "https://www.linkedin.com/jobs/view/ai-systems-engineer-offensive-cybersecurity-at-david-joseph-company-4432912900",
+    "first_seen": 1782791508
+  },
+  {
+    "hash": "f982202c5f111633eabccd657a8357a1fb6028ae",
+    "title": "Senior Cybersecurity Engineer",
+    "company": "@Orchard",
+    "location": "Bethesda, MD",
+    "url": "https://www.ziprecruiter.com/c/@Orchard/Job/Senior-Cybersecurity-Engineer/-in-Bethesda,MD?jid=9281887d713d0195",
+    "first_seen": 1782791551
+  },
+  {
+    "hash": "cbda8b360bfc95d5ff7f9bbee1b054715b6db982",
+    "title": "REMOTE Cybersecurity Engineer ( W2 direct hire, no C2C )",
+    "company": "System One Holdings, LLC",
+    "location": "Washington, DC",
+    "url": "https://www.ziprecruiter.com/c/System-One/Job/REMOTE-Cybersecurity-Engineer-(-W2-direct-hire,-no-C2C-)/-in-Washington,DC?jid=131f54631ca4973b",
+    "first_seen": 1782791592
+  },
+  {
+    "hash": "1d885619ffd300f00cb3b15ea764916b949576c2",
+    "title": "Principal Cybersecurity Engineer",
+    "company": "Two Six Technologies",
+    "location": "Washington, DC",
+    "url": "https://www.indeed.com/viewjob?jk=6a6a5ef82e3839d1",
+    "first_seen": 1782791634
+  },
+  {
+    "hash": "25617ea3e01d7376f03e19acc9068902eea67127",
+    "title": "Senior Cybersecurity Engineer",
+    "company": "Alaka`ina Foundation Family of Companies",
+    "location": "Arlington, VA",
+    "url": "https://www.linkedin.com/jobs/view/senior-cybersecurity-engineer-at-alaka-ina-foundation-family-of-companies-4433356105",
+    "first_seen": 1782791677
+  },
+  {
+    "hash": "e694bbf5158f64ae43aa01993abdb2db1d97f7c9",
+    "title": "Cybersecurity Engineer 4 Jobs",
+    "company": "M.C. Dean",
+    "location": "Chantilly, VA",
+    "url": "https://www.clearancejobs.com/jobs/9001813/cybersecurity-engineer-4",
+    "first_seen": 1782791721
+  },
+  {
+    "hash": "339d5b3387b2b4c6b382274216529691786445a8",
+    "title": "Cybersecurity Engineer",
+    "company": "Red River",
+    "location": "College Park, MD",
+    "url": "https://www.indeed.com/viewjob?jk=e961afddf1412096",
+    "first_seen": 1782791763
+  },
+  {
+    "hash": "6c3af96153a9dff236e1033c094d6ba962a90564",
+    "title": "Sr. Cybersecurity Engineer II (6376)",
+    "company": "MetroStar",
+    "location": "Washington, DC",
+    "url": "https://www.linkedin.com/jobs/view/sr-cybersecurity-engineer-ii-6376-at-metrostar-4421159920",
+    "first_seen": 1782791807
+  },
+  {
+    "hash": "4edf67d550c8afe775a6da14bac0feff1b7a1844",
+    "title": "Cyber Security Engineer V",
+    "company": "Swish Data",
+    "location": "McLean, VA",
+    "url": "https://www.ziprecruiter.com/c/Swish-Data/Job/Cyber-Security-Engineer-V/-in-Remote,US?jid=9a3ad441180c8e96",
+    "first_seen": 1782791851
+  },
+  {
+    "hash": "2b25fc46de7862830abaaf027f5056d1f7226c5c",
+    "title": "Sr. Cybersecurity Engineer",
+    "company": "Warner Bros. Discovery",
+    "location": "Atlanta, Fulton County",
+    "url": "https://www.adzuna.com/details/5780768040?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782791895
+  },
+  {
+    "hash": "b22cfc9c212793cc26f2cf75e6d25cd1c51f92c0",
+    "title": "Lead/Staff Embedded Cybersecurity Engineer",
+    "company": "AMD",
+    "location": "Austin, Lonoke County",
+    "url": "https://www.adzuna.com/land/ad/5779221059?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=2FFB596A988D1F6F3D9D46DC17378481436831B0",
+    "first_seen": 1782791939
+  },
+  {
+    "hash": "4437b313612061c4a17fbbfdf0814b17d05ac812",
+    "title": "Cybersecurity Engineer ( W2 direct hire, no C2C )",
+    "company": "System One",
+    "location": "Bloomfield, Allegheny County",
+    "url": "https://www.adzuna.com/land/ad/5765673569?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=D3A50E675BDAD28E0258CA62D17CC7B4066C9F51",
+    "first_seen": 1782791984
+  },
+  {
+    "hash": "060201e22f6829e5fc2c966105fe21cdd457bf0c",
+    "title": "Senior Cybersecurity Engineer (Zero Trust & Continuous Monitoring)",
+    "company": "GovCIO",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5767485270?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=E911B5EF210642AFFA28DBEDFC84C63A3E6349F0",
+    "first_seen": 1782792026
+  },
+  {
+    "hash": "e080125dfab6033c97be41a0b8a662734a97a89f",
+    "title": "Cybersecurity & Infrastructure Engineer",
+    "company": "Consolidated Chassis Management, LLC",
+    "location": "Rockaway, Morris County",
+    "url": "https://www.adzuna.com/land/ad/5781231618?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=60F4E6DD5E42EB1052FCDA1AFCD2A0F6226C352E",
+    "first_seen": 1782792070
+  },
+  {
+    "hash": "a478140f8bb298dbaa0bb23fde273a0a0fa385b1",
+    "title": "Senior Cybersecurity Engineer/Architect - Permanent Residents Only",
+    "company": "Stone Search",
+    "location": "Villa Park, Orange County",
+    "url": "https://www.adzuna.com/land/ad/5772751855?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=90ECEA2DB986840DC1E02726DDA68FF4C5FE4CC1",
+    "first_seen": 1782792113
+  },
+  {
+    "hash": "d754c24d76d3c7827b3904f3079642691b575c4a",
+    "title": "Senior or Lead Product Cybersecurity Engineer",
+    "company": "The Boeing Company",
+    "location": "Pinehurst, Snohomish County",
+    "url": "https://www.adzuna.com/details/5775802391?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792176
+  },
+  {
+    "hash": "c0ca9b17bb60aef510f96927de5b3dc28beb9bb7",
+    "title": "Senior Cybersecurity Engineer - CIAM (Remote)",
+    "company": "Home Depot",
+    "location": "Atlanta, Fulton County",
+    "url": "https://www.adzuna.com/details/5777172976?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792219
+  },
+  {
+    "hash": "5ed6cad2ea9d7958d6373b3fa014191f58c0b2de",
+    "title": "Cybersecurity Engineer",
+    "company": "Essnova Solutions, Inc.",
+    "location": "Washington, Washington, D.C.",
+    "url": "https://www.adzuna.com/details/5775138411?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792262
+  },
+  {
+    "hash": "3eaba42ca1eedd4f31af4bbf98d24f9c99cc46c8",
+    "title": "Cybersecurity Engineer",
+    "company": "STCU",
+    "location": "Liberty Lake, Spokane County",
+    "url": "https://www.adzuna.com/details/5769090471?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792304
+  },
+  {
+    "hash": "34921653da9280097e2c98267da43e54ff19deb2",
+    "title": "Cybersecurity Platform Engineer",
+    "company": "Booz Allen Hamilton",
+    "location": "Massachusetts, US",
+    "url": "https://www.adzuna.com/land/ad/5768689029?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=055955A4AF89F5691CB56D63D16FC001655AD4A8",
+    "first_seen": 1782792348
+  },
+  {
+    "hash": "6164619780d9e4baa68049de581cda07beb8753e",
+    "title": "Cybersecurity Engineer",
+    "company": "ESM",
+    "location": "Tysons, Fairfax County",
+    "url": "https://www.adzuna.com/details/5775280624?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792392
+  },
+  {
+    "hash": "5ccd3e4fcf88efbce3eff7a87b9082b875095ed9",
+    "title": "Cybersecurity Engineer",
+    "company": "McBride",
+    "location": "Hanscom Air Force Base, Middlesex County",
+    "url": "https://www.adzuna.com/details/5768346447?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792436
+  },
+  {
+    "hash": "56f88455eaaccb5b9a8c8333479b2c6dd8958d31",
+    "title": "Cybersecurity Engineer",
+    "company": "KIHOMAC",
+    "location": "Hanscom Air Force Base, Middlesex County",
+    "url": "https://www.adzuna.com/details/5773850050?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792478
+  },
+  {
+    "hash": "c5dd8fa7873013375389707c80413b2b3947fbac",
+    "title": "Cybersecurity Engineer",
+    "company": "Accenture Federal Services",
+    "location": "Arlington, Arlington County",
+    "url": "https://www.adzuna.com/land/ad/5771698354?se=LlPf4jZ08RG1Ec3-_UvSsA&utm_medium=api&utm_source=54182324&v=0CFB2B1FE062FF14A666E028323695F2947B59A1",
+    "first_seen": 1782792519
+  },
+  {
+    "hash": "22dbd25d1c13322265c96b7fe02b01b87ed8c03d",
+    "title": "Cybersecurity Engineer",
+    "company": "California Institute Of Technology Jet Propulsion Laboratory",
+    "location": "US",
+    "url": "https://www.adzuna.com/details/5778727066?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792562
+  },
+  {
+    "hash": "8f8a4d488a6c6b0fbbe8ac91cd689af8eaf0d7a6",
+    "title": "Cybersecurity Engineer",
+    "company": "Tyto Athene",
+    "location": "Virginia Beach, Virginia Beach City",
+    "url": "https://www.adzuna.com/details/5775528240?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792604
+  },
+  {
+    "hash": "ea6afb30dc4b315f18fccc8b66c04ea646e97070",
+    "title": "Cybersecurity Engineer",
+    "company": "Odyssey Systems Consulting Group, Ltd.",
+    "location": "Hanscom Air Force Base, Middlesex County",
+    "url": "https://www.adzuna.com/details/5767990176?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792648
+  },
+  {
+    "hash": "f66eeef5cd43901c9602174741fbd24f361639e7",
+    "title": "Cybersecurity Engineer",
+    "company": "JPI",
+    "location": "Forest Heights, Prince George's County",
+    "url": "https://www.adzuna.com/details/5778935687?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792690
+  },
+  {
+    "hash": "689652e250476bb82f9cc030e886c2b36bba70f9",
+    "title": "Cybersecurity Engineer",
+    "company": "Tyto Athene, LLC",
+    "location": "Virginia Beach, Virginia Beach City",
+    "url": "https://www.adzuna.com/details/5773489420?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792732
+  },
+  {
+    "hash": "ca2dbec160e68f42857927800fe044214658d8f0",
+    "title": "Cybersecurity Engineer",
+    "company": "NexGen Data Systems",
+    "location": "Saint Louis, Saint Louis County",
+    "url": "https://www.adzuna.com/details/5776159882?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792773
+  },
+  {
+    "hash": "ff7a59724c09d4a99d8e813535d1cfd9968b5af6",
+    "title": "Cybersecurity Engineer",
+    "company": "CPI Security",
+    "location": "Charlotte, Mecklenburg County",
+    "url": "https://www.adzuna.com/details/5777224415?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792817
+  },
+  {
+    "hash": "118c729defca083796de7975a25deeae8d80cb1d",
+    "title": "Cybersecurity Engineer",
+    "company": "Craig Technologies",
+    "location": "Manassas, Prince William County",
+    "url": "https://www.adzuna.com/details/5775738182?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792858
+  },
+  {
+    "hash": "6c785d75c4871c59ae1b55717a3cad29252ad38c",
+    "title": "Cybersecurity Engineer",
+    "company": "ComTec Solutions",
+    "location": "Rochester, Monroe County",
+    "url": "https://www.adzuna.com/details/5778699030?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792903
+  },
+  {
+    "hash": "2416795d83dec3d079ec024ec76662cc075a6b91",
+    "title": "Cybersecurity Engineer",
+    "company": "KēSTA I.T.",
+    "location": "Salt Lake County, Utah",
+    "url": "https://www.adzuna.com/details/5767551975?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792949
+  },
+  {
+    "hash": "1571730f61db2c24d8b8047c6453aa2f109768c3",
+    "title": "Cybersecurity Engineer",
+    "company": "First Merchants Brand",
+    "location": "Daleville, Delaware County",
+    "url": "https://www.adzuna.com/details/5777735090?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782792991
+  },
+  {
+    "hash": "2eb99f2a09a358e0d2b8c181e8cd1f24aeb05389",
+    "title": "Cybersecurity Consultant / Concierge Security Engineer 2",
+    "company": "Arctic Wolf Networks",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5780348643?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793039
+  },
+  {
+    "hash": "a660088e28c2254258bf75a556b11d30f8a6d013",
+    "title": "Zero Trust Security Lead",
+    "company": "Sanderson",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781267395?se=uiNf4zZ08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=B9FB3E6FA54AC9A42577EF60DB35C562AF71AC1D",
+    "first_seen": 1782793084
+  },
+  {
+    "hash": "7ced4a716ff3f6f4f208c95129420fb0a7208138",
+    "title": "Zero Trust Architect",
+    "company": "Sanderson",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781267406?se=uiNf4zZ08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=6133EAEA487A546A62013541FA119454005D8517",
+    "first_seen": 1782793130
+  },
+  {
+    "hash": "c95630acb49df5470ffe8e6b076df30abe720d8e",
+    "title": "Operations Engineer",
+    "company": "Ascent Resourcing Limited",
+    "location": "Birmingham, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5781578671?se=uiNf4zZ08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=2D0E1C1E927D85F182A98C821F0087362C105E27",
+    "first_seen": 1782793174
+  },
+  {
+    "hash": "3c6f3d45e84d11f71a501d9982a5d3e68936792b",
+    "title": "Data Pipeline Engineering Specialist (Cybersecurity) (Hybrid)",
+    "company": "Morgan Stanley",
+    "location": "Montréal, Québec",
+    "url": "https://www.adzuna.ca/details/5780536203?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793219
+  },
+  {
+    "hash": "45d53d30686a298414390c6d7e11b116ec54a5e9",
+    "title": "Security Solution Architect",
+    "company": "Tangerine Bank",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5780322730?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793261
+  },
+  {
+    "hash": "2f201b5b46b1927d068bb15477ee1d4c616c9c50",
+    "title": "Copy of PhD Computer Science Expert for AI Training",
+    "company": "Lifted, an Upwork Company™",
+    "location": "Ottawa, Ottawa region",
+    "url": "https://www.adzuna.ca/details/5778941011?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793303
+  },
+  {
+    "hash": "25aeb00a6bf28f7c8f293fc731ddb41778968315",
+    "title": "Senior Consultant, Cloud Security",
+    "company": "BDO Canada",
+    "location": "Calgary, Calgary region",
+    "url": "https://www.adzuna.ca/details/5773592650?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793349
+  },
+  {
+    "hash": "71892fadcf7bea91d03471078206deb1175e7a79",
+    "title": "IT Specialist",
+    "company": "Raytheon Australia",
+    "location": "Adelaide CBD, Adelaide",
+    "url": "https://www.adzuna.com.au/details/5779547074?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793392
+  },
+  {
+    "hash": "66038251aff4023efdf3958e99f35b8b599a5ace",
+    "title": "Senior Naval Architect Technical Officer",
+    "company": "TESSERENT",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5781481654?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793436
+  },
+  {
+    "hash": "7f5b81177421bc1d1bcbbbbbd415dc7ac12f50c2",
+    "title": "Production Operator",
+    "company": "Thales",
+    "location": "Perthville, Bathurst",
+    "url": "https://www.adzuna.com.au/details/5779544776?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793488
+  },
+  {
+    "hash": "b55424fb2824e11ba612d6ac5242753618f06881",
+    "title": "Production Leader",
+    "company": "Thales",
+    "location": "Benalla, Benalla Area",
+    "url": "https://www.adzuna.com.au/details/5781481448?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793532
+  },
+  {
+    "hash": "f6883c260515c11bacf832655a2ec1752f1d4584",
+    "title": "Security and Facilities Officer",
+    "company": "Thales",
+    "location": "South Yarra, Stonnington Area",
+    "url": "https://www.adzuna.com.au/details/5781481433?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793575
+  },
+  {
+    "hash": "dfc61e4999ff43a112252cec9329e92cc66bdf15",
+    "title": "National Security Operations Manager",
+    "company": "Thales",
+    "location": "South Yarra, Stonnington Area",
+    "url": "https://www.adzuna.com.au/details/5774903369?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793621
+  },
+  {
+    "hash": "e7d6c38c457f11613519109daa6eb41dde1aa51f",
+    "title": "Apprentice Boilermaker/Welder",
+    "company": "Thales",
+    "location": "Mulwala, Corowa Area",
+    "url": "https://www.adzuna.com.au/details/5775541879?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793664
+  },
+  {
+    "hash": "ff4958dd995bece803be1ea92ade22a6a1a73a96",
+    "title": "Apprentice - Industrial Painter",
+    "company": "Thales",
+    "location": "Bendigo, Bendigo Region",
+    "url": "https://www.adzuna.com.au/details/5775542568?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793705
+  },
+  {
+    "hash": "09100ef76c6cb390095d647d0bca5eecb14ac806",
+    "title": "Mechanical Fitting & Machining Apprentice",
+    "company": "Thales",
+    "location": "Woolloomooloo, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776884603?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793749
+  },
+  {
+    "hash": "34a77177d04d058de1fda0b872b7909478bf1338",
+    "title": "Apprentice Sheetmetal Worker",
+    "company": "Thales",
+    "location": "Woolloomooloo, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776884602?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793791
+  },
+  {
+    "hash": "040ec9535e96bd29f84b706754d61bdf5afee0e2",
+    "title": "Trainee Mechanical Technician",
+    "company": "Thales",
+    "location": "Woolloomooloo, Sydney",
+    "url": "https://www.adzuna.com.au/details/5776884601?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793835
+  },
+  {
+    "hash": "944103ddf63c625458e953502743571eb798c743",
+    "title": "Apprentice - Electrician",
+    "company": "Thales",
+    "location": "Ironbark, Bendigo",
+    "url": "https://www.adzuna.com.au/details/5776884585?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793879
+  },
+  {
+    "hash": "89f0da4fc7eb4724c07511e3cc17c16cf163a13d",
+    "title": "Apprentice - Heavy Diesel Mechanic",
+    "company": "Thales",
+    "location": "Ironbark, Bendigo",
+    "url": "https://www.adzuna.com.au/details/5776884574?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793921
+  },
+  {
+    "hash": "cd5d1c4edec5452da007a5e4a6805d155046ba66",
+    "title": "Apprentice - Auto Electrician",
+    "company": "Thales",
+    "location": "Ironbark, Bendigo",
+    "url": "https://www.adzuna.com.au/details/5776884615?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782793971
+  },
+  {
+    "hash": "d5ad3a083da56798e88347151e613e449526ee08",
+    "title": "Trainee Electronics Technician",
+    "company": "Thales",
+    "location": "Garden Island, Rockingham Area",
+    "url": "https://www.adzuna.com.au/details/5778415043?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794014
+  },
+  {
+    "hash": "a6b028232b6276ea9a4019a7682d2c3173ff6dd1",
+    "title": "Cybersecurity Auditor - India",
+    "company": "Cornerstone onDemand",
+    "location": "Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5779828276?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794054
+  },
+  {
+    "hash": "92fb3c498bf7bb449376aa01c5b29bd57657e89c",
+    "title": "Customer Engineer, Google Cloud Security",
+    "company": "Google",
+    "location": "Gurgaon, Haryana",
+    "url": "https://www.adzuna.in/details/5771966516?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794097
+  },
+  {
+    "hash": "223afc7afec370fd4b022183f7b23c6306ad2e42",
+    "title": "Security Engineer II",
+    "company": "Tekion",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5776782953?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794150
+  },
+  {
+    "hash": "d5b345197de75e5b89b85fc362862c897697206c",
+    "title": "ML Engineer",
+    "company": "Encora Technologies Pte Ltd",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5777053465?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794192
+  },
+  {
+    "hash": "d6f453d87bd1587cf89bdfa47ddbdfd6190e3ff0",
+    "title": "RPA - Business Analyst",
+    "company": "XenonStack",
+    "location": "Mohali, Punjab",
+    "url": "https://www.adzuna.in/details/5779645012?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794238
+  },
+  {
+    "hash": "9711943d1dbc26ed5a361a0c2196a56782cb9991",
+    "title": "Cyber Security Specialist (Product Security)",
+    "company": "Masimo",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768616064?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794282
+  },
+  {
+    "hash": "c1c9a2850dc677f885c6e8cba07cb268b4dd3bb4",
+    "title": "Cyber Security Engineer",
+    "company": "Emerson",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5769720067?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794326
+  },
+  {
+    "hash": "fc163b74844b46ec715656339ba8503d04997fa7",
+    "title": "Engineer, Information Security_IAM_Keycloak_Fullstack",
+    "company": "Lowe s",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768788767?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794371
+  },
+  {
+    "hash": "1768ecef0bbaf7393be478814c3ab06526a5c50b",
+    "title": "Sr Manager, Chapter Lead IND",
+    "company": "FM India",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768994055?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794413
+  },
+  {
+    "hash": "7b9804eaa8001987e66f732794c02a1b67352d98",
+    "title": "SAP Security Consultant",
+    "company": "Jobgether",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5773968564?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794456
+  },
+  {
+    "hash": "bf235dbf8531a3b15af0b45e9504f1f6e2d15935",
+    "title": "Operations Support Engineer",
+    "company": "Hewlett Packard Enterprise",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5778241143?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794500
+  },
+  {
+    "hash": "270f342a5396ebaea23f48950aa335f014445465",
+    "title": "Manager Incident Response and Threat Intelligence",
+    "company": "Interactive Brokers",
+    "location": "Navi Mumbai, Maharashtra",
+    "url": "https://www.adzuna.in/details/5777066754?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794547
+  },
+  {
+    "hash": "dc100c79e8a42de20b226825bf8cd2c1fa6b4ce7",
+    "title": "Senior Power Management System (PMS) Engineer",
+    "company": "AIDEAS ENGINEERING PVT LIMITED",
+    "location": "Richmond Town, Bengaluru",
+    "url": "https://www.adzuna.in/details/5776519212?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794592
+  },
+  {
+    "hash": "1acea90b59525fc738314687dc396844cda4f042",
+    "title": "Penetration Test Technical Coordinator",
+    "company": "TransUnion",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5768483865?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794637
+  },
+  {
+    "hash": "96e17d1fb2929753875362db098559a3fca14f1b",
+    "title": "Technical Specialist - Cybersecurity",
+    "company": "Fidelity International",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5768477075?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794684
+  },
+  {
+    "hash": "7024ca763f3a25d22ae58daec4beb7d36d9dd852",
+    "title": "System Integration Engineer -Airport (AOCC)",
+    "company": "Thales India Private Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768784840?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794729
+  },
+  {
+    "hash": "87a8f77653f6486fb57bb3de0657e5f29fb1c3f4",
+    "title": "Data Security Engineer",
+    "company": "Hewlett Packard Enterprise",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5776749553?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794773
+  },
+  {
+    "hash": "811a6823977e29e93eb1c6507d9924b02a471d48",
+    "title": "US IT Recruiter (Chennai, India)",
+    "company": "First Soft Solutions",
+    "location": "Velacheri, Chennai",
+    "url": "https://www.adzuna.in/details/5775043228?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794817
+  },
+  {
+    "hash": "af9ec80ed9e9eca786b1790c5139be6f310e8d9b",
+    "title": "Technical Cybersecurity Intern",
+    "company": "CyboSec Technologies",
+    "location": "Coimbatore South, Coimbatore",
+    "url": "https://www.adzuna.in/details/5764691414?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794859
+  },
+  {
+    "hash": "31c2e33eb69c19f38e6e0f8e6d35d670eed63a8d",
+    "title": "Sourcing Specialist",
+    "company": "HP",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5774028266?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794911
+  },
+  {
+    "hash": "64ce54652195bfacd1c205655f82b605d91d12ac",
+    "title": "Software Engineering Technical Leader",
+    "company": "Cisco Systems",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5780529539?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794952
+  },
+  {
+    "hash": "ba1fa417b48a992d8cd98381885f8891e57579aa",
+    "title": "Manager - Technical Program Management - Cybersecurity",
+    "company": "Freshworks",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5766103422?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782794997
+  },
+  {
+    "hash": "e779e50d0baa27c962b861ca1fa3c680c9a5a1f2",
+    "title": "Senior Manager, Information Security",
+    "company": "Lowe s",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768788883?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795040
+  },
+  {
+    "hash": "d89a275b3672f38512100733955e234446c4506c",
+    "title": "IT Standards & Control Framework Analyst",
+    "company": "GSK",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5765999235?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795084
+  },
+  {
+    "hash": "0ab7982681e5c0ecc731e49308e80026bb306ed6",
+    "title": "Sr. Security Engineer, Penetration Testing",
+    "company": "Warner Bros. Discovery",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5774235380?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795126
+  },
+  {
+    "hash": "de6fac0a060a815c927e091296897e243bde38f9",
+    "title": "Senior Security Engineer",
+    "company": "Socure",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5775349618?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795172
+  },
+  {
+    "hash": "1f6b2cc9180c6f7497b6d924e630d1aaddb3ad4a",
+    "title": "Sr Engineer, Information Security - Oauth_IAM",
+    "company": "Lowe s",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5768788778?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795213
+  },
+  {
+    "hash": "203dac0a9bc31b1aac366f60c43f7ae94aea8536",
+    "title": "Manager, Offensive Security & Penetration Testing",
+    "company": "Warner Bros. Discovery",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5774235378?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795255
+  },
+  {
+    "hash": "a263a0a6a633e34a8201622ce861caa9dbc33ffd",
+    "title": "Cyber Security Manager",
+    "company": "GKN Automotive",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5767130345?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795299
+  },
+  {
+    "hash": "eb6fec09330653ee60f32b5acbe66b61c4f7ded9",
+    "title": "CyberArk Implementation-Senior Associate",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5771950409?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795346
+  },
+  {
+    "hash": "f0287b558f7e8a9cb0bd1a0cfa69a370b0806a1f",
+    "title": "Data Privacy - Associate",
+    "company": "PricewaterhouseCoopers",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5771978856?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795388
+  },
+  {
+    "hash": "898a8e70e0d280ab59f4888c234ae7d1c833de4d",
+    "title": "Telecoms Maintenance Engineer",
+    "company": "Flotek",
+    "location": "St. Asaph",
+    "url": "https://www.reed.co.uk/jobs/telecoms-maintenance-engineer/57069801",
+    "first_seen": 1782795436
+  },
+  {
+    "hash": "9857c3ed78499e323419735a74819ce24b4a016e",
+    "title": "Telecoms Helpdesk Technician (Desk-Based)",
+    "company": "Flotek",
+    "location": "Bridgend",
+    "url": "https://www.reed.co.uk/jobs/telecoms-helpdesk-technician-desk-based/57069790",
+    "first_seen": 1782795478
+  },
+  {
+    "hash": "0fe00d4f637c36ae23b5c63c31449e1573f0f660",
+    "title": "IT Support Engineer",
+    "company": "Cathcart Technology",
+    "location": "Edinburgh",
+    "url": "https://www.reed.co.uk/jobs/it-support-engineer/57067549",
+    "first_seen": 1782795522
+  },
+  {
+    "hash": "0a9c858563e99edf666480ece4cd82b415f98a09",
+    "title": "Data Scientist - JIATF",
+    "company": "CACI",
+    "location": "Alexandria, VA",
+    "url": "https://searchcareers.caci.com/careers/job/1443151190532",
+    "first_seen": 1782795600
+  },
+  {
+    "hash": "4f56b85dfff6b9240a4c206abeb827df72dcd704",
+    "title": "Data Scientist",
+    "company": "Forhyre",
+    "location": "New York City, New York",
+    "url": "https://www.adzuna.com/land/ad/5781757962?se=3myJakB08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=E2B40E113F1386C29FF55B56925D1B7F9F019B64",
+    "first_seen": 1782795644
+  },
+  {
+    "hash": "8eb87d635a46c304f3c419c5cf128f76f51675ae",
+    "title": "Data Scientist",
+    "company": "Electronic Consulting Services, Inc ",
+    "location": "State Farm, Arlington County",
+    "url": "https://www.adzuna.com/land/ad/5781560437?se=3myJakB08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=586C08ECE4FCB23AA1363BB6CD075297450DE9CF",
+    "first_seen": 1782795688
+  },
+  {
+    "hash": "6a47fb8071eb5a5525b065ec96b48896e46e9714",
+    "title": "Data Scientist",
+    "company": "Kaizen Technologies",
+    "location": "Edison, El Paso County",
+    "url": "https://www.adzuna.com/land/ad/5781717613?se=3myJakB08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=4A4A6D7D9F83C896ECC89785EF81DE4AA2BFD5B3",
+    "first_seen": 1782795730
+  },
+  {
+    "hash": "55a4ea9ce43fc075bf445c0fb39b3cfee479a8d2",
+    "title": "Senior Data Scientist",
+    "company": "Kforce Technology Staffing",
+    "location": "Tampa Palms, Hillsborough County",
+    "url": "https://www.adzuna.com/land/ad/5781560181?se=3myJakB08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=8EA6A9A0542FE678E0CF99BA6A9593C6052419C8",
+    "first_seen": 1782795774
+  },
+  {
+    "hash": "a2b2ebbfbdd5940ecc8fe6089ead5a865f3e90d2",
+    "title": "Senior Data Scientist",
+    "company": "GovCIO",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5781564502?se=3myJakB08RGH4oMZTyUqAQ&utm_medium=api&utm_source=54182324&v=640640EA86944D5D6925E3C35DAF6BD72ABF1DB6",
+    "first_seen": 1782795816
+  },
+  {
+    "hash": "ac1054908574c0394d2ca7ab97937680fce9bc93",
+    "title": "Data Scientist II",
+    "company": "TD Bank",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5775819669?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795860
+  },
+  {
+    "hash": "e726acf4d10b8d8ba565e0d135b5d8a51e81dced",
+    "title": "Business Analyst",
+    "company": "Bupa",
+    "location": "South Yarra, Stonnington Area",
+    "url": "https://www.adzuna.com.au/details/5777313923?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795901
+  },
+  {
+    "hash": "712e6344ff442711c566ba1947ab8c6042ef6300",
+    "title": "Senior Data Analyst",
+    "company": "Centorrino Technologies",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5776595775?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795945
+  },
+  {
+    "hash": "b3d82189365e8e63966845b7777cee165411fecf",
+    "title": "Senior Data Analyst",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5776592807?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782795987
+  },
+  {
+    "hash": "2b0872d02e48e7d19ab2e580be81733453d83d92",
+    "title": "Undergraduate Analyst – Liquid Markets Group",
+    "company": "QIC Australia",
+    "location": "Brisbane CBD, Brisbane",
+    "url": "https://www.adzuna.com.au/details/5774062493?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782796029
+  },
+  {
+    "hash": "83a51d3b580448c1aebf8cf5ba0ef4e0c9969f0c",
+    "title": "Senior Data Scientist",
+    "company": "Jiostar India",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767227600?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782796073
+  },
+  {
+    "hash": "735ea056e784eb9881cd2c4f1efe33d090d1e399",
+    "title": "Applied Data Scientist",
+    "company": "Cognyte",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5767397725?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782796114
+  },
+  {
+    "hash": "34dcc9327eebbb442c12bfaf4a59e41c0c8879dd",
+    "title": "Advanced Data Scientist",
+    "company": "Honeywell",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5775274610?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782796155
+  },
+  {
+    "hash": "394056558010001de0ba437640624742e5c509fe",
+    "title": "Head Data Science",
+    "company": "Unnati",
+    "location": "Delhi, India",
+    "url": "https://www.adzuna.in/details/5767397560?utm_medium=api&utm_source=54182324",
+    "first_seen": 1782796197
+  },
+  {
+    "hash": "405cf34613c3ddb0356af7a131d8d287218cec1b",
+    "title": "Senior QA Engineer – Mobile (Manual + Automation)",
+    "company": "Apexon",
+    "location": "Bethesda, MD",
+    "url": "https://www.linkedin.com/jobs/view/senior-qa-engineer-%E2%80%93-mobile-manual-%2B-automation-at-apexon-4434110986",
+    "first_seen": 1782796277
+  },
+  {
+    "hash": "220be37be85df6c718db4dc82d078f1cdfec1f7c",
+    "title": "QA/Automation Tester",
+    "company": "GDIT",
+    "location": "Washington, DC",
+    "url": "https://www.ziprecruiter.com/c/General-Dynamics-Information-Technology/Job/QA-Automation-Tester/-in-Washington,DC?jid=5235cd5b358531ba",
+    "first_seen": 1782796318
+  },
+  {
+    "hash": "8590af0cbd987e1e9cbe597b00497f3bf78e38ff",
+    "title": "Engineer, QA Automation",
+    "company": "Verint Financial Compliance",
+    "location": "Columbia, MD",
+    "url": "https://www.linkedin.com/jobs/view/engineer-qa-automation-at-verint-financial-compliance-4434738024",
+    "first_seen": 1782796361
+  },
+  {
+    "hash": "cce310b409c00717ec60cd62a680ad17f63d923f",
+    "title": "QA Automation Test Engineer",
+    "company": "VirtualVocations",
+    "location": "Alexandria, VA",
+    "url": "https://www.talent.com/view?id=535047071201165328",
+    "first_seen": 1782796405
+  },
+  {
+    "hash": "493d643bac4a1fdb64776af42cafb789ab01bf69",
+    "title": "QA Automation Engineer",
+    "company": "LTIMindtree",
+    "location": "Seattle, King County",
+    "url": "https://www.adzuna.com/land/ad/5781720713?se=Nlgw_EF08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=F71677F1B93EED6D0563304D00FF52A1FAA30E3C",
+    "first_seen": 1782796446
+  },
+  {
+    "hash": "ab80dfd056c99a77b9d165337d7893ee3390d750",
+    "title": "QA Automation Lead",
+    "company": "Precision Technologies",
+    "location": "Chicago, Cook County",
+    "url": "https://www.adzuna.com/land/ad/5781720732?se=Nlgw_EF08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=EEF896A4B907D02DEDC56A6ADF616263F76A38A0",
+    "first_seen": 1782796490
+  },
+  {
+    "hash": "3779514683012c7800452ac72e2f383c5ca0fb9f",
+    "title": "QA Automation Engineer",
+    "company": "Code Repo",
+    "location": "Phoenix, Maricopa County",
+    "url": "https://www.adzuna.com/land/ad/5781495414?se=Nlgw_EF08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=F77BEB3780AE593E1CC8A53A5910C7133ADEBCF9",
+    "first_seen": 1782796533
+  },
+  {
+    "hash": "ae8a3b44b75cb345df8333c6ae67202663748de4",
+    "title": "QA Automation Engineer",
+    "company": "Fusion Global Solutions",
+    "location": "Highland Park, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5781432313?se=Nlgw_EF08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=366C4CF9C61963DFEBC99775F26DE0410C2270CA",
+    "first_seen": 1782796578
+  },
+  {
+    "hash": "a80200229684f3dab90270587b30430ebcbc7425",
+    "title": "QA Automation Engineer",
+    "company": "Spar Information Systems",
+    "location": "The Colony, Denton County",
+    "url": "https://www.adzuna.com/land/ad/5781282440?se=Nlgw_EF08RG5B_ZD6wKS8Q&utm_medium=api&utm_source=54182324&v=E6A1AF1BA7DF299D4CDA56602FD43B873F86457F",
+    "first_seen": 1782796623
   }
 ]
