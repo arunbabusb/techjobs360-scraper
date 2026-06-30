@@ -1419,12 +1419,12 @@ SENIORITY_KEYWORDS = {
 ROLE_KEYWORDS = {
     "genai": ["genai", "generative ai", "agentic ai", "ai engineer", "llm", "large language model", "rag", "prompt engineer", "forward deployed engineer"],
     "data_engineering": ["data engineer", "data engineering", "etl", "elt", "airflow", "dbt", "spark", "data pipeline", "data warehouse", "analytics engineer"],
-    "data": ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer"],
-    "security": ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer"],
-    "devops": ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd"],
-    "fullstack": ["full stack", "full-stack", "fullstack"],
-    "backend": ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer"],
-    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "shopify developer"],
+    "data": ["data scientist", "machine learning", "ml engineer", "applied scientist", "research scientist", "computer vision", "nlp", "data analyst", "business intelligence", "bi engineer", "bi developer", "data architect", "decision scientist", "deep learning engineer"],
+    "security": ["cybersecurity", "security engineer", "security analyst", "application security", "appsec", "soc analyst", "penetration tester", "product security", "infosec", "privacy engineer", "security architect", "iam engineer", "grc analyst", "vulnerability management", "incident response", "security operations center", "cloud security engineer", "devsecops"],
+    "devops": ["devops", "site reliability", "sre", "platform engineer", "infrastructure engineer", "cloud engineer", "cloud architect", "solutions architect", "solution architect", "delivery solutions architect", "resident solutions architect", "kubernetes", "terraform", "ci/cd", "network engineer", "systems administrator", "system administrator", "database administrator", "linux administrator", "cloud operations", "release engineer", "observability engineer"],
+    "fullstack": ["full stack", "full-stack", "fullstack", "mern stack", "mean stack"],
+    "backend": ["backend", "back-end", "back end", "api engineer", "server-side", "java developer", "python developer", "golang developer", "node.js developer", "ruby developer", "php developer", ".net developer", "c# developer", "c++ developer", "scala developer", "rust developer", "django developer", "spring boot developer", "rails developer", "laravel developer"],
+    "frontend": ["frontend", "front-end", "front end", "react developer", "angular developer", "vue developer", "javascript developer", "typescript developer", "ui engineer", "shopify developer", "next.js developer", "nextjs developer", "svelte developer", "ui developer"],
     "mobile": ["ios developer", "android developer", "mobile developer", "react native", "flutter developer", "swift developer", "kotlin developer"],
     "qa": ["qa engineer", "qa analyst", "qa manager", "quality assurance", "quality engineer", "software test engineer", "test engineer", "sdet", "qa automation", "test automation", "automation tester", "development test"],
     "mechanical": ["mechanical engineer", "mechanical engineering", "robotics engineer", "aerospace engineer", "automotive engineer", "solidworks", "autocad", "hvac", "thermal engineering"],
@@ -1432,10 +1432,10 @@ ROLE_KEYWORDS = {
     "civil": ["civil engineer", "civil engineering", "structural engineer", "construction engineer", "civil structural"],
     "manufacturing": ["manufacturing engineer", "production engineer", "production engineering", "industrial engineer", "chemical engineer", "process engineer", "maintenance engineer", "methodes maintenance", "assembly", "six sigma", "lean manufacturing"],
     "hardware": ["hardware engineer", "embedded software engineer", "embedded systems", "firmware engineer", "firmware", "fpga", "asic"],
-    "design": ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma"],
+    "design": ["ux designer", "ui designer", "ui/ux designer", "ux/ui designer", "product designer", "interaction designer", "visual designer", "graphic designer", "web designer", "ux researcher", "design lead", "figma", "design systems", "service designer", "motion designer"],
     "engineering_management": ["engineering manager", "engineering management", "head of engineering", "director of engineering", "engineering director", "vp of engineering", "vp engineering"],
-    "project_management": ["project manager", "project management", "programme manager", "program manager", "program management", "programme management", "technical program manager", "technical programme manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "pmo", "delivery manager", "delivery lead"],
-    "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer"],
+    "project_management": ["project manager", "project management", "programme manager", "program manager", "program management", "programme management", "technical program manager", "technical programme manager", "technical product manager", "product manager", "product owner", "scrum master", "pmp", "pmo", "delivery manager", "delivery lead", "technical project manager", "agile coach", "release train engineer"],
+    "software": ["software engineer", "software developer", "software architect", "web developer", "web engineer", "application developer", "application engineer", "aem engineer", "gtm engineer", "sap consultant", "s/4hana", "developer", "programmer", "software development engineer", "member of technical staff"],
 }
 
 # Tie-break order for classify_job(): most-specific role first, the broad
@@ -1551,6 +1551,11 @@ OFF_CAMPUS_KEYWORDS = (
     "campus recruitment", "campus placement", "campus placements", "pool campus",
 )
 
+# Canonical (name, slug) for the experience-level categories, kept as constants
+# so seniority_category_terms() and the canonical-name map below can't drift.
+OFF_CAMPUS_CATEGORY = ("Off-Campus Drive", "off-campus")
+FRESHER_CATEGORY = ("Fresher & Entry-Level", "fresher")
+
 def seniority_category_terms(title: str, description: str, seniority: str = "") -> List[Tuple[str, str]]:
     """Return (name, slug) job-category terms for a listing's experience level.
 
@@ -1563,9 +1568,9 @@ def seniority_category_terms(title: str, description: str, seniority: str = "") 
     is_off_campus = any(k in txt for k in OFF_CAMPUS_KEYWORDS)
     is_fresher = is_off_campus or seniority == "junior" or any(k in txt for k in FRESHER_KEYWORDS)
     if is_off_campus:
-        terms.append(("Off-Campus Drive", "off-campus"))
+        terms.append(OFF_CAMPUS_CATEGORY)
     if is_fresher:
-        terms.append(("Fresher & Entry-Level", "fresher"))
+        terms.append(FRESHER_CATEGORY)
     return terms
 
 # Cache of label -> WP term ID for the "job-categories" taxonomy, populated
@@ -1573,6 +1578,40 @@ def seniority_category_terms(title: str, description: str, seniority: str = "") 
 # which were read once from the live site's /wp-json/wp/v2/job-types).
 _JOB_CATEGORY_CACHE: Dict[str, Optional[int]] = {}
 _JOB_CATEGORY_ENDPOINT_MISSING = False
+# Terms whose name we've already reconciled this run, so we don't re-PATCH on
+# every job that resolves the same category.
+_JOB_CATEGORY_NAME_OK: set = set()
+
+
+def _rename_job_category_if_stale(session, term_id: int, current_name: Optional[str],
+                                  desired_name: str) -> bool:
+    """PATCH a job-categories term's display name to ``desired_name`` when the
+    live name differs (e.g. an auto-title-cased "Genai" -> "GenAI & LLM").
+
+    Only the visible label changes — the slug, term id and archive URL are
+    untouched, so existing links keep working. Best-effort: tries the plain REST
+    path first, then the WAF-safe ``?rest_route=`` form the rest of this module
+    uses for writes. Returns True on a successful rename.
+    """
+    if not desired_name or term_id in _JOB_CATEGORY_NAME_OK:
+        return False
+    if (current_name or "").strip() == desired_name.strip():
+        _JOB_CATEGORY_NAME_OK.add(term_id)
+        return False
+    base = WP_URL.rstrip("/")
+    for url in (f"{base}/wp-json/wp/v2/job-categories/{term_id}",
+                f"{base}/?rest_route=/wp/v2/job-categories/{term_id}"):
+        try:
+            r = session.post(url, json={"name": desired_name}, timeout=15)
+            if r.status_code in (200, 201):
+                _JOB_CATEGORY_NAME_OK.add(term_id)
+                logger.info("Renamed job-category %s: %r -> %r", term_id, current_name, desired_name)
+                return True
+        except Exception:
+            continue
+    logger.warning("Could not rename job-category %s (%r -> %r)", term_id, current_name, desired_name)
+    return False
+
 
 def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Optional[int]:
     """Look up (or create) a WP Job Manager job-categories term by name, caching the result.
@@ -1600,6 +1639,12 @@ def _get_or_create_job_category_id(label: str, slug: Optional[str] = None) -> Op
         existing = resp.json()
         if existing:
             term_id = existing[0]["id"]
+            # Heal a stale/mis-cased display name on an already-existing term.
+            # Terms auto-created from a slug come out title-cased ("Genai",
+            # "Qa Testing"); reusing the id without correcting the name leaves
+            # those ugly labels live forever. The slug (archive URL) never
+            # changes, so this is a safe, visitor-facing polish.
+            _rename_job_category_if_stale(sess, term_id, existing[0].get("name"), label)
             _JOB_CATEGORY_CACHE[label] = term_id
             return term_id
 
@@ -1646,6 +1691,58 @@ CATEGORY_GROUPS = {
 # child slug -> (parent name, parent slug)
 CHILD_TO_PARENT = {c: p for p, kids in CATEGORY_GROUPS.items() for c in kids}
 
+# ── Canonical display names keyed by slug (single source of truth) ───────────
+# Every slug the scraper can assign, mapped to the human-friendly label it
+# SHOULD show. Used to heal terms that were auto-created title-cased from their
+# slug (e.g. "Genai" -> "GenAI & LLM", "Qa Testing" -> "QA & Testing") without
+# touching the slug/URL. Covers leaf roles, the experience tags and the umbrella
+# parents so the whole Job-Categories menu reads cleanly.
+CANONICAL_CATEGORY_NAMES: Dict[str, str] = {}
+for _name, _slug in ROLE_CATEGORIES.values():
+    CANONICAL_CATEGORY_NAMES[_slug] = _name
+for _name, _slug in (OFF_CAMPUS_CATEGORY, FRESHER_CATEGORY):
+    CANONICAL_CATEGORY_NAMES[_slug] = _name
+for (_pname, _pslug) in CATEGORY_GROUPS:
+    CANONICAL_CATEGORY_NAMES[_pslug] = _pname
+
+
+def normalize_category_names(session=None) -> int:
+    """Rename every job-category whose live display name differs from its
+    canonical label in CANONICAL_CATEGORY_NAMES. Slug/URL are never changed.
+
+    Idempotent and best-effort, so the weekly hierarchy workflow and the daily
+    live-categorisation run both heal mis-cased/legacy names site-wide without a
+    full scrape. Returns the number of terms renamed.
+    """
+    if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    sess = session or wp_session()
+    base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
+    renamed = 0
+    page = 1
+    try:
+        while True:
+            r = sess.get(base, params={"per_page": 100, "page": page, "hide_empty": "false",
+                                       "_fields": "id,slug,name"}, timeout=30)
+            if r.status_code in (400, 404):  # past last page / endpoint missing
+                break
+            r.raise_for_status()
+            batch = r.json()
+            if not batch:
+                break
+            for t in batch:
+                desired = CANONICAL_CATEGORY_NAMES.get(t.get("slug"))
+                if desired and _rename_job_category_if_stale(sess, t["id"], t.get("name"), desired):
+                    renamed += 1
+            if len(batch) < 100:
+                break
+            page += 1
+    except Exception as e:
+        logger.warning("normalize_category_names: %s", e)
+    if renamed:
+        logger.info("normalize_category_names: renamed %d term(s)", renamed)
+    return renamed
+
 
 def ensure_category_hierarchy(session=None) -> int:
     """Create the umbrella parent categories and nest each canonical leaf under
@@ -1659,6 +1756,10 @@ def ensure_category_hierarchy(session=None) -> int:
     sess = session or wp_session()
     base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
     write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-categories"  # WAF-safe fallback
+
+    # Heal any mis-cased/legacy leaf names (e.g. "Genai" -> "GenAI & LLM") before
+    # building the parent tree, so the menu shows canonical labels end to end.
+    normalize_category_names(sess)
 
     terms: Dict[str, Dict] = {}
     page = 1
