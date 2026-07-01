@@ -455,16 +455,11 @@ add_filter( 'the_content', function( $content ) {{
                                 auth=AUTH, timeout=15)
                 break
 
-    # No "slug" field: WP core's Plugins REST controller treats a present
-    # "slug" as an install-from-WordPress.org request (plugins_api()) and
-    # ignores the uploaded file, which 404s ("Plugin not found") for a slug
-    # that isn't a published .org plugin. Sending just the file lets WP
-    # derive the slug from the zip's own folder name, like a manual upload.
     r = requests.post(
         f"{WP_URL}/wp-json/wp/v2/plugins",
         auth=AUTH,
         files={"file": ("techjobs360-styles.zip", buf.read(), "application/zip")},
-        data={"status": "active"},
+        data={"slug": "techjobs360-styles", "status": "active"},
         timeout=30,
     )
     if r.status_code in (200, 201):
