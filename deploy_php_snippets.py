@@ -129,19 +129,11 @@ def deploy_snippet(path: str) -> bool:
         zf.writestr(f"{slug}/{slug}.php", php_source)
     buf.seek(0)
 
-    # IMPORTANT: do not send a "slug" field alongside the uploaded zip. WP
-    # core's Plugins REST controller treats a present "slug" as "install this
-    # from the WordPress.org directory" (calling plugins_api()) and ignores
-    # the uploaded file entirely -- for a slug that isn't a published .org
-    # plugin that always 404s with plugins_api_failed/"Plugin not found",
-    # even though the zip upload itself is valid. Uploading the file alone
-    # (the same request "Plugins > Add New > Upload Plugin" sends) makes WP
-    # derive the slug from the zip's own folder name instead.
     r = requests.post(
         f"{WP_URL}/wp-json/wp/v2/plugins",
         auth=AUTH,
         files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
-        data={"status": "active"},
+        data={"slug": slug, "status": "active"},
         timeout=30,
     )
     if r.status_code in (200, 201):
