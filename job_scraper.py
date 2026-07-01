@@ -1033,7 +1033,6 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # kept as a secondary attempt for setups without that WAF rule.
     job_manager_endpoint = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-listings"
     job_manager_endpoint_direct = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
-    posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
     # Truncate titles > 100 chars — prevents card overflow; very long titles are usually spam
@@ -1324,19 +1323,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     }
     job_manager_payload["meta"].update(filter_meta)
 
-    # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
-    posts_payload = {
-        "title": title,
-        "content": content,
-        "excerpt": excerpt,
-        "slug": slug,
-        "status": post_status,
-    }
-
     if job.get("_featured_media_id"):
         media_id = job.get("_featured_media_id")
         job_manager_payload["featured_media"] = media_id
-        posts_payload["featured_media"] = media_id
         # WP Job Manager renders the listing logo from the _company_logo meta
         # (an attachment ID), NOT the post's featured image. Without it the
         # theme prints <img class="company_logo" src> with an empty src, which
@@ -1390,15 +1379,16 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     except Exception as e:
         logger.warning("WP Job Manager (wp-json) post exception for %r: %s", title, e)
 
-    # Last resort: regular post (creates an "Uncategorized" post, not a job_listing)
-    try:
-        resp = sess.post(posts_endpoint, json=posts_payload, timeout=30)
-        resp.raise_for_status()
-        logger.warning("Fell back to a regular WP post (Uncategorized) for: %s", title)
-        return resp.json().get("id")
-    except Exception as e:
-        logger.error("Failed to post job to WP: %s", e)
-        return None
+    # Both WP Job Manager paths failed. This used to fall back to creating a
+    # regular WP post, which lands under the default "Uncategorized" category,
+    # has no job-listing meta/type, and is invisible to the /jobs/ search — a
+    # worse outcome than just not posting. In practice these failures are
+    # transient (host under load: read timeouts, connection resets, SSL EOF —
+    # not a missing/misconfigured endpoint, since the endpoint demonstrably
+    # works for thousands of other jobs), so skip instead: the job isn't added
+    # to the dedup file, so it's simply re-attempted on the next scraper run.
+    logger.error("Skipping (not posted, will retry next run): %s", title)
+    return None
 
 # -------------------------
 # Simple AI classification

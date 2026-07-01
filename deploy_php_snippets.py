@@ -61,6 +61,11 @@ SNIPPETS = [
     # Location facet), but coexists with them harmlessly — they use different
     # field names and hooks. Registers the _tj_* meta the scraper writes.
     "techjobs360-smart-filters.php",
+    # Stops LiteSpeed's "Cache Mobile" option from sending Vary: User-Agent,
+    # which was fragmenting the page cache per exact visitor UA string (see
+    # file docblock — live testing showed almost every distinct browser/OS
+    # string was a fresh cache miss).
+    "techjobs360-cache-fix.php",
 ]
 
 
