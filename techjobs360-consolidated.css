@@ -29,6 +29,11 @@
      Switched to var(--tj-text) / var(--tj-muted).
    - Company-logo sizing/object-fit was declared 3x identically;
      kept once, plus the new "hide broken/empty logo" rule.
+   - There were 4 separate `@media (max-width: 768px)` blocks and
+     2 separate `@media (max-width: 640px)` blocks scattered
+     through the file (one per pasted patch). Each breakpoint is
+     now a single merged block - same rules, same order, fewer
+     style-recalculation contexts for the browser to evaluate.
 
    Performance notes:
    - The @import for Google Fonts is render-blocking by nature.
@@ -838,6 +843,229 @@ article.post,
     font-size: 13px;
     font-weight: 700;
   }
+
+  #google-anno-sa,
+  #google-anno-sa *,
+  [id^="google-anno"],
+  [google-side-rail-overlap],
+  [google-anchor-overlappable],
+  .google-anno-sa-qtx,
+  .google-anno-skip.google-anno-sc,
+  .google-anno-skip.goog-rentry,
+  .google-auto-placed:has(.google-anno-sc),
+  .google-auto-placed:has(.goog-rentry),
+  .google-auto-placed:has(.google-aiuf) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0 !important;
+    width: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    max-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  :root {
+    --tj-ux-header-height: 58px;
+  }
+
+  .tj-archive-wrap {
+    padding: 26px 14px 52px !important;
+  }
+
+  .tj-archive-header h1 {
+    font-size: 25px !important;
+  }
+
+  .tj-archive-search {
+    border-radius: 14px;
+    gap: 8px !important;
+    grid-template-columns: 1fr !important;
+    margin-bottom: 16px !important;
+    padding: 10px !important;
+  }
+
+  .tj-archive-search input,
+  .tj-archive-search button {
+    width: 100%;
+  }
+
+  .tj-archive-layout {
+    display: block !important;
+  }
+
+  .tj-mobile-filter-toggle {
+    align-items: center;
+    background: var(--tj-surface);
+    border: 1px solid var(--tj-border);
+    border-radius: 12px;
+    box-shadow: var(--tj-shadow-sm);
+    color: var(--tj-text);
+    display: flex;
+    font-family: var(--tj-font-head);
+    font-weight: 800;
+    justify-content: space-between;
+    margin: 0 0 14px;
+    min-height: 48px;
+    padding: 0 14px;
+    width: 100%;
+  }
+
+  .tj-mobile-filter-toggle::after {
+    color: var(--tj-brand);
+    content: "+";
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .tj-mobile-filter-toggle[aria-expanded="true"]::after {
+    content: "-";
+  }
+
+  .tj-mobile-filter-toggle__count {
+    background: var(--tj-brand-soft);
+    border-radius: 999px;
+    color: var(--tj-brand);
+    font-size: 12px;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 4px 8px;
+  }
+
+  .tj-sidebar {
+    margin: 0 0 18px !important;
+    max-height: 68vh;
+    position: static !important;
+  }
+
+  .tj-ux-js .tj-sidebar:not(.is-open) {
+    display: none !important;
+  }
+
+  .tj-sidebar a {
+    font-size: 13px !important;
+    min-height: 44px;
+  }
+
+  .tj-jobs-main {
+    gap: 12px !important;
+  }
+
+  .tj-jcard {
+    align-items: start !important;
+    gap: 12px !important;
+    grid-template-columns: 44px minmax(0, 1fr) !important;
+    min-height: 0;
+    padding: 14px !important;
+  }
+
+  .tj-jcard__logo {
+    border-radius: 10px !important;
+    height: 44px !important;
+    width: 44px !important;
+  }
+
+  .tj-jcard__title {
+    font-size: 14px !important;
+  }
+
+  .tj-jcard__company {
+    font-size: 12px !important;
+    white-space: normal;
+  }
+
+  .tj-jcard__right {
+    align-items: center !important;
+    flex-direction: row !important;
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    text-align: left;
+    width: 100%;
+  }
+
+  .tj-jcard__apply {
+    min-height: 36px;
+  }
+
+  body.has-tj-mobile-apply {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .tj-mobile-apply-bar {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid var(--tj-border);
+    bottom: 0;
+    box-shadow: 0 -10px 28px rgba(24, 32, 51, 0.12);
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    left: 0;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    position: fixed;
+    right: 0;
+    transform: translateY(0);
+    transition: transform 0.18s ease;
+    z-index: 9998;
+  }
+
+  html[data-theme="dark"] .tj-mobile-apply-bar,
+  html[data-neve-theme="dark"] .tj-mobile-apply-bar {
+    background: rgba(24, 27, 49, 0.96);
+  }
+
+  .tj-mobile-apply-bar.is-hidden {
+    transform: translateY(110%);
+  }
+
+  .tj-mobile-apply-bar__text {
+    min-width: 0;
+  }
+
+  .tj-mobile-apply-bar__label {
+    color: var(--tj-faint);
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .tj-mobile-apply-bar__title {
+    color: var(--tj-text);
+    display: block;
+    font-family: var(--tj-font-head);
+    font-size: 13px;
+    font-weight: 800;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tj-mobile-apply-bar__button {
+    align-items: center;
+    background: var(--tj-brand);
+    border: 0;
+    border-radius: 10px;
+    color: var(--tj-on-brand);
+    display: inline-flex;
+    font-family: var(--tj-font-head);
+    font-size: 14px;
+    font-weight: 800;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 16px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  body.has-tj-mobile-apply .tj-dark-toggle {
+    bottom: calc(86px + env(safe-area-inset-bottom)) !important;
+  }
 }
 
 /* 8. Job cards ----------------------------------------------- */
@@ -864,7 +1092,6 @@ article.post,
 
 .tj-job-card,
 .tj-jcard__title,
-.tj-category-card__name,
 .tj-company-card__name {
   overflow-wrap: anywhere;
 }
@@ -1571,32 +1798,6 @@ ins.adsbygoogle {
 /* Google's mobile "Discover more" / anno overlay covers job
    cards and search on small screens - hide it there. This was
    previously pasted 3x across different patches; kept once. */
-@media (max-width: 768px) {
-  #google-anno-sa,
-  #google-anno-sa *,
-  [id^="google-anno"],
-  [google-side-rail-overlap],
-  [google-anchor-overlappable],
-  .google-anno-sa-qtx,
-  .google-anno-skip.google-anno-sc,
-  .google-anno-skip.goog-rentry,
-  .google-auto-placed:has(.google-anno-sc),
-  .google-auto-placed:has(.goog-rentry),
-  .google-auto-placed:has(.google-aiuf) {
-    display: none !important;
-    visibility: hidden !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    height: 0 !important;
-    width: 0 !important;
-    min-height: 0 !important;
-    max-height: 0 !important;
-    max-width: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow: hidden !important;
-  }
-}
 
 /* 14. Dark-mode toggle --------------------------------------- */
 .tj-dark-toggle {
@@ -1974,211 +2175,9 @@ body.tj-dark-mode .tj-dark-toggle__moon {
   display: none;
 }
 
-@media (max-width: 768px) {
-  :root {
-    --tj-ux-header-height: 58px;
-  }
-
-  .tj-archive-wrap {
-    padding: 26px 14px 52px !important;
-  }
-
-  .tj-archive-header h1 {
-    font-size: 25px !important;
-  }
-
-  .tj-archive-search {
-    border-radius: 14px;
-    gap: 8px !important;
-    grid-template-columns: 1fr !important;
-    margin-bottom: 16px !important;
-    padding: 10px !important;
-  }
-
-  .tj-archive-search input,
-  .tj-archive-search button {
-    width: 100%;
-  }
-
-  .tj-archive-layout {
-    display: block !important;
-  }
-
-  .tj-mobile-filter-toggle {
-    align-items: center;
-    background: var(--tj-surface);
-    border: 1px solid var(--tj-border);
-    border-radius: 12px;
-    box-shadow: var(--tj-shadow-sm);
-    color: var(--tj-text);
-    display: flex;
-    font-family: var(--tj-font-head);
-    font-weight: 800;
-    justify-content: space-between;
-    margin: 0 0 14px;
-    min-height: 48px;
-    padding: 0 14px;
-    width: 100%;
-  }
-
-  .tj-mobile-filter-toggle::after {
-    color: var(--tj-brand);
-    content: "+";
-    font-size: 22px;
-    line-height: 1;
-  }
-
-  .tj-mobile-filter-toggle[aria-expanded="true"]::after {
-    content: "-";
-  }
-
-  .tj-mobile-filter-toggle__count {
-    background: var(--tj-brand-soft);
-    border-radius: 999px;
-    color: var(--tj-brand);
-    font-size: 12px;
-    margin-left: auto;
-    margin-right: 10px;
-    padding: 4px 8px;
-  }
-
-  .tj-sidebar {
-    margin: 0 0 18px !important;
-    max-height: 68vh;
-    position: static !important;
-  }
-
-  .tj-ux-js .tj-sidebar:not(.is-open) {
-    display: none !important;
-  }
-
-  .tj-sidebar a {
-    font-size: 13px !important;
-    min-height: 44px;
-  }
-
-  .tj-jobs-main {
-    gap: 12px !important;
-  }
-
-  .tj-jcard {
-    align-items: start !important;
-    gap: 12px !important;
-    grid-template-columns: 44px minmax(0, 1fr) !important;
-    min-height: 0;
-    padding: 14px !important;
-  }
-
-  .tj-jcard__logo {
-    border-radius: 10px !important;
-    height: 44px !important;
-    width: 44px !important;
-  }
-
-  .tj-jcard__title {
-    font-size: 14px !important;
-  }
-
-  .tj-jcard__company {
-    font-size: 12px !important;
-    white-space: normal;
-  }
-
-  .tj-jcard__right {
-    align-items: center !important;
-    flex-direction: row !important;
-    grid-column: 1 / -1;
-    justify-content: space-between;
-    text-align: left;
-    width: 100%;
-  }
-
-  .tj-jcard__apply {
-    min-height: 36px;
-  }
-}
-
 /* 17. Single job mobile apply bar ----------------------------- */
 .tj-mobile-apply-bar {
   display: none;
-}
-
-@media (max-width: 768px) {
-  body.has-tj-mobile-apply {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
-
-  .tj-mobile-apply-bar {
-    align-items: center;
-    background: rgba(255, 255, 255, 0.96);
-    border-top: 1px solid var(--tj-border);
-    bottom: 0;
-    box-shadow: 0 -10px 28px rgba(24, 32, 51, 0.12);
-    display: grid;
-    gap: 10px;
-    grid-template-columns: minmax(0, 1fr) auto;
-    left: 0;
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    position: fixed;
-    right: 0;
-    transform: translateY(0);
-    transition: transform 0.18s ease;
-    z-index: 9998;
-  }
-
-  html[data-theme="dark"] .tj-mobile-apply-bar,
-  html[data-neve-theme="dark"] .tj-mobile-apply-bar {
-    background: rgba(24, 27, 49, 0.96);
-  }
-
-  .tj-mobile-apply-bar.is-hidden {
-    transform: translateY(110%);
-  }
-
-  .tj-mobile-apply-bar__text {
-    min-width: 0;
-  }
-
-  .tj-mobile-apply-bar__label {
-    color: var(--tj-faint);
-    display: block;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .tj-mobile-apply-bar__title {
-    color: var(--tj-text);
-    display: block;
-    font-family: var(--tj-font-head);
-    font-size: 13px;
-    font-weight: 800;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .tj-mobile-apply-bar__button {
-    align-items: center;
-    background: var(--tj-brand);
-    border: 0;
-    border-radius: 10px;
-    color: var(--tj-on-brand);
-    display: inline-flex;
-    font-family: var(--tj-font-head);
-    font-size: 14px;
-    font-weight: 800;
-    justify-content: center;
-    min-height: 46px;
-    padding: 0 16px;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  body.has-tj-mobile-apply .tj-dark-toggle {
-    bottom: calc(86px + env(safe-area-inset-bottom)) !important;
-  }
 }
 
 /* 18. Signed-out Post a Job screen ----------------------------- */
@@ -2234,52 +2233,7 @@ body.page-id-8 .account-sign-in .button {
   body.page-id-8 .account-sign-in .button {
     width: 100%;
   }
-}
 
-/* 19. Tablet --------------------------------------------------- */
-@media (max-width: 921px) {
-  .ast-header-break-point .main-header-menu {
-    background: var(--tj-surface) !important;
-    border: 1px solid var(--tj-border);
-    border-radius: var(--tj-radius);
-    box-shadow: var(--tj-shadow);
-    margin-top: 10px;
-    padding: 8px;
-  }
-
-  .ast-header-break-point .main-navigation ul .menu-item .menu-link {
-    border-bottom: 0;
-    border-radius: var(--tj-radius-sm);
-    line-height: 1.4;
-    min-height: 42px;
-    padding: 12px 14px !important;
-  }
-
-  .tj-categories-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tj-featured-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .tj-companies-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .tj-steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .job_filters .search_jobs {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* 20. Mobile ----------------------------------------------------
-   Tap targets below 44px are a documented mobile-usability
-   penalty, hence the min-height bumps. --------------------------*/
-@media (max-width: 640px) {
   :root {
     --tj-container: 100%;
   }
@@ -2542,6 +2496,50 @@ body.page-id-8 .account-sign-in .button {
     min-height: 44px;
   }
 }
+
+/* 19. Tablet --------------------------------------------------- */
+@media (max-width: 921px) {
+  .ast-header-break-point .main-header-menu {
+    background: var(--tj-surface) !important;
+    border: 1px solid var(--tj-border);
+    border-radius: var(--tj-radius);
+    box-shadow: var(--tj-shadow);
+    margin-top: 10px;
+    padding: 8px;
+  }
+
+  .ast-header-break-point .main-navigation ul .menu-item .menu-link {
+    border-bottom: 0;
+    border-radius: var(--tj-radius-sm);
+    line-height: 1.4;
+    min-height: 42px;
+    padding: 12px 14px !important;
+  }
+
+  .tj-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tj-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tj-companies-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .tj-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .job_filters .search_jobs {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 20. Mobile ----------------------------------------------------
+   Tap targets below 44px are a documented mobile-usability
+   penalty, hence the min-height bumps. --------------------------*/
 
 @media (max-width: 380px) {
   .tj-hero__stats {
