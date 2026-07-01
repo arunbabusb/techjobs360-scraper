@@ -1097,12 +1097,19 @@ article.post,
 }
 
 .tj-job-card {
+  /* !important on the layout properties: a plugin-injected stylesheet
+     (id="tj360-pro-core-css") loads after this Additional CSS block and
+     redefines .tj-job-card as a flex layout referencing undefined
+     --tj-space-md/--tj-bg-card custom properties, which otherwise wins
+     ties and can render cards with collapsed/invisible content. */
+  align-items: initial !important;
+  background: var(--tj-surface) !important;
   color: var(--tj-text) !important;
-  display: grid;
-  gap: 14px;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
+  display: grid !important;
+  gap: 14px !important;
+  grid-template-columns: 54px minmax(0, 1fr) auto !important;
   min-height: 104px;
-  padding: 16px;
+  padding: 16px !important;
   position: relative;
   text-decoration: none !important;
   transition:
@@ -1113,8 +1120,22 @@ article.post,
 
 .tj-featured-grid .tj-job-card {
   align-content: start;
-  grid-template-columns: 54px minmax(0, 1fr);
+  display: grid !important;
+  flex-direction: initial !important;
+  grid-template-columns: 54px minmax(0, 1fr) !important;
   min-height: 224px;
+}
+
+.tj-job-card,
+.tj-category-card,
+.tj-company-card,
+.tj-step-card {
+  /* Neutralize a competing entrance animation (tj-fade-in, from the
+     same plugin stylesheet above) that uses fill-mode "both". If its
+     trigger never fires for a given element, the element is stuck at
+     the animation's 0% keyframe (opacity: 0), i.e. permanently
+     invisible content inside an otherwise normal-looking card. */
+  animation: none !important;
 }
 
 .tj-job-card--featured {
