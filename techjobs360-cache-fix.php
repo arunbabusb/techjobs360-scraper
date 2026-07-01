@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Cache Fix (Vary: User-Agent)
  * Description: Live requests show every distinct visitor User-Agent string gets its own full-page cache entry (curl with UA "A" -> miss then hit; curl with UA "B" against the same URL seconds later -> miss again), because the site sends a "Vary: User-Agent" response header. Per HTTP spec any cache must key on that header, so in the wild -- thousands of distinct browser/OS/version strings -- almost every real visitor causes a fresh, slow PHP+MySQL render instead of a cached hit, even though LiteSpeed page caching is otherwise working. This turns off LiteSpeed's "Cache Mobile" option (the documented source of that header) since the theme is fully responsive and does not serve separate mobile markup, and strips a stray Vary:User-Agent as a defensive fallback for any other source.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -48,10 +48,20 @@ function tj360_disable_cache_mobile_vary(): void {
 // ── Step 2: defensive strip -- if anything else on the stack (a different
 // plugin, a device-detection snippet) adds a User-Agent token to Vary, drop
 // just that token for guest page views so the cache key stays UA-independent
-// either way; any other Vary token (e.g. Accept-Encoding) is left alone. ────
-add_action('send_headers', 'tj360_strip_vary_user_agent', 999);
+// either way; any other Vary token (e.g. Accept-Encoding) is left alone.
+//
+// Uses header_register_callback() instead of a WordPress action hook. LiteSpeed
+// Cache builds its cached response (and the Vary header that goes with it)
+// through its own PHP output-buffering layer, which finalizes and calls
+// header() very late -- after normal hooks like send_headers have already
+// run. header_register_callback() fires at the true last moment before PHP
+// transmits headers to the client, so it sees (and can still overwrite)
+// whatever the last writer set, regardless of which hook or buffer added it. ─
+if (function_exists('header_register_callback')) {
+    header_register_callback('tj360_strip_vary_user_agent');
+}
 function tj360_strip_vary_user_agent(): void {
-    if (is_admin() || is_user_logged_in() || headers_sent()) {
+    if (is_admin() || is_user_logged_in()) {
         return;
     }
     if (defined('DOING_AJAX') && DOING_AJAX) {
@@ -73,4 +83,7 @@ function tj360_strip_vary_user_agent(): void {
     if ($kept) {
         header('Vary: ' . implode(', ', array_unique($kept)));
     }
+    // Diagnostic marker: confirms this file is actually loaded and this
+    // callback ran, independent of whether the Vary strip above worked.
+    header('X-TJ360-Cache-Fix: v1.1.0');
 }
