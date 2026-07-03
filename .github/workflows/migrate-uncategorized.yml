@@ -1,17 +1,24 @@
 name: Migrate Uncategorized Jobs
 
-# One-time (re-runnable, idempotent) repair: converts the "Uncategorized" regular
-# posts the scraper created while the WAF was 403'ing the job-listings endpoint
-# into proper WP Job Manager job_listings — categorized, typed, with WPJM meta
-# and a company logo — then trashes the originals. Reads all posts up front so
+# Repair + self-heal: converts "Uncategorized" regular posts (created when the
+# job-listings write path fell back to a plain post — that fallback has since
+# been removed from job_scraper.post_to_wp; see that function's comments) into
+# proper WP Job Manager job_listings — categorized, typed, with WPJM meta and a
+# company logo — then trashes the originals. Reads all posts up front so
 # trashing can't disturb pagination; skips posts whose job already exists
-# (matched by slug) so it never duplicates. New jobs already post correctly via
-# the ?rest_route= fix, so this only clears the backlog.
+# (matched by slug) so it never duplicates.
+#
+# Runs daily (in EXECUTE mode, logos skipped for speed) so any Uncategorized
+# post from any source — a validation edge case, a manual import, a future
+# regression — gets caught and fixed within 24 hours instead of sitting on the
+# live site indefinitely. Manual dispatch still supports a dry-run and logos.
 
 permissions:
   contents: read
 
 on:
+  schedule:
+    - cron: '40 3 * * *'
   workflow_dispatch:
     inputs:
       execute:
@@ -55,8 +62,10 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           # Dispatch inputs passed via env (never interpolated into the shell).
-          EXECUTE: ${{ inputs.execute }}
-          SKIP_LOGOS: ${{ inputs.skip_logos }}
+          # The scheduled run has no `inputs` context, so default it to the
+          # daily self-heal behavior: execute for real, skip logos for speed.
+          EXECUTE: ${{ github.event_name == 'schedule' && 'true' || inputs.execute }}
+          SKIP_LOGOS: ${{ github.event_name == 'schedule' && 'true' || inputs.skip_logos }}
           LIMIT: ${{ inputs.limit }}
         run: |
           ARGS=""
