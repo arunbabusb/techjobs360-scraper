@@ -89,7 +89,7 @@ function tj360p_single_expired_notice() {
 		return;
 	}
 	$cats = wp_get_post_terms( $post->ID, TJ360P_TAX_CATEGORY );
-	$link = ( ! is_wp_error( $cats ) && $cats ) ? get_term_link( $cats[0] ) : tj360p_jobs_page_url();
+	$link = ( ! is_wp_error( $cats ) && $cats ) ? tj360p_term_url( $cats[0], TJ360P_TAX_CATEGORY ) : tj360p_jobs_page_url();
 	echo '<div class="tj360-expired-notice" role="status">'
 		. '<strong>' . esc_html__( 'This position is no longer accepting applications.', 'tj360p' ) . '</strong> '
 		. '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Browse similar live jobs →', 'tj360p' ) . '</a>'

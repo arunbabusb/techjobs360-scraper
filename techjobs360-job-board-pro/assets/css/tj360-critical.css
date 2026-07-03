@@ -194,6 +194,51 @@ body {
 .tj-category-card__name { color: var(--tj-text) !important; }
 .tj-category-card__count { color: var(--tj-muted) !important; }
 .tj-category-card__arrow { color: var(--tj-faint) !important; opacity: 1 !important; }
+/* Astra's .entry-content a underline rule outranks our component selectors —
+   kill underlines on every card/button/chip with matching force. */
+.entry-content a.tj-category-card,
+.entry-content .tj-category-card *,
+.entry-content .tj-jcard a,
+.entry-content a.tj-company-card,
+.entry-content a.tj-tag,
+.entry-content a.tj-chip,
+.entry-content a.tj-btn,
+.tj-category-card, .tj-category-card *,
+.tj-jcard__title a, .tj-jcard__apply,
+.tj-company-card, .tj-tag, .tj-chip, .tj-btn {
+  text-decoration: none !important;
+}
+/* Job-list layout must survive "Remove Unused CSS" on every template
+   (single-job "Similar jobs" was rendering as centered, staggered cards
+   when the optimizer stripped the external sheet). */
+.tj-jobs-list { display: grid !important; gap: 12px; }
+.tj-jcard, .tj-jcard *, .tj-category-card, .tj-category-card * {
+  box-sizing: border-box;
+}
+.tj-jcard {
+  background: var(--tj-surface);
+  border: 1px solid var(--tj-border);
+  border-radius: var(--tj-radius);
+  box-shadow: var(--tj-shadow-sm);
+  display: grid !important;
+  gap: 14px;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 16px;
+  position: relative;
+  text-align: left !important;
+  width: 100% !important;
+}
+.tj-jcard__body { min-width: 0; }
+.tj-jcard__title { font-size: 16px; font-weight: 800; line-height: 1.32; margin: 0 0 5px; }
+.tj-jcard__title a { color: var(--tj-text); }
+.tj-jcard__meta { align-items: center; color: var(--tj-muted); display: flex; flex-wrap: wrap; font-size: 13.5px; gap: 4px 8px; margin: 0 0 9px; }
+.tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; text-align: right; }
+@media (max-width: 640px) {
+  .tj-jcard { gap: 12px; grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
+  .tj-jcard__side { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
+}
 /* The hero carries the real H1; hide the theme's duplicate page title on home. */
 body.home .entry-header,
 body.home h1.entry-title { display: none !important; }

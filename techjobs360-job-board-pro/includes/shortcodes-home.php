@@ -245,7 +245,7 @@ function tj360p_sc_latest( $atts = array() ) {
 		}
 		$out = array();
 		foreach ( $terms as $t ) {
-			$out[] = array( 'name' => $t->name, 'url' => get_term_link( $t ) );
+			$out[] = array( 'name' => $t->name, 'url' => tj360p_term_url( $t, TJ360P_TAX_TYPE ) );
 		}
 		return $out;
 	} );
