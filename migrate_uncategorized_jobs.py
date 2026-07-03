@@ -6,9 +6,16 @@ Background
 ----------
 While the host WAF was returning 403 on POSTs to /wp-json/wp/v2/job-listings,
 job_scraper.post_to_wp fell back to creating a *regular post* for each job.
-Those posts (~2,000+) sit under the default "Uncategorized" category, at /slug/
-URLs, are absent from the /jobs/ search, and carry none of the WPJM meta. The
-WAF-safe ?rest_route= fix stops new ones; this script repairs the backlog.
+Those posts sit under the default "Uncategorized" category, at /slug/
+URLs, are absent from the /jobs/ search, and carry none of the WPJM meta.
+The regular-post fallback has since been removed entirely from
+job_scraper.post_to_wp (a job that can't be created as a job_listing is now
+skipped and retried on the next run, never downgraded to a blog post) and a
+slug-collision retry was added to the job-listing write path itself — the
+most common cause of the 4xx that used to trigger the fallback. This script
+now exists purely to clean up any Uncategorized posts that still slip through
+from other sources (see .github/workflows/migrate-uncategorized.yml, which
+runs this daily so a leak never sits visible for more than a day).
 
 Each affected post still embeds the full job HTML, including the JobPosting
 JSON-LD, so we recover company / location / apply URL / expiry from it,

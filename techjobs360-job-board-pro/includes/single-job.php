@@ -57,7 +57,12 @@ function tj360p_single_quick_facts() {
 	if ( $job['location'] ) {
 		$facts[] = array( '📍', $job['location'] );
 	}
-	$facts[] = array( '🕒', sprintf( __( 'Posted %s', 'tj360p' ), $job['time'] ) );
+	$facts[] = array(
+		'🕒',
+		__( 'Just posted', 'tj360p' ) === $job['time']
+			? $job['time']
+			: sprintf( __( 'Posted %s', 'tj360p' ), $job['time'] ),
+	);
 
 	$expires = get_post_meta( $post->ID, TJ360P_META_EXPIRES, true );
 	if ( $expires ) {

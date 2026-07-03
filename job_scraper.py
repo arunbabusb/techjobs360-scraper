@@ -1033,7 +1033,6 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     # kept as a secondary attempt for setups without that WAF rule.
     job_manager_endpoint = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-listings"
     job_manager_endpoint_direct = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-listings"
-    posts_endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/posts"
 
     title = job.get("title") or "Job"
     # Truncate titles > 100 chars — prevents card overflow; very long titles are usually spam
@@ -1324,19 +1323,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     }
     job_manager_payload["meta"].update(filter_meta)
 
-    # Regular posts payload (fallback) - NO TAGS to avoid 400 errors
-    posts_payload = {
-        "title": title,
-        "content": content,
-        "excerpt": excerpt,
-        "slug": slug,
-        "status": post_status,
-    }
-
     if job.get("_featured_media_id"):
         media_id = job.get("_featured_media_id")
         job_manager_payload["featured_media"] = media_id
-        posts_payload["featured_media"] = media_id
         # WP Job Manager renders the listing logo from the _company_logo meta
         # (an attachment ID), NOT the post's featured image. Without it the
         # theme prints <img class="company_logo" src> with an empty src, which
@@ -1354,23 +1343,30 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     sess = wp_session()
 
     # Try WP Job Manager: WAF-safe ?rest_route= form first, then the direct
-    # /wp-json path. Only if BOTH fail do we fall back to a regular post — that
-    # fallback is exactly the "Uncategorized blog post" failure mode we want to
-    # avoid, so it now logs at WARNING so a recurrence is visible in the run log.
+    # /wp-json path.
     #
     # rest_route is retried on transient failures (timeouts, connection errors,
     # 5xx) before moving on — a momentary host hiccup here used to fall straight
-    # through to wp-json, which the WAF always 403s, guaranteeing an unnecessary
-    # drop to the regular-post fallback for what was really just one slow request.
+    # through to wp-json, which the WAF always 403s.
+    #
+    # A 4xx here most often means a slug collision (two scraped listings with
+    # the same title+company — very common for generic titles like "Project
+    # Manager"): WP Job Manager's own slug-uniquing sometimes 400s instead of
+    # silently suffixing on this host. So a 4xx gets exactly one more attempt
+    # with a de-duplicated slug before giving up — cheap, and it resolves the
+    # single largest cause of jobs previously falling through to the
+    # regular-post fallback below.
+    last_body = ""
     for retry in range(3):
         try:
             resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
             if resp.status_code == 201:
                 logger.info("Posted to WP Job Manager (rest_route): %s", title)
                 return resp.json().get("id")
+            last_body = (resp.text or "")[:300]
             if resp.status_code < 500:
                 logger.warning("WP Job Manager (rest_route) returned %s for %r — body: %s",
-                               resp.status_code, title, (resp.text or "")[:200])
+                               resp.status_code, title, last_body)
                 break
             logger.warning("WP Job Manager (rest_route) returned %s for %r (retry %d/3)",
                            resp.status_code, title, retry + 1)
@@ -1379,6 +1375,19 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
                            title, retry + 1, e)
         if retry < 2:
             time.sleep(2 * (retry + 1))
+
+    if last_body:
+        deduped_slug = f"{slug}-{random.getrandbits(24):06x}"[:180]
+        job_manager_payload["slug"] = deduped_slug
+        try:
+            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
+            if resp.status_code == 201:
+                logger.info("Posted to WP Job Manager (rest_route, de-duplicated slug): %s", title)
+                return resp.json().get("id")
+            logger.warning("WP Job Manager (rest_route, de-duplicated slug) returned %s for %r — body: %s",
+                           resp.status_code, title, (resp.text or "")[:300])
+        except Exception as e:
+            logger.warning("WP Job Manager (rest_route, de-duplicated slug) post exception for %r: %s", title, e)
 
     try:
         resp = sess.post(job_manager_endpoint_direct, json=job_manager_payload, timeout=30)
@@ -1390,15 +1399,16 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     except Exception as e:
         logger.warning("WP Job Manager (wp-json) post exception for %r: %s", title, e)
 
-    # Last resort: regular post (creates an "Uncategorized" post, not a job_listing)
-    try:
-        resp = sess.post(posts_endpoint, json=posts_payload, timeout=30)
-        resp.raise_for_status()
-        logger.warning("Fell back to a regular WP post (Uncategorized) for: %s", title)
-        return resp.json().get("id")
-    except Exception as e:
-        logger.error("Failed to post job to WP: %s", e)
-        return None
+    # No regular-post fallback: creating one produces an "Uncategorized" blog
+    # post at a bare /slug/ URL, absent from /jobs/ search and job-categories,
+    # with none of the WPJM meta — a worse outcome than simply skipping this
+    # job for this run (it will very likely post fine on the next scheduled
+    # run, e.g. once the underlying validation error or transient host issue
+    # clears). See migrate_uncategorized_jobs.py for cleaning up any that
+    # already exist from before this fallback was removed.
+    logger.error("Giving up on posting %r as a job_listing after all retries; skipping "
+                 "(NOT falling back to a regular post) — last error body: %s", title, last_body)
+    return None
 
 # -------------------------
 # Simple AI classification

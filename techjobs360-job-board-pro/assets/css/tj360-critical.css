@@ -243,6 +243,94 @@ body {
 body.home .entry-header,
 body.home h1.entry-title { display: none !important; }
 body.home #primary { margin-top: 0; }
+
+/* Single job page — inlined (not in the deferred sheet) because this is the
+   highest-traffic template and the only thing that used to give it dark-mode-
+   safe colors was the legacy UI-kit stylesheet takeover mode now removes.
+   Without this, Astra's own hardcoded text colors go near-invisible the
+   moment a visitor's OS is in dark mode. */
+.single_job_listing {
+  background: var(--tj-surface);
+  border: 1px solid var(--tj-border);
+  border-radius: 16px;
+  box-shadow: var(--tj-shadow);
+  margin-top: 24px;
+  max-width: 980px;
+  padding: clamp(20px, 4vw, 34px);
+}
+.single-job_listing .entry-header .entry-title,
+.job_listing .entry-title {
+  color: var(--tj-text);
+  font-size: clamp(28px, 4vw, 42px);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.single-job_listing .entry-meta,
+.single-job_listing .ast-single-post-meta,
+.single-job_listing .posted-by { display: none !important; }
+/* Our quick-facts chips replace WPJM's plain meta list; hide the original so
+   it doesn't render a second, low-contrast "Full Time · Location · Posted on
+   ..." line under our chips. */
+.single_job_listing ul.job-listing-meta,
+.single_job_listing > .meta { display: none !important; }
+.single_job_listing .company {
+  align-items: center;
+  background: var(--tj-surface-2);
+  border: 1px solid var(--tj-border);
+  border-radius: 12px;
+  display: flex;
+  gap: 14px;
+  margin: 0 0 22px;
+  padding: 14px;
+}
+.single_job_listing .company .name { color: var(--tj-text); font-weight: 800; margin: 0; }
+.single_job_listing .company .tagline,
+.single_job_listing .company .website { color: var(--tj-muted); }
+.single_job_listing .job_description,
+.single_job_listing .description,
+.tj360-description {
+  color: var(--tj-text);
+  font-size: 15px;
+  max-width: 78ch;
+}
+.single_job_listing .job_description h2,
+.single_job_listing .job_description h3,
+.single_job_listing .description h2,
+.single_job_listing .description h3,
+.tj360-description h2,
+.tj360-description h3 {
+  color: var(--tj-text);
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 28px 0 12px;
+}
+.single_job_listing .job_description p,
+.single_job_listing .job_description li,
+.single_job_listing .description p,
+.single_job_listing .description li,
+.tj360-description p,
+.tj360-description li {
+  color: var(--tj-text);
+  font-size: 15px;
+  line-height: 1.72;
+}
+.single_job_listing .job_description ul,
+.single_job_listing .description ul,
+.tj360-description ul { padding-left: 20px; }
+.job_application.application,
+.tj360-apply-box {
+  background: var(--tj-brand-soft);
+  border: 1px solid var(--tj-border);
+  border-radius: 12px;
+  margin-top: 24px;
+  padding: 20px;
+}
+.job_application.application .application_details,
+.single_job_listing .application_details { background: transparent; border: 0; color: var(--tj-muted); }
+.post-navigation .nav-links a { color: var(--tj-text); text-decoration: none; }
+.post-navigation p { color: var(--tj-text); font-weight: 800; margin: 4px 0 0; }
+.single_job_listing .company .company_logo:not([src]),
+.single_job_listing .company .company_logo[src=""] { display: none !important; }
 @media (max-width: 640px) {
   .tj-hero { padding-top: 40px; padding-bottom: 40px; }
   .tj-search-box { grid-template-columns: 1fr; max-width: 440px; padding: 10px; }
