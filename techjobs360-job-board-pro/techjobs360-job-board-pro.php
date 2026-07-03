@@ -160,12 +160,16 @@ add_action( 'wp_head', function () {
  * !important stacks (pro-v9 design css, the old UI kit, its extra Google
  * Fonts). One design system instead of three.
  */
-add_action( 'wp_enqueue_scripts', function () {
+function tj360p_takeover_dequeue() {
 	if ( ! tj360p_on( 'takeover' ) ) {
 		return;
 	}
-	foreach ( array( 'tj360-design', 'techjobs360-ui-kit', 'techjobs360-google-fonts' ) as $handle ) {
+	foreach ( array( 'tj360-design', 'tj360-premium', 'tj360-premium-style', 'techjobs360-ui-kit', 'techjobs360-google-fonts' ) as $handle ) {
 		wp_dequeue_style( $handle );
 		wp_deregister_style( $handle );
 	}
-}, 99 );
+}
+// Both hooks: pro-v9 registers some styles later than wp_enqueue_scripts:99,
+// so catch them again right before styles are printed.
+add_action( 'wp_enqueue_scripts', 'tj360p_takeover_dequeue', 999 );
+add_action( 'wp_print_styles', 'tj360p_takeover_dequeue', 0 );
