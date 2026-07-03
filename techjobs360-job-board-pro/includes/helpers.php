@@ -109,6 +109,21 @@ function tj360p_category_visual( $name, $i = 0 ) {
 /* ─── Data access ────────────────────────────────────────────────────────── */
 
 /**
+ * Term archive URL. On this site get_term_link() can return the raw
+ * `?taxonomy=…&term=…` fallback (taxonomy registered without pretty
+ * rewrites); prefer the clean query-var form the site already uses
+ * everywhere (`/?job_listing_category=slug`).
+ */
+function tj360p_term_url( $term, $taxonomy ) {
+	$link = get_term_link( $term, $taxonomy );
+	if ( is_wp_error( $link ) || false !== strpos( (string) $link, 'taxonomy=' ) ) {
+		$slug = is_object( $term ) ? $term->slug : $term;
+		$link = home_url( '/?' . $taxonomy . '=' . rawurlencode( $slug ) );
+	}
+	return $link;
+}
+
+/**
  * The real, populated job categories ordered by live job count. This is what
  * fixes the invisible/irrelevant homepage categories: no hardcoded list, no
  * empty "Explore" cards — every card shown is a category that has jobs NOW.
@@ -131,7 +146,7 @@ function tj360p_get_categories( $limit = 12 ) {
 				'name'  => $t->name,
 				'slug'  => $t->slug,
 				'count' => (int) $t->count,
-				'url'   => get_term_link( $t ),
+				'url'   => tj360p_term_url( $t, TJ360P_TAX_CATEGORY ),
 			);
 		}
 		return $out;
