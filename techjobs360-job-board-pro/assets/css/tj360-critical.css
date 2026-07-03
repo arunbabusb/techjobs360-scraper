@@ -186,6 +186,18 @@ body {
 .tj-category-card__arrow { color: var(--tj-faint); height: 18px; transition: transform 0.16s ease; width: 18px; }
 .tj-category-card:hover .tj-category-card__arrow { color: var(--cat-color, var(--tj-brand)); transform: translateX(2px); }
 .tj-category-card__name, .tj-category-card__count { text-decoration: none; }
+/* Legacy shield: while the old pro-v9 / Additional-CSS layers are still
+   installed anywhere, their .tj-category-card rules (white !important
+   backgrounds, opacity:.15 icons) must not be able to blank our cards. */
+.tj-category-card { background: var(--tj-surface) !important; }
+.tj-category-card__icon { opacity: 1 !important; }
+.tj-category-card__name { color: var(--tj-text) !important; }
+.tj-category-card__count { color: var(--tj-muted) !important; }
+.tj-category-card__arrow { color: var(--tj-faint) !important; opacity: 1 !important; }
+/* The hero carries the real H1; hide the theme's duplicate page title on home. */
+body.home .entry-header,
+body.home h1.entry-title { display: none !important; }
+body.home #primary { margin-top: 0; }
 @media (max-width: 640px) {
   .tj-hero { padding-top: 40px; padding-bottom: 40px; }
   .tj-search-box { grid-template-columns: 1fr; max-width: 440px; padding: 10px; }

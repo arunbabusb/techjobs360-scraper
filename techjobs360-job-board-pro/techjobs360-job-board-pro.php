@@ -164,7 +164,16 @@ function tj360p_takeover_dequeue() {
 	if ( ! tj360p_on( 'takeover' ) ) {
 		return;
 	}
-	foreach ( array( 'tj360-design', 'tj360-premium', 'tj360-premium-style', 'techjobs360-ui-kit', 'techjobs360-google-fonts' ) as $handle ) {
+	$handles = array( 'tj360-design', 'tj360-premium', 'tj360-premium-style', 'techjobs360-ui-kit', 'techjobs360-google-fonts' );
+	// On the front page every section is ours, so also drop pro-v9's inline
+	// core CSS (it ghosts category icons with opacity:.15 and forces white
+	// cards over our dark-mode tokens). Other pages may still rely on it
+	// until pro-v9 is deactivated, so leave it there.
+	if ( is_front_page() ) {
+		$handles[] = 'tj360-pro-core';
+		$handles[] = 'tj360-fixes';
+	}
+	foreach ( $handles as $handle ) {
 		wp_dequeue_style( $handle );
 		wp_deregister_style( $handle );
 	}
