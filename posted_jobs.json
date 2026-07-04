@@ -187678,5 +187678,2405 @@
     "location": "South Waltham, Middlesex County",
     "url": "https://www.adzuna.com/land/ad/5773527924?se=JN_ISzd38RG-cvvra3L-5Q&utm_medium=api&utm_source=54182324&v=3B47073C86D41B8A91F86287D8A7145813A4BFE9",
     "first_seen": 1783122900
+  },
+  {
+    "hash": "22075553685f87b89418a2581210155ba48ccfba",
+    "title": "Senior Software Engineer | Java | Remote | Unlimited holidays",
+    "company": "Adepta Partners Limited",
+    "location": "Northern Ireland, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5787058843?se=TNpu-l938RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=9EB9B007A818D84F86F3DBA951CD97AE6F05C9D2",
+    "first_seen": 1783139021
+  },
+  {
+    "hash": "f2443ee28dfffd02c0a6f77f77362d52a56eeba1",
+    "title": "Lead Software Engineer Python API - Fintech",
+    "company": "Client Server",
+    "location": "Central London, London",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787104636?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139067
+  },
+  {
+    "hash": "e10f109938c69c7969254f80bb30dec808894fb6",
+    "title": "Senior AI Python Software Engineer (Perm, Canada, Remote  Travel)",
+    "company": "Nearform",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5787268899?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139110
+  },
+  {
+    "hash": "1ca49dc9cd336aa07a39b4ec67d45d42329546b3",
+    "title": "Senior, Software Engineer",
+    "company": "Teladoc Health India",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787170247?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139153
+  },
+  {
+    "hash": "cddff55f347efd4fb8358e11e810c10beb5fe440",
+    "title": "Software Development Engineer - Software Development Engineering N 4A",
+    "company": "Genpact India",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787269342?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139196
+  },
+  {
+    "hash": "3b3bd1b8cd16a809f5d5735afeeb658ebc5d9eaa",
+    "title": "Manager - Software Development Engineering N 4D",
+    "company": "Genpact India",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787272552?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139239
+  },
+  {
+    "hash": "90c94a37a3673da07bb83a6f9b97423113d8abe1",
+    "title": "Sr. Software Development Engineer - Software Development Engineering N 4B",
+    "company": "Genpact India",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787196272?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783139282
+  },
+  {
+    "hash": "7a40d8c71b30a1067a2844fbf6a93eb421d07771",
+    "title": "Senior Security Engineer- UK",
+    "company": "Hopper",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/145294-senior-security-engineer-uk",
+    "first_seen": 1783139324
+  },
+  {
+    "hash": "4bd7a85b2bc9acaa74b28886a9907a919bb3c266",
+    "title": "Engineering Manager, Advanced Signals (SWE)",
+    "company": "Reddit",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145335-engineering-manager-advanced-signals-swe",
+    "first_seen": 1783139368
+  },
+  {
+    "hash": "7795b56d4cdb04a2432734e3b94b20dffbe44f8b",
+    "title": "Director of Sales Engineering",
+    "company": "Fortive",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148502-director-of-sales-engineering",
+    "first_seen": 1783139410
+  },
+  {
+    "hash": "d3586db57250e0c8b937d429d486f08d3235932e",
+    "title": "Principal AI Go-to-Market Operations Engineer",
+    "company": "QAD, Inc.",
+    "location": "Mexico",
+    "url": "https://jobicy.com/jobs/148500-principal-ai-go-to-market-operations-engineer",
+    "first_seen": 1783139453
+  },
+  {
+    "hash": "c4cd176976bbf5ea772eb213c374cb15bd5e0489",
+    "title": "Software Engineer (.NET) (f/m/d)",
+    "company": "Apaleo",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/145054-software-engineer-net-f-m-d",
+    "first_seen": 1783139499
+  },
+  {
+    "hash": "e446b30f5f48190cd5b42e112ac012d98f3d0cf1",
+    "title": "Cost Engineer",
+    "company": "Fortive",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148327-cost-engineer",
+    "first_seen": 1783139557
+  },
+  {
+    "hash": "35bacc355fe2322a371f870ce2d7a965d9a51844",
+    "title": "Senior Software Engineer - Customer Experience Platform",
+    "company": "Hopper",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148319-senior-software-engineer-customer-experience-platform",
+    "first_seen": 1783139600
+  },
+  {
+    "hash": "a9add5ca622803dbb549992aeb5230da528b070d",
+    "title": "Sr. Security Researcher II (Remote, DEU)",
+    "company": "CrowdStrike",
+    "location": "Germany,  Ireland,  Israel,  Romania,  UK",
+    "url": "https://jobicy.com/jobs/145057-sr-security-researcher-ii-remote-deu",
+    "first_seen": 1783139644
+  },
+  {
+    "hash": "4c01c6b4bf902318976f9f92deabe962769eeb53",
+    "title": "Senior Full-stack Engineer (React OR Vue/Python) - Investment (Latam)",
+    "company": "Truelogic",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/146283-senior-full-stack-engineer-react-or-vue-python-investment-latam",
+    "first_seen": 1783139689
+  },
+  {
+    "hash": "f2deddbf189b658ab6fce8b28f5eacdaf3a9d566",
+    "title": "Senior Platform Engineer",
+    "company": "Zartis",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/148224-senior-platform-engineer",
+    "first_seen": 1783139732
+  },
+  {
+    "hash": "41cf70140f3486704c6906c8c4fee29edde06d34",
+    "title": "Software Engineer - Unity",
+    "company": "Lingraphica",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148197-software-engineer-unity",
+    "first_seen": 1783139774
+  },
+  {
+    "hash": "567197f2113f8345d691d01dc0d29a1110adfff4",
+    "title": "Engineering Manager, Internal Developer Platform",
+    "company": "Chainguard",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148144-engineering-manager-internal-developer-platform",
+    "first_seen": 1783139818
+  },
+  {
+    "hash": "ef57461a9f321ea16d9e6a7145d3dc7afba53c2e",
+    "title": "Senior Sales Engineer, Enterprise - German Speaking",
+    "company": "Fivetran",
+    "location": "EMEA,  UK",
+    "url": "https://jobicy.com/jobs/148110-senior-sales-engineer-enterprise-german-speaking",
+    "first_seen": 1783139863
+  },
+  {
+    "hash": "af429652293ce7cde45cebc9d302a58c0b18b9b0",
+    "title": "Customer Support Engineer",
+    "company": "Oddball",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144984-customer-support-engineer-3",
+    "first_seen": 1783139907
+  },
+  {
+    "hash": "b5c7d9eaf96f1240d2e159df171e4b695d78a908",
+    "title": "Principal ML Engineer",
+    "company": "Cloudbeds",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/148056-principal-ml-engineer",
+    "first_seen": 1783139949
+  },
+  {
+    "hash": "17445204314c030a3ed0f3646b2ee3f64ee1488e",
+    "title": "Senior Machine Learning Scientist (USA Remote)",
+    "company": "Turnitin, LLC",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144814-senior-machine-learning-scientist-usa-remote-2",
+    "first_seen": 1783139990
+  },
+  {
+    "hash": "3df5345354c2762dae28b53def136b3b7cdc1fa0",
+    "title": "Senior Android Engineer",
+    "company": "MLabs",
+    "location": "Germany,  Netherlands,  Poland,  Portugal",
+    "url": "https://jobicy.com/jobs/144909-senior-android-engineer-2",
+    "first_seen": 1783140032
+  },
+  {
+    "hash": "c81ec9e4299825e9ff9d4a0d54c7911b71fa583a",
+    "title": "Enterprise Sales Engineer - Toronto",
+    "company": "Samsara",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/142074-enterprise-sales-engineer-toronto",
+    "first_seen": 1783140073
+  },
+  {
+    "hash": "3f2ea4a479857655e93d527171d8c1e8b022ac5c",
+    "title": "Software Engineer (Multiple Levels)",
+    "company": "UpGuard",
+    "location": "Australia",
+    "url": "https://jobicy.com/jobs/142184-software-engineer-multiple-levels",
+    "first_seen": 1783140117
+  },
+  {
+    "hash": "6c0ed7578f0262c65f9180f8bac4cbbe8e75e41b",
+    "title": "Customer Sales Engineer",
+    "company": "UpGuard",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/142390-customer-sales-engineer",
+    "first_seen": 1783140164
+  },
+  {
+    "hash": "da69c787d2839f1a86a81b9def7b73346d6e916c",
+    "title": "Senior Consulting Engineer - Singapore",
+    "company": "Clickhouse",
+    "location": "Singapore",
+    "url": "https://jobicy.com/jobs/142499-senior-consulting-engineer-singapore",
+    "first_seen": 1783140207
+  },
+  {
+    "hash": "acacfe3f69393d1bfbe5e3c138ba26717ab20ced",
+    "title": "Software Engineer - Video",
+    "company": "Twilio",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142760-software-engineer-video",
+    "first_seen": 1783140249
+  },
+  {
+    "hash": "2928766b526a39c1aa1b860b577ce31f4cbad455",
+    "title": "Senior Security Engineer II, Application Security (Remote Eligible)",
+    "company": "Smartsheet",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147873-senior-security-engineer-ii-application-security-remote-eligible",
+    "first_seen": 1783140291
+  },
+  {
+    "hash": "9b7e1c97e1cdf020b3bde11b6ef7a76ca966aad9",
+    "title": "Customer Reliability Engineer - Infrastructure",
+    "company": "Astronomer",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147812-customer-reliability-engineer-infrastructure",
+    "first_seen": 1783140335
+  },
+  {
+    "hash": "9f1aae232bed6c12fbb29d276acdf0fbd3142396",
+    "title": "Software Engineer II, Full-Stack (Marketplace Performance)",
+    "company": "Affirm",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/142527-software-engineer-ii-full-stack-marketplace-performance",
+    "first_seen": 1783140376
+  },
+  {
+    "hash": "bd69a0384082df4ecb5a99528b114cbcd151bec2",
+    "title": "Engineering Manager - DevX",
+    "company": "Phantom",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142633-engineering-manager-devx",
+    "first_seen": 1783140420
+  },
+  {
+    "hash": "084f69b07a4518b0ccff237205a96151bceb5184",
+    "title": "Senior Software Engineer (Java)",
+    "company": "Zartis",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/147758-senior-software-engineer-java",
+    "first_seen": 1783140463
+  },
+  {
+    "hash": "9300b4754209cf4cf4d6ffd2a48d0830ef5b940c",
+    "title": "Security Software Engineer, IAM",
+    "company": "Vercel",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147750-security-software-engineer-iam",
+    "first_seen": 1783140505
+  },
+  {
+    "hash": "fc9161f7c17ec082218ba249e107f2c45188d1c5",
+    "title": "Senior Software Engineer",
+    "company": "6sense",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147747-senior-software-engineer",
+    "first_seen": 1783140547
+  },
+  {
+    "hash": "efe471bee74b825ba7162c6a1c90b570575ee6a4",
+    "title": "Sr. Customer Support Engineer",
+    "company": "Logitech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143161-sr-customer-support-engineer",
+    "first_seen": 1783140591
+  },
+  {
+    "hash": "43043e3779214f70f357ded0616b2b03a64ae895",
+    "title": "Financial Software Engineer",
+    "company": "Hire Feed",
+    "location": "Anywhere",
+    "url": "https://jobicy.com/jobs/147723-financial-software-engineer",
+    "first_seen": 1783140635
+  },
+  {
+    "hash": "6c6917919bad5365beba8fda4e3f4b2a46f132b3",
+    "title": "Enterprise Solutions Engineer - Germany",
+    "company": "Elevenlabs",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/144716-enterprise-solutions-engineer-germany",
+    "first_seen": 1783140679
+  },
+  {
+    "hash": "0c2631da6a75cf817920b4cda3f6d77c60f9a1a4",
+    "title": "Principal Mobile Engineer, Android",
+    "company": "Upstart",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147607-principal-mobile-engineer-android",
+    "first_seen": 1783140725
+  },
+  {
+    "hash": "13bfe3a74613c4a6565364a94351ed196b4db959",
+    "title": "Senior Business Engineer - Ads",
+    "company": "Reddit",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144633-senior-business-engineer-ads",
+    "first_seen": 1783140765
+  },
+  {
+    "hash": "7ccd8d7bd48f58721cb8c6b1f51627543977caab",
+    "title": "Forward Deployed Engineer",
+    "company": "Endava",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147581-forward-deployed-engineer-3",
+    "first_seen": 1783140811
+  },
+  {
+    "hash": "fa10973f08fc3adade1fc45d1fa9823dd18c4fbe",
+    "title": "Staff Engineer, Builder Enablement",
+    "company": "NBCUniversal",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147580-staff-engineer-builder-enablement",
+    "first_seen": 1783140853
+  },
+  {
+    "hash": "df2ec6abe6d357882d7d1882b3b7a68fef20831e",
+    "title": "Principal Software Engineer - Postgres",
+    "company": "Clickhouse",
+    "location": "Netherlands",
+    "url": "https://jobicy.com/jobs/144518-principal-software-engineer-postgres",
+    "first_seen": 1783140897
+  },
+  {
+    "hash": "da88596e90a6a49dad53901612de1b2b78f1a906",
+    "title": "Senior Quality Engineer",
+    "company": "LawnStarter",
+    "location": "LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/147511-senior-quality-engineer",
+    "first_seen": 1783140941
+  },
+  {
+    "hash": "a701238605b9a24f637caf123b88e83f1be2d996",
+    "title": "Engineering Manager - Customer Success",
+    "company": "Feedzai",
+    "location": "Portugal",
+    "url": "https://jobicy.com/jobs/147509-engineering-manager-customer-success",
+    "first_seen": 1783140983
+  },
+  {
+    "hash": "833042b89d8c5030a63c31dde29341887acd7394",
+    "title": "Senior Frontend Software Engineer, Home Experience",
+    "company": "Reddit",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147496-senior-frontend-software-engineer-home-experience",
+    "first_seen": 1783141025
+  },
+  {
+    "hash": "38db0c962e01ca5929fc3f57a2420ff84ed52942",
+    "title": "Senior Android SDK Engineer",
+    "company": "RevenueCat",
+    "location": "EMEA,  LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/144154-senior-android-sdk-engineer",
+    "first_seen": 1783141068
+  },
+  {
+    "hash": "21d28dbbff63afe53bcfb0edfe738a479b99a372",
+    "title": "Senior Quality Assurance Automation Engineer",
+    "company": "Experian",
+    "location": "Costa Rica",
+    "url": "https://jobicy.com/jobs/144474-senior-quality-assurance-automation-engineer",
+    "first_seen": 1783141115
+  },
+  {
+    "hash": "26098e08b6b94ea04a363504d72fa26c1c24e91a",
+    "title": "Senior Backend Software Engineer (Observability)",
+    "company": "Nebius",
+    "location": "Czechia,  Europe,  Germany,  Netherlands,  UK",
+    "url": "https://jobicy.com/jobs/147408-senior-backend-software-engineer-observability",
+    "first_seen": 1783141158
+  },
+  {
+    "hash": "215e24c15c4c50499673c499e87a622d50971103",
+    "title": "Sr Director Analyst - AI Strategy, Leadership and Operating Models (Remote - U.S.)",
+    "company": "Gartner",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144637-sr-director-analyst-ai-strategy-leadership-and-operating-models-remote-u-s",
+    "first_seen": 1783141205
+  },
+  {
+    "hash": "bfcedeb39bed1181017e1fe246eded43b2eb68eb",
+    "title": "Infrastructure Engineer",
+    "company": "Roboflow",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147331-infrastructure-engineer",
+    "first_seen": 1783141249
+  },
+  {
+    "hash": "0953256f9a20f184628888a977b1c6e33efe4d23",
+    "title": "Security Engineer",
+    "company": "HubSpot",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/144326-security-engineer-2",
+    "first_seen": 1783141297
+  },
+  {
+    "hash": "e07ad7003a64c4e7c246079d79974ec6ea85cb69",
+    "title": "Sr. Software Engineer",
+    "company": "Cint",
+    "location": "Brazil",
+    "url": "https://jobicy.com/jobs/144167-sr-software-engineer-2",
+    "first_seen": 1783141344
+  },
+  {
+    "hash": "7083409eaa25b4cdea5b22bc854020462bd823b1",
+    "title": "Customer Solution Engineer",
+    "company": "Zuora",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143991-customer-solution-engineer",
+    "first_seen": 1783141430
+  },
+  {
+    "hash": "652f9accdd0b85c1f31d81d0a4444331dbdf5301",
+    "title": "Graduate Sales Engineer",
+    "company": "SOTI",
+    "location": "Netherlands",
+    "url": "https://jobicy.com/jobs/146855-graduate-sales-engineer",
+    "first_seen": 1783141475
+  },
+  {
+    "hash": "0be0ea21865f7c0ed4af1e9845973a0f38de1341",
+    "title": "Web Application Software Engineer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143893-web-application-software-engineer",
+    "first_seen": 1783141531
+  },
+  {
+    "hash": "0fd2c03570d96e21133f7624d32692ee040fffef",
+    "title": "Senior Sales Engineer",
+    "company": "Samsara",
+    "location": "France",
+    "url": "https://jobicy.com/jobs/143908-senior-sales-engineer-5",
+    "first_seen": 1783141672
+  },
+  {
+    "hash": "6ec8570ce8e5e2cc35e89b9cfea0e42272ef6cd3",
+    "title": "Senior Software Engineer",
+    "company": "Bentley Systems",
+    "location": "Lithuania",
+    "url": "https://jobicy.com/jobs/143906-senior-software-engineer-13",
+    "first_seen": 1783141713
+  },
+  {
+    "hash": "0555fd16ef053dc666c095af4498fef2c31bcc69",
+    "title": "Customer Success Engineer - PST / MST",
+    "company": "GitLab",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143985-customer-success-engineer-pst-mst",
+    "first_seen": 1783141756
+  },
+  {
+    "hash": "1fdbbc30ec737b036feacb17724704a2032c2c74",
+    "title": "Remote Business Development Representative",
+    "company": "HMG Careers",
+    "location": "Tampa, Hillsborough County",
+    "url": "https://www.adzuna.com/land/ad/5786142461?se=MG01hGZ38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=21A296B47ADADCE632E2F7A7C5EB5AB1C9DA9B53",
+    "first_seen": 1783141831
+  },
+  {
+    "hash": "72a80bb0631a1957784f5441af7e093594066e1b",
+    "title": "Business Development Consultant | Remote (UK based)",
+    "company": "Mastering My Destiny",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5787399902?se=yI8GhWZ38RG-cvvra3L-5Q&utm_medium=api&utm_source=54182324&v=8E9F4A20601E933D0D61C0ADEBFFF6695558C495",
+    "first_seen": 1783141867
+  },
+  {
+    "hash": "97dd852dced5b545138533b3e0d538324ebffdd3",
+    "title": "Senior Executive – Corporate Development – Remote, Part Time",
+    "company": "N. Harris Computer Corporation - USA",
+    "location": "Ottawa, Ottawa region",
+    "url": "https://www.adzuna.ca/details/5787454049?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783141910
+  },
+  {
+    "hash": "dcb6a5c10fbf71e21251c41264b2b943a02c8f4d",
+    "title": "Back-end Developer - Freelance role",
+    "company": "ADV TECHMINDS",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5786439509?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783141952
+  },
+  {
+    "hash": "036c21eab9df220ddaa2eb00953416c492723272",
+    "title": "Workflow Developer & Tester",
+    "company": "Webbing",
+    "location": "Serbia",
+    "url": "https://jobicy.com/jobs/143728-workflow-developer-tester",
+    "first_seen": 1783141997
+  },
+  {
+    "hash": "b8c661ea135c385da912d8f2779f0f98e05bb8bd",
+    "title": "LQA Game Tester (English) - Freelance Remote",
+    "company": "Side",
+    "location": "Portugal",
+    "url": "https://jobicy.com/jobs/145228-lqa-game-tester-english-freelance-remote-2",
+    "first_seen": 1783142039
+  },
+  {
+    "hash": "b8cbe9e1ba41aed8aa19daae5f26f81be7dc9945",
+    "title": "Agentic AI Developer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145128-agentic-ai-developer",
+    "first_seen": 1783142082
+  },
+  {
+    "hash": "9bf1b13b2f9f58396f3dfecf6afb35d492264b74",
+    "title": "Junior SAP Integration Developer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142310-junior-sap-integration-developer",
+    "first_seen": 1783142125
+  },
+  {
+    "hash": "03f60653ee9c42c3b023428243e66d295a70095b",
+    "title": "UU/UX Junior AI Application Developer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144625-uu-ux-junior-ai-application-developer",
+    "first_seen": 1783142168
+  },
+  {
+    "hash": "48dc7475c2855bc3684119727386eda6b990c7bb",
+    "title": "SAP Integration Developer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142515-sap-integration-developer",
+    "first_seen": 1783142210
+  },
+  {
+    "hash": "b6bf561a1b8e6a05dbf4461f2aec25aff62a266f",
+    "title": "LQA Game Tester (European Spanish) - Freelance Remote",
+    "company": "Side",
+    "location": "Portugal",
+    "url": "https://jobicy.com/jobs/144408-lqa-game-tester-european-spanish-freelance-remote",
+    "first_seen": 1783142252
+  },
+  {
+    "hash": "72d4adae957f6b044c038a0cf0a0bb3b3c3ed117",
+    "title": "Senior .NET (WPF) Developer",
+    "company": "Skylum",
+    "location": "Europe,  Ukraine",
+    "url": "https://jobicy.com/jobs/147080-senior-net-wpf-developer",
+    "first_seen": 1783142295
+  },
+  {
+    "hash": "e80038c886209c46a90c220bd3035fa450685aca",
+    "title": "Lead BI Developer",
+    "company": "Launch Potato",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146930-lead-bi-developer",
+    "first_seen": 1783142339
+  },
+  {
+    "hash": "d21ec84ba448130bf3c89cdad350ac8d38749121",
+    "title": "Salesforce Developer",
+    "company": "dentsu",
+    "location": "Spain",
+    "url": "https://jobicy.com/jobs/146848-salesforce-developer-2",
+    "first_seen": 1783142383
+  },
+  {
+    "hash": "e979cb366cb272d50d42014eceb3d567b55e3acc",
+    "title": "Front-End Developer",
+    "company": "Skylum",
+    "location": "Europe,  Ukraine",
+    "url": "https://jobicy.com/jobs/146795-front-end-developer-2",
+    "first_seen": 1783142428
+  },
+  {
+    "hash": "b641315107b38c4237ba58021dd654ae1f53e718",
+    "title": "C++ Developer / Tech Lead (Image Processing)",
+    "company": "Skylum",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/146792-c-developer-tech-lead-image-processing",
+    "first_seen": 1783142470
+  },
+  {
+    "hash": "f9a35190066a6b02eb3a96ab6529e1f0cbb12eb0",
+    "title": "Technical Product Marketer, k0rdent AI - remote in the US",
+    "company": "Mirantis",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146688-technical-product-marketer-k0rdent-ai-remote-in-the-us",
+    "first_seen": 1783142513
+  },
+  {
+    "hash": "06c3e913ba6750d1ee1bf93fc5ec9bbe057147f1",
+    "title": ".NET Developer",
+    "company": "INNOCV Solutions",
+    "location": "Spain",
+    "url": "https://jobicy.com/jobs/146259-net-developer",
+    "first_seen": 1783142557
+  },
+  {
+    "hash": "aefb215983f6d4c41e03ec170d75681d34c6ba6a",
+    "title": "Translation Project Coordinator (Full Remote/Full Time) - Gaming",
+    "company": "Side",
+    "location": "Portugal",
+    "url": "https://jobicy.com/jobs/145794-translation-project-coordinator-full-remote-full-time-gaming",
+    "first_seen": 1783142602
+  },
+  {
+    "hash": "98aa6de5dd87b2fd9bdbea351fb6e8f2a9449ea3",
+    "title": "Security Engineer - Full Remote (France) or Hybrid",
+    "company": "Voyage Privé",
+    "location": "France",
+    "url": "https://jobicy.com/jobs/145653-security-engineer-full-remote-france-or-hybrid",
+    "first_seen": 1783142645
+  },
+  {
+    "hash": "489ae8d88dd984ea417fb6445652150867868818",
+    "title": "Enterprise Account Executive - Netherlands",
+    "company": "Elevenlabs",
+    "location": "Netherlands",
+    "url": "https://jobicy.com/jobs/145225-enterprise-account-executive-netherlands",
+    "first_seen": 1783142689
+  },
+  {
+    "hash": "7aec87a8d8cf1a581f1d155a8cae424d7f542cb4",
+    "title": "Client Partner",
+    "company": "Thoughtworks",
+    "location": "Singapore",
+    "url": "https://jobicy.com/jobs/145301-client-partner",
+    "first_seen": 1783142732
+  },
+  {
+    "hash": "a7327a090019b035029d38d648789c61d4af5335",
+    "title": "OneStream Consultant",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145130-onestream-consultant-2",
+    "first_seen": 1783142774
+  },
+  {
+    "hash": "fc82f1272c141bdee68cfa1833d87bf3ba35f198",
+    "title": "Customer Solution Architect Team Lead (AMER)",
+    "company": "Supabase",
+    "location": "Canada,  USA",
+    "url": "https://jobicy.com/jobs/145204-customer-solution-architect-team-lead-amer",
+    "first_seen": 1783142817
+  },
+  {
+    "hash": "8bcfbc2bcb515b8743a27e60cd8b1e14432f3608",
+    "title": "Technical Customer Support Specialist",
+    "company": "Elevenlabs",
+    "location": "Australia,  Japan,  Philippines,  South Korea",
+    "url": "https://jobicy.com/jobs/146338-technical-customer-support-specialist",
+    "first_seen": 1783142861
+  },
+  {
+    "hash": "53b58b95cac71953f63bf6993b9e9a5fcb1d38d8",
+    "title": "Senior Customer Engineer",
+    "company": "Builder.io",
+    "location": "EMEA",
+    "url": "https://jobicy.com/jobs/148317-senior-customer-engineer",
+    "first_seen": 1783142904
+  },
+  {
+    "hash": "78f3712cb56575cda0c476f37fea1fe2ebcaa538",
+    "title": "Demo Engineer",
+    "company": "Okta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148141-demo-engineer",
+    "first_seen": 1783143111
+  },
+  {
+    "hash": "161d77e4cf912d4d4ea92b7e79f4ade4a74a469f",
+    "title": "Principal Brand Designer",
+    "company": "OKX",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148140-principal-brand-designer",
+    "first_seen": 1783143156
+  },
+  {
+    "hash": "3e236494a1edd5bbb6c9a167fd227a66be9c8dd5",
+    "title": "Staff AI Architect, Family AI Lab",
+    "company": "Life360",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143221-staff-ai-architect-family-ai-lab",
+    "first_seen": 1783143199
+  },
+  {
+    "hash": "8d7bd545c469bc7ba71e59be661680d845d91618",
+    "title": "Events Marketing Manager",
+    "company": "Ahrefs",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/144835-events-marketing-manager",
+    "first_seen": 1783143242
+  },
+  {
+    "hash": "f5190e7a6ae9611099c37d23a6e2c304228871c8",
+    "title": "Senior Manager, Solutions Architecture - Growth",
+    "company": "Temporal Technologies",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145009-senior-manager-solutions-architecture-growth",
+    "first_seen": 1783143283
+  },
+  {
+    "hash": "a2c22ad2442a97f1bc0a0c1715251fe76e0b5a35",
+    "title": "Product Lead - Experience",
+    "company": "Enode",
+    "location": "Europe,  Norway",
+    "url": "https://jobicy.com/jobs/148057-product-lead-experience",
+    "first_seen": 1783143326
+  },
+  {
+    "hash": "a1a33912cca198c3693306bd48207f0694258cee",
+    "title": "Field Marketing Manager - Nordics & Benelux",
+    "company": "Chainguard",
+    "location": "Denmark,  Netherlands,  Sweden",
+    "url": "https://jobicy.com/jobs/144916-field-marketing-manager-nordics-benelux",
+    "first_seen": 1783143368
+  },
+  {
+    "hash": "a964ffbc4a13d667790b5572dbaf40e3b91a0737",
+    "title": "Manager, Solutions Architects - SF Bay area",
+    "company": "GitLab",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144921-manager-solutions-architects-sf-bay-area",
+    "first_seen": 1783143410
+  },
+  {
+    "hash": "64d7eb2a17df1c39ab5107990f498b4f7eb5ada6",
+    "title": "Public Sector Strategic Account Executive, FSI",
+    "company": "GitLab",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147981-public-sector-strategic-account-executive-fsi",
+    "first_seen": 1783143452
+  },
+  {
+    "hash": "e5e574dab30cde55176e2328e87376bfda70819f",
+    "title": "Customer Success Lead - APAC",
+    "company": "Elevenlabs",
+    "location": "Australia,  Singapore",
+    "url": "https://jobicy.com/jobs/142092-customer-success-lead-apac",
+    "first_seen": 1783143494
+  },
+  {
+    "hash": "5bbf4085b4e7668dfb4b5ce6d6571cfc743ce1d1",
+    "title": "Transcription / Subtitling Specialist (Freelance)",
+    "company": "Elevenlabs",
+    "location": "Brazil,  Bulgaria,  Denmark,  France,  Germany,  Japan,  Mexico,  Netherlands,  Poland,  Portugal,  South Korea,  Spain,  Sweden,  UK,  USA",
+    "url": "https://jobicy.com/jobs/142152-transcription-subtitling-specialist-freelance",
+    "first_seen": 1783143536
+  },
+  {
+    "hash": "559ffc158ad0ed3744e93618b9901b72b791bbee",
+    "title": "Director Regional Sales, France",
+    "company": "GitLab",
+    "location": "France",
+    "url": "https://jobicy.com/jobs/142180-director-regional-sales-france",
+    "first_seen": 1783143578
+  },
+  {
+    "hash": "da2c1d7a0f6dd3757cb1fb94f5a067eb83e5fc90",
+    "title": "Professional Services Engagement Manager",
+    "company": "Harness",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147874-professional-services-engagement-manager",
+    "first_seen": 1783143618
+  },
+  {
+    "hash": "154dbe59f49acf030bf3e3530e989cb083d0ac18",
+    "title": "Commercial Customer Success Manager",
+    "company": "Nebius",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147814-commercial-customer-success-manager",
+    "first_seen": 1783143665
+  },
+  {
+    "hash": "f03c1555b85b56fda183c7126f7b758eab9d12ce",
+    "title": "Executive Assistant, Enterprise Deployment",
+    "company": "Elevenlabs",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/142985-executive-assistant-enterprise-deployment",
+    "first_seen": 1783143708
+  },
+  {
+    "hash": "eabe21ef4b6e48483c823204ce22137cb7dab5af",
+    "title": "Technical Recruiting Manager",
+    "company": "Chainguard",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147491-technical-recruiting-manager",
+    "first_seen": 1783143749
+  },
+  {
+    "hash": "8f65c3aa21980f49bd1132f3dcafd9a2f05501e1",
+    "title": "Senior Product Designer",
+    "company": "Cint",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/144328-senior-product-designer-5",
+    "first_seen": 1783143801
+  },
+  {
+    "hash": "139a9dad9b6f6f47c939400c014650d6354fb023",
+    "title": "Full Stack Engineer (Global)",
+    "company": "infisical",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147332-full-stack-engineer-global",
+    "first_seen": 1783143843
+  },
+  {
+    "hash": "a827f5fefb182e23f1528e19248c53230d61cfa4",
+    "title": "AI Creative Producer",
+    "company": "Elevenlabs",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/144147-ai-creative-producer-2",
+    "first_seen": 1783143885
+  },
+  {
+    "hash": "677d0a991421bd3fbf80506ee8538464b3d90d21",
+    "title": "Senior People Technology Analyst - Workday",
+    "company": "Samsara",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/143977-senior-people-technology-analyst-workday",
+    "first_seen": 1783143927
+  },
+  {
+    "hash": "f4f5da4d5283eb267faeb38e26752c8b67906a5e",
+    "title": "Lead Frontend Developer",
+    "company": "TALENT INTERNATIONAL UK LTD",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787104616?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783143993
+  },
+  {
+    "hash": "3b982e8d335d5de06383304e069aa6fa32f44be7",
+    "title": "Lead Java Developer",
+    "company": "Concept Resourcing",
+    "location": "Telford, Shropshire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5782631455?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144041
+  },
+  {
+    "hash": "27918efce74bfb26c7ee4f1620d6134b01c440c4",
+    "title": "Full Stack Engineer at Elite Systematic Hedge Fund",
+    "company": "Stanford Black",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775151989?se=3vLnk2t38RGfe-erSqZXzw&utm_medium=api&utm_source=54182324&v=ACFB11BBA4445B8E5BE63E9304C008EB0F0E6CC8",
+    "first_seen": 1783144083
+  },
+  {
+    "hash": "ff82e0f3b591ae40130d3105dbeeba1a46814833",
+    "title": "Front-End Web Developer/Développeur - Interface utilisateur",
+    "company": "Air Canada",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5782237065?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144126
+  },
+  {
+    "hash": "dcc2b2ef127b41c6df86b448fdf05931006c017a",
+    "title": "Lead Full Stack Developer - Vice President",
+    "company": "Citi",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5782233225?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144169
+  },
+  {
+    "hash": "9f4c5ffe58b2a3b5727b657ac1d88176d8bca02e",
+    "title": "Software Engineer (Full-stack)",
+    "company": "LGT Bank",
+    "location": "Melbourne, Melbourne Region",
+    "url": "https://www.adzuna.com.au/details/5787433312?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144212
+  },
+  {
+    "hash": "6eab614dc7757e486d0097dce0e4dd4eb24d965e",
+    "title": "Sr Frontend Developer - Angular",
+    "company": "Commergence",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5787430854?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144250
+  },
+  {
+    "hash": "e9e8d44379a55fd9c9daf1b6d9b826d9afc314ff",
+    "title": "Senior SDE",
+    "company": "EDB",
+    "location": "EMEA",
+    "url": "https://jobicy.com/jobs/146031-senior-sde",
+    "first_seen": 1783144294
+  },
+  {
+    "hash": "ac2e624cece9f0a394f93c52ec3c8611ae752449",
+    "title": "Staff Software Engineer, Product Engineering, EU",
+    "company": "Ashby",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/142467-staff-software-engineer-product-engineering-eu",
+    "first_seen": 1783144336
+  },
+  {
+    "hash": "19ed5aa000e73c9101b19a0c816be04d14fcc507",
+    "title": "Senior Software Engineer, Product Engineering, EU",
+    "company": "Ashby",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/142468-senior-software-engineer-product-engineering-eu",
+    "first_seen": 1783144380
+  },
+  {
+    "hash": "fefa70ca9a610d4fe182c829726d2c24f7cca381",
+    "title": "Senior Manager, Solutions Architect",
+    "company": "Vercel",
+    "location": "Australia",
+    "url": "https://jobicy.com/jobs/144530-senior-manager-solutions-architect",
+    "first_seen": 1783144425
+  },
+  {
+    "hash": "eead6b79ee9e6c81c083f2c51474165abde1f182",
+    "title": "Design Technologist",
+    "company": "Elation Health",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/147498-design-technologist",
+    "first_seen": 1783144469
+  },
+  {
+    "hash": "39ed60b9f1c427eca7612302b118f208d32056cd",
+    "title": "Manager, Engineering",
+    "company": "iHerb",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147338-manager-engineering",
+    "first_seen": 1783144512
+  },
+  {
+    "hash": "9cff4bd6eff6f05d8f78e1794a30de8991eb688a",
+    "title": "Sr. Software Engineer II - Catalog",
+    "company": "iHerb",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147333-sr-software-engineer-ii-catalog",
+    "first_seen": 1783144555
+  },
+  {
+    "hash": "f0886a7d8c54ccffc74c959f148ad98025020298",
+    "title": "Staff Product Engineer (Europe)",
+    "company": "Polar",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/146750-staff-product-engineer-europe",
+    "first_seen": 1783144597
+  },
+  {
+    "hash": "a647718667ad647caf2fe95aeed143944a851117",
+    "title": "Senior Product Engineer (Europe)",
+    "company": "Polar",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/146746-senior-product-engineer-europe",
+    "first_seen": 1783144645
+  },
+  {
+    "hash": "65c2bf0db0b9bc0398c522ac97f59f2633f7b201",
+    "title": "Support Engineering Manager (APAC)",
+    "company": "Supabase",
+    "location": "APAC",
+    "url": "https://jobicy.com/jobs/146230-support-engineering-manager-apac",
+    "first_seen": 1783144686
+  },
+  {
+    "hash": "d71e5268cc1a460441153054ce20fa4527c38abb",
+    "title": "Staff Software Engineer - MetaMask (Money Movement)",
+    "company": "Consensys",
+    "location": "LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/146095-staff-software-engineer-metamask-money-movement",
+    "first_seen": 1783144729
+  },
+  {
+    "hash": "69ba7dda6897e3e3439aeae3cc6bd83f5efd8e2f",
+    "title": "Senior Python Backend Software Developer",
+    "company": "Xelix",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787134287?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144796
+  },
+  {
+    "hash": "e8fba70ec42e0b5b0340b5986b433c74d25db052",
+    "title": "Junior Software Engineer (Java / Kotlin / JVM)",
+    "company": "Salt",
+    "location": "South East London, London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5787292526?se=xgbMcG138RGw99DSBwaIyw&utm_medium=api&utm_source=54182324&v=2B335108FB9E86DB1F3909ED6C8273E23F8D0B89",
+    "first_seen": 1783144840
+  },
+  {
+    "hash": "1ef93399a257460440d2104c424ead92a7d262c2",
+    "title": "Backend Developer",
+    "company": "the rising",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5787271038?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144884
+  },
+  {
+    "hash": "93900f6097739426d1fdd4a4fe09a77ea50e85c7",
+    "title": "Python Backend Developer (FastAPI",
+    "company": "CGI",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787270202?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783144927
+  },
+  {
+    "hash": "5382d53f8e3b64d59656c1bdceb1091339171a48",
+    "title": "Staff Backend Engineer / Tech Lead Manager",
+    "company": "Nebius",
+    "location": "Europe,  Germany,  Netherlands,  UK",
+    "url": "https://jobicy.com/jobs/147410-staff-backend-engineer-tech-lead-manager",
+    "first_seen": 1783144973
+  },
+  {
+    "hash": "10feb7db688bde4ec8aa3bd815ec7c12f7a50941",
+    "title": "Senior Business Engineer",
+    "company": "Reddit",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/147488-senior-business-engineer",
+    "first_seen": 1783145016
+  },
+  {
+    "hash": "bd59d4983b335c17a74b3e8ca004b7194c62260e",
+    "title": "Golang Engineer",
+    "company": "Plain Concepts",
+    "location": "Brazil",
+    "url": "https://jobicy.com/jobs/144179-golang-engineer",
+    "first_seen": 1783145059
+  },
+  {
+    "hash": "6a34d947c9938490694af69c435175714a32a6c0",
+    "title": "Technical Support Engineer, Tavily",
+    "company": "Nebius",
+    "location": "Europe,  Israel,  USA",
+    "url": "https://jobicy.com/jobs/147081-technical-support-engineer-tavily",
+    "first_seen": 1783145106
+  },
+  {
+    "hash": "c89e44299491fc494b9f52c96dd91e46e28fd6bf",
+    "title": "Senior Android Engineer, Transactions",
+    "company": "Instacart",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/146097-senior-android-engineer-transactions",
+    "first_seen": 1783145147
+  },
+  {
+    "hash": "14059bed1070fa84ab816ce9c9a7fb8528da5a9a",
+    "title": "Business Development Representative",
+    "company": "Platform.sh",
+    "location": "France",
+    "url": "https://jobicy.com/jobs/145873-business-development-representative-6",
+    "first_seen": 1783145190
+  },
+  {
+    "hash": "fdd3639ba4f9531726294545100953340c551f86",
+    "title": "Senior QA Engineer",
+    "company": "NFQ",
+    "location": "Lithuania",
+    "url": "https://jobicy.com/jobs/145577-senior-qa-engineer",
+    "first_seen": 1783145232
+  },
+  {
+    "hash": "647c72ca615179c47fc8636689c6f472f3bca932",
+    "title": "Full Stack Developer",
+    "company": "Factspan Inc",
+    "location": "Northlake, DeKalb County",
+    "url": "https://www.adzuna.com/land/ad/5787346278?se=HogvnG538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=B9E940A68277B0959A747A8A8FD4360F8DC4D8E6",
+    "first_seen": 1783145294
+  },
+  {
+    "hash": "56058d1992b418c87614d9d83bae5e1f217ba5b3",
+    "title": "Java React Full Stack Developer",
+    "company": "SynergisticIT",
+    "location": "Sterling Heights, Macomb County",
+    "url": "https://www.adzuna.com/land/ad/5786761714?se=HogvnG538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=33DA27B3986042126435B7F8F22CF5E2BE16C89E",
+    "first_seen": 1783145336
+  },
+  {
+    "hash": "be8d2404bfde2b3111dc9e1aac5041dab711dedb",
+    "title": "Sr. Full Stack Developer",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Menlo Park, San Mateo County",
+    "url": "https://www.adzuna.com/land/ad/5786839634?se=HogvnG538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=3A1F5B1F0480BD12A6783E95AB6401598C0E25FC",
+    "first_seen": 1783145380
+  },
+  {
+    "hash": "8ee4447e57a058a3a52d7bba6c25f7760f6c5013",
+    "title": "Java Full Stack Developer",
+    "company": "Arise Global Services",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5784728680?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145423
+  },
+  {
+    "hash": "4c973e726f93a6f992e9cc53171ece806a2e8e0e",
+    "title": "Full Stack Engineer (Americas)",
+    "company": "infisical",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147188-full-stack-engineer-americas",
+    "first_seen": 1783145467
+  },
+  {
+    "hash": "9cb246313469419375b201c14f7e127ec7eb4ba4",
+    "title": "Senior Full Stack Engineer",
+    "company": "infisical",
+    "location": "Brazil,  France,  UK,  USA",
+    "url": "https://jobicy.com/jobs/145861-senior-full-stack-engineer-5",
+    "first_seen": 1783145508
+  },
+  {
+    "hash": "ac13d044d766f93509a73741664d643f41fc4f3e",
+    "title": "AI SoC Hardware Architect",
+    "company": "Ericsson",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147190-ai-soc-hardware-architect",
+    "first_seen": 1783145550
+  },
+  {
+    "hash": "cd4fc2cec998299f87a02c9d9cca8c4362eb13d8",
+    "title": "Customer Engineer",
+    "company": "Nebius",
+    "location": "Canada,  USA",
+    "url": "https://jobicy.com/jobs/147134-customer-engineer",
+    "first_seen": 1783145592
+  },
+  {
+    "hash": "798c89a73133e44912ccaee5969a9aa6a5649157",
+    "title": "Privacy Manager",
+    "company": "Nebius",
+    "location": "Europe,  Netherlands",
+    "url": "https://jobicy.com/jobs/147073-privacy-manager",
+    "first_seen": 1783145636
+  },
+  {
+    "hash": "4b4891490085257d6a2c643a88e616aa06d1079d",
+    "title": "Transportation Logistics Specialist",
+    "company": "Nebius",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/146782-transportation-logistics-specialist",
+    "first_seen": 1783145680
+  },
+  {
+    "hash": "f97f11f2d6b76612f2d94391c75aeebb046acdf4",
+    "title": "Application Security Engineer",
+    "company": "Nebius",
+    "location": "Czechia,  Europe,  Germany,  Netherlands,  UK",
+    "url": "https://jobicy.com/jobs/146769-application-security-engineer-2",
+    "first_seen": 1783145719
+  },
+  {
+    "hash": "8464b936eedd0719993150b8a644811a2d4e56c7",
+    "title": "Counterparty Credit Risk Python Developer, AVP",
+    "company": "Citigroup",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787405094?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145779
+  },
+  {
+    "hash": "1a1d971fc50740d9dc26679af34b91b8f8167c5a",
+    "title": "Business Intelligence Developer",
+    "company": "Clicks IT Recruitment",
+    "location": "Bella Vista, The Hills District",
+    "url": "https://www.adzuna.com.au/details/5787075014?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145824
+  },
+  {
+    "hash": "debdac8785edb6e6592a00723b58e5cbe4d115d7",
+    "title": "Technical Manager - Automotive and Industrial",
+    "company": "Jobgether",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5787436435?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145866
+  },
+  {
+    "hash": "473971c4f4c59b0b49aaad34302d2592b4d7cbb7",
+    "title": "Senior Engineering Manager",
+    "company": "Commonwealth Bank of Australia",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5787432329?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145908
+  },
+  {
+    "hash": "ac7c901663faf5d349145276cca5759fa53ec103",
+    "title": "Python Developer",
+    "company": "Virtusa Referral Program",
+    "location": "Pune, Maharashtra",
+    "url": "https://www.adzuna.in/details/5787175113?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783145950
+  },
+  {
+    "hash": "95f123b4310c9060827d49e7c3310d11b12ffc5f",
+    "title": "Senior Support Engineer",
+    "company": "Karbon",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148510-senior-support-engineer",
+    "first_seen": 1783145991
+  },
+  {
+    "hash": "abd762aec0f2fd05cb4d8491dd5f81819442a3ec",
+    "title": "Senior Solution Architect - Medical Devices",
+    "company": "NVIDIA",
+    "location": "Germany,  Switzerland",
+    "url": "https://jobicy.com/jobs/144848-senior-solution-architect-medical-devices",
+    "first_seen": 1783146033
+  },
+  {
+    "hash": "43c3ef42ff7c984dd13c3eb963f3c61cb57fe6b2",
+    "title": "Implementation Engineer",
+    "company": "Roboflow",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146917-implementation-engineer",
+    "first_seen": 1783146075
+  },
+  {
+    "hash": "4729a220bcdf01cf58f8ba120bdedbf3b2309722",
+    "title": "Application Security Engineering Manager",
+    "company": "Synthesia",
+    "location": "Europe,  UK",
+    "url": "https://jobicy.com/jobs/146803-application-security-engineering-manager",
+    "first_seen": 1783146125
+  },
+  {
+    "hash": "ea46636015c8fb6f9dbffbb713645dc58916aa5f",
+    "title": "Senior Security Engineer",
+    "company": "Pair Team",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146199-senior-security-engineer",
+    "first_seen": 1783146169
+  },
+  {
+    "hash": "814ebced07ca85ef2d22e95d2bb76bbb43cef74f",
+    "title": "Senior Software Engineer (Contract)",
+    "company": "Mozilla",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/145880-senior-software-engineer-contract",
+    "first_seen": 1783146211
+  },
+  {
+    "hash": "716be28032254664f79d6e920129d3925663e608",
+    "title": "Staff Security Engineer, Proactive Security",
+    "company": "DoorDash",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145860-staff-security-engineer-proactive-security",
+    "first_seen": 1783146253
+  },
+  {
+    "hash": "d0e79ef1c92a575598a89e0d0a9637dd7fa6ab1f",
+    "title": "Java React Developer",
+    "company": "Capgemini",
+    "location": "Fort Myer, Arlington County",
+    "url": "https://www.adzuna.com/details/5787408764?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146315
+  },
+  {
+    "hash": "1d67f9d8c0a3ae9160ab7dca13ad0fecdecba4fc",
+    "title": "Umbraco Developer",
+    "company": "Hays Specialist Recruitment Limited",
+    "location": "Swansea, Wales",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5787070929?se=QIc3_XB38RGw99DSBwaIyw&utm_medium=api&utm_source=54182324&v=EAE0DE73A11F9EBC76AE387065645FB3082F0E22",
+    "first_seen": 1783146358
+  },
+  {
+    "hash": "7c0e3fde63e88c4cc378ceb364dc6b09f32752df",
+    "title": "Software Engineer (Developer)",
+    "company": "Whizdom",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787582233?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146399
+  },
+  {
+    "hash": "b9002d686939276091cbdfdc1756fcd09064fe06",
+    "title": "React Js Developer",
+    "company": "Pranam Recruiters",
+    "location": "Yerwada, Pune",
+    "url": "https://www.adzuna.in/details/5787127073?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146442
+  },
+  {
+    "hash": "36b4329de1d48fecf4f7be19acc5f42b7bf1c022",
+    "title": "Senior React Developer (React 19, Performance-First, Web API Integration)",
+    "company": "VDart Software Services Private Limited",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5787457910?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146485
+  },
+  {
+    "hash": "22234766e9b6ac2b87a5326679830aa23a1af230",
+    "title": "React Fullstack Developer (R-19530)",
+    "company": "Dun & Bradstreet",
+    "location": "Hyderabad, Telangana",
+    "url": "https://www.adzuna.in/details/5787265440?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146528
+  },
+  {
+    "hash": "e31d56ccc36cd0c940db04c4834aa0d362362ae0",
+    "title": "Chief of Staff (Stockholm)",
+    "company": "Polar",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/146749-chief-of-staff-stockholm",
+    "first_seen": 1783146571
+  },
+  {
+    "hash": "de86263166814f29a44a98bc2f5c9f921e6a0fcc",
+    "title": "Customer Success Manager",
+    "company": "Sonatype",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/146325-customer-success-manager-35",
+    "first_seen": 1783146616
+  },
+  {
+    "hash": "4e116d4b527ddd0ad9d3add50565903d35ef186f",
+    "title": "Cloud Application Technical Lead",
+    "company": "ECS",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146116-cloud-application-technical-lead",
+    "first_seen": 1783146660
+  },
+  {
+    "hash": "8789f9e19e8a71f87972366c59c1d5e7a96db16b",
+    "title": "Director, Software Engineering",
+    "company": "Inspira Financial",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145739-director-software-engineering",
+    "first_seen": 1783146703
+  },
+  {
+    "hash": "bb21c763994118644e528b5e189d8b824a9e72bf",
+    "title": "Devops Engineer",
+    "company": "R Systems, Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5787445564?se=elD1CHJ38RGw99DSBwaIyw&utm_medium=api&utm_source=54182324&v=671E228552DB4A3A60B14087727C94B411FC305B",
+    "first_seen": 1783146775
+  },
+  {
+    "hash": "e3c909cb4b7e49140a90acf682d2a47dc7ced5c1",
+    "title": "DevOps Engineer",
+    "company": "SAI Systems Intl., Inc.",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5787353448?se=elD1CHJ38RGw99DSBwaIyw&utm_medium=api&utm_source=54182324&v=179122B78CDC5879EA400CC5E923951F792C5D20",
+    "first_seen": 1783146816
+  },
+  {
+    "hash": "745497975d8dc6810c09a0d43b50974d75083f61",
+    "title": "DevOps Engineer",
+    "company": "Gattaca PBS",
+    "location": "Glasgow, Scotland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787400747?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146860
+  },
+  {
+    "hash": "81459b1ad194766374995d91bfbaf1791b92bd3f",
+    "title": "DevOps Engineer",
+    "company": "Kinexus",
+    "location": "Osborne, Port Adelaide Area",
+    "url": "https://www.adzuna.com.au/details/5787450580?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146904
+  },
+  {
+    "hash": "f4998fa12e3374a700377ef26149a92720e35c45",
+    "title": "DevOps Engineer",
+    "company": "Caterpillar, Inc.",
+    "location": "Brisbane, Brisbane Region",
+    "url": "https://www.adzuna.com.au/land/ad/5787528633?se=gPsnDHJ38RG-cvvra3L-5Q&utm_medium=api&utm_source=54182324&v=9150BA34846D23557F56C9164E658367DD0F1BAD",
+    "first_seen": 1783146948
+  },
+  {
+    "hash": "d5d49e15f49fe0a416fc6933cda04108f094db9b",
+    "title": "DevOps Engineer",
+    "company": "Victorian Government",
+    "location": "Melbourne CBD, Melbourne",
+    "url": "https://www.adzuna.com.au/details/5787290853?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783146991
+  },
+  {
+    "hash": "2eed27a5030a68c526c85e779c7f450b77bc1343",
+    "title": "Senior DevOps Engineer",
+    "company": "Reserve Bank of Australia",
+    "location": "Circular Head, Burnie-Devonport Region",
+    "url": "https://www.adzuna.com.au/details/5787429831?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147034
+  },
+  {
+    "hash": "1ecebaf13fe76d0404e09221ce83d9792048e1c5",
+    "title": "DevOps Engineer",
+    "company": "CAI",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787618249?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147077
+  },
+  {
+    "hash": "d13ce628c4a049e33da20ce2ddc4c0e9457b1a39",
+    "title": "DevOps Engineer",
+    "company": "Five9",
+    "location": "Chennai, Tamil Nadu",
+    "url": "https://www.adzuna.in/details/5787138735?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147119
+  },
+  {
+    "hash": "ce45458f90c6428e4c03a59856489d162f8e4bb9",
+    "title": "DevOps Engineer",
+    "company": "Kyndryl",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787150338?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147161
+  },
+  {
+    "hash": "7d6a62a1628d9a15478f1ff5e2167430226185c5",
+    "title": "Solution Engineer",
+    "company": "Experian",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147114-solution-engineer-2",
+    "first_seen": 1783147204
+  },
+  {
+    "hash": "d9df19c1a62dd73e953d89cc4e602a5e13c94042",
+    "title": "Sales Engineer (Application Security)",
+    "company": "Thales",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146550-sales-engineer-application-security",
+    "first_seen": 1783147245
+  },
+  {
+    "hash": "74a21742a8155bf8e1f925c769acdf6f161f1a2a",
+    "title": "Senior Full-Stack Engineer (.NET/Angular) (ASP.NET Focus) - GovTech / HR Software - LATAM",
+    "company": "Truelogic",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/146293-senior-full-stack-engineer-net-angular-asp-net-focus-govtech-hr-software-latam",
+    "first_seen": 1783147287
+  },
+  {
+    "hash": "1aca33a6c2bfea5419163502c6c57230129ba4fa",
+    "title": "Director I, Data Science Product Management",
+    "company": "Liberty Mutual",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148198-director-i-data-science-product-management",
+    "first_seen": 1783147327
+  },
+  {
+    "hash": "d458c92d06ee5d17306d53dcc175f3d6f9cd8080",
+    "title": "Director, Delivery (EMEA)",
+    "company": "Testlio",
+    "location": "EMEA",
+    "url": "https://jobicy.com/jobs/148107-director-delivery-emea",
+    "first_seen": 1783147369
+  },
+  {
+    "hash": "e6b7e059949bec1b4ec087c5bb0126d051a486cf",
+    "title": "Senior Manager, Customer Success Management - Enterprise/EMEA",
+    "company": "Chainguard",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/144672-senior-manager-customer-success-management-enterprise-emea",
+    "first_seen": 1783147410
+  },
+  {
+    "hash": "b36324891d5d53759eafd99f29db4d6a9ec1744a",
+    "title": "Customer Success Manager II - West",
+    "company": "Tines",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147811-customer-success-manager-ii-west",
+    "first_seen": 1783147451
+  },
+  {
+    "hash": "42a81ae64507f462308754b1e93ed63ffd985f4c",
+    "title": "Power BI Architect",
+    "company": "Tiger Analytics",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/143584-power-bi-architect",
+    "first_seen": 1783147518
+  },
+  {
+    "hash": "54550eb731038021229b049ca3d1b3498155b11e",
+    "title": "Strategic Account Sales Director (m/f/d)",
+    "company": "Nagarro",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/143735-strategic-account-sales-director-m-f-d",
+    "first_seen": 1783147561
+  },
+  {
+    "hash": "8c1a6637d0ec6d5fd78bfed37e7aa3f7fe5c4217",
+    "title": "Sr. Technical Delivery Manager (East Region)",
+    "company": "World Wide Technology",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146377-sr-technical-delivery-manager-east-region",
+    "first_seen": 1783147603
+  },
+  {
+    "hash": "c5ef4b8e9d4d69001bad4a2446b0e392362a8517",
+    "title": "Sr. Machine Learning Solutions Architect",
+    "company": "phData",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/146291-sr-machine-learning-solutions-architect",
+    "first_seen": 1783147648
+  },
+  {
+    "hash": "ca1243a9b1d43c61e5904cd9906410e406908846",
+    "title": "Salesforce Technical Lead",
+    "company": "Launchpad Technologies",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/146266-salesforce-technical-lead",
+    "first_seen": 1783147692
+  },
+  {
+    "hash": "60d642c92e0c7ef9312a9a241a776eaabcf256da",
+    "title": "Technical Product Owner (Data Engineering)",
+    "company": "Aristocrat",
+    "location": "Strand, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5787291456?se=6qmBVnR38RGw99DSBwaIyw&utm_medium=api&utm_source=54182324&v=896BB7ECD56B7A8A06AC61FFB8DAF56E5E6942A2",
+    "first_seen": 1783147752
+  },
+  {
+    "hash": "9aae8d39b38d43a4600319e0d45fdf031d29fa06",
+    "title": "Data Cabling Engineer",
+    "company": "Bauhaus Consultants",
+    "location": "Chester, Cheshire",
+    "url": "https://www.adzuna.co.uk/jobs/details/5786574452?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147794
+  },
+  {
+    "hash": "696be4d96b1a6c21851c3325cd4d8c0f3456a4a8",
+    "title": "Data Engineer II, FO Data Engineering (SCDE)",
+    "company": "Amazon",
+    "location": "Greater Vancouver, British Columbia",
+    "url": "https://www.adzuna.ca/details/5787147075?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147837
+  },
+  {
+    "hash": "bf12d8c0df501ad7040ec5f37c5a6ffb1fb6c46a",
+    "title": "Staff Data Engineer",
+    "company": "Jobgether",
+    "location": "Canada",
+    "url": "https://www.adzuna.ca/details/5784376448?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147880
+  },
+  {
+    "hash": "1965e0f38034e0a6e415c3036c9a52b718e0fe62",
+    "title": "Data Engineer",
+    "company": "Synechron Enterprise Pty",
+    "location": "Melbourne CBD, Melbourne",
+    "url": "https://www.adzuna.com.au/details/5787432586?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147923
+  },
+  {
+    "hash": "027534aff863748c53e80b4eb18df5328de4bb33",
+    "title": "Principal Data Engineer",
+    "company": "Commonwealth Bank of Australia",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5787433620?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783147963
+  },
+  {
+    "hash": "3f796f695b9a4bd3f874b4385ca06656cbbd4504",
+    "title": "Data Engineer",
+    "company": "Scout Incorporation",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787430972?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783148005
+  },
+  {
+    "hash": "22bbdb96951863e24a07de1d45e9e372fec9dd07",
+    "title": "Research Engineer, SysML - FAIR",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148622-research-engineer-sysml-fair",
+    "first_seen": 1783148048
+  },
+  {
+    "hash": "8193070063daefde8ff49e8361411c192345e58d",
+    "title": "Data Center Site Selection Manager",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148508-data-center-site-selection-manager",
+    "first_seen": 1783148090
+  },
+  {
+    "hash": "2f2b0e07a9f6d059c4891075e9dbe1c2a8242b5b",
+    "title": "Connectivity Integration Lead, Data Center Infrastructure",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148507-connectivity-integration-lead-data-center-infrastructure",
+    "first_seen": 1783148133
+  },
+  {
+    "hash": "e8fec062cedca8395718af87308b940869b1e99d",
+    "title": "Senior Sales Engineer, Majors",
+    "company": "Zscaler",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145072-senior-sales-engineer-majors",
+    "first_seen": 1783148176
+  },
+  {
+    "hash": "717ceaed4cc365d408bd8749b3d2b53cb7f3f97e",
+    "title": "PRINCIPAL R&D/PRODUCT DVL ENGINEER",
+    "company": "TE Connectivity",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148357-principal-rd-product-dvl-engineer",
+    "first_seen": 1783148219
+  },
+  {
+    "hash": "0ba74fa882b776303f646cadc3be1115a72a01b7",
+    "title": "Director I, Data Science, Enterprise Data & Data Science",
+    "company": "Liberty Mutual",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148333-director-i-data-science-enterprise-data-data-science",
+    "first_seen": 1783148260
+  },
+  {
+    "hash": "54163c1d6327dd2e538edaa2349a47c43cce02cd",
+    "title": "Lead Customer Success Engineer - East",
+    "company": "Veeam Software",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148316-lead-customer-success-engineer-east",
+    "first_seen": 1783148304
+  },
+  {
+    "hash": "e10fefb8eef397edd23c627199a66797a12597af",
+    "title": "Lead Customer Success Engineer - West",
+    "company": "Veeam Software",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148315-lead-customer-success-engineer-west",
+    "first_seen": 1783148346
+  },
+  {
+    "hash": "3d957da2e78ad37d9fed58a43fd92d0f97ffdb39",
+    "title": "Senior Analytics Engineer",
+    "company": "Reddit",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/144925-senior-analytics-engineer-2",
+    "first_seen": 1783148389
+  },
+  {
+    "hash": "859b62ad61da5f01ae0d89eb863d8d5d8fa36fb7",
+    "title": "Program Lead, Strategic Partnerships (Cloud / AI / Data)",
+    "company": "Experian",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146375-program-lead-strategic-partnerships-cloud-ai-data",
+    "first_seen": 1783148432
+  },
+  {
+    "hash": "83ff795e16d6ed92940857943aeddaadf6149703",
+    "title": "Senior Software Engineer, Storage",
+    "company": "Reddit",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148143-senior-software-engineer-storage",
+    "first_seen": 1783148476
+  },
+  {
+    "hash": "07ca8fbe1ccbf8b47298b6eaeec2abf169a17227",
+    "title": "Data Center Location Strategy Manager",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148135-data-center-location-strategy-manager",
+    "first_seen": 1783148522
+  },
+  {
+    "hash": "5490b991c98d0b183d4f6a61e0814df05de83e4a",
+    "title": "Senior Backend Engineer (Elixir)",
+    "company": "Remote",
+    "location": "EMEA",
+    "url": "https://jobicy.com/jobs/148118-senior-backend-engineer-elixir-2",
+    "first_seen": 1783148564
+  },
+  {
+    "hash": "4426f4c59373fcb0aa4034de130c689c32c4c20c",
+    "title": "Analytics Engineer",
+    "company": "Reddit",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/144924-analytics-engineer",
+    "first_seen": 1783148606
+  },
+  {
+    "hash": "8cddddef907bdadda1b5700578c6598dfa5e6fd1",
+    "title": "Senior Backend Engineer",
+    "company": "Remote",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/148065-senior-backend-engineer",
+    "first_seen": 1783148652
+  },
+  {
+    "hash": "93d2c3c64e9d1ca99eed9c0a9907bd53375545e0",
+    "title": "Full-Stack Node.js and React Engineer",
+    "company": "Kubikware",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/147974-full-stack-node-js-and-react-engineer",
+    "first_seen": 1783148694
+  },
+  {
+    "hash": "d97d83bbc870e23cfe34a3f1e706960862eba4ac",
+    "title": "Area Schedule Lead, Leased Data Centers",
+    "company": "Meta",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/141968-area-schedule-lead-leased-data-centers",
+    "first_seen": 1783148735
+  },
+  {
+    "hash": "36ad79ed3a5987d4167c7e05ee98a51a22219fb2",
+    "title": "Senior Model Based System Engineer",
+    "company": "ManTech",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/142065-senior-model-based-system-engineer",
+    "first_seen": 1783148779
+  },
+  {
+    "hash": "17afba3b18fec79d5ff95ff97145da1f09b700cb",
+    "title": "Senior Software Engineer, JAX",
+    "company": "NVIDIA",
+    "location": "Europe",
+    "url": "https://jobicy.com/jobs/142111-senior-software-engineer-jax",
+    "first_seen": 1783148823
+  },
+  {
+    "hash": "58a8cf03c2a0d8696e0228eaecc26c57f4505bef",
+    "title": "Technical Application Engineer (Remote - Mexico Only)",
+    "company": "Varicent",
+    "location": "Mexico",
+    "url": "https://jobicy.com/jobs/143688-technical-application-engineer-remote-mexico-only",
+    "first_seen": 1783148864
+  },
+  {
+    "hash": "ad28b05b8b1c5d34e8a5647f21c40be9edb95b90",
+    "title": "Customer Technical Support Engineer (FTC) - French Speaker",
+    "company": "Masabi",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/143588-customer-technical-support-engineer-ftc-french-speaker",
+    "first_seen": 1783148906
+  },
+  {
+    "hash": "cf815876b52ca15815b886288bea519ac0d6bf59",
+    "title": "Production Support Engineer - SQL (Remote - Mexico Only)",
+    "company": "Varicent",
+    "location": "Mexico",
+    "url": "https://jobicy.com/jobs/143689-production-support-engineer-sql-remote-mexico-only",
+    "first_seen": 1783148947
+  },
+  {
+    "hash": "a5cf060824efb590b7812e6849bff2135a4df4d1",
+    "title": "Senior Staff Engineer",
+    "company": "Nagarro",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/143733-senior-staff-engineer",
+    "first_seen": 1783148990
+  },
+  {
+    "hash": "444528fc68f99ea0f4fe027cb6cbd262f2a707fe",
+    "title": "Principal Analyst, Data Integration",
+    "company": "H1",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147852-principal-analyst-data-integration",
+    "first_seen": 1783149032
+  },
+  {
+    "hash": "a4e70fb71985e8a83727d4afc0634f31faab4a1b",
+    "title": "Senior Data Analyst",
+    "company": "Salesloft",
+    "location": "Mexico",
+    "url": "https://jobicy.com/jobs/142571-senior-data-analyst-3",
+    "first_seen": 1783149077
+  },
+  {
+    "hash": "8b922d09900031daa43af64b8006d3cde4a732e5",
+    "title": "Enterprise Customer Support Engineer",
+    "company": "Collibra",
+    "location": "Australia",
+    "url": "https://jobicy.com/jobs/142709-enterprise-customer-support-engineer",
+    "first_seen": 1783149120
+  },
+  {
+    "hash": "1b3608c09f5e00e231ca0986528f4b5e83b4d364",
+    "title": "Senior Sales Engineer, Majors - Colorado",
+    "company": "Zscaler",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147746-senior-sales-engineer-majors-colorado",
+    "first_seen": 1783149163
+  },
+  {
+    "hash": "bb496a711033f7c96e0797ea0a9690a2f699d74a",
+    "title": "Oracle Cloud Engineer",
+    "company": "Booz Allen Hamilton",
+    "location": "North Springfield, Fairfax County",
+    "url": "https://www.adzuna.com/land/ad/5786750799?se=kvdrw3d38RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=F297EC18FF7F4E0022D6A61EE30898BBE5B7B21C",
+    "first_seen": 1783149225
+  },
+  {
+    "hash": "8529a4758908dcc2b2ce302968e52e770d7a9079",
+    "title": "Cloud Engineer - Ascot Lloyd",
+    "company": "Ascot Lloyd",
+    "location": "Birmingham, West Midlands",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5786840815?se=OhYExHd38RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=A86E0DCDB9DEA9235125912E58AECA123B8B8DA3",
+    "first_seen": 1783149268
+  },
+  {
+    "hash": "75295984cae93a6b0b8dc1f92a2a219b64c1ed09",
+    "title": "Senior Cloud Engineer",
+    "company": "2021 Kinetic IT",
+    "location": "Canberra Region, Australian Capital Territory",
+    "url": "https://www.adzuna.com.au/details/5787432990?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149311
+  },
+  {
+    "hash": "0b9ad654b736de0f1ded8ab3d7f79ac2a71aeb1f",
+    "title": "Senior Cloud Engineer",
+    "company": "Kinetic IT",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787354356?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149354
+  },
+  {
+    "hash": "eec46bc5e05710b5893a43f23375e896774b1183",
+    "title": "Cloud Engineer Infrastructure Engineers (Multiple)",
+    "company": "Effective People",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787357937?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149396
+  },
+  {
+    "hash": "17061572db10227bb5a8a60de672bf50556a25be",
+    "title": "Senior Cloud Engineer - 12 Months Fixed Term",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787354552?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149437
+  },
+  {
+    "hash": "4af070d9f171e2b4037a1feb77f3268295f72f60",
+    "title": "Cloud Infrastructure Engineer",
+    "company": "Emanate Technology",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787356715?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149478
+  },
+  {
+    "hash": "0203a2581ea5794e78f68c2adff8d676e7388b18",
+    "title": "Cloud & Linux Engineer",
+    "company": "JobRadars - AU",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787354508?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149520
+  },
+  {
+    "hash": "5f4cc50bd905b3df79c584927c2598d4ec40e5eb",
+    "title": "Cloud Infrastructure Engineers",
+    "company": "Recruitment Hive",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787357953?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149563
+  },
+  {
+    "hash": "df848a123f7f1f1f4fc26a0a5c19124174512b37",
+    "title": "Senior Cloud Engineer: National Security & Defence, Professional Services",
+    "company": "Amazon",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787355074?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149605
+  },
+  {
+    "hash": "51ef73a9158416c3edb9a9d2862aa2d9152656c4",
+    "title": "Senior Cloud Engineer: National Security & Defence, Professional Services",
+    "company": "Amazon Web Services",
+    "location": "Barton, South Canberra",
+    "url": "https://www.adzuna.com.au/details/5787355124?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149648
+  },
+  {
+    "hash": "e73847519afe51be45865dbc2347574bafb79a0d",
+    "title": "Cloud Engineer – Telco Cloud Operations",
+    "company": "Overture Rede",
+    "location": "Richmond Town, Bengaluru",
+    "url": "https://www.adzuna.in/details/5787126976?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149694
+  },
+  {
+    "hash": "b65b796280a2ce54ef1bcdf206398dddac8d41fd",
+    "title": "Lead Azure Cloud Engineer",
+    "company": "NorthBay Solutions",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5787261350?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149742
+  },
+  {
+    "hash": "1a3d409f1ad5fa00c36d0622cbabb74da4e28010",
+    "title": "Associate Principal Cloud Engineer",
+    "company": "Officeworks",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5778688836?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783149784
+  },
+  {
+    "hash": "068554bcd534833f9bca50a44e7d503898a0a3c6",
+    "title": "Senior Manager, IT Platform Engineering - FIXED TERM",
+    "company": "ŌURA",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/148338-senior-manager-it-platform-engineering-fixed-term",
+    "first_seen": 1783149828
+  },
+  {
+    "hash": "8dc4c589e955b17d3406e8e0d7cd39ba89d81d4f",
+    "title": "MTS Cloud Test",
+    "company": "Aviatrix",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/145145-mts-cloud-test",
+    "first_seen": 1783149872
+  },
+  {
+    "hash": "45c23bdfd1bf2978f0b0443df990b14a18f0ebce",
+    "title": "Lead Backend Engineer",
+    "company": "DraftKings Inc.",
+    "location": "Ukraine",
+    "url": "https://jobicy.com/jobs/144851-lead-backend-engineer",
+    "first_seen": 1783149915
+  },
+  {
+    "hash": "3c6fb0aa534077b19a1b10f62a8fe5b33dd8bf81",
+    "title": "Senior Security Engineer, GRC Automation",
+    "company": "1Password",
+    "location": "Canada,  USA",
+    "url": "https://jobicy.com/jobs/144932-senior-security-engineer-grc-automation",
+    "first_seen": 1783149958
+  },
+  {
+    "hash": "707104000a137815261f2cddd1a9c8d86679dd6e",
+    "title": "Laravel & React Engineer (Remote, Latam)",
+    "company": "Kubikware",
+    "location": "LATAM",
+    "url": "https://jobicy.com/jobs/147975-laravel-react-engineer-remote-latam",
+    "first_seen": 1783150001
+  },
+  {
+    "hash": "a5de2c6545801c2799e00854c34af7dc4ffb43d9",
+    "title": "Senior Partner Solutions Engineer",
+    "company": "Akamai Technologies",
+    "location": "Sweden",
+    "url": "https://jobicy.com/jobs/143732-senior-partner-solutions-engineer-2",
+    "first_seen": 1783150044
+  },
+  {
+    "hash": "cbed1e7b271e00fe45838353b2b181e17abad163",
+    "title": "Principal Engineer",
+    "company": "Masabi",
+    "location": "UK",
+    "url": "https://jobicy.com/jobs/143481-principal-engineer",
+    "first_seen": 1783150085
+  },
+  {
+    "hash": "73a8c2c9039aecef963a12c7bd0ca403843cbda3",
+    "title": "Software Development Engineer, Agentic WorkSpaces",
+    "company": "Amazon.com",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147608-software-development-engineer-agentic-workspaces",
+    "first_seen": 1783150130
+  },
+  {
+    "hash": "55d58442751073d75f9cbfbedf5f14fbc5af06fb",
+    "title": "System Engineer (Linux- RedHat)",
+    "company": "Intelerad",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147116-system-engineer-linux-redhat",
+    "first_seen": 1783150174
+  },
+  {
+    "hash": "981833481af4052cab8a8f9064d494eec95e2f0c",
+    "title": "Analytics Engineer",
+    "company": "Experian",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147113-analytics-engineer-2",
+    "first_seen": 1783150216
+  },
+  {
+    "hash": "a24499c625ffc70824282ba0bb75d0df35bf2db2",
+    "title": "Java Developers",
+    "company": "Judge Group, Inc.",
+    "location": "Minerva Park, Franklin County",
+    "url": "https://www.adzuna.com/land/ad/5786209553?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=355F8D55B03835BADAB4C4A52526C33081107A33",
+    "first_seen": 1783150279
+  },
+  {
+    "hash": "fc045388f2829f9e93ebce22597ba04ac94d1428",
+    "title": "Java Developer",
+    "company": "Purple Drive Technologies LLC",
+    "location": "Trammells, Harris County",
+    "url": "https://www.adzuna.com/land/ad/5785637795?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=FA86B63022386664FBD171AC873A08DC315A74ED",
+    "first_seen": 1783150326
+  },
+  {
+    "hash": "86824d9a3b284de71b01f64b419a29cafe4f872f",
+    "title": "Java Developer",
+    "company": "Georgia IT",
+    "location": "Hayes Valley, San Francisco",
+    "url": "https://www.adzuna.com/land/ad/5786978293?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=CA1C7BA796B9BBC80071311C7ABF25DA2E2C15AC",
+    "first_seen": 1783150371
+  },
+  {
+    "hash": "b2bc063c30950412f603f04d6205ec358d84a45e",
+    "title": "Java developer",
+    "company": "Prohires",
+    "location": "Bee Cave, Travis County",
+    "url": "https://www.adzuna.com/land/ad/5785768643?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=D5A0659774C78B63ECB1CC05651DDCE54EE2B46D",
+    "first_seen": 1783150413
+  },
+  {
+    "hash": "5afd4a063a2d89fcea5770f3c8a1e8516e263379",
+    "title": "Java Developer",
+    "company": "MyNextHire Pvt Ltd. - API TEST",
+    "location": "US",
+    "url": "https://www.adzuna.com/land/ad/5785220227?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=B68B6BC8ADF892D1D5BEA3CD9EDBDE3BBC5DC837",
+    "first_seen": 1783150456
+  },
+  {
+    "hash": "651cbb1ee95d39b628c27f910f08924b766db82e",
+    "title": "Java Developer",
+    "company": "VSB Tech Consulting Services",
+    "location": "Texas, US",
+    "url": "https://www.adzuna.com/land/ad/5785769970?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=F0CDCCF1EFA3B14D5849FBC8CBF2EA83F5D71DD0",
+    "first_seen": 1783150498
+  },
+  {
+    "hash": "00f2f85044d4ed252570b36fa6b3256e5dc74458",
+    "title": "Senior Java Developer / Lead Java Developer",
+    "company": "Javen Technologies, Inc",
+    "location": "Hyde Park, Hamilton County",
+    "url": "https://www.adzuna.com/land/ad/5785687498?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=4D9769FE4DE56386D9B16728C6BB7F4EB0382DE5",
+    "first_seen": 1783150539
+  },
+  {
+    "hash": "1c086f4c757b2a99c4e924867baa2532dc4f5fe6",
+    "title": "Senior/Lead Java Developer",
+    "company": "BC Forward",
+    "location": "Addison, Dallas",
+    "url": "https://www.adzuna.com/land/ad/5786543886?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=0AAFBA039C0FC2922C868B18ACA45CF8B30C51D6",
+    "first_seen": 1783150582
+  },
+  {
+    "hash": "68572dacdce6243751d057c51b231991935057d2",
+    "title": "Lead Java Developer -603",
+    "company": "Pinnacle Technical Resources",
+    "location": "Chelsea and Clinton, Manhattan",
+    "url": "https://www.adzuna.com/land/ad/5786542329?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=A420EC240BB027A6BD827D17E402DB6E854F4A1D",
+    "first_seen": 1783150624
+  },
+  {
+    "hash": "8ea63ee7420bcf48fa2397b486c8bd12504eb159",
+    "title": "Senior Java Developer",
+    "company": "TEKsystems c/o Allegis Group",
+    "location": "Pennington, Mercer County",
+    "url": "https://www.adzuna.com/land/ad/5785636173?se=0tnJNnp38RGuz5W_cJYdJw&utm_medium=api&utm_source=54182324&v=FCDF36FA0D29A4195D3E5EF7405A264A54EB87B2",
+    "first_seen": 1783150666
+  },
+  {
+    "hash": "3c36d220f8bb6d5f74a3cbd90e1121fc131f1856",
+    "title": "Java Developer",
+    "company": "Som3",
+    "location": "Crownhill, Milton Keynes",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5785451994?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=77E0CB688BBF437303FEBD6544C1B2F76D3408CB",
+    "first_seen": 1783150711
+  },
+  {
+    "hash": "b95850e7af66db2d17f9fab2d8e02550d8e7f02a",
+    "title": "Java Developer",
+    "company": "Henderson Scott",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5787091858?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783150753
+  },
+  {
+    "hash": "24f3ebd2a8798f8c8169051141b50afb4c69c237",
+    "title": "Java Developer",
+    "company": "Qualient Technology Solutions UK Limited",
+    "location": "Hyde Park, Leeds",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5785390543?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=29DFC8747DA6266CDAF99ADFDB1B090BCA3A32CE",
+    "first_seen": 1783150794
+  },
+  {
+    "hash": "7b6839868afae016b37980c9a6833c6861ca80df",
+    "title": "Core Java Developer - Low Latency Trading Technology - Morgan McKinley",
+    "company": "Morgan McKinley",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5776172690?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=B4FD8DB262C4079E3414993218512CBAB21B53AF",
+    "first_seen": 1783150837
+  },
+  {
+    "hash": "afd1b0bb48462583b6f6a8e6def15d235e2f9e90",
+    "title": "Senior Java Developer",
+    "company": "Mindera",
+    "location": "London, UK",
+    "url": "https://www.adzuna.co.uk/jobs/details/5786791971?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783150879
+  },
+  {
+    "hash": "14fbd58ed493058ff62309bd76c81a00dff30b47",
+    "title": "Senior Java Developer",
+    "company": "Applause IT Recruitment Ltd",
+    "location": "Rusholme, Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5786048985?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=690A8507EF497462FB47035DDF1DE82F641F1838",
+    "first_seen": 1783150923
+  },
+  {
+    "hash": "89681dd94ace87243bafcd59f2c8caacaaaf2c37",
+    "title": "Senior Java Developer",
+    "company": "Matillion",
+    "location": "Manchester, Greater Manchester",
+    "url": "https://www.adzuna.co.uk/jobs/details/5777921625?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783150965
+  },
+  {
+    "hash": "2182e74bc61b544b6c8d4036a2be9e0c29ee12ce",
+    "title": "Java Developer (Career Progression)",
+    "company": "Ocho People",
+    "location": "County Antrim, Northern Ireland",
+    "url": "https://www.adzuna.co.uk/jobs/details/5777329754?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151009
+  },
+  {
+    "hash": "f743a76703b589b52ba4bad4a92b4fc5f35dad3a",
+    "title": "Reporting Platform Java Developer",
+    "company": "Barclays",
+    "location": "UK",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5771796390?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=67225D0EB9C14A9107A4B4BE848E5810B469F9CA",
+    "first_seen": 1783151051
+  },
+  {
+    "hash": "fd9fd5188dec48d219dfc5052b9655412d1fa219",
+    "title": "Principal Risk Java developer",
+    "company": "Hays Technology",
+    "location": "Farringdon, Central London",
+    "url": "https://www.adzuna.co.uk/jobs/land/ad/5775107890?se=bkxvN3p38RGW5O5SKdRlvg&utm_medium=api&utm_source=54182324&v=464D0797B9432126AB7DC94D8B7BB4703A625405",
+    "first_seen": 1783151097
+  },
+  {
+    "hash": "3690828d1a8e909f37c00767f9e80cd452b0ff17",
+    "title": "Senior Java Developer",
+    "company": "PowerToFly",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5782248278?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151144
+  },
+  {
+    "hash": "a8a7bbc70363a32e7620d2509d10eb85177095df",
+    "title": "Senior Java Developer",
+    "company": "Collabera",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5782232619?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151188
+  },
+  {
+    "hash": "22bd60c26ee882e273abd840f2eef5f3378de9e0",
+    "title": "Senior Java Developer",
+    "company": "ALLTECH CONSULTING SVC INC",
+    "location": "Québec, Canada",
+    "url": "https://www.adzuna.ca/details/5782236298?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151233
+  },
+  {
+    "hash": "465f6dffff1323c2d8e13302aa26a1cb861c04c1",
+    "title": "Senior Java Developer",
+    "company": "Citi",
+    "location": "Mississauga, Peel region",
+    "url": "https://www.adzuna.ca/details/5782239429?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151274
+  },
+  {
+    "hash": "29ec239ad93f777244d15dfbf1d0d5b7dd0b6313",
+    "title": "Regular Java Developer",
+    "company": "Luxoft",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5782236717?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151316
+  },
+  {
+    "hash": "8877b0a9227f9bd6b63c7efbcd02bb79694bb37c",
+    "title": "Core Java Developer",
+    "company": "ADTM Adenza Technology de Mexico S de RL de CV",
+    "location": "Sydney, Sydney Region",
+    "url": "https://www.adzuna.com.au/details/5787432226?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151360
+  },
+  {
+    "hash": "2a2baa3fa41c283b4865d072e523dcb6ad563b1a",
+    "title": "Senior Software Engineer, Revenue Enablement - (Java) - Growth",
+    "company": "Jobgether",
+    "location": "Australia",
+    "url": "https://www.adzuna.com.au/details/5786194382?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151404
+  },
+  {
+    "hash": "dbf00f79f55ea362adc2f5f9f8ec1c03fc460fdd",
+    "title": "Senior Java Engineer – Perm or Contract",
+    "company": "Software@Scale",
+    "location": "The Rocks, Sydney",
+    "url": "https://www.adzuna.com.au/details/5784699316?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151446
+  },
+  {
+    "hash": "556e028d557b1c43070281d3a4745b36bb939c9b",
+    "title": "Senior Integration Specialist",
+    "company": "Hays",
+    "location": "Canberra Region, Australian Capital Territory",
+    "url": "https://www.adzuna.com.au/details/5782681619?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151487
+  },
+  {
+    "hash": "f4638407dad1c591d5ab41c5a8be8a011fcc685a",
+    "title": "Graduate - Software Developer",
+    "company": "Orica",
+    "location": "Welshpool, Canning Area",
+    "url": "https://www.adzuna.com.au/details/5787298031?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151529
+  },
+  {
+    "hash": "0bcfd83c1ad78512ddeae544e48cf16384fe6793",
+    "title": "Java Developer",
+    "company": "Trigent Software Private Limited",
+    "location": "India",
+    "url": "https://www.adzuna.in/details/5785716618?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151571
+  },
+  {
+    "hash": "ee1e067fc5016a1b46977869052dff25e1ff1f1f",
+    "title": "Java Developer",
+    "company": "02 May",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5782848885?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151609
+  },
+  {
+    "hash": "cededae0ed55db2edb223d8a595ff86fd415ba07",
+    "title": "Java Developer",
+    "company": "ALIQAN Technologies",
+    "location": "Delhi, India",
+    "url": "https://www.adzuna.in/details/5782632527?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151652
+  },
+  {
+    "hash": "b97c9eb8f36c1ddc18dc66d28d6aa05df2cd582b",
+    "title": "Java Developer",
+    "company": "Arise Global Services",
+    "location": "Bhubaneswar, Khordha",
+    "url": "https://www.adzuna.in/details/5784728688?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151694
+  },
+  {
+    "hash": "159a4528eb0b2f59f9cf70ce2363f0dfdc3c10e6",
+    "title": "Java developer",
+    "company": "Ebix Software India Private Limited",
+    "location": "Noida, Ghaziabad",
+    "url": "https://www.adzuna.in/details/5784723916?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151736
+  },
+  {
+    "hash": "89df37434bcc2f2b3e784d2c449a2292d2789486",
+    "title": "Java Developer",
+    "company": "Tech Smcsquared Gcc",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5784728844?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151779
+  },
+  {
+    "hash": "c69fded275d6b15f6e129db4ab3bbb59fe87312b",
+    "title": "Java Developer",
+    "company": "Hashone Career",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5786647464?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783151826
+  },
+  {
+    "hash": "75f6ddb09b75e4a3072abb2ffcab80762ef10826",
+    "title": "Junior Software Engineer (Java / Kotlin / JVM)",
+    "company": "Salt Search",
+    "location": "London",
+    "url": "https://www.reed.co.uk/jobs/junior-software-engineer-java-kotlin-jvm/57087951",
+    "first_seen": 1783151870
+  },
+  {
+    "hash": "e97f4360aa126ba09dfc720451ee5a87da3b49ff",
+    "title": "System Developer",
+    "company": "Ericsson",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/147186-system-developer",
+    "first_seen": 1783151911
+  },
+  {
+    "hash": "199c743946428799eb73047c89970869da9a1f48",
+    "title": "Experienced Information Systems Architect",
+    "company": "Gainwell Technologies",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147000-experienced-information-systems-architect",
+    "first_seen": 1783151953
+  },
+  {
+    "hash": "ce7074de5e5ea6358bfe697bac4a5fd4d0a5a52f",
+    "title": "Senior Android Engineer, Shopper Activation and Engagement",
+    "company": "Instacart",
+    "location": "Canada",
+    "url": "https://jobicy.com/jobs/146096-senior-android-engineer-shopper-activation-and-engagement",
+    "first_seen": 1783151995
+  },
+  {
+    "hash": "0f6934b8cb7785283bb213c8dcd536224acc41d2",
+    "title": "Senior Full Stack Mobile Developer - Mydoh",
+    "company": "Royal Bank of Canada",
+    "location": "Toronto, Ontario",
+    "url": "https://www.adzuna.ca/details/5787226502?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783152079
+  },
+  {
+    "hash": "e05dbac2ecb88ecaee32358ac1d1acf769d0f2a8",
+    "title": "Développeur(-euse) principal d’application mobile − Android / Senior Mobile Developer – Android",
+    "company": "Expedia",
+    "location": "Montréal, Québec",
+    "url": "https://www.adzuna.ca/details/5787178387?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783152122
+  },
+  {
+    "hash": "4cd3b07d7a115a4150543657b27170c151884a26",
+    "title": "Mobile Engineer",
+    "company": "ascendion",
+    "location": "Bengaluru, Karnataka",
+    "url": "https://www.adzuna.in/details/5787457801?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783152166
+  },
+  {
+    "hash": "47bbff822c0fc8b1cea902d74abe9f52d02c915d",
+    "title": "Android Developer",
+    "company": "Scout Incorporation",
+    "location": "New Delhi, Delhi",
+    "url": "https://www.adzuna.in/details/5787430889?utm_medium=api&utm_source=54182324",
+    "first_seen": 1783152210
+  },
+  {
+    "hash": "ee7da0948ad8399d777eebd9aaf8efec8fae4bca",
+    "title": "Customer Success - Japan",
+    "company": "Elevenlabs",
+    "location": "Japan",
+    "url": "https://jobicy.com/jobs/143813-customer-success-japan",
+    "first_seen": 1783152251
+  },
+  {
+    "hash": "f66adeec0568000752cf5b5a73276c59390e1b8b",
+    "title": "Mechanical Engineer",
+    "company": "KTEK RESOURCING",
+    "location": "Patterson, Putnam County",
+    "url": "https://www.adzuna.com/land/ad/5786528400?se=mnAN9H538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=7E1D38C3CBA44C834569D5B72B1837017B3F9F70",
+    "first_seen": 1783152317
+  },
+  {
+    "hash": "b8e7bbe1d7276c41abb5ac971749845f9a30c154",
+    "title": "Mechanical Engineer",
+    "company": "LTTS",
+    "location": "Rio Dell, Humboldt County",
+    "url": "https://www.adzuna.com/land/ad/5786544041?se=mnAN9H538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=497FAFD95C7741CEC13BC5B650148092AAE81712",
+    "first_seen": 1783152360
+  },
+  {
+    "hash": "820dc9d3cda11b9e362910f373d915949646c82e",
+    "title": "Mechanical Engineer",
+    "company": "Integrity Technical Services",
+    "location": "Hudson, Summit County",
+    "url": "https://www.adzuna.com/land/ad/5787691838?se=mnAN9H538RG-2tHAxNAnZQ&utm_medium=api&utm_source=54182324&v=F14D0BACCA84AA9CDB203CD8118F232A56367374",
+    "first_seen": 1783152403
+  },
+  {
+    "hash": "0f950f16a43947dc665c188f2938e01b609f23c4",
+    "title": "Overhead Line (OHL) Design engineer",
+    "company": "WSP",
+    "location": "Sweden",
+    "url": "https://jobicy.com/jobs/143438-overhead-line-ohl-design-engineer",
+    "first_seen": 1783152444
+  },
+  {
+    "hash": "6151f68af79eca270cbaf26e657f9b628e9faf83",
+    "title": "Quality Engineer",
+    "company": "Intuitive",
+    "location": "Germany",
+    "url": "https://jobicy.com/jobs/143441-quality-engineer",
+    "first_seen": 1783152490
+  },
+  {
+    "hash": "fd2f2a26e1a661b63b66c75ecced730ce0ada4e4",
+    "title": "Automation Engineer (Shreveport, LA)",
+    "company": "Pratt Industries",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146685-automation-engineer-shreveport-la",
+    "first_seen": 1783152535
   }
 ]
