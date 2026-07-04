@@ -6,7 +6,7 @@
  * classic WordPress trims below stack on top.
  *
  * NOTE for the site's optimizer stack (LiteSpeed + Perfmatters):
- *  - Exclude the `tj360-pro` style handle from "Delay/Remove Unused CSS".
+ *  - Exclude the `tj360p-board-pro` style handle from "Delay/Remove Unused CSS".
  *    The inline critical block keeps first paint correct either way, but the
  *    full sheet should not wait for user interaction.
  *  - The old `tj360-design` / `techjobs360-ui-kit` handles are dequeued by

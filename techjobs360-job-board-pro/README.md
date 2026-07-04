@@ -48,7 +48,7 @@ Other shortcodes:
 
 ## Optimizer settings (important)
 
-* **Perfmatters / LiteSpeed**: exclude the `tj360-pro` style handle from
+* **Perfmatters / LiteSpeed**: exclude the `tj360p-board-pro` style handle from
   "Delay CSS" / "Remove Unused CSS". The inline critical CSS keeps first paint
   correct regardless, but the full sheet should not wait for user interaction.
 * Leave **takeover mode** on so the old `tj360-design.css` (295 KB) and UI-kit

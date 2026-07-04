@@ -130,7 +130,7 @@ optimizer-exclusion notes. Highlights:
 1. Install & activate the plugin; keep all modules on (schema off).
 2. Edit the homepage: replace the pro-v9 sections with `[tj360_home]`
    (+ `[tj360_job_alerts]` where you want the subscribe box).
-3. Perfmatters: exclude the `tj360-pro` handle from delay/UCSS.
+3. Perfmatters: exclude the `tj360p-board-pro` handle from delay/UCSS.
 4. Verify, then deactivate the old "pro-v9" front-end styling and don't deploy
    the UI-kit zip. Purge LiteSpeed.
 5. Create a `/saved-jobs/` page containing `[tj360_saved_jobs]`.
