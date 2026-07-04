@@ -3,7 +3,7 @@
  * Plugin Name: TJ360 Job Intelligence Pro
  * Plugin URI:  https://techjobs360.com
  * Description: Rules-based engine that automatically categorizes, standardizes and enriches every incoming job listing (GitHub scraper, Apify/Make.com webhooks, WP All Import, manual posting) so no job is ever left uncategorized and every smart filter stays populated.
- * Version:     2.0.0
+ * Version:     2.0.1
  * Author:      TJ360
  * Text Domain: tj360-jip
  * Requires PHP: 7.4
@@ -11,7 +11,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('TJ360_JIP_VERSION', '2.0.0');
+define('TJ360_JIP_VERSION', '2.0.1');
 
 // Bump this when classification rules change: jobs stamped with an older
 // engine version are picked up again by the background sweep and re-enriched.
