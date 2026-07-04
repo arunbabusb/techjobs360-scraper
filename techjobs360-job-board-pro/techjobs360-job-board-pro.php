@@ -112,7 +112,7 @@ add_action( 'wp_enqueue_scripts', function () {
 
 	$css = TJ360P_DIR . 'assets/css/tj360-pro.css';
 	wp_enqueue_style(
-		'tj360-pro',
+		'tj360p-board-pro',
 		TJ360P_URL . 'assets/css/tj360-pro.css',
 		array(),
 		file_exists( $css ) ? filemtime( $css ) : TJ360P_VERSION
@@ -126,18 +126,18 @@ add_action( 'wp_enqueue_scripts', function () {
 		if ( $brand && '#654cf6' !== strtolower( $brand ) ) {
 			$inline .= ':root{--tj-brand:' . $brand . ';}';
 		}
-		wp_add_inline_style( 'tj360-pro', $inline );
+		wp_add_inline_style( 'tj360p-board-pro', $inline );
 	}
 
 	$js = TJ360P_DIR . 'assets/js/tj360-pro.js';
 	wp_enqueue_script(
-		'tj360-pro',
+		'tj360p-board-pro',
 		TJ360P_URL . 'assets/js/tj360-pro.js',
 		array(),
 		file_exists( $js ) ? filemtime( $js ) : TJ360P_VERSION,
 		true
 	);
-	wp_localize_script( 'tj360-pro', 'TJ360P', array(
+	wp_localize_script( 'tj360p-board-pro', 'TJ360P', array(
 		'savedPage' => esc_url( home_url( '/saved-jobs/' ) ),
 	) );
 }, 20 );
