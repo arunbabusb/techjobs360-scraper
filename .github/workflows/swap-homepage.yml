@@ -1,0 +1,50 @@
+name: Swap Homepage to [tj360_home]
+
+# Replaces the front page's body with the single [tj360_home] shortcode
+# (TechJobs360 Job Board Pro renders hero + live categories + featured +
+# latest + companies + CTA). Backs the current content up to a private page
+# first, so the old markup is recoverable. Manual only — the homepage is a
+# deliberate, one-time change, not something to run on a schedule.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually back up + swap (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+      shortcode:
+        description: 'Shortcode to set as the page body'
+        type: string
+        required: false
+        default: '[tj360_home]'
+
+jobs:
+  swap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Swap homepage
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          EXECUTE: ${{ inputs.execute }}
+          SHORTCODE: ${{ inputs.shortcode }}
+        run: |
+          ARGS="--shortcode \"${SHORTCODE:-[tj360_home]}\""
+          if [ "$EXECUTE" = "true" ]; then ARGS="$ARGS --execute"; fi
+          eval python swap_homepage.py $ARGS

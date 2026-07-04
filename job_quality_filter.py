@@ -352,6 +352,23 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     if re.match(r'^[^a-zA-Z]+$', company):  # No letters in company name
         return False, f"Company name has no letters: {company}", 0
 
+    # Check 6b: Company/location field is a leaked prompt/conversational fragment,
+    # not an actual value — seen live as e.g. company="Can you change this to the
+    # following:ML6" with the real skills text dumped into location. Every source
+    # that writes _company_name/_job_location writes into these two fields, so
+    # this check (unlike the title-only ones above) catches bad data regardless
+    # of which pipeline produced it — including feeds outside this repo.
+    for field_name, field_value in (("company", company), ("location", location)):
+        if not field_value:
+            continue
+        field_lower = field_value.lower().strip()
+        for pattern in CONVERSATIONAL_TITLE_PATTERNS:
+            if re.match(pattern, field_lower):
+                return False, f"Conversational/prompt-leak text in {field_name}: {field_value[:60]}", 0
+        for content_pattern in FORUM_CONTENT_PATTERNS:
+            if content_pattern.search(field_value):
+                return False, f"Forum/prompt-leak content in {field_name}: {field_value[:60]}", 0
+
     # Check 7: URL validation
     if not url.startswith('http://') and not url.startswith('https://'):
         return False, f"Invalid URL protocol: {url}", 0
