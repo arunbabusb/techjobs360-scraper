@@ -35,8 +35,10 @@ webhook job. This plugin therefore hooks:
 2. `save_post_job_listing` (prio 99) — admin edits and WPJM front-end submissions
 3. `pmxi_saved_post` — WP All Import
 4. **A 15-minute background sweep** — the safety net that processes anything
-   the hooks missed, in 100-job batches. This is the guarantee: within 15
-   minutes of arriving, by any route, every job is categorized.
+   the hooks missed, in 25-job batches guarded by a mutex lock (so an
+   unreliable WP-Cron schedule on some hosts can't fire overlapping runs that
+   flood the database). This is the guarantee: within 15 minutes of arriving,
+   by any route, every job is categorized.
 
 Jobs processed with incomplete inputs are stamped `partial` and retried once
 by the sweep after the importer finishes writing meta.
@@ -47,7 +49,8 @@ by the sweep after the importer finishes writing meta.
 2. Activate **TJ360 Job Intelligence Pro** in wp-admin → Plugins.
 3. Open **Intelligence** in the admin menu and click **Reprocess all jobs
    (background)** once — the existing backlog drains in background batches
-   (~6,000 jobs/hour) without any request timeouts.
+   (~1,500 jobs/hour, paced deliberately to avoid overloading the database)
+   without any request timeouts.
 
 Requires PHP 7.4+, WP Job Manager (`job_listing` post type). Works with or
 without the Regions/Categories add-ons active (skips a taxonomy gracefully if

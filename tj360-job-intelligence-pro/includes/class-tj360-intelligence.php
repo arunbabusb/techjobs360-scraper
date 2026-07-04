@@ -32,7 +32,9 @@ if (!defined('ABSPATH')) exit;
 
 class TJ360_Intelligence {
     const CRON_HOOK   = 'tj360_jip_sweep';
-    const SWEEP_BATCH = 100;
+    const SWEEP_BATCH = 25;
+    const LOCK_KEY     = 'tj360_jip_sweep_lock';
+    const LOCK_TTL     = 5 * MINUTE_IN_SECONDS;
 
     private static $instance = null;
     private $is_processing = false;
@@ -114,19 +116,55 @@ class TJ360_Intelligence {
      * jobs stamped by an older engine version or processed with incomplete
      * meta ("partial"). Re-arms itself in 60s while a backlog remains, so a
      * bulk reprocess drains quickly without ever risking a request timeout.
+     *
+     * Guarded by a transient lock: on hosts where WP-Cron's own schedule
+     * storage is unreliable (frequent "could not be saved" errors), cron can
+     * fire this hook more than once concurrently. Without a lock, overlapping
+     * runs hammer the same 25-100 posts at once — duplicate term-relationship
+     * INSERTs, and (worse) each update_post_meta() call triggers WP Job
+     * Manager's cache-flush, which deletes a broad set of transients; dozens
+     * of those colliding at once is what caused the DB deadlocks and dropped
+     * connections ("MySQL server has gone away") that took the /jobs/ page
+     * down. The lock makes overlapping firings a cheap no-op instead.
      */
     public function run_sweep() {
-        $ids = self::get_pending_ids(self::SWEEP_BATCH);
-        foreach ($ids as $post_id) {
-            // final=true: even if inputs are still incomplete, stamp the job
-            // as done so a meta-less import can't be re-swept forever.
-            $this->process_job((int) $post_id, false, true);
-        }
-        if (count($ids) === self::SWEEP_BATCH) {
-            // Backlog remains (e.g. after a bulk reprocess): re-arm in 60s so it
-            // drains at ~6k jobs/hour instead of waiting for the 15-min tick.
-            // WP-Cron's own duplicate check keeps this from stacking events.
-            wp_schedule_single_event(time() + MINUTE_IN_SECONDS, self::CRON_HOOK);
+        if (get_transient(self::LOCK_KEY)) return;
+        set_transient(self::LOCK_KEY, 1, self::LOCK_TTL);
+
+        try {
+            $ids = self::get_pending_ids(self::SWEEP_BATCH);
+
+            // Suspend WP Job Manager's per-meta-write cache flush for the
+            // duration of the batch and fire it once at the end instead of
+            // once per job — this is what was overloading wp_options.
+            $wpjm_cache_cb = array('WP_Job_Manager_Cache_Helper', 'maybe_flush_get_job_listings_cache_on_meta_update');
+            $suspend_wpjm_cache = class_exists('WP_Job_Manager_Cache_Helper')
+                && method_exists('WP_Job_Manager_Cache_Helper', 'maybe_flush_get_job_listings_cache_on_meta_update');
+            if ($suspend_wpjm_cache) {
+                remove_action('update_post_meta', $wpjm_cache_cb);
+            }
+
+            foreach ($ids as $post_id) {
+                // final=true: even if inputs are still incomplete, stamp the job
+                // as done so a meta-less import can't be re-swept forever.
+                $this->process_job((int) $post_id, false, true);
+            }
+
+            if ($suspend_wpjm_cache) {
+                add_action('update_post_meta', $wpjm_cache_cb, 10, 4);
+                if (method_exists('WP_Job_Manager_Cache_Helper', 'flush_get_job_listings_cache')) {
+                    WP_Job_Manager_Cache_Helper::flush_get_job_listings_cache();
+                }
+            }
+
+            if (count($ids) === self::SWEEP_BATCH) {
+                // Backlog remains (e.g. after a bulk reprocess): re-arm in 60s so
+                // it keeps draining without waiting for the 15-min tick. The lock
+                // above (not this check) is what prevents overlap.
+                wp_schedule_single_event(time() + MINUTE_IN_SECONDS, self::CRON_HOOK);
+            }
+        } finally {
+            delete_transient(self::LOCK_KEY);
         }
     }
 

@@ -4,7 +4,8 @@
  *
  * Reprocessing never loops posts in-request (that times out at a few hundred
  * jobs): "Reprocess all" clears the processed stamps in ONE SQL statement and
- * kicks the background sweep, which drains the backlog in 100-job batches.
+ * kicks the background sweep, which drains the backlog in mutex-locked,
+ * 25-job batches (deliberately paced to avoid overloading the database).
  */
 
 if (!defined('ABSPATH')) exit;
