@@ -159,44 +159,56 @@ def find_duplicates(posts: List[Dict]) -> List[Dict]:
     return dupes
 
 
-def delete_junk(session: requests.Session, junk: List[Dict]) -> tuple[int, int]:
-    """Phase 2: DELETE each junk entry. Returns (deleted, failed)."""
-    deleted = 0
+def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False) -> tuple[int, int]:
+    """Phase 2: remove each junk entry. Returns (removed, failed).
+
+    Default is a REVERSIBLE move to Trash (force=False): WordPress keeps the
+    post for 30 days so a false positive can be restored from wp-admin →
+    Job Listings → Trash. Pass force=True only for a deliberate permanent
+    purge. The scheduled workflow always trashes, never force-deletes, so an
+    over-eager junk match can never silently destroy a real listing.
+    """
+    removed = 0
     failed = 0
     total = len(junk)
+    verb = "PURGED" if force else "TRASHED"
     for i, item in enumerate(junk, start=1):
         post_id = item["id"]
         title = item["title"][:80]
         # The ?rest_route= URL form evades a host WAF rule that 403s any
         # write to the /wp-json/wp/v2/job-listings/{id} path.
         del_url = f"{WP_URL}/?rest_route=/wp/v2/job-listings/{post_id}"
+        # force=false => Trash (recoverable); force=true => permanent delete.
+        params = {"force": "true"} if force else {}
         try:
-            r = session.delete(del_url, params={"force": "true"}, timeout=30)
+            r = session.delete(del_url, params=params, timeout=30)
             if r.status_code in (200, 204):
-                deleted += 1
-                logger.info("[%d/%d] DELETED id=%s — %s", i, total, post_id, title)
+                removed += 1
+                logger.info("[%d/%d] %s id=%s — %s", i, total, verb, post_id, title)
             elif r.status_code == 404:
                 # Already gone — count as success
-                deleted += 1
-                logger.info("[%d/%d] gone id=%s — %s (already deleted)", i, total, post_id, title)
+                removed += 1
+                logger.info("[%d/%d] gone id=%s — %s (already removed)", i, total, post_id, title)
             else:
                 failed += 1
-                logger.warning("[%d/%d] DELETE %s -> %s (%s)", i, total, post_id, r.status_code, r.text[:160])
+                logger.warning("[%d/%d] %s %s -> %s (%s)", i, total, verb, post_id, r.status_code, r.text[:160])
         except Exception as e:
             failed += 1
-            logger.warning("[%d/%d] DELETE %s exception: %s", i, total, post_id, e)
+            logger.warning("[%d/%d] %s %s exception: %s", i, total, verb, post_id, e)
         time.sleep(SLEEP_BETWEEN_DELETES)
         if i % PROGRESS_EVERY == 0:
-            logger.info("Progress: %d/%d deleted, %d failed", deleted, total, failed)
-    return deleted, failed
+            logger.info("Progress: %d/%d %s, %d failed", removed, total, verb.lower(), failed)
+    return removed, failed
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--execute", action="store_true", help="Actually delete instead of dry-run")
+    parser.add_argument("--execute", action="store_true", help="Actually remove instead of dry-run")
+    parser.add_argument("--force", action="store_true",
+                        help="Permanently delete instead of the default reversible move-to-Trash")
     parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
     parser.add_argument("--max-age-days", type=int, default=0,
-                        help="Also delete listings older than this many days (0 = disabled)")
+                        help="Also remove listings older than this many days (0 = disabled)")
     args = parser.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
@@ -230,10 +242,11 @@ def main() -> int:
         logger.info("DONE — mode=EXECUTE seen=%d junk_identified=0 deleted=0 failed=0", total_seen)
         return 0
 
-    logger.info("Phase 2: deleting %d junk entries...", len(junk_list))
-    deleted, failed = delete_junk(session, junk_list)
-    logger.info("DONE — mode=EXECUTE seen=%d junk_identified=%d deleted=%d failed=%d",
-                total_seen, len(junk_list), deleted, failed)
+    verb = "purging" if args.force else "trashing (reversible)"
+    logger.info("Phase 2: %s %d junk entries...", verb, len(junk_list))
+    removed, failed = delete_junk(session, junk_list, force=args.force)
+    logger.info("DONE — mode=EXECUTE force=%s seen=%d junk_identified=%d removed=%d failed=%d",
+                args.force, total_seen, len(junk_list), removed, failed)
     return 0
 
 

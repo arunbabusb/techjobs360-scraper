@@ -10,6 +10,9 @@ on:
     # recurring sweep rather than relying on someone remembering to run this
     # by hand. Scoped to quality + duplicate detection only (no age-based
     # deletion — that stays a manual/opt-in action via cleanup-junk.yml).
+    # cleanup_junk_jobs.py now moves matches to Trash (reversible, 30-day
+    # retention) rather than permanently deleting, so an over-eager junk
+    # match can be restored from wp-admin instead of being lost.
     - cron: '20 5 * * *'
   workflow_dispatch:
     inputs:
