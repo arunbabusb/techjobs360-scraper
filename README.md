@@ -49,6 +49,16 @@ Job data is powered by [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/
 - Set WP/App credentials and RapidAPI key in environment.
 - Run `job_scraper.py` (Python 3) with scheduler/cron.
 
+## Repository Layout
+- Root: the scraper, backfill/maintenance scripts, and the WP snippet files/workflows actively use.
+- `docs/guides/`: historical deployment notes, fix write-ups, and setup guides (reference only, not read by any script).
+- `docs/legacy-css/`: superseded CSS snapshots and preview pages kept for reference; the CSS actually applied to the site lives in `apply_css.py`.
+- `techjobs360-job-board-pro/`: the standalone WP Job Board Pro plugin.
+
+## Security Notes
+- No secrets are committed to this repo — WordPress and API credentials are read from environment variables / GitHub Actions secrets only (see `.env.example`, `SETUP_SECRETS.md` in `docs/guides/`).
+- Any one-off WordPress deploy script that gates access with a hardcoded token must never be committed — write it locally, run it, then delete it without committing. (A prior script of this kind, `deploy-speed-fix.php`, has been removed from this repo.)
+
 ## Job Categories
 Every posted job is filed under WP Job Manager `job-categories` terms:
 
