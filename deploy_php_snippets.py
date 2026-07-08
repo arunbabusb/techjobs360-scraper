@@ -61,6 +61,16 @@ SNIPPETS = [
     # Location facet), but coexists with them harmlessly — they use different
     # field names and hooks. Registers the _tj_* meta the scraper writes.
     "techjobs360-smart-filters.php",
+    # Defers Telegram/WhatsApp/Slack/Discord notifications to wp-cron instead
+    # of firing them inline on every job publish (was blocking a PHP-FPM
+    # worker per publish at ~once/minute publish cadence).
+    "techjobs360-channel-poster.php",
+]
+
+# Full directory-based plugins to deploy (multiple files under one folder).
+# Each folder's main file at "<slug>/<slug>.php" must carry the plugin header.
+FOLDER_PLUGINS = [
+    "techjobs360-job-board-pro",
 ]
 
 
@@ -138,6 +148,55 @@ def deploy_snippet(path: str) -> bool:
     return False
 
 
+def deploy_folder_plugin(dir_path: str) -> bool:
+    slug = os.path.basename(os.path.normpath(dir_path))
+    main_file = os.path.join(dir_path, f"{slug}.php")
+    with open(main_file, "r", encoding="utf-8") as f:
+        local_version = get_local_version(f.read())
+
+    plugins = list_installed_plugins()
+    existing = find_plugin(plugins, slug)
+
+    if existing and existing.get("version") == local_version:
+        if existing.get("status") == "active":
+            log.info("%s: already deployed and active (v%s).", slug, local_version)
+            return True
+        if set_plugin_status(existing["plugin"], "active"):
+            log.info("%s: already deployed (v%s), activated.", slug, local_version)
+            return True
+        log.warning("%s: failed to activate existing install.", slug)
+        return False
+
+    if existing:
+        log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)
+        set_plugin_status(existing["plugin"], "inactive")
+        if not delete_plugin(existing["plugin"]):
+            log.warning("%s: failed to delete old version before reinstall.", slug)
+            return False
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
+        for root, _dirs, files in os.walk(dir_path):
+            for fname in files:
+                full = os.path.join(root, fname)
+                rel = os.path.join(slug, os.path.relpath(full, dir_path))
+                zf.write(full, rel)
+    buf.seek(0)
+
+    r = requests.post(
+        f"{WP_URL}/wp-json/wp/v2/plugins",
+        auth=AUTH,
+        files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
+        data={"slug": slug, "status": "active"},
+        timeout=60,
+    )
+    if r.status_code in (200, 201):
+        log.info("%s: installed and activated (v%s).", slug, local_version)
+        return True
+    log.warning("%s: install failed (%s): %s", slug, r.status_code, r.text[:300])
+    return False
+
+
 def main():
     log.info("Connecting to WordPress: %s", WP_URL)
 
@@ -154,6 +213,14 @@ def main():
             ok = False
             continue
         if not deploy_snippet(path):
+            ok = False
+
+    for dir_path in FOLDER_PLUGINS:
+        if not os.path.isdir(dir_path):
+            log.error("%s: directory not found.", dir_path)
+            ok = False
+            continue
+        if not deploy_folder_plugin(dir_path):
             ok = False
 
     if not ok:
