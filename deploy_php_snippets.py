@@ -212,16 +212,17 @@ def main():
 
     if "--status-only" in sys.argv:
         plugins = list_installed_plugins()
+        log.info("FULL INVENTORY: %d plugins installed on the live site", len(plugins))
+        for p in sorted(plugins, key=lambda x: (x.get("status") != "active", x.get("plugin", ""))):
+            log.info("PLUGIN: %s | status=%s | version=%s | name=%s",
+                     p.get("plugin"), p.get("status"), p.get("version"),
+                     (p.get("name") or "")[:60])
         watch = SNIPPETS + FOLDER_PLUGINS
         slugs = {os.path.splitext(os.path.basename(p))[0] if p.endswith(".php") else p for p in watch}
-        for p in plugins:
-            plugin_slug = p.get("plugin", "").split("/")[0]
-            if plugin_slug in slugs or any(s in plugin_slug for s in slugs):
-                log.info("FOUND: %s | status=%s | version=%s", p.get("plugin"), p.get("status"), p.get("version"))
         found_slugs = {p.get("plugin", "").split("/")[0] for p in plugins}
-        for s in slugs:
+        for s in sorted(slugs):
             if s not in found_slugs:
-                log.warning("MISSING (not installed at all): %s", s)
+                log.warning("MISSING (managed by this repo but not installed): %s", s)
         return
 
     ok = True
