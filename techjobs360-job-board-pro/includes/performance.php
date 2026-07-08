@@ -84,10 +84,22 @@ add_filter( 'wp_resource_hints', function ( $urls, $relation_type ) {
  * Purge LiteSpeed's page cache for the front page + jobs archive whenever a
  * job is published, so the "Latest Jobs" section never shows stale content
  * even with aggressive page caching.
+ *
+ * Debounced: with jobs publishing roughly once a minute, purging on every
+ * single one meant the archive page cache was almost never warm, forcing a
+ * full uncached WP_Query render (over a job_listing table with 20k+ posts)
+ * on nearly every visitor hit. A few minutes of staleness on "Latest Jobs"
+ * is a fair trade for the archive actually staying cached.
  */
 add_action( 'save_post_job_listing', function () {
-	if ( has_action( 'litespeed_purge_url' ) ) {
-		do_action( 'litespeed_purge_url', home_url( '/' ) );
-		do_action( 'litespeed_purge_url', tj360p_jobs_page_url() );
+	if ( ! has_action( 'litespeed_purge_url' ) ) {
+		return;
 	}
+	$lock = 'tj360p_purge_lock';
+	if ( get_transient( $lock ) ) {
+		return;
+	}
+	set_transient( $lock, 1, 3 * MINUTE_IN_SECONDS );
+	do_action( 'litespeed_purge_url', home_url( '/' ) );
+	do_action( 'litespeed_purge_url', tj360p_jobs_page_url() );
 } );

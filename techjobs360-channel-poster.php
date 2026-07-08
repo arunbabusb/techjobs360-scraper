@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Channel Poster
  * Description: Automatically posts new job listings to Telegram, WhatsApp, Slack, and Discord channels when published.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -405,15 +405,36 @@ function tj360_render_general_section(array $opts) {
 
 add_action('publish_job_listing', 'tj360_on_job_published', 20, 2);
 add_action('publish_post',        'tj360_on_post_published', 20, 2);
+add_action('tj360_send_channel_notifications_cron', 'tj360_run_deferred_notifications');
 
+// Notifications go out via wp-cron instead of inline on publish. Each publish
+// can fire up to 4 blocking HTTP calls (Telegram/WhatsApp/Slack/Discord) plus
+// batch_delay_seconds sleeps; with jobs publishing roughly once a minute,
+// running that synchronously in the publish request tied up a PHP-FPM worker
+// per publish and starved concurrent visitor requests. Scheduling it lets the
+// publish request return immediately; the actual sends still happen, just in
+// a separate wp-cron request.
 function tj360_on_job_published(int $post_id, WP_Post $post) {
-    tj360_send_all_channel_notifications($post);
+    tj360_schedule_notifications($post_id);
 }
 
 function tj360_on_post_published(int $post_id, WP_Post $post) {
     // Only for job_listing post type (guard against regular posts)
     if ($post->post_type !== 'job_listing') return;
-    tj360_send_all_channel_notifications($post);
+    tj360_schedule_notifications($post_id);
+}
+
+function tj360_schedule_notifications(int $post_id) {
+    if (!wp_next_scheduled('tj360_send_channel_notifications_cron', [$post_id])) {
+        wp_schedule_single_event(time(), 'tj360_send_channel_notifications_cron', [$post_id]);
+    }
+}
+
+function tj360_run_deferred_notifications(int $post_id) {
+    $post = get_post($post_id);
+    if ($post) {
+        tj360_send_all_channel_notifications($post);
+    }
 }
 
 // ============================================================
