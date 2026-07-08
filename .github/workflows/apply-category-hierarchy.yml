@@ -11,8 +11,11 @@ permissions:
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "40 3 * * 1"   # weekly self-heal (Mondays), off the :00/:30 marks
+  # TEMP: schedule paused 2026-07-08 while the live server is down (LiteSpeed 503,
+  # PHP workers exhausted). Re-enable once the site is healthy again. Manual
+  # workflow_dispatch still works.
+  # schedule:
+  #   - cron: "40 3 * * 1"   # weekly self-heal (Mondays), off the :00/:30 marks
 
 concurrency:
   group: live-wordpress-categorisation

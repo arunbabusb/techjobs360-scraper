@@ -1,8 +1,11 @@
 name: Meta Cleanup – Fix Corrupt Company/Location Fields
 
 on:
-  schedule:
-    - cron: '0 3 * * 0'   # Every Sunday at 03:00 UTC
+  # TEMP: schedule paused 2026-07-08 while the live server is down (LiteSpeed 503,
+  # PHP workers exhausted). Re-enable once the site is healthy again. Manual
+  # workflow_dispatch still works.
+  # schedule:
+  #   - cron: '0 3 * * 0'   # Every Sunday at 03:00 UTC
   workflow_dispatch:        # Manual trigger any time
 
 jobs:

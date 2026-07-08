@@ -1,10 +1,13 @@
 name: Categorise Live WordPress Jobs
 
 on:
-  push:
-    branches: ["main"]
-    paths:
-      - ".github/workflows/categorise-live-jobs.yml"
+  # TEMP: push trigger paused 2026-07-08 along with the schedule below —
+  # otherwise the pausing commit itself would launch a run against the
+  # downed server. Re-enable together with the schedule.
+  # push:
+  #   branches: ["main"]
+  #   paths:
+  #     - ".github/workflows/categorise-live-jobs.yml"
   workflow_dispatch:
     inputs:
       write_limit:
@@ -15,8 +18,11 @@ on:
         description: 'Max off-target deletes this run'
         required: false
         default: '80'
-  schedule:
-    - cron: "15 2 * * *"
+  # TEMP: schedule paused 2026-07-08 while the live server is down (LiteSpeed 503,
+  # PHP workers exhausted). Re-enable once the site is healthy again. Manual
+  # workflow_dispatch still works.
+  # schedule:
+  #   - cron: "15 2 * * *"
 
 permissions:
   contents: read
