@@ -11,10 +11,17 @@ apply_css.py's apply_via_snippet_plugin() already uses successfully on this
 site, so the host/theme is known to support it.
 
 Idempotent: compares the live plugin's reported "Version" header against the
-local file's; if they match and it's already active, does nothing. If a
-different version is installed, the old one is deactivated and deleted before
-the new zip is installed, so re-running this after editing a snippet's
-Version header redeploys it.
+local file's; if they match and it's already active, does nothing.
+
+IMPORTANT LIMITATION (learned the hard way on 2026-07-08): the core
+/wp-json/wp/v2/plugins endpoint IGNORES the multipart file upload — it only
+installs by `slug` from the wordpress.org directory, so every install of a
+custom plugin fails with 404 "Plugin not found". The old delete-then-install
+flow therefore deleted the live techjobs360-job-board-pro plugin and could
+not put anything back. This script now NEVER deletes or deactivates an
+installed plugin: a version mismatch is reported as needing a MANUAL update
+(wp-admin -> Plugins -> Add New -> Upload, or FTP), and `--build-zips` writes
+the ready-to-upload zip files to ./plugin-zips/ for exactly that.
 """
 
 import os
@@ -33,7 +40,7 @@ WP_URL = (os.environ.get("WP_URL") or "").rstrip("/")
 WP_USERNAME = os.environ.get("WP_USERNAME")
 WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
 
-if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
+if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]) and "--build-zips" not in sys.argv:
     log.error("WP_URL, WP_USERNAME and WP_APP_PASSWORD must all be set.")
     sys.exit(1)
 
@@ -98,9 +105,32 @@ def set_plugin_status(plugin_file: str, status: str) -> bool:
     return r.status_code in (200, 201)
 
 
-def delete_plugin(plugin_file: str) -> bool:
-    r = requests.delete(f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_file}", auth=AUTH, timeout=15)
-    return r.status_code in (200, 201)
+def build_zips(out_dir: str = "plugin-zips") -> list:
+    """Write wp-admin-uploadable zips for every managed plugin to out_dir."""
+    os.makedirs(out_dir, exist_ok=True)
+    built = []
+    for path in SNIPPETS:
+        slug = os.path.splitext(os.path.basename(path))[0]
+        zip_path = os.path.join(out_dir, f"{slug}.zip")
+        with open(path, "r", encoding="utf-8") as f:
+            php_source = f.read()
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr(f"{slug}/{slug}.php", php_source)
+        log.info("built %s (v%s)", zip_path, get_local_version(php_source))
+        built.append(zip_path)
+    for dir_path in FOLDER_PLUGINS:
+        slug = os.path.basename(os.path.normpath(dir_path))
+        zip_path = os.path.join(out_dir, f"{slug}.zip")
+        with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
+            for root, _dirs, files in os.walk(dir_path):
+                for fname in files:
+                    full = os.path.join(root, fname)
+                    zf.write(full, os.path.join(slug, os.path.relpath(full, dir_path)))
+        with open(os.path.join(dir_path, f"{slug}.php"), "r", encoding="utf-8") as f:
+            version = get_local_version(f.read())
+        log.info("built %s (v%s)", zip_path, version)
+        built.append(zip_path)
+    return built
 
 
 def deploy_snippet(path: str) -> bool:
@@ -123,28 +153,16 @@ def deploy_snippet(path: str) -> bool:
         return False
 
     if existing:
-        log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)
-        set_plugin_status(existing["plugin"], "inactive")
-        if not delete_plugin(existing["plugin"]):
-            log.warning("%s: failed to delete old version before reinstall.", slug)
-            return False
+        # REST cannot replace a custom plugin (see module docstring), and
+        # deleting the live copy first just leaves the site without it.
+        log.error("%s: live v%s differs from local v%s — MANUAL update needed "
+                  "(run with --build-zips and upload via wp-admin). Live copy left untouched.",
+                  slug, existing.get("version"), local_version)
+        return False
 
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        zf.writestr(f"{slug}/{slug}.php", php_source)
-    buf.seek(0)
-
-    r = requests.post(
-        f"{WP_URL}/wp-json/wp/v2/plugins",
-        auth=AUTH,
-        files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
-        data={"slug": slug, "status": "active"},
-        timeout=30,
-    )
-    if r.status_code in (200, 201):
-        log.info("%s: installed and activated (v%s).", slug, local_version)
-        return True
-    log.warning("%s: install failed (%s): %s", slug, r.status_code, r.text[:300])
+    log.error("%s: not installed, and the REST API cannot install custom plugins "
+              "(wordpress.org-only). Run with --build-zips and upload %s.zip via "
+              "wp-admin -> Plugins -> Add New -> Upload.", slug, slug)
     return False
 
 
@@ -168,36 +186,22 @@ def deploy_folder_plugin(dir_path: str) -> bool:
         return False
 
     if existing:
-        log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)
-        set_plugin_status(existing["plugin"], "inactive")
-        if not delete_plugin(existing["plugin"]):
-            log.warning("%s: failed to delete old version before reinstall.", slug)
-            return False
+        log.error("%s: live v%s differs from local v%s — MANUAL update needed "
+                  "(run with --build-zips and upload via wp-admin). Live copy left untouched.",
+                  slug, existing.get("version"), local_version)
+        return False
 
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:
-        for root, _dirs, files in os.walk(dir_path):
-            for fname in files:
-                full = os.path.join(root, fname)
-                rel = os.path.join(slug, os.path.relpath(full, dir_path))
-                zf.write(full, rel)
-    buf.seek(0)
-
-    r = requests.post(
-        f"{WP_URL}/wp-json/wp/v2/plugins",
-        auth=AUTH,
-        files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
-        data={"slug": slug, "status": "active"},
-        timeout=60,
-    )
-    if r.status_code in (200, 201):
-        log.info("%s: installed and activated (v%s).", slug, local_version)
-        return True
-    log.warning("%s: install failed (%s): %s", slug, r.status_code, r.text[:300])
+    log.error("%s: not installed, and the REST API cannot install custom plugins "
+              "(wordpress.org-only). Run with --build-zips and upload %s.zip via "
+              "wp-admin -> Plugins -> Add New -> Upload.", slug, slug)
     return False
 
 
 def main():
+    if "--build-zips" in sys.argv:
+        build_zips()
+        return
+
     log.info("Connecting to WordPress: %s", WP_URL)
 
     me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=15)

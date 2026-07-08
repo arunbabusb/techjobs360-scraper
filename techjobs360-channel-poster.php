@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Channel Poster
  * Description: Automatically posts new job listings to Telegram, WhatsApp, Slack, and Discord channels when published.
- * Version: 1.1.0
+ * Version: 2.3.0
  * Author: TechJobs360
  */
 

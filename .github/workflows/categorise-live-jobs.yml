@@ -11,9 +11,9 @@ on:
   workflow_dispatch:
     inputs:
       write_limit:
-        description: 'Max category writes this run (raise for a one-shot full consolidation, e.g. 2000)'
+        description: 'Max category writes this run (raise for a one-shot full consolidation, e.g. 8000)'
         required: false
-        default: '90'
+        default: '1000'
       delete_limit:
         description: 'Max off-target deletes this run'
         required: false
@@ -52,8 +52,11 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           PYTHONUNBUFFERED: "1"
-          # Manual runs can override these; push/schedule events fall back to the defaults.
-          CATEGORY_WRITE_LIMIT: ${{ inputs.write_limit || '90' }}
+          # Manual runs can override these; push/schedule events fall back to the
+          # defaults. The write limit must outpace scraper intake (~900 new
+          # posts/day) or the wrong-category backlog only ever grows — at the old
+          # default of 90/day it ballooned to 5,600+ posts in early July 2026.
+          CATEGORY_WRITE_LIMIT: ${{ inputs.write_limit || '1000' }}
           OFFTARGET_DELETE_LIMIT: ${{ inputs.delete_limit || '80' }}
         run: |
           python3 - <<'PY'
@@ -77,7 +80,7 @@ jobs:
                   return int(str(os.environ.get(name) or default).strip())
               except (TypeError, ValueError):
                   return default
-          CATEGORY_WRITE_LIMIT = _int_env("CATEGORY_WRITE_LIMIT", 90)
+          CATEGORY_WRITE_LIMIT = _int_env("CATEGORY_WRITE_LIMIT", 1000)
           OFFTARGET_DELETE_LIMIT = _int_env("OFFTARGET_DELETE_LIMIT", 80)
           if not (WP and USER and PASS):
               print("Missing WP_URL / WP_USERNAME / WP_APP_PASSWORD secrets", flush=True)
@@ -317,25 +320,34 @@ jobs:
               return terms
 
           def is_off_target(post):
+              # TITLE ONLY, for every pattern list. Matching OFF_TARGET_PATTERNS
+              # against the description as well (as this used to) deleted real
+              # tech listings whose body merely said "contact our recruiter" /
+              # "our talent acquisition team" etc. — a Senior iOS Developer or
+              # Platform Engineer post got removed because of boilerplate in the
+              # job ad. A non-tech job (Account Executive, Payroll Analyst, …)
+              # carries the disqualifying words in its title anyway.
               title = fold(field_text(post, "title"))
-              hay = fold(f"{field_text(post, 'title')} {field_text(post, 'content')[:800]}")
-              if any(term in hay for term in TECHNICAL_OVERRIDES):
+              if any(term in title for term in TECHNICAL_OVERRIDES):
                   return False
-              if any(re.search(pattern, hay) for pattern in OFF_TARGET_PATTERNS):
-                  return True
-              # Non-tech roles: title-only, and never when the title carries a tech
-              # signal — so this destructive delete can't hit a real tech role.
+              # A title with any tech signal is never deletable, full stop.
               if any(sig in title for sig in TECH_SIGNAL_TERMS):
                   return False
+              if any(re.search(pattern, title) for pattern in OFF_TARGET_PATTERNS):
+                  return True
               return any(re.search(pattern, title) for pattern in NON_TECH_TITLE_PATTERNS)
 
           def delete_post(post):
+              # Move to Trash (NO force=true): WordPress keeps the post 30 days,
+              # so a false positive can be restored from wp-admin → Job Listings
+              # → Trash. The old permanent delete destroyed several real tech
+              # listings with no recovery path.
               title = visible_text(field_text(post, "title"))[:100]
-              r = request("DELETE", f"{WP}/?rest_route=/wp/v2/job-listings/{post['id']}", params={"force": "true"})
+              r = request("DELETE", f"{WP}/?rest_route=/wp/v2/job-listings/{post['id']}")
               if r.status_code in (200, 204, 404, 410):
-                  print(f"DELETE OK id={post['id']} title={title}", flush=True)
+                  print(f"TRASH OK id={post['id']} title={title}", flush=True)
                   return True
-              print(f"DELETE FAILED id={post['id']} status={r.status_code} body={r.text[:180]}", flush=True)
+              print(f"TRASH FAILED id={post['id']} status={r.status_code} body={r.text[:180]}", flush=True)
               return False
 
           replaceable_ids = {slug_to_id[slug] for slug in REPLACEABLE_ROLE_SLUGS if slug in slug_to_id}
