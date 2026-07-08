@@ -9,8 +9,11 @@ on:
     paths-ignore:
       - ".github/workflows/**"
   workflow_dispatch:
-  schedule:
-    - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC
+  # TEMP: schedule paused 2026-07-08 while the live server is down (LiteSpeed 503,
+  # PHP workers exhausted). Re-enable once the site is healthy again. Manual
+  # workflow_dispatch still works.
+  # schedule:
+  #   - cron: '30 */6 * * *'  # Runs 4x daily at 00:30, 06:30, 12:30, 18:30 UTC
 
 concurrency:
   group: techjobs360-scrape
