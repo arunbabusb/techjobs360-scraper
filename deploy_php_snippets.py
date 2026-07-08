@@ -206,6 +206,20 @@ def main():
         sys.exit(1)
     log.info("Authenticated as: %s", me.json().get("name"))
 
+    if "--status-only" in sys.argv:
+        plugins = list_installed_plugins()
+        watch = SNIPPETS + FOLDER_PLUGINS
+        slugs = {os.path.splitext(os.path.basename(p))[0] if p.endswith(".php") else p for p in watch}
+        for p in plugins:
+            plugin_slug = p.get("plugin", "").split("/")[0]
+            if plugin_slug in slugs or any(s in plugin_slug for s in slugs):
+                log.info("FOUND: %s | status=%s | version=%s", p.get("plugin"), p.get("status"), p.get("version"))
+        found_slugs = {p.get("plugin", "").split("/")[0] for p in plugins}
+        for s in slugs:
+            if s not in found_slugs:
+                log.warning("MISSING (not installed at all): %s", s)
+        return
+
     ok = True
     for path in SNIPPETS:
         if not os.path.exists(path):
