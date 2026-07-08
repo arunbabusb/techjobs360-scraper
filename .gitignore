@@ -46,3 +46,6 @@ Thumbs.db
 # Backup files
 *.backup.json
 scraper_run.log
+
+# Built plugin zips for manual wp-admin upload (deploy_php_snippets.py --build-zips)
+plugin-zips/
