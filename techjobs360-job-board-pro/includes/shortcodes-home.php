@@ -132,8 +132,26 @@ function tj360p_sc_hero( $atts = array() ) {
 }
 
 function tj360p_jobs_page_url() {
-	$page_id = get_option( 'job_manager_jobs_page_id' );
-	return $page_id ? get_permalink( $page_id ) : home_url( '/jobs/' );
+	// job_manager_jobs_page_id can point at the SITE FRONT PAGE: the original
+	// homepage was WPJM's jobs page, and the 2026-07-04 homepage swap turned
+	// that same page into the [tj360_home] front page. get_permalink() then
+	// returns home_url('/'), which sent every "View All Jobs" / "Browse
+	// Jobs" / filter link straight back to the homepage. Never trust the
+	// option when it resolves to the front page — fall through to the real
+	// /jobs/ page instead.
+	$front   = (int) get_option( 'page_on_front' );
+	$page_id = (int) get_option( 'job_manager_jobs_page_id' );
+	if ( $page_id && $page_id !== $front ) {
+		$link = get_permalink( $page_id );
+		if ( $link && untrailingslashit( $link ) !== untrailingslashit( home_url( '/' ) ) ) {
+			return $link;
+		}
+	}
+	$jobs_page = get_page_by_path( 'jobs' );
+	if ( $jobs_page && 'publish' === $jobs_page->post_status && (int) $jobs_page->ID !== $front ) {
+		return get_permalink( $jobs_page );
+	}
+	return home_url( '/jobs/' );
 }
 
 /* ─── Categories (always visible, live counts) ──────────────────────────── */
