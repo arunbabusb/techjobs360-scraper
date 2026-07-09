@@ -69,8 +69,20 @@ deleting the superseded snippets is the cleanup path.
 `techjobs360-channel-poster` exists **twice** on the server: as
 `techjobs360-channel-poster/techjobs360-channel-poster.php` (the copy
 `deploy_php_snippets.py` manages) **and** as a root single-file
-`techjobs360-channel-poster.php`. If both are active, every job publishes to
-Telegram/WhatsApp/Slack/Discord twice.
+`techjobs360-channel-poster.php`. *Update (authenticated status check,
+2026-07-09):* the folder copy is **active v2.3.0** and the root copy is
+**inactive v2.2.0** — so no double-posting today; the root copy is stale
+clutter to delete.
+
+### P3 — Repo drift: live plugins are ahead of the repo
+The same status check showed `techjobs360-job-board-pro` live at **v1.2.1**
+(repo: 1.1.0) and `techjobs360-channel-poster` live at **v2.3.0** (repo:
+1.1.0), while `techjobs360-smart-filters` is **deliberately deactivated**
+live (Job Board Pro ≥1.2 renders the /jobs/ filter UI itself). Running
+`deploy_php_snippets.py` naively would have silently *downgraded* the live
+site; the script now carries a no-downgrade guard and no longer manages
+smart-filters. The live v1.2.1/v2.3.0 sources should eventually be pulled
+back into this repo so the repo is the source of truth again.
 
 ---
 
@@ -95,13 +107,13 @@ Inventory detected live via `wp-json` namespaces + direct file probes (file pres
 | Plugin | Status | Verdict | Why |
 |---|---|---|---|
 | techjobs360-job-board-pro | active | ✅ **KEEP** | The consolidated front end (homepage sections, cards, single-job page, alerts, saved jobs). |
-| techjobs360-smart-filters | active | ✅ **KEEP** | Primary faceted search on `/jobs/` — but fix the `//jobs/` double-slash link bug (P1 above). |
+| techjobs360-smart-filters | installed, inactive | ✅ **KEEP (inactive)** | Deliberately deactivated — Job Board Pro ≥1.2 renders the `/jobs/` filter UI itself. Kept installed as a fallback; removed from the deploy script so deploys don't re-activate it. The `//jobs/` double-slash bug (P1) is fixed site-wide by the new URL-hygiene snippet. |
 | techjobs360-channel-poster (folder copy) | active | ✅ **KEEP** | Telegram/WhatsApp/Slack/Discord posting; this is the copy `deploy_php_snippets.py` manages. |
 | **techjobs360-channel-poster.php (root single-file copy)** | present | ❌ **DELETE** | Duplicate of the above → double-posting risk. |
 | techjobs360-auto-indexer | active | ✅ **KEEP** | Google Indexing API pings; no Instant Indexing plugin is installed, so this is the only indexing path. |
 | rankmath-job-fix | active | ✅ **KEEP** | Fixes Rank Math schema for job listings. |
 | techjobs360-homepage-chips-fix | active | 🔶 **PHASE OUT** | Output-buffer link rewriter on every request. Rebuild the homepage with Job Board Pro's `[tj360_home]`, verify links, then delete. |
-| **techjobs360-location-sidebar** | present | ❌ **DELETE** | Superseded by Smart Filters' own Location facet (per `deploy_php_snippets.py` notes). Also remove `techjobs360-location-filter.php` and `techjobs360-location-sidebar.php` from the deploy script's `SNIPPETS` list so they don't come back. |
+| **techjobs360-location-sidebar** | active | 🔶 **DEACTIVATE, delete later** | Superseded by Job Board Pro's filter UI, but it's live-active, so `cleanup_plugins.py` only deactivates it (one-click reversible). Delete once `/jobs/` is confirmed fine without it. Removed from the deploy script's `SNIPPETS` so it doesn't come back. |
 | techjobs360-location-filter | not found live | ✅ already gone | Remove from deploy script (same as above). |
 | techjobs360-styles (apply_css.py snippet) | not found live | — | If it reappears in wp-admin, delete once Job Board Pro takeover mode is confirmed on. |
 | "TechJobs360 Pro v9" styling / "TechJobs360 UI Kit" | check wp-admin | ❌ **DELETE if present** | Job Board Pro's README explicitly says to deactivate both once takeover mode is verified (kills ~400 KB of fighting CSS). |
@@ -121,7 +133,7 @@ Inventory detected live via `wp-json` namespaces + direct file probes (file pres
 
 **Week 1 (fixes, no new features)**
 1. Fix the `//jobs/` double-slash in the category link builder; purge LiteSpeed cache.
-2. Delete: Easy MCP AI, duplicate channel-poster copy, location-sidebar, JobScout theme (after moving the banner image), Pro v9/UI Kit if still present.
+2. Delete: Easy MCP AI, duplicate channel-poster copy, JobScout theme (after moving the banner image), Pro v9/UI Kit if still present; deactivate location-sidebar.
 3. Add breadcrumbs (Rank Math function in an Astra hook).
 4. Fix the homepage `<title>` and align India-vs-worldwide positioning across title/tagline/hero.
 

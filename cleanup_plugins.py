@@ -61,6 +61,13 @@ CHANNEL_POSTER_DUPE = "techjobs360-channel-poster"
 DELETE_PREFIXES = (
     "easy-mcp-ai",
     "techjobs360-location-filter",
+)
+
+# Deactivated but NOT deleted: location-sidebar is still ACTIVE on the live
+# site (status check 2026-07-09) and may render a visible location facet.
+# Deactivation is reversible from wp-admin in one click; delete it manually
+# once the /jobs/ page is confirmed fine without it.
+DEACTIVATE_PREFIXES = (
     "techjobs360-location-sidebar",
 )
 
@@ -114,15 +121,26 @@ def main() -> int:
         else:
             to_delete.append(CHANNEL_POSTER_DUPE)
 
-    if not to_delete:
+    to_deactivate = [pid for pid in plugins
+                     if pid.startswith(DEACTIVATE_PREFIXES)
+                     and plugins[pid].get("status") == "active"]
+
+    if not to_delete and not to_deactivate:
         log.info("Nothing to remove — site already clean.")
         return 0
 
-    log.info("%s remove: %s", "Will" if EXECUTE else "[DRY-RUN] Would",
-             ", ".join(sorted(to_delete)))
+    verb = "Will" if EXECUTE else "[DRY-RUN] Would"
+    if to_delete:
+        log.info("%s delete: %s", verb, ", ".join(sorted(to_delete)))
+    if to_deactivate:
+        log.info("%s deactivate (keep installed): %s", verb, ", ".join(sorted(to_deactivate)))
     if not EXECUTE:
         log.info("Set EXECUTE=true to apply.")
         return 0
+
+    for pid in to_deactivate:
+        if not set_status(pid, "inactive"):
+            failures += 1
 
     # Make sure the kept channel-poster is active BEFORE removing the dupe.
     if CHANNEL_POSTER_DUPE in to_delete and keep and keep.get("status") != "active":
