@@ -14,9 +14,14 @@ point and inherited its rank_math_title / rank_math_canonical_url meta, so
 the jobs hub has been telling Google "I'm a duplicate of the user dashboard"
 — suppressing its indexing entirely.
 
-This script clears the stale canonical override and sets a proper title and
-description via the core REST API (Rank Math registers its meta with
-show_in_rest for the block editor). Idempotent and safe to re-run.
+Investigation update (2026-07-09): neither core REST meta writes nor
+rankmath/v1/updateMeta (HTTP 200) change the served head, and the page also
+emits rel=next pointing at /job-dashboard/page/2/ — i.e. an active live-only
+plugin (prime suspect: tj360-automation-pro v9) computes the whole SEO head
+from the Job Dashboard page instead of the queried page. That needs the
+one-time wp-admin fix described in GitHub issue #121. This script remains
+the VERIFIER: after the manual fix + LiteSpeed purge, re-run the workflow —
+it exits 0 only when /jobs/ serves its own title and canonical.
 """
 
 import os
