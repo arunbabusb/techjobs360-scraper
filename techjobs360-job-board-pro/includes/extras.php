@@ -66,3 +66,38 @@ add_action( 'wp_footer', function () {
 		) )
 	);
 } );
+
+/**
+ * Route the legacy taxonomy query-var URLs to the working /jobs/ filter
+ * deep links. `/?job_listing_category=slug` (and _region/_type) resolve to
+ * the static front page on this site — no taxonomy archive renders — yet
+ * those URLs are all over Google's index, cached pages, and old posts.
+ * A 301 here makes every one of them land on the jobs page with the right
+ * filter preselected instead of silently showing the homepage.
+ */
+add_action( 'template_redirect', function () {
+	if ( is_admin() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+		return;
+	}
+	// Only rescue requests that landed on the front page / a non-archive
+	// page; a real taxonomy archive (if rewrites ever return) keeps working.
+	if ( is_tax() || is_post_type_archive( 'job_listing' ) ) {
+		return;
+	}
+	$map = array(
+		'job_listing_category' => TJ360P_TAX_CATEGORY,
+		'job_listing_region'   => TJ360P_TAX_REGION,
+		'job_listing_type'     => TJ360P_TAX_TYPE,
+	);
+	foreach ( $map as $param => $taxonomy ) {
+		if ( empty( $_GET[ $param ] ) || ! is_string( $_GET[ $param ] ) ) {
+			continue;
+		}
+		$slug = sanitize_title( wp_unslash( $_GET[ $param ] ) );
+		if ( '' === $slug ) {
+			continue;
+		}
+		wp_safe_redirect( tj360p_term_url( $slug, $taxonomy ), 301 );
+		exit;
+	}
+}, 0 );

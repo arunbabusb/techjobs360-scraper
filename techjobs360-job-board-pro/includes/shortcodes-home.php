@@ -93,7 +93,7 @@ function tj360p_sc_hero( $atts = array() ) {
 	foreach ( array_slice( tj360p_get_categories( 4 ), 0, 4 ) as $c ) {
 		$chips[ $c['name'] ] = $c['url'];
 	}
-	$chips[ __( 'Fresher Jobs', 'tj360p' ) ] = add_query_arg( 'job_listing_category', 'fresher', home_url( '/' ) );
+	$chips[ __( 'Fresher Jobs', 'tj360p' ) ] = tj360p_term_url( 'fresher', TJ360P_TAX_CATEGORY );
 	$chips[ __( 'Remote', 'tj360p' ) ]       = add_query_arg( 'search_keywords', 'remote', $jobs_url );
 
 	ob_start();

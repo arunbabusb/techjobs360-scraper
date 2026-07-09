@@ -109,18 +109,32 @@ function tj360p_category_visual( $name, $i = 0 ) {
 /* ─── Data access ────────────────────────────────────────────────────────── */
 
 /**
- * Term archive URL. On this site get_term_link() can return the raw
- * `?taxonomy=…&term=…` fallback (taxonomy registered without pretty
- * rewrites); prefer the clean query-var form the site already uses
- * everywhere (`/?job_listing_category=slug`).
+ * Term "archive" URL = the /jobs/ page with the matching filter preselected.
+ *
+ * The site has NO working taxonomy archives: the taxonomies have no pretty
+ * rewrites, and `/?job_listing_category=slug` resolves to the static front
+ * page (verified live 2026-07-09 — every homepage category button just
+ * reloaded the homepage). The only routing that reliably works is the [jobs]
+ * page itself, so link there with BOTH filter params:
+ *   - search_category: understood natively by WP Job Manager's filter form
+ *   - tjf_cat / tjf_region / tjf_type: understood by TechJobs360 Smart
+ *     Filters' faceted UI (read off $_REQUEST, so deep links preselect)
+ * Whichever filter UI is active picks its param up; the other is inert.
  */
 function tj360p_term_url( $term, $taxonomy ) {
-	$link = get_term_link( $term, $taxonomy );
-	if ( is_wp_error( $link ) || false !== strpos( (string) $link, 'taxonomy=' ) ) {
-		$slug = is_object( $term ) ? $term->slug : $term;
-		$link = home_url( '/?' . $taxonomy . '=' . rawurlencode( $slug ) );
+	$slug = rawurlencode( is_object( $term ) ? $term->slug : (string) $term );
+	$jobs = tj360p_jobs_page_url();
+	if ( TJ360P_TAX_CATEGORY === $taxonomy ) {
+		return add_query_arg( array( 'search_category' => $slug, 'tjf_cat' => $slug ), $jobs );
 	}
-	return $link;
+	if ( TJ360P_TAX_REGION === $taxonomy ) {
+		return add_query_arg( array( 'tjf_region' => $slug ), $jobs );
+	}
+	if ( TJ360P_TAX_TYPE === $taxonomy ) {
+		return add_query_arg( array( 'tjf_type' => $slug ), $jobs );
+	}
+	$link = get_term_link( $term, $taxonomy );
+	return is_wp_error( $link ) ? $jobs : $link;
 }
 
 /**
