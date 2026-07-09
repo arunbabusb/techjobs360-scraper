@@ -1,0 +1,86 @@
+name: Site health monitor
+
+# Daily watchdog so the site can run unattended: checks that the homepage is
+# up and that fresh jobs are still being published. On a problem it opens (or
+# updates) a GitHub issue labeled "site-health" — GitHub emails the repo owner
+# automatically, no external services or secrets needed. When everything is
+# healthy again it closes the issue.
+
+permissions:
+  issues: write
+
+on:
+  schedule:
+    - cron: '45 6 * * *'  # daily 06:45 UTC (after the 00:30/06:30 scrapes)
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check homepage and job freshness
+        id: probe
+        run: |
+          PROBLEMS=""
+
+          # 1) Homepage reachable?
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 45 \
+            -A "Mozilla/5.0 (TJ360 health monitor)" https://www.techjobs360.com/ || echo 000)
+          echo "Homepage: HTTP $code"
+          if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
+            PROBLEMS="${PROBLEMS}- Homepage returned HTTP ${code}\n"
+          fi
+
+          # 2) Fresh jobs still being published? (public REST, no auth)
+          latest=$(curl -s --max-time 45 -A "Mozilla/5.0 (TJ360 health monitor)" \
+            "https://www.techjobs360.com/wp-json/wp/v2/job-listings?per_page=1&orderby=date&order=desc&_fields=date_gmt" \
+            | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['date_gmt'] if d else '')" 2>/dev/null || echo "")
+          echo "Newest job (GMT): ${latest:-unknown}"
+          if [ -z "$latest" ]; then
+            PROBLEMS="${PROBLEMS}- Could not read the latest job from the REST API\n"
+          else
+            age_h=$(python3 -c "
+          from datetime import datetime, timezone
+          dt = datetime.fromisoformat('$latest').replace(tzinfo=timezone.utc)
+          print(int((datetime.now(timezone.utc) - dt).total_seconds() // 3600))")
+            echo "Newest job age: ${age_h}h"
+            if [ "$age_h" -gt 36 ]; then
+              PROBLEMS="${PROBLEMS}- Newest job is ${age_h}h old (>36h) — the scraper pipeline may be broken\n"
+            fi
+          fi
+
+          if [ -n "$PROBLEMS" ]; then
+            echo "healthy=false" >> "$GITHUB_OUTPUT"
+            printf "problems<<EOF\n${PROBLEMS}EOF\n" >> "$GITHUB_OUTPUT"
+          else
+            echo "healthy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open or update alert issue
+        if: steps.probe.outputs.healthy == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROBLEMS: ${{ steps.probe.outputs.problems }}
+        run: |
+          BODY=$(printf 'Automated check failed on %s:\n\n%b\nRuns: https://github.com/%s/actions\n' "$(date -u +%F)" "$PROBLEMS" "$GITHUB_REPOSITORY")
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-health --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh label create site-health -R "$GITHUB_REPOSITORY" --color D93F0B --force
+            gh issue create -R "$GITHUB_REPOSITORY" \
+              --title "🚨 techjobs360.com health check failing" \
+              --label site-health --body "$BODY"
+          fi
+
+      - name: Close alert issue when healthy again
+        if: steps.probe.outputs.healthy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-health --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" -R "$GITHUB_REPOSITORY" \
+              --comment "✅ Health check passing again on $(date -u +%F) — closing automatically."
+          fi

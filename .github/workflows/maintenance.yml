@@ -4,19 +4,18 @@ permissions:
   contents: read
 
 on:
-  # TEMP: schedule paused 2026-07-08 while the live server is down (LiteSpeed 503,
-  # PHP workers exhausted). Re-enable once the site is healthy again. Manual
-  # workflow_dispatch still works.
-  # schedule:
-  #   # Daily — junk/duplicate listings come from a separate, unfiltered posting
-  #   # pipeline on the WordPress side (not this repo's scraper), so they need a
-  #   # recurring sweep rather than relying on someone remembering to run this
-  #   # by hand. Scoped to quality + duplicate detection only (no age-based
-  #   # deletion — that stays a manual/opt-in action via cleanup-junk.yml).
-  #   # cleanup_junk_jobs.py now moves matches to Trash (reversible, 30-day
-  #   # retention) rather than permanently deleting, so an over-eager junk
-  #   # match can be restored from wp-admin instead of being lost.
-  #   - cron: '20 5 * * *'
+  # Re-enabled 2026-07-09: site verified healthy again. The health-gate step
+  # below skips the run if the server is ever down.
+  schedule:
+    # Daily — junk/duplicate listings come from a separate, unfiltered posting
+    # pipeline on the WordPress side (not this repo's scraper), so they need a
+    # recurring sweep rather than relying on someone remembering to run this
+    # by hand. Scoped to quality + duplicate detection only (no age-based
+    # deletion — that stays a manual/opt-in action via cleanup-junk.yml).
+    # cleanup_junk_jobs.py now moves matches to Trash (reversible, 30-day
+    # retention) rather than permanently deleting, so an over-eager junk
+    # match can be restored from wp-admin instead of being lost.
+    - cron: '20 5 * * *'
   workflow_dispatch:
     inputs:
       execute:
@@ -30,6 +29,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
+      - name: Site health gate
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 30 \
+            -A "Mozilla/5.0 (TJ360 health gate)" https://www.techjobs360.com/ || echo 000)
+          echo "HTTP $code"
+          if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
+            echo "Site unhealthy — aborting maintenance run."; exit 1
+          fi
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
