@@ -54,13 +54,17 @@ HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
 # Files to deploy. Each must already have a standard WP plugin header block.
 SNIPPETS = [
-    "techjobs360-location-filter.php",
-    "techjobs360-location-sidebar.php",
-    # Naukri/LinkedIn-grade faceted search for the [jobs] page. Supersedes the
-    # two location helpers above as the primary filter UI (it adds its own
-    # Location facet), but coexists with them harmlessly — they use different
-    # field names and hooks. Registers the _tj_* meta the scraper writes.
+    # NOTE: techjobs360-location-filter.php / techjobs360-location-sidebar.php
+    # were removed from this list (July 2026 audit): Smart Filters ships its
+    # own Location facet, so the two helpers are superseded. cleanup_plugins.py
+    # deletes them from the live site.
+    #
+    # Naukri/LinkedIn-grade faceted search for the [jobs] page. Registers the
+    # _tj_* meta the scraper writes.
     "techjobs360-smart-filters.php",
+    # Collapses double-slash URLs (301 + output normalization) and adds Rank
+    # Math breadcrumbs on job pages. See USABILITY_REVIEW_AND_PLUGIN_AUDIT.md.
+    "techjobs360-url-hygiene.php",
     # Defers Telegram/WhatsApp/Slack/Discord notifications to wp-cron instead
     # of firing them inline on every job publish (was blocking a PHP-FPM
     # worker per publish at ~once/minute publish cadence).
