@@ -71,45 +71,53 @@ def main() -> int:
     pid = page["id"]
     log.info("Jobs page: id=%s title=%r link=%s", pid, page["title"]["rendered"], page["link"])
 
-    # Show current meta for the record
-    cur = requests.get(f"{WP_URL}/wp-json/wp/v2/pages/{pid}", auth=AUTH,
-                       params={"context": "edit", "_fields": "meta"}, timeout=30)
-    cur.raise_for_status()
-    cur_meta = cur.json().get("meta", {})
-    for k in NEW_META:
-        log.info("before: %s = %r", k, cur_meta.get(k, "<not exposed in REST>"))
-
-    upd = requests.post(f"{WP_URL}/wp-json/wp/v2/pages/{pid}", auth=AUTH,
-                        json={"meta": NEW_META}, timeout=60)
+    # Rank Math does NOT register its meta with show_in_rest on this install
+    # (verified: core pages endpoint silently drops rank_math_* writes), so use
+    # Rank Math's own updateMeta route — the same one its block-editor sidebar
+    # calls. Application-password auth satisfies its permission callback.
+    upd = requests.post(f"{WP_URL}/wp-json/rankmath/v1/updateMeta", auth=AUTH,
+                        json={"objectType": "post", "objectID": pid,
+                              "meta": NEW_META}, timeout=60)
+    log.info("rankmath/v1/updateMeta -> HTTP %s: %s", upd.status_code, upd.text[:300])
     if upd.status_code not in (200, 201):
-        log.error("Update failed (%s): %s", upd.status_code, upd.text[:400])
-        log.error("If Rank Math meta isn't REST-exposed on this install, fix it "
-                  "manually: wp-admin > Pages > edit 'Jobs' > Rank Math box > "
-                  "set the title and delete the canonical URL override.")
+        log.error("Update failed. Fix manually: wp-admin > Pages > edit 'Jobs' > "
+                  "Rank Math box > set the title and delete the canonical URL "
+                  "override (currently /job-dashboard/).")
         return 1
 
-    new_meta = upd.json().get("meta", {})
-    changed = all(new_meta.get(k) == v for k, v in NEW_META.items())
-    for k in NEW_META:
-        log.info("after:  %s = %r", k, new_meta.get(k))
-    if not changed:
-        log.warning("Some meta fields did not persist — verify in wp-admin.")
+    # A post-meta change doesn't touch post_modified, so LiteSpeed may keep the
+    # old cache entry. Nudge the page with a no-op core update (bumps modified
+    # time and fires the purge hooks JBP listens to).
+    requests.post(f"{WP_URL}/wp-json/wp/v2/pages/{pid}", auth=AUTH,
+                  json={}, timeout=60)
 
-    # Verify the live page after the update (post save purges its cache entry)
-    try:
-        live = requests.get(f"{WP_URL}/jobs/", timeout=45,
-                            headers={"User-Agent": "Mozilla/5.0 (TJ360 SEO fix verify)"},
-                            params={"nocache": "1"})
-        head = live.text[:6000]
-        ok_title = "Job Dashboard" not in head
-        ok_canon = "/job-dashboard/" not in head
-        log.info("Live verify: title fixed=%s, canonical fixed=%s", ok_title, ok_canon)
-        if not (ok_title and ok_canon):
-            log.warning("Live page still shows old values — the LiteSpeed cache may "
-                        "need a manual purge (wp-admin > LiteSpeed Cache > Purge All).")
-    except Exception as e:
-        log.warning("Live verification fetch failed: %s", e)
+    # Verify the live page end-to-end (full HTML, uncacheable query string).
+    import time
+    ok_title = ok_canon = False
+    for attempt in range(3):
+        try:
+            live = requests.get(f"{WP_URL}/jobs/", timeout=45,
+                                headers={"User-Agent": "Mozilla/5.0 (TJ360 SEO fix verify)"},
+                                params={"tjverify": str(int(time.time()))})
+            html = live.text
+            ok_title = "<title>Job Dashboard" not in html
+            ok_canon = 'rel="canonical" href="' + WP_URL + '/job-dashboard/"' not in html
+            log.info("Live verify (attempt %d): title fixed=%s, canonical fixed=%s",
+                     attempt + 1, ok_title, ok_canon)
+            if ok_title and ok_canon:
+                break
+        except Exception as e:
+            log.warning("Live verification fetch failed: %s", e)
+        time.sleep(10)
 
+    if not (ok_title and ok_canon):
+        log.error("Live page still shows the stale Job Dashboard meta. Purge the "
+                  "LiteSpeed cache (wp-admin > LiteSpeed Cache > Purge All) and "
+                  "re-run this workflow; if it persists, edit the page's Rank "
+                  "Math box manually.")
+        return 1
+
+    log.info("SUCCESS: /jobs/ now serves its own title and canonical.")
     return 0
 
 
