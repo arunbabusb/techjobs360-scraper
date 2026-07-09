@@ -3,7 +3,7 @@
  * Plugin Name: TechJobs360 Job Board Pro
  * Plugin URI:  https://www.techjobs360.com
  * Description: The complete front-end suite for the TechJobs360 job board. Replaces the scattered pro-v9 / UI-kit / Additional-CSS patches with ONE plugin: server-rendered homepage sections driven by real taxonomy data (categories are always visible, with live counts), richer job cards (salary, work-mode, seniority badges, logo fallbacks), an upgraded single-job page (quick facts, related jobs, share/save, sticky mobile apply, expired notice), saved-jobs & recently-viewed, email job alerts with a daily digest, dark mode, and a performance module (transient caching, inline critical CSS, no admin-ajax skeletons).
- * Version:     1.2.0
+ * Version:     1.2.1
  * Author:      TechJobs360
  * License:     GPL-2.0-or-later
  * Text Domain: tj360p
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TJ360P_VERSION', '1.2.0' );
+define( 'TJ360P_VERSION', '1.2.1' );
 define( 'TJ360P_FILE', __FILE__ );
 define( 'TJ360P_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TJ360P_URL', plugin_dir_url( __FILE__ ) );

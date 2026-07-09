@@ -14,7 +14,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 /* ─── Cache plumbing ────────────────────────────────────────────────────── */
 
 function tj360p_cache_get( $key, $ttl, $cb ) {
-	$tkey  = 'tj360p_' . md5( $key );
+	// Version in the key: cached values (which include generated URLs) are
+	// invalidated automatically on every plugin update instead of serving
+	// stale links until the TTL runs out.
+	$tkey  = 'tj360p_' . md5( TJ360P_VERSION . ':' . $key );
 	$value = get_transient( $tkey );
 	if ( false !== $value ) {
 		return $value;
