@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 Navigation & Category Routing Fix
  * Description: Repoints every scrambled/broken homepage navigation link (quick-filter chips, "Explore" category cards, and legacy category slugs) to the correct WP Job Manager taxonomy archive. Fixes e.g. "Remote India" running an "AI ML" keyword search, the Explore cards using the wrong ?job_category= query var, and links to merged/empty category slugs.
- * Version: 3.0.0
+ * Version: 3.1.0
  * Author: TechJobs360
  */
 
@@ -60,35 +60,35 @@ if (!defined('ABSPATH')) exit;
 function tj360_nav_rewrites() {
     return array(
         // --- 1) Quick-filter chips wired to the wrong keyword search ---
-        '/jobs/?search_keywords=AI+ML"'            => '/?job_listing_region=india"',
-        '/jobs/?search_keywords=React"'            => '/?job_listing_category=fresher"',
-        '/jobs/?search_keywords=DevOps"'           => '/?job_listing_category=off-campus"',
-        '/jobs/?search_keywords=Cloud"'            => '/?job_listing_category=software-engineering"',
-        '/jobs/?search_keywords=Renewable+Energy"' => '/?job_listing_category=data-ai"',
+        '/jobs/?search_keywords=AI+ML"'            => '/jobs/?tjf_region=india"',
+        '/jobs/?search_keywords=React"'            => '/jobs/?search_category=fresher&tjf_cat=fresher"',
+        '/jobs/?search_keywords=DevOps"'           => '/jobs/?search_category=off-campus&tjf_cat=off-campus"',
+        '/jobs/?search_keywords=Cloud"'            => '/jobs/?search_category=software-engineering&tjf_cat=software-engineering"',
+        '/jobs/?search_keywords=Renewable+Energy"' => '/jobs/?search_category=data-ai&tjf_cat=data-ai"',
         '/jobs/?search_keywords=Python"'           => '/jobs/?search_keywords=Bengaluru"',
         '/jobs/?search_keywords=Data+Science"'     => '/jobs/?search_keywords=Hyderabad"',
         '/jobs/?search_keywords=Cybersecurity"'    => '/jobs/?search_keywords=Internship"',
 
         // --- 2) "Explore" cards: wrong ?job_category= var + bad slugs ---
-        '/jobs/?job_category=software-dev"'     => '/?job_listing_category=software-engineering"',
-        '/jobs/?job_category=cloud-devops"'     => '/?job_listing_category=devops-sre"',
-        '/jobs/?job_category=data-analytics"'   => '/?job_listing_category=data-ai"',
-        '/jobs/?job_category=ai-ml"'            => '/?job_listing_region=india"',
-        '/jobs/?job_category=cybersecurity"'    => '/?job_listing_category=cybersecurity"',
-        '/jobs/?job_category=mobile"'           => '/?job_listing_category=mobile-development"',
-        '/jobs/?job_category=design"'           => '/?job_listing_category=ui-ux-design"',
-        '/jobs/?job_category=renewable-energy"' => '/?job_listing_category=data-ai"',
-        '/jobs/?job_category=research"'         => '/?job_listing_category=other-tech"',
-        '/jobs/?job_category=networking"'       => '/?job_listing_category=devops-sre"',
+        '/jobs/?job_category=software-dev"'     => '/jobs/?search_category=software-engineering&tjf_cat=software-engineering"',
+        '/jobs/?job_category=cloud-devops"'     => '/jobs/?search_category=devops-sre&tjf_cat=devops-sre"',
+        '/jobs/?job_category=data-analytics"'   => '/jobs/?search_category=data-ai&tjf_cat=data-ai"',
+        '/jobs/?job_category=ai-ml"'            => '/jobs/?tjf_region=india"',
+        '/jobs/?job_category=cybersecurity"'    => '/jobs/?search_category=cybersecurity&tjf_cat=cybersecurity"',
+        '/jobs/?job_category=mobile"'           => '/jobs/?search_category=mobile-development&tjf_cat=mobile-development"',
+        '/jobs/?job_category=design"'           => '/jobs/?search_category=ui-ux-design&tjf_cat=ui-ux-design"',
+        '/jobs/?job_category=renewable-energy"' => '/jobs/?search_category=data-ai&tjf_cat=data-ai"',
+        '/jobs/?job_category=research"'         => '/jobs/?search_category=other-tech&tjf_cat=other-tech"',
+        '/jobs/?job_category=networking"'       => '/jobs/?search_category=devops-sre&tjf_cat=devops-sre"',
         '/jobs/?job_category=fintech"'          => '/jobs/?search_keywords=Fintech"',
         '/jobs/?job_category=healthtech"'       => '/jobs/?search_keywords=Healthtech"',
 
         // --- 3) Legacy / merged / empty category slugs -> canonical ---
-        '?job_listing_category=data-science-ai"' => '?job_listing_category=data-ai"',
-        '?job_listing_category=full-stack"'      => '?job_listing_category=full-stack-development"',
-        '?job_listing_category=mobile"'          => '?job_listing_category=mobile-development"',
-        '?job_listing_category=cloud-devops"'    => '?job_listing_category=devops-sre"',
-        '?job_listing_category=product-design"'  => '?job_listing_category=ui-ux-design"',
+        '?job_listing_category=data-science-ai"' => '/jobs/?search_category=data-ai&tjf_cat=data-ai"',
+        '?job_listing_category=full-stack"'      => '/jobs/?search_category=full-stack-development&tjf_cat=full-stack-development"',
+        '?job_listing_category=mobile"'          => '/jobs/?search_category=mobile-development&tjf_cat=mobile-development"',
+        '?job_listing_category=cloud-devops"'    => '/jobs/?search_category=devops-sre&tjf_cat=devops-sre"',
+        '?job_listing_category=product-design"'  => '/jobs/?search_category=ui-ux-design&tjf_cat=ui-ux-design"',
     );
 }
 
