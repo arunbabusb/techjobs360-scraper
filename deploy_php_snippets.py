@@ -54,16 +54,22 @@ HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
 # Files to deploy. Each must already have a standard WP plugin header block.
 SNIPPETS = [
-    "techjobs360-location-filter.php",
-    "techjobs360-location-sidebar.php",
-    # Naukri/LinkedIn-grade faceted search for the [jobs] page. Supersedes the
-    # two location helpers above as the primary filter UI (it adds its own
-    # Location facet), but coexists with them harmlessly — they use different
-    # field names and hooks. Registers the _tj_* meta the scraper writes.
-    "techjobs360-smart-filters.php",
+    # NOTE (July 2026 audit):
+    #  - techjobs360-location-filter.php / techjobs360-location-sidebar.php
+    #    removed: superseded, cleanup_plugins.py deletes them from the site.
+    #  - techjobs360-smart-filters.php removed: the live copy is deliberately
+    #    DEACTIVATED (job-board-pro >=1.2 renders the /jobs/ filter UI now);
+    #    listing it here would re-activate it on every deploy. The repo file
+    #    stays as reference.
+    #
+    # Collapses double-slash URLs (301 + output normalization) and adds Rank
+    # Math breadcrumbs on job pages. See USABILITY_REVIEW_AND_PLUGIN_AUDIT.md.
+    "techjobs360-url-hygiene.php",
     # Defers Telegram/WhatsApp/Slack/Discord notifications to wp-cron instead
     # of firing them inline on every job publish (was blocking a PHP-FPM
     # worker per publish at ~once/minute publish cadence).
+    # Live is v2.3.0 (> repo copy) — the no-downgrade guard skips it until the
+    # live changes are pulled back into the repo.
     "techjobs360-channel-poster.php",
 ]
 
@@ -90,6 +96,21 @@ def find_plugin(plugins, slug):
         if p.get("plugin", "").startswith(slug + "/"):
             return p
     return None
+
+
+def version_tuple(v: str):
+    try:
+        return tuple(int(x) for x in str(v).split("."))
+    except ValueError:
+        return (0,)
+
+
+def live_is_newer(existing, local_version: str) -> bool:
+    """True when the installed copy is AHEAD of the repo file. The live site
+    has been edited past the repo before (job-board-pro 1.2.1 vs repo 1.1.0,
+    channel-poster 2.3.0 vs 1.1.0, July 2026) — deploying over that would be
+    a silent downgrade, so we skip and warn instead."""
+    return version_tuple(existing.get("version", "0")) > version_tuple(local_version)
 
 
 def set_plugin_status(plugin_file: str, status: str) -> bool:
@@ -121,6 +142,12 @@ def deploy_snippet(path: str) -> bool:
             return True
         log.warning("%s: failed to activate existing install.", slug)
         return False
+
+    if existing and live_is_newer(existing, local_version):
+        log.warning("%s: live v%s is NEWER than repo v%s -- skipping to avoid a downgrade. "
+                    "Pull the live changes into the repo before redeploying this plugin.",
+                    slug, existing.get("version"), local_version)
+        return True
 
     if existing:
         log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)
@@ -166,6 +193,12 @@ def deploy_folder_plugin(dir_path: str) -> bool:
             return True
         log.warning("%s: failed to activate existing install.", slug)
         return False
+
+    if existing and live_is_newer(existing, local_version):
+        log.warning("%s: live v%s is NEWER than repo v%s -- skipping to avoid a downgrade. "
+                    "Pull the live changes into the repo before redeploying this plugin.",
+                    slug, existing.get("version"), local_version)
+        return True
 
     if existing:
         log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)

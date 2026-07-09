@@ -1,0 +1,32 @@
+name: Cleanup unnecessary WordPress plugins
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually deactivate + delete (false = dry-run listing)'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Remove unnecessary plugins (Easy MCP AI, location helpers, channel-poster duplicate)
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          EXECUTE: ${{ inputs.execute }}
+        run: python cleanup_plugins.py

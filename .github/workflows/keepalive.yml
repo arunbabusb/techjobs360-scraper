@@ -1,0 +1,49 @@
+name: Keepalive (prevent 60-day scheduled-workflow shutdown)
+
+# GitHub automatically disables ALL scheduled workflows in a repository after
+# 60 days without repo activity. The scraper usually commits posted_jobs.json,
+# which counts as activity — but if it ever stops finding new jobs (or breaks),
+# every cron in this repo would silently die 60 days later: no scraping, no
+# maintenance, no health checks. This workflow makes a tiny commit twice a
+# month and re-enables anything GitHub already disabled, so the automation
+# survives a full year unattended.
+
+permissions:
+  contents: write
+  actions: write
+
+on:
+  schedule:
+    - cron: '0 4 1,15 * *'  # 1st and 15th of every month, 04:00 UTC
+  workflow_dispatch:
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Commit keepalive timestamp
+        run: |
+          git config user.name "GitHub Actions Bot"
+          git config user.email "actions@github.com"
+          mkdir -p .github
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/keepalive
+          git add .github/keepalive
+          git commit -m "🫀 Keepalive: keep scheduled workflows enabled"
+          git push origin HEAD:main
+
+      - name: Re-enable any workflows GitHub disabled for inactivity
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/actions/workflows" --paginate \
+            --jq '.workflows[] | select(.state == "disabled_inactivity") | .id' |
+          while read -r id; do
+            echo "Re-enabling workflow $id"
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/${id}/enable"
+          done
+          echo "Done."
