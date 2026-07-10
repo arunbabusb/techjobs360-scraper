@@ -1,0 +1,44 @@
+name: Deploy PHP fixes via Code Snippets REST
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP for payload linting
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Lint the snippet payloads
+        run: |
+          php -l techjobs360-ad-revenue-fix.php
+          php -l techjobs360-url-hygiene.php
+          # lint the inline jobs-SEO snippet exactly as it will be evaluated
+          python3 - <<'EOF'
+          import re, subprocess, sys
+          src = open('deploy_code_snippets.py').read()
+          m = re.search(r'JOBS_SEO_SNIPPET = r"""(.*?)"""', src, re.S)
+          assert m, 'inline snippet not found'
+          open('/tmp/jobs_seo_snippet.php', 'w').write('<?php\n' + m.group(1))
+          sys.exit(subprocess.call(['php', '-l', '/tmp/jobs_seo_snippet.php']))
+          EOF
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Install Code Snippets plugin + inject and activate fixes
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python deploy_code_snippets.py
