@@ -35,8 +35,14 @@ read when coming back to it after months away.
   /jobs/ page ever misses its location facet).
 - Full keep/delete rationale: `USABILITY_REVIEW_AND_PLUGIN_AUDIT.md`.
 
-## Known one-time manual steps (2 minutes each, optional)
+## Known one-time manual steps (2 minutes each)
 
+0. **`techjobs360-ad-revenue-fix.php` — DO THIS FIRST (issue #124).** Live
+   CSS clips every mobile ad to 100px and Perfmatters delay-JS stops most
+   SEO visitors from ever firing an ad request — together the reason
+   revenue fell while traffic rose. Upload the plugin via wp-admin →
+   Plugins → Add New → Upload (zip the single file), activate, then
+   LiteSpeed Cache → Purge All. Neither half is deployable via REST.
 1. **`techjobs360-url-hygiene.php`** cannot be auto-installed (this WP
    install's REST API only installs plugins from the wordpress.org
    directory). Upload it via **wp-admin → Plugins → Add New → Upload**
