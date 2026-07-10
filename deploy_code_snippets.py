@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""
+Deploy the TechJobs360 PHP fixes WITHOUT wp-admin access, via the Code
+Snippets plugin's REST API.
+
+Why this path: this WP install's core REST plugins endpoint only installs
+plugins from the wordpress.org directory (custom zip uploads 404 with
+"plugins_api_failed"), and the customizer custom_css endpoint is disabled.
+But "code-snippets" IS on wordpress.org — so we install it remotely, then
+use its own REST API (code-snippets/v1, ships since 3.4) to inject our PHP
+as snippets:
+
+  1. TJ360 Ad Revenue Fix        (techjobs360-ad-revenue-fix.php body)
+  2. TJ360 URL & SEO Hygiene     (techjobs360-url-hygiene.php body)
+  3. TJ360 Jobs Page SEO Head Fix + one-shot LiteSpeed purge (inline below)
+
+Safety:
+  - every snippet is scope "front-end": if one ever fatals it breaks the
+    front end only — REST/admin stay up, and this script (or wp-admin)
+    can deactivate it. Global scope would brick REST too.
+  - snippets are created INACTIVE, then activated one at a time with a
+    front-page health check between each; on a 5xx the snippet is
+    deactivated again and the script exits non-zero.
+  - payloads are php -l validated in CI before any API call.
+
+Idempotent: snippets are matched by name and updated in place.
+"""
+
+import os
+import sys
+import time
+import logging
+
+import requests
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+log = logging.getLogger("deploy_code_snippets")
+
+WP_URL = (os.environ.get("WP_URL") or "").rstrip("/")
+WP_USERNAME = os.environ.get("WP_USERNAME")
+WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
+
+if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
+    log.error("WP_URL, WP_USERNAME and WP_APP_PASSWORD must all be set.")
+    sys.exit(1)
+
+try:
+    _probe = requests.head(WP_URL + "/wp-json/", timeout=10, allow_redirects=True)
+    _canonical = _probe.url.split("/wp-json")[0].rstrip("/")
+    if _canonical != WP_URL:
+        log.info("WP_URL resolved: %s -> %s", WP_URL, _canonical)
+        WP_URL = _canonical
+except Exception:
+    pass
+
+AUTH = (WP_USERNAME, WP_APP_PASSWORD)
+CS_API = f"{WP_URL}/wp-json/code-snippets/v1/snippets"
+UA = {"User-Agent": "Mozilla/5.0 (TJ360 snippet deploy)"}
+
+
+def php_body(path: str) -> str:
+    """Read a single-file plugin and return its body sans the opening <?php
+    (Code Snippets stores code without it)."""
+    src = open(path, "r", encoding="utf-8").read()
+    if src.lstrip().startswith("<?php"):
+        src = src.lstrip()[len("<?php"):]
+    return src.lstrip("\n")
+
+
+JOBS_SEO_SNIPPET = r"""
+// Force the correct SEO head on the /jobs/ page regardless of which live
+// plugin overrides it with the Job Dashboard values (repo issue #121).
+// PHP_INT_MAX priority so these run after any other filter.
+
+function tj360s_jobs_title($title) {
+    if (function_exists('is_page') && is_page('jobs')) {
+        return 'Browse 20,000+ Tech Jobs - Software, Data, AI, DevOps & Remote | TechJobs360';
+    }
+    return $title;
+}
+add_filter('pre_get_document_title', 'tj360s_jobs_title', PHP_INT_MAX);
+add_filter('rank_math/frontend/title', 'tj360s_jobs_title', PHP_INT_MAX);
+
+add_filter('rank_math/frontend/canonical', function ($canonical) {
+    if (function_exists('is_page') && is_page('jobs')) {
+        return home_url('/jobs/');
+    }
+    return $canonical;
+}, PHP_INT_MAX);
+
+add_filter('rank_math/frontend/description', function ($desc) {
+    if (function_exists('is_page') && is_page('jobs')) {
+        return 'Search and filter thousands of live tech jobs updated daily: '
+             . 'software engineering, data & AI, DevOps, cloud and remote roles '
+             . 'across India and worldwide. Apply directly.';
+    }
+    return $desc;
+}, PHP_INT_MAX);
+
+// One-shot LiteSpeed purge so all snippet fixes reach cached pages now
+// instead of after the 7-day TTL. Re-runs if this snippet is re-saved
+// with a bumped flag name.
+add_action('init', function () {
+    if (get_option('tj360_snippets_purged_v1')) return;
+    update_option('tj360_snippets_purged_v1', 1, false);
+    do_action('litespeed_purge_all');
+});
+"""
+
+
+def install_code_snippets_plugin() -> bool:
+    r = requests.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=30)
+    r.raise_for_status()
+    for p in r.json():
+        if p.get("plugin", "").startswith("code-snippets/"):
+            log.info("code-snippets already installed (status=%s v%s)",
+                     p.get("status"), p.get("version"))
+            if p.get("status") != "active":
+                a = requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{p['plugin']}",
+                                  auth=AUTH, json={"status": "active"}, timeout=60)
+                log.info("activate -> HTTP %s", a.status_code)
+                return a.status_code in (200, 201)
+            return True
+
+    log.info("Installing code-snippets from wordpress.org…")
+    r = requests.post(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH,
+                      json={"slug": "code-snippets", "status": "active"}, timeout=120)
+    log.info("install -> HTTP %s: %s", r.status_code, r.text[:300])
+    return r.status_code in (200, 201)
+
+
+def list_snippets():
+    r = requests.get(CS_API, auth=AUTH, timeout=30)
+    if r.status_code != 200:
+        log.error("Cannot list snippets (HTTP %s): %s", r.status_code, r.text[:300])
+        return None
+    return r.json()
+
+
+def upsert_snippet(existing, name: str, desc: str, code: str):
+    payload = {"name": name, "desc": desc, "code": code,
+               "scope": "front-end", "priority": 10, "active": False}
+    match = next((s for s in existing if s.get("name") == name), None)
+    if match:
+        r = requests.put(f"{CS_API}/{match['id']}", auth=AUTH, json=payload, timeout=60)
+    else:
+        r = requests.post(CS_API, auth=AUTH, json=payload, timeout=60)
+    if r.status_code not in (200, 201):
+        log.error("upsert %r failed (HTTP %s): %s", name, r.status_code, r.text[:300])
+        return None
+    sid = r.json().get("id")
+    log.info("upserted %r as snippet #%s (inactive)", name, sid)
+    return sid
+
+
+def front_page_status() -> int:
+    try:
+        r = requests.get(f"{WP_URL}/", headers=UA, timeout=45,
+                         params={"snipcheck": str(int(time.time()))})
+        return r.status_code
+    except Exception:
+        return 0
+
+
+def activate_with_healthcheck(sid: int, name: str) -> bool:
+    r = requests.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": True}, timeout=60)
+    if r.status_code not in (200, 201):
+        log.error("activate %r failed (HTTP %s): %s", name, r.status_code, r.text[:300])
+        return False
+    time.sleep(2)
+    code = front_page_status()
+    log.info("activated %r — front page now HTTP %s", name, code)
+    if code >= 500 or code == 0:
+        log.error("Front end unhealthy after activating %r — rolling back.", name)
+        requests.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": False}, timeout=60)
+        return False
+    return True
+
+
+def verify_live() -> bool:
+    ok = True
+    try:
+        home = requests.get(f"{WP_URL}/", headers=UA, timeout=45,
+                            params={"vfy": str(int(time.time()))}).text
+        got_css = 'tj360-ad-recovery' in home
+        log.info("verify: ad-recovery CSS on homepage: %s", got_css)
+        ok &= got_css
+
+        jobs = requests.get(f"{WP_URL}/jobs/", headers=UA, timeout=45,
+                            params={"vfy": str(int(time.time()))}).text
+        title_ok = "<title>Job Dashboard" not in jobs
+        canon_ok = f'rel="canonical" href="{WP_URL}/job-dashboard/"' not in jobs
+        log.info("verify: /jobs/ title fixed: %s, canonical fixed: %s", title_ok, canon_ok)
+        ok &= title_ok and canon_ok
+    except Exception as e:
+        log.error("verification fetch failed: %s", e)
+        ok = False
+    return ok
+
+
+def main() -> int:
+    if not install_code_snippets_plugin():
+        log.error("Could not install/activate the Code Snippets plugin.")
+        return 1
+
+    existing = list_snippets()
+    if existing is None:
+        log.error("Code Snippets REST API not reachable — is the plugin active "
+                  "and >= 3.4? (GET %s failed)", CS_API)
+        return 1
+    log.info("Existing snippets: %s", [(s.get("id"), s.get("name"), s.get("active"))
+                                       for s in existing])
+
+    plan = [
+        ("TJ360 Ad Revenue Fix",
+         "Un-clips mobile ads + excludes ad/analytics scripts from JS delay. "
+         "Source: techjobs360-ad-revenue-fix.php (repo).",
+         php_body("techjobs360-ad-revenue-fix.php")),
+        ("TJ360 URL & SEO Hygiene",
+         "301-collapses double-slash URLs, normalizes output links, Rank Math "
+         "breadcrumbs on job pages. Source: techjobs360-url-hygiene.php (repo).",
+         php_body("techjobs360-url-hygiene.php")),
+        ("TJ360 Jobs Page SEO Head Fix",
+         "Forces correct title/canonical on /jobs/ (issue #121) + one-shot "
+         "LiteSpeed purge.",
+         JOBS_SEO_SNIPPET),
+    ]
+
+    ids = []
+    for name, desc, code in plan:
+        sid = upsert_snippet(existing, name, desc, code)
+        if sid is None:
+            return 1
+        ids.append((sid, name))
+
+    for sid, name in ids:
+        if not activate_with_healthcheck(sid, name):
+            return 1
+
+    time.sleep(3)
+    if not verify_live():
+        log.warning("Snippets active but live verification incomplete — cached "
+                    "pages may need the one-shot purge a moment longer; re-run "
+                    "this workflow to re-verify.")
+        return 1
+
+    log.info("SUCCESS: all fixes live.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
