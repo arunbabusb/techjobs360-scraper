@@ -84,8 +84,18 @@ JOBS_SEO_SNIPPET = r"""
 // plugin overrides it with the Job Dashboard values (repo issue #121).
 // PHP_INT_MAX priority so these run after any other filter.
 
+// is_page('jobs') is NOT reliable here: the rogue override confuses the
+// queried object (that's the whole bug), so detect the page from the
+// request path instead.
+function tj360s_is_jobs_request(): bool {
+    $uri = isset($_SERVER['REQUEST_URI']) ? (string) $_SERVER['REQUEST_URI'] : '';
+    $path = strtok($uri, '?');
+    $path = '/' . trim($path, '/') . '/';
+    return $path === '/jobs/' || strpos($path, '/jobs/page/') === 0;
+}
+
 function tj360s_jobs_title($title) {
-    if (function_exists('is_page') && is_page('jobs')) {
+    if (tj360s_is_jobs_request()) {
         return 'Browse 20,000+ Tech Jobs - Software, Data, AI, DevOps & Remote | TechJobs360';
     }
     return $title;
@@ -94,14 +104,14 @@ add_filter('pre_get_document_title', 'tj360s_jobs_title', PHP_INT_MAX);
 add_filter('rank_math/frontend/title', 'tj360s_jobs_title', PHP_INT_MAX);
 
 add_filter('rank_math/frontend/canonical', function ($canonical) {
-    if (function_exists('is_page') && is_page('jobs')) {
+    if (tj360s_is_jobs_request()) {
         return home_url('/jobs/');
     }
     return $canonical;
 }, PHP_INT_MAX);
 
 add_filter('rank_math/frontend/description', function ($desc) {
-    if (function_exists('is_page') && is_page('jobs')) {
+    if (tj360s_is_jobs_request()) {
         return 'Search and filter thousands of live tech jobs updated daily: '
              . 'software engineering, data & AI, DevOps, cloud and remote roles '
              . 'across India and worldwide. Apply directly.';
@@ -115,9 +125,10 @@ add_filter('rank_math/frontend/description', function ($desc) {
 // next/prev pagination). Buffer opens as early as possible so it wraps
 // any later buffers other plugins start.
 add_action('template_redirect', function () {
-    if (!is_page('jobs')) return;
+    if (!tj360s_is_jobs_request()) return;
     ob_start(function ($html) {
         if (!is_string($html) || $html === '') return $html;
+        $html .= "\n<!-- tj360-jobs-head-fix ran -->";
         $home = home_url('/');
         return str_replace(
             array($home . 'job-dashboard/page/',
@@ -135,8 +146,8 @@ add_action('template_redirect', function () {
 // instead of after the 7-day TTL. Flag name is versioned — bumping it
 // re-purges on the next deploy.
 add_action('init', function () {
-    if (get_option('tj360_snippets_purged_v2')) return;
-    update_option('tj360_snippets_purged_v2', 1, false);
+    if (get_option('tj360_snippets_purged_v3')) return;
+    update_option('tj360_snippets_purged_v3', 1, false);
     do_action('litespeed_purge_all');
 });
 """
@@ -308,6 +319,28 @@ def main() -> int:
     for sid, name in ids:
         if not activate_with_healthcheck(sid, name):
             return 1
+
+    # The site's old wp_snippets table survived a previous uninstall of Code
+    # Snippets: reinstalling the plugin woke ~30 legacy snippets (old SEO /
+    # cache / menu experiments) back up. Unknown dormant code must not run on
+    # an unattended site — deactivate everything that isn't ours. (They stay
+    # stored; nothing is deleted.)
+    ours = {sid for sid, _ in ids}
+    legacy_active = [s2 for s2 in (list_snippets() or [])
+                     if s2.get("active") and s2.get("id") not in ours]
+    log.info("Deactivating %d legacy snippets: %s", len(legacy_active),
+             [(s2.get("id"), (s2.get("name") or "")[:40]) for s2 in legacy_active])
+    for s2 in legacy_active:
+        r = http.patch(f"{CS_API}/{s2['id']}", auth=AUTH,
+                       json={"active": False}, timeout=90)
+        if r.status_code not in (200, 201):
+            log.warning("  could not deactivate legacy #%s (HTTP %s)",
+                        s2.get("id"), r.status_code)
+    code = front_page_status()
+    log.info("Front page after legacy deactivation: HTTP %s", code)
+    if code >= 500 or code == 0:
+        log.error("Front end unhealthy after legacy deactivation!")
+        return 1
 
     time.sleep(3)
     if not verify_live():
