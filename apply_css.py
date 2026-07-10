@@ -149,21 +149,24 @@ CSS = """
    (Also shipped in techjobs360-ad-revenue-fix.php — keeping it here
    too in case only one deployment path succeeds.) */
 @media (max-width: 768px) {
-    .adsbygoogle,
-    ins.adsbygoogle,
-    .ad-container,
-    [id*="ad-"] {
+    /* "html body" prefixes: the clip rules also use !important, so among
+       important declarations specificity decides — this wins regardless of
+       where the optimizer places either block in the cascade. */
+    html body .adsbygoogle,
+    html body ins.adsbygoogle,
+    html body .ad-container,
+    html body [id*="ad-"] {
         max-height: none !important;
         overflow: visible !important;
     }
 }
-.tj-jobs-list .adsbygoogle:nth-child(n+2) {
+html body .tj-jobs-list .adsbygoogle:nth-child(n+2) {
     display: block !important;
 }
-ins.adsbygoogle {
+html body ins.adsbygoogle {
     overflow: visible !important;
 }
-ins.adsbygoogle[data-ad-status="unfilled"] {
+html body ins.adsbygoogle[data-ad-status="unfilled"] {
     display: none !important;
 }
 
