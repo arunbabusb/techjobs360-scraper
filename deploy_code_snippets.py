@@ -109,14 +109,70 @@ add_filter('rank_math/frontend/description', function ($desc) {
     return $desc;
 }, PHP_INT_MAX);
 
+// The rogue override doesn't go through Rank Math's canonical filter, so
+// also rewrite the final HTML: every /job-dashboard/ reference in the
+// head of the /jobs/ page becomes /jobs/ (canonical, og:url, rel
+// next/prev pagination). Buffer opens as early as possible so it wraps
+// any later buffers other plugins start.
+add_action('template_redirect', function () {
+    if (!is_page('jobs')) return;
+    ob_start(function ($html) {
+        if (!is_string($html) || $html === '') return $html;
+        $home = home_url('/');
+        return str_replace(
+            array($home . 'job-dashboard/page/',
+                  'href="' . $home . 'job-dashboard/"',
+                  'content="' . $home . 'job-dashboard/"'),
+            array($home . 'jobs/page/',
+                  'href="' . $home . 'jobs/"',
+                  'content="' . $home . 'jobs/"'),
+            $html
+        );
+    });
+}, -999);
+
 // One-shot LiteSpeed purge so all snippet fixes reach cached pages now
-// instead of after the 7-day TTL. Re-runs if this snippet is re-saved
-// with a bumped flag name.
+// instead of after the 7-day TTL. Flag name is versioned — bumping it
+// re-purges on the next deploy.
 add_action('init', function () {
-    if (get_option('tj360_snippets_purged_v1')) return;
-    update_option('tj360_snippets_purged_v1', 1, false);
+    if (get_option('tj360_snippets_purged_v2')) return;
+    update_option('tj360_snippets_purged_v2', 1, false);
     do_action('litespeed_purge_all');
 });
+"""
+
+COMPANY_BOX_SNIPPET = r"""
+// Fix the company box on single job pages: the modern card style lays it
+// out with display:flex, but WP Job Manager's stock rule still makes the
+// logo position:absolute — ripping it out of the flex flow so it paints
+// on top of the company name (name renders clipped, logo overlaps text).
+// Make the logo a normal flex item again.
+add_action('wp_head', function () {
+    ?>
+    <style id="tj360-company-box-fix">
+    html body .single_job_listing .company img.company_logo,
+    html body .single_job_listing .company .company_logo {
+        position: static !important;
+        float: none !important;
+        left: auto !important;
+        width: 56px !important;
+        height: 56px !important;
+        flex-shrink: 0;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    html body .single_job_listing .company .company_header {
+        margin: 0 !important;
+        min-height: 0 !important;
+    }
+    html body .single_job_listing .company .name {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.4 !important;
+    }
+    </style>
+    <?php
+}, 9999);
 """
 
 
@@ -236,6 +292,10 @@ def main() -> int:
          "Forces correct title/canonical on /jobs/ (issue #121) + one-shot "
          "LiteSpeed purge.",
          JOBS_SEO_SNIPPET),
+        ("TJ360 Company Box Fix",
+         "Single job pages: stops the WPJM absolute-positioned logo from "
+         "painting over the company name in the flex company card.",
+         COMPANY_BOX_SNIPPET),
     ]
 
     ids = []
