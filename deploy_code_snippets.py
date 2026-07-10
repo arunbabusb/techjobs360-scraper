@@ -32,6 +32,18 @@ import time
 import logging
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+
+# Actions runners intermittently get connection-throttled by the host
+# (QUIC.cloud), which killed run #1 with a ConnectTimeout after the plugin
+# install had already succeeded. Retry aggressively; every call here is
+# idempotent (upserts by name, activate/deactivate are state-setting).
+http = requests.Session()
+http.mount("https://", HTTPAdapter(max_retries=Retry(
+    total=6, connect=6, read=4, backoff_factor=3,
+    status_forcelist=[429, 502, 503, 504],
+    allowed_methods=None)))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("deploy_code_snippets")
@@ -45,7 +57,7 @@ if not all([WP_URL, WP_USERNAME, WP_APP_PASSWORD]):
     sys.exit(1)
 
 try:
-    _probe = requests.head(WP_URL + "/wp-json/", timeout=10, allow_redirects=True)
+    _probe = http.head(WP_URL + "/wp-json/", timeout=10, allow_redirects=True)
     _canonical = _probe.url.split("/wp-json")[0].rstrip("/")
     if _canonical != WP_URL:
         log.info("WP_URL resolved: %s -> %s", WP_URL, _canonical)
@@ -109,28 +121,28 @@ add_action('init', function () {
 
 
 def install_code_snippets_plugin() -> bool:
-    r = requests.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=30)
+    r = http.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=90)
     r.raise_for_status()
     for p in r.json():
         if p.get("plugin", "").startswith("code-snippets/"):
             log.info("code-snippets already installed (status=%s v%s)",
                      p.get("status"), p.get("version"))
             if p.get("status") != "active":
-                a = requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{p['plugin']}",
-                                  auth=AUTH, json={"status": "active"}, timeout=60)
+                a = http.post(f"{WP_URL}/wp-json/wp/v2/plugins/{p['plugin']}",
+                                  auth=AUTH, json={"status": "active"}, timeout=90)
                 log.info("activate -> HTTP %s", a.status_code)
                 return a.status_code in (200, 201)
             return True
 
     log.info("Installing code-snippets from wordpress.org…")
-    r = requests.post(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH,
+    r = http.post(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH,
                       json={"slug": "code-snippets", "status": "active"}, timeout=120)
     log.info("install -> HTTP %s: %s", r.status_code, r.text[:300])
     return r.status_code in (200, 201)
 
 
 def list_snippets():
-    r = requests.get(CS_API, auth=AUTH, timeout=30)
+    r = http.get(CS_API, auth=AUTH, timeout=90)
     if r.status_code != 200:
         log.error("Cannot list snippets (HTTP %s): %s", r.status_code, r.text[:300])
         return None
@@ -142,9 +154,9 @@ def upsert_snippet(existing, name: str, desc: str, code: str):
                "scope": "front-end", "priority": 10, "active": False}
     match = next((s for s in existing if s.get("name") == name), None)
     if match:
-        r = requests.put(f"{CS_API}/{match['id']}", auth=AUTH, json=payload, timeout=60)
+        r = http.put(f"{CS_API}/{match['id']}", auth=AUTH, json=payload, timeout=90)
     else:
-        r = requests.post(CS_API, auth=AUTH, json=payload, timeout=60)
+        r = http.post(CS_API, auth=AUTH, json=payload, timeout=90)
     if r.status_code not in (200, 201):
         log.error("upsert %r failed (HTTP %s): %s", name, r.status_code, r.text[:300])
         return None
@@ -155,7 +167,7 @@ def upsert_snippet(existing, name: str, desc: str, code: str):
 
 def front_page_status() -> int:
     try:
-        r = requests.get(f"{WP_URL}/", headers=UA, timeout=45,
+        r = http.get(f"{WP_URL}/", headers=UA, timeout=90,
                          params={"snipcheck": str(int(time.time()))})
         return r.status_code
     except Exception:
@@ -163,7 +175,7 @@ def front_page_status() -> int:
 
 
 def activate_with_healthcheck(sid: int, name: str) -> bool:
-    r = requests.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": True}, timeout=60)
+    r = http.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": True}, timeout=90)
     if r.status_code not in (200, 201):
         log.error("activate %r failed (HTTP %s): %s", name, r.status_code, r.text[:300])
         return False
@@ -172,7 +184,7 @@ def activate_with_healthcheck(sid: int, name: str) -> bool:
     log.info("activated %r — front page now HTTP %s", name, code)
     if code >= 500 or code == 0:
         log.error("Front end unhealthy after activating %r — rolling back.", name)
-        requests.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": False}, timeout=60)
+        http.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": False}, timeout=90)
         return False
     return True
 
@@ -180,13 +192,13 @@ def activate_with_healthcheck(sid: int, name: str) -> bool:
 def verify_live() -> bool:
     ok = True
     try:
-        home = requests.get(f"{WP_URL}/", headers=UA, timeout=45,
+        home = http.get(f"{WP_URL}/", headers=UA, timeout=90,
                             params={"vfy": str(int(time.time()))}).text
         got_css = 'tj360-ad-recovery' in home
         log.info("verify: ad-recovery CSS on homepage: %s", got_css)
         ok &= got_css
 
-        jobs = requests.get(f"{WP_URL}/jobs/", headers=UA, timeout=45,
+        jobs = http.get(f"{WP_URL}/jobs/", headers=UA, timeout=90,
                             params={"vfy": str(int(time.time()))}).text
         title_ok = "<title>Job Dashboard" not in jobs
         canon_ok = f'rel="canonical" href="{WP_URL}/job-dashboard/"' not in jobs
