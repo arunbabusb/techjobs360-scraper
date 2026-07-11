@@ -1,17 +1,23 @@
 name: Site health monitor
 
-# Daily watchdog so the site can run unattended: checks that the homepage is
-# up and that fresh jobs are still being published. On a problem it opens (or
-# updates) a GitHub issue labeled "site-health" — GitHub emails the repo owner
-# automatically, no external services or secrets needed. When everything is
-# healthy again it closes the issue.
+# Hourly watchdog so the site can run unattended: checks that the homepage is
+# up AND fast enough, and that fresh jobs are still being published. On a
+# problem it opens (or updates) a GitHub issue labeled "site-health" — GitHub
+# emails the repo owner automatically, no external services or secrets needed.
+# When everything is healthy again it closes the issue.
+#
+# The 2026-07-11 outage showed why "daily + only 5xx" is not enough: the
+# server was technically returning 200s but every PHP request took 15-60s+,
+# and the daily run hadn't fired yet. Hence: hourly cadence and a latency
+# threshold. To avoid spamming the alert issue on an ongoing outage, a new
+# comment is only added if the last one is more than 6 hours old.
 
 permissions:
   issues: write
 
 on:
   schedule:
-    - cron: '45 6 * * *'  # daily 06:45 UTC (after the 00:30/06:30 scrapes)
+    - cron: '15 * * * *'  # hourly at :15
   workflow_dispatch:
 
 jobs:
@@ -19,23 +25,44 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check homepage and job freshness
+      - name: Check homepage, latency and job freshness
         id: probe
         run: |
           PROBLEMS=""
+          SLOW_S=20   # any page slower than this is an outage in practice
 
-          # 1) Homepage reachable?
-          code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 45 \
-            -A "Mozilla/5.0 (TJ360 health monitor)" https://www.techjobs360.com/ || echo 000)
-          echo "Homepage: HTTP $code"
+          # 1) Homepage reachable and fast enough?
+          # NB: no "|| echo" fallback — curl writes its -w output ("000 ...")
+          # even on timeout, and appending a fallback to it produced the
+          # "HTTP 000000" value that made the 2026-07-11 outage look healthy.
+          out=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" --max-time 45 \
+            -A "Mozilla/5.0 (TJ360 health monitor)" https://www.techjobs360.com/ || true)
+          code=${out%% *}; t=${out##* }
+          [ -z "$code" ] && code=000
+          [ -z "$t" ] && t=45
+          echo "Homepage: HTTP $code in ${t}s"
           if [ "$code" -ge 500 ] || [ "$code" = "000" ]; then
-            PROBLEMS="${PROBLEMS}- Homepage returned HTTP ${code}\n"
+            PROBLEMS="${PROBLEMS}- Homepage returned HTTP ${code} (after ${t}s)\n"
+          elif awk "BEGIN{exit !($t > $SLOW_S)}"; then
+            PROBLEMS="${PROBLEMS}- Homepage took ${t}s (>${SLOW_S}s) — server degraded\n"
           fi
 
-          # 2) Fresh jobs still being published? (public REST, no auth)
-          latest=$(curl -s --max-time 45 -A "Mozilla/5.0 (TJ360 health monitor)" \
-            "https://www.techjobs360.com/wp-json/wp/v2/job-listings?per_page=1&orderby=date&order=desc&_fields=date_gmt" \
-            | python3 -c "import sys,json;d=json.load(sys.stdin);print(d[0]['date_gmt'] if d else '')" 2>/dev/null || echo "")
+          # 2) REST API responsive? (public, no auth — also what the scraper depends on)
+          out=$(curl -s -o /tmp/latest.json -w "%{http_code} %{time_total}" --max-time 45 \
+            -A "Mozilla/5.0 (TJ360 health monitor)" \
+            "https://www.techjobs360.com/wp-json/wp/v2/job-listings?per_page=1&orderby=date&order=desc&_fields=date_gmt" || true)
+          code=${out%% *}; t=${out##* }
+          [ -z "$code" ] && code=000
+          [ -z "$t" ] && t=45
+          echo "REST job-listings: HTTP $code in ${t}s"
+          if [ "$code" != "200" ]; then
+            PROBLEMS="${PROBLEMS}- REST API returned HTTP ${code} (after ${t}s)\n"
+          elif awk "BEGIN{exit !($t > $SLOW_S)}"; then
+            PROBLEMS="${PROBLEMS}- REST API took ${t}s (>${SLOW_S}s) — server degraded\n"
+          fi
+
+          # 3) Fresh jobs still being published?
+          latest=$(python3 -c "import json;d=json.load(open('/tmp/latest.json'));print(d[0]['date_gmt'] if d else '')" 2>/dev/null || echo "")
           echo "Newest job (GMT): ${latest:-unknown}"
           if [ -z "$latest" ]; then
             PROBLEMS="${PROBLEMS}- Could not read the latest job from the REST API\n"
@@ -63,10 +90,24 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROBLEMS: ${{ steps.probe.outputs.problems }}
         run: |
-          BODY=$(printf 'Automated check failed on %s:\n\n%b\nRuns: https://github.com/%s/actions\n' "$(date -u +%F)" "$PROBLEMS" "$GITHUB_REPOSITORY")
+          BODY=$(printf 'Automated check failed on %s:\n\n%b\nRuns: https://github.com/%s/actions\n' "$(date -u +'%F %H:%M UTC')" "$PROBLEMS" "$GITHUB_REPOSITORY")
           existing=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-health --state open --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$BODY"
+            # ongoing outage: only add a comment if the last one is >6h old
+            last=$(gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" --jq 'last.created_at // empty')
+            stale=$(python3 -c "
+          import sys
+          from datetime import datetime, timezone
+          last = '$last'
+          if not last:
+              print('yes'); sys.exit()
+          dt = datetime.fromisoformat(last.replace('Z', '+00:00'))
+          print('yes' if (datetime.now(timezone.utc) - dt).total_seconds() > 6*3600 else 'no')")
+            if [ "$stale" = "yes" ]; then
+              gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$BODY"
+            else
+              echo "Alert issue #$existing already updated within 6h — not commenting again."
+            fi
           else
             gh label create site-health -R "$GITHUB_REPOSITORY" --color D93F0B --force
             gh issue create -R "$GITHUB_REPOSITORY" \
@@ -82,5 +123,5 @@ jobs:
           existing=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-health --state open --json number --jq '.[0].number // empty')
           if [ -n "$existing" ]; then
             gh issue close "$existing" -R "$GITHUB_REPOSITORY" \
-              --comment "✅ Health check passing again on $(date -u +%F) — closing automatically."
+              --comment "✅ Health check passing again on $(date -u +'%F %H:%M UTC') — closing automatically."
           fi
