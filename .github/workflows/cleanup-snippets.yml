@@ -1,0 +1,38 @@
+name: Cleanup legacy Code Snippets
+
+# Deletes every INACTIVE, non-TJ360 snippet from the live wp_snippets table
+# (owner request, 2026-07-12). A full JSON backup of all snippets — code
+# included — is uploaded as a private artifact first; it is deliberately NOT
+# committed, because old snippets may embed API keys and this repo is public.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Backup and delete legacy snippets
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: python cleanup_snippets.py
+
+      - name: Upload snippet backup (private artifact, 90-day retention)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snippets-backup
+          path: snippets-backup.json
+          if-no-files-found: warn
