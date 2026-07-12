@@ -2330,8 +2330,16 @@ def main():
                     })
                     # PERFORMANCE: Also add to hash set for future O(1) lookups
                     dedup_hashes.add(jhash)
-                    # Rate-limit WP posts to avoid hammering the server
-                    time.sleep(1.0 + random.random() * 0.5)
+                    # Rate-limit WP posts. Each publish request can hold a PHP
+                    # worker for tens of seconds on the live server (the
+                    # channel-poster still fires inline notification calls —
+                    # see docs/incident-2026-07 and the Jul 10/12 outages,
+                    # both of which coincided with publish bursts). At ~1s
+                    # spacing those requests stack up and exhaust the host's
+                    # small worker pool → LiteSpeed 503 for every visitor.
+                    # 8-10s spacing keeps concurrent publish work at a level
+                    # the shared host survives.
+                    time.sleep(8.0 + random.random() * 2.0)
                 else:
                     logger.debug("Posting failed; not adding to dedup: %s", job.get("title"))
 
