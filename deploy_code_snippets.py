@@ -186,6 +186,39 @@ add_action('wp_head', function () {
 }, 9999);
 """
 
+MENU_UNBLOCK_SNIPPET = r"""
+// The Customizer "Additional CSS" carries an old modal-blocker rule that
+// force-hides any div whose class or id contains "popup" — which also nukes
+// Astra's mobile menu drawer (#ast-mobile-popup / .ast-mobile-popup-*): the
+// hamburger works, the drawer opens, and this rule instantly hides it.
+// Patch the stored CSS once to exclude the menu, then purge LiteSpeed so
+// every cached page picks the fix up. Token-level replaces are whitespace-
+// immune; the guard string keeps this idempotent across re-deploys.
+add_action('init', function () {
+    if (get_option('tj360_menu_unblock_v1')) return;
+    if (!function_exists('wp_get_custom_css') || !function_exists('wp_update_custom_css_post')) return;
+    $css = wp_get_custom_css();
+    if ($css && strpos($css, 'ast-mobile-popup') === false) {
+        $patched = str_replace(
+            'div[class*="popup"]',
+            'div[class*="popup"]:not([class*="ast-mobile-popup"])',
+            $css
+        );
+        $patched = str_replace(
+            'div[id*="popup"]',
+            'div[id*="popup"]:not(#ast-mobile-popup)',
+            $patched
+        );
+        if ($patched !== $css) {
+            $r = wp_update_custom_css_post($patched);
+            if (is_wp_error($r)) return; // leave the flag unset so we retry
+            do_action('litespeed_purge_all');
+        }
+    }
+    update_option('tj360_menu_unblock_v1', 1, false);
+});
+"""
+
 
 def install_code_snippets_plugin() -> bool:
     r = http.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=90)
@@ -307,6 +340,11 @@ def main() -> int:
          "Single job pages: stops the WPJM absolute-positioned logo from "
          "painting over the company name in the flex company card.",
          COMPANY_BOX_SNIPPET),
+        ("TJ360 Menu Unblock",
+         "Run-once: excludes Astra's #ast-mobile-popup menu drawer from the "
+         "legacy modal-blocker selectors in Customizer Additional CSS, then "
+         "purges LiteSpeed.",
+         MENU_UNBLOCK_SNIPPET),
     ]
 
     ids = []
