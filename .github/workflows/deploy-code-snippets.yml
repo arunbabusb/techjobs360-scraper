@@ -23,7 +23,7 @@ jobs:
           python3 - <<'EOF'
           import re, subprocess, sys
           src = open('deploy_code_snippets.py').read()
-          for name in ('JOBS_SEO_SNIPPET', 'COMPANY_BOX_SNIPPET'):
+          for name in ('JOBS_SEO_SNIPPET', 'COMPANY_BOX_SNIPPET', 'MENU_UNBLOCK_SNIPPET'):
               m = re.search(name + r' = r"""(.*?)"""', src, re.S)
               assert m, name + ' not found'
               path = f'/tmp/{name}.php'
