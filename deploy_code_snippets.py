@@ -217,6 +217,64 @@ add_action('init', function () {
     }
     update_option('tj360_menu_unblock_v1', 1, false);
 });
+
+// Hamburger hardening. Astra hides #ast-mobile-header with display:none and
+// the ONLY rule that reveals it is `.ast-header-break-point #ast-mobile-header`
+// — a body class added by its deferred frontend JS. On a slow mobile
+// connection (six deferred bundles from a weak shared host) that JS can land
+// late or not at all, and the header then never appears. Make visibility
+// CSS-only at Astra's own 921px breakpoint; the JS class just re-confirms it.
+add_action('wp_head', function () {
+    ?>
+    <style id="tj360-menu-hardening">
+    @media (max-width: 921.98px) {
+        html body #ast-mobile-header { display: block !important; }
+        html body #ast-desktop-header { display: none !important; }
+    }
+    </style>
+    <?php
+}, 9998);
+
+// Same failure mode for the click: the drawer only opens via that same
+// deferred bundle. A tiny self-contained fallback binds the toggle when
+// Astra's JS demonstrably did not run (body never got ast-header-break-point
+// on a mobile viewport). The guard prevents double-binding when Astra works.
+// data-no-optimize keeps LiteSpeed from deferring/rewriting this script.
+add_action('wp_footer', function () {
+    ?>
+    <script id="tj360-menu-fallback" data-no-optimize="1">
+    (function () {
+        function arm() {
+            try {
+                if (!window.matchMedia('(max-width: 921.98px)').matches) return;
+                if (document.body.classList.contains('ast-header-break-point')) return; // Astra JS ran
+                document.body.classList.add('ast-header-break-point');
+                var pop = document.getElementById('ast-mobile-popup');
+                if (!pop) return;
+                function setOpen(open) {
+                    pop.classList.toggle('active', open);
+                    pop.classList.toggle('show', open);
+                    document.body.classList.toggle('ast-popup-nav-open', open);
+                }
+                var toggles = document.querySelectorAll('#ast-mobile-header .menu-toggle, .ast-mobile-header-wrap .menu-toggle');
+                for (var i = 0; i < toggles.length; i++) {
+                    toggles[i].addEventListener('click', function (e) {
+                        e.preventDefault();
+                        setOpen(!pop.classList.contains('active'));
+                    });
+                }
+                var close = document.getElementById('menu-toggle-close');
+                if (close) close.addEventListener('click', function () { setOpen(false); });
+                var overlay = pop.querySelector('.ast-mobile-popup-overlay');
+                if (overlay) overlay.addEventListener('click', function () { setOpen(false); });
+            } catch (err) {}
+        }
+        if (document.readyState === 'complete') setTimeout(arm, 1500);
+        else window.addEventListener('load', function () { setTimeout(arm, 1500); });
+    })();
+    </script>
+    <?php
+}, 9998);
 """
 
 
