@@ -146,8 +146,8 @@ add_action('template_redirect', function () {
 // instead of after the 7-day TTL. Flag name is versioned — bumping it
 // re-purges on the next deploy.
 add_action('init', function () {
-    if (get_option('tj360_snippets_purged_v3')) return;
-    update_option('tj360_snippets_purged_v3', 1, false);
+    if (get_option('tj360_snippets_purged_v4')) return;
+    update_option('tj360_snippets_purged_v4', 1, false);
     do_action('litespeed_purge_all');
 });
 """
