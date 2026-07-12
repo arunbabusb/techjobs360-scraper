@@ -73,7 +73,12 @@ BACKUP_PATH = "snippets-backup.json"
 
 
 def main() -> int:
-    r = http.get(CS_API, auth=AUTH, timeout=90)
+    # Cache-bust the listing: LiteSpeed served a stale copy of this GET on
+    # 2026-07-12 (both cleanup passes saw an identical pre-deploy snapshot
+    # with "0 active"), which made pass 2 re-attempt already-deleted rows.
+    r = http.get(CS_API, auth=AUTH, timeout=90,
+                 params={"nocache": str(int(time.time()))},
+                 headers={"Cache-Control": "no-cache", **UA})
     if r.status_code != 200:
         log.error("Cannot list snippets (HTTP %s): %s", r.status_code, r.text[:300])
         return 1
@@ -97,16 +102,28 @@ def main() -> int:
     log.info("Keeping %d snippets: %s", len(keep), keep)
     log.info("Deleting %d inactive legacy snippets...", len(doomed))
 
-    failed = []
-    for sid, name in doomed:
+    def try_delete(sid, name):
         resp = http.delete(f"{CS_API}/{sid}", auth=AUTH, timeout=90)
         if resp.status_code in (200, 204):
             log.info("  deleted #%s %r", sid, name[:50])
-        else:
-            failed.append((sid, name, resp.status_code))
-            log.warning("  could not delete #%s %r (HTTP %s)", sid, name[:50],
-                        resp.status_code)
+            return True
+        if resp.status_code in (404, 410):
+            log.info("  #%s %r already gone", sid, name[:50])
+            return True
+        log.warning("  could not delete #%s %r (HTTP %s)", sid, name[:50],
+                    resp.status_code)
+        return False
+
+    failed = []
+    for sid, name in doomed:
+        if not try_delete(sid, name):
+            failed.append((sid, name))
         time.sleep(0.5)
+
+    if failed:
+        log.info("Retrying %d failures after a pause...", len(failed))
+        time.sleep(15)
+        failed = [(sid, name) for sid, name in failed if not try_delete(sid, name)]
 
     try:
         fp = http.get(f"{WP_URL}/", headers=UA, timeout=90,
