@@ -71,6 +71,12 @@ SNIPPETS = [
     # Live is v2.3.0 (> repo copy) — the no-downgrade guard skips it until the
     # live changes are pulled back into the repo.
     "techjobs360-channel-poster.php",
+    # Cuts ~150 KB of uncacheable HTML per page view: Ad Inserter frontend JS
+    # as an external cacheable file (AI_EXTERNAL_JS) instead of a ~110 KB
+    # base64 inline blob, strips the legacy pro-v9 inline CSS (~43 KB) on the
+    # front page, 8 h LiteSpeed TTL for single job pages, one-shot purge per
+    # version so cached pages regenerate with the lighter markup.
+    "techjobs360-speed-fix.php",
 ]
 
 # Full directory-based plugins to deploy (multiple files under one folder).
