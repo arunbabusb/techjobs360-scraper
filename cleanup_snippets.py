@@ -67,6 +67,7 @@ KEEP_NAMES = {
     "TJ360 Jobs Page SEO Head Fix",
     "TJ360 Company Box Fix",
     "TJ360 Menu Unblock",
+    "TJ360 Snippet Table Cleanup",
 }
 
 BACKUP_PATH = "snippets-backup.json"
