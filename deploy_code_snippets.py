@@ -277,6 +277,31 @@ add_action('wp_footer', function () {
 }, 9998);
 """
 
+TABLE_CLEANUP_SNIPPET = r"""
+// Run-once: purge legacy rows from the snippets table by direct SQL.
+// The wp_snippets table survived an old uninstall of Code Snippets and its
+// ~190 legacy rows break the plugin's own delete path (REST DELETE returns
+// HTTP 500 on them, and the plugin's cached listing goes stale), so the
+// normal cleanup route can't finish the job. Deleting at the SQL level
+// bypasses the broken handler. Safety: only rows with active = 0 are
+// touched — the live TJ360 fixes are all active — plus an explicit ID
+// exclusion as a second belt. Owner approved deleting all inactive
+// snippets on 2026-07-12 (full backups in the cleanup workflow artifacts).
+add_action('init', function () {
+    if (get_option('tj360_snippets_sql_cleanup_v1')) return;
+    global $wpdb;
+    $table = $wpdb->prefix . 'snippets';
+    if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $table)) !== $table) {
+        update_option('tj360_snippets_sql_cleanup_v1', 'no-table', false);
+        return;
+    }
+    $keep_ids = implode(',', array_map('intval', [192, 193, 194, 195, 196, 197]));
+    $deleted = $wpdb->query("DELETE FROM {$table} WHERE active = 0 AND id NOT IN ({$keep_ids})");
+    wp_cache_flush(); // drop the plugin's stale cached snippet list
+    update_option('tj360_snippets_sql_cleanup_v1', 'deleted:' . (int) $deleted, false);
+});
+"""
+
 
 def install_code_snippets_plugin() -> bool:
     r = http.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=90)
@@ -403,6 +428,11 @@ def main() -> int:
          "legacy modal-blocker selectors in Customizer Additional CSS, then "
          "purges LiteSpeed.",
          MENU_UNBLOCK_SNIPPET),
+        ("TJ360 Snippet Table Cleanup",
+         "Run-once: SQL-deletes the legacy inactive rows in wp_snippets that "
+         "the plugin's own delete path 500s on (owner-approved 2026-07-12; "
+         "backups in the cleanup workflow artifacts).",
+         TABLE_CLEANUP_SNIPPET),
     ]
 
     ids = []
