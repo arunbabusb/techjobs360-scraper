@@ -1146,36 +1146,44 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     date_posted = posted_dt.strftime("%Y-%m-%d")
     valid_through = (posted_dt + timedelta(days=expiry_days)).strftime("%Y-%m-%d")
 
-    # schema.org JobPosting JSON-LD (Google Jobs / rich results)
-    schema: Dict = {
-        "@context": "https://schema.org",
-        "@type": "JobPosting",
-        "title": title,
-        "description": plain_desc,
-        "hiringOrganization": {"@type": "Organization", "name": company},
-        "jobLocation": {
-            "@type": "Place",
-            "address": {"@type": "PostalAddress", "addressLocality": location}
-        },
-        "datePosted": date_posted,
-        "validThrough": valid_through,
-        "employmentType": "FULL_TIME",
-        "directApply": True,
-    }
-    if apply_url:
-        schema["url"] = apply_url
-    if work_type == "remote":
-        schema["jobLocationType"] = "TELECOMMUTE"
-        schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
-
     # Location → WP job_listing_region term (country read from the location
     # string, else Remote/Global, else the continent being processed). Computed
-    # here, before the badges below, so the header-card region badge names the
-    # same place as the official taxonomy term — previously it always named
-    # whichever continent's query list happened to surface the job (a generic
-    # query like "manufacturing engineer" run under the Africa query batch can
-    # return an India-based listing; every such job was mislabelled "Africa").
+    # here, before the schema and badges, so the header-card region badge, the
+    # taxonomy term, and the JSON-LD applicantLocationRequirements all name the
+    # same place. Previously the schema hardcoded "Worldwide" for every remote
+    # role while the badge/taxonomy named the actual region.
     region_slug, region_name = classify_region(location, continent_id, work_type == "remote")
+
+    # Employment type + salary → need to be resolved before the schema build
+    # so JSON-LD's employmentType and baseSalary reflect the same values the
+    # WP payload and the filter meta below use. Everything is optional: an
+    # absent salary means baseSalary is simply omitted (an empty MonetaryAmount
+    # can disqualify the entire rich-result eligibility).
+    job_type_id = _job_type_id(job)
+    _raw_pre = job.get("raw") if isinstance(job.get("raw"), dict) else {}
+    _sal_min_pre = _annualise_salary(_raw_pre.get("job_min_salary"), _raw_pre.get("job_salary_period"))
+    _sal_max_pre = _annualise_salary(_raw_pre.get("job_max_salary"), _raw_pre.get("job_salary_period"))
+    _sal_currency_pre = str(_raw_pre.get("job_salary_currency") or "")[:8]
+
+    # schema.org JobPosting JSON-LD (Google Jobs / rich results)
+    schema = build_job_posting_jsonld(
+        title=title,
+        plain_desc=plain_desc,
+        company=company,
+        location=location,
+        apply_url=apply_url,
+        date_posted=date_posted,
+        valid_through=valid_through,
+        job_type_id=job_type_id,
+        work_type=work_type,
+        region_name=region_name or "",
+        skills=skills,
+        salary_min=_sal_min_pre,
+        salary_max=_sal_max_pre,
+        salary_currency=_sal_currency_pre,
+        fingerprint=job.get("_fingerprint") or "",
+        source=job.get("source") or "",
+    )
 
     # Header card badges — joined with a space so a badge never visually fuses
     # with its neighbour if the theme's CSS ever overrides the .tjobs-badges gap.
@@ -1298,9 +1306,6 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         f'{apply_html}'
     )
 
-    # Detect employment type → WP Job Manager taxonomy term ID
-    job_type_id = _job_type_id(job)
-
     # Classification → WP job-categories term IDs. Every job is filed under a
     # role category (Backend, Data, … or the default "Other Tech" bucket when no
     # specific role matches, so nothing is ever left "Uncategorized") AND, when
@@ -1356,15 +1361,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
 
     # Salary (only when JSearch disclosed it), annualised so the "Salary
     # disclosed" facet and any future range filter compare like for like.
-    _raw = job.get("raw") if isinstance(job.get("raw"), dict) else {}
-    _sal_min = _annualise_salary(_raw.get("job_min_salary"), _raw.get("job_salary_period"))
-    _sal_max = _annualise_salary(_raw.get("job_max_salary"), _raw.get("job_salary_period"))
-    if _sal_min:
-        filter_meta["_tj_salary_min"] = _sal_min
-    if _sal_max:
-        filter_meta["_tj_salary_max"] = _sal_max
-    if _raw.get("job_salary_currency"):
-        filter_meta["_tj_salary_currency"] = str(_raw.get("job_salary_currency"))[:8]
+    # Values were computed above (before the schema build) so JSON-LD's
+    # baseSalary and the WP filter meta stay in sync.
+    if _sal_min_pre:
+        filter_meta["_tj_salary_min"] = _sal_min_pre
+    if _sal_max_pre:
+        filter_meta["_tj_salary_max"] = _sal_max_pre
+    if _sal_currency_pre:
+        filter_meta["_tj_salary_currency"] = _sal_currency_pre
 
     # WP Job Manager payload
     job_manager_payload = {
@@ -1381,6 +1385,15 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_job_expires": valid_through,
             "_filled": "0",
             "_job_source": job.get("source") or "",
+            "_job_source_url": apply_url,
+            # Trust-signal timestamps (unix seconds). _first_published is set
+            # once at post time and never rewritten; _last_verified is bumped
+            # by the refresh loop whenever the source URL is re-checked and
+            # still resolves to a live listing. The vendor audit called these
+            # out as visible trust indicators for candidates; the WP theme /
+            # SEO plugin can render both from these meta fields.
+            "_first_published": int(posted_dt.timestamp()),
+            "_last_verified": int(posted_dt.timestamp()),
             # Content fingerprint (see job_fingerprint in this file). Written on
             # every post so a future WP-side dedup lookup can catch duplicates
             # even after posted_jobs.json is rotated or lost.
@@ -1546,6 +1559,102 @@ _JOB_TYPE_IDS = {
     "temporary": 4, "temp": 4, "seasonal": 4,
     "remote": 51,
 }
+
+# WP Job Manager job-type term ID → schema.org JobPosting.employmentType value.
+# Google's allowed set: FULL_TIME, PART_TIME, CONTRACTOR, TEMPORARY, INTERN,
+# VOLUNTEER, PER_DIEM, OTHER. Any missing ID falls back to FULL_TIME.
+_EMPLOYMENT_TYPE_SCHEMA = {
+    2: "FULL_TIME",     # Full Time
+    3: "PART_TIME",     # Part Time
+    4: "TEMPORARY",     # Temporary
+    5: "CONTRACTOR",    # Freelance
+    6: "INTERN",        # Internship
+    248: "CONTRACTOR",  # Contract
+    51: "FULL_TIME",    # Remote (a work-mode facet, not really a type)
+}
+
+
+def build_job_posting_jsonld(
+    *,
+    title: str,
+    plain_desc: str,
+    company: str,
+    location: str,
+    apply_url: str,
+    date_posted: str,
+    valid_through: str,
+    job_type_id: int,
+    work_type: str,
+    region_name: str,
+    skills: List[str],
+    salary_min: Optional[float],
+    salary_max: Optional[float],
+    salary_currency: str,
+    fingerprint: str,
+    source: str,
+) -> Dict:
+    """Build a schema.org JobPosting JSON-LD dict for the given job.
+
+    Only emits fields the caller can populate — Google's Job Search rich
+    results are eligibility-graded, so an empty MonetaryAmount or a
+    hardcoded-wrong directApply is worse than the field being absent. Keep
+    values honest: directApply=False (we always link out), employmentType
+    mapped from the actual WP term (not a global default), baseSalary only
+    when we have a real number.
+    """
+    schema: Dict = {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        "title": title,
+        "description": plain_desc,
+        "hiringOrganization": {"@type": "Organization", "name": company},
+        "datePosted": date_posted,
+        "validThrough": valid_through,
+        # WP Job Manager routes applicants to the external apply URL, so
+        # the full application never happens on our page. Google's spec
+        # says directApply must be False in that case.
+        "directApply": False,
+        "employmentType": _EMPLOYMENT_TYPE_SCHEMA.get(job_type_id, "FULL_TIME"),
+    }
+    if apply_url:
+        schema["url"] = apply_url
+    address: Dict = {"@type": "PostalAddress"}
+    if location:
+        address["addressLocality"] = location
+    schema["jobLocation"] = {"@type": "Place", "address": address}
+    if work_type == "remote":
+        schema["jobLocationType"] = "TELECOMMUTE"
+        # Prefer the classified region ("India", "Europe", …) over a
+        # hardcoded "Worldwide" — Google can only serve region-scoped
+        # remote roles to that region's users when this field matches.
+        schema["applicantLocationRequirements"] = {
+            "@type": "Country",
+            "name": region_name or "Worldwide",
+        }
+    if salary_min or salary_max:
+        value: Dict = {"@type": "QuantitativeValue", "unitText": "YEAR"}
+        if salary_min:
+            value["minValue"] = salary_min
+        if salary_max:
+            value["maxValue"] = salary_max
+        schema["baseSalary"] = {
+            "@type": "MonetaryAmount",
+            "currency": (salary_currency or "USD"),
+            "value": value,
+        }
+    if skills:
+        # Comma-separated string — Google accepts either string or array;
+        # the string form is compatible with the widest set of parsers.
+        schema["skills"] = ", ".join(str(s) for s in skills[:12])
+    if fingerprint:
+        # Stable per-listing identifier so Google can dedupe repeats of the
+        # same posting when it appears at different URLs over time.
+        schema["identifier"] = {
+            "@type": "PropertyValue",
+            "name": source or "techjobs360",
+            "value": fingerprint[:24],
+        }
+    return schema
 
 def _job_type_id(job: Dict) -> int:
     """Return WP Job Manager job-type term ID from job data. Defaults to Full Time (2)."""
