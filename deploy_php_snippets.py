@@ -21,6 +21,7 @@ import os
 import sys
 import io
 import re
+import time
 import zipfile
 import logging
 
@@ -239,7 +240,23 @@ def deploy_folder_plugin(dir_path: str) -> bool:
 def main():
     log.info("Connecting to WordPress: %s", WP_URL)
 
-    me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=15)
+    # Authenticated requests bypass the LiteSpeed page cache and hit PHP
+    # directly; a cold hit on this host takes 10-15s+ when workers are busy
+    # (measured 14s TTFB on /wp-json/ 2026-07-15), which is what killed the
+    # July 9 and July 15 deploy runs at the old timeout=15 with no retry.
+    me = None
+    for attempt in range(5):
+        try:
+            me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=60)
+            break
+        except requests.exceptions.RequestException as e:
+            if attempt == 4:
+                log.error("WordPress unreachable after 5 attempts: %s", e)
+                sys.exit(1)
+            wait = 2 ** (attempt + 1)
+            log.warning("WordPress not responding (%s) — retrying in %ss…",
+                        e.__class__.__name__, wait)
+            time.sleep(wait)
     if me.status_code != 200:
         log.error("WordPress auth failed (%s): %s", me.status_code, me.text[:300])
         sys.exit(1)
