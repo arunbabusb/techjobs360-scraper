@@ -53,6 +53,25 @@ except Exception:
 AUTH = (WP_USERNAME, WP_APP_PASSWORD)
 HEADERS = {"Content-Type": "application/json", "Accept": "application/json"}
 
+
+def wp_request(method: str, url: str, *, attempts: int = 4, timeout: int = 60, **kw):
+    """requests.request with a 60s default timeout and exponential-backoff
+    retries on timeouts/connection errors. Authenticated calls bypass the
+    LiteSpeed page cache and hit PHP directly; a cold hit on this host takes
+    10-15s+ when workers are busy (measured 14s TTFB on /wp-json/ 2026-07-15),
+    which is what killed the July 9/15 deploy runs at timeout=15 with no
+    retry. Only pass attempts=1 for non-idempotent calls (plugin install)."""
+    for attempt in range(attempts):
+        try:
+            return requests.request(method, url, timeout=timeout, **kw)
+        except requests.exceptions.RequestException as e:
+            if attempt == attempts - 1:
+                raise
+            wait = 2 ** (attempt + 1)
+            log.warning("%s %s failed (%s) — retrying in %ss…",
+                        method.upper(), url, e.__class__.__name__, wait)
+            time.sleep(wait)
+
 # Files to deploy. Each must already have a standard WP plugin header block.
 SNIPPETS = [
     # NOTE (July 2026 audit):
@@ -93,7 +112,7 @@ def get_local_version(php_source: str) -> str:
 
 
 def list_installed_plugins():
-    r = requests.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=15)
+    r = wp_request("get", f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH)
     r.raise_for_status()
     return r.json()
 
@@ -121,13 +140,14 @@ def live_is_newer(existing, local_version: str) -> bool:
 
 
 def set_plugin_status(plugin_file: str, status: str) -> bool:
-    r = requests.post(f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_file}",
-                       auth=AUTH, json={"status": status}, headers=HEADERS, timeout=15)
+    # Idempotent (sets a target state), so wp_request's retries are safe.
+    r = wp_request("post", f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_file}",
+                   auth=AUTH, json={"status": status}, headers=HEADERS)
     return r.status_code in (200, 201)
 
 
 def delete_plugin(plugin_file: str) -> bool:
-    r = requests.delete(f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_file}", auth=AUTH, timeout=15)
+    r = wp_request("delete", f"{WP_URL}/wp-json/wp/v2/plugins/{plugin_file}", auth=AUTH)
     return r.status_code in (200, 201)
 
 
@@ -168,12 +188,14 @@ def deploy_snippet(path: str) -> bool:
         zf.writestr(f"{slug}/{slug}.php", php_source)
     buf.seek(0)
 
-    r = requests.post(
+    r = wp_request(
+        "post",
         f"{WP_URL}/wp-json/wp/v2/plugins",
+        attempts=1,  # install is not idempotent — don't auto-retry
+        timeout=180,  # unzip + activation hooks can be slow on this host
         auth=AUTH,
         files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
         data={"slug": slug, "status": "active"},
-        timeout=30,
     )
     if r.status_code in (200, 201):
         log.info("%s: installed and activated (v%s).", slug, local_version)
@@ -223,12 +245,14 @@ def deploy_folder_plugin(dir_path: str) -> bool:
                 zf.write(full, rel)
     buf.seek(0)
 
-    r = requests.post(
+    r = wp_request(
+        "post",
         f"{WP_URL}/wp-json/wp/v2/plugins",
+        attempts=1,  # install is not idempotent — don't auto-retry
+        timeout=180,  # unzip + activation hooks can be slow on this host
         auth=AUTH,
         files={"file": (f"{slug}.zip", buf.read(), "application/zip")},
         data={"slug": slug, "status": "active"},
-        timeout=60,
     )
     if r.status_code in (200, 201):
         log.info("%s: installed and activated (v%s).", slug, local_version)
@@ -240,23 +264,11 @@ def deploy_folder_plugin(dir_path: str) -> bool:
 def main():
     log.info("Connecting to WordPress: %s", WP_URL)
 
-    # Authenticated requests bypass the LiteSpeed page cache and hit PHP
-    # directly; a cold hit on this host takes 10-15s+ when workers are busy
-    # (measured 14s TTFB on /wp-json/ 2026-07-15), which is what killed the
-    # July 9 and July 15 deploy runs at the old timeout=15 with no retry.
-    me = None
-    for attempt in range(5):
-        try:
-            me = requests.get(f"{WP_URL}/wp-json/wp/v2/users/me", auth=AUTH, timeout=60)
-            break
-        except requests.exceptions.RequestException as e:
-            if attempt == 4:
-                log.error("WordPress unreachable after 5 attempts: %s", e)
-                sys.exit(1)
-            wait = 2 ** (attempt + 1)
-            log.warning("WordPress not responding (%s) — retrying in %ss…",
-                        e.__class__.__name__, wait)
-            time.sleep(wait)
+    try:
+        me = wp_request("get", f"{WP_URL}/wp-json/wp/v2/users/me", attempts=5, auth=AUTH)
+    except requests.exceptions.RequestException as e:
+        log.error("WordPress unreachable after 5 attempts: %s", e)
+        sys.exit(1)
     if me.status_code != 200:
         log.error("WordPress auth failed (%s): %s", me.status_code, me.text[:300])
         sys.exit(1)
