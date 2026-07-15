@@ -2,13 +2,13 @@
 /**
  * Plugin Name: TechJobs360 Speed Fix
  * Description: Cuts per-page HTML weight and raises cache hit-ratio. 1) Ad Inserter: serve its ~83 KB frontend JS as one cacheable external file (official AI_EXTERNAL_JS switch) instead of inlining it into every page — LiteSpeed's inline-JS defer was base64-inflating that to ~110 KB of uncacheable payload per page view. 2) Front page: remove the legacy pro-v9 "tj360-pro-core-css"/"tj360-fixes-css" style blocks (~43 KB) that Job Board Pro's takeover dequeue cannot catch because they are echoed straight into wp_head. 3) Single job pages: raise the LiteSpeed TTL to 8 h — job content is static once published, and the sitewide 1 h TTL made the first visitor each hour eat a full uncached render. 4) One-shot LiteSpeed purge per plugin version so already-cached pages regenerate with the lighter markup.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('TJ360_SPEEDFIX_VERSION', '1.0.0');
+define('TJ360_SPEEDFIX_VERSION', '1.1.0');
 
 // ============================================================
 // 1. Ad Inserter: external JS file instead of inline.
@@ -120,4 +120,27 @@ function tj360_speedfix_purge_once(): void {
     if (!has_action('litespeed_purge_all')) return; // LiteSpeed not loaded (yet)
     update_option('tj360_speedfix_purge_done', TJ360_SPEEDFIX_VERSION, false);
     do_action('litespeed_purge_all');
+}
+
+// ============================================================
+// 5. Keep the homepage cache warm between publishes.
+//
+// Job Board Pro purges the front page + jobs archive on every job
+// publish, debounced by a 3-minute transient lock. With jobs
+// publishing about once a minute, the homepage cache lives only
+// ~3 minutes — measured 2026-07-15: most homepage hits were misses
+// with 3-5 s TTFB, and only the lucky ones inside the window got the
+// <1 s cached response. Re-arm the lock to 10 minutes right after
+// JBP's own handler runs (priority 11 > its default 10), so purges
+// happen at most every 10 minutes. Cost: "Latest Jobs" on the
+// homepage can lag up to 10 minutes — the same freshness trade the
+// 3-minute debounce already accepted, just sized to the real publish
+// rate.
+// ============================================================
+
+add_action('save_post_job_listing', 'tj360_speedfix_stretch_purge_lock', 11);
+function tj360_speedfix_stretch_purge_lock(): void {
+    if (get_transient('tj360p_purge_lock')) {
+        set_transient('tj360p_purge_lock', 1, 10 * MINUTE_IN_SECONDS);
+    }
 }
