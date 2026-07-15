@@ -381,6 +381,17 @@ def verify_live() -> bool:
         log.info("verify: ad-recovery CSS on homepage: %s", got_css)
         ok &= got_css
 
+        # Speed fix: the legacy pro-v9 block must be stripped from the front
+        # page (deterministic — the ?vfy= param forces an uncached render, so
+        # the output buffer runs). The Ad Inserter external-JS switch is
+        # logged but not gated: LiteSpeed's JS optimizer may rewrite the tag.
+        procore_gone = 'tj360-pro-core-css' not in home
+        log.info("verify: legacy pro-v9 CSS stripped from homepage: %s", procore_gone)
+        ok &= procore_gone
+        log.info("verify: Ad Inserter external ai-functions script seen: %s "
+                 "(informational)", 'ai-functions' in home)
+        log.info("verify: homepage HTML size: %d KB", len(home) // 1024)
+
         jobs = http.get(f"{WP_URL}/jobs/", headers=UA, timeout=90,
                             params={"vfy": str(int(time.time()))}).text
         title_ok = "<title>Job Dashboard" not in jobs
@@ -433,6 +444,12 @@ def main() -> int:
          "the plugin's own delete path 500s on (owner-approved 2026-07-12; "
          "backups in the cleanup workflow artifacts).",
          TABLE_CLEANUP_SNIPPET),
+        ("TJ360 Speed Fix",
+         "Ad Inserter frontend JS as external cacheable file (AI_EXTERNAL_JS) "
+         "instead of a ~110 KB inline blob per page, strips the legacy pro-v9 "
+         "inline CSS on the front page, 8h LiteSpeed TTL for job singles, "
+         "one-shot purge per version. Source: techjobs360-speed-fix.php (repo).",
+         php_body("techjobs360-speed-fix.php")),
     ]
 
     ids = []
