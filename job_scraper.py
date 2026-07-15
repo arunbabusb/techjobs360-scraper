@@ -158,6 +158,68 @@ def normalize_city_name(location):
         location = pattern.sub(canonical, location)
     return location
 
+
+# Content-based dedup fingerprint. The per-source hash (sha1 of id/url/title)
+# is stable within a source but different sources emit different IDs and URLs
+# for the same listing, so the same job posted through JSearch, Adzuna, and a
+# careers-site scrape used to slip past dedup and get republished — visible on
+# the live homepage as "-4/-5/-9" slug-suffixed duplicates. The fingerprint
+# below folds company + title + location to a canonical form so the same
+# listing collapses to the same hash regardless of provider, capitalisation,
+# entity suffixes, or punctuation. Persisted in posted_jobs.json alongside the
+# per-source hash, and written as _job_fingerprint on the WP post.
+_COMPANY_STOPWORDS = re.compile(
+    # Legal-entity suffixes and the leading article "the" only.
+    # Descriptive words like "Group", "Technologies", "Solutions", "Labs" stay
+    # in the fingerprint — stripping them collides genuinely different
+    # companies (e.g. "Dash Inc" vs "The Dash Group Ltd") into the same key.
+    r'\b(the|inc|incorporated|llc|ltd|limited|corp|corporation|company|plc|'
+    r'pte|pvt|private|gmbh|mbh|ag|sa|sarl|srl|bv|nv|kk|kg|ohg|spa|oyj)\b',
+    re.IGNORECASE,
+)
+
+
+def _fold_ascii(text: str) -> str:
+    if not text:
+        return ""
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii").lower()
+
+
+def _normalize_company_for_fp(company: str) -> str:
+    folded = _fold_ascii(company)
+    stripped = _COMPANY_STOPWORDS.sub(" ", folded)
+    return re.sub(r'[^a-z0-9]+', "", stripped)
+
+
+def _normalize_title_for_fp(title: str) -> str:
+    return re.sub(r'[^a-z0-9]+', "", _fold_ascii(title))
+
+
+def _normalize_location_for_fp(location: str) -> str:
+    if not location:
+        return ""
+    folded = _fold_ascii(location)
+    # Take only the first component ("Bengaluru, Karnataka, India" -> "Bengaluru").
+    # Different sources add or drop state/country tails on the same city, so keying
+    # on the leading city keeps those variants collapsing to one fingerprint.
+    first = folded.split(",")[0]
+    return re.sub(r'[^a-z0-9]+', "", first)
+
+
+def job_fingerprint(title: str, company: str, location: str = "") -> str:
+    """Content-based dedup key stable across providers.
+
+    Returns an empty string if there's nothing meaningful to hash (both title
+    and company blank after normalisation) — callers should fall through to
+    the per-source hash in that case.
+    """
+    t = _normalize_title_for_fp(title or "")
+    c = _normalize_company_for_fp(company or "")
+    loc = _normalize_location_for_fp(location or "")
+    if not (t or c):
+        return ""
+    return hashlib.sha1(f"{c}|{t}|{loc}".encode("utf-8")).hexdigest()
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 logger = logging.getLogger("techjobs360")
 
@@ -255,11 +317,18 @@ def load_dedup() -> List[Dict]:
                 if not h:
                     key = (item.get("url") or "") + (item.get("title") or "")
                     h = hashlib.sha1(key.encode("utf-8")).hexdigest()
+                title = item.get("title")
+                company = item.get("company")
+                location = item.get("location")
+                fp = item.get("fingerprint")
+                if not fp and (title or company):
+                    fp = job_fingerprint(title or "", company or "", location or "")
                 normalized.append({
                     "hash": h,
-                    "title": item.get("title"),
-                    "company": item.get("company"),
-                    "location": item.get("location"),
+                    "fingerprint": fp,
+                    "title": title,
+                    "company": company,
+                    "location": location,
                     "url": item.get("url"),
                     "first_seen": int(item.get("first_seen") or 0)
                 })
@@ -1312,6 +1381,10 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
             "_job_expires": valid_through,
             "_filled": "0",
             "_job_source": job.get("source") or "",
+            # Content fingerprint (see job_fingerprint in this file). Written on
+            # every post so a future WP-side dedup lookup can catch duplicates
+            # even after posted_jobs.json is rotated or lost.
+            "_job_fingerprint": job.get("_fingerprint") or "",
             # Public aliases read by FSPoster templates ({custom_field_fsp_*}).
             # Registered for REST by the FSPoster-WJM bridge plugin; silently
             # ignored by WordPress if the bridge is not installed.
@@ -2129,6 +2202,11 @@ def main():
     # PERFORMANCE OPTIMIZATION: Create hash set for O(1) dedup lookups
     # Instead of O(n) linear search for every job, use O(1) set lookup
     dedup_hashes: Set[str] = {d.get("hash") for d in dedup if d.get("hash")}
+    # Persistent cross-run content fingerprints. The old per-run semantic_seen
+    # set was rebuilt from scratch each invocation, so the same job posted by
+    # a different source on a later run always slipped through — that's the
+    # bug behind the "-4/-5/-9" slug-suffixed duplicates on the homepage.
+    dedup_fingerprints: Set[str] = {d.get("fingerprint") for d in dedup if d.get("fingerprint")}
 
     sources_cfg = config.get("sources", {}) or {}
     continents_cfg = config.get("continents", {}) or {}
@@ -2173,9 +2251,11 @@ def main():
 
     total_new = 0
     max_results = int(posting_cfg.get("max_results_per_run") or 0)
-    # Semantic dedup: catches same job posted from two different sources.
-    # Seeded from the persisted dedup file so a job already posted from source A
-    # is not re-posted later when source B serves it under a different URL.
+    # Cross-run content dedup is handled by dedup_fingerprints (built above from
+    # posted_jobs.json). The old per-run semantic_seen (title+company only,
+    # alphanumeric normalisation) is kept as a lightweight within-run guard so
+    # legacy entries that predate the fingerprint field still short-circuit;
+    # the fingerprint set is the authoritative check.
     semantic_seen: Set[str] = set()
     for entry in dedup:
         t_norm = re.sub(r'[^a-z0-9]', '', (entry.get("title") or "").lower())
@@ -2280,7 +2360,25 @@ def main():
                 if jhash in dedup_hashes:
                     continue
 
-                # Semantic dedup: same title+company from a different source URL
+                # Content fingerprint: normalized (company, title, location) triple.
+                # Stable across sources and across scraper runs — persisted in
+                # posted_jobs.json (see dedup_fingerprints above) so a job posted
+                # yesterday from source A is caught today when source B serves it
+                # under a different URL. Blank fingerprints (no title/company)
+                # fall through to the per-run semantic guard below.
+                jfp = job_fingerprint(
+                    job.get("title") or "",
+                    job.get("company") or "",
+                    job.get("location") or "",
+                )
+                if jfp and jfp in dedup_fingerprints:
+                    logger.debug("Fingerprint dedup skip: %s @ %s (%s)",
+                                 job.get("title"), job.get("company"), job.get("location"))
+                    continue
+
+                # Legacy within-run semantic guard (title+company only). Retained
+                # so entries in posted_jobs.json that predate the fingerprint
+                # field still short-circuit new duplicates in the same run.
                 title_norm = re.sub(r'[^a-z0-9]', '', (job.get("title") or "").lower())
                 company_norm = re.sub(r'[^a-z0-9]', '', (job.get("company") or "").lower())
                 semantic_key = f"{title_norm}::{company_norm}"
@@ -2317,11 +2415,13 @@ def main():
                     break
 
                 # Post to WP
+                job["_fingerprint"] = jfp
                 post_id = post_to_wp(job, cont_id, "", posting_cfg)
                 if post_id:
                     total_new += 1
                     dedup.append({
                         "hash": jhash,
+                        "fingerprint": jfp,
                         "title": job.get("title"),
                         "company": job.get("company"),
                         "location": job.get("location"),
@@ -2330,6 +2430,8 @@ def main():
                     })
                     # PERFORMANCE: Also add to hash set for future O(1) lookups
                     dedup_hashes.add(jhash)
+                    if jfp:
+                        dedup_fingerprints.add(jfp)
                     # Rate-limit WP posts. Each publish request can hold a PHP
                     # worker for tens of seconds on the live server (the
                     # channel-poster still fires inline notification calls —
