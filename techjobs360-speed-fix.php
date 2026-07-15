@@ -2,13 +2,13 @@
 /**
  * Plugin Name: TechJobs360 Speed Fix
  * Description: Cuts per-page HTML weight and raises cache hit-ratio. 1) Ad Inserter: serve its ~83 KB frontend JS as one cacheable external file (official AI_EXTERNAL_JS switch) instead of inlining it into every page — LiteSpeed's inline-JS defer was base64-inflating that to ~110 KB of uncacheable payload per page view. 2) Front page: remove the legacy pro-v9 "tj360-pro-core-css"/"tj360-fixes-css" style blocks (~43 KB) that Job Board Pro's takeover dequeue cannot catch because they are echoed straight into wp_head. 3) Single job pages: raise the LiteSpeed TTL to 8 h — job content is static once published, and the sitewide 1 h TTL made the first visitor each hour eat a full uncached render. 4) One-shot LiteSpeed purge per plugin version so already-cached pages regenerate with the lighter markup.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('TJ360_SPEEDFIX_VERSION', '1.1.0');
+define('TJ360_SPEEDFIX_VERSION', '1.1.1');
 
 // ============================================================
 // 1. Ad Inserter: external JS file instead of inline.
@@ -106,20 +106,23 @@ function tj360_speedfix_job_ttl(): void {
 }
 
 // ============================================================
-// 4. One-shot cache purge per version.
+// 4. One-shot cache purge per version — TARGETED, not purge-all.
 //
-// Cached pages still contain the old heavy markup until they expire
-// or are purged. Purge once per plugin version (same pattern as the
-// SEO Enhancer's one-shot purge flag) so the fixes reach visitors
-// right after deploy instead of trickling in over the next hour.
+// Cached pages still contain the old markup until they expire or are
+// purged. v1.1.0 used litespeed_purge_all here: emptying ~20k cached
+// job pages at once sent every crawler/visitor to an uncached PHP
+// render and starved the workers (measured 120s+ TTFB during the
+// refill stampede, 2026-07-15 11:20). Purge only the front page and
+// jobs archive; job singles age out naturally via their 8 h TTL.
 // ============================================================
 
 add_action('init', 'tj360_speedfix_purge_once', 99);
 function tj360_speedfix_purge_once(): void {
     if (get_option('tj360_speedfix_purge_done') === TJ360_SPEEDFIX_VERSION) return;
-    if (!has_action('litespeed_purge_all')) return; // LiteSpeed not loaded (yet)
+    if (!has_action('litespeed_purge_url')) return; // LiteSpeed not loaded (yet)
     update_option('tj360_speedfix_purge_done', TJ360_SPEEDFIX_VERSION, false);
-    do_action('litespeed_purge_all');
+    do_action('litespeed_purge_url', home_url('/'));
+    do_action('litespeed_purge_url', home_url('/jobs/'));
 }
 
 // ============================================================
