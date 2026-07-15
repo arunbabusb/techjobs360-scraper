@@ -82,21 +82,21 @@ SNIPPETS = [
     #    listing it here would re-activate it on every deploy. The repo file
     #    stays as reference.
     #
-    # Collapses double-slash URLs (301 + output normalization) and adds Rank
-    # Math breadcrumbs on job pages. See USABILITY_REVIEW_AND_PLUGIN_AUDIT.md.
-    "techjobs360-url-hygiene.php",
+    # NOTE (2026-07-15): techjobs360-url-hygiene.php and
+    # techjobs360-speed-fix.php are NOT deployable here. The core REST
+    # POST /wp/v2/plugins only installs by wordpress.org slug — it cannot
+    # accept a zip upload, so installing a NEW custom plugin 404s with
+    # "plugins_api_failed" (run 29408250920). Both ship as Code Snippets via
+    # deploy_code_snippets.py instead (url-hygiene already lives there as
+    # "TJ360 URL & SEO Hygiene"). This script can still manage plugins that
+    # are ALREADY installed (version check / activate).
+    #
     # Defers Telegram/WhatsApp/Slack/Discord notifications to wp-cron instead
     # of firing them inline on every job publish (was blocking a PHP-FPM
     # worker per publish at ~once/minute publish cadence).
     # Live is v2.3.0 (> repo copy) — the no-downgrade guard skips it until the
     # live changes are pulled back into the repo.
     "techjobs360-channel-poster.php",
-    # Cuts ~150 KB of uncacheable HTML per page view: Ad Inserter frontend JS
-    # as an external cacheable file (AI_EXTERNAL_JS) instead of a ~110 KB
-    # base64 inline blob, strips the legacy pro-v9 inline CSS (~43 KB) on the
-    # front page, 8 h LiteSpeed TTL for single job pages, one-shot purge per
-    # version so cached pages regenerate with the lighter markup.
-    "techjobs360-speed-fix.php",
 ]
 
 # Full directory-based plugins to deploy (multiple files under one folder).
