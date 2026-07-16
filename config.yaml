@@ -9,7 +9,12 @@ dedup:
 posting:
   enabled: true
   post_status: publish
-  max_results_per_run: 300
+  # Reduced 2026-07-16 from 300 → 60 to stop PHP-FPM exhaustion.
+  # At 8-10s per publish, 300 jobs = ~45-minute publish burst 4x/day;
+  # 60 jobs = ~9-minute burst — worker pool has time to recover between
+  # runs, LiteSpeed cache can rebuild in the ~5h gap between drops.
+  # Daily throughput: 4 runs × 60 = 240 jobs/day (owner-requested).
+  max_results_per_run: 60
   job_expiry_days: 30  # listings get _job_expires = posted + N days; expired jobs are noindexed (SEO enhancer) and purged by the cleanup workflow
 
 # ============================================================================
