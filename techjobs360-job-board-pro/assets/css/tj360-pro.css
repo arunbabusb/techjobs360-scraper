@@ -38,6 +38,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tj-badge {
   align-items: center;
   background: var(--tj-surface-2);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--tj-muted);
   display: inline-flex;
@@ -52,6 +53,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tj-badge--level { background: var(--tj-info-soft); color: var(--tj-info); }
 .tj-badge--salary { background: var(--tj-good-soft); color: var(--tj-good); }
 .tj-badge--featured { background: var(--tj-warn-soft); color: var(--tj-warn); }
+/* Dark mode: on the dark card surface the tinted washes read as muddy blobs.
+   A crisp inset hue-ring + a brighter label per pill fixes the blue-on-blue
+   contrast without changing the brand palette. */
+html[data-tj-theme="dark"] .tj-badge { color: var(--tj-muted); }
+html[data-tj-theme="dark"] .tj-badge--type,
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--level,
+html[data-tj-theme="dark"] .tj-badge--salary,
+html[data-tj-theme="dark"] .tj-badge--featured { border-color: currentColor; }
+html[data-tj-theme="dark"] .tj-badge--type { color: #c7bfff; }
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--salary { color: #6ee7b7; }
+html[data-tj-theme="dark"] .tj-badge--level { color: #93c5fd; }
+html[data-tj-theme="dark"] .tj-badge--featured { color: #fcd34d; }
 
 /* ─── Job cards ───────────────────────────────────────────── */
 .tj-jobs-list { display: grid; gap: 12px; }
@@ -134,18 +149,26 @@ html[data-tj-theme="dark"] .tj-logo--initials {
 }
 .tj-jcard__time { color: var(--tj-faint); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .tj-jcard__apply {
-  background: var(--tj-brand-soft);
+  background: var(--tj-brand);
+  border: 1px solid var(--tj-brand);
   border-radius: 999px;
-  color: var(--tj-brand);
+  color: var(--tj-on-brand);
   font-size: 13px;
   font-weight: 800;
-  padding: 8px 13px;
+  padding: 8px 14px;
   position: relative;
   text-decoration: none;
   white-space: nowrap;
-  z-index: 1;
+  z-index: 2;
 }
-.tj-jcard:hover .tj-jcard__apply { background: var(--tj-brand); color: var(--tj-on-brand); }
+.tj-jcard__apply:hover,
+.tj-jcard__apply:focus { background: var(--tj-brand-hover); border-color: var(--tj-brand-hover); color: var(--tj-on-brand); }
+.tj-jcard:hover .tj-jcard__apply { background: var(--tj-brand-hover); border-color: var(--tj-brand-hover); color: var(--tj-on-brand); }
+/* Force the apply chip's colors past Astra's .entry-content a rules — those
+   otherwise repaint it as underlined body-text color and swallow the arrow. */
+.tj-jcard .tj-jcard__apply,
+.tj-jcard .tj-jcard__apply:link,
+.tj-jcard .tj-jcard__apply:visited { color: var(--tj-on-brand) !important; text-decoration: none !important; }
 
 /* Save (bookmark) button */
 .tj-save {
@@ -414,10 +437,15 @@ html[data-tj-theme="dark"] .tj-featured-section { background: var(--tj-surface-2
   width: 46px;
   z-index: 9991;
 }
-.tj-dark-toggle svg { height: 21px; width: 21px; }
+.tj-dark-toggle svg { height: 21px; width: 21px; fill: none; stroke: currentColor; stroke-width: 2; }
 .tj-dark-toggle__moon { display: none; }
 html[data-tj-theme="dark"] .tj-dark-toggle__moon { display: block; }
 html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
+/* Astra sometimes repaints the toggle's SVG with a fill, hiding the glyph
+   behind a solid brand-color disc — force the outline treatment. */
+.tj-dark-toggle svg path,
+.tj-dark-toggle svg circle,
+.tj-dark-toggle svg line { fill: none !important; stroke: currentColor !important; }
 @media (max-width: 768px) {
   body.tj360p-single-job .tj-dark-toggle { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
@@ -463,4 +491,35 @@ ul.job_listings li.job_listing:hover { border-color: var(--tj-brand); box-shadow
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ─── OS dark-mode mirror ─────────────────────────────────────
+   Everything above already uses the design tokens, so the token
+   flip in tj360-critical.css covers most of the page. The rules
+   below re-apply the handful of theme-specific overrides that
+   are keyed to `html[data-tj-theme="dark"]` (dark logo initials,
+   featured wash, badges, toggle) whenever the visitor's browser
+   is in dark mode but the JS toggle hasn't run yet or was blocked.
+   Users who explicitly picked light mode still win via the
+   [data-tj-theme="light"] guard. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) .tj-logo--initials {
+    background: hsl(var(--tj-logo-h, 250), 30%, 24%);
+    border-color: hsl(var(--tj-logo-h, 250), 25%, 34%);
+    color: hsl(var(--tj-logo-h, 250), 70%, 80%);
+  }
+  html:not([data-tj-theme="light"]) .tj-featured-section { background: var(--tj-surface-2); }
+  html:not([data-tj-theme="light"]) .tj-badge { color: var(--tj-muted); }
+  html:not([data-tj-theme="light"]) .tj-badge--type,
+  html:not([data-tj-theme="light"]) .tj-badge--remote,
+  html:not([data-tj-theme="light"]) .tj-badge--level,
+  html:not([data-tj-theme="light"]) .tj-badge--salary,
+  html:not([data-tj-theme="light"]) .tj-badge--featured { border-color: currentColor; }
+  html:not([data-tj-theme="light"]) .tj-badge--type { color: #c7bfff; }
+  html:not([data-tj-theme="light"]) .tj-badge--remote,
+  html:not([data-tj-theme="light"]) .tj-badge--salary { color: #6ee7b7; }
+  html:not([data-tj-theme="light"]) .tj-badge--level { color: #93c5fd; }
+  html:not([data-tj-theme="light"]) .tj-badge--featured { color: #fcd34d; }
+  html:not([data-tj-theme="light"]) .tj-dark-toggle__moon { display: block; }
+  html:not([data-tj-theme="light"]) .tj-dark-toggle__sun { display: none; }
 }
