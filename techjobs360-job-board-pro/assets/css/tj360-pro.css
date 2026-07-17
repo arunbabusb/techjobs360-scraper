@@ -182,10 +182,12 @@ html[data-tj-theme="dark"] .tj-logo--initials {
   position: relative;
   z-index: 1;
 }
-.tj-save svg { height: 18px; width: 18px; }
+.tj-save svg { height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tj-save svg path { fill: none !important; stroke: currentColor !important; }
 .tj-save:hover { color: var(--tj-brand); }
 .tj-save.is-saved { color: var(--tj-brand); }
-.tj-save.is-saved svg { fill: currentColor; }
+.tj-save.is-saved svg,
+.tj-save.is-saved svg path { fill: currentColor !important; }
 .tj-save--labelled {
   align-items: center;
   border: 1px solid var(--tj-border-strong);
@@ -457,15 +459,95 @@ html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
   border-radius: var(--tj-radius);
   box-shadow: var(--tj-shadow-sm);
 }
-ul.job_listings { border: 0; }
+.job_filters .search_jobs,
+.job_filters .search_categories,
+.job_filters .search_keywords,
+.job_filters .search_location,
+.job_filters label { color: var(--tj-text); }
+.job_filters input[type="text"],
+.job_filters input[type="search"],
+.job_filters select,
+.job_search_form input[type="text"],
+.job_search_form input[type="search"],
+.job_search_form select {
+  background: var(--tj-surface-2) !important;
+  border: 1px solid var(--tj-border-strong) !important;
+  border-radius: 10px !important;
+  color: var(--tj-text) !important;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.job_filters input[type="submit"],
+.job_search_form input[type="submit"],
+.job_filters button[type="submit"],
+.job_search_form button[type="submit"] {
+  background: var(--tj-brand) !important;
+  border: 1px solid var(--tj-brand) !important;
+  border-radius: 10px !important;
+  color: var(--tj-on-brand) !important;
+  cursor: pointer;
+  font-weight: 800 !important;
+  min-height: 44px;
+  padding: 10px 20px !important;
+}
+.job_filters input[type="submit"]:hover,
+.job_search_form input[type="submit"]:hover,
+.job_filters button[type="submit"]:hover,
+.job_search_form button[type="submit"]:hover {
+  background: var(--tj-brand-hover) !important;
+  border-color: var(--tj-brand-hover) !important;
+}
+ul.job_listings { border: 0; background: transparent; }
 ul.job_listings li.job_listing {
-  background: var(--tj-surface);
-  border: 1px solid var(--tj-border);
+  background: var(--tj-surface) !important;
+  border: 1px solid var(--tj-border) !important;
   border-radius: var(--tj-radius);
+  color: var(--tj-text);
   margin-bottom: 10px;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 ul.job_listings li.job_listing:hover { border-color: var(--tj-brand); box-shadow: var(--tj-shadow); }
+/* WPJM's own .featured job_listing paints a cream (#fff8e5) fill via inline
+   styles + a dashed yellow left border. Muted on light, unreadable on dark.
+   Recolor with our warn tokens so the featured strip reads on both surfaces. */
+ul.job_listings li.job_listing.featured,
+ul.job_listings li.job_listing.job_position_featured {
+  background: var(--tj-surface) !important;
+  border-left: 3px solid var(--tj-accent, #ffb33d) !important;
+}
+html[data-tj-theme="dark"] ul.job_listings li.job_listing.featured,
+html[data-tj-theme="dark"] ul.job_listings li.job_listing.job_position_featured {
+  background: var(--tj-surface) !important;
+}
+/* Any Astra / WPJM sidebar widget — the CATEGORY panel on /jobs/ is a
+   .widget or .job_categories block — should inherit the surface tokens
+   instead of painting white on dark. */
+.widget,
+.widget-area,
+.wp-block-group,
+.wp-block-column,
+.job_categories,
+aside.sidebar { background: transparent; color: var(--tj-text); }
+html[data-tj-theme="dark"] .widget,
+html[data-tj-theme="dark"] .wp-block-group,
+html[data-tj-theme="dark"] .wp-block-column,
+html[data-tj-theme="dark"] .job_categories,
+html[data-tj-theme="dark"] aside.sidebar { color: var(--tj-text); }
+html[data-tj-theme="dark"] .widget-title,
+html[data-tj-theme="dark"] .widgettitle,
+html[data-tj-theme="dark"] .wp-block-heading { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .widget a,
+html[data-tj-theme="dark"] aside.sidebar a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .widget a:hover,
+html[data-tj-theme="dark"] aside.sidebar a:hover { color: var(--tj-brand) !important; }
+/* Any WPJM widget rendered as a boxed card (background: #fff baked in) */
+html[data-tj-theme="dark"] .widget_display_categories,
+html[data-tj-theme="dark"] .widget_categories,
+html[data-tj-theme="dark"] .widget_recent_jobs,
+html[data-tj-theme="dark"] .widget_widget_recent_jobs {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+}
 
 /* ─── Responsive card collapse ────────────────────────────── */
 @media (max-width: 640px) {

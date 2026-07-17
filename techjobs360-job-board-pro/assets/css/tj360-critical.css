@@ -288,6 +288,105 @@ body.home .entry-header,
 body.home h1.entry-title { display: none !important; }
 body.home #primary { margin-top: 0; }
 
+/* ─── Astra site chrome, dark mode ──────────────────────────────
+   Astra's header ships a hard-coded white background and dark
+   menu links. In our dark theme it renders as a jarring white
+   bar on top of the #0d1020 body. Retokenise the whole header
+   strip (masthead + primary bar + dropdowns + mobile menu) plus
+   the #primary content wrapper and #colophon footer so the page
+   reads as one dark surface instead of three stacked layers. */
+html[data-tj-theme="dark"] #masthead,
+html[data-tj-theme="dark"] .site-header,
+html[data-tj-theme="dark"] .main-header-bar,
+html[data-tj-theme="dark"] .ast-primary-header-bar,
+html[data-tj-theme="dark"] #ast-desktop-header,
+html[data-tj-theme="dark"] #ast-mobile-header,
+html[data-tj-theme="dark"] .ast-above-header,
+html[data-tj-theme="dark"] .ast-below-header {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  color: var(--tj-text) !important;
+}
+html[data-tj-theme="dark"] .main-header-bar,
+html[data-tj-theme="dark"] .ast-primary-header-bar { border-bottom: 1px solid var(--tj-border) !important; }
+html[data-tj-theme="dark"] .site-title,
+html[data-tj-theme="dark"] .site-title a,
+html[data-tj-theme="dark"] .site-description,
+html[data-tj-theme="dark"] .main-header-menu > .menu-item > a,
+html[data-tj-theme="dark"] .main-header-menu a,
+html[data-tj-theme="dark"] .ast-header-woo-cart a,
+html[data-tj-theme="dark"] .ast-search-menu-icon a,
+html[data-tj-theme="dark"] .ast-mobile-menu-buttons-fill,
+html[data-tj-theme="dark"] .main-header-menu .sub-menu a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .main-header-menu .current-menu-item > a,
+html[data-tj-theme="dark"] .main-header-menu a:hover,
+html[data-tj-theme="dark"] .main-header-menu a:focus { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .main-header-menu .sub-menu,
+html[data-tj-theme="dark"] .ast-mobile-header-content {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  box-shadow: var(--tj-shadow);
+}
+html[data-tj-theme="dark"] #primary,
+html[data-tj-theme="dark"] .site-content,
+html[data-tj-theme="dark"] #content { background: transparent !important; }
+html[data-tj-theme="dark"] #colophon,
+html[data-tj-theme="dark"] .site-footer,
+html[data-tj-theme="dark"] .footer-adv,
+html[data-tj-theme="dark"] .footer-sml-layout,
+html[data-tj-theme="dark"] .footer-sml-section-1,
+html[data-tj-theme="dark"] .footer-sml-section-2 {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  color: var(--tj-text) !important;
+}
+html[data-tj-theme="dark"] #colophon a,
+html[data-tj-theme="dark"] .site-footer a { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #colophon a:hover,
+html[data-tj-theme="dark"] .site-footer a:hover { color: var(--tj-brand) !important; }
+/* Ast page-title bar (the "Browse All Jobs" chunk on /jobs/) */
+html[data-tj-theme="dark"] .ast-archive-description,
+html[data-tj-theme="dark"] .ast-title-bar,
+html[data-tj-theme="dark"] .ast-single-post-order,
+html[data-tj-theme="dark"] .entry-content,
+html[data-tj-theme="dark"] .entry-content h1,
+html[data-tj-theme="dark"] .entry-content h2,
+html[data-tj-theme="dark"] .entry-content h3,
+html[data-tj-theme="dark"] .entry-content h4,
+html[data-tj-theme="dark"] .entry-content p { color: var(--tj-text) !important; background: transparent !important; }
+/* Same story under the OS dark-mode fallback (JS toggle not run yet). */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) #masthead,
+  html:not([data-tj-theme="light"]) .site-header,
+  html:not([data-tj-theme="light"]) .main-header-bar,
+  html:not([data-tj-theme="light"]) .ast-primary-header-bar,
+  html:not([data-tj-theme="light"]) #ast-desktop-header,
+  html:not([data-tj-theme="light"]) #ast-mobile-header,
+  html:not([data-tj-theme="light"]) .ast-above-header,
+  html:not([data-tj-theme="light"]) .ast-below-header {
+    background: var(--tj-surface) !important;
+    border-color: var(--tj-border) !important;
+    color: var(--tj-text) !important;
+  }
+  html:not([data-tj-theme="light"]) .site-title,
+  html:not([data-tj-theme="light"]) .site-title a,
+  html:not([data-tj-theme="light"]) .main-header-menu a,
+  html:not([data-tj-theme="light"]) .main-header-menu .sub-menu a { color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) .main-header-menu .sub-menu,
+  html:not([data-tj-theme="light"]) .ast-mobile-header-content {
+    background: var(--tj-surface) !important;
+    border-color: var(--tj-border) !important;
+  }
+  html:not([data-tj-theme="light"]) #primary,
+  html:not([data-tj-theme="light"]) .site-content,
+  html:not([data-tj-theme="light"]) #content { background: transparent !important; }
+  html:not([data-tj-theme="light"]) #colophon,
+  html:not([data-tj-theme="light"]) .site-footer {
+    background: var(--tj-surface) !important;
+    color: var(--tj-text) !important;
+  }
+}
+
 /* Single job page — inlined (not in the deferred sheet) because this is the
    highest-traffic template and the only thing that used to give it dark-mode-
    safe colors was the legacy UI-kit stylesheet takeover mode now removes.
