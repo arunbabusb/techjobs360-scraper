@@ -35,20 +35,52 @@ html[data-tj-theme="dark"] {
   --tj-surface: #171a2f;
   --tj-surface-2: #1f2339;
   --tj-border: #2e334d;
-  --tj-border-strong: #424864;
-  --tj-text: #f2f4ff;
-  --tj-muted: #bfc4d6;
-  --tj-faint: #8b92ac;
-  --tj-brand: #a794ff;
-  --tj-on-brand: #14122b;
-  --tj-brand-soft: #282345;
-  --tj-brand-hover: #c0b3ff;
+  --tj-border-strong: #545c7a;
+  --tj-text: #ffffff;
+  --tj-muted: #d6dbee;
+  --tj-faint: #a0a7c1;
+  --tj-brand: #b7a6ff;
+  --tj-on-brand: #10122a;
+  --tj-brand-soft: #3a3168;
+  --tj-brand-hover: #d1c4ff;
+  --tj-good: #34d399;
   --tj-good-soft: #12352a;
-  --tj-warn-soft: #33290f;
+  --tj-warn: #fbbf24;
+  --tj-warn-soft: #3a2e10;
+  --tj-info: #7dd3fc;
   --tj-info-soft: #16283f;
   --tj-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --tj-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
+}
+/* OS dark-mode fallback — if the theme JS is delayed or blocked, users whose
+   browser is in dark mode still get a readable card instead of light-mode
+   text on Astra's dark chrome. Explicit [data-tj-theme="light"] wins over
+   this when the user opts back into light. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) {
+    --tj-bg: #0d1020;
+    --tj-surface: #171a2f;
+    --tj-surface-2: #1f2339;
+    --tj-border: #2e334d;
+    --tj-border-strong: #545c7a;
+    --tj-text: #ffffff;
+    --tj-muted: #d6dbee;
+    --tj-faint: #a0a7c1;
+    --tj-brand: #b7a6ff;
+    --tj-on-brand: #10122a;
+    --tj-brand-soft: #3a3168;
+    --tj-brand-hover: #d1c4ff;
+    --tj-good: #34d399;
+    --tj-good-soft: #12352a;
+    --tj-warn: #fbbf24;
+    --tj-warn-soft: #3a2e10;
+    --tj-info: #7dd3fc;
+    --tj-info-soft: #16283f;
+    --tj-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --tj-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
 }
 body {
   background: var(--tj-bg);
@@ -234,7 +266,19 @@ body {
 .tj-jcard__title { font-size: 16px; font-weight: 800; line-height: 1.32; margin: 0 0 5px; }
 .tj-jcard__title a { color: var(--tj-text); }
 .tj-jcard__meta { align-items: center; color: var(--tj-muted); display: flex; flex-wrap: wrap; font-size: 13.5px; gap: 4px 8px; margin: 0 0 9px; }
-.tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; text-align: right; }
+.tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; flex-shrink: 0; gap: 8px; justify-content: space-between; text-align: right; }
+/* Astra + legacy pro-v9 both hard-code h3/a colors that wash out job titles
+   in Chrome dark mode ("Inside Sales Engineer" rendering as dim gray on
+   #0d1020). Force our tokens so neither can override the card text. */
+.tj-jcard .tj-jcard__title,
+.tj-jcard .tj-jcard__title a,
+.tj-jcard .tj-jcard__title a:link,
+.tj-jcard .tj-jcard__title a:visited,
+.tj-jcard .tj-jcard__company { color: var(--tj-text) !important; }
+.tj-jcard .tj-jcard__meta,
+.tj-jcard .tj-jcard__location { color: var(--tj-muted) !important; }
+.tj-jcard .tj-jcard__title a:hover,
+.tj-jcard .tj-jcard__title a:focus { color: var(--tj-brand) !important; }
 @media (max-width: 640px) {
   .tj-jcard { gap: 12px; grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
   .tj-jcard__side { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
