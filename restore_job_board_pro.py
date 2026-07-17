@@ -110,8 +110,17 @@ add_action('rest_api_init', function () {{
             if (file_exists($plugin_file)) {{
                 return ['status' => 'already-present'];
             }}
-            if (!class_exists('ZipArchive')) {{
-                return new WP_Error('no_ziparchive', 'ZipArchive missing', ['status' => 500]);
+            // Use WP's own unzip helper: it prefers ZipArchive when the
+            // ext is compiled in, otherwise falls back to PclZip (a
+            // pure-PHP zip decoder that ships with WP core). This site's
+            // PHP doesn't have ZipArchive, so PclZip carries the load.
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            if (!function_exists('unzip_file')) {{
+                return new WP_Error('no_unzip_file', 'unzip_file() unavailable', ['status' => 500]);
+            }}
+            // WP_Filesystem must be initialized before unzip_file() can write.
+            if (!WP_Filesystem()) {{
+                return new WP_Error('no_wp_filesystem', 'WP_Filesystem init failed', ['status' => 500]);
             }}
             $tmp = wp_tempnam('tj360-restore');
             if (!$tmp) {{
@@ -125,21 +134,13 @@ B64_END;
                 @unlink($tmp);
                 return new WP_Error('write_tmp_failed', 'file_put_contents to '.$tmp.' failed', ['status' => 500]);
             }}
-            $zip = new ZipArchive();
-            $open = $zip->open($tmp);
-            if ($open !== true) {{
-                @unlink($tmp);
-                return new WP_Error('zip_open_failed', 'ZipArchive::open code ' . $open, ['status' => 500]);
-            }}
-            if (!$zip->extractTo(WP_PLUGIN_DIR)) {{
-                $zip->close();
-                @unlink($tmp);
-                return new WP_Error('extract_failed', 'ZipArchive::extractTo failed on ' . WP_PLUGIN_DIR, ['status' => 500]);
-            }}
-            $zip->close();
+            $result = unzip_file($tmp, WP_PLUGIN_DIR);
             @unlink($tmp);
+            if (is_wp_error($result)) {{
+                return new WP_Error('extract_failed', 'unzip_file: ' . $result->get_error_message(), ['status' => 500, 'data' => $result->get_error_data()]);
+            }}
             if (!file_exists($plugin_file)) {{
-                return new WP_Error('post_check_missing', 'plugin file missing after extract', ['status' => 500]);
+                return new WP_Error('post_check_missing', 'plugin file missing after extract to ' . WP_PLUGIN_DIR, ['status' => 500]);
             }}
             return ['status' => 'ok', 'plugin_file' => $plugin_file, 'plugin_dir_files' => count(glob(WP_PLUGIN_DIR . '/{PLUGIN_SLUG}/*'))];
         }},
