@@ -469,7 +469,10 @@ html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
 .job_filters select,
 .job_search_form input[type="text"],
 .job_search_form input[type="search"],
-.job_search_form select {
+.job_search_form select,
+.tj-archive-search input[type="text"],
+.tj-archive-search input[type="search"],
+.tj-archive-search select {
   background: var(--tj-surface-2) !important;
   border: 1px solid var(--tj-border-strong) !important;
   border-radius: 10px !important;
@@ -480,7 +483,9 @@ html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
 .job_filters input[type="submit"],
 .job_search_form input[type="submit"],
 .job_filters button[type="submit"],
-.job_search_form button[type="submit"] {
+.job_search_form button[type="submit"],
+.tj-archive-search button[type="submit"],
+.tj-archive-search input[type="submit"] {
   background: var(--tj-brand) !important;
   border: 1px solid var(--tj-brand) !important;
   border-radius: 10px !important;
@@ -493,10 +498,17 @@ html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
 .job_filters input[type="submit"]:hover,
 .job_search_form input[type="submit"]:hover,
 .job_filters button[type="submit"]:hover,
-.job_search_form button[type="submit"]:hover {
+.job_search_form button[type="submit"]:hover,
+.tj-archive-search button[type="submit"]:hover,
+.tj-archive-search input[type="submit"]:hover {
   background: var(--tj-brand-hover) !important;
   border-color: var(--tj-brand-hover) !important;
 }
+/* Placeholder text needs its own color prop or it defaults to the input's
+   color at 54% alpha — invisible against the dark input in dark mode. */
+.job_filters input::placeholder,
+.job_search_form input::placeholder,
+.tj-archive-search input::placeholder { color: var(--tj-faint) !important; opacity: 1 !important; }
 ul.job_listings { border: 0; background: transparent; }
 ul.job_listings li.job_listing {
   background: var(--tj-surface) !important;
@@ -548,6 +560,37 @@ html[data-tj-theme="dark"] .widget_widget_recent_jobs {
   background: var(--tj-surface) !important;
   border-color: var(--tj-border) !important;
 }
+/* tj-sidebar (the CATEGORY panel on /jobs/) and any nested list-of-links */
+html[data-tj-theme="dark"] .tj-sidebar,
+html[data-tj-theme="dark"] .tj-sidebar > *,
+html[data-tj-theme="dark"] .tj-sidebar ul,
+html[data-tj-theme="dark"] .tj-sidebar li {
+  background: var(--tj-surface) !important;
+  color: var(--tj-text) !important;
+  border-color: var(--tj-border) !important;
+}
+html[data-tj-theme="dark"] .tj-sidebar a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-sidebar a:hover { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .tj-sidebar__title,
+html[data-tj-theme="dark"] .tj-sidebar h2,
+html[data-tj-theme="dark"] .tj-sidebar h3,
+html[data-tj-theme="dark"] .tj-sidebar h4 { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .is-active,
+html[data-tj-theme="dark"] .tj-sidebar .current,
+html[data-tj-theme="dark"] .tj-sidebar li.active > a { background: var(--tj-brand-soft) !important; color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .count,
+html[data-tj-theme="dark"] .tj-sidebar .tj-sidebar__count { color: var(--tj-muted) !important; }
+
+/* Related Search Ads / "Discover more" third-party wrapper — Google injects
+   a light-themed panel above the results. Force its container to blend into
+   the dark surface; the ad slots inside stay as Google renders them. */
+html[data-tj-theme="dark"] .tj-arc-wrap,
+html[data-tj-theme="dark"] .tj-discover-more,
+html[data-tj-theme="dark"] .adsbygoogle,
+html[data-tj-theme="dark"] .related-search-ads,
+html[data-tj-theme="dark"] ins.adsbygoogle { background: transparent !important; color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-arc-wrap > *,
+html[data-tj-theme="dark"] .tj-discover-more > * { color: var(--tj-text); }
 
 /* ─── Responsive card collapse ────────────────────────────── */
 @media (max-width: 640px) {
