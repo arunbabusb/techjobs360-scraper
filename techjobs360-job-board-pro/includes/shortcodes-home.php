@@ -132,8 +132,30 @@ function tj360p_sc_hero( $atts = array() ) {
 }
 
 function tj360p_jobs_page_url() {
-	$page_id = get_option( 'job_manager_jobs_page_id' );
-	return $page_id ? get_permalink( $page_id ) : home_url( '/jobs/' );
+	// On this WP install the WPJM option job_manager_jobs_page_id got set
+	// to the FRONT page's post ID by mistake — get_permalink() then
+	// resolved every "View All Jobs" / "Browse Jobs" / "View all categories
+	// & jobs" button on the homepage to home_url() itself, so clicking any
+	// of them looked like it did nothing (and Google's on-page search
+	// overlay grabbed the click, dumping users into a WP-post search
+	// results page rendered with Astra's default white cards + "admin /
+	// DATE" byline). Guard: if the option resolves to the front page,
+	// fall through to /jobs/ (which exists, serves tj-jcards, and is what
+	// a "browse all" button should mean).
+	$page_id = (int) get_option( 'job_manager_jobs_page_id' );
+	if ( $page_id ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			$normalized = untrailingslashit( $url );
+			$front_id   = (int) get_option( 'page_on_front' );
+			$is_front   = ( $front_id && $page_id === $front_id )
+				|| $normalized === untrailingslashit( home_url( '/' ) );
+			if ( ! $is_front ) {
+				return $url;
+			}
+		}
+	}
+	return home_url( '/jobs/' );
 }
 
 /* ─── Categories (always visible, live counts) ──────────────────────────── */

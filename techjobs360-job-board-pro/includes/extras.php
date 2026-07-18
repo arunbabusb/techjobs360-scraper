@@ -46,6 +46,40 @@ function tj360p_dark_toggle_markup() {
 }
 
 /**
+ * Route /?s=X site-wide search to the WPJM job search (/jobs/?search_keywords=X).
+ *
+ * Reason: this is a job board — visitors searching from any surface expect
+ * job results. WordPress's default search returns any post type using
+ * Astra's default search-results template (white cards with an "admin /
+ * DATE" byline and category chips), which looks broken on our dark UI and
+ * doesn't match the job-card design language. Redirect fires ONLY on the
+ * search-results view (is_search() with a non-empty query), so individual
+ * post/page permalinks and other queries are untouched — no SEO impact on
+ * any canonical URL.
+ */
+add_action( 'template_redirect', function () {
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		return;
+	}
+	if ( ! is_search() ) {
+		return;
+	}
+	$q = trim( (string) get_search_query( false ) );
+	if ( $q === '' ) {
+		return;
+	}
+	// Don't double-redirect if the visitor is already on the jobs page
+	// (edge case: some plugins alias /jobs/?s=X → main search).
+	$jobs_url = tj360p_jobs_page_url();
+	$target   = add_query_arg( 'search_keywords', rawurlencode( $q ), $jobs_url );
+	if ( wp_get_referer() && untrailingslashit( wp_get_referer() ) === untrailingslashit( $target ) ) {
+		return;
+	}
+	wp_safe_redirect( $target, 302 );
+	exit;
+}, 5 );
+
+/**
  * Track views for "recently viewed": a tiny inline payload on single job
  * pages that the main JS picks up (works even when the page is edge-cached
  * because the data is baked into the job page itself).
