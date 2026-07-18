@@ -303,6 +303,27 @@ add_action('init', function () {
 """
 
 
+JUNK_POSTS_SNIPPET = r"""
+// Run-once: trash the 4 junk job-posts the dead WP-side pipeline saved as
+// REGULAR blog posts (type post, no category) before it stopped on
+// 2026-06-22. They surfaced on the rogue Job Dashboard archive and are thin
+// duplicate content for Google. Explicit ID allowlist — the only other blog
+// post (19981, Career Guide) is real and untouched. wp_trash_post is
+// reversible from wp-admin for 30 days.
+add_action('init', function () {
+    if (get_option('tj360_junk_posts_trashed_v1')) return;
+    $trashed = 0;
+    foreach (array(99493, 93231, 88309, 75787) as $pid) {
+        $p = get_post($pid);
+        if ($p && $p->post_type === 'post' && $p->post_status === 'publish') {
+            if (wp_trash_post($pid)) $trashed++;
+        }
+    }
+    update_option('tj360_junk_posts_trashed_v1', 'trashed:' . $trashed, false);
+});
+"""
+
+
 def install_code_snippets_plugin() -> bool:
     r = http.get(f"{WP_URL}/wp-json/wp/v2/plugins", auth=AUTH, timeout=90)
     r.raise_for_status()
@@ -477,6 +498,11 @@ def main() -> int:
          "inline CSS on the front page, 8h LiteSpeed TTL for job singles, "
          "one-shot purge per version. Source: techjobs360-speed-fix.php (repo).",
          php_body("techjobs360-speed-fix.php")),
+        ("TJ360 Junk Blog Posts Cleanup",
+         "Run-once: trashes the 4 junk job-posts the dead WP-side pipeline "
+         "saved as regular blog posts (explicit ID allowlist; reversible "
+         "30 days).",
+         JUNK_POSTS_SNIPPET),
         ("TJ360 Job Retention",
          "Twice-daily WP-Cron sweep: trashes jobs expired >14 days (already "
          "noindexed), permanently deletes trash >30 days old. Bounded batches. "
