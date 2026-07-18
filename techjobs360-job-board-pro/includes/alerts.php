@@ -28,6 +28,8 @@ add_action( 'init', function () {
 	add_action( 'admin_post_tj360_subscribe', 'tj360p_handle_subscribe' );
 	add_action( 'admin_post_nopriv_tj360_unsubscribe', 'tj360p_handle_unsubscribe' );
 	add_action( 'admin_post_tj360_unsubscribe', 'tj360p_handle_unsubscribe' );
+	add_action( 'admin_post_nopriv_tj360_confirm', 'tj360p_handle_confirm' );
+	add_action( 'admin_post_tj360_confirm', 'tj360p_handle_confirm' );
 	add_action( 'tj360p_daily_digest', 'tj360p_send_digest' );
 } );
 
@@ -49,7 +51,9 @@ function tj360p_sc_alerts_form() {
 	if ( isset( $_GET['tj360-alert'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$state = sanitize_key( wp_unslash( $_GET['tj360-alert'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( 'ok' === $state ) {
-			$notice = '<p class="tj360-alerts__notice tj360-alerts__notice--ok" role="status">' . esc_html__( '✅ You are subscribed! New matching jobs will land in your inbox once a day.', 'tj360p' ) . '</p>';
+			$notice = '<p class="tj360-alerts__notice tj360-alerts__notice--ok" role="status">' . esc_html__( '📬 Almost done — check your inbox and click the confirmation link to activate your alert.', 'tj360p' ) . '</p>';
+		} elseif ( 'confirmed' === $state ) {
+			$notice = '<p class="tj360-alerts__notice tj360-alerts__notice--ok" role="status">' . esc_html__( '✅ Alert confirmed! New matching jobs will land in your inbox once a day.', 'tj360p' ) . '</p>';
 		} elseif ( 'bye' === $state ) {
 			$notice = '<p class="tj360-alerts__notice" role="status">' . esc_html__( 'You have been unsubscribed.', 'tj360p' ) . '</p>';
 		} elseif ( 'err' === $state ) {
@@ -121,9 +125,50 @@ function tj360p_handle_subscribe() {
 			update_post_meta( $sid, '_keyword', $keyword );
 			update_post_meta( $sid, '_category', $category );
 			update_post_meta( $sid, '_last_sent', time() );
+			// Double opt-in: the digest only mails confirmed subscribers.
+			update_post_meta( $sid, '_confirmed', '0' );
+			tj360p_send_confirm_email( $sid );
 		}
 	}
 	wp_safe_redirect( add_query_arg( 'tj360-alert', 'ok', $redirect ) );
+	exit;
+}
+
+function tj360p_confirm_token( $sid ) {
+	return substr( wp_hash( 'tj360-confirm-' . $sid . get_post_meta( $sid, '_email', true ) ), 0, 20 );
+}
+
+function tj360p_send_confirm_email( $sid ) {
+	$email = get_post_meta( $sid, '_email', true );
+	if ( ! is_email( $email ) ) {
+		return;
+	}
+	$confirm = add_query_arg( array(
+		'action' => 'tj360_confirm',
+		'sid'    => $sid,
+		'token'  => tj360p_confirm_token( $sid ),
+	), admin_url( 'admin-post.php' ) );
+	$body = '<div style="font-family:system-ui,Segoe UI,Roboto,sans-serif;max-width:560px;margin:auto;padding:8px">'
+		. '<h2 style="color:#182033">' . esc_html__( 'Confirm your job alert', 'tj360p' ) . '</h2>'
+		. '<p style="color:#5e6679">' . esc_html( sprintf( __( 'You (or someone using this address) asked for daily job alerts from %s. Click below to activate — if this wasn\'t you, just ignore this email.', 'tj360p' ), get_bloginfo( 'name' ) ) ) . '</p>'
+		. '<p style="margin:22px 0"><a href="' . esc_url( $confirm ) . '" style="background:#654cf6;color:#ffffff;font-weight:700;padding:12px 22px;border-radius:10px;text-decoration:none;display:inline-block">' . esc_html__( 'Confirm my alert', 'tj360p' ) . '</a></p>'
+		. '<p style="color:#8a93a6;font-size:12px">' . esc_html( get_bloginfo( 'name' ) ) . '</p>'
+		. '</div>';
+	$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+	$from    = sanitize_email( tj360p_opt( 'alerts_from' ) );
+	if ( $from ) {
+		$headers[] = 'From: ' . get_bloginfo( 'name' ) . ' <' . $from . '>';
+	}
+	wp_mail( $email, sprintf( __( 'Confirm your %s job alert', 'tj360p' ), get_bloginfo( 'name' ) ), $body, $headers );
+}
+
+function tj360p_handle_confirm() {
+	$sid   = isset( $_GET['sid'] ) ? (int) $_GET['sid'] : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	$token = isset( $_GET['token'] ) ? sanitize_text_field( wp_unslash( $_GET['token'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( $sid && hash_equals( tj360p_confirm_token( $sid ), $token ) ) {
+		update_post_meta( $sid, '_confirmed', '1' );
+	}
+	wp_safe_redirect( add_query_arg( 'tj360-alert', 'confirmed', home_url( '/job-alerts/' ) ) );
 	exit;
 }
 
@@ -154,6 +199,20 @@ function tj360p_send_digest() {
 		$category  = get_post_meta( $sid, '_category', true );
 		$last_sent = (int) get_post_meta( $sid, '_last_sent', true );
 		if ( ! is_email( $email ) ) {
+			continue;
+		}
+		// Double opt-in: only confirmed subscribers get the digest. A
+		// subscriber with NO _confirmed meta predates this feature — send
+		// them a one-time confirmation email instead of the digest, so the
+		// list converges to verified addresses without dropping anyone
+		// silently.
+		$confirmed = get_post_meta( $sid, '_confirmed', true );
+		if ( '' === $confirmed ) {
+			update_post_meta( $sid, '_confirmed', '0' );
+			tj360p_send_confirm_email( $sid );
+			continue;
+		}
+		if ( '1' !== $confirmed ) {
 			continue;
 		}
 

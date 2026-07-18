@@ -2331,11 +2331,21 @@ def main():
                 time.sleep(0.5 + random.random())
 
             # Decode HTML entities (e.g. "&amp;" -> "&") some source APIs leave
-            # encoded, before quality filtering, dedup, and posting see these fields.
+            # encoded, before quality filtering, dedup, and posting see these
+            # fields. Loop until stable (capped): several feeds double-encode
+            # ("&amp;amp;"), and a single pass left one level behind — those
+            # titles then published with a literal "&amp;" (208 affected per
+            # the 2026-07-18 quality report).
             for job in candidate_jobs:
                 for field in ("title", "company", "location"):
-                    if job.get(field):
-                        job[field] = html.unescape(job[field])
+                    value = job.get(field)
+                    if value:
+                        for _ in range(3):
+                            decoded = html.unescape(value)
+                            if decoded == value:
+                                break
+                            value = decoded
+                        job[field] = value
 
             # Resolve UK postcodes to readable city names, then normalise legacy
             # city spellings (Bangalore -> Bengaluru) before quality filter
