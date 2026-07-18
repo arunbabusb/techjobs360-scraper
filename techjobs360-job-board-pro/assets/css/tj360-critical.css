@@ -260,6 +260,17 @@ html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
 html[data-tj-theme="dark"] #ast-mobile-popup .dropdown-menu-toggle,
 html[data-tj-theme="dark"] #ast-mobile-popup .ast-header-navigation-arrow,
 html[data-tj-theme="dark"] #ast-mobile-popup a { color: var(--tj-text) !important; }
+/* Astra paints .menu-link with `background: #fff` on the mobile drawer,
+   so my color:white was landing on a white pill — white on white =
+   invisible. Force the anchor's background transparent so the row's
+   dark surface actually shows through. Same for the active-item wash
+   on .current-menu-item's anchor (was rendering as a lavender pill). */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu > .menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item > .menu-link { background: transparent !important; background-color: transparent !important; }
 html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > .menu-link,
 html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item > .menu-link,
 html[data-tj-theme="dark"] #ast-mobile-popup .menu-link:hover,
