@@ -477,6 +477,11 @@ def main() -> int:
          "inline CSS on the front page, 8h LiteSpeed TTL for job singles, "
          "one-shot purge per version. Source: techjobs360-speed-fix.php (repo).",
          php_body("techjobs360-speed-fix.php")),
+        ("TJ360 Job Retention",
+         "Twice-daily WP-Cron sweep: trashes jobs expired >14 days (already "
+         "noindexed), permanently deletes trash >30 days old. Bounded batches. "
+         "Source: techjobs360-job-retention.php (repo).",
+         php_body("techjobs360-job-retention.php")),
     ]
 
     ids = []
