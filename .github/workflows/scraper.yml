@@ -4,10 +4,13 @@ permissions:
   contents: write
 
 on:
-  push:
-    branches: ["main"]
-    paths-ignore:
-      - ".github/workflows/**"
+  # NO push trigger (removed 2026-07-18): merging any PR used to start a full
+  # scrape+publish run immediately, on top of the 4x/day schedule. The
+  # 2026-07-18 12:05 merge did exactly that — an extended publish burst right
+  # at 6 PM IST peak traffic (cancel-in-progress then restarted it at 12:30),
+  # and every uncached page render queued behind publishes for ~45 min.
+  # Publishing holds a PHP worker for tens of seconds per job on this host;
+  # the schedule below is the only cadence the server is sized for.
   workflow_dispatch:
   # Re-enabled 2026-07-09: site verified healthy again (200s, LiteSpeed cache
   # serving). The "Site health gate" step below now skips the run gracefully
