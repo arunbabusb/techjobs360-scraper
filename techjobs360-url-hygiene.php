@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: TechJobs360 URL & SEO Hygiene
- * Description: Collapses accidental double-slash URLs (…techjobs360.com//jobs/…) with a 301 redirect and normalizes them in rendered HTML so every category link resolves to one canonical, cacheable URL. Also renders Rank Math breadcrumbs above single job listings when the theme doesn't.
- * Version: 1.0.0
+ * Description: Collapses accidental double-slash URLs (…techjobs360.com//jobs/…) with a 301 redirect and normalizes them in rendered HTML so every category link resolves to one canonical, cacheable URL. Renders Rank Math breadcrumbs above single job listings when the theme doesn't. 301s the broken "/?job_listing_category=slug" homepage-card links (WordPress ignores that unregistered query var and served the rogue Job Dashboard blog archive instead — junk posts, wrong content) to the real filtered job search at /jobs/?search_category=slug, and rewrites those links in the page HTML so crawlers never see the redirecting form.
+ * Version: 1.1.0
  * Author: TechJobs360
  */
 
@@ -36,11 +36,62 @@ function tj360h_collapse_double_slash(): void {
 }
 
 // ============================================================
+// 1b) SERVER-SIDE: route broken taxonomy query-var links to the
+//     real filtered job search. The homepage "Browse by Category"
+//     cards link to /?job_listing_category=slug (Job Board Pro's
+//     fallback because this site's WPJM taxonomies have no public
+//     rewrites). WordPress does not register that query var, so
+//     the request fell through to the rogue "Job Dashboard" blog
+//     archive — a page of junk type-post entries, nothing to do
+//     with the clicked category (observed live 2026-07-18).
+//     301 to /jobs/?search_category=slug: WPJM's [jobs] filter
+//     form reads search_category and the AJAX results honour it.
+//     Also catches the raw ?taxonomy=…&term=… fallback form.
+//     Covers every link already baked into cached pages.
+// ============================================================
+add_action('init', 'tj360h_route_taxonomy_queries', 1);
+function tj360h_route_taxonomy_queries(): void {
+    if (is_admin() || wp_doing_ajax() || wp_doing_cron() || (defined('REST_REQUEST') && REST_REQUEST)) return;
+
+    $path = strtok((string) ($_SERVER['REQUEST_URI'] ?? ''), '?');
+    if (rtrim($path, '/') === '/jobs') return; // never rewrite the target page
+
+    $slug = '';
+    if (!empty($_GET['job_listing_category'])) {
+        $slug = (string) $_GET['job_listing_category'];
+    } elseif (
+        !empty($_GET['taxonomy']) && !empty($_GET['term'])
+        && in_array($_GET['taxonomy'], array('job_listing_category', 'job_listing_type', 'job_listing_region'), true)
+    ) {
+        $slug = $_GET['taxonomy'] === 'job_listing_category' ? (string) $_GET['term'] : '';
+        if ($slug === '') { // type/region: no matching /jobs/ facet param — send to the search page unfiltered
+            wp_safe_redirect(home_url('/jobs/'), 301);
+            exit;
+        }
+    } elseif (!empty($_GET['job_listing_type']) || !empty($_GET['job_listing_region'])) {
+        wp_safe_redirect(home_url('/jobs/'), 301);
+        exit;
+    } else {
+        return;
+    }
+
+    $slug = strtolower(preg_replace('/[^A-Za-z0-9\-_]/', '', $slug));
+    $to   = $slug !== ''
+        ? home_url('/jobs/?search_category=' . rawurlencode($slug))
+        : home_url('/jobs/');
+    wp_safe_redirect($to, 301);
+    exit;
+}
+
+// ============================================================
 // 2) OUTPUT: normalize double slashes after the domain inside
 //    the rendered HTML so users/crawlers never follow the bad
 //    URL in the first place. Deliberately narrow — only our own
 //    domain is touched, so protocol-relative third-party URLs
 //    ("//pagead2.googlesyndication.com/…") are left alone.
+//    Also rewrites the broken /?job_listing_category=slug links
+//    (see 1b) to their /jobs/?search_category=slug destination
+//    so crawlers never crawl through the 301.
 // ============================================================
 add_action('template_redirect', 'tj360h_buffer_start', 1);
 function tj360h_buffer_start(): void {
@@ -51,7 +102,14 @@ function tj360h_buffer_start(): void {
 function tj360h_normalize_links($html) {
     if (!is_string($html) || $html === '') return $html;
     // techjobs360.com//anything -> techjobs360.com/anything (repeat for /// etc.)
-    return preg_replace('#(techjobs360\.com)/{2,}#', '$1/', $html);
+    $html = preg_replace('#(techjobs360\.com)/{2,}#', '$1/', $html);
+    // /?job_listing_category=slug -> /jobs/?search_category=slug (href/content attrs only)
+    $html = preg_replace(
+        '#(href|content)=("|\')https://(www\.)?techjobs360\.com/\?job_listing_category=([A-Za-z0-9\-_]+)\2#',
+        '$1=$2https://www.techjobs360.com/jobs/?search_category=$4$2',
+        $html
+    );
+    return $html;
 }
 
 // ============================================================
