@@ -248,15 +248,39 @@ html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu,
 html[data-tj-theme="dark"] .ast-mobile-header-buttons-fill,
 html[data-tj-theme="dark"] .ast-mobile-header-wrap,
 html[data-tj-theme="dark"] .ast-mobile-header-content { background: var(--tj-surface) !important; color: var(--tj-text) !important; border-color: var(--tj-border) !important; }
-html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a,
-html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu a,
+/* Astra 4.x mobile menu uses `<a class="menu-link">` — not the bare
+   descendant selector `.menu-item a` — and their own theme CSS is more
+   specific than ours, so we have to name the exact class. Cover the
+   arrow icon inside the dropdown toggle too so the whole row reads. */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > li > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .dropdown-menu-toggle,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-header-navigation-arrow,
 html[data-tj-theme="dark"] #ast-mobile-popup a { color: var(--tj-text) !important; }
-html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > a,
-html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a:hover,
-html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a:focus { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link:hover,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link:focus { color: var(--tj-brand) !important; }
+/* the "Home" active-state row was rendering with a light lavender wash;
+   force the row's background so it matches the drawer surface. */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item { background: var(--tj-surface) !important; }
+/* dropdown arrow svg on each parent menu item */
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-arrow-svg,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-header-navigation-arrow svg,
+html[data-tj-theme="dark"] #ast-mobile-popup .dropdown-menu-toggle svg { fill: currentColor !important; color: var(--tj-muted) !important; }
 html[data-tj-theme="dark"] #ast-mobile-popup .menu-item-has-children .ast-menu-toggle,
 html[data-tj-theme="dark"] #ast-mobile-popup .ast-menu-toggle { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-toggle-close { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-toggle-close svg { fill: currentColor !important; }
 html[data-tj-theme="dark"] .ast-mobile-popup-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+/* divider between items — Astra draws a light border-bottom on each li */
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu > .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > .menu-item { border-color: var(--tj-border) !important; }
 /* OS dark-mode fallback for the same. */
 @media (prefers-color-scheme: dark) {
   html:not([data-tj-theme="light"]) #ast-mobile-popup,
