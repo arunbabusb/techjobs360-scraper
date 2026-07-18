@@ -1,7 +1,10 @@
 name: Site Maintenance (cleanup + excerpt backfill)
 
+# contents: write — the half-post repair step records repaired listings'
+# fingerprints in posted_jobs.json and commits it, so the scraper stops
+# re-posting jobs whose original publish response was lost.
 permissions:
-  contents: read
+  contents: write
 
 on:
   # Re-enabled 2026-07-09: site verified healthy again. The health-gate step
@@ -46,6 +49,37 @@ jobs:
 
       - name: Install dependencies
         run: pip install -r requirements.txt
+
+      # Runs BEFORE the junk cleanup: it fills in the empty _company_name on
+      # half-posted listings, which the cleanup's quality filter would
+      # otherwise treat as "invalid company" context, and it trashes the
+      # retry-duplicate clusters the cleanup deliberately skips (its
+      # title+company matcher ignores posts without a company).
+      - name: Repair half-posted jobs (fill meta, trash retry duplicates)
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          EXECUTE: ${{ github.event_name == 'schedule' || inputs.execute }}
+        run: |
+          if [ "$EXECUTE" = "true" ]; then
+            python repair_half_posted_jobs.py --execute --dedup-file posted_jobs.json
+          else
+            python repair_half_posted_jobs.py
+          fi
+
+      - name: Commit dedup entries recorded by the repair step
+        if: ${{ github.event_name == 'schedule' || inputs.execute }}
+        run: |
+          if git diff --quiet posted_jobs.json; then
+            echo "posted_jobs.json unchanged"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add posted_jobs.json
+          git commit -m "📊 Record repaired listings in dedup list"
+          git pull --rebase origin "${GITHUB_REF_NAME}" || true
+          git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Cleanup junk, foreign-language and duplicate jobs
         env:

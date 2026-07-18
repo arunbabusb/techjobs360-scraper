@@ -21,6 +21,7 @@ jobs:
           php -l techjobs360-url-hygiene.php
           php -l techjobs360-speed-fix.php
           php -l techjobs360-job-retention.php
+          php -l techjobs360-ui-guard.php
           # lint the inline jobs-SEO snippet exactly as it will be evaluated
           python3 - <<'EOF'
           import re, subprocess, sys
