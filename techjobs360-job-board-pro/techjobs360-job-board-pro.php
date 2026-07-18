@@ -3,7 +3,7 @@
  * Plugin Name: TechJobs360 Job Board Pro
  * Plugin URI:  https://www.techjobs360.com
  * Description: The complete front-end suite for the TechJobs360 job board. Replaces the scattered pro-v9 / UI-kit / Additional-CSS patches with ONE plugin: server-rendered homepage sections driven by real taxonomy data (categories are always visible, with live counts), richer job cards (salary, work-mode, seniority badges, logo fallbacks), an upgraded single-job page (quick facts, related jobs, share/save, sticky mobile apply, expired notice), saved-jobs & recently-viewed, email job alerts with a daily digest, dark mode, and a performance module (transient caching, inline critical CSS, no admin-ajax skeletons).
- * Version:     1.3.3
+ * Version:     1.4.0
  * Author:      TechJobs360
  * License:     GPL-2.0-or-later
  * Text Domain: tj360p
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TJ360P_VERSION', '1.3.3' );
+define( 'TJ360P_VERSION', '1.4.0' );
 define( 'TJ360P_FILE', __FILE__ );
 define( 'TJ360P_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TJ360P_URL', plugin_dir_url( __FILE__ ) );
@@ -93,7 +93,46 @@ register_activation_hook( __FILE__, function () {
 	}
 	tj360p_alerts_schedule();
 	tj360p_flush_caches();
+	tj360p_ensure_pages();
 } );
+
+/**
+ * Ensure the WordPress pages the plugin's own shortcodes live on actually
+ * exist. Without these, the bookmark icon links to /saved-jobs/ (404) and
+ * the "Job Alerts" call-to-action goes nowhere — the shortcodes ship in
+ * the plugin but a fresh install has no page to render them on. Idempotent,
+ * versioned so future additions can bump the flag and re-scan.
+ */
+function tj360p_ensure_pages() {
+	if ( get_option( 'tj360p_pages_ensured_v1' ) ) {
+		return;
+	}
+	$needed = array(
+		'saved-jobs' => array( 'Saved Jobs',
+			"<!-- wp:shortcode -->[tj360_saved_jobs]<!-- /wp:shortcode -->" ),
+		'job-alerts' => array( 'Job Alerts',
+			"<!-- wp:shortcode -->[tj360_job_alerts]<!-- /wp:shortcode -->" ),
+	);
+	foreach ( $needed as $slug => $spec ) {
+		list( $title, $content ) = $spec;
+		if ( get_page_by_path( $slug, OBJECT, 'page' ) ) {
+			continue;
+		}
+		wp_insert_post( array(
+			'post_title'   => $title,
+			'post_name'    => $slug,
+			'post_status'  => 'publish',
+			'post_type'    => 'page',
+			'post_content' => $content,
+			'post_author'  => 1,
+		) );
+	}
+	update_option( 'tj360p_pages_ensured_v1', 1, false );
+}
+// Also runs on every request until the flag is set, so an existing install
+// that never fired the activation hook (upgraded in place, or restored via
+// file-drop) still gets the pages on the next front-end hit.
+add_action( 'init', 'tj360p_ensure_pages', 20 );
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'tj360p_daily_digest' );
