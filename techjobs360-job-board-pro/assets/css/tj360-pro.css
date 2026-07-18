@@ -38,6 +38,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tj-badge {
   align-items: center;
   background: var(--tj-surface-2);
+  border: 1px solid transparent;
   border-radius: 999px;
   color: var(--tj-muted);
   display: inline-flex;
@@ -52,6 +53,20 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .tj-badge--level { background: var(--tj-info-soft); color: var(--tj-info); }
 .tj-badge--salary { background: var(--tj-good-soft); color: var(--tj-good); }
 .tj-badge--featured { background: var(--tj-warn-soft); color: var(--tj-warn); }
+/* Dark mode: on the dark card surface the tinted washes read as muddy blobs.
+   A crisp inset hue-ring + a brighter label per pill fixes the blue-on-blue
+   contrast without changing the brand palette. */
+html[data-tj-theme="dark"] .tj-badge { color: var(--tj-muted); }
+html[data-tj-theme="dark"] .tj-badge--type,
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--level,
+html[data-tj-theme="dark"] .tj-badge--salary,
+html[data-tj-theme="dark"] .tj-badge--featured { border-color: currentColor; }
+html[data-tj-theme="dark"] .tj-badge--type { color: #c7bfff; }
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--salary { color: #6ee7b7; }
+html[data-tj-theme="dark"] .tj-badge--level { color: #93c5fd; }
+html[data-tj-theme="dark"] .tj-badge--featured { color: #fcd34d; }
 
 /* ─── Job cards ───────────────────────────────────────────── */
 .tj-jobs-list { display: grid; gap: 12px; }
@@ -134,18 +149,26 @@ html[data-tj-theme="dark"] .tj-logo--initials {
 }
 .tj-jcard__time { color: var(--tj-faint); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .tj-jcard__apply {
-  background: var(--tj-brand-soft);
+  background: var(--tj-brand);
+  border: 1px solid var(--tj-brand);
   border-radius: 999px;
-  color: var(--tj-brand);
+  color: var(--tj-on-brand);
   font-size: 13px;
   font-weight: 800;
-  padding: 8px 13px;
+  padding: 8px 14px;
   position: relative;
   text-decoration: none;
   white-space: nowrap;
-  z-index: 1;
+  z-index: 2;
 }
-.tj-jcard:hover .tj-jcard__apply { background: var(--tj-brand); color: var(--tj-on-brand); }
+.tj-jcard__apply:hover,
+.tj-jcard__apply:focus { background: var(--tj-brand-hover); border-color: var(--tj-brand-hover); color: var(--tj-on-brand); }
+.tj-jcard:hover .tj-jcard__apply { background: var(--tj-brand-hover); border-color: var(--tj-brand-hover); color: var(--tj-on-brand); }
+/* Force the apply chip's colors past Astra's .entry-content a rules — those
+   otherwise repaint it as underlined body-text color and swallow the arrow. */
+.tj-jcard .tj-jcard__apply,
+.tj-jcard .tj-jcard__apply:link,
+.tj-jcard .tj-jcard__apply:visited { color: var(--tj-on-brand) !important; text-decoration: none !important; }
 
 /* Save (bookmark) button */
 .tj-save {
@@ -159,10 +182,12 @@ html[data-tj-theme="dark"] .tj-logo--initials {
   position: relative;
   z-index: 1;
 }
-.tj-save svg { height: 18px; width: 18px; }
+.tj-save svg { height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tj-save svg path { fill: none !important; stroke: currentColor !important; }
 .tj-save:hover { color: var(--tj-brand); }
 .tj-save.is-saved { color: var(--tj-brand); }
-.tj-save.is-saved svg { fill: currentColor; }
+.tj-save.is-saved svg,
+.tj-save.is-saved svg path { fill: currentColor !important; }
 .tj-save--labelled {
   align-items: center;
   border: 1px solid var(--tj-border-strong);
@@ -414,10 +439,15 @@ html[data-tj-theme="dark"] .tj-featured-section { background: var(--tj-surface-2
   width: 46px;
   z-index: 9991;
 }
-.tj-dark-toggle svg { height: 21px; width: 21px; }
+.tj-dark-toggle svg { height: 21px; width: 21px; fill: none; stroke: currentColor; stroke-width: 2; }
 .tj-dark-toggle__moon { display: none; }
 html[data-tj-theme="dark"] .tj-dark-toggle__moon { display: block; }
 html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
+/* Astra sometimes repaints the toggle's SVG with a fill, hiding the glyph
+   behind a solid brand-color disc — force the outline treatment. */
+.tj-dark-toggle svg path,
+.tj-dark-toggle svg circle,
+.tj-dark-toggle svg line { fill: none !important; stroke: currentColor !important; }
 @media (max-width: 768px) {
   body.tj360p-single-job .tj-dark-toggle { bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
@@ -429,15 +459,138 @@ html[data-tj-theme="dark"] .tj-dark-toggle__sun { display: none; }
   border-radius: var(--tj-radius);
   box-shadow: var(--tj-shadow-sm);
 }
-ul.job_listings { border: 0; }
+.job_filters .search_jobs,
+.job_filters .search_categories,
+.job_filters .search_keywords,
+.job_filters .search_location,
+.job_filters label { color: var(--tj-text); }
+.job_filters input[type="text"],
+.job_filters input[type="search"],
+.job_filters select,
+.job_search_form input[type="text"],
+.job_search_form input[type="search"],
+.job_search_form select,
+.tj-archive-search input[type="text"],
+.tj-archive-search input[type="search"],
+.tj-archive-search select {
+  background: var(--tj-surface-2) !important;
+  border: 1px solid var(--tj-border-strong) !important;
+  border-radius: 10px !important;
+  color: var(--tj-text) !important;
+  min-height: 44px;
+  padding: 10px 12px;
+}
+.job_filters input[type="submit"],
+.job_search_form input[type="submit"],
+.job_filters button[type="submit"],
+.job_search_form button[type="submit"],
+.tj-archive-search button[type="submit"],
+.tj-archive-search input[type="submit"] {
+  background: var(--tj-brand) !important;
+  border: 1px solid var(--tj-brand) !important;
+  border-radius: 10px !important;
+  color: var(--tj-on-brand) !important;
+  cursor: pointer;
+  font-weight: 800 !important;
+  min-height: 44px;
+  padding: 10px 20px !important;
+}
+.job_filters input[type="submit"]:hover,
+.job_search_form input[type="submit"]:hover,
+.job_filters button[type="submit"]:hover,
+.job_search_form button[type="submit"]:hover,
+.tj-archive-search button[type="submit"]:hover,
+.tj-archive-search input[type="submit"]:hover {
+  background: var(--tj-brand-hover) !important;
+  border-color: var(--tj-brand-hover) !important;
+}
+/* Placeholder text needs its own color prop or it defaults to the input's
+   color at 54% alpha — invisible against the dark input in dark mode. */
+.job_filters input::placeholder,
+.job_search_form input::placeholder,
+.tj-archive-search input::placeholder { color: var(--tj-faint) !important; opacity: 1 !important; }
+ul.job_listings { border: 0; background: transparent; }
 ul.job_listings li.job_listing {
-  background: var(--tj-surface);
-  border: 1px solid var(--tj-border);
+  background: var(--tj-surface) !important;
+  border: 1px solid var(--tj-border) !important;
   border-radius: var(--tj-radius);
+  color: var(--tj-text);
   margin-bottom: 10px;
   transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 ul.job_listings li.job_listing:hover { border-color: var(--tj-brand); box-shadow: var(--tj-shadow); }
+/* WPJM's own .featured job_listing paints a cream (#fff8e5) fill via inline
+   styles + a dashed yellow left border. Muted on light, unreadable on dark.
+   Recolor with our warn tokens so the featured strip reads on both surfaces. */
+ul.job_listings li.job_listing.featured,
+ul.job_listings li.job_listing.job_position_featured {
+  background: var(--tj-surface) !important;
+  border-left: 3px solid var(--tj-accent, #ffb33d) !important;
+}
+html[data-tj-theme="dark"] ul.job_listings li.job_listing.featured,
+html[data-tj-theme="dark"] ul.job_listings li.job_listing.job_position_featured {
+  background: var(--tj-surface) !important;
+}
+/* Any Astra / WPJM sidebar widget — the CATEGORY panel on /jobs/ is a
+   .widget or .job_categories block — should inherit the surface tokens
+   instead of painting white on dark. */
+.widget,
+.widget-area,
+.wp-block-group,
+.wp-block-column,
+.job_categories,
+aside.sidebar { background: transparent; color: var(--tj-text); }
+html[data-tj-theme="dark"] .widget,
+html[data-tj-theme="dark"] .wp-block-group,
+html[data-tj-theme="dark"] .wp-block-column,
+html[data-tj-theme="dark"] .job_categories,
+html[data-tj-theme="dark"] aside.sidebar { color: var(--tj-text); }
+html[data-tj-theme="dark"] .widget-title,
+html[data-tj-theme="dark"] .widgettitle,
+html[data-tj-theme="dark"] .wp-block-heading { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .widget a,
+html[data-tj-theme="dark"] aside.sidebar a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .widget a:hover,
+html[data-tj-theme="dark"] aside.sidebar a:hover { color: var(--tj-brand) !important; }
+/* Any WPJM widget rendered as a boxed card (background: #fff baked in) */
+html[data-tj-theme="dark"] .widget_display_categories,
+html[data-tj-theme="dark"] .widget_categories,
+html[data-tj-theme="dark"] .widget_recent_jobs,
+html[data-tj-theme="dark"] .widget_widget_recent_jobs {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+}
+/* tj-sidebar (the CATEGORY panel on /jobs/) and any nested list-of-links */
+html[data-tj-theme="dark"] .tj-sidebar,
+html[data-tj-theme="dark"] .tj-sidebar > *,
+html[data-tj-theme="dark"] .tj-sidebar ul,
+html[data-tj-theme="dark"] .tj-sidebar li {
+  background: var(--tj-surface) !important;
+  color: var(--tj-text) !important;
+  border-color: var(--tj-border) !important;
+}
+html[data-tj-theme="dark"] .tj-sidebar a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-sidebar a:hover { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .tj-sidebar__title,
+html[data-tj-theme="dark"] .tj-sidebar h2,
+html[data-tj-theme="dark"] .tj-sidebar h3,
+html[data-tj-theme="dark"] .tj-sidebar h4 { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .is-active,
+html[data-tj-theme="dark"] .tj-sidebar .current,
+html[data-tj-theme="dark"] .tj-sidebar li.active > a { background: var(--tj-brand-soft) !important; color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .tj-sidebar .count,
+html[data-tj-theme="dark"] .tj-sidebar .tj-sidebar__count { color: var(--tj-muted) !important; }
+
+/* Related Search Ads / "Discover more" third-party wrapper — Google injects
+   a light-themed panel above the results. Force its container to blend into
+   the dark surface; the ad slots inside stay as Google renders them. */
+html[data-tj-theme="dark"] .tj-arc-wrap,
+html[data-tj-theme="dark"] .tj-discover-more,
+html[data-tj-theme="dark"] .adsbygoogle,
+html[data-tj-theme="dark"] .related-search-ads,
+html[data-tj-theme="dark"] ins.adsbygoogle { background: transparent !important; color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .tj-arc-wrap > *,
+html[data-tj-theme="dark"] .tj-discover-more > * { color: var(--tj-text); }
 
 /* ─── Responsive card collapse ────────────────────────────── */
 @media (max-width: 640px) {
@@ -463,4 +616,35 @@ ul.job_listings li.job_listing:hover { border-color: var(--tj-brand); box-shadow
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ─── OS dark-mode mirror ─────────────────────────────────────
+   Everything above already uses the design tokens, so the token
+   flip in tj360-critical.css covers most of the page. The rules
+   below re-apply the handful of theme-specific overrides that
+   are keyed to `html[data-tj-theme="dark"]` (dark logo initials,
+   featured wash, badges, toggle) whenever the visitor's browser
+   is in dark mode but the JS toggle hasn't run yet or was blocked.
+   Users who explicitly picked light mode still win via the
+   [data-tj-theme="light"] guard. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) .tj-logo--initials {
+    background: hsl(var(--tj-logo-h, 250), 30%, 24%);
+    border-color: hsl(var(--tj-logo-h, 250), 25%, 34%);
+    color: hsl(var(--tj-logo-h, 250), 70%, 80%);
+  }
+  html:not([data-tj-theme="light"]) .tj-featured-section { background: var(--tj-surface-2); }
+  html:not([data-tj-theme="light"]) .tj-badge { color: var(--tj-muted); }
+  html:not([data-tj-theme="light"]) .tj-badge--type,
+  html:not([data-tj-theme="light"]) .tj-badge--remote,
+  html:not([data-tj-theme="light"]) .tj-badge--level,
+  html:not([data-tj-theme="light"]) .tj-badge--salary,
+  html:not([data-tj-theme="light"]) .tj-badge--featured { border-color: currentColor; }
+  html:not([data-tj-theme="light"]) .tj-badge--type { color: #c7bfff; }
+  html:not([data-tj-theme="light"]) .tj-badge--remote,
+  html:not([data-tj-theme="light"]) .tj-badge--salary { color: #6ee7b7; }
+  html:not([data-tj-theme="light"]) .tj-badge--level { color: #93c5fd; }
+  html:not([data-tj-theme="light"]) .tj-badge--featured { color: #fcd34d; }
+  html:not([data-tj-theme="light"]) .tj-dark-toggle__moon { display: block; }
+  html:not([data-tj-theme="light"]) .tj-dark-toggle__sun { display: none; }
 }
