@@ -9,7 +9,7 @@ read when coming back to it after months away.
 |---|---|---|
 | `scraper.yml` | 4×/day (00:30, 06:30, 12:30, 18:30 UTC) | Scrapes jobs from all sources, posts to WordPress, submits new URLs to Google Indexing API + Bing IndexNow. **Health-gated**: skips cleanly if the site returns 5xx instead of hammering a struggling server. |
 | `maintenance.yml` | daily 05:20 UTC | Trashes junk/duplicate/foreign listings (reversible, 30-day retention), backfills empty excerpts. Health-gated. |
-| `site-health-monitor.yml` | daily 06:45 UTC | Checks the homepage is up and the newest job is <36h old. On failure **opens a GitHub issue labeled `site-health`** (you get an email). Closes it automatically on recovery. |
+| `site-health-monitor.yml` | hourly at :15 | Checks the homepage is up + fast, REST is responsive, and the newest job is <36h old. Also verifies the performance snippets are actually ACTIVE (uncached probe) and **self-heals by re-running the snippet deploy** if they regressed (the 2026-07-15 cancelled-run incident silently disabled the Speed Fix for 3 days). On failure **opens a GitHub issue labeled `site-health`** (you get an email). Closes it automatically on recovery. |
 | `keepalive.yml` | 1st + 15th monthly | Commits a timestamp and re-enables any workflow GitHub disabled — without this, GitHub kills ALL schedules after 60 days of repo inactivity. |
 
 **If something breaks while you're away, you'll get a GitHub email from the
