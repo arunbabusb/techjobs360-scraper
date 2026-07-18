@@ -109,16 +109,22 @@ function tj360p_category_visual( $name, $i = 0 ) {
 /* ─── Data access ────────────────────────────────────────────────────────── */
 
 /**
- * Term archive URL. On this site get_term_link() can return the raw
+ * Term archive URL. On this site get_term_link() returns the raw
  * `?taxonomy=…&term=…` fallback (taxonomy registered without pretty
- * rewrites); prefer the clean query-var form the site already uses
- * everywhere (`/?job_listing_category=slug`).
+ * rewrites), and the old `/?job_listing_category=slug` form is an
+ * UNREGISTERED query var — WordPress ignored it and served the rogue
+ * "Job Dashboard" blog archive instead (junk type-post entries, observed
+ * live 2026-07-18). Send category links to the real filtered job search:
+ * WPJM's [jobs] form on /jobs/ reads search_category and its AJAX
+ * results honour it. Other taxonomies land on /jobs/ unfiltered.
  */
 function tj360p_term_url( $term, $taxonomy ) {
 	$link = get_term_link( $term, $taxonomy );
 	if ( is_wp_error( $link ) || false !== strpos( (string) $link, 'taxonomy=' ) ) {
 		$slug = is_object( $term ) ? $term->slug : $term;
-		$link = home_url( '/?' . $taxonomy . '=' . rawurlencode( $slug ) );
+		$link = TJ360P_TAX_CATEGORY === $taxonomy
+			? add_query_arg( 'search_category', rawurlencode( $slug ), tj360p_jobs_page_url() )
+			: tj360p_jobs_page_url();
 	}
 	return $link;
 }
