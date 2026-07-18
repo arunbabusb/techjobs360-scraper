@@ -229,8 +229,29 @@ def deploy_folder_plugin(dir_path: str) -> bool:
                     slug, existing.get("version"), local_version)
         return True
 
+    # SAFETY GUARD: WP core REST POST /wp/v2/plugins on this install cannot
+    # accept zip uploads for a NEW install — it always tries the wp.org
+    # lookup and 404s with plugins_api_failed (see the comment block above
+    # SNIPPETS). If we go through with delete-then-install we'll take the
+    # plugin OFFLINE with no way to auto-recover (a folder plugin has too
+    # many files to inject as a Code Snippet). Only proceed when the caller
+    # has explicitly acknowledged they'll manually re-upload on failure.
+    force = "--force-folder-reinstall" in sys.argv
+    if existing and not force:
+        log.error(
+            "%s: repo v%s ≠ live v%s but folder-plugin reinstall via REST is "
+            "known-broken on this WP (see plugins_api_failed history). Skipping "
+            "to avoid taking the site offline. Update the plugin by uploading "
+            "the zip via wp-admin → Plugins → Add New → Upload Plugin, then "
+            "re-run to verify (or pass --force-folder-reinstall if you have a "
+            "manual recovery zip ready).",
+            slug, local_version, existing.get("version"))
+        return False
+
     if existing:
-        log.info("%s: replacing installed v%s with v%s", slug, existing.get("version"), local_version)
+        log.warning("%s: --force-folder-reinstall set; deleting live v%s. "
+                    "If the reinstall 404s the site will be missing the plugin!",
+                    slug, existing.get("version"))
         set_plugin_status(existing["plugin"], "inactive")
         if not delete_plugin(existing["plugin"]):
             log.warning("%s: failed to delete old version before reinstall.", slug)
@@ -257,7 +278,10 @@ def deploy_folder_plugin(dir_path: str) -> bool:
     if r.status_code in (200, 201):
         log.info("%s: installed and activated (v%s).", slug, local_version)
         return True
-    log.warning("%s: install failed (%s): %s", slug, r.status_code, r.text[:300])
+    log.error(
+        "%s: install failed (%s): %s -- the plugin is NOT present on the "
+        "server. Upload the repo's zip via wp-admin manually to restore.",
+        slug, r.status_code, r.text[:300])
     return False
 
 

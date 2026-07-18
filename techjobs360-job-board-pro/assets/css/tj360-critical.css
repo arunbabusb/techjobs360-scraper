@@ -35,20 +35,52 @@ html[data-tj-theme="dark"] {
   --tj-surface: #171a2f;
   --tj-surface-2: #1f2339;
   --tj-border: #2e334d;
-  --tj-border-strong: #424864;
-  --tj-text: #f2f4ff;
-  --tj-muted: #bfc4d6;
-  --tj-faint: #8b92ac;
-  --tj-brand: #a794ff;
-  --tj-on-brand: #14122b;
-  --tj-brand-soft: #282345;
-  --tj-brand-hover: #c0b3ff;
+  --tj-border-strong: #545c7a;
+  --tj-text: #ffffff;
+  --tj-muted: #d6dbee;
+  --tj-faint: #a0a7c1;
+  --tj-brand: #b7a6ff;
+  --tj-on-brand: #10122a;
+  --tj-brand-soft: #3a3168;
+  --tj-brand-hover: #d1c4ff;
+  --tj-good: #34d399;
   --tj-good-soft: #12352a;
-  --tj-warn-soft: #33290f;
+  --tj-warn: #fbbf24;
+  --tj-warn-soft: #3a2e10;
+  --tj-info: #7dd3fc;
   --tj-info-soft: #16283f;
   --tj-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
   --tj-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
+}
+/* OS dark-mode fallback — if the theme JS is delayed or blocked, users whose
+   browser is in dark mode still get a readable card instead of light-mode
+   text on Astra's dark chrome. Explicit [data-tj-theme="light"] wins over
+   this when the user opts back into light. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) {
+    --tj-bg: #0d1020;
+    --tj-surface: #171a2f;
+    --tj-surface-2: #1f2339;
+    --tj-border: #2e334d;
+    --tj-border-strong: #545c7a;
+    --tj-text: #ffffff;
+    --tj-muted: #d6dbee;
+    --tj-faint: #a0a7c1;
+    --tj-brand: #b7a6ff;
+    --tj-on-brand: #10122a;
+    --tj-brand-soft: #3a3168;
+    --tj-brand-hover: #d1c4ff;
+    --tj-good: #34d399;
+    --tj-good-soft: #12352a;
+    --tj-warn: #fbbf24;
+    --tj-warn-soft: #3a2e10;
+    --tj-info: #7dd3fc;
+    --tj-info-soft: #16283f;
+    --tj-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --tj-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+  }
 }
 body {
   background: var(--tj-bg);
@@ -187,13 +219,92 @@ body {
 .tj-category-card:hover .tj-category-card__arrow { color: var(--cat-color, var(--tj-brand)); transform: translateX(2px); }
 .tj-category-card__name, .tj-category-card__count { text-decoration: none; }
 /* Legacy shield: while the old pro-v9 / Additional-CSS layers are still
-   installed anywhere, their .tj-category-card rules (white !important
-   backgrounds, opacity:.15 icons) must not be able to blank our cards. */
-.tj-category-card { background: var(--tj-surface) !important; }
+   installed anywhere, their card rules (white !important backgrounds,
+   opacity:.15 icons) must not be able to blank our cards in dark mode.
+   Same treatment for tj-company-card and tj-jcard — the mobile
+   "Top Companies Hiring" grid was rendering as stark white tiles on
+   the dark body because their backgrounds weren't shielded. */
+.tj-category-card,
+.tj-company-card,
+.tj-jcard { background: var(--tj-surface) !important; border-color: var(--tj-border) !important; color: var(--tj-text) !important; }
 .tj-category-card__icon { opacity: 1 !important; }
-.tj-category-card__name { color: var(--tj-text) !important; }
-.tj-category-card__count { color: var(--tj-muted) !important; }
+.tj-category-card__name,
+.tj-company-card__name { color: var(--tj-text) !important; }
+.tj-category-card__count,
+.tj-company-card__count { color: var(--tj-muted) !important; }
 .tj-category-card__arrow { color: var(--tj-faint) !important; opacity: 1 !important; }
+/* Astra's mobile menu drawer (#ast-mobile-popup) is opened by the hamburger
+   toggle and its default background is #fff with dark menu links. Bake the
+   dark tokens onto every layer of the drawer so it doesn't flash bright
+   white on a dark-mode phone. */
+html[data-tj-theme="dark"] #ast-mobile-popup,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-drawer,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-content,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-inner,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-navigation,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu,
+html[data-tj-theme="dark"] .ast-mobile-header-buttons-fill,
+html[data-tj-theme="dark"] .ast-mobile-header-wrap,
+html[data-tj-theme="dark"] .ast-mobile-header-content { background: var(--tj-surface) !important; color: var(--tj-text) !important; border-color: var(--tj-border) !important; }
+/* Astra 4.x mobile menu uses `<a class="menu-link">` — not the bare
+   descendant selector `.menu-item a` — and their own theme CSS is more
+   specific than ours, so we have to name the exact class. Cover the
+   arrow icon inside the dropdown toggle too so the whole row reads. */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > li > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .dropdown-menu-toggle,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-header-navigation-arrow,
+html[data-tj-theme="dark"] #ast-mobile-popup a { color: var(--tj-text) !important; }
+/* Astra paints .menu-link with `background: #fff` on the mobile drawer,
+   so my color:white was landing on a white pill — white on white =
+   invisible. Force the anchor's background transparent so the row's
+   dark surface actually shows through. Same for the active-item wash
+   on .current-menu-item's anchor (was rendering as a lavender pill). */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu > .menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item > .menu-link { background: transparent !important; background-color: transparent !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item > .menu-link,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link:hover,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-link:focus { color: var(--tj-brand) !important; }
+/* the "Home" active-state row was rendering with a light lavender wash;
+   force the row's background so it matches the drawer surface. */
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current_page_item { background: var(--tj-surface) !important; }
+/* dropdown arrow svg on each parent menu item */
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-arrow-svg,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-header-navigation-arrow svg,
+html[data-tj-theme="dark"] #ast-mobile-popup .dropdown-menu-toggle svg { fill: currentColor !important; color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item-has-children .ast-menu-toggle,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-menu-toggle { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-toggle-close { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-toggle-close svg { fill: currentColor !important; }
+html[data-tj-theme="dark"] .ast-mobile-popup-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+/* divider between items — Astra draws a light border-bottom on each li */
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu > .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > .menu-item { border-color: var(--tj-border) !important; }
+/* OS dark-mode fallback for the same. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) #ast-mobile-popup,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-drawer,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-content,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-inner,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .main-navigation,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .main-header-menu,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .sub-menu,
+  html:not([data-tj-theme="light"]) .ast-mobile-header-content { background: var(--tj-surface) !important; color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) #ast-mobile-popup a { color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) .ast-mobile-popup-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+}
 /* Astra's .entry-content a underline rule outranks our component selectors —
    kill underlines on every card/button/chip with matching force. */
 .entry-content a.tj-category-card,
@@ -234,7 +345,19 @@ body {
 .tj-jcard__title { font-size: 16px; font-weight: 800; line-height: 1.32; margin: 0 0 5px; }
 .tj-jcard__title a { color: var(--tj-text); }
 .tj-jcard__meta { align-items: center; color: var(--tj-muted); display: flex; flex-wrap: wrap; font-size: 13.5px; gap: 4px 8px; margin: 0 0 9px; }
-.tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; gap: 8px; justify-content: space-between; text-align: right; }
+.tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; flex-shrink: 0; gap: 8px; justify-content: space-between; text-align: right; }
+/* Astra + legacy pro-v9 both hard-code h3/a colors that wash out job titles
+   in Chrome dark mode ("Inside Sales Engineer" rendering as dim gray on
+   #0d1020). Force our tokens so neither can override the card text. */
+.tj-jcard .tj-jcard__title,
+.tj-jcard .tj-jcard__title a,
+.tj-jcard .tj-jcard__title a:link,
+.tj-jcard .tj-jcard__title a:visited,
+.tj-jcard .tj-jcard__company { color: var(--tj-text) !important; }
+.tj-jcard .tj-jcard__meta,
+.tj-jcard .tj-jcard__location { color: var(--tj-muted) !important; }
+.tj-jcard .tj-jcard__title a:hover,
+.tj-jcard .tj-jcard__title a:focus { color: var(--tj-brand) !important; }
 @media (max-width: 640px) {
   .tj-jcard { gap: 12px; grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
   .tj-jcard__side { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
@@ -243,6 +366,112 @@ body {
 body.home .entry-header,
 body.home h1.entry-title { display: none !important; }
 body.home #primary { margin-top: 0; }
+
+/* ─── Astra site chrome, dark mode ──────────────────────────────
+   Astra's header ships a hard-coded white background and dark
+   menu links. In our dark theme it renders as a jarring white
+   bar on top of the #0d1020 body. Retokenise the whole header
+   strip (masthead + primary bar + dropdowns + mobile menu) plus
+   the #primary content wrapper and #colophon footer so the page
+   reads as one dark surface instead of three stacked layers. */
+html[data-tj-theme="dark"] #masthead,
+html[data-tj-theme="dark"] .site-header,
+html[data-tj-theme="dark"] .main-header-bar,
+html[data-tj-theme="dark"] .ast-primary-header-bar,
+html[data-tj-theme="dark"] #ast-desktop-header,
+html[data-tj-theme="dark"] #ast-mobile-header,
+html[data-tj-theme="dark"] .ast-above-header,
+html[data-tj-theme="dark"] .ast-below-header {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  color: var(--tj-text) !important;
+}
+html[data-tj-theme="dark"] .main-header-bar,
+html[data-tj-theme="dark"] .ast-primary-header-bar { border-bottom: 1px solid var(--tj-border) !important; }
+html[data-tj-theme="dark"] .site-title,
+html[data-tj-theme="dark"] .site-title a,
+html[data-tj-theme="dark"] .site-description,
+html[data-tj-theme="dark"] .main-header-menu > .menu-item > a,
+html[data-tj-theme="dark"] .main-header-menu a,
+html[data-tj-theme="dark"] .ast-header-woo-cart a,
+html[data-tj-theme="dark"] .ast-search-menu-icon a,
+html[data-tj-theme="dark"] .ast-mobile-menu-buttons-fill,
+html[data-tj-theme="dark"] .main-header-menu .sub-menu a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] .main-header-menu .current-menu-item > a,
+html[data-tj-theme="dark"] .main-header-menu a:hover,
+html[data-tj-theme="dark"] .main-header-menu a:focus { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] .main-header-menu .sub-menu,
+html[data-tj-theme="dark"] .ast-mobile-header-content {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  box-shadow: var(--tj-shadow);
+}
+html[data-tj-theme="dark"] #primary,
+html[data-tj-theme="dark"] .site-content,
+html[data-tj-theme="dark"] #content { background: transparent !important; }
+html[data-tj-theme="dark"] #colophon,
+html[data-tj-theme="dark"] .site-footer,
+html[data-tj-theme="dark"] .footer-adv,
+html[data-tj-theme="dark"] .footer-sml-layout,
+html[data-tj-theme="dark"] .footer-sml-section-1,
+html[data-tj-theme="dark"] .footer-sml-section-2 {
+  background: var(--tj-surface) !important;
+  border-color: var(--tj-border) !important;
+  color: var(--tj-text) !important;
+}
+html[data-tj-theme="dark"] #colophon a,
+html[data-tj-theme="dark"] .site-footer a { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] #colophon a:hover,
+html[data-tj-theme="dark"] .site-footer a:hover { color: var(--tj-brand) !important; }
+/* Ast page-title bar (the "Browse All Jobs" chunk on /jobs/) */
+html[data-tj-theme="dark"] .ast-archive-description,
+html[data-tj-theme="dark"] .ast-title-bar,
+html[data-tj-theme="dark"] .ast-single-post-order,
+html[data-tj-theme="dark"] .entry-content,
+html[data-tj-theme="dark"] .entry-content h1,
+html[data-tj-theme="dark"] .entry-content h2,
+html[data-tj-theme="dark"] .entry-content h3,
+html[data-tj-theme="dark"] .entry-content h4,
+html[data-tj-theme="dark"] .entry-content p,
+html[data-tj-theme="dark"] .entry-header,
+html[data-tj-theme="dark"] .entry-header .entry-title,
+html[data-tj-theme="dark"] .ast-single-post-order .entry-title,
+html[data-tj-theme="dark"] h1.entry-title,
+html[data-tj-theme="dark"] h1.page-title,
+html[data-tj-theme="dark"] .page-title,
+html[data-tj-theme="dark"] .ast-archive-title { color: var(--tj-text) !important; background: transparent !important; }
+/* Same story under the OS dark-mode fallback (JS toggle not run yet). */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) #masthead,
+  html:not([data-tj-theme="light"]) .site-header,
+  html:not([data-tj-theme="light"]) .main-header-bar,
+  html:not([data-tj-theme="light"]) .ast-primary-header-bar,
+  html:not([data-tj-theme="light"]) #ast-desktop-header,
+  html:not([data-tj-theme="light"]) #ast-mobile-header,
+  html:not([data-tj-theme="light"]) .ast-above-header,
+  html:not([data-tj-theme="light"]) .ast-below-header {
+    background: var(--tj-surface) !important;
+    border-color: var(--tj-border) !important;
+    color: var(--tj-text) !important;
+  }
+  html:not([data-tj-theme="light"]) .site-title,
+  html:not([data-tj-theme="light"]) .site-title a,
+  html:not([data-tj-theme="light"]) .main-header-menu a,
+  html:not([data-tj-theme="light"]) .main-header-menu .sub-menu a { color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) .main-header-menu .sub-menu,
+  html:not([data-tj-theme="light"]) .ast-mobile-header-content {
+    background: var(--tj-surface) !important;
+    border-color: var(--tj-border) !important;
+  }
+  html:not([data-tj-theme="light"]) #primary,
+  html:not([data-tj-theme="light"]) .site-content,
+  html:not([data-tj-theme="light"]) #content { background: transparent !important; }
+  html:not([data-tj-theme="light"]) #colophon,
+  html:not([data-tj-theme="light"]) .site-footer {
+    background: var(--tj-surface) !important;
+    color: var(--tj-text) !important;
+  }
+}
 
 /* Single job page — inlined (not in the deferred sheet) because this is the
    highest-traffic template and the only thing that used to give it dark-mode-
