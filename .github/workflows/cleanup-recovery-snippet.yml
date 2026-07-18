@@ -1,0 +1,51 @@
+name: Cleanup - deactivate emergency-restore snippet
+
+on:
+  workflow_dispatch:
+
+# The "TJ360 Emergency Restore: job-board-pro" snippet was installed
+# during today's plugin outage recovery. It is idempotent (bails when the
+# plugin file exists) and safe to leave installed, but tidier to disable
+# now that the plugin is healthy. Uses the Code Snippets REST API — no
+# wp-admin needed.
+jobs:
+  deactivate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find and deactivate the recovery snippet
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, sys, json, urllib.request, base64
+
+          url = os.environ["WP_URL"].rstrip("/")
+          auth = base64.b64encode(f'{os.environ["WP_USERNAME"]}:{os.environ["WP_APP_PASSWORD"]}'.encode()).decode()
+          headers = {"Authorization": f"Basic {auth}", "Accept": "application/json",
+                     "User-Agent": "TJ360 cleanup"}
+
+          def req(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              r = urllib.request.Request(url + path, data=data, method=method,
+                                          headers={**headers, "Content-Type": "application/json"})
+              with urllib.request.urlopen(r, timeout=60) as resp:
+                  return resp.status, json.loads(resp.read().decode() or "null")
+
+          _, snippets = req("GET", "/wp-json/code-snippets/v1/snippets")
+          target = next((s for s in snippets if "TJ360 Emergency Restore" in s.get("name","")), None)
+          if not target:
+              print("no recovery snippet found — already gone")
+              sys.exit(0)
+          print(f"found snippet #{target['id']} active={target.get('active')}")
+          if not target.get("active"):
+              print("already inactive — no-op")
+              sys.exit(0)
+          s, resp = req("PATCH", f"/wp-json/code-snippets/v1/snippets/{target['id']}",
+                        {"active": False})
+          print(f"deactivate -> HTTP {s}, active={resp.get('active')}")
+          if s not in (200, 201) or resp.get("active"):
+              sys.exit("deactivate failed")
+          PY
