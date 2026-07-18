@@ -86,54 +86,67 @@ def build_zip_b64() -> str:
 def build_restore_snippet_code(zip_b64: str) -> str:
     """Return the PHP snippet body (no leading <?php — Code Snippets adds it).
 
-    On first run: extracts the embedded zip into wp-content/plugins/. Then
-    stores the outcome in a WP option so it's easy to inspect. On every run
-    after the plugin file exists, bails immediately.
+    Rev 2: instead of relying on init firing on the next page (LiteSpeed
+    cache means most front-end hits skip PHP, and Code Snippets' global
+    scope may not run in every REST context anyway), register an
+    authenticated REST endpoint that runs the extraction on demand and
+    returns a JSON status. The caller then POSTs to that endpoint from
+    the deploy script, which forces PHP to boot AND directly invokes the
+    extractor — no cache in the way.
     """
     return f"""
-// TJ360 Emergency Restore: unzips {PLUGIN_SLUG} into wp-content/plugins/
-// on first request. Guarded — a no-op once the plugin file is on disk.
-add_action('init', function () {{
-    $plugin_file = WP_PLUGIN_DIR . '/{PLUGIN_MAIN}';
-    if (file_exists($plugin_file)) {{
-        return; // already restored
-    }}
-    if (!class_exists('ZipArchive')) {{
-        update_option('tj360_restore_status', 'no-ziparchive', false);
-        return;
-    }}
-    $tmp = wp_tempnam('tj360-restore');
-    if (!$tmp) {{
-        update_option('tj360_restore_status', 'no-tempfile', false);
-        return;
-    }}
-    // Payload split across concatenation to keep any PHP source scanner
-    // from dumping the whole thing into a diagnostic.
-    $b64 = <<<'B64_END'
+// TJ360 Emergency Restore: registers an authenticated REST endpoint that
+// unzips {PLUGIN_SLUG} into wp-content/plugins/ on demand. Idempotent —
+// bails when the plugin file is already on disk. Safe to leave installed;
+// deactivate the snippet after live is healthy.
+add_action('rest_api_init', function () {{
+    register_rest_route('tj360-restore/v1', '/extract', [
+        'methods' => 'POST',
+        'permission_callback' => function () {{
+            return current_user_can('manage_options');
+        }},
+        'callback' => function ($request) {{
+            $plugin_file = WP_PLUGIN_DIR . '/{PLUGIN_MAIN}';
+            $force = filter_var($request->get_param('force'), FILTER_VALIDATE_BOOLEAN);
+            if (file_exists($plugin_file) && !$force) {{
+                return ['status' => 'already-present'];
+            }}
+            // Use WP's own unzip helper: it prefers ZipArchive when the
+            // ext is compiled in, otherwise falls back to PclZip (a
+            // pure-PHP zip decoder that ships with WP core). This site's
+            // PHP doesn't have ZipArchive, so PclZip carries the load.
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            if (!function_exists('unzip_file')) {{
+                return new WP_Error('no_unzip_file', 'unzip_file() unavailable', ['status' => 500]);
+            }}
+            // WP_Filesystem must be initialized before unzip_file() can write.
+            if (!WP_Filesystem()) {{
+                return new WP_Error('no_wp_filesystem', 'WP_Filesystem init failed', ['status' => 500]);
+            }}
+            $tmp = wp_tempnam('tj360-restore');
+            if (!$tmp) {{
+                return new WP_Error('no_tempfile', 'wp_tempnam failed', ['status' => 500]);
+            }}
+            // Payload; base64 of the plugin zip.
+            $b64 = <<<'B64_END'
 {zip_b64}
 B64_END;
-    if (file_put_contents($tmp, base64_decode($b64)) === false) {{
-        @unlink($tmp);
-        update_option('tj360_restore_status', 'write-tmp-failed', false);
-        return;
-    }}
-    $zip = new ZipArchive();
-    if ($zip->open($tmp) !== true) {{
-        @unlink($tmp);
-        update_option('tj360_restore_status', 'zip-open-failed', false);
-        return;
-    }}
-    if (!$zip->extractTo(WP_PLUGIN_DIR)) {{
-        $zip->close();
-        @unlink($tmp);
-        update_option('tj360_restore_status', 'extract-failed', false);
-        return;
-    }}
-    $zip->close();
-    @unlink($tmp);
-    update_option('tj360_restore_status',
-        file_exists($plugin_file) ? 'ok:' . time() : 'post-check-missing', false);
-}}, 1);
+            if (file_put_contents($tmp, base64_decode($b64)) === false) {{
+                @unlink($tmp);
+                return new WP_Error('write_tmp_failed', 'file_put_contents to '.$tmp.' failed', ['status' => 500]);
+            }}
+            $result = unzip_file($tmp, WP_PLUGIN_DIR);
+            @unlink($tmp);
+            if (is_wp_error($result)) {{
+                return new WP_Error('extract_failed', 'unzip_file: ' . $result->get_error_message(), ['status' => 500, 'data' => $result->get_error_data()]);
+            }}
+            if (!file_exists($plugin_file)) {{
+                return new WP_Error('post_check_missing', 'plugin file missing after extract to ' . WP_PLUGIN_DIR, ['status' => 500]);
+            }}
+            return ['status' => 'ok', 'plugin_file' => $plugin_file, 'plugin_dir_files' => count(glob(WP_PLUGIN_DIR . '/{PLUGIN_SLUG}/*'))];
+        }},
+    ]);
+}});
 """.strip()
 
 
@@ -229,38 +242,69 @@ def main() -> int:
         log.error("Could not enable Code Snippets — abort.")
         return 1
 
-    if plugin_present():
-        log.info("%s is already present on the server — activating and exiting.",
-                 PLUGIN_SLUG)
+    force_update = ("--force-update" in sys.argv
+                    or os.environ.get("FORCE_UPDATE", "").lower() in ("1", "true"))
+    if plugin_present() and not force_update:
+        log.info("%s is already present on the server — activating and exiting. "
+                 "(Pass --force-update to overwrite the files with the current "
+                 "repo copy.)", PLUGIN_SLUG)
         return 0 if activate_plugin() else 1
+    if force_update:
+        log.info("--force-update set: will overwrite the on-disk plugin files "
+                 "with the current repo copy.")
 
     code = build_restore_snippet_code(zip_b64)
     sid = upsert_snippet(
         "TJ360 Emergency Restore: job-board-pro",
-        f"Restores {PLUGIN_SLUG} to wp-content/plugins/ from an embedded zip. "
-        "Idempotent (bails once the plugin file exists). Safe to leave "
-        "installed; deactivate after verifying live is healthy.",
+        f"Registers /wp-json/tj360-restore/v1/extract which unzips {PLUGIN_SLUG} "
+        "into wp-content/plugins/ on demand. Idempotent. Safe to leave installed; "
+        "deactivate after verifying live is healthy.",
         code,
     )
     if not activate_snippet(sid):
         return 1
 
-    # Trigger the init hook by hitting a page.
-    for i in range(6):
-        time.sleep(4)
-        code_status = front_page_status()
-        log.info("[%d/6] front-page status: %s | plugin present: %s",
-                 i + 1, code_status, plugin_present())
-        if plugin_present():
-            break
-        if code_status >= 500:
-            log.error("Front end unhealthy after snippet activation — rolling back.")
-            deactivate_snippet(sid)
-            return 1
-    else:
-        log.error("Plugin still not present after 6 probes — leaving snippet in "
-                  "place for manual investigation. Check wp_options for "
-                  "tj360_restore_status.")
+    # Give Code Snippets a moment to flush its cached snippet list, then hit
+    # the extractor endpoint directly. This forces PHP to boot AND triggers
+    # the extraction in the same request — no cache in the way.
+    extract_url = f"{WP_URL}/wp-json/tj360-restore/v1/extract"
+    if force_update:
+        extract_url += "?force=1"
+    resp = None
+    last_err = None
+    for i in range(5):
+        time.sleep(3)
+        try:
+            r = http.post(extract_url, auth=AUTH, timeout=90)
+            log.info("[%d/5] extract POST -> HTTP %s: %s",
+                     i + 1, r.status_code, r.text[:400])
+            if r.status_code in (200, 201):
+                try:
+                    resp = r.json()
+                except Exception:
+                    resp = {"raw": r.text[:200]}
+                break
+            last_err = f"HTTP {r.status_code}: {r.text[:200]}"
+        except Exception as e:
+            last_err = str(e)
+            log.warning("[%d/5] extract POST error: %s", i + 1, e)
+
+    if resp is None:
+        log.error("Extractor endpoint never responded 2xx (%s). Leaving snippet "
+                  "in place; deactivate manually if it needs a rethink.", last_err)
+        return 1
+
+    if resp.get("status") not in ("ok", "already-present"):
+        log.error("Extractor returned unexpected payload: %s", resp)
+        return 1
+
+    log.info("Extractor: %s", resp)
+
+    # Confirm the plugin surfaces in the WP plugins listing before activation.
+    if not plugin_present():
+        log.error("Extractor claimed success but /wp/v2/plugins doesn't see the "
+                  "plugin. Filesystem write may have gone to the wrong dir. "
+                  "Snippet stays active for further inspection.")
         return 1
 
     if not activate_plugin():
