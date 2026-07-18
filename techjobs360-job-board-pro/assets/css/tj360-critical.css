@@ -219,13 +219,57 @@ body {
 .tj-category-card:hover .tj-category-card__arrow { color: var(--cat-color, var(--tj-brand)); transform: translateX(2px); }
 .tj-category-card__name, .tj-category-card__count { text-decoration: none; }
 /* Legacy shield: while the old pro-v9 / Additional-CSS layers are still
-   installed anywhere, their .tj-category-card rules (white !important
-   backgrounds, opacity:.15 icons) must not be able to blank our cards. */
-.tj-category-card { background: var(--tj-surface) !important; }
+   installed anywhere, their card rules (white !important backgrounds,
+   opacity:.15 icons) must not be able to blank our cards in dark mode.
+   Same treatment for tj-company-card and tj-jcard — the mobile
+   "Top Companies Hiring" grid was rendering as stark white tiles on
+   the dark body because their backgrounds weren't shielded. */
+.tj-category-card,
+.tj-company-card,
+.tj-jcard { background: var(--tj-surface) !important; border-color: var(--tj-border) !important; color: var(--tj-text) !important; }
 .tj-category-card__icon { opacity: 1 !important; }
-.tj-category-card__name { color: var(--tj-text) !important; }
-.tj-category-card__count { color: var(--tj-muted) !important; }
+.tj-category-card__name,
+.tj-company-card__name { color: var(--tj-text) !important; }
+.tj-category-card__count,
+.tj-company-card__count { color: var(--tj-muted) !important; }
 .tj-category-card__arrow { color: var(--tj-faint) !important; opacity: 1 !important; }
+/* Astra's mobile menu drawer (#ast-mobile-popup) is opened by the hamburger
+   toggle and its default background is #fff with dark menu links. Bake the
+   dark tokens onto every layer of the drawer so it doesn't flash bright
+   white on a dark-mode phone. */
+html[data-tj-theme="dark"] #ast-mobile-popup,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-drawer,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-content,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-mobile-popup-inner,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-navigation,
+html[data-tj-theme="dark"] #ast-mobile-popup .main-header-menu,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu,
+html[data-tj-theme="dark"] .ast-mobile-header-buttons-fill,
+html[data-tj-theme="dark"] .ast-mobile-header-wrap,
+html[data-tj-theme="dark"] .ast-mobile-header-content { background: var(--tj-surface) !important; color: var(--tj-text) !important; border-color: var(--tj-border) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a,
+html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu a,
+html[data-tj-theme="dark"] #ast-mobile-popup a { color: var(--tj-text) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item.current-menu-item > a,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a:hover,
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item a:focus { color: var(--tj-brand) !important; }
+html[data-tj-theme="dark"] #ast-mobile-popup .menu-item-has-children .ast-menu-toggle,
+html[data-tj-theme="dark"] #ast-mobile-popup .ast-menu-toggle { color: var(--tj-muted) !important; }
+html[data-tj-theme="dark"] .ast-mobile-popup-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+/* OS dark-mode fallback for the same. */
+@media (prefers-color-scheme: dark) {
+  html:not([data-tj-theme="light"]) #ast-mobile-popup,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-drawer,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-content,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .ast-mobile-popup-inner,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .main-navigation,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .main-header-menu,
+  html:not([data-tj-theme="light"]) #ast-mobile-popup .sub-menu,
+  html:not([data-tj-theme="light"]) .ast-mobile-header-content { background: var(--tj-surface) !important; color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) #ast-mobile-popup a { color: var(--tj-text) !important; }
+  html:not([data-tj-theme="light"]) .ast-mobile-popup-overlay { background: rgba(0, 0, 0, 0.55) !important; }
+}
 /* Astra's .entry-content a underline rule outranks our component selectors —
    kill underlines on every card/button/chip with matching force. */
 .entry-content a.tj-category-card,

@@ -105,9 +105,10 @@ add_action('rest_api_init', function () {{
         'permission_callback' => function () {{
             return current_user_can('manage_options');
         }},
-        'callback' => function () {{
+        'callback' => function ($request) {{
             $plugin_file = WP_PLUGIN_DIR . '/{PLUGIN_MAIN}';
-            if (file_exists($plugin_file)) {{
+            $force = filter_var($request->get_param('force'), FILTER_VALIDATE_BOOLEAN);
+            if (file_exists($plugin_file) && !$force) {{
                 return ['status' => 'already-present'];
             }}
             // Use WP's own unzip helper: it prefers ZipArchive when the
@@ -241,10 +242,16 @@ def main() -> int:
         log.error("Could not enable Code Snippets — abort.")
         return 1
 
-    if plugin_present():
-        log.info("%s is already present on the server — activating and exiting.",
-                 PLUGIN_SLUG)
+    force_update = ("--force-update" in sys.argv
+                    or os.environ.get("FORCE_UPDATE", "").lower() in ("1", "true"))
+    if plugin_present() and not force_update:
+        log.info("%s is already present on the server — activating and exiting. "
+                 "(Pass --force-update to overwrite the files with the current "
+                 "repo copy.)", PLUGIN_SLUG)
         return 0 if activate_plugin() else 1
+    if force_update:
+        log.info("--force-update set: will overwrite the on-disk plugin files "
+                 "with the current repo copy.")
 
     code = build_restore_snippet_code(zip_b64)
     sid = upsert_snippet(
@@ -261,6 +268,8 @@ def main() -> int:
     # the extractor endpoint directly. This forces PHP to boot AND triggers
     # the extraction in the same request — no cache in the way.
     extract_url = f"{WP_URL}/wp-json/tj360-restore/v1/extract"
+    if force_update:
+        extract_url += "?force=1"
     resp = None
     last_err = None
     for i in range(5):
