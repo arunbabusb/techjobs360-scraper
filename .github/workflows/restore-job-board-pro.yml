@@ -2,6 +2,15 @@ name: Emergency Restore - techjobs360-job-board-pro
 
 on:
   workflow_dispatch:
+    inputs:
+      force_update:
+        description: "Overwrite the on-disk plugin files with the repo copy (use to push CSS updates while the plugin is already present)."
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
 
 jobs:
   restore:
@@ -22,4 +31,5 @@ jobs:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          FORCE_UPDATE: ${{ inputs.force_update }}
         run: python restore_job_board_pro.py
