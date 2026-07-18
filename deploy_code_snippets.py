@@ -508,6 +508,14 @@ def main() -> int:
          "noindexed), permanently deletes trash >30 days old. Bounded batches. "
          "Source: techjobs360-job-retention.php (repo).",
          php_body("techjobs360-job-retention.php")),
+        ("TJ360 UI Guard",
+         "Keeps AdSense Ad Intents out of functional UI (google-anno-skip on "
+         "hero/stats/company box/breadcrumbs/counters), hides auto 'Discover "
+         "more' units injected above the h1, fixes the double breadcrumb "
+         "separator, noindexes saved-jobs/job-alerts, meta descriptions for "
+         "About/Contact, adds the missing footer nav. "
+         "Source: techjobs360-ui-guard.php (repo).",
+         php_body("techjobs360-ui-guard.php")),
     ]
 
     ids = []

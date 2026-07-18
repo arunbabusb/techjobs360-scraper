@@ -119,6 +119,31 @@ NON_TECH_ROLE_PATTERNS = [
     re.compile(r"\b(registered nurse|care worker|social worker|support worker|teaching assistant|delivery driver|hgv driver|warehouse operative|housekeeper|receptionist|barista|bartender|sales assistant|retail assistant)\b"),
     re.compile(r"\b(hr|human resources) (manager|officer|advisor|administrator|business partner|generalist)\b"),
 ]
+
+# Stronger variant of the check above: titles that are non-tech occupations
+# outright. These are rejected on the TITLE alone even when the description
+# contains a tech word — company boilerplate ("we're a technology-driven
+# team…") was rescuing listings like "Merchandiser" at a flower company and
+# "Patient Care Specialist", all seen live on 2026-07-18. The only escape
+# hatch is a tech term in the title itself (e.g. "Procurement Systems
+# Engineer" stays; "Senior Director, Procurement" goes).
+STRONG_NON_TECH_TITLE_PATTERNS = [
+    re.compile(r"\b(merchandiser|florist|beautician|hairdresser|chef|cook|waiter|waitress|cleaner|caretaker|janitor|groundskeeper|security guard)\b"),
+    re.compile(r"\b(patient care|nurse|nursing|midwife|caregiver|care assistant|phlebotomist|dental|physiotherap|pharmacist|clinical research associate)\b"),
+    re.compile(r"\bprocurement\b(?!.{0,30}\b(engineer|developer|analyst|systems?)\b)"),
+    re.compile(r"\b(learning (and|&) development|l&d)\b.{0,20}\b(coordinator|manager|officer|advisor|partner|specialist)\b"),
+    re.compile(r"\b(talent acquisition|recruiter|recruitment consultant)\b"),
+    re.compile(r"\bbusiness development\b.{0,20}\b(executive|manager|representative|associate|fresher)\b"),
+    re.compile(r"\b(sales development representative|account executive|telesales|telemarketer|inside sales)\b"),
+    re.compile(r"\bcustomer (success|service|care)\b.{0,20}\b(manager|executive|representative|associate|agent|advisor)\b"),
+]
+# Title-level tech terms that veto the strong patterns above.
+TECH_TITLE_TERMS = (
+    "engineer", "developer", "software", "devops", "cloud", "programmer",
+    "sre", "data", "machine learning", "ml ", "ai ", " ai", "cyber", "qa",
+    "sdet", "architect", "sysadmin", "database", "network", "informatics",
+    "salesforce", "sap", "erp", "crm",
+)
 TECH_SIGNAL_TERMS = (
     "engineer", "developer", "software", "devops", "cloud", "programmer", "sre",
     "cybersecurity", "data engineer", "data scientist", "machine learning",
@@ -310,6 +335,14 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
         for pat in NON_TECH_ROLE_PATTERNS:
             if pat.search(title_lower):
                 return False, f"Non-tech role for a tech job board: {title[:60]}", 0
+
+    # Check 3h-strong: outright non-tech occupations — rejected on the title
+    # alone (description boilerplate doesn't rescue these; only a tech term in
+    # the title itself does).
+    if not any(term in title_lower for term in TECH_TITLE_TERMS):
+        for pat in STRONG_NON_TECH_TITLE_PATTERNS:
+            if pat.search(title_lower):
+                return False, f"Non-tech occupation title: {title[:60]}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:

@@ -8,7 +8,7 @@ read when coming back to it after months away.
 | Workflow | Schedule | What it does |
 |---|---|---|
 | `scraper.yml` | 4×/day (00:30, 06:30, 12:30, 18:30 UTC) | Scrapes jobs from all sources, posts to WordPress, submits new URLs to Google Indexing API + Bing IndexNow. **Health-gated**: skips cleanly if the site returns 5xx instead of hammering a struggling server. |
-| `maintenance.yml` | daily 05:20 UTC | Trashes junk/duplicate/foreign listings (reversible, 30-day retention), backfills empty excerpts. Health-gated. |
+| `maintenance.yml` | daily 05:20 UTC | **Repairs half-posted listings first** (`repair_half_posted_jobs.py`: fills empty `_company_name`/meta recovered from the post body, trashes retry-duplicate clusters, records their fingerprints in `posted_jobs.json` so the scraper stops re-posting them), then trashes junk/duplicate/foreign listings (reversible, 30-day retention), backfills empty excerpts. Health-gated. |
 | `site-health-monitor.yml` | hourly at :15 | Checks the homepage is up + fast, REST is responsive, and the newest job is <36h old. Also verifies the performance snippets are actually ACTIVE (uncached probe) and **self-heals by re-running the snippet deploy** if they regressed (the 2026-07-15 cancelled-run incident silently disabled the Speed Fix for 3 days). On failure **opens a GitHub issue labeled `site-health`** (you get an email). Closes it automatically on recovery. |
 | `keepalive.yml` | 1st + 15th monthly | Commits a timestamp and re-enables any workflow GitHub disabled — without this, GitHub kills ALL schedules after 60 days of repo inactivity. |
 | "TJ360 Job Retention" snippet (on the site, via WP-Cron) | twice daily | Trashes jobs whose `_job_expires` passed >14 days ago (they're already noindexed + out of the sitemap), permanently deletes trashed jobs >30 days old. Bounded batches (250/phase/run) so the DB stays lean without load spikes. Deployed/updated by `deploy-code-snippets.yml`. |
@@ -18,6 +18,9 @@ read when coming back to it after months away.
 
 ## Manual (workflow_dispatch) tools
 
+- `update-pages.yml` — replaces the placeholder About/Contact pages with real
+  content (only while they still say "Sample content"; never clobbers
+  owner-written copy). Run once with execute=true.
 - `cleanup-plugins.yml` — dry-run/execute removal of unnecessary plugins
 - `fix-jobs-page-seo.yml` — (re)applies the Jobs-page Rank Math meta fix
 - `check-plugin-status.yml` — read-only report of live plugin versions
