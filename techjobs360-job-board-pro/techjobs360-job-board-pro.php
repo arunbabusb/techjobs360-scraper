@@ -3,7 +3,7 @@
  * Plugin Name: TechJobs360 Job Board Pro
  * Plugin URI:  https://www.techjobs360.com
  * Description: The complete front-end suite for the TechJobs360 job board. Replaces the scattered pro-v9 / UI-kit / Additional-CSS patches with ONE plugin: server-rendered homepage sections driven by real taxonomy data (categories are always visible, with live counts), richer job cards (salary, work-mode, seniority badges, logo fallbacks), an upgraded single-job page (quick facts, related jobs, share/save, sticky mobile apply, expired notice), saved-jobs & recently-viewed, email job alerts with a daily digest, dark mode, and a performance module (transient caching, inline critical CSS, no admin-ajax skeletons).
- * Version:     1.5.0
+ * Version:     1.6.0
  * Author:      TechJobs360
  * License:     GPL-2.0-or-later
  * Text Domain: tj360p
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TJ360P_VERSION', '1.5.0' );
+define( 'TJ360P_VERSION', '1.6.0' );
 define( 'TJ360P_FILE', __FILE__ );
 define( 'TJ360P_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TJ360P_URL', plugin_dir_url( __FILE__ ) );
@@ -133,6 +133,78 @@ function tj360p_ensure_pages() {
 // that never fired the activation hook (upgraded in place, or restored via
 // file-drop) still gets the pages on the next front-end hit.
 add_action( 'init', 'tj360p_ensure_pages', 20 );
+
+/**
+ * Register the scraper-written meta for REST. The scraper POSTs
+ * _job_source (which feed created the listing) and _job_fingerprint
+ * (content dedup hash) on every insert, but WordPress silently DROPS
+ * underscore-prefixed meta from REST payloads unless it is registered
+ * with show_in_rest + an auth_callback. That registration used to live
+ * only in the fsposter-wjm-bridge plugin — whenever that plugin is
+ * inactive, every new job lands untagged (the daily quality report's
+ * "orphans" count: 682 of 704 new jobs in one 24h window). Registering
+ * here too makes source tagging independent of the bridge's status.
+ * register_post_meta is idempotent, so double registration while the
+ * bridge IS active is harmless.
+ */
+add_action( 'init', function () {
+	foreach ( array( '_job_source', '_job_fingerprint' ) as $key ) {
+		register_post_meta( 'job_listing', $key, array(
+			'show_in_rest'  => true,
+			'single'        => true,
+			'type'          => 'string',
+			'auth_callback' => function () {
+				return current_user_can( 'edit_posts' );
+			},
+		) );
+	}
+}, 5 );
+
+/**
+ * Run-once: decode stray HTML entities in job titles ("Design &amp;
+ * Layout Engineer"). Some feeds double-encode; the scraper's single
+ * html.unescape pass left one level behind, and older posts predate the
+ * unescape entirely (208 affected per the 2026-07-18 quality report).
+ * Batched at 120 per request so a cold hit never stalls; the guard
+ * option flips only when a scan pass finds nothing left to fix.
+ */
+add_action( 'init', function () {
+	if ( get_option( 'tj360p_titles_decoded_v1' ) ) {
+		return;
+	}
+	global $wpdb;
+	$rows = $wpdb->get_results(
+		"SELECT ID, post_title FROM {$wpdb->posts}
+		 WHERE post_type = 'job_listing' AND post_status IN ('publish', 'draft')
+		 AND post_title REGEXP '&(#[0-9]+|[a-zA-Z]{2,8});'
+		 LIMIT 120"
+	);
+	if ( ! $rows ) {
+		update_option( 'tj360p_titles_decoded_v1', 1, false );
+		return;
+	}
+	foreach ( $rows as $row ) {
+		$title = $row->post_title;
+		// Decode repeatedly: "&amp;amp;" needs two passes. Cap at 3.
+		for ( $i = 0; $i < 3; $i++ ) {
+			$decoded = html_entity_decode( $title, ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+			if ( $decoded === $title ) {
+				break;
+			}
+			$title = $decoded;
+		}
+		// Entity-encoded HTML is a known pollution vector on this site
+		// (&lt;div&gt;… in content) — decoding must never turn a title into
+		// live markup. Strip any tags the decode may have surfaced.
+		$title = trim( wp_strip_all_tags( $title ) );
+		if ( '' !== $title && $title !== $row->post_title ) {
+			// Direct query: wp_update_post would re-fire save hooks (channel
+			// poster, SEO enhancer, cache purges) for 200+ posts.
+			$wpdb->update( $wpdb->posts, array( 'post_title' => $title ), array( 'ID' => $row->ID ) );
+			clean_post_cache( $row->ID );
+		}
+	}
+}, 30 );
 
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'tj360p_daily_digest' );
