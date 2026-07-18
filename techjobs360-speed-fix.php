@@ -1,14 +1,14 @@
 <?php
 /**
  * Plugin Name: TechJobs360 Speed Fix
- * Description: Cuts per-page HTML weight and raises cache hit-ratio. 1) Ad Inserter: serve its ~83 KB frontend JS as one cacheable external file (official AI_EXTERNAL_JS switch) instead of inlining it into every page — LiteSpeed's inline-JS defer was base64-inflating that to ~110 KB of uncacheable payload per page view. 2) Front page: remove the legacy pro-v9 "tj360-pro-core-css"/"tj360-fixes-css" style blocks (~43 KB) that Job Board Pro's takeover dequeue cannot catch because they are echoed straight into wp_head. 3) Single job pages: raise the LiteSpeed TTL to 8 h — job content is static once published, and the sitewide 1 h TTL made the first visitor each hour eat a full uncached render. 4) One-shot LiteSpeed purge per plugin version so already-cached pages regenerate with the lighter markup.
- * Version: 1.1.1
+ * Description: Cuts per-page HTML weight and raises cache hit-ratio. 1) Ad Inserter: serve its ~83 KB frontend JS as one cacheable external file (official AI_EXTERNAL_JS switch) instead of inlining it into every page — LiteSpeed's inline-JS defer was base64-inflating that to ~110 KB of uncacheable payload per page view. 2) Front page: remove the legacy pro-v9 "tj360-pro-core-css"/"tj360-fixes-css" style blocks (~43 KB) that Job Board Pro's takeover dequeue cannot catch because they are echoed straight into wp_head. 3) Single job pages: raise the LiteSpeed TTL to 8 h — job content is static once published, and the sitewide 1 h TTL made the first visitor each hour eat a full uncached render. 4) One-shot LiteSpeed purge per plugin version so already-cached pages regenerate with the lighter markup. 5) Deleted /job/ URLs: serve a ~3 KB branded "job no longer available" page with 410 status instead of the full 380 KB themed 404 render (crawlers hit thousands of removed jobs; each hit was an uncached 3-5 s PHP render). 6) Flush Job Board Pro's section transients when a job is TRASHED, not just deleted — the maintenance cleanup trashes junk jobs, and the stale transients kept dead links in "Latest Jobs" on freshly cached homepages.
+ * Version: 1.2.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
-define('TJ360_SPEEDFIX_VERSION', '1.1.1');
+define('TJ360_SPEEDFIX_VERSION', '1.2.0');
 
 // ============================================================
 // 1. Ad Inserter: external JS file instead of inline.
@@ -146,4 +146,90 @@ function tj360_speedfix_stretch_purge_lock(): void {
     if (get_transient('tj360p_purge_lock')) {
         set_transient('tj360p_purge_lock', 1, 10 * MINUTE_IN_SECONDS);
     }
+}
+
+// ============================================================
+// 6. Deleted /job/ URLs: lightweight 410 instead of a full render.
+//
+// The SEO Enhancer's template_redirect@10 handler correctly sends
+// status 410 for removed job URLs, but then lets WordPress render
+// the entire themed 404 page — 380 KB of HTML, never cached
+// (nocache_headers), 2.7-4.7 s TTFB measured 2026-07-18. With
+// ~20k jobs cycling through publish→expire→delete, crawlers hit
+// removed URLs constantly and each hit burned a full PHP render.
+//
+// Run at priority 5 (before the enhancer's 10): send the 410 with
+// a ~3 KB self-contained page that routes the visitor to /jobs/,
+// ask LiteSpeed to cache it for a day (harmless no-op if LiteSpeed
+// refuses to cache non-200s), and exit before the theme loads.
+// The 410 status itself is unchanged — Google de-indexing behaviour
+// stays exactly as the SEO Enhancer set it up.
+// ============================================================
+
+add_action('template_redirect', 'tj360_speedfix_light_410', 5);
+function tj360_speedfix_light_410(): void {
+    if (is_admin() || is_user_logged_in()) return;
+    if (defined('DOING_AJAX') && DOING_AJAX) return;
+    if (!is_404()) return;
+    $method = isset($_SERVER['REQUEST_METHOD']) ? strtoupper((string) $_SERVER['REQUEST_METHOD']) : 'GET';
+    if ($method !== 'GET' && $method !== 'HEAD') return;
+    $base = apply_filters('tj360_job_url_base', '/job/');
+    $path = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
+    if ($base === '' || strpos($path, $base) !== 0) return;
+
+    status_header(410);
+    header('Content-Type: text/html; charset=utf-8');
+    // Let LiteSpeed keep a copy so repeat crawler hits don't re-render.
+    do_action('litespeed_control_force_cacheable');
+    do_action('litespeed_control_set_ttl', DAY_IN_SECONDS);
+
+    $jobs_url = esc_url(home_url('/jobs/'));
+    $home_url = esc_url(home_url('/'));
+    echo '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        . '<meta name="robots" content="noindex">'
+        . '<title>Job no longer available | TechJobs360</title>'
+        . '<style>'
+        . ':root{color-scheme:light dark}'
+        . 'body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f8f7ff;color:#1f2937}'
+        . '@media (prefers-color-scheme:dark){body{background:#111827;color:#e5e7eb}}'
+        . '.card{max-width:480px;margin:24px;padding:40px 32px;text-align:center;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(101,76,246,.10)}'
+        . '@media (prefers-color-scheme:dark){.card{background:#1f2937;box-shadow:0 10px 40px rgba(0,0,0,.4)}}'
+        . 'h1{font-size:22px;margin:0 0 8px}'
+        . 'p{margin:0 0 24px;line-height:1.6;opacity:.8}'
+        . '.btn{display:inline-block;margin:4px;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:600}'
+        . '.btn-primary{background:#654cf6;color:#fff}'
+        . '.btn-ghost{color:#654cf6;border:1.5px solid #654cf6}'
+        . '</style></head><body><div class="card">'
+        . '<h1>This job is no longer available</h1>'
+        . '<p>The listing has expired or been filled. Thousands of fresh tech jobs are posted on TechJobs360 every day &mdash; your next role is one click away.</p>'
+        . '<a class="btn btn-primary" href="' . $jobs_url . '">Browse live jobs</a>'
+        . '<a class="btn btn-ghost" href="' . $home_url . '">Go to homepage</a>'
+        . '</div></body></html>';
+    exit;
+}
+
+// ============================================================
+// 7. Flush Job Board Pro's transients when a job is TRASHED.
+//
+// JBP flushes its "Latest Jobs"/counts transients on
+// save_post_job_listing and deleted_post — but the daily
+// maintenance cleanup TRASHES junk jobs (reversible, 30-day
+// retention), and trashing fires neither hook. Result observed
+// 2026-07-18: a freshly cached homepage (cache age < 1 min) still
+// listed a job that 410s. Flush on trash too, once per request
+// (the cleanup trashes in batches), and drop the cached front
+// page so the next visitor gets a clean list.
+// ============================================================
+
+add_action('trashed_post', 'tj360_speedfix_flush_on_trash');
+function tj360_speedfix_flush_on_trash($post_id): void {
+    static $done = false;
+    if ($done) return;
+    if (get_post_type($post_id) !== 'job_listing') return;
+    if (!function_exists('tj360p_flush_caches')) return;
+    $done = true;
+    tj360p_flush_caches();
+    do_action('litespeed_purge_url', home_url('/'));
+    do_action('litespeed_purge_url', home_url('/jobs/'));
 }

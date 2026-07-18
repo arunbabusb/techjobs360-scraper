@@ -23,8 +23,10 @@ on:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
+      - uses: actions/checkout@v4
+
       - name: Check homepage, latency and job freshness
         id: probe
         run: |
@@ -84,6 +86,65 @@ jobs:
             echo "healthy=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # ── Performance-fix regression watchdog + self-heal ──────────────────
+      # The July 15 incident: cancelled snippet-deploy runs left the Speed
+      # Fix (and friends) deactivated, and for 3 days every page shipped
+      # ~150 KB of avoidable payload with nothing noticing. A unique query
+      # string forces an uncached PHP render, so this checks what the
+      # snippets actually DO right now, not what a stale cache remembers.
+      - name: Check performance fixes are active
+        id: snipprobe
+        if: steps.probe.outputs.healthy == 'true'
+        run: |
+          html=$(curl -s --max-time 60 -A "Mozilla/5.0 (TJ360 health monitor)" \
+            "https://www.techjobs360.com/?snipprobe=$(date +%s)" || true)
+          needs_heal=false
+          if echo "$html" | grep -q 'tj360-pro-core-css'; then
+            echo "Legacy pro-core CSS present — Speed Fix is NOT active."
+            needs_heal=true
+          fi
+          if ! echo "$html" | grep -q 'tj360-ad-recovery'; then
+            echo "Ad-recovery CSS missing — Ad Revenue Fix is NOT active."
+            needs_heal=true
+          fi
+          echo "needs_heal=$needs_heal" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-python@v5
+        if: steps.snipprobe.outputs.needs_heal == 'true'
+        with:
+          python-version: "3.11"
+
+      - name: Self-heal — redeploy and reactivate the snippet fixes
+        id: heal
+        if: steps.snipprobe.outputs.needs_heal == 'true'
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          pip install -q requests
+          if python deploy_code_snippets.py; then
+            echo "healed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "healed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report a failed self-heal on the alert issue
+        if: steps.heal.outputs.healed == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BODY=$(printf 'Performance fixes (Code Snippets) are inactive on the live site and the automatic redeploy FAILED on %s.\nCheck the site-health-monitor run logs, then run the "Deploy PHP fixes via Code Snippets REST" workflow manually.\n\nRuns: https://github.com/%s/actions\n' "$(date -u +'%F %H:%M UTC')" "$GITHUB_REPOSITORY")
+          existing=$(gh issue list -R "$GITHUB_REPOSITORY" --label site-health --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh label create site-health -R "$GITHUB_REPOSITORY" --color D93F0B --force
+            gh issue create -R "$GITHUB_REPOSITORY" \
+              --title "🚨 techjobs360.com performance fixes inactive (self-heal failed)" \
+              --label site-health --body "$BODY"
+          fi
+
       - name: Open or update alert issue
         if: steps.probe.outputs.healthy == 'false'
         env:
@@ -116,7 +177,7 @@ jobs:
           fi
 
       - name: Close alert issue when healthy again
-        if: steps.probe.outputs.healthy == 'true'
+        if: steps.probe.outputs.healthy == 'true' && steps.heal.outputs.healed != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

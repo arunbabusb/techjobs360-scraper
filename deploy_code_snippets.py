@@ -333,9 +333,17 @@ def list_snippets():
 
 
 def upsert_snippet(existing, name: str, desc: str, code: str):
-    payload = {"name": name, "desc": desc, "code": code,
-               "scope": "front-end", "priority": 10, "active": False}
+    # PRESERVE the live active state on updates. The old behaviour (always
+    # upsert as inactive, reactivate afterwards) meant a cancelled run left
+    # every snippet after the cancellation point OFF — exactly what happened
+    # on 2026-07-15 (two cancelled runs) and silently disabled the Speed Fix
+    # for three days. Payloads are php -l linted in CI before this runs, the
+    # snippets are front-end scope (a fatal can't take down REST/admin), and
+    # the caller health-checks the front page right after each upsert.
     match = next((s for s in existing if s.get("name") == name), None)
+    was_active = bool(match.get("active")) if match else False
+    payload = {"name": name, "desc": desc, "code": code,
+               "scope": "front-end", "priority": 10, "active": was_active}
     if match:
         r = http.put(f"{CS_API}/{match['id']}", auth=AUTH, json=payload, timeout=90)
     else:
@@ -344,7 +352,16 @@ def upsert_snippet(existing, name: str, desc: str, code: str):
         log.error("upsert %r failed (HTTP %s): %s", name, r.status_code, r.text[:300])
         return None
     sid = r.json().get("id")
-    log.info("upserted %r as snippet #%s (inactive)", name, sid)
+    log.info("upserted %r as snippet #%s (%s)", name, sid,
+             "kept active" if was_active else "inactive")
+    if was_active:
+        time.sleep(1)
+        code_now = front_page_status()
+        if code_now >= 500 or code_now == 0:
+            log.error("Front end unhealthy right after updating %r — rolling "
+                      "back to inactive.", name)
+            http.patch(f"{CS_API}/{sid}", auth=AUTH, json={"active": False}, timeout=90)
+            return None
     return sid
 
 
@@ -398,6 +415,16 @@ def verify_live() -> bool:
         canon_ok = f'rel="canonical" href="{WP_URL}/job-dashboard/"' not in jobs
         log.info("verify: /jobs/ title fixed: %s, canonical fixed: %s", title_ok, canon_ok)
         ok &= title_ok and canon_ok
+
+        # Speed Fix v1.2.0: a removed /job/ URL must return the lightweight
+        # 410 page (~3 KB), not the full themed 404 render (~380 KB). A
+        # made-up slug is always a cache miss, so this exercises live PHP.
+        gone = http.get(f"{WP_URL}/job/tj360-verify-gone-{int(time.time())}/",
+                        headers=UA, timeout=90)
+        gone_ok = gone.status_code == 410 and len(gone.text) < 20000
+        log.info("verify: removed-job URL -> HTTP %s, %d KB (light-410 ok: %s)",
+                 gone.status_code, len(gone.text) // 1024, gone_ok)
+        ok &= gone_ok
     except Exception as e:
         log.error("verification fetch failed: %s", e)
         ok = False
@@ -450,6 +477,11 @@ def main() -> int:
          "inline CSS on the front page, 8h LiteSpeed TTL for job singles, "
          "one-shot purge per version. Source: techjobs360-speed-fix.php (repo).",
          php_body("techjobs360-speed-fix.php")),
+        ("TJ360 Job Retention",
+         "Twice-daily WP-Cron sweep: trashes jobs expired >14 days (already "
+         "noindexed), permanently deletes trash >30 days old. Bounded batches. "
+         "Source: techjobs360-job-retention.php (repo).",
+         php_body("techjobs360-job-retention.php")),
     ]
 
     ids = []
