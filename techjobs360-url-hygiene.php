@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 URL & SEO Hygiene
  * Description: Collapses accidental double-slash URLs (…techjobs360.com//jobs/…) with a 301 redirect and normalizes them in rendered HTML so every category link resolves to one canonical, cacheable URL. Renders Rank Math breadcrumbs above single job listings when the theme doesn't. 301s the broken "/?job_listing_category=slug" homepage-card links (WordPress ignores that unregistered query var and served the rogue Job Dashboard blog archive instead — junk posts, wrong content) to the real filtered job search at /jobs/?search_category=slug, and rewrites those links in the page HTML so crawlers never see the redirecting form.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: TechJobs360
  */
 
@@ -57,13 +57,14 @@ function tj360h_route_taxonomy_queries(): void {
     if (rtrim($path, '/') === '/jobs') return; // never rewrite the target page
 
     $slug = '';
-    if (!empty($_GET['job_listing_category'])) {
-        $slug = (string) $_GET['job_listing_category'];
+    if (isset($_GET['job_listing_category']) && is_string($_GET['job_listing_category']) && $_GET['job_listing_category'] !== '') {
+        $slug = wp_unslash($_GET['job_listing_category']);
     } elseif (
-        !empty($_GET['taxonomy']) && !empty($_GET['term'])
+        isset($_GET['taxonomy'], $_GET['term'])
+        && is_string($_GET['taxonomy']) && is_string($_GET['term']) && $_GET['term'] !== ''
         && in_array($_GET['taxonomy'], array('job_listing_category', 'job_listing_type', 'job_listing_region'), true)
     ) {
-        $slug = $_GET['taxonomy'] === 'job_listing_category' ? (string) $_GET['term'] : '';
+        $slug = $_GET['taxonomy'] === 'job_listing_category' ? wp_unslash($_GET['term']) : '';
         if ($slug === '') { // type/region: no matching /jobs/ facet param — send to the search page unfiltered
             wp_safe_redirect(home_url('/jobs/'), 301);
             exit;
