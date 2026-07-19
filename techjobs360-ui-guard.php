@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 UI Guard
  * Description: Keeps AdSense "Ad Intents" auto-formats out of functional UI (hero, stats, company box, breadcrumbs, counters) via Google's documented google-anno-skip opt-out; hides auto-injected "Discover more" blocks that land ABOVE the page's h1; fixes the "› ›" double breadcrumb separator; noindexes the saved-jobs / job-alerts utility pages; supplies meta descriptions for About/Contact; adds the missing footer nav (About · Contact · Privacy).
- * Version: 1.0.0
+ * Version: 1.0.1
  * Author: TechJobs360
  *
  * Context (2026-07-18 live audit): AdSense Ad Intents was injecting link
@@ -41,15 +41,19 @@ add_action('wp_footer', function () {
      BEFORE the page h1 push the actual content below the fold on mobile.
      Hide any pre-h1 sibling that is (or wraps) such a unit. */
   function isIntentUnit(el) {
-    /* Only ad-intents / related-search units ("Discover more" lists, served
-       from syndicatedsearch.goog or marked google-anno-*) — never generic
-       display ads, which are legitimate above the h1. */
+    /* STRICT match on ad-intents / related-search units only ("Discover
+       more" lists, served from syndicatedsearch.goog or marked with
+       Google's own google-anno-* classes). v1.0.0 also matched elements
+       merely CONTAINING a [class*="google-anno"] descendant with empty
+       innerText — but our own google-anno-skip marker contains that
+       substring, and hidden-by-default UI (the mobile menu drawer, sticky
+       header clones) reports empty innerText, so the guard was hiding the
+       site's own navigation. Never match the skip marker, and never match
+       on empty text. */
     if (!el || el.nodeType !== 1) return false;
-    if (/(^|\s)google-anno/.test(el.className || '')) return true;
-    if (el.querySelector &&
-        el.querySelector('iframe[src*="syndicatedsearch"],[class*="google-anno"]')) {
-      var t = (el.innerText || '').trim();
-      return t === '' || /^Discover more/i.test(t);
+    if (/(^|\s)google-anno(?!-skip)/.test(el.className || '')) return true;
+    if (el.querySelector && el.querySelector('iframe[src*="syndicatedsearch"]')) {
+      return /^Discover more/i.test((el.innerText || '').trim());
     }
     return false;
   }
@@ -113,15 +117,21 @@ add_action('wp_footer', function () {
 add_action('wp_head', function () {
     ?>
 <style id="tj360-ui-guard-css">
-.tjobs-header-card [class*="google-anno"],
-.tjobs-company-name [class*="google-anno"],
-.tjobs-badges [class*="google-anno"],
-[class*="hero"] [class*="google-anno"],
-[class*="stats"] [class*="google-anno"],
-[class*="breadcrumb"] [class*="google-anno"],
-[class*="results-count"] [class*="google-anno"],
-[class*="jobs-found"] [class*="google-anno"],
-h1 [class*="google-anno"], h2 [class*="google-anno"], nav [class*="google-anno"] {
+/* :not(.google-anno-skip) is REQUIRED on every selector: our own opt-out
+   marker class contains the "google-anno" substring, so without it these
+   rules hide the very elements the guard marks — v1.0.0 did exactly that
+   and blanked the site's nav, mobile menu drawer, hero h1 and stats. */
+.tjobs-header-card [class*="google-anno"]:not(.google-anno-skip),
+.tjobs-company-name [class*="google-anno"]:not(.google-anno-skip),
+.tjobs-badges [class*="google-anno"]:not(.google-anno-skip),
+[class*="hero"] [class*="google-anno"]:not(.google-anno-skip),
+[class*="stats"] [class*="google-anno"]:not(.google-anno-skip),
+[class*="breadcrumb"] [class*="google-anno"]:not(.google-anno-skip),
+[class*="results-count"] [class*="google-anno"]:not(.google-anno-skip),
+[class*="jobs-found"] [class*="google-anno"]:not(.google-anno-skip),
+h1 [class*="google-anno"]:not(.google-anno-skip),
+h2 [class*="google-anno"]:not(.google-anno-skip),
+nav [class*="google-anno"]:not(.google-anno-skip) {
   display: none !important;
 }
 .rank-math-breadcrumb .separator + .separator { display: none; }
@@ -177,3 +187,14 @@ add_action('wp_footer', function () {
     }
     echo '</div>';
 }, 5);
+
+/* One-shot LiteSpeed purge so the v1.0.1 guard fix reaches cached pages now
+   (the v1.0.0 bug hid the nav/mobile-menu/hero on every cached page).
+   Versioned flag — bump it whenever a guard change must go out instantly. */
+add_action('init', function () {
+    if (get_option('tj360_ui_guard_purged_v101')) {
+        return;
+    }
+    update_option('tj360_ui_guard_purged_v101', 1, false);
+    do_action('litespeed_purge_all');
+});
