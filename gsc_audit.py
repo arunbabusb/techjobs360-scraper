@@ -41,13 +41,40 @@ WEBMASTERS = "https://www.googleapis.com/webmasters/v3"
 SEARCHCONSOLE = "https://searchconsole.googleapis.com/v1"
 
 
+def load_creds_dict(raw: str) -> dict:
+    """Parse the service-account secret however it was stored: raw JSON,
+    JSON wrapped in quotes, or base64-encoded JSON (this repo's secret is
+    NOT raw JSON — every Indexing API submission since the secret was added
+    crashed on json.loads at char 0, silently, behind continue-on-error)."""
+    candidates = [raw.strip(), raw.strip().strip("'\"")]
+    import base64
+    for c in list(candidates):
+        try:
+            candidates.append(base64.b64decode(c, validate=False).decode("utf-8"))
+        except Exception:
+            pass
+    for c in candidates:
+        try:
+            d = json.loads(c)
+            if isinstance(d, dict) and d.get("client_email"):
+                return d
+        except Exception:
+            continue
+    raise ValueError(
+        "GOOGLE_CREDENTIALS_JSON is neither JSON nor base64-encoded JSON "
+        "with a client_email — re-save the secret with the service account "
+        "key file's contents.")
+
+
 def get_session() -> requests.Session:
     creds_json = os.environ.get("GOOGLE_CREDENTIALS_JSON")
     if not creds_json:
         print("GOOGLE_CREDENTIALS_JSON not set", file=sys.stderr)
         sys.exit(1)
+    creds_dict = load_creds_dict(creds_json)
+    print(f"Service account: {creds_dict.get('client_email')}", file=sys.stderr)
     creds = service_account.Credentials.from_service_account_info(
-        json.loads(creds_json),
+        creds_dict,
         scopes=["https://www.googleapis.com/auth/webmasters"],
     )
     creds.refresh(Request())
