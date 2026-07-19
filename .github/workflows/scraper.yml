@@ -136,8 +136,30 @@ jobs:
               print("WordPress credentials missing — skipping URL submission")
               exit(0)
 
-          creds_json = os.environ["GOOGLE_CREDENTIALS_JSON"]
-          creds_dict = json.loads(creds_json)
+          # The secret is not necessarily raw JSON (this repo's copy wasn't:
+          # every submission run since it was added crashed on json.loads at
+          # char 0 behind continue-on-error, so Google was never pinged).
+          # Accept raw JSON, quoted JSON, or base64-encoded JSON.
+          import base64
+          raw = os.environ["GOOGLE_CREDENTIALS_JSON"]
+          creds_dict = None
+          cands = [raw.strip(), raw.strip().strip("'\"")]
+          for c in list(cands):
+              try:
+                  cands.append(base64.b64decode(c, validate=False).decode("utf-8"))
+              except Exception:
+                  pass
+          for c in cands:
+              try:
+                  d = json.loads(c)
+                  if isinstance(d, dict) and d.get("client_email"):
+                      creds_dict = d
+                      break
+              except Exception:
+                  continue
+          if creds_dict is None:
+              print("GOOGLE_CREDENTIALS_JSON is neither JSON nor base64 JSON — skipping submission")
+              exit(0)
 
           creds = service_account.Credentials.from_service_account_info(
               creds_dict,
