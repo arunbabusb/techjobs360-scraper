@@ -2,7 +2,7 @@
 /**
  * Plugin Name: TechJobs360 UI Guard
  * Description: Keeps AdSense "Ad Intents" auto-formats out of functional UI (hero, stats, company box, breadcrumbs, counters) via Google's documented google-anno-skip opt-out; hides auto-injected "Discover more" blocks that land ABOVE the page's h1; fixes the "› ›" double breadcrumb separator; noindexes the saved-jobs / job-alerts utility pages; supplies meta descriptions for About/Contact; adds the missing footer nav (About · Contact · Privacy).
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: TechJobs360
  *
  * Context (2026-07-18 live audit): AdSense Ad Intents was injecting link
@@ -51,8 +51,14 @@ add_action('wp_footer', function () {
        site's own navigation. Never match the skip marker, and never match
        on empty text. */
     if (!el || el.nodeType !== 1) return false;
-    if (/(^|\s)google-anno(?!-skip)/.test(el.className || '')) return true;
-    if (el.querySelector && el.querySelector('iframe[src*="syndicatedsearch"]')) {
+    if (/(^|\s)(google-anno(?!-skip)|google-aiuf|goog-rtopics)/.test(el.className || '')) return true;
+    /* Live DOM (2026-07-19): the auto-placed "Discover more" list renders as
+       div.google-auto-placed > ins.adsbygoogle > ... > div.google-aiuf with
+       div.goog-rtopics inside — native DOM, no iframe. Match those markers
+       (plus syndicatedsearch iframes) but ALWAYS require the literal
+       "Discover more" heading, so nothing else can ever qualify. */
+    if (el.querySelector && el.querySelector(
+        'iframe[src*="syndicatedsearch"], .google-aiuf, .goog-rtopics, [class*="google-anno"]:not(.google-anno-skip)')) {
       return /^Discover more/i.test((el.innerText || '').trim());
     }
     return false;
@@ -192,9 +198,9 @@ add_action('wp_footer', function () {
    (the v1.0.0 bug hid the nav/mobile-menu/hero on every cached page).
    Versioned flag — bump it whenever a guard change must go out instantly. */
 add_action('init', function () {
-    if (get_option('tj360_ui_guard_purged_v101')) {
+    if (get_option('tj360_ui_guard_purged_v102')) {
         return;
     }
-    update_option('tj360_ui_guard_purged_v101', 1, false);
+    update_option('tj360_ui_guard_purged_v102', 1, false);
     do_action('litespeed_purge_all');
 });
