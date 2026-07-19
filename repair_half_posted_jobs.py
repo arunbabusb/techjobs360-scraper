@@ -66,6 +66,7 @@ from typing import Dict, List, Optional, Tuple
 
 import requests
 
+from job_quality_filter import is_high_quality_job
 from job_scraper import job_fingerprint
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
@@ -140,6 +141,12 @@ def analyse_post(post: Dict) -> Dict:
 
     company = meta_company or parsed_company
     location = meta_location or parsed_location
+    # Plain-text sample of the body, kept so plan() can run the quality
+    # filter: patching a listing the junk sweep is about to trash wastes the
+    # per-run time budget (the 2026-07-19 run spent it on "Healthcare
+    # Recruiter"-grade backlog).
+    text_sample = re.sub(r"<[^>]+>", " ", content)
+    text_sample = re.sub(r"\s+", " ", html.unescape(text_sample)).strip()[:800]
     raw_date = (post.get("date_gmt") or post.get("date") or "").rstrip("Z")
     try:
         first_seen = int(datetime.fromisoformat(raw_date).timestamp())
@@ -159,6 +166,7 @@ def analyse_post(post: Dict) -> Dict:
         "date": post.get("date") or "",
         "first_seen": first_seen,
         "fingerprint": job_fingerprint(title, company, location),
+        "text_sample": text_sample,
     }
 
 
@@ -199,8 +207,26 @@ def plan(records: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
         for dup in rest:
             to_trash.append({**dup, "reason": f"retry duplicate of post {keeper['id']} (same fingerprint)"})
 
-    to_patch = [k for k in keepers
-                if (k["meta_missing"] or not k["has_fingerprint_meta"]) and k["company"]]
+    needs_patch = [k for k in keepers
+                   if (k["meta_missing"] or not k["has_fingerprint_meta"]) and k["company"]]
+    # Don't spend the time budget repairing listings the daily junk sweep is
+    # going to trash anyway — most of the historical meta-less backlog is
+    # exactly that kind of junk.
+    to_patch, junk_skipped = [], 0
+    for k in needs_patch:
+        ok, _reason, _score = is_high_quality_job({
+            "title": k["title"], "company": k["company"] or "Company",
+            "description": k["text_sample"] or "(no description)",
+            "url": k["apply_url"] or k["link"] or "https://example.com/x",
+            "location": k["location"],
+        })
+        if ok:
+            to_patch.append(k)
+        else:
+            junk_skipped += 1
+    if junk_skipped:
+        logger.info("Skipping %d meta-less posts that fail the quality filter "
+                    "— left for the junk sweep to trash.", junk_skipped)
     return to_trash, to_patch
 
 
@@ -361,9 +387,20 @@ def main() -> int:
     deadline = (start + args.time_budget_min * 60) if args.time_budget_min else None
     t_ok, t_fail = trash_posts(session, to_trash, deadline)
     p_ok, p_fail = patch_posts(session, to_patch, deadline)
-    logger.info("DONE mode=EXECUTE trashed=%d/%d patched=%d/%d dedup_added=%d",
-                t_ok, len(to_trash), p_ok, len(to_patch), added)
-    return 0 if (t_fail + p_fail) == 0 else 1
+    logger.info("DONE mode=EXECUTE trashed=%d/%d patched=%d/%d failed_writes=%d dedup_added=%d",
+                t_ok, len(to_trash), p_ok, len(to_patch), t_fail + p_fail, added)
+    # Transient per-item write failures (the slow host drops the odd
+    # connection) are retried naturally on the next run — they must NOT fail
+    # the step, or the workflow skips the dedup commit and every later
+    # maintenance step (exactly what run 29683404829 did over 5 write
+    # failures out of ~1600). Only a systemic failure — most writes failing —
+    # is worth a non-zero exit.
+    attempts = t_ok + t_fail + p_ok + p_fail
+    if attempts and (t_fail + p_fail) > max(10, attempts // 2):
+        logger.error("Majority of writes failed (%d/%d) — flagging the run.",
+                     t_fail + p_fail, attempts)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
