@@ -204,9 +204,14 @@ def plan(records: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
     return to_trash, to_patch
 
 
-def trash_posts(session: requests.Session, items: List[Dict]) -> Tuple[int, int]:
+def trash_posts(session: requests.Session, items: List[Dict],
+                deadline: Optional[float] = None) -> Tuple[int, int]:
     ok = failed = 0
     for i, item in enumerate(items, 1):
+        if deadline and time.time() > deadline:
+            logger.info("Time budget reached during trash phase (%d/%d done) — "
+                        "remainder picked up by the next scheduled run.", i - 1, len(items))
+            break
         url = f"{WP_URL}/?rest_route=/wp/v2/job-listings/{item['id']}"
         try:
             r = session.delete(url, timeout=30)  # no force => reversible Trash
@@ -224,9 +229,14 @@ def trash_posts(session: requests.Session, items: List[Dict]) -> Tuple[int, int]
     return ok, failed
 
 
-def patch_posts(session: requests.Session, items: List[Dict]) -> Tuple[int, int]:
+def patch_posts(session: requests.Session, items: List[Dict],
+                deadline: Optional[float] = None) -> Tuple[int, int]:
     ok = failed = 0
     for i, item in enumerate(items, 1):
+        if deadline and time.time() > deadline:
+            logger.info("Time budget reached during patch phase (%d/%d done) — "
+                        "remainder picked up by the next scheduled run.", i - 1, len(items))
+            break
         meta = {
             "_company_name": item["company"],
             "_job_fingerprint": item["fingerprint"],
@@ -300,12 +310,20 @@ def main() -> int:
     parser.add_argument("--max-pages", type=int, default=400)
     parser.add_argument("--dedup-file", default="",
                         help="Path to posted_jobs.json; kept posts' fingerprints are added so the scraper stops re-posting them")
+    parser.add_argument("--time-budget-min", type=int, default=0,
+                        help="Stop the write phases cleanly after this many minutes "
+                             "(0 = unlimited). The 2026-07-19 unbounded run spent 5h "
+                             "patching the historical backlog and hit the workflow "
+                             "timeout, which skipped every later maintenance step; a "
+                             "budgeted run always exits 0 in time and lets the next "
+                             "scheduled run continue where it left off.")
     args = parser.parse_args()
 
     if not (WP_USERNAME and WP_APP_PASSWORD):
         logger.error("WP_USERNAME / WP_APP_PASSWORD not set")
         return 2
 
+    start = time.time()
     session = wp_session()
     records = scan(session, args.max_pages)
     if not records:
@@ -315,6 +333,9 @@ def main() -> int:
     half_posted = [r for r in records if r["meta_missing"]]
     recovered = [r for r in half_posted if r["company"]]
     to_trash, to_patch = plan(records)
+    # Newest first: recent half-posts are the ones visitors (and Google) see
+    # on the homepage/jobs feed, so under a time budget they get fixed first.
+    to_patch.sort(key=lambda x: x["date"], reverse=True)
     logger.info("Posts with empty _company_name: %d (company recoverable for %d)",
                 len(half_posted), len(recovered))
     logger.info("Duplicate copies to trash: %d | kept posts needing meta patch: %d",
@@ -328,12 +349,18 @@ def main() -> int:
         logger.info("DONE mode=DRY-RUN trash=%d patch=%d", len(to_trash), len(to_patch))
         return 0
 
-    t_ok, t_fail = trash_posts(session, to_trash)
-    p_ok, p_fail = patch_posts(session, to_patch)
+    # Record fingerprints FIRST: this is what stops the scraper re-posting
+    # these jobs, it's cheap (local file), and it must not be lost if the
+    # write phases run out of time (on 2026-07-19 it sat after a 5h patch
+    # loop and never ran).
     added = 0
     if args.dedup_file:
         trashed_ids = {i["id"] for i in to_trash}
         added = update_dedup_file(args.dedup_file, records, trashed_ids)
+
+    deadline = (start + args.time_budget_min * 60) if args.time_budget_min else None
+    t_ok, t_fail = trash_posts(session, to_trash, deadline)
+    p_ok, p_fail = patch_posts(session, to_patch, deadline)
     logger.info("DONE mode=EXECUTE trashed=%d/%d patched=%d/%d dedup_added=%d",
                 t_ok, len(to_trash), p_ok, len(to_patch), added)
     return 0 if (t_fail + p_fail) == 0 else 1
