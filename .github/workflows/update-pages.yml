@@ -1,0 +1,39 @@
+name: Update About/Contact pages (replace placeholders)
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually update the pages (false = dry-run)'
+        type: boolean
+        required: true
+        default: false
+
+jobs:
+  update-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Update pages
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          if [ "${{ inputs.execute }}" = "true" ]; then
+            python update_site_pages.py --execute
+          else
+            python update_site_pages.py
+          fi
