@@ -1,0 +1,66 @@
+name: Search Console audit (traffic, sitemaps, index status)
+
+permissions:
+  contents: read
+  issues: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      inspect_jobs:
+        description: 'How many recent job URLs to URL-inspect'
+        required: false
+        default: '10'
+  schedule:
+    # Weekly, Monday 06:00 UTC — after the weekend's data settles.
+    - cron: '0 6 * * 1'
+
+jobs:
+  gsc-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install --quiet requests google-auth
+
+      - name: Run Search Console audit
+        env:
+          GOOGLE_CREDENTIALS_JSON: ${{ secrets.GOOGLE_CREDENTIALS_JSON }}
+          WP_URL: ${{ secrets.WP_URL }}
+        run: |
+          python gsc_audit.py --inspect-jobs "${{ inputs.inspect_jobs || '10' }}" --out gsc_report.md
+
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gsc-report
+          path: gsc_report.md
+          if-no-files-found: ignore
+
+      # Surface real problems the same way site-health does: one open issue,
+      # updated in place, so the owner gets an email without inbox spam.
+      - name: Open/update issue when the report contains problems
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f gsc_report.md ] || exit 0
+          if grep -qE '❌|⚠️|Week-over-week clicks: \*\*-[3-9][0-9]%' gsc_report.md; then
+            title="Search Console audit: problems detected"
+            existing=$(gh issue list --label search-console --state open --json number --jq '.[0].number' || true)
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" --body-file gsc_report.md
+            else
+              gh issue create --title "$title" --label search-console --body-file gsc_report.md || \
+              gh issue create --title "$title" --body-file gsc_report.md
+            fi
+          else
+            echo "No problems flagged in the report."
+          fi
