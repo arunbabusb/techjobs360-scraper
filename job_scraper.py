@@ -1086,6 +1086,66 @@ def _tag_source(jobs: List[Dict], source_label: str) -> List[Dict]:
 # -------------------------
 # Post to WordPress
 # -------------------------
+# Publishing on this shared host routinely takes longer than 30s (the publish
+# request fires inline channel-poster notifications and WPJM save hooks). A
+# client timeout shorter than the server's real work time is what created the
+# live duplicate clusters: the client gave up and retried while WP was still
+# finishing the insert, so every retry minted another copy — and because PHP
+# aborts when it notices the disconnect, those copies were half-written (post
+# inserted, meta/terms/logo never saved → the literal "Company" cards). See
+# repair_half_posted_jobs.py for cleaning up the ones that already exist.
+PUBLISH_TIMEOUT = 90
+
+
+def _find_job_listing_by_slug(sess: requests.Session, slug: str) -> Optional[int]:
+    """Return the post ID of an existing job_listing with this slug, else None.
+
+    Used to make posting idempotent: before (and instead of) retrying a
+    publish whose response we never saw — timeout, connection reset, 5xx from
+    a proxy in front of a completed request — check whether WP actually
+    created the post. Retrying blind is how duplicates get minted.
+    """
+    try:
+        r = sess.get(
+            WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-listings",
+            params={"slug": slug, "status": "publish,draft,pending",
+                    "_fields": "id,slug"},
+            timeout=30,
+        )
+        if r.status_code == 200:
+            arr = r.json()
+            if isinstance(arr, list) and arr:
+                return arr[0].get("id")
+    except Exception as e:
+        logger.debug("Slug lookup failed for %r: %s", slug, e)
+    return None
+
+
+def _repair_partial_post(sess: requests.Session, post_id: int, payload: Dict) -> None:
+    """Re-send meta/terms/media to a post that may have been created by an
+    aborted request (client disconnect mid-request skips everything WP writes
+    after the post insert: WPJM meta, taxonomy terms, featured media). The
+    update is idempotent, so repairing an already-complete post is harmless."""
+    fixup = {k: payload[k] for k in
+             ("meta", "job-types", "job-categories", "job_listing_region",
+              "featured_media", "excerpt")
+             if k in payload}
+    if not fixup:
+        return
+    try:
+        r = sess.post(
+            WP_URL.rstrip("/") + f"/?rest_route=/wp/v2/job-listings/{post_id}",
+            json=fixup, timeout=PUBLISH_TIMEOUT,
+        )
+        if r.status_code == 200:
+            logger.info("Repaired meta/terms on existing post %s", post_id)
+        else:
+            logger.warning("Repair of post %s returned %s: %s",
+                           post_id, r.status_code, (r.text or "")[:200])
+    except Exception as e:
+        logger.warning("Repair of post %s failed: %s", post_id, e)
+
+
 def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials; cannot post.")
@@ -1432,7 +1492,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     last_body = ""
     for retry in range(3):
         try:
-            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
+            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=PUBLISH_TIMEOUT)
             if resp.status_code == 201:
                 logger.info("Posted to WP Job Manager (rest_route): %s", title)
                 return resp.json().get("id")
@@ -1446,6 +1506,18 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         except Exception as e:
             logger.warning("WP Job Manager (rest_route) post exception for %r (retry %d/3): %s",
                            title, retry + 1, e)
+        # A timeout / connection error / 5xx does NOT mean the post wasn't
+        # created — on this host it usually means WP was still working (or a
+        # proxy dropped the response) when the client gave up, and blind
+        # retries then mint duplicate listings. Check by slug before retrying;
+        # if the post exists, re-send meta/terms (the aborted request may have
+        # skipped them) and report success.
+        existing_id = _find_job_listing_by_slug(sess, slug)
+        if existing_id:
+            logger.info("Post already exists after failed attempt (id=%s) — repairing instead of retrying: %s",
+                        existing_id, title)
+            _repair_partial_post(sess, existing_id, job_manager_payload)
+            return existing_id
         if retry < 2:
             time.sleep(2 * (retry + 1))
 
@@ -1453,7 +1525,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         deduped_slug = f"{slug}-{random.getrandbits(24):06x}"[:180]
         job_manager_payload["slug"] = deduped_slug
         try:
-            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=30)
+            resp = sess.post(job_manager_endpoint, json=job_manager_payload, timeout=PUBLISH_TIMEOUT)
             if resp.status_code == 201:
                 logger.info("Posted to WP Job Manager (rest_route, de-duplicated slug): %s", title)
                 return resp.json().get("id")
@@ -1461,9 +1533,14 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
                            resp.status_code, title, (resp.text or "")[:300])
         except Exception as e:
             logger.warning("WP Job Manager (rest_route, de-duplicated slug) post exception for %r: %s", title, e)
+            existing_id = _find_job_listing_by_slug(sess, deduped_slug)
+            if existing_id:
+                logger.info("De-dup-slug post already exists (id=%s) — repairing: %s", existing_id, title)
+                _repair_partial_post(sess, existing_id, job_manager_payload)
+                return existing_id
 
     try:
-        resp = sess.post(job_manager_endpoint_direct, json=job_manager_payload, timeout=30)
+        resp = sess.post(job_manager_endpoint_direct, json=job_manager_payload, timeout=PUBLISH_TIMEOUT)
         if resp.status_code == 201:
             logger.info("Posted to WP Job Manager (wp-json): %s", title)
             return resp.json().get("id")
@@ -1471,6 +1548,11 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
                        resp.status_code, title, (resp.text or "")[:200])
     except Exception as e:
         logger.warning("WP Job Manager (wp-json) post exception for %r: %s", title, e)
+        existing_id = _find_job_listing_by_slug(sess, job_manager_payload.get("slug") or slug)
+        if existing_id:
+            logger.info("Post exists after wp-json exception (id=%s) — repairing: %s", existing_id, title)
+            _repair_partial_post(sess, existing_id, job_manager_payload)
+            return existing_id
 
     # No regular-post fallback: creating one produces an "Uncategorized" blog
     # post at a bare /slug/ URL, absent from /jobs/ search and job-categories,
