@@ -6,6 +6,12 @@ name: Site Maintenance (cleanup + excerpt backfill)
 permissions:
   contents: write
 
+# One maintenance run at a time: a long manual run overlapping the nightly
+# schedule means two sweeps writing to the same listings simultaneously.
+concurrency:
+  group: site-maintenance
+  cancel-in-progress: false
+
 on:
   # Re-enabled 2026-07-09: site verified healthy again. The health-gate step
   # below skips the run if the server is ever down.
@@ -62,8 +68,13 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
           EXECUTE: ${{ github.event_name == 'schedule' || inputs.execute }}
         run: |
+          # --time-budget-min keeps this step bounded: the historical backlog
+          # of meta-less posts is large and the host is slow, so an unbounded
+          # run (2026-07-19) hit the 300-min job timeout and every later step
+          # was skipped. A budgeted run exits cleanly and the next scheduled
+          # run continues where it left off (newest posts are fixed first).
           if [ "$EXECUTE" = "true" ]; then
-            python repair_half_posted_jobs.py --execute --dedup-file posted_jobs.json
+            python repair_half_posted_jobs.py --execute --dedup-file posted_jobs.json --time-budget-min 150
           else
             python repair_half_posted_jobs.py
           fi
