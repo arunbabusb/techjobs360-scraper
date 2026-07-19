@@ -79,8 +79,12 @@ jobs:
             python repair_half_posted_jobs.py
           fi
 
+      # always(): the recorded fingerprints are what stop the scraper from
+      # re-posting repaired jobs — they must be committed even when the
+      # repair step itself reports a failure (run 29683404829 lost 2438
+      # recorded entries because this step was skipped).
       - name: Commit dedup entries recorded by the repair step
-        if: ${{ github.event_name == 'schedule' || inputs.execute }}
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.execute) }}
         run: |
           if git diff --quiet posted_jobs.json; then
             echo "posted_jobs.json unchanged"; exit 0
@@ -93,6 +97,7 @@ jobs:
           git push origin "HEAD:${GITHUB_REF_NAME}"
 
       - name: Cleanup junk, foreign-language and duplicate jobs
+        if: ${{ always() }}
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
@@ -108,7 +113,7 @@ jobs:
           fi
 
       - name: Backfill empty excerpts (fixes FSPoster gibberish fallback)
-        if: ${{ github.event_name == 'schedule' || inputs.execute }}
+        if: ${{ always() && (github.event_name == 'schedule' || inputs.execute) }}
         env:
           WP_URL: ${{ secrets.WP_URL }}
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
