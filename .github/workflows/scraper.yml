@@ -84,28 +84,78 @@ jobs:
           AUTO_ROTATE: "true"
         run: python run_scraper_enriched.py
 
-      - name: Submit sitemap via IndexNow (Bing/Yandex)
+      - name: Submit new job URLs to IndexNow (Bing/Yandex/Seznam instant indexing)
         if: steps.health.outputs.healthy == 'true'
+        continue-on-error: true
         env:
           WP_URL: ${{ secrets.WP_URL }}
-          BING_API_KEY: ${{ secrets.BING_API_KEY }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: |
-          # Google's /ping endpoint was deprecated Jan 2024 — use Indexing API step below instead.
-          # Bing /ping is also gone (410). Use IndexNow for Bing/Yandex.
-          SITE="${WP_URL:-https://www.techjobs360.com}"
-          SITEMAP="${SITE}/sitemap_index.xml"
+          python3 - <<'PYEOF'
+          import os, json, requests
+          from datetime import datetime, timezone, timedelta
 
-          if [ -n "${BING_API_KEY:-}" ]; then
-            echo "Submitting sitemap to Bing via Webmaster API..."
-            STATUS=$(curl -s -o /dev/null -w "%{http_code}" \
-              -X POST "https://ssl.bing.com/webmaster/api.svc/json/SubmitSitemap?apikey=${BING_API_KEY}" \
-              -H "Content-Type: application/json; charset=utf-8" \
-              -d "{\"siteUrl\":\"${SITE}\",\"sitemap\":\"${SITEMAP}\"}")
-            echo "Bing sitemap submit: $STATUS"
-          else
-            echo "BING_API_KEY not set — skipping Bing sitemap submission"
-          fi
-          echo "Google: handled by Indexing API step below (deprecated /ping removed)"
+          WP_URL  = os.environ.get("WP_URL", "https://www.techjobs360.com").rstrip("/")
+          WP_USER = os.environ.get("WP_USERNAME", "")
+          WP_PASS = os.environ.get("WP_APP_PASSWORD", "")
+
+          # Must match the key constant in techjobs360-indexnow.php
+          KEY      = "7f3a2b8c4d9e1f5a0b6c3d8e2f4a7b1c"
+          HOST     = WP_URL.replace("https://", "").replace("http://", "").split("/")[0]
+          KEY_URL  = f"{WP_URL}/{KEY}.txt"
+
+          # Fetch jobs published in the last 7 hours (covers current + previous run)
+          since = (datetime.now(timezone.utc) - timedelta(hours=7)).strftime("%Y-%m-%dT%H:%M:%S")
+
+          urls, page = [], 1
+          while True:
+              try:
+                  r = requests.get(
+                      f"{WP_URL}/wp-json/wp/v2/job_listing",
+                      auth=(WP_USER, WP_PASS) if WP_USER else None,
+                      params={"per_page": 100, "page": page, "status": "publish",
+                              "after": since, "orderby": "date", "order": "desc"},
+                      timeout=30,
+                  )
+              except Exception as e:
+                  print(f"WP fetch error: {e}")
+                  break
+              if r.status_code != 200:
+                  print(f"WP API returned {r.status_code} — stopping")
+                  break
+              jobs = r.json()
+              if not isinstance(jobs, list) or not jobs:
+                  break
+              for job in jobs:
+                  url = job.get("link") or (job.get("guid") or {}).get("rendered", "")
+                  if url:
+                      urls.append(url)
+              total_pages = int(r.headers.get("X-WP-TotalPages", 1))
+              if page >= total_pages:
+                  break
+              page += 1
+
+          if not urls:
+              print("No new job URLs to submit to IndexNow — nothing scraped this run.")
+              exit(0)
+
+          # IndexNow accepts up to 10,000 URLs per request
+          batch = urls[:10000]
+          try:
+              resp = requests.post(
+                  "https://api.indexnow.org/IndexNow",
+                  json={"host": HOST, "key": KEY, "keyLocation": KEY_URL,
+                        "urlList": batch},
+                  headers={"Content-Type": "application/json; charset=utf-8"},
+                  timeout=30,
+              )
+              print(f"IndexNow: submitted {len(batch)} URLs — HTTP {resp.status_code}")
+              if resp.status_code not in (200, 202):
+                  print(f"Response: {resp.text[:300]}")
+          except Exception as e:
+              print(f"IndexNow submission failed: {e}")
+          PYEOF
 
       - name: Submit new job URLs to Google Indexing API
         if: steps.health.outputs.healthy == 'true'
