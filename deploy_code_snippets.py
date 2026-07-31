@@ -143,12 +143,14 @@ add_action('template_redirect', function () {
 }, -999);
 
 // One-shot LiteSpeed purge so all snippet fixes reach cached pages now
-// instead of after the 7-day TTL. Flag name is versioned — bumping it
-// re-purges on the next deploy.
+// instead of after the TTL. Flag name is versioned — bumping it
+// re-purges on the next deploy. Targeted (not purge_all) to avoid
+// the cache-stampede measured on 2026-07-15.
 add_action('init', function () {
-    if (get_option('tj360_snippets_purged_v4')) return;
-    update_option('tj360_snippets_purged_v4', 1, false);
-    do_action('litespeed_purge_all');
+    if (get_option('tj360_snippets_purged_v5')) return;
+    update_option('tj360_snippets_purged_v5', 1, false);
+    do_action('litespeed_purge_url', home_url('/'));
+    do_action('litespeed_purge_url', home_url('/jobs/'));
 });
 """
 
@@ -516,6 +518,22 @@ def main() -> int:
          "About/Contact, adds the missing footer nav. "
          "Source: techjobs360-ui-guard.php (repo).",
          php_body("techjobs360-ui-guard.php")),
+        ("TJ360 SEO Enhancer",
+         "JobPosting schema for Google for Jobs, meta descriptions, OG/Twitter "
+         "Card tags, canonical URLs, WebSite/Organisation/BreadcrumbList/FAQPage "
+         "schema, font preconnect hints, page title optimisation, noindex for "
+         "expired jobs (via Rank Math filter), 410 Gone for deleted job URLs, "
+         "Rank Math sitemap exclusion for expired listings, LiteSpeed cache "
+         "override for WP Job Manager shortcode pages. "
+         "Source: techjobs360-seo-enhancer.php (repo).",
+         php_body("techjobs360-seo-enhancer.php")),
+        ("TJ360 IndexNow",
+         "Serves the IndexNow key file at /{key}.txt for Bing/Yandex "
+         "verification. Auto-submits newly published job URLs to "
+         "api.indexnow.org on publish for instant crawling across all "
+         "IndexNow member search engines. No API credentials needed. "
+         "Source: techjobs360-indexnow.php (repo).",
+         php_body("techjobs360-indexnow.php")),
     ]
 
     ids = []
