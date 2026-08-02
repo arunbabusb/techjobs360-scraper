@@ -19,69 +19,124 @@ function techjobs360_add_job_posting_schema($data, $jsonld) {
 
     global $post;
 
-    $title = get_the_title($post);
-    $company = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
-    $location = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
-    $apply_url = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
-    $description = wp_strip_all_tags(get_the_content());
+    $title       = get_the_title($post);
+    $company     = get_post_meta($post->ID, '_company_name', true) ?: 'Company';
+    $location    = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
+    $apply_url   = get_post_meta($post->ID, '_application', true) ?: get_permalink($post);
     $date_posted = get_the_date('c', $post);
-    $valid_through = get_post_meta($post->ID, '_job_expires', true);
+    $work_mode   = get_post_meta($post->ID, '_tj_work_mode', true) ?: '';
 
-    // Truncate description
-    if (strlen($description) > 200) {
-        $description = substr($description, 0, 197) . '...';
+    // Description: use post excerpt if set, else strip content. Google needs ≥ 200 chars.
+    $description = get_the_excerpt($post);
+    if (empty($description)) {
+        $description = wp_strip_all_tags(get_the_content(null, false, $post));
+    }
+    $description = wp_strip_all_tags($description);
+    $description = preg_replace('/\s+/', ' ', $description);
+    $description = trim($description);
+    if (strlen($description) > 500) {
+        $description = substr($description, 0, 497) . '...';
     }
 
-    // Default valid through to 90 days
+    // validThrough: stored date or 90-day fallback
+    $valid_through = get_post_meta($post->ID, '_job_expires', true);
     if (empty($valid_through)) {
         $valid_through = date('c', strtotime($date_posted . ' +90 days'));
     } else {
         $valid_through = date('c', strtotime($valid_through));
     }
 
-    // Get company logo
+    // Company logo
     $company_logo = get_the_post_thumbnail_url($post, 'large');
     if (!$company_logo) {
         $company_logo = get_site_url() . '/wp-content/uploads/default-company-logo.png';
     }
 
-    // Add JobPosting schema
-    $data['JobPosting'] = [
-        '@type' => 'JobPosting',
-        '@id' => get_permalink($post) . '#jobposting',
-        'title' => $title,
-        'description' => $description,
-        'datePosted' => $date_posted,
-        'validThrough' => $valid_through,
-        'employmentType' => ['FULL_TIME', 'CONTRACTOR', 'PART_TIME'],
+    // employmentType: read from meta set by the scraper; fall back to job_listing_type taxonomy.
+    $et_map = [
+        'FULL_TIME'  => 'FULL_TIME',  'PART_TIME'  => 'PART_TIME',
+        'CONTRACTOR' => 'CONTRACTOR', 'INTERN'     => 'INTERN',
+        'TEMPORARY'  => 'TEMPORARY',
+    ];
+    $employment_type = strtoupper(get_post_meta($post->ID, '_tj_employment_type', true) ?: '');
+    if (!isset($et_map[$employment_type])) {
+        // Fall back to job_listing_type taxonomy term name
+        $type_terms = get_the_terms($post->ID, 'job_listing_type');
+        if ($type_terms && !is_wp_error($type_terms)) {
+            $term_name = strtolower($type_terms[0]->name);
+            if (strpos($term_name, 'part') !== false) {
+                $employment_type = 'PART_TIME';
+            } elseif (strpos($term_name, 'contract') !== false || strpos($term_name, 'freelance') !== false) {
+                $employment_type = 'CONTRACTOR';
+            } elseif (strpos($term_name, 'intern') !== false) {
+                $employment_type = 'INTERN';
+            } elseif (strpos($term_name, 'temp') !== false) {
+                $employment_type = 'TEMPORARY';
+            } else {
+                $employment_type = 'FULL_TIME';
+            }
+        } else {
+            $employment_type = 'FULL_TIME';
+        }
+    }
+
+    $job_posting = [
+        '@type'              => 'JobPosting',
+        '@id'                => get_permalink($post) . '#jobposting',
+        'title'              => $title,
+        'description'        => $description,
+        'datePosted'         => $date_posted,
+        'validThrough'       => $valid_through,
+        'employmentType'     => $employment_type,
         'hiringOrganization' => [
-            '@type' => 'Organization',
-            'name' => $company,
+            '@type'  => 'Organization',
+            'name'   => $company,
             'sameAs' => get_site_url(),
-            'logo' => $company_logo
+            'logo'   => $company_logo,
         ],
         'jobLocation' => [
-            '@type' => 'Place',
+            '@type'   => 'Place',
             'address' => [
-                '@type' => 'PostalAddress',
+                '@type'           => 'PostalAddress',
                 'addressLocality' => $location,
-                'addressRegion' => $location,
-                'addressCountry' => 'Worldwide'
-            ]
+                'addressCountry'  => 'Worldwide',
+            ],
         ],
-        'applicantLocationRequirements' => [
-            '@type' => 'Country',
-            'name' => 'Worldwide'
-        ],
-        'jobLocationType' => 'TELECOMMUTE',
-        'url' => get_permalink($post),
+        'url'         => get_permalink($post),
         'directApply' => true,
         'applicationContact' => [
             '@type' => 'ContactPoint',
-            'url' => $apply_url
-        ]
+            'url'   => $apply_url,
+        ],
     ];
 
+    // Remote-only fields: only valid when the job actually is remote
+    if ('remote' === $work_mode) {
+        $job_posting['jobLocationType']               = 'TELECOMMUTE';
+        $job_posting['applicantLocationRequirements'] = [
+            '@type' => 'Country',
+            'name'  => 'Worldwide',
+        ];
+    }
+
+    // baseSalary: only when the scraper stored salary data
+    $sal_min = (float) get_post_meta($post->ID, '_tj_salary_min', true);
+    $sal_max = (float) get_post_meta($post->ID, '_tj_salary_max', true);
+    if ($sal_min > 0) {
+        $currency = get_post_meta($post->ID, '_tj_salary_currency', true) ?: 'USD';
+        $job_posting['baseSalary'] = [
+            '@type'    => 'MonetaryAmount',
+            'currency' => strtoupper($currency),
+            'value'    => [
+                '@type'    => 'QuantitativeValue',
+                'minValue' => $sal_min,
+                'maxValue' => $sal_max > $sal_min ? $sal_max : $sal_min,
+                'unitText' => 'YEAR',
+            ],
+        ];
+    }
+
+    $data['JobPosting'] = $job_posting;
     return $data;
 }
 
@@ -226,16 +281,33 @@ function techjobs360_job_meta_description($description) {
 
     global $post;
 
-    $title = get_the_title($post);
-    $company = get_post_meta($post->ID, '_company_name', true) ?: 'a leading company';
+    $company  = get_post_meta($post->ID, '_company_name', true) ?: '';
     $location = get_post_meta($post->ID, '_job_location', true) ?: 'Remote';
 
-    return sprintf(
-        'Apply for %s at %s. %s. Remote work opportunity. Find tech jobs at TechJobs360.',
-        $title,
-        $company,
-        $location
-    );
+    // Use the stored post excerpt (set by the scraper) as the meta description base.
+    $excerpt = wp_strip_all_tags(get_the_excerpt($post));
+    $excerpt = preg_replace('/\s+/', ' ', trim($excerpt));
+
+    if (!empty($excerpt) && strlen($excerpt) >= 60) {
+        // Trim to ~155 chars at a word boundary so Google doesn't truncate mid-word.
+        if (strlen($excerpt) > 155) {
+            $excerpt = substr($excerpt, 0, 152);
+            $excerpt = substr($excerpt, 0, strrpos($excerpt, ' ')) . '...';
+        }
+        return $excerpt;
+    }
+
+    // Fallback: template string when excerpt is missing or too short.
+    $suffix = $location !== 'Remote' ? $location . '. Remote-friendly.' : 'Remote opportunity.';
+    $brand  = 'Find tech jobs at TechJobs360.';
+    $meta   = $company
+        ? sprintf('Apply for %s at %s. %s %s', get_the_title($post), $company, $suffix, $brand)
+        : sprintf('Apply for %s. %s %s', get_the_title($post), $suffix, $brand);
+
+    if (strlen($meta) > 155) {
+        $meta = substr($meta, 0, 152) . '...';
+    }
+    return $meta;
 }
 
 
