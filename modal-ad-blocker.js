@@ -142,14 +142,56 @@
         }
     }
 
-    // Block popunder-style window.open (those that pass a features string), but
-    // leave normal new-tab links and same-origin navigations alone.
+    // Block popunder-style window.open without breaking AdSense ad clicks.
+    //
+    // The old version blocked ANY window.open() with a features string. That
+    // catches AdSense anchor/vignette ads too: Google's auto-ad script runs in
+    // the top-level page context and calls window.open(url, '_blank',
+    // 'noopener,noreferrer') on ad click — a non-empty features string — so
+    // every ad click was silently dropped.
+    //
+    // Real popunders are identified by:
+    //   1. Off-screen coordinates in features (left=-9999, top=9999, etc.)
+    //   2. Tiny window dimensions (width=1, height=1)
+    //   3. URL pointing to a known hostile ad network
+    //
+    // Pure security strings ('noopener', 'noreferrer', 'noopener,noreferrer')
+    // carry no position/dimension info and must be allowed — they are used by
+    // AdSense and legitimate links alike.
     function guardWindowOpen() {
         var nativeOpen = window.open;
+        var OFFSCREEN_RE = /\b(left|top|screenX|screenY)\s*=\s*-?\d{4,}/i;
+        var TINY_DIM_RE  = /\b(width|height)\s*=\s*[0-9]\b/i;
+        var SAFE_FEATS_RE = /^(noopener|noreferrer|noopener,noreferrer|noreferrer,noopener)$/;
+
         window.open = function (url, target, features) {
+            // No features string → not a popup/popunder, always allow.
             if (!features) return nativeOpen.apply(this, arguments);
-            log('blocked window.open popup', url);
-            return null;
+
+            // Pure security-attribute strings carry no position/size info.
+            // AdSense and legitimate target="_blank" rel="noopener" links use these.
+            var clean = features.replace(/\s/g, '').toLowerCase();
+            if (SAFE_FEATS_RE.test(clean)) return nativeOpen.apply(this, arguments);
+
+            // Classic popunder: off-screen or sub-pixel window dimensions.
+            if (OFFSCREEN_RE.test(features) || TINY_DIM_RE.test(features)) {
+                log('blocked off-screen popup', url);
+                return null;
+            }
+
+            // Known hostile ad-network domains.
+            var urlLower = (url || '').toLowerCase();
+            for (var i = 0; i < CONFIG.blockedScriptSrc.length; i++) {
+                if (urlLower.indexOf(CONFIG.blockedScriptSrc[i]) !== -1) {
+                    log('blocked hostile-domain popup', url);
+                    return null;
+                }
+            }
+
+            // Any remaining window.open with a non-trivial features string is
+            // suspicious but not definitively hostile (some CMS share-dialogs use
+            // width/height). Allow it rather than risk silencing a legit click.
+            return nativeOpen.apply(this, arguments);
         };
     }
 
