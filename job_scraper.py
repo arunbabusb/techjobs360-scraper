@@ -1096,6 +1096,67 @@ def _tag_source(jobs: List[Dict], source_label: str) -> List[Dict]:
 # repair_half_posted_jobs.py for cleaning up the ones that already exist.
 PUBLISH_TIMEOUT = 90
 
+# ── Run-frequency guards ─────────────────────────────────────────────────────
+# Limit how often idempotent startup routines hit the WP REST API. Each
+# guard writes a tiny lock file in /tmp; subsequent calls within the window
+# return early so the API isn't hammered on every scheduled run.
+
+def _should_skip_with_guard(name: str, max_age_hours: float) -> bool:
+    lock_path = f"/tmp/tj360_guard_{name}"
+    try:
+        if time.time() - os.path.getmtime(lock_path) < max_age_hours * 3600:
+            return True
+    except FileNotFoundError:
+        pass
+    try:
+        with open(lock_path, "w") as _f:
+            _f.write(str(time.time()))
+    except OSError:
+        pass
+    return False
+
+
+# ── Salary extraction from description text ───────────────────────────────────
+_SALARY_RE = re.compile(
+    r'(?:USD|GBP|EUR|INR|AUD|CAD|\$|£|€|₹)\s*'
+    r'(\d{1,3}(?:,\d{3})*|\d+)([kK])?\b'
+    r'(?:\s*[-–—to]+\s*(?:USD|GBP|EUR|INR|AUD|CAD|\$|£|€|₹)?\s*'
+    r'(\d{1,3}(?:,\d{3})*|\d+)([kK])?\b)?',
+    re.IGNORECASE,
+)
+_CURRENCY_SYMBOLS = {'$': 'USD', '£': 'GBP', '€': 'EUR', '₹': 'INR'}
+
+
+def _extract_salary_from_text(text: str) -> Optional[Dict]:
+    """Extract an annual salary range from free-form description text.
+
+    Only extracts figures that look clearly annual (≥ $20k). Returns a dict
+    with min, max (annualised ints) and currency, or None.
+    """
+    if not text:
+        return None
+    seen = text[:3000]
+    for m in _SALARY_RE.finditer(seen):
+        full = m.group(0)
+        lo_s, lo_k, hi_s, hi_k = m.group(1), m.group(2), m.group(3), m.group(4)
+        if not lo_s:
+            continue
+        def _parse(s, k):
+            v = float(s.replace(',', ''))
+            return v * 1000 if k else v
+        lo_val = _parse(lo_s, lo_k)
+        hi_val = _parse(hi_s, hi_k) if hi_s else lo_val
+        # Plausibility: $20k–$10M annual
+        if lo_val < 20_000 or lo_val > 10_000_000:
+            continue
+        if hi_val < lo_val:
+            hi_val = lo_val
+        # Detect currency from the full match prefix character
+        cur_char = full.lstrip()[:1]
+        currency = _CURRENCY_SYMBOLS.get(cur_char, 'USD')
+        return {"min": int(lo_val), "max": int(hi_val), "currency": currency}
+    return None
+
 
 def _find_job_listing_by_slug(sess: requests.Session, slug: str) -> Optional[int]:
     """Return the post ID of an existing job_listing with this slug, else None.
@@ -1176,6 +1237,9 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     work_type = cls.get("work_type") or ""
     seniority = cls.get("seniority") or ""
     post_status = posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
+    # Compute role early so content (internal links) and category IDs share the same value.
+    role_key = cls.get("role") or "other"
+    role_label = ROLE_CATEGORY_LABELS.get(role_key) or DEFAULT_JOB_CATEGORY_NAME
 
     # SEO-friendly slug: title + company, no location (avoids duplicate slugs for remote roles)
     slug = slugify(f"{title}-{company}")[:180]
@@ -1205,28 +1269,6 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     posted_dt = datetime.utcnow()
     date_posted = posted_dt.strftime("%Y-%m-%d")
     valid_through = (posted_dt + timedelta(days=expiry_days)).strftime("%Y-%m-%d")
-
-    # schema.org JobPosting JSON-LD (Google Jobs / rich results)
-    schema: Dict = {
-        "@context": "https://schema.org",
-        "@type": "JobPosting",
-        "title": title,
-        "description": plain_desc,
-        "hiringOrganization": {"@type": "Organization", "name": company},
-        "jobLocation": {
-            "@type": "Place",
-            "address": {"@type": "PostalAddress", "addressLocality": location}
-        },
-        "datePosted": date_posted,
-        "validThrough": valid_through,
-        "employmentType": "FULL_TIME",
-        "directApply": True,
-    }
-    if apply_url:
-        schema["url"] = apply_url
-    if work_type == "remote":
-        schema["jobLocationType"] = "TELECOMMUTE"
-        schema["applicantLocationRequirements"] = {"@type": "Country", "name": "Worldwide"}
 
     # Location → WP job_listing_region term (country read from the location
     # string, else Remote/Global, else the continent being processed). Computed
@@ -1343,12 +1385,35 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         '.single_job_listing .company .company_logo:not([src]),'
         '.single_job_listing .company .company_logo[src=""],'
         'img.company_logo:not([src]),img.company_logo[src=""]{display:none!important}'
+        # Internal links
+        '.tjobs-related-links{font-size:.85rem;margin:1.5rem 0 .5rem;color:#64748b}'
+        '.tjobs-related-links a{color:#1a73e8;text-decoration:none}'
+        '.tjobs-related-links a:hover{text-decoration:underline}'
         '</style>'
     )
 
+    # Internal linking — passes PageRank to role category archives + company search
+    _related_parts: List[str] = []
+    if role_key != "other":
+        _role_slug = ROLE_CATEGORY_SLUGS.get(role_key, "")
+        if _role_slug:
+            _related_parts.append(
+                f'<a href="/job-category/{_role_slug}/">Browse more {role_label} jobs →</a>'
+            )
+    if company:
+        _related_parts.append(
+            f'<a href="/jobs/?search={quote(company)}">See all {company} jobs →</a>'
+        )
+    related_links_html = ""
+    if _related_parts:
+        related_links_html = (
+            f'<p class="tjobs-related-links">'
+            + " &nbsp;·&nbsp; ".join(_related_parts)
+            + "</p>"
+        )
+
     content = (
         f'{inline_css}\n'
-        f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>\n'
         f'<div class="tjobs-header-card">'
         f'<div class="tjobs-company-name">{company}</div>'
         f'<div class="tjobs-badges">{badges}</div>'
@@ -1356,6 +1421,7 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         f'{skills_html}\n'
         f'<div class="tjobs-description">{description_html}</div>\n'
         f'{apply_html}'
+        f'{related_links_html}'
     )
 
     # Detect employment type → WP Job Manager taxonomy term ID
@@ -1425,6 +1491,19 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
         filter_meta["_tj_salary_max"] = _sal_max
     if _raw.get("job_salary_currency"):
         filter_meta["_tj_salary_currency"] = str(_raw.get("job_salary_currency"))[:8]
+
+    # Salary fallback: extract from description text when JSearch didn't disclose it
+    if not filter_meta.get("_tj_salary_min"):
+        _sal_text = _extract_salary_from_text(description_raw)
+        if _sal_text:
+            filter_meta.setdefault("_tj_salary_min", _sal_text["min"])
+            filter_meta.setdefault("_tj_salary_max", _sal_text["max"])
+            filter_meta.setdefault("_tj_salary_currency", _sal_text["currency"])
+
+    # Employment type for schema.org (read by rankmath-job-fix.php)
+    _ET_MAP = {2: "FULL_TIME", 3: "PART_TIME", 248: "CONTRACTOR",
+               5: "CONTRACTOR", 6: "INTERN", 4: "TEMPORARY", 51: "FULL_TIME"}
+    filter_meta["_tj_employment_type"] = _ET_MAP.get(job_type_id, "FULL_TIME")
 
     # WP Job Manager payload
     job_manager_payload = {
@@ -1821,6 +1900,9 @@ def ensure_category_hierarchy(session=None) -> int:
     """
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         return 0
+    if _should_skip_with_guard("cat_hierarchy", 22):
+        logger.debug("category hierarchy guard: ran recently, skipping")
+        return 0
     sess = session or wp_session()
     base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job-categories"
     write = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/job-categories"  # WAF-safe fallback
@@ -2012,6 +2094,9 @@ def ensure_region_hierarchy(session=None) -> int:
     """Create the continent parents and nest each country region under its
     continent, for a clean two-level location menu. Idempotent / best-effort."""
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return 0
+    if _should_skip_with_guard("region_hierarchy", 22):
+        logger.debug("region hierarchy guard: ran recently, skipping")
         return 0
     sess = session or wp_session()
     base = WP_URL.rstrip("/") + "/wp-json/wp/v2/job_listing_region"
@@ -2214,6 +2299,9 @@ def validate_recent_meta(hours_back: int = 72) -> None:
     tj360-quick-facts HTML chips instead.
     """
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
+        return
+    if _should_skip_with_guard("validate_meta", 8):
+        logger.debug("validate_recent_meta guard: ran recently, skipping")
         return
     cutoff = (datetime.utcnow() - timedelta(hours=hours_back)).strftime("%Y-%m-%dT%H:%M:%S")
     sess = wp_session()
