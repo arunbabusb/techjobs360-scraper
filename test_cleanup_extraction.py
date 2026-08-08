@@ -19,7 +19,15 @@ Run: python test_cleanup_extraction.py    (exits non-zero on any failure)
 """
 import sys
 
-from cleanup_junk_jobs import extract_description, post_to_filter_job
+import requests
+
+import cleanup_junk_jobs
+from cleanup_junk_jobs import (
+    ScanIncomplete,
+    extract_description,
+    fetch_page,
+    post_to_filter_job,
+)
 from job_quality_filter import is_high_quality_job
 
 FAIL = 0
@@ -103,6 +111,87 @@ full_post = {"id": 2, "title": {"rendered": "Senior Software Engineer"},
              "meta": {"_company_name": "Acme Corp"}, "link": "https://techjobs360.com/job/2"}
 ok, reason, _ = is_high_quality_job(post_to_filter_job(full_post), require_full_description=True)
 check("full posting survives the strict path", ok, True)
+
+
+# ---------------------------------------------------------------------------
+# fetch_page: a slow host must not end the scan, and a broken one must not be
+# mistaken for an exhausted one.
+# ---------------------------------------------------------------------------
+cleanup_junk_jobs.FETCH_BACKOFF = 0          # no real waiting in tests
+cleanup_junk_jobs.SLEEP_BETWEEN_PAGES = 0
+
+
+class FakeResponse:
+    def __init__(self, status_code, payload=None, text=""):
+        self.status_code = status_code
+        self._payload = payload
+        self.text = text
+
+    def json(self):
+        if self._payload is None:
+            raise ValueError("no payload")
+        return self._payload
+
+
+class FakeSession:
+    """Replays a scripted list of outcomes; exceptions are raised, else returned."""
+
+    def __init__(self, outcomes):
+        self.outcomes = list(outcomes)
+        self.calls = 0
+
+    def get(self, url, params=None, timeout=None):
+        self.calls += 1
+        outcome = self.outcomes.pop(0)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
+print("\nfetch_page retries transient failures")
+posts = [{"id": 1}]
+s = FakeSession([requests.exceptions.ReadTimeout("read timed out"),
+                 FakeResponse(200, posts)])
+check("recovers after a read timeout", fetch_page(s, 1), posts)
+check("took two attempts", s.calls, 2)
+
+s = FakeSession([FakeResponse(502, text="bad gateway"), FakeResponse(200, posts)])
+check("recovers after a 502", fetch_page(s, 1), posts)
+
+s = FakeSession([FakeResponse(200, None), FakeResponse(200, posts)])
+check("recovers after malformed JSON", fetch_page(s, 1), posts)
+
+print("\nfetch_page distinguishes 'no more pages' from 'could not read'")
+s = FakeSession([FakeResponse(400, text='{"code":"rest_post_invalid_page_number"}')])
+check("exhausted pagination returns []", fetch_page(s, 999), [])
+check("exhaustion is not retried", s.calls, 1)
+
+# The regression that mattered: a persistent 502 used to return [], which
+# scan_for_junk reads as end-of-corpus — a short scan reported as a total.
+s = FakeSession([FakeResponse(502, text="bad gateway")] * cleanup_junk_jobs.FETCH_ATTEMPTS)
+try:
+    fetch_page(s, 5)
+    check("persistent 502 raises instead of returning []", "no exception", "ScanIncomplete")
+except ScanIncomplete as e:
+    check("persistent 502 raises ScanIncomplete", "502" in str(e), True)
+check("exhausted every attempt", s.calls, cleanup_junk_jobs.FETCH_ATTEMPTS)
+
+s = FakeSession([requests.exceptions.ConnectionError("refused")] * cleanup_junk_jobs.FETCH_ATTEMPTS)
+try:
+    fetch_page(s, 5)
+    check("persistent connection error raises", "no exception", "ScanIncomplete")
+except ScanIncomplete:
+    check("persistent connection error raises ScanIncomplete", True, True)
+
+print("\nan aborted scan never reaches the delete phase")
+s = FakeSession([FakeResponse(200, [{"id": 1, "title": {"rendered": "Senior Software Engineer"},
+                                     "content": {"rendered": CARD}, "meta": {}, "date": "2026-01-01"}]),
+                 *([FakeResponse(503, text="unavailable")] * cleanup_junk_jobs.FETCH_ATTEMPTS)])
+try:
+    cleanup_junk_jobs.scan_for_junk(s, max_pages=10)
+    check("scan_for_junk propagates the failure", "returned", "raised ScanIncomplete")
+except ScanIncomplete:
+    check("scan_for_junk propagates ScanIncomplete", True, True)
 
 print()
 if FAIL:
