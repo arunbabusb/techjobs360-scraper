@@ -301,20 +301,49 @@ def find_duplicates(posts: List[Dict]) -> List[Dict]:
     return dupes
 
 
-def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False) -> tuple[int, int]:
-    """Phase 2: remove each junk entry. Returns (removed, failed).
+def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False,
+                time_budget_min: int = 0) -> tuple[int, int, int]:
+    """Phase 2: remove each junk entry. Returns (removed, failed, remaining).
 
     Default is a REVERSIBLE move to Trash (force=False): WordPress keeps the
     post for 30 days so a false positive can be restored from wp-admin →
     Job Listings → Trash. Pass force=True only for a deliberate permanent
     purge. The scheduled workflow always trashes, never force-deletes, so an
     over-eager junk match can never silently destroy a real listing.
+
+    time_budget_min stops the loop cleanly once the budget is spent and reports
+    what is left, instead of letting the runner kill the job mid-request. The
+    backlog purge is ~19,500 deletes; at a third of a second of courtesy sleep
+    plus request time that is four hours or more, against a job timeout of
+    three. A killed run leaves no summary line and no record of how far it got,
+    so the next operator cannot tell what has already gone.
+
+    Stopping early is safe to repeat: deleted posts leave the corpus, so the
+    next run rescans and picks up where this one stopped. Nothing is resumed
+    from state that could go stale.
     """
     removed = 0
     failed = 0
     total = len(junk)
     verb = "PURGED" if force else "TRASHED"
+    if time_budget_min > 0:
+        deadline = time.monotonic() + time_budget_min * 60
+    elif time_budget_min < 0:
+        # A negative budget is a mistake, not a licence. Falling through to
+        # "unlimited" here would turn a typo in the one argument meant to
+        # restrain this loop into an unrestrained purge, so treat it as spent.
+        deadline = time.monotonic()
+    else:
+        deadline = None
     for i, item in enumerate(junk, start=1):
+        if deadline is not None and time.monotonic() >= deadline:
+            remaining = total - i + 1
+            logger.warning(
+                "Time budget of %d min reached after %d of %d — stopping cleanly. "
+                "%d still flagged; re-run to continue.",
+                time_budget_min, i - 1, total, remaining,
+            )
+            return removed, failed, remaining
         post_id = item["id"]
         title = item["title"][:80]
         # The ?rest_route= URL form evades a host WAF rule that 403s any
@@ -340,7 +369,7 @@ def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False
         time.sleep(SLEEP_BETWEEN_DELETES)
         if i % PROGRESS_EVERY == 0:
             logger.info("Progress: %d/%d %s, %d failed", removed, total, verb.lower(), failed)
-    return removed, failed
+    return removed, failed, 0
 
 
 def main() -> int:
@@ -360,7 +389,16 @@ def main() -> int:
                              "MIN_FULL_DESCRIPTION_LENGTH). Off by default: the nightly "
                              "maintenance run executes unattended and this flags the whole "
                              "Adzuna backlog. Review a dry run before combining with --execute.")
+    parser.add_argument("--time-budget-min", type=int, default=0,
+                        help="Stop deleting after this many minutes and report what is left "
+                             "(0 = no limit). Keeps a long purge inside the job timeout so it "
+                             "ends with a summary instead of being killed mid-request.")
     args = parser.parse_args()
+
+    if args.time_budget_min < 0:
+        logger.error("--time-budget-min must be >= 0 (got %d); use 0 for no limit",
+                     args.time_budget_min)
+        return 2
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials in env")
@@ -405,9 +443,13 @@ def main() -> int:
 
     verb = "purging" if args.force else "trashing (reversible)"
     logger.info("Phase 2: %s %d junk entries...", verb, len(junk_list))
-    removed, failed = delete_junk(session, junk_list, force=args.force)
-    logger.info("DONE — mode=EXECUTE force=%s seen=%d junk_identified=%d removed=%d failed=%d",
-                args.force, total_seen, len(junk_list), removed, failed)
+    removed, failed, remaining = delete_junk(session, junk_list, force=args.force,
+                                             time_budget_min=args.time_budget_min)
+    logger.info("DONE — mode=EXECUTE force=%s seen=%d junk_identified=%d removed=%d failed=%d "
+                "remaining=%d", args.force, total_seen, len(junk_list), removed, failed, remaining)
+    if remaining:
+        logger.info("Re-run with the same inputs to continue; deleted posts leave the corpus, "
+                    "so the next scan starts from what is left.")
     return 0
 
 

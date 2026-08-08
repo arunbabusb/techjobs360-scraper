@@ -26,11 +26,21 @@ on:
         type: string
         required: true
         default: '0'
+      time_budget_min:
+        description: 'Stop deleting after N minutes and report what is left (0 = no limit). Keep under the job timeout.'
+        type: string
+        required: true
+        default: '300'
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    # The backlog purge is ~19,500 deletes. At a third of a second of courtesy
+    # sleep plus request time that is four hours or more, so 180 would kill the
+    # job mid-request with no summary. 360 is the hosted-runner ceiling; the
+    # time_budget_min input is what actually stops the run, with headroom for
+    # the scan and a clean shutdown.
+    timeout-minutes: 360
 
     steps:
       - name: Checkout repository
@@ -57,6 +67,7 @@ jobs:
           EXECUTE: ${{ inputs.execute }}
           PURGE_TRUNCATED: ${{ inputs.purge_truncated }}
           MAX_PAGES: ${{ inputs.max_pages }}
+          TIME_BUDGET_MIN: ${{ inputs.time_budget_min }}
         run: |
           if ! [[ "$MAX_AGE_DAYS" =~ ^[0-9]+$ ]]; then
             echo "::error::max_age_days must be a non-negative integer (got: '$MAX_AGE_DAYS')"
@@ -66,7 +77,11 @@ jobs:
             echo "::error::max_pages must be a non-negative integer (got: '$MAX_PAGES')"
             exit 1
           fi
-          ARGS=(--max-age-days "$MAX_AGE_DAYS")
+          if ! [[ "$TIME_BUDGET_MIN" =~ ^[0-9]+$ ]]; then
+            echo "::error::time_budget_min must be a non-negative integer (got: '$TIME_BUDGET_MIN')"
+            exit 1
+          fi
+          ARGS=(--max-age-days "$MAX_AGE_DAYS" --time-budget-min "$TIME_BUDGET_MIN")
           # 0 means "don't pass the flag" so the script's own default applies;
           # a partial scan is only ever a deliberate choice made here.
           if [ "$MAX_PAGES" != "0" ]; then

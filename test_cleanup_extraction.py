@@ -227,6 +227,33 @@ try:
 except ScanIncomplete:
     check("scan_for_junk propagates ScanIncomplete", True, True)
 
+print("\ndelete_junk honours a time budget instead of being killed")
+cleanup_junk_jobs.SLEEP_BETWEEN_DELETES = 0
+cleanup_junk_jobs.WP_URL = "https://example.invalid"
+
+
+class DeleteSession:
+    def __init__(self):
+        self.deleted = []
+
+    def delete(self, url, params=None, timeout=None):
+        self.deleted.append(url)
+        return FakeResponse(200)
+
+
+items = [{"id": i, "title": f"Job {i}"} for i in range(10)]
+
+s = DeleteSession()
+removed, failed, remaining = cleanup_junk_jobs.delete_junk(s, items)
+check("no budget deletes everything", (removed, failed, remaining), (10, 0, 0))
+
+# A budget already spent must stop before the first delete, not after it.
+s = DeleteSession()
+removed, failed, remaining = cleanup_junk_jobs.delete_junk(s, items, time_budget_min=-1)
+check("expired budget deletes nothing", removed, 0)
+check("expired budget reports all remaining", remaining, 10)
+check("expired budget issued no requests", s.deleted, [])
+
 print()
 if FAIL:
     print(f"{FAIL} test(s) FAILED")
