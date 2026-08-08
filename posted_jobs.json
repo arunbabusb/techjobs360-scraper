@@ -318141,33 +318141,6 @@
     "first_seen": 1780981304
   },
   {
-    "hash": "b11c028187db52359d707ddd6a88e80f5ca165f1",
-    "fingerprint": "f455019c9106451e0534a49c9c2e6fc4070210f6",
-    "title": "Accounting Manager, Prime Financing",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/accounting-manager-prime-financing-2/",
-    "first_seen": 1780966831
-  },
-  {
-    "hash": "f58d4933a2bb5cbea74f745e4761adcea3d75316",
-    "fingerprint": "f3efe6f353b1fd36fbbf50e1e00059c55484001f",
-    "title": "Staff Site Reliability Engineer, Core AI Infrastructure",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/staff-site-reliability-engineer-core-ai-infrastructure-2/",
-    "first_seen": 1780961602
-  },
-  {
-    "hash": "10ec932b33f23198e25dddbf291cb7465d7b7181",
-    "fingerprint": "1f72c09535798335dd772c88d4a00f40d4cbb5f2",
-    "title": "Principal HRIS Analyst, People Technology – Workday",
-    "company": "GitLab",
-    "location": "Remote, US",
-    "url": "https://www.techjobs360.com/job/principal-hris-analyst-people-technology-workday-2/",
-    "first_seen": 1780948392
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466261,5 +466234,140 @@
     "location": "Aylesbury",
     "url": "https://www.reed.co.uk/jobs/apprenticeship-training-supervisor/57209726",
     "first_seen": 1786148655
+  },
+  {
+    "hash": "63b0465537d7b5213a9c6ac51cb533f71a2ca8d6",
+    "fingerprint": "7250942ef0b66ee0349fe7aeb64e409a471951fa",
+    "title": "Lead Data Engineer",
+    "company": "Theinsidejob",
+    "location": "solihull",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/theinsidejob/lead-data-engineer-solihull-7246",
+    "first_seen": 1786156344
+  },
+  {
+    "hash": "48ea6f5d82709e4e4bce1e3686ea1f54e31a54f9",
+    "fingerprint": "61f4957f48efcc97f35704f41aa8faa3c6e41afc",
+    "title": "Java Developer",
+    "company": "Clera",
+    "location": "Los Angeles",
+    "url": "https://remoteOK.com/remote-jobs/remote-java-developer-clera-1136188",
+    "first_seen": 1786156416
+  },
+  {
+    "hash": "9f9ab03673f979cdf578516cb74ec8e8a24d588f",
+    "fingerprint": "a792198ac7eb57b157c02bd5c346d89c2c815e69",
+    "title": "Senior Organisational Development Practitioner",
+    "company": "Canonical Ltd.",
+    "location": "EMEA,  LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/149961-senior-organisational-development-practitioner",
+    "first_seen": 1786156654
+  },
+  {
+    "hash": "946b456efeac4bd7bc3d82f302947413384254e1",
+    "fingerprint": "0bf5d0317b83a9902b79ad9a40780d60ed4bca50",
+    "title": "Senior Systems Engineer",
+    "company": "Spire",
+    "location": "Glasgow, United Kingdom",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/spire/senior-systems-engineer-glasgow-82126",
+    "first_seen": 1786156723
+  },
+  {
+    "hash": "4aa79c3d42142394d2c02c0053e22e5b6958753b",
+    "fingerprint": "794506360f69ed5ab0326eed81220c53413ae3e8",
+    "title": "Systems & Controls Accountant",
+    "company": "Canonical Ltd.",
+    "location": "EMEA,  LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/150124-systems-controls-accountant",
+    "first_seen": 1786156777
+  },
+  {
+    "hash": "39cba66a5174fcdb5eb0fc2177f1d63b4468a85d",
+    "fingerprint": "2084aec7b54f699f337c5e338385a689b57fa749",
+    "title": "Customer Solution Engineer (Early Career)",
+    "company": "Ericsson",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/149206-customer-solution-engineer-early-career",
+    "first_seen": 1786156844
+  },
+  {
+    "hash": "e60f7ced716f3602eb51b6d27670a3daadceab65",
+    "fingerprint": "a23dadf78df9e0ee6e7ba7f039282a97494d6422",
+    "title": "Group Financial Controller",
+    "company": "Canonical Ltd.",
+    "location": "EMEA,  UK",
+    "url": "https://jobicy.com/jobs/146021-group-financial-controller",
+    "first_seen": 1786156949
+  },
+  {
+    "hash": "a21d5cbc3fe252af9bc0260462dad545c64ffe3a",
+    "fingerprint": "58b65b40a81cde185ec70c543cc4a48e41e99c10",
+    "title": "Senior Payroll Analyst",
+    "company": "DoorDash",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/147870-senior-payroll-analyst",
+    "first_seen": 1786157000
+  },
+  {
+    "hash": "49b11b5c68ff0ad7b989717cc57ce4ac19351bba",
+    "fingerprint": "75bcdf7f084a1b5ecb93ccb7a13fa31fd927a311",
+    "title": "Tax Senior Associate",
+    "company": "Canonical Ltd.",
+    "location": "EMEA,  UK",
+    "url": "https://jobicy.com/jobs/149991-tax-senior-associate",
+    "first_seen": 1786157054
+  },
+  {
+    "hash": "b3d2452dd2e358cba7da466d16b3bb822075ef06",
+    "fingerprint": "60a0674f150990f809c68b5d21c4fa10175862a4",
+    "title": "Global Treasury Analyst",
+    "company": "Canonical Ltd.",
+    "location": "EMEA,  LATAM,  Canada,  USA",
+    "url": "https://jobicy.com/jobs/147422-global-treasury-analyst",
+    "first_seen": 1786157106
+  },
+  {
+    "hash": "2e2ced7fcc2b1a09d1b13a8aafcd64ae118d3340",
+    "fingerprint": "6781595ce49786263185bf8efac1ee59f25569a3",
+    "title": "Account Manager, Rochester - Albany, NY",
+    "company": "Fortive",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/146667-account-manager-rochester-albany-ny",
+    "first_seen": 1786157171
+  },
+  {
+    "hash": "aa7990cddb4f4951c7a759b68f2761adee224a0b",
+    "fingerprint": "8a675a0f958eb2cb733bcba98d0fb170e68a7970",
+    "title": "Peerless Pump District Sales Manager - Regional Sales South Central, US",
+    "company": "Grundfos",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/149015-peerless-pump-district-sales-manager-regional-sales-south-central-us",
+    "first_seen": 1786157223
+  },
+  {
+    "hash": "873a182579d7db57f0bab99db507251f92235ed3",
+    "fingerprint": "3ea73bd6f8aaf1726b98e9cef2fdc56a77923bd8",
+    "title": "Chief Information Security Officer",
+    "company": "Fortive",
+    "location": "USA",
+    "url": "https://jobicy.com/jobs/149008-chief-information-security-officer",
+    "first_seen": 1786157277
+  },
+  {
+    "hash": "dd185e83b196825be6583e756158d5cb020a9ce2",
+    "fingerprint": "a5c1cb70b884ccc5f7bce7488fdb1a59b4ee702e",
+    "title": "Engineering Manager - Integrations",
+    "company": "Mark43",
+    "location": "Manchester",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/mark43/engineering-manager-integrations-manchester-132455",
+    "first_seen": 1786157356
+  },
+  {
+    "hash": "1378e70de8c74100e1626dc53ad0f7578a0aa10c",
+    "fingerprint": "446768635e57c46b5c13f95f115830d4419696dd",
+    "title": "Engineering Manager",
+    "company": "Thought Machine",
+    "location": "United Kingdom, London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/thought-machine/engineering-manager-london-251923",
+    "first_seen": 1786157411
   }
 ]
