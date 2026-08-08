@@ -25,6 +25,13 @@ logger = logging.getLogger("techjobs360.quality_filter")
 MIN_TITLE_LENGTH = 10
 MAX_TITLE_LENGTH = 100
 MIN_DESCRIPTION_LENGTH = 50   # relaxed from 100 — many legit API sources give brief descriptions
+# A job page has to stand on its own to be worth publishing. Adzuna and Reed
+# cap their /search descriptions at ~500 characters, so this floor sits above
+# that: sources returning a real posting (JSearch after /job-details
+# enrichment, Remotive, RemoteOK, Jobicy, Himalayas, The Muse) clear it easily,
+# while excerpt-only sources are rejected instead of becoming thin pages.
+# Lower it only alongside a plan for what the resulting pages will contain.
+MIN_FULL_DESCRIPTION_LENGTH = 900
 MIN_COMPANY_LENGTH = 2
 
 # Titles that are NOT job titles — just job-type/location labels picked up by HTML scrapers
@@ -242,12 +249,27 @@ def _looks_non_english(description: str) -> bool:
     return hits / len(words) > 0.08  # ~1 in 12 words is a foreign stopword
 
 
-def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
+def is_high_quality_job(job: Dict, *, require_full_description: bool = True) -> Tuple[bool, str, int]:
     """
     Check if job meets quality standards
 
     Args:
         job: Job dictionary with title, company, description, url, etc.
+        require_full_description: enforce the truncated-excerpt and
+            MIN_FULL_DESCRIPTION_LENGTH rules (checks 4a/4b).
+
+            Default True is what the scraper wants: never publish an excerpt
+            in the first place.
+
+            Callers that *delete* rather than ingest must pass False unless a
+            human has opted in. This flag exists because those two jobs share
+            one function: cleanup_junk_jobs.py runs from maintenance.yml on a
+            daily schedule that always passes --execute, so tightening the
+            ingest rules would otherwise have swept ~18,000 already-published
+            Adzuna listings into the Trash on the next nightly run, with
+            nobody in the loop. Purging them may well be the right call, but
+            it is a decision someone makes on purpose — see
+            cleanup_junk_jobs.py --purge-truncated.
 
     Returns:
         (is_quality, reason, score)
@@ -347,6 +369,25 @@ def is_high_quality_job(job: Dict) -> Tuple[bool, str, int]:
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:
         return False, f"Description too short: {len(description)} chars", 0
+
+    # Check 4a: Truncated API snippet, not a real posting.
+    #
+    # Adzuna's and Reed's /search endpoints return a ~500-character excerpt in
+    # the description field, cut mid-word and closed with an ellipsis; neither
+    # API offers a full-description endpoint. Those excerpts made up the great
+    # majority of what this board published — a fragment of someone else's
+    # posting, with the reader sent off-site to read the rest.
+    #
+    # Rejecting on the *shape* of the text rather than on a source allowlist is
+    # deliberate: it catches any source that starts truncating, and it stops
+    # silently passing one that changes its format. A posting whose description
+    # ends mid-sentence in an ellipsis is an excerpt no matter who sent it.
+    if require_full_description:
+        stripped = description.rstrip()
+        if stripped.endswith(("…", "...", "..")):
+            return False, f"Truncated description ({len(description)} chars, ends in ellipsis)", 0
+        if len(description) < MIN_FULL_DESCRIPTION_LENGTH:
+            return False, f"Description too thin for a standalone page: {len(description)} chars", 0
 
     # Check 4b: Non-English description (German/French/Spanish listings slip through
     # title checks when the title is in English, e.g. "Software Engineer (m/w/d)")

@@ -79,7 +79,8 @@ def post_age_days(post: Dict) -> Optional[int]:
 
 
 def scan_for_junk(session: requests.Session, max_pages: int,
-                  max_age_days: int = 0) -> tuple[int, List[Dict]]:
+                  max_age_days: int = 0,
+                  purge_truncated: bool = False) -> tuple[int, List[Dict]]:
     """Phase 1: walk every page, return (total_seen, list_of_junk_items).
 
     Flags three kinds of junk:
@@ -88,6 +89,11 @@ def scan_for_junk(session: requests.Session, max_pages: int,
          jobs hurt SEO (soft-404s, expired JobPosting schema) and waste crawl budget.
       3. Duplicate listings — same normalized title + company. The oldest post
          is kept (it is the one search engines indexed); newer copies go.
+
+    purge_truncated additionally flags excerpt-only listings (truncated
+    descriptions, or bodies under MIN_FULL_DESCRIPTION_LENGTH). It is off by
+    default because the nightly maintenance run executes unattended; turning
+    it on flags the whole Adzuna backlog, so review a dry run first.
     """
     total_seen = 0
     junk: List[Dict] = []
@@ -100,7 +106,13 @@ def scan_for_junk(session: requests.Session, max_pages: int,
         for post in posts:
             total_seen += 1
             job_for_filter = post_to_filter_job(post)
-            is_quality, reason, _ = is_high_quality_job(job_for_filter)
+            # require_full_description stays off unless --purge-truncated is
+            # given. maintenance.yml runs this daily with --execute, and the
+            # ingest-side rules would otherwise sweep every already-published
+            # Adzuna excerpt (~84% of the site) into the Trash unattended.
+            is_quality, reason, _ = is_high_quality_job(
+                job_for_filter, require_full_description=purge_truncated
+            )
             if not is_quality:
                 junk.append({
                     "id": post.get("id"),
@@ -209,6 +221,11 @@ def main() -> int:
     parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
     parser.add_argument("--max-age-days", type=int, default=0,
                         help="Also remove listings older than this many days (0 = disabled)")
+    parser.add_argument("--purge-truncated", action="store_true",
+                        help="Also flag excerpt-only listings (truncated or under "
+                             "MIN_FULL_DESCRIPTION_LENGTH). Off by default: the nightly "
+                             "maintenance run executes unattended and this flags the whole "
+                             "Adzuna backlog. Review a dry run before combining with --execute.")
     args = parser.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
@@ -220,12 +237,13 @@ def main() -> int:
     session.headers.update({"User-Agent": "techjobs360-cleanup/2.0"})
 
     mode = "EXECUTE" if args.execute else "DRY-RUN"
-    logger.info("Running cleanup in %s mode against %s (max_age_days=%d)",
-                mode, WP_URL, args.max_age_days)
+    logger.info("Running cleanup in %s mode against %s (max_age_days=%d, purge_truncated=%s)",
+                mode, WP_URL, args.max_age_days, args.purge_truncated)
 
     # === Phase 1: scan ===
     logger.info("Phase 1: scanning all pages for junk...")
-    total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days)
+    total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days,
+                                          purge_truncated=args.purge_truncated)
     logger.info("Scan complete — seen=%d junk_identified=%d", total_seen, len(junk_list))
 
     # In dry-run: log every junk item, then exit
