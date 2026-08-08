@@ -17,6 +17,7 @@ Run modes:
 """
 
 import argparse
+import html
 import logging
 import os
 import re
@@ -40,6 +41,39 @@ PER_PAGE = 100
 SLEEP_BETWEEN_DELETES = 0.3  # be polite to the WP host
 PROGRESS_EVERY = 50          # log a progress line every N deletes
 
+# job_scraper.py bakes a card template into post_content at publish time: a
+# header block (company + badges), the description, an apply CTA, and a related
+# -links line. The stored body is therefore never the raw source description,
+# so the quality filter has to be handed the inner text or it scores the
+# chrome instead of the posting.
+#
+# This matters most for --purge-truncated. The wrapper adds ~600 characters and
+# moves the source's trailing ellipsis off the end of the string, so both the
+# "ends in ellipsis" and MIN_FULL_DESCRIPTION_LENGTH checks silently pass on
+# excerpt-only listings — the exact posts that flag exists to catch. Measured
+# against the live site: 0 of 100 sampled bodies fell under the 900-character
+# floor, median rendered length 1558, while the descriptions inside them are
+# ~500-character Adzuna excerpts.
+#
+# Same expression as backfill_smart_filter_meta.py / backfill_listing_badges.py.
+DESC_DIV_RE = re.compile(r'<div class="tjobs-description">(.*)</div>\s*(?:<div class="tjobs-apply-cta"|$)', re.S)
+
+
+def extract_description(content: str) -> str:
+    """Return the posting text from a rendered job card, minus the template.
+
+    Falls back to the whole body when the card markup is absent — posts predating
+    the template, or hand-written ones, still get filtered on something real.
+    """
+    match = DESC_DIV_RE.search(content or "")
+    inner = match.group(1) if match else (content or "")
+    # Tags become spaces so words either side of a </p><p> boundary stay apart,
+    # then entities are decoded so "&#8230;" reads as the ellipsis it is.
+    text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+    # Collapse the runs of whitespace the tag substitution just introduced;
+    # length is compared against a character floor, so padding would inflate it.
+    return re.sub(r"\s+", " ", text).strip()
+
 
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
     url = f"{WP_URL}/wp-json/wp/v2/job-listings"
@@ -60,7 +94,7 @@ def post_to_filter_job(post: Dict) -> Dict:
     return {
         "title": title.strip(),
         "company": (meta.get("_company_name") or "Company").strip() or "Company",
-        "description": content.strip() or "(empty description)",
+        "description": extract_description(content) or "(empty description)",
         "url": post.get("link") or "https://example.com/x",
         "location": (meta.get("_job_location") or "").strip(),
     }
@@ -99,9 +133,11 @@ def scan_for_junk(session: requests.Session, max_pages: int,
     junk: List[Dict] = []
     keepers: List[Dict] = []
     page = 1
+    exhausted = False
     while page <= max_pages:
         posts = fetch_page(session, page)
         if not posts:
+            exhausted = True
             break
         for post in posts:
             total_seen += 1
@@ -137,6 +173,19 @@ def scan_for_junk(session: requests.Session, max_pages: int,
             })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
         page += 1
+
+    # Hitting the cap means the tail of the corpus was never examined. Say so
+    # loudly: a short scan understates every count below, and find_duplicates
+    # only groups what it saw, so copies past the cap are never matched against
+    # their originals. Run 31229481603 stopped at exactly 20000 of 21816 this
+    # way, and reported the number as if it were a total.
+    if not exhausted:
+        logger.warning(
+            "Scan stopped at the --max-pages cap (%d pages, %d posts) — the rest of "
+            "the corpus was NOT examined. Counts below are a floor, not a total. "
+            "Raise --max-pages to cover every listing.",
+            max_pages, total_seen,
+        )
 
     junk.extend(find_duplicates(keepers))
     return total_seen, junk
@@ -218,7 +267,11 @@ def main() -> int:
     parser.add_argument("--execute", action="store_true", help="Actually remove instead of dry-run")
     parser.add_argument("--force", action="store_true",
                         help="Permanently delete instead of the default reversible move-to-Trash")
-    parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
+    # 200 pages was 20,000 posts against a 21,816-post corpus, so the scan was
+    # silently short by ~1,800 every run. The cap exists to stop a paginating
+    # bug looping forever, not to bound the corpus — set it well clear of it.
+    parser.add_argument("--max-pages", type=int, default=1000,
+                        help="Safety cap on pages to scan (100 posts per page)")
     parser.add_argument("--max-age-days", type=int, default=0,
                         help="Also remove listings older than this many days (0 = disabled)")
     parser.add_argument("--purge-truncated", action="store_true",
