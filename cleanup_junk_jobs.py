@@ -41,6 +41,15 @@ PER_PAGE = 100
 SLEEP_BETWEEN_DELETES = 0.3  # be polite to the WP host
 PROGRESS_EVERY = 50          # log a progress line every N deletes
 
+# Reading the corpus takes ~220 requests back-to-back and the host is shared.
+# In run 31231728402 its page latency climbed from 2.5s to 14.5s over the last
+# few pages before timing out, so the scan pauses briefly between pages and
+# waits out a slow patch rather than treating it as fatal.
+SLEEP_BETWEEN_PAGES = 0.2
+FETCH_TIMEOUT = 60           # generous: the host slows down under the scan
+FETCH_ATTEMPTS = 5           # 4s, 8s, 16s, 32s between tries — ~60s of patience
+FETCH_BACKOFF = 4
+
 # job_scraper.py bakes a card template into post_content at publish time: a
 # header block (company + badges), the description, an apply CTA, and a related
 # -links line. The stored body is therefore never the raw source description,
@@ -75,16 +84,56 @@ def extract_description(content: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+class ScanIncomplete(RuntimeError):
+    """A page could not be read, so the corpus was never fully examined.
+
+    Raised rather than returned because the caller cannot tell a failed fetch
+    from an exhausted one by its return value, and guessing wrong is expensive:
+    a partial scan silently understates every count, and find_duplicates would
+    group against a corpus missing the pages it never saw.
+    """
+
+
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
+    """Return one page of listings, or [] once pagination is genuinely spent.
+
+    Retries transient failures. A 30-second read timeout on page 79 killed run
+    31231728402 four minutes in, having found nothing wrong with the request —
+    page latency had been climbing (2.5s, 7s, 14.5s) as the shared host slowed
+    under the scan. That is worth waiting out, not aborting on.
+
+    Anything still failing after FETCH_ATTEMPTS raises. The previous behaviour
+    returned [] for any non-200, which scan_for_junk reads as "no more pages":
+    one 502 mid-corpus would end the scan early and report the short count as a
+    total, with nothing in the log saying so.
+    """
     url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"per_page": PER_PAGE, "page": page, "status": "publish,draft,pending"}
-    r = session.get(url, params=params, timeout=30)
-    if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
-        return []
-    if r.status_code != 200:
-        logger.error("WP API %s on page %d — body: %s", r.status_code, page, r.text[:200])
-        return []
-    return r.json()
+    problem = "unknown"
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            r = session.get(url, params=params, timeout=FETCH_TIMEOUT)
+        except requests.RequestException as e:
+            problem = f"{e.__class__.__name__}: {e}"
+        else:
+            # The one response that genuinely means "you have read them all".
+            if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
+                return []
+            if r.status_code == 200:
+                try:
+                    return r.json()
+                except ValueError as e:
+                    problem = f"malformed JSON: {e}"
+            else:
+                problem = f"HTTP {r.status_code}: {r.text[:160]}"
+        if attempt < FETCH_ATTEMPTS:
+            wait = FETCH_BACKOFF * (2 ** (attempt - 1))
+            logger.warning("Page %d fetch failed (%s) — attempt %d/%d, retrying in %ds",
+                           page, problem, attempt, FETCH_ATTEMPTS, wait)
+            time.sleep(wait)
+    raise ScanIncomplete(
+        f"page {page} could not be read after {FETCH_ATTEMPTS} attempts — {problem}"
+    )
 
 
 def post_to_filter_job(post: Dict) -> Dict:
@@ -173,6 +222,7 @@ def scan_for_junk(session: requests.Session, max_pages: int,
             })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
         page += 1
+        time.sleep(SLEEP_BETWEEN_PAGES)
 
     # Hitting the cap means the tail of the corpus was never examined. Say so
     # loudly: a short scan understates every count below, and find_duplicates
@@ -295,8 +345,17 @@ def main() -> int:
 
     # === Phase 1: scan ===
     logger.info("Phase 1: scanning all pages for junk...")
-    total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days,
-                                          purge_truncated=args.purge_truncated)
+    try:
+        total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days,
+                                              purge_truncated=args.purge_truncated)
+    except ScanIncomplete as e:
+        # Deliberately fatal, and fatal *before* phase 2. The junk found so far
+        # is real, but the corpus behind the failed page was never read, so the
+        # duplicate grouping is built on a subset — deleting from it would trash
+        # posts whose surviving original is on a page nobody looked at.
+        logger.error("Scan aborted — %s", e)
+        logger.error("Nothing was deleted. Re-run once the host is responding.")
+        return 3
     logger.info("Scan complete — seen=%d junk_identified=%d", total_seen, len(junk_list))
 
     # In dry-run: log every junk item, then exit
