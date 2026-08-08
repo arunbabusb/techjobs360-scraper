@@ -77,6 +77,40 @@ check("shorter than the card it came from", len(desc) < len(CARD) // 2, True)
 two_paras = '<div class="tjobs-description"><p>First para.</p><p>Second para.</p></div>'
 check("no word welding across tags", extract_description(two_paras), "First para. Second para.")
 
+# Regression: the sibling backfill scripts match the description with a greedy
+# <div>...</div> expression, which runs to the last </div> in the document and
+# takes the apply CTA with it — 100 of 100 posts on page 61 measured that way.
+# The stored HTML is also not well formed: descriptions open with a bare <div>
+# and close with </p>, so there is no closing tag to anchor to. This card has
+# that exact shape.
+MALFORMED_CARD = (
+    '<div class="tjobs-header-card">\n'
+    '<div class="tjobs-company-name">Burjline Builders</div>\n'
+    '<div class="tjobs-badges"><span class="tjobs-badge tjobs-loc">&#128205; Arlington, VA</span></div>\n'
+    '</div>\n'
+    '<div class="tjobs-skills"><span class="tjobs-skill">rag</span></div>\n'
+    '<div class="tjobs-description">US Energy Windows is seeking a Remote Data Entry '
+    'Specialist to maintain customer and project information.</p>\n'
+    '<p>Key Responsibilities</p>\n'
+    '<p>&#8226; Enter and verify records&#8230;</p>\n'
+    '<div class="tjobs-apply-cta">\n'
+    '<p class="tjobs-apply-msg">Ready to apply? Click below to view the full job posting '
+    'on the company&#8217;s website.</p>\n'
+    '<p><a class="tjobs-apply-btn">Apply for this Position &#8594;</a></div>\n'
+    '<p class="tjobs-related-links"><a href="/jobs/">See all jobs &#8594;</a></p>\n'
+)
+
+print("\nmalformed card (no closing tag to anchor to)")
+mal = extract_description(MALFORMED_CARD)
+check("apply CTA does not leak in", "Apply for this Position" not in mal, True)
+check("apply prompt does not leak in", "Ready to apply" not in mal, True)
+check("related links do not leak in", "See all jobs" not in mal, True)
+check("header card is dropped", "Burjline Builders" not in mal, True)
+check("skills row is dropped", mal.startswith("US Energy Windows"), True)
+# The CTA is ~600 characters of boilerplate; leaving it in was enough on its own
+# to push a 500-character excerpt over the 900-character floor.
+check("ends on the posting's own ellipsis", mal.endswith("…"), True)
+
 print("\nfallback for bodies without the card")
 plain = "<p>A hand-written posting with no template around it.</p>"
 check("falls back to the whole body", extract_description(plain),

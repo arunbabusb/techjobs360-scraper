@@ -64,21 +64,52 @@ FETCH_BACKOFF = 4
 # floor, median rendered length 1558, while the descriptions inside them are
 # ~500-character Adzuna excerpts.
 #
-# Same expression as backfill_smart_filter_meta.py / backfill_listing_badges.py.
-DESC_DIV_RE = re.compile(r'<div class="tjobs-description">(.*)</div>\s*(?:<div class="tjobs-apply-cta"|$)', re.S)
+DESC_START = '<div class="tjobs-description">'
+
+# The template blocks that follow the description. Whichever appears first ends
+# the posting text.
+#
+# Deliberately not a <div>...</div> match. The sibling backfill scripts use
+#   r'<div class="tjobs-description">(.*)</div>\s*(?:<div class="tjobs-apply-cta"|$)'
+# whose greedy (.*) runs to the last </div> in the document and swallows the
+# apply CTA whenever the trailing markup lets `$` win — measured at 100 of 100
+# posts on page 61, adding ~600 characters of "Ready to apply? … Apply for this
+# Position →" to the text being length-checked. The stored HTML is also not
+# well formed (descriptions open with a bare <div> and close with </p>), so
+# there is no reliable closing tag to match against. Cutting at the marker that
+# starts the next block does not care about nesting.
+DESC_TERMINATORS = (
+    '<div class="tjobs-apply-cta"',
+    '<p class="tjobs-apply-msg"',
+    '<p class="tjobs-related-links"',
+)
 
 
 def extract_description(content: str) -> str:
     """Return the posting text from a rendered job card, minus the template.
 
-    Falls back to the whole body when the card markup is absent — posts predating
-    the template, or hand-written ones, still get filtered on something real.
+    Cuts the trailing template blocks off first, then takes everything after the
+    description marker — which drops the header card and skills row along with
+    it. Posts with no description marker (they predate the template, or were
+    written by hand) keep whatever is left after the trailing cut, so they are
+    still filtered on something real rather than skipped.
     """
-    match = DESC_DIV_RE.search(content or "")
-    inner = match.group(1) if match else (content or "")
+    body = content or ""
+
+    # Trailing chrome first, so it goes whether or not the marker is present.
+    for marker in DESC_TERMINATORS:
+        found = body.find(marker)
+        if found != -1:
+            body = body[:found]
+
+    # Leading chrome: everything before the description belongs to the card.
+    start = body.find(DESC_START)
+    if start != -1:
+        body = body[start + len(DESC_START):]
+
     # Tags become spaces so words either side of a </p><p> boundary stay apart,
     # then entities are decoded so "&#8230;" reads as the ellipsis it is.
-    text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
     # Collapse the runs of whitespace the tag substitution just introduced;
     # length is compared against a character floor, so padding would inflate it.
     return re.sub(r"\s+", " ", text).strip()
