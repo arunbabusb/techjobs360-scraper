@@ -21,6 +21,11 @@ on:
         type: boolean
         required: true
         default: false
+      max_pages:
+        description: 'Safety cap on pages scanned, 100 posts each (0 = script default, covers the whole corpus)'
+        type: string
+        required: true
+        default: '0'
 
 jobs:
   cleanup:
@@ -51,12 +56,22 @@ jobs:
           MAX_AGE_DAYS: ${{ inputs.max_age_days }}
           EXECUTE: ${{ inputs.execute }}
           PURGE_TRUNCATED: ${{ inputs.purge_truncated }}
+          MAX_PAGES: ${{ inputs.max_pages }}
         run: |
           if ! [[ "$MAX_AGE_DAYS" =~ ^[0-9]+$ ]]; then
             echo "::error::max_age_days must be a non-negative integer (got: '$MAX_AGE_DAYS')"
             exit 1
           fi
+          if ! [[ "$MAX_PAGES" =~ ^[0-9]+$ ]]; then
+            echo "::error::max_pages must be a non-negative integer (got: '$MAX_PAGES')"
+            exit 1
+          fi
           ARGS=(--max-age-days "$MAX_AGE_DAYS")
+          # 0 means "don't pass the flag" so the script's own default applies;
+          # a partial scan is only ever a deliberate choice made here.
+          if [ "$MAX_PAGES" != "0" ]; then
+            ARGS+=(--max-pages "$MAX_PAGES")
+          fi
           if [ "$EXECUTE" = "true" ]; then
             ARGS+=(--execute)
           fi
