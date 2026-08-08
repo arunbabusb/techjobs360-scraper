@@ -16,6 +16,11 @@ on:
         type: string
         required: true
         default: '0'
+      purge_truncated:
+        description: 'Also delete excerpt-only listings (the Adzuna backlog — thousands of posts; dry-run first)'
+        type: boolean
+        required: true
+        default: false
 
 jobs:
   cleanup:
@@ -45,13 +50,20 @@ jobs:
           # body, so an input can't be spliced into the shell (template injection).
           MAX_AGE_DAYS: ${{ inputs.max_age_days }}
           EXECUTE: ${{ inputs.execute }}
+          PURGE_TRUNCATED: ${{ inputs.purge_truncated }}
         run: |
           if ! [[ "$MAX_AGE_DAYS" =~ ^[0-9]+$ ]]; then
             echo "::error::max_age_days must be a non-negative integer (got: '$MAX_AGE_DAYS')"
             exit 1
           fi
+          ARGS=(--max-age-days "$MAX_AGE_DAYS")
           if [ "$EXECUTE" = "true" ]; then
-            python cleanup_junk_jobs.py --execute --max-age-days "$MAX_AGE_DAYS"
-          else
-            python cleanup_junk_jobs.py --max-age-days "$MAX_AGE_DAYS"
+            ARGS+=(--execute)
           fi
+          # Only reachable from this manual workflow. The nightly maintenance
+          # run never sets it, so the published backlog is never swept
+          # unattended.
+          if [ "$PURGE_TRUNCATED" = "true" ]; then
+            ARGS+=(--purge-truncated)
+          fi
+          python cleanup_junk_jobs.py "${ARGS[@]}"
