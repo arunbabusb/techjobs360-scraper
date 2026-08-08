@@ -214,12 +214,17 @@ def plan(records: List[Dict]) -> Tuple[List[Dict], List[Dict]]:
     # exactly that kind of junk.
     to_patch, junk_skipped = [], 0
     for k in needs_patch:
+        # require_tech is off here for the same reason the cleanup path pins it
+        # off: this repairs posts that are already published, and non-tech ones
+        # are not being deleted. Inheriting the ingest gate would leave them on
+        # the site with broken badges and filter meta — worse than either
+        # publishing them properly or removing them.
         ok, _reason, _score = is_high_quality_job({
             "title": k["title"], "company": k["company"] or "Company",
             "description": k["text_sample"] or "(no description)",
             "url": k["apply_url"] or k["link"] or "https://example.com/x",
             "location": k["location"],
-        })
+        }, require_tech=False)
         if ok:
             to_patch.append(k)
         else:

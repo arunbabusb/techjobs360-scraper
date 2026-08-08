@@ -158,6 +158,81 @@ TECH_SIGNAL_TERMS = (
     "qa engineer", "sdet",
 )
 
+# The positive gate. Everything above this point is a blocklist — reject titles
+# matching known-bad patterns — which is unavoidably leaky. A blocklist is why
+# "Canine Nutritionalist", "Yard Hygiene Operator", "Tax Senior Associate" and
+# "Group Financial Controller" all reached a board called TechJobs360: nobody
+# had written a pattern for them, and nobody ever will write one for every
+# occupation that exists. This inverts that — a title has to look like a tech
+# or engineering role to be published at all.
+#
+# Scope is tech plus every engineering discipline: mechanical, civil,
+# structural, electrical and manufacturing included, matching the categories
+# config.yaml already classifies against. What it rejects is the sales /
+# finance / HR / admin / hospitality / healthcare tail.
+#
+# Matched against the TITLE only. The 2026-07-18 audit found company
+# boilerplate in descriptions ("we're a technology-driven team…") rescuing
+# listings like "Merchandiser" at a flower company, so description text gets no
+# vote here.
+TECH_OR_ENGINEERING_TITLE_RE = re.compile(
+    r"""(?xi)
+    \b(?:
+      # --- software, data, IT ---
+      software|developer|programmer|coder|sde|swe
+    | dev\s?ops|sre|site\s+reliability|platform\s+engineer
+    | front[-\s]?end|back[-\s]?end|full[-\s]?stack|web\s+develop\w*
+    | ios|android|flutter|react|angular|node|python|java|golang|kotlin|swift
+    | data\s+(?:engineer|scientist|analyst|architect|platform)|big\s+data|data\s+science
+    | machine\s+learning|deep\s+learning|ml|ai|artificial\s+intelligence
+    | nlp|computer\s+vision|llm
+    | cloud|aws|azure|gcp|kubernetes|docker|terraform|infrastructure
+    | cyber|information\s+security|infosec|ciso|security\s+(?:engineer|analyst|architect|specialist)
+    | penetration\s+test|appsec|soc\s+analyst
+    | qa|qad|quality\s+(?:assurance|control|engineer)|sdet|automation
+    | test(?:er|ing|s)?\b|test\s+(?:engineer|automation)
+    | sys\s?admin|system[s]?\s+(?:administrator|engineer|analyst)
+    | network|database|dba|sql|data\s?warehouse|etl
+    | \bit\b|help\s?desk|service\s?desk|technical\s+support
+    | blockchain|smart\s+contract|web3
+    | game\s+(?:designer|developer|programmer|artist)|gameplay
+    | techno[-\s]?functional|functional\s+consultant
+    | salesforce|sap|erp|crm|servicenow|workday|sharepoint|dynamics
+    | peoplesoft|netsuite|magento|shopify|wordpress
+    | oracle|informatica|snowflake|databricks|tableau|power\s?bi
+    | technical\s+(?:architect|lead|writer|program|project|product|consultant|manager)
+    | solutions?\s+architect|enterprise\s+architect|integration
+    | scrum\s+master|agile\s+coach
+    | technolog\w*|cto|chief\s+technology|chief\s+information|head\s+of\s+engineering
+    | vp\s+(?:of\s+)?engineering|engineering\s+(?:manager|director|lead)
+    | ui|ux|user\s+experience|user\s+interface|product\s+design\w*
+
+      # --- engineering, all disciplines ---
+    | engineer\w*|engineering
+    | mechanical|electrical|electronic|civil|structural|geotechnical
+    | manufacturing|production|industrial|process|chemical|petroleum|mining
+    | aerospace|automotive|marine|nuclear|metallurg\w*|materials
+    | biomedical|environmental|agricultural
+    | embedded|firmware|fpga|asic|pcb|hardware|robotics|mechatronic\w*
+    | hvac|piping|cad|cam|bim|highway|bridge|railway|pipeline|drilling
+    | airframe|avionics|telecom|rf\s+engineer|signal\s+processing
+    | autocad|solidworks|catia|revit|ansys|matlab
+    | draught\w*|draftsman|drafter|surveyor|technologist|technician
+    | architect
+    )\b
+    """,
+)
+
+# Genuinely tech, but carrying none of the words above. An explicit list rather
+# than looser patterns: every loosening measured against live titles pulled in
+# more non-tech than it rescued.
+TECH_TITLE_EXCEPTIONS = (
+    "release manager", "build and release", "developer advocate",
+    "developer relations", "technical account manager",
+    "bioinformatics", "geospatial", "gis analyst", "gis specialist",
+    "product owner", "site reliability",
+)
+
 # A bare "City, ST" (or "City, ST + extra") string with no professional-title
 # word is a location field that leaked into the title — seen live from the
 # WP-side scraping pipeline (e.g. "Chattanooga, TN + deployed at customer
@@ -249,7 +324,27 @@ def _looks_non_english(description: str) -> bool:
     return hits / len(words) > 0.08  # ~1 in 12 words is a foreign stopword
 
 
-def is_high_quality_job(job: Dict, *, require_full_description: bool = True) -> Tuple[bool, str, int]:
+def _normalise_title_for_matching(title_lower: str) -> str:
+    """Turn separators into spaces so \\b can see the words between them.
+
+    Underscore is a word character, so "React & NodeJS developer_AI in
+    Delivery" — a real listing — hides "developer" from \\bdeveloper\\b and the
+    role reads as non-tech. Slashes, pipes and en dashes cause the same class of
+    miss. Dots, plus and hash survive so "node.js", "c++" and "c#" stay intact.
+    """
+    return re.sub(r"[^a-z0-9+#.]+", " ", title_lower)
+
+
+def _is_tech_or_engineering_title(title_lower: str) -> bool:
+    """True when the title reads as a tech or engineering role."""
+    normalised = _normalise_title_for_matching(title_lower)
+    if TECH_OR_ENGINEERING_TITLE_RE.search(normalised):
+        return True
+    return any(term in normalised for term in TECH_TITLE_EXCEPTIONS)
+
+
+def is_high_quality_job(job: Dict, *, require_full_description: bool = True,
+                        require_tech: bool = True) -> Tuple[bool, str, int]:
     """
     Check if job meets quality standards
 
@@ -365,6 +460,19 @@ def is_high_quality_job(job: Dict, *, require_full_description: bool = True) -> 
         for pat in STRONG_NON_TECH_TITLE_PATTERNS:
             if pat.search(title_lower):
                 return False, f"Non-tech occupation title: {title[:60]}", 0
+
+    # Check 3i: the positive gate — the title has to read as a tech or
+    # engineering role. Checks 3h and 3h-strong above are blocklists, and a
+    # blocklist only ever catches the occupations somebody thought to write
+    # down; this is what keeps "Tax Senior Associate" and "Group Financial
+    # Controller" off a tech board without needing a pattern per profession.
+    #
+    # Off for the cleanup path (require_tech=False). maintenance.yml runs
+    # cleanup_junk_jobs.py --execute unattended every night, and every non-tech
+    # listing already published would otherwise be swept into the Trash with
+    # nobody watching — the same trap require_full_description exists to avoid.
+    if require_tech and not _is_tech_or_engineering_title(title_lower):
+        return False, f"Not a tech or engineering role: {title[:60]}", 0
 
     # Check 4: Description length
     if len(description) < MIN_DESCRIPTION_LENGTH:

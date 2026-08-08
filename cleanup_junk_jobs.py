@@ -226,8 +226,15 @@ def scan_for_junk(session: requests.Session, max_pages: int,
             # given. maintenance.yml runs this daily with --execute, and the
             # ingest-side rules would otherwise sweep every already-published
             # Adzuna excerpt (~84% of the site) into the Trash unattended.
+            # require_tech is pinned False here, unlike at ingest. The tech gate
+            # rejects every non-tech listing already published (~14% of the
+            # corpus), and maintenance.yml runs this with --execute unattended
+            # every night. Deciding what to stop publishing is not the same
+            # decision as deciding what to delete, so the delete path does not
+            # inherit it.
             is_quality, reason, _ = is_high_quality_job(
-                job_for_filter, require_full_description=purge_truncated
+                job_for_filter, require_full_description=purge_truncated,
+                require_tech=False,
             )
             if not is_quality:
                 junk.append({
