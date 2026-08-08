@@ -24,7 +24,7 @@ sources:
     comment: "Premium API - up to 50 jobs per query, excellent quality"
 
   adzuna:
-    enabled: true  # Adzuna API - Uses ADZUNA_APP_ID and ADZUNA_APP_KEY from GitHub Secrets
+    enabled: false  # DISABLED 2026-08-08 — excerpt-only API, see comment
     limit: 50
     countries:  # Country-specific searches
       - us      # United States
@@ -32,12 +32,23 @@ sources:
       - ca      # Canada
       - au      # Australia
       - in      # India
-    comment: "Global job aggregator - 50 jobs per country"
+    comment: >-
+      Disabled: Adzuna's /search endpoint returns only a ~500-character excerpt
+      in its description field, cut mid-word and closed with an ellipsis, and
+      Adzuna publishes no full-description endpoint — the sole route to full
+      text is scraping redirect_url. It supplied ~84% of the ~22,000 listings
+      on the site, every one of them a fragment of someone else's posting. The
+      quality filter now rejects truncated descriptions outright, so leaving
+      this on would only spend API quota and run time on jobs that get thrown
+      away. Re-enable only alongside a working full-description path.
 
   reed:
-    enabled: true  # Reed UK Jobs - Uses REED_API_KEY from GitHub Secrets
+    enabled: false  # DISABLED 2026-08-08 — same truncation problem as Adzuna
     limit: 50
-    comment: "UK-focused job board - 50 jobs per query"
+    comment: >-
+      Disabled: Reed's /search endpoint returns a truncated jobDescription
+      snippet, the same shape of problem as Adzuna. Full text needs a per-job
+      /jobs/{id} call this scraper does not make. Re-enable once it does.
 
   # === FREE SOURCES (No API keys required) ===
 

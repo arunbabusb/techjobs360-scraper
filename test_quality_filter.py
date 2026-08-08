@@ -20,12 +20,28 @@ from job_quality_filter import is_high_quality_job
 # Realistic description: long enough, English, no spam markers, and it
 # contains tech words ("technology", "software") the way real non-tech
 # listings' company boilerplate does.
+#
+# It must also clear MIN_FULL_DESCRIPTION_LENGTH and not end in an ellipsis,
+# or every case below is rejected on description length before the title logic
+# these tests exist to exercise ever runs.
 DESC = (
     "Join our technology-driven company. You will collaborate with teams "
     "across the business, manage stakeholder relationships and support our "
     "growth. We use modern software and offer competitive compensation, "
-    "flexible working and career development opportunities for everyone."
+    "flexible working and career development opportunities for everyone. "
+    "In this role you will own delivery end to end, from shaping the initial "
+    "brief through to launch and the review that follows it. You will work "
+    "closely with colleagues in operations, finance and marketing, and report "
+    "into a supportive manager who invests in the people on the team. We hold "
+    "regular one-to-ones, run a generous training budget and encourage staff "
+    "to spend time each month on learning. Our benefits include private "
+    "healthcare, a pension contribution above the statutory minimum, "
+    "twenty-eight days of annual leave plus public holidays, and a hybrid "
+    "arrangement of two days a week in the office. We are an equal "
+    "opportunities employer and welcome applications from every background."
 )
+assert len(DESC) >= 900, f"fixture too short for the length gate: {len(DESC)}"
+assert not DESC.rstrip().endswith(("…", "...", "..")), "fixture must not look truncated"
 
 REJECT_TITLES = [
     "Merchandiser",
@@ -79,6 +95,46 @@ for t in KEEP_TITLES:
     print(f"  {status}: {t!r} -> {reason[:60]}")
     if not ok:
         FAIL += 1
+
+print("\nExcerpt-only descriptions must be rejected on ingest")
+# A real Adzuna /search description: ~500 chars, cut mid-word, ellipsis-closed.
+ADZUNA_EXCERPT = (
+    "About the role In the position of Head of Product for Cloud Engineering, "
+    "you will define the strategic direction for our essential platform "
+    "functionalities. You will guide and support product engineering teams to "
+    "provide significant value to our worldwide customer base. This leadership "
+    "role involves overseeing a team of product managers, fostering a cohesive "
+    "product approach across our development and operational, cloud "
+    "capabilities, and database eng…"
+)
+EXCERPT_CASES = [
+    ("truncated Adzuna snippet", ADZUNA_EXCERPT, False),
+    ("short body, no ellipsis", "We need a Python developer. " * 8, False),
+    ("full posting", DESC, True),
+]
+for label, desc, want_ok in EXCERPT_CASES:
+    ok, reason, _ = is_high_quality_job(
+        {"title": "Senior Software Engineer", "company": "Acme Corp",
+         "description": desc, "location": "Remote", "url": "https://example.com/j"}
+    )
+    status = "PASS" if ok == want_ok else "FAIL"
+    print(f"  {status}: {label} ({len(desc)} chars) -> {'accepted' if ok else reason[:52]}")
+    if ok != want_ok:
+        FAIL += 1
+
+# The delete path must NOT inherit the ingest strictness: maintenance.yml runs
+# cleanup_junk_jobs.py --execute nightly and would otherwise trash the whole
+# published Adzuna backlog unattended.
+ok, reason, _ = is_high_quality_job(
+    {"title": "Senior Software Engineer", "company": "Acme Corp",
+     "description": ADZUNA_EXCERPT, "location": "Remote", "url": "https://example.com/j"},
+    require_full_description=False,
+)
+status = "PASS" if ok else "FAIL"
+print(f"  {status}: same snippet with require_full_description=False -> "
+      f"{'kept (no unattended purge)' if ok else reason[:52]}")
+if not ok:
+    FAIL += 1
 
 print()
 if FAIL:

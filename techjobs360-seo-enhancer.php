@@ -1,23 +1,49 @@
 <?php
 /**
  * Plugin Name: TechJobs360 SEO Enhancer
- * Description: Fixes all Google Search Console issues: noindex expired/search pages (single Rank Math robots tag), expired jobs dropped from sitemap, 410 Gone for deleted job URLs, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
- * Version: 2.3.0
+ * Description: Fixes all Google Search Console issues: noindex all job listings + search pages (single Rank Math robots tag), job listings dropped from sitemap, 410 Gone for deleted job URLs, full JobPosting schema with salary+employment type, WebSite/Organisation schema, FAQPage, BreadcrumbList, canonical tags, OG tags
+ * Version: 2.4.0
  * Author: TechJobs360
  */
 
 if (!defined('ABSPATH')) exit;
 
-// ── Noindex: expired jobs & search/taxonomy pages ───────────────────────────
-// A job is "expired" once _job_expires (set by the scraper to posted + N days,
-// or backfilled on old jobs) is in the past. Expired jobs and on-site search
-// results are thin/soft-404 content that should drop out of Google.
+// ── Noindex: job listings & search/taxonomy pages ───────────────────────────
+// On-site search results are thin/soft-404 content that should drop out of
+// Google.
+//
+// Job listings are noindexed as a whole, not just once expired. Every listing
+// is syndicated: Adzuna supplies ~84% of them and its search API returns a
+// 500-character truncated snippet as the description, so the page carries a
+// fragment of a posting that also appears on Adzuna, on the employer's own
+// site, and on every other board ingesting the same feed. ~22,000 such URLs
+// against a handful of original articles is what drags the whole domain's
+// quality signal down, and un-truncating them would not change the fact that
+// the text is not ours. Noindexing leaves the pages fully usable for visitors
+// — they still render, still carry ads, still work from internal links, job
+// alerts and social posts — while keeping them out of the index that judges
+// the site.
+//
+// Trade-off, deliberately accepted: this ends Google for Jobs eligibility,
+// because JobPosting rich results require an indexable page. The JobPosting
+// schema further down is left in place so the decision can be reversed by
+// flipping the constant alone.
+//
+// To go back to noindexing only expired listings, add to wp-config.php:
+//     define('TJ360_NOINDEX_ALL_JOBS', false);
+
+function tj360_noindex_all_jobs(): bool {
+    return defined('TJ360_NOINDEX_ALL_JOBS') ? (bool) TJ360_NOINDEX_ALL_JOBS : true;
+}
 
 function tj360_should_noindex(): bool {
     if (is_search()) {
         return true; // on-site search results are thin content
     }
     if (is_singular('job_listing')) {
+        if (tj360_noindex_all_jobs()) {
+            return true; // syndicated listing — see note above
+        }
         $expires = get_post_meta(get_queried_object_id(), '_job_expires', true);
         if ($expires && strtotime($expires) < time()) {
             return true; // expired listing
@@ -49,10 +75,12 @@ function tj360_noindex_thin_pages(): void {
     }
 }
 
-// ── Drop expired jobs from the Rank Math sitemap ─────────────────────────────
+// ── Drop noindexed jobs from the Rank Math sitemap ───────────────────────────
 // Belt-and-suspenders: noindexed URLs are normally excluded automatically, but
-// make expired job_listings explicit so the sitemap never advertises a dead
-// page. Runs at priority 20 so it sees the entry after rankmath-job-fix.php's
+// make job_listings explicit so the sitemap never advertises a page we are
+// telling Google not to index. A sitemap listing 22,000 noindexed URLs is a
+// contradictory signal and wastes crawl budget that should go to the articles.
+// Runs at priority 20 so it sees the entry after rankmath-job-fix.php's
 // priority-10 customiser; if that already excluded it, leave the decision be.
 add_filter('rank_math/sitemap/entry', 'tj360_exclude_expired_from_sitemap', 20, 3);
 function tj360_exclude_expired_from_sitemap($url, $type, $object) {
@@ -60,6 +88,9 @@ function tj360_exclude_expired_from_sitemap($url, $type, $object) {
         return $url;
     }
     if ($type === 'post' && isset($object->post_type) && $object->post_type === 'job_listing') {
+        if (tj360_noindex_all_jobs()) {
+            return false; // every listing is noindexed — keep them all out
+        }
         $expires = get_post_meta($object->ID, '_job_expires', true);
         if ($expires && strtotime($expires) < time()) {
             return false; // exclude expired job from the sitemap
