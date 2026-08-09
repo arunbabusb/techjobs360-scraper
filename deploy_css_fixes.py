@@ -57,48 +57,30 @@ def resolve_canonical_url():
         log.error("Failed to resolve URL: %s", e)
         return False
 
-def get_custom_css_id():
-    """Get or create the custom_css post ID"""
+def get_existing_css():
+    """Get existing custom CSS content via settings"""
     auth = (WP_USERNAME, WP_APP_PASSWORD)
     headers = {'Content-Type': 'application/json'}
 
     try:
-        log.info("Fetching custom CSS post...")
+        log.info("Fetching existing custom CSS...")
         response = requests.get(
-            f'{WP_URL}/wp-json/wp/v2/custom_css',
+            f'{WP_URL}/wp-json/wp/v2/settings',
             auth=auth,
             headers=headers,
             timeout=10
         )
 
         if response.status_code == 200:
-            posts = response.json()
-            if isinstance(posts, list) and len(posts) > 0:
-                css_post = posts[0]
-                log.info("Found custom CSS post: ID %s", css_post['id'])
-                return css_post['id']
-
-        # Create new custom CSS post if it doesn't exist
-        log.info("Creating new custom CSS post...")
-        response = requests.post(
-            f'{WP_URL}/wp-json/wp/v2/custom_css',
-            auth=auth,
-            headers=headers,
-            json={'title': 'Alignment Fixes'},
-            timeout=10
-        )
-
-        if response.status_code in [200, 201]:
-            css_post = response.json()
-            log.info("Created custom CSS post: ID %s", css_post['id'])
-            return css_post['id']
-        else:
-            log.error("Failed to create custom CSS post: %s", response.text)
-            return None
+            settings = response.json()
+            existing_css = settings.get('custom_css', '')
+            log.info("Found existing CSS: %d bytes", len(existing_css))
+            return existing_css
+        return ''
 
     except Exception as e:
-        log.error("Error getting custom CSS post: %s", e)
-        return None
+        log.warning("Could not fetch existing CSS: %s", e)
+        return ''
 
 def read_css_file():
     """Read CSS fix file"""
@@ -117,29 +99,30 @@ def read_css_file():
         log.error("Failed to read CSS file: %s", e)
         return None
 
-def deploy_css(css_id, css_content):
-    """Deploy CSS to WordPress"""
+def deploy_css(css_content, existing_css):
+    """Deploy CSS to WordPress settings"""
     auth = (WP_USERNAME, WP_APP_PASSWORD)
     headers = {'Content-Type': 'application/json'}
 
     try:
-        log.info("Deploying CSS to WordPress...")
+        log.info("Deploying CSS to WordPress settings...")
 
-        # Update the custom_css post with the new CSS
+        # Append new CSS to existing CSS (preserve existing styles)
+        combined_css = existing_css + '\n\n/* ========== TechJobs360 Alignment Fixes ========== */\n' + css_content
+
         payload = {
-            'content': css_content,
-            'status': 'publish'
+            'custom_css': combined_css
         }
 
         response = requests.post(
-            f'{WP_URL}/wp-json/wp/v2/custom_css/{css_id}',
+            f'{WP_URL}/wp-json/wp/v2/settings',
             auth=auth,
             headers=headers,
             json=payload,
             timeout=30
         )
 
-        if response.status_code in [200, 201]:
+        if response.status_code == 200:
             log.info("✓ CSS deployed successfully!")
             return True
         else:
@@ -192,18 +175,16 @@ def main():
 
     log.info("Using WordPress URL: %s", WP_URL)
 
-    # 3. Read CSS file
+    # 3. Get existing CSS
+    existing_css = get_existing_css()
+
+    # 4. Read CSS file
     css_content = read_css_file()
     if not css_content:
         return 1
 
-    # 4. Get custom CSS post ID
-    css_id = get_custom_css_id()
-    if not css_id:
-        return 1
-
     # 5. Deploy CSS
-    if not deploy_css(css_id, css_content):
+    if not deploy_css(css_content, existing_css):
         return 1
 
     # 6. Verify deployment
