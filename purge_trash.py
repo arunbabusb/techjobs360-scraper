@@ -34,9 +34,11 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import logging
 import os
 import sys
+import threading
 import time
 
 import requests
@@ -68,6 +70,19 @@ def session() -> requests.Session:
     s = requests.Session()
     s.auth = (WP_USERNAME, WP_APP_PASSWORD)
     s.headers.update({"User-Agent": "techjobs360-purge-trash/1.0"})
+    return s
+
+
+# requests.Session is not documented as thread-safe, so each worker thread gets
+# its own rather than sharing one across the pool.
+_local = threading.local()
+
+
+def thread_session() -> requests.Session:
+    s = getattr(_local, "session", None)
+    if s is None:
+        s = session()
+        _local.session = s
     return s
 
 
@@ -119,6 +134,11 @@ def main() -> int:
                          "include them only deliberately.")
     ap.add_argument("--time-budget-min", type=float, default=300.0)
     ap.add_argument("--max-deletes", type=int, default=0, help="0 = no cap")
+    ap.add_argument("--workers", type=int, default=6,
+                    help="concurrent deletes (default 6). Each delete is ~2.5s "
+                         "of waiting on the server, so this is close to a "
+                         "linear speedup; raise it only if failures stay near "
+                         "zero.")
     args = ap.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
@@ -155,36 +175,60 @@ def main() -> int:
             remaining_total += total
             continue
 
-        while batch:
-            for p in batch:
+        def delete_one(post_id: int) -> bool:
+            ok = force_delete(thread_session(), post_id)
+            time.sleep(SLEEP_BETWEEN_DELETES)
+            return ok
+
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=args.workers)
+        try:
+            while batch:
                 if time.monotonic() >= deadline:
                     logger.warning("Time budget reached — stopping cleanly.")
                     remaining_total += max(total - seen, 0)
-                    logger.info("DONE — mode=%s removed=%d failed=%d remaining=%d",
-                                mode, removed, failed, remaining_total)
-                    return 0
+                    break
                 if args.max_deletes and removed >= args.max_deletes:
                     logger.info("Hit --max-deletes cap of %d", args.max_deletes)
                     remaining_total += max(total - seen, 0)
+                    break
+
+                # The whole batch goes out at once. Each delete is ~2.5s of
+                # mostly waiting on the server, so the run is latency-bound
+                # rather than CPU-bound and concurrency is close to a linear
+                # win. The batch is joined before the next read so the pool
+                # never races the fetch that refills it.
+                ids = [p["id"] for p in batch]
+                results = list(pool.map(delete_one, ids))
+                seen += len(results)
+                removed += sum(1 for r in results if r)
+                failed += sum(1 for r in results if not r)
+                logger.info("[%s/%s] deleted (status=%s, %d failed so far)",
+                            f"{removed:,}", f"{total:,}", status, failed)
+
+                # A healthy run fails almost nothing. A sudden wall of failures
+                # means the site is rejecting us — rate limiting, or the app
+                # password stopped working — and hammering it with 6 threads
+                # makes that worse, so stop rather than burn the budget.
+                if seen >= 200 and failed > seen * 0.25:
+                    logger.error("Failure rate %.0f%% over %d attempts — stopping.",
+                                 100 * failed / seen, seen)
+                    remaining_total += max(total - seen, 0)
                     logger.info("DONE — mode=%s removed=%d failed=%d remaining=%d",
                                 mode, removed, failed, remaining_total)
-                    return 0
+                    return 4
 
-                seen += 1
-                if force_delete(s, p["id"]):
-                    removed += 1
-                    if removed % 100 == 0:
-                        logger.info("[%s/%s] deleted so far (status=%s)",
-                                    f"{removed:,}", f"{total:,}", status)
-                else:
-                    failed += 1
-                time.sleep(SLEEP_BETWEEN_DELETES)
+                try:
+                    batch, _ = fetch_batch(s, status)
+                except ScanIncomplete as exc:
+                    logger.error("%s — stopping; %d already deleted", exc, removed)
+                    return 3
+        finally:
+            pool.shutdown(wait=True)
 
-            try:
-                batch, _ = fetch_batch(s, status)
-            except ScanIncomplete as exc:
-                logger.error("%s — stopping; %d already deleted", exc, removed)
-                return 3
+        if time.monotonic() >= deadline or (args.max_deletes and removed >= args.max_deletes):
+            logger.info("DONE — mode=%s removed=%d failed=%d remaining=%d",
+                        mode, removed, failed, remaining_total)
+            return 0
 
     logger.info("DONE — mode=%s removed=%d failed=%d remaining=%d",
                 mode, removed, failed, remaining_total)
