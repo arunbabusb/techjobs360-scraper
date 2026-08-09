@@ -17,6 +17,7 @@ Run modes:
 """
 
 import argparse
+import html
 import logging
 import os
 import re
@@ -40,17 +41,130 @@ PER_PAGE = 100
 SLEEP_BETWEEN_DELETES = 0.3  # be polite to the WP host
 PROGRESS_EVERY = 50          # log a progress line every N deletes
 
+# Reading the corpus takes ~220 requests back-to-back and the host is shared.
+# In run 31231728402 its page latency climbed from 2.5s to 14.5s over the last
+# few pages before timing out, so the scan pauses briefly between pages and
+# waits out a slow patch rather than treating it as fatal.
+SLEEP_BETWEEN_PAGES = 0.2
+FETCH_TIMEOUT = 60           # generous: the host slows down under the scan
+FETCH_ATTEMPTS = 5           # 4s, 8s, 16s, 32s between tries — ~60s of patience
+FETCH_BACKOFF = 4
+
+# job_scraper.py bakes a card template into post_content at publish time: a
+# header block (company + badges), the description, an apply CTA, and a related
+# -links line. The stored body is therefore never the raw source description,
+# so the quality filter has to be handed the inner text or it scores the
+# chrome instead of the posting.
+#
+# This matters most for --purge-truncated. The wrapper adds ~600 characters and
+# moves the source's trailing ellipsis off the end of the string, so both the
+# "ends in ellipsis" and MIN_FULL_DESCRIPTION_LENGTH checks silently pass on
+# excerpt-only listings — the exact posts that flag exists to catch. Measured
+# against the live site: 0 of 100 sampled bodies fell under the 900-character
+# floor, median rendered length 1558, while the descriptions inside them are
+# ~500-character Adzuna excerpts.
+#
+DESC_START = '<div class="tjobs-description">'
+
+# The template blocks that follow the description. Whichever appears first ends
+# the posting text.
+#
+# Deliberately not a <div>...</div> match. The sibling backfill scripts use
+#   r'<div class="tjobs-description">(.*)</div>\s*(?:<div class="tjobs-apply-cta"|$)'
+# whose greedy (.*) runs to the last </div> in the document and swallows the
+# apply CTA whenever the trailing markup lets `$` win — measured at 100 of 100
+# posts on page 61, adding ~600 characters of "Ready to apply? … Apply for this
+# Position →" to the text being length-checked. The stored HTML is also not
+# well formed (descriptions open with a bare <div> and close with </p>), so
+# there is no reliable closing tag to match against. Cutting at the marker that
+# starts the next block does not care about nesting.
+DESC_TERMINATORS = (
+    '<div class="tjobs-apply-cta"',
+    '<p class="tjobs-apply-msg"',
+    '<p class="tjobs-related-links"',
+)
+
+
+def extract_description(content: str) -> str:
+    """Return the posting text from a rendered job card, minus the template.
+
+    Cuts the trailing template blocks off first, then takes everything after the
+    description marker — which drops the header card and skills row along with
+    it. Posts with no description marker (they predate the template, or were
+    written by hand) keep whatever is left after the trailing cut, so they are
+    still filtered on something real rather than skipped.
+    """
+    body = content or ""
+
+    # Trailing chrome first, so it goes whether or not the marker is present.
+    for marker in DESC_TERMINATORS:
+        found = body.find(marker)
+        if found != -1:
+            body = body[:found]
+
+    # Leading chrome: everything before the description belongs to the card.
+    start = body.find(DESC_START)
+    if start != -1:
+        body = body[start + len(DESC_START):]
+
+    # Tags become spaces so words either side of a </p><p> boundary stay apart,
+    # then entities are decoded so "&#8230;" reads as the ellipsis it is.
+    text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+    # Collapse the runs of whitespace the tag substitution just introduced;
+    # length is compared against a character floor, so padding would inflate it.
+    return re.sub(r"\s+", " ", text).strip()
+
+
+class ScanIncomplete(RuntimeError):
+    """A page could not be read, so the corpus was never fully examined.
+
+    Raised rather than returned because the caller cannot tell a failed fetch
+    from an exhausted one by its return value, and guessing wrong is expensive:
+    a partial scan silently understates every count, and find_duplicates would
+    group against a corpus missing the pages it never saw.
+    """
+
 
 def fetch_page(session: requests.Session, page: int) -> List[Dict]:
+    """Return one page of listings, or [] once pagination is genuinely spent.
+
+    Retries transient failures. A 30-second read timeout on page 79 killed run
+    31231728402 four minutes in, having found nothing wrong with the request —
+    page latency had been climbing (2.5s, 7s, 14.5s) as the shared host slowed
+    under the scan. That is worth waiting out, not aborting on.
+
+    Anything still failing after FETCH_ATTEMPTS raises. The previous behaviour
+    returned [] for any non-200, which scan_for_junk reads as "no more pages":
+    one 502 mid-corpus would end the scan early and report the short count as a
+    total, with nothing in the log saying so.
+    """
     url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"per_page": PER_PAGE, "page": page, "status": "publish,draft,pending"}
-    r = session.get(url, params=params, timeout=30)
-    if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
-        return []
-    if r.status_code != 200:
-        logger.error("WP API %s on page %d — body: %s", r.status_code, page, r.text[:200])
-        return []
-    return r.json()
+    problem = "unknown"
+    for attempt in range(1, FETCH_ATTEMPTS + 1):
+        try:
+            r = session.get(url, params=params, timeout=FETCH_TIMEOUT)
+        except requests.RequestException as e:
+            problem = f"{e.__class__.__name__}: {e}"
+        else:
+            # The one response that genuinely means "you have read them all".
+            if r.status_code == 400 and "rest_post_invalid_page_number" in r.text:
+                return []
+            if r.status_code == 200:
+                try:
+                    return r.json()
+                except ValueError as e:
+                    problem = f"malformed JSON: {e}"
+            else:
+                problem = f"HTTP {r.status_code}: {r.text[:160]}"
+        if attempt < FETCH_ATTEMPTS:
+            wait = FETCH_BACKOFF * (2 ** (attempt - 1))
+            logger.warning("Page %d fetch failed (%s) — attempt %d/%d, retrying in %ds",
+                           page, problem, attempt, FETCH_ATTEMPTS, wait)
+            time.sleep(wait)
+    raise ScanIncomplete(
+        f"page {page} could not be read after {FETCH_ATTEMPTS} attempts — {problem}"
+    )
 
 
 def post_to_filter_job(post: Dict) -> Dict:
@@ -60,7 +174,7 @@ def post_to_filter_job(post: Dict) -> Dict:
     return {
         "title": title.strip(),
         "company": (meta.get("_company_name") or "Company").strip() or "Company",
-        "description": content.strip() or "(empty description)",
+        "description": extract_description(content) or "(empty description)",
         "url": post.get("link") or "https://example.com/x",
         "location": (meta.get("_job_location") or "").strip(),
     }
@@ -99,9 +213,11 @@ def scan_for_junk(session: requests.Session, max_pages: int,
     junk: List[Dict] = []
     keepers: List[Dict] = []
     page = 1
+    exhausted = False
     while page <= max_pages:
         posts = fetch_page(session, page)
         if not posts:
+            exhausted = True
             break
         for post in posts:
             total_seen += 1
@@ -110,8 +226,15 @@ def scan_for_junk(session: requests.Session, max_pages: int,
             # given. maintenance.yml runs this daily with --execute, and the
             # ingest-side rules would otherwise sweep every already-published
             # Adzuna excerpt (~84% of the site) into the Trash unattended.
+            # require_tech is pinned False here, unlike at ingest. The tech gate
+            # rejects every non-tech listing already published (~14% of the
+            # corpus), and maintenance.yml runs this with --execute unattended
+            # every night. Deciding what to stop publishing is not the same
+            # decision as deciding what to delete, so the delete path does not
+            # inherit it.
             is_quality, reason, _ = is_high_quality_job(
-                job_for_filter, require_full_description=purge_truncated
+                job_for_filter, require_full_description=purge_truncated,
+                require_tech=False,
             )
             if not is_quality:
                 junk.append({
@@ -137,6 +260,20 @@ def scan_for_junk(session: requests.Session, max_pages: int,
             })
         logger.info("Page %d scanned — total_seen=%d junk_so_far=%d", page, total_seen, len(junk))
         page += 1
+        time.sleep(SLEEP_BETWEEN_PAGES)
+
+    # Hitting the cap means the tail of the corpus was never examined. Say so
+    # loudly: a short scan understates every count below, and find_duplicates
+    # only groups what it saw, so copies past the cap are never matched against
+    # their originals. Run 31229481603 stopped at exactly 20000 of 21816 this
+    # way, and reported the number as if it were a total.
+    if not exhausted:
+        logger.warning(
+            "Scan stopped at the --max-pages cap (%d pages, %d posts) — the rest of "
+            "the corpus was NOT examined. Counts below are a floor, not a total. "
+            "Raise --max-pages to cover every listing.",
+            max_pages, total_seen,
+        )
 
     junk.extend(find_duplicates(keepers))
     return total_seen, junk
@@ -171,20 +308,49 @@ def find_duplicates(posts: List[Dict]) -> List[Dict]:
     return dupes
 
 
-def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False) -> tuple[int, int]:
-    """Phase 2: remove each junk entry. Returns (removed, failed).
+def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False,
+                time_budget_min: int = 0) -> tuple[int, int, int]:
+    """Phase 2: remove each junk entry. Returns (removed, failed, remaining).
 
     Default is a REVERSIBLE move to Trash (force=False): WordPress keeps the
     post for 30 days so a false positive can be restored from wp-admin →
     Job Listings → Trash. Pass force=True only for a deliberate permanent
     purge. The scheduled workflow always trashes, never force-deletes, so an
     over-eager junk match can never silently destroy a real listing.
+
+    time_budget_min stops the loop cleanly once the budget is spent and reports
+    what is left, instead of letting the runner kill the job mid-request. The
+    backlog purge is ~19,500 deletes; at a third of a second of courtesy sleep
+    plus request time that is four hours or more, against a job timeout of
+    three. A killed run leaves no summary line and no record of how far it got,
+    so the next operator cannot tell what has already gone.
+
+    Stopping early is safe to repeat: deleted posts leave the corpus, so the
+    next run rescans and picks up where this one stopped. Nothing is resumed
+    from state that could go stale.
     """
     removed = 0
     failed = 0
     total = len(junk)
     verb = "PURGED" if force else "TRASHED"
+    if time_budget_min > 0:
+        deadline = time.monotonic() + time_budget_min * 60
+    elif time_budget_min < 0:
+        # A negative budget is a mistake, not a licence. Falling through to
+        # "unlimited" here would turn a typo in the one argument meant to
+        # restrain this loop into an unrestrained purge, so treat it as spent.
+        deadline = time.monotonic()
+    else:
+        deadline = None
     for i, item in enumerate(junk, start=1):
+        if deadline is not None and time.monotonic() >= deadline:
+            remaining = total - i + 1
+            logger.warning(
+                "Time budget of %d min reached after %d of %d — stopping cleanly. "
+                "%d still flagged; re-run to continue.",
+                time_budget_min, i - 1, total, remaining,
+            )
+            return removed, failed, remaining
         post_id = item["id"]
         title = item["title"][:80]
         # The ?rest_route= URL form evades a host WAF rule that 403s any
@@ -210,7 +376,7 @@ def delete_junk(session: requests.Session, junk: List[Dict], force: bool = False
         time.sleep(SLEEP_BETWEEN_DELETES)
         if i % PROGRESS_EVERY == 0:
             logger.info("Progress: %d/%d %s, %d failed", removed, total, verb.lower(), failed)
-    return removed, failed
+    return removed, failed, 0
 
 
 def main() -> int:
@@ -218,7 +384,11 @@ def main() -> int:
     parser.add_argument("--execute", action="store_true", help="Actually remove instead of dry-run")
     parser.add_argument("--force", action="store_true",
                         help="Permanently delete instead of the default reversible move-to-Trash")
-    parser.add_argument("--max-pages", type=int, default=200, help="Safety cap on pages to scan")
+    # 200 pages was 20,000 posts against a 21,816-post corpus, so the scan was
+    # silently short by ~1,800 every run. The cap exists to stop a paginating
+    # bug looping forever, not to bound the corpus — set it well clear of it.
+    parser.add_argument("--max-pages", type=int, default=1000,
+                        help="Safety cap on pages to scan (100 posts per page)")
     parser.add_argument("--max-age-days", type=int, default=0,
                         help="Also remove listings older than this many days (0 = disabled)")
     parser.add_argument("--purge-truncated", action="store_true",
@@ -226,7 +396,16 @@ def main() -> int:
                              "MIN_FULL_DESCRIPTION_LENGTH). Off by default: the nightly "
                              "maintenance run executes unattended and this flags the whole "
                              "Adzuna backlog. Review a dry run before combining with --execute.")
+    parser.add_argument("--time-budget-min", type=int, default=0,
+                        help="Stop deleting after this many minutes and report what is left "
+                             "(0 = no limit). Keeps a long purge inside the job timeout so it "
+                             "ends with a summary instead of being killed mid-request.")
     args = parser.parse_args()
+
+    if args.time_budget_min < 0:
+        logger.error("--time-budget-min must be >= 0 (got %d); use 0 for no limit",
+                     args.time_budget_min)
+        return 2
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials in env")
@@ -242,8 +421,17 @@ def main() -> int:
 
     # === Phase 1: scan ===
     logger.info("Phase 1: scanning all pages for junk...")
-    total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days,
-                                          purge_truncated=args.purge_truncated)
+    try:
+        total_seen, junk_list = scan_for_junk(session, args.max_pages, args.max_age_days,
+                                              purge_truncated=args.purge_truncated)
+    except ScanIncomplete as e:
+        # Deliberately fatal, and fatal *before* phase 2. The junk found so far
+        # is real, but the corpus behind the failed page was never read, so the
+        # duplicate grouping is built on a subset — deleting from it would trash
+        # posts whose surviving original is on a page nobody looked at.
+        logger.error("Scan aborted — %s", e)
+        logger.error("Nothing was deleted. Re-run once the host is responding.")
+        return 3
     logger.info("Scan complete — seen=%d junk_identified=%d", total_seen, len(junk_list))
 
     # In dry-run: log every junk item, then exit
@@ -262,9 +450,13 @@ def main() -> int:
 
     verb = "purging" if args.force else "trashing (reversible)"
     logger.info("Phase 2: %s %d junk entries...", verb, len(junk_list))
-    removed, failed = delete_junk(session, junk_list, force=args.force)
-    logger.info("DONE — mode=EXECUTE force=%s seen=%d junk_identified=%d removed=%d failed=%d",
-                args.force, total_seen, len(junk_list), removed, failed)
+    removed, failed, remaining = delete_junk(session, junk_list, force=args.force,
+                                             time_budget_min=args.time_budget_min)
+    logger.info("DONE — mode=EXECUTE force=%s seen=%d junk_identified=%d removed=%d failed=%d "
+                "remaining=%d", args.force, total_seen, len(junk_list), removed, failed, remaining)
+    if remaining:
+        logger.info("Re-run with the same inputs to continue; deleted posts leave the corpus, "
+                    "so the next scan starts from what is left.")
     return 0
 
 

@@ -1,0 +1,55 @@
+name: Publish job market report
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually publish (false = dry-run, logs only)'
+        type: boolean
+        required: true
+        default: false
+  schedule:
+    # Weekly, Monday 07:00 UTC — after the weekend's postings land, and after
+    # the Search Console audit at 06:00 so both land in the same window.
+    - cron: '0 7 * * 1'
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --quiet requests
+
+      - name: Check the stats are sane before publishing anything
+        run: python test_market_stats.py
+
+      - name: Publish report
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          # Scheduled runs publish; manual runs are dry unless asked otherwise,
+          # so a dispatch to eyeball the numbers cannot change the live page by
+          # accident.
+          EXECUTE: ${{ github.event_name == 'schedule' && 'true' || inputs.execute }}
+        run: |
+          ARGS=()
+          if [ "$EXECUTE" = "true" ]; then
+            ARGS+=(--execute)
+          fi
+          python publish_market_report.py "${ARGS[@]}"
