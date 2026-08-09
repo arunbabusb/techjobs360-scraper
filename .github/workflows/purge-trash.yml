@@ -1,0 +1,56 @@
+name: Purge trashed job listings
+
+permissions:
+  contents: read
+
+# Manual only. Force-deleting is irreversible, so nothing here runs on a
+# schedule — WordPress already empties trash on its own after EMPTY_TRASH_DAYS.
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Actually delete permanently (false = dry-run count only)'
+        type: boolean
+        required: true
+        default: false
+      statuses:
+        description: 'Statuses to purge. "expired" listings are still reachable by visitors.'
+        type: choice
+        options:
+          - trash
+          - trash,expired
+        default: trash
+      time_budget_min:
+        description: 'Stop cleanly after this many minutes'
+        default: '300'
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --quiet requests
+
+      - name: Purge
+        env:
+          WP_URL: ${{ secrets.WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+        run: |
+          ARGS=(--statuses "${{ inputs.statuses }}" --time-budget-min "${{ inputs.time_budget_min }}")
+          if [ "${{ inputs.execute }}" = "true" ]; then
+            ARGS+=(--execute)
+          fi
+          python purge_trash.py "${ARGS[@]}"
