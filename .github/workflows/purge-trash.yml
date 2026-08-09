@@ -23,6 +23,9 @@ on:
       time_budget_min:
         description: 'Stop cleanly after this many minutes'
         default: '300'
+      workers:
+        description: 'Concurrent deletes. Higher finishes sooner but slows the live site for real visitors.'
+        default: '3'
 
 jobs:
   purge:
@@ -49,7 +52,7 @@ jobs:
           WP_USERNAME: ${{ secrets.WP_USERNAME }}
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: |
-          ARGS=(--statuses "${{ inputs.statuses }}" --time-budget-min "${{ inputs.time_budget_min }}")
+          ARGS=(--statuses "${{ inputs.statuses }}" --time-budget-min "${{ inputs.time_budget_min }}" --workers "${{ inputs.workers }}")
           if [ "${{ inputs.execute }}" = "true" ]; then
             ARGS+=(--execute)
           fi

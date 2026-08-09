@@ -134,11 +134,14 @@ def main() -> int:
                          "include them only deliberately.")
     ap.add_argument("--time-budget-min", type=float, default=300.0)
     ap.add_argument("--max-deletes", type=int, default=0, help="0 = no cap")
-    ap.add_argument("--workers", type=int, default=6,
-                    help="concurrent deletes (default 6). Each delete is ~2.5s "
-                         "of waiting on the server, so this is close to a "
-                         "linear speedup; raise it only if failures stay near "
-                         "zero.")
+    ap.add_argument("--workers", type=int, default=3,
+                    help="concurrent deletes (default 3). Measured on this "
+                         "host: 6 workers pushed live homepage TTFB from ~1.1s "
+                         "to 3.0-4.3s. The site is being crawled again after a "
+                         "sitemap resubmit, and serving Googlebot 4s pages "
+                         "while asking it to reindex defeats the purpose. 3 is "
+                         "the compromise: ~13h instead of ~7h, at roughly half "
+                         "the added load.")
     args = ap.parse_args()
 
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
