@@ -255,8 +255,8 @@ class TechJobsSEOConfig:
             ],
             "job_listing_page": [
                 "/salary-guide/",
-                f"/careers/{role}/",  # Dynamic per role
-                "/jobs/?location={location}",  # Dynamic per location
+                "/careers/{role}/",  # Dynamic per role (template)
+                "/jobs/?location={location}",  # Dynamic per location (template)
             ],
             "career_guide": [
                 "/jobs/?role={role}",
