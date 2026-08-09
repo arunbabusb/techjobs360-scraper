@@ -466315,5 +466315,23 @@
     "location": "Munich",
     "url": "https://www.arbeitnow.com/jobs/companies/navflex/senior-functional-safety-engineer-safety-systems-engineer-munich-432980",
     "first_seen": 1786283297
+  },
+  {
+    "hash": "0711f5685a3d06268ac3cdad7ea0625d9355b175",
+    "fingerprint": "ef9c2c351de527458490b627db5ada27798b9440",
+    "title": "Senior Site Reliability Engineer",
+    "company": "Honeycomb",
+    "location": "",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/honeycomb/senior-site-reliability-engineer-440879",
+    "first_seen": 1786303055
+  },
+  {
+    "hash": "bfaeac82b36315911f8f20fd39030f0f0db45910",
+    "fingerprint": "9fc99746c64c659d68dcae322e3e0ccfc19a09a7",
+    "title": "Senior Robotic Systems Engineer",
+    "company": "Clera",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/clera/senior-robotic-systems-engineer-munich-468497",
+    "first_seen": 1786303342
   }
 ]
