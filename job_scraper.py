@@ -48,6 +48,17 @@ except ImportError:
     logger = logging.getLogger("techjobs360")
     logger.warning("Quality filter not available (job_quality_filter.py not found)")
 
+# Import token cache for API optimization
+try:
+    import sys
+    sys.path.insert(0, str(Path(__file__).parent.parent))
+    from avoltium.in.token_cache import get_cache
+    CACHE_ENABLED = True
+    logger.info("API response caching enabled")
+except ImportError:
+    CACHE_ENABLED = False
+    logger.warning("Token cache not available (token_cache.py not found)")
+
 # -------------------------
 # Paths & environment
 # -------------------------
@@ -390,6 +401,8 @@ def http_request(method: str, url: str, **kwargs) -> requests.Response:
 def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20) -> List[Dict]:
     """Query JSearch with fallback: tries RapidAPI first, then OpenWeb Ninja.
 
+    Implements caching to reduce API calls and costs.
+
     Args:
         query: Search query string
         location: Optional location filter
@@ -399,6 +412,25 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
         List of job dictionaries
     """
     results = []
+
+    # Check cache first if enabled
+    cache_hit = False
+    if CACHE_ENABLED:
+        cache = get_cache()
+        cache_params = {"location": location, "per_page": per_page}
+        cache_key = f"jsearch:{query}:{location}"
+
+        cached_results = cache.get_cached_content(cache_key, cache_params)
+        if cached_results:
+            import json
+            try:
+                results = json.loads(cached_results)
+                cache_hit = True
+                logger.info("✓ Cache hit for JSearch query: %s (location: %s)", query, location or "any")
+                cache.log_api_call("jsearch_cache_hit", tokens_used=0, cached=True)
+                return results
+            except json.JSONDecodeError:
+                logger.warning("Corrupted cache entry for %s, refetching", cache_key)
 
     # 1. Try RapidAPI first
     if JSEARCH_API_KEY:
@@ -428,6 +460,18 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
                         "raw": item
                     })
                 logger.info("RapidAPI JSearch returned %d jobs", len(results))
+                # Cache the results
+                if CACHE_ENABLED and results:
+                    cache = get_cache()
+                    import json
+                    cache.cache_content(
+                        topic=f"jsearch:{query}:{location}",
+                        content=json.dumps(results),
+                        params={"location": location, "per_page": per_page},
+                        tokens_saved=len(results) * 100,  # Estimate 100 tokens per job
+                        ttl_days=1  # 24-hour TTL for job listings
+                    )
+                    cache.log_api_call("jsearch", tokens_used=len(results) * 50, cost_usd=0.001)
                 return results
             elif resp.status_code == 429:
                 logger.warning("RapidAPI rate limit (429), trying OpenWeb Ninja fallback")
@@ -460,6 +504,18 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
                         "raw": item
                     })
                 logger.info("OpenWeb Ninja JSearch returned %d jobs", len(results))
+                # Cache the results
+                if CACHE_ENABLED and results:
+                    cache = get_cache()
+                    import json
+                    cache.cache_content(
+                        topic=f"jsearch:{query}:{location}",
+                        content=json.dumps(results),
+                        params={"location": location, "per_page": per_page},
+                        tokens_saved=len(results) * 100,
+                        ttl_days=1
+                    )
+                    cache.log_api_call("jsearch_openwebninja", tokens_used=len(results) * 50, cost_usd=0.001)
                 return results
             else:
                 logger.warning("OpenWeb Ninja returned %s", resp.status_code)
