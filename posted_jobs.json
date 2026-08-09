@@ -466252,5 +466252,68 @@
     "location": "Canada,  USA",
     "url": "https://jobicy.com/jobs/150331-staff-ux-researcher-customer-service-management-csm",
     "first_seen": 1786262608
+  },
+  {
+    "hash": "3d11a9004dbc4a53e033cff8f6441a32891cc0c4",
+    "fingerprint": "0631c59d92dfa591f3036a776656f6439f526d96",
+    "title": "Software Developer - Risk Technology",
+    "company": "Squarepointcapital",
+    "location": "London, Montreal, Bengaluru & Warsaw",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/squarepointcapital/software-developer-risk-technology-london-montreal-bangalore-warsaw-11528",
+    "first_seen": 1786282383
+  },
+  {
+    "hash": "299a9faed73c1f577aa9409aad87ba7e6704221c",
+    "fingerprint": "ec89f62c801fe7ca256e82747a5efac8ece8aeb0",
+    "title": "Software Developer - Risk Data Pipelines",
+    "company": "Squarepointcapital",
+    "location": "Bengaluru, Montreal, Warsaw",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/squarepointcapital/software-developer-risk-data-pipelines-bangalore-montreal-warsaw-242689",
+    "first_seen": 1786282449
+  },
+  {
+    "hash": "5298da01e649fc9f9a1d4ba1bd28abc14354c81e",
+    "fingerprint": "fa214d1964a04c270fab5e8784a363cf10f89064",
+    "title": "Software Developer - Data Pipelines (Python)",
+    "company": "Squarepointcapital",
+    "location": "London, Montreal, Madrid, Bengaluru",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/squarepointcapital/software-developer-data-pipelines-python-london-montreal-madrid-bangalore-66834",
+    "first_seen": 1786282517
+  },
+  {
+    "hash": "51bd2a5508b12eff3ab54122974be37ed0009c93",
+    "fingerprint": "d4aca7199f16fa19d19f90161bda6dc4dae59fbd",
+    "title": "Junior Software Developer - Front-end",
+    "company": "Squarepointcapital",
+    "location": "London, Montreal",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/squarepointcapital/junior-software-developer-front-end-london-montreal-24119",
+    "first_seen": 1786282575
+  },
+  {
+    "hash": "e5a2a4430dbc351d0e31f3d9969c261e03706c12",
+    "fingerprint": "edfe631cb2f86a77c2a78a1542e3048209cd8f6d",
+    "title": "Senior Test Engineer - M/F/D",
+    "company": "Navflex",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/navflex/senior-test-engineer-munich-69542",
+    "first_seen": 1786282839
+  },
+  {
+    "hash": "0c0449edbb09cbce722932d08954c6dd1141ed29",
+    "fingerprint": "ac6a5775e7b906fbf7d6f963e2a53bbba32d34e0",
+    "title": "Technical Project Manager - Propulsion System (all genders)",
+    "company": "væridion",
+    "location": "Munich HQ",
+    "url": "https://www.arbeitnow.com/jobs/companies/vaeridion/technical-project-manager-propulsion-system-all-genders-munich-452904",
+    "first_seen": 1786283131
+  },
+  {
+    "hash": "a1d84093aca5a3d661d531b106a896fd1b92796a",
+    "fingerprint": "b9939aa89e78bedf1dd1636022ac3ff1f4b34280",
+    "title": "Senior Functional Safety Engineer/Safety Systems Engineer - M/F/D",
+    "company": "Navflex",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/navflex/senior-functional-safety-engineer-safety-systems-engineer-munich-432980",
+    "first_seen": 1786283297
   }
 ]
