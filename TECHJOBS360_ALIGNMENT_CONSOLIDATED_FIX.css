@@ -1,0 +1,682 @@
+/**
+ * TechJobs360 - CONSOLIDATED ALIGNMENT FIX
+ * Fixes all layout, grid, sidebar, and recent jobs alignment issues
+ * Priority: CRITICAL - Covers job card grid, sidebar width, badge wrapping, ad placement
+ *
+ * DEPLOYMENT:
+ * 1. WordPress Admin → Appearance → Customize → Additional CSS
+ * 2. DELETE all existing CSS in Additional CSS
+ * 3. PASTE entire contents of this file
+ * 4. Click "Publish"
+ * 5. Hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+ *
+ * VERIFICATION:
+ * - Open DevTools (F12)
+ * - Check responsive design mode at 320px, 480px, 768px, 1024px, 1400px
+ * - Verify cards align in straight vertical lines
+ * - Verify badges don't wrap unexpectedly
+ * - Verify sidebar doesn't overflow
+ */
+
+/* ========================================================================
+   1. GLOBAL RESET - Prevent layout shift and horizontal scroll
+   ======================================================================== */
+
+html {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+}
+
+body {
+    overflow-x: hidden !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box !important;
+}
+
+/* Prevent containers from overflowing */
+#page,
+.site,
+.site-content,
+#content,
+.ast-container {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+/* ========================================================================
+   2. CONTAINER & LAYOUT - Master alignment fix
+   ======================================================================== */
+
+.ast-container,
+.entry-content,
+.site-content > .ast-container {
+    max-width: 1200px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+}
+
+/* Desktop: Flex layout for sidebar + content */
+@media (min-width: 922px) {
+    .site-content .ast-container,
+    .ast-separate-container .site-content .ast-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        justify-content: space-between !important;
+        gap: 30px !important;
+    }
+
+    /* Main content - 70% width */
+    #primary,
+    .site-main,
+    #content {
+        flex: 1 1 calc(70% - 15px) !important;
+        max-width: calc(70% - 15px) !important;
+        min-width: 0 !important;
+        width: 100% !important;
+    }
+
+    /* Sidebar - 28% width */
+    #secondary,
+    .widget-area,
+    aside {
+        flex: 0 0 calc(28% - 15px) !important;
+        max-width: calc(28% - 15px) !important;
+        width: 100% !important;
+    }
+
+    /* No sidebar layout */
+    .ast-no-sidebar #primary {
+        flex: 1 1 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* Mobile: Stack vertically */
+@media (max-width: 921px) {
+    .site-content .ast-container {
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    #primary,
+    #secondary,
+    .site-main,
+    .widget-area {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+}
+
+/* ========================================================================
+   3. SIDEBAR WIDGET ALIGNMENT
+   ======================================================================== */
+
+#secondary,
+.widget-area,
+aside.sidebar {
+    vertical-align: top !important;
+    align-self: flex-start !important;
+}
+
+#secondary .widget,
+.widget-area .widget {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 30px !important;
+    padding: 20px !important;
+    background: #ffffff !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* ========================================================================
+   4. RECENT JOBS GRID - CRITICAL FIX
+   ======================================================================== */
+
+.recent-jobs-section {
+    margin: 40px 0 !important;
+}
+
+.recent-jobs-section h2,
+.recent-jobs-section h3 {
+    font-size: 28px !important;
+    font-weight: 700 !important;
+    margin-bottom: 30px !important;
+    margin-top: 0 !important;
+    color: #0f172a !important;
+}
+
+/* Grid container - proper alignment */
+.recent-jobs,
+.jobs-grid,
+.job-listings-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)) !important;
+    gap: 24px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 40px !important;
+}
+
+/* Individual job card - consistent height */
+.job-card,
+.tj-job-card,
+.tjobs-job-card,
+article.job-listing,
+.job_listing {
+    display: flex !important;
+    flex-direction: column !important;
+    background: white !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    transition: all 0.2s ease !important;
+    height: 100% !important;
+    min-height: 280px !important;
+}
+
+.job-card:hover,
+.tj-job-card:hover,
+.tjobs-job-card:hover,
+article.job-listing:hover {
+    border-color: #cbd5e1 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12) !important;
+    transform: translateY(-4px) !important;
+}
+
+/* Job title - prevent growth, control lines */
+.job-card h3,
+.job-card h2,
+.job-card .job-title,
+.tj-job-card__title,
+.tj-job-card h3,
+.tjobs-header-card h3,
+article.job-listing h2,
+.job_listing h2 {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    line-height: 1.4 !important;
+    margin: 0 0 12px 0 !important;
+    color: #0f172a !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    min-height: 52px !important;
+    text-decoration: none !important;
+}
+
+.job-card h3:hover,
+.tj-job-card__title:hover {
+    color: #2563eb !important;
+    text-decoration: underline !important;
+}
+
+/* Metadata - company, location, badges */
+.tj-job-meta,
+.tjobs-job-meta,
+.job-meta,
+.job-listing-meta {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px 12px !important;
+    margin-bottom: 16px !important;
+    min-height: 28px !important;
+    font-size: 14px !important;
+    color: #64748b !important;
+}
+
+/* Company name */
+.company-name,
+.tjobs-company-name,
+.tj-company,
+.job-company {
+    font-weight: 700 !important;
+    color: #1a1a2e !important;
+    font-size: 14px !important;
+    white-space: nowrap !important;
+}
+
+/* Location */
+.location,
+.job-location,
+.tjobs-location {
+    font-size: 13px !important;
+    color: #64748b !important;
+    white-space: nowrap !important;
+}
+
+.tjobs-location::before,
+.job-location::before {
+    content: "📍 " !important;
+    margin-right: 2px !important;
+}
+
+/* Badge container - CRITICAL: No wrapping issues */
+.badges,
+.badge-container,
+.job-badges,
+.tj-job-meta .badges {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    align-items: center !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    width: 100% !important;
+}
+
+/* Individual badges - CRITICAL: No text wrapping */
+.badge,
+.badge-item,
+.job-badge,
+.badge--type,
+.badge--remote,
+.badge--salary,
+.badge--featured {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    padding: 6px 12px !important;
+    border-radius: 16px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    flex-shrink: 0 !important;
+    letter-spacing: 0.02em !important;
+}
+
+/* Badge colors - Light mode */
+.badge--type,
+.badge-type {
+    background: #eef2ff !important;
+    color: #4338ca !important;
+}
+
+.badge--remote,
+.badge-remote {
+    background: #f0fdf4 !important;
+    color: #16a34a !important;
+}
+
+.badge--salary,
+.badge-salary {
+    background: #fef3c7 !important;
+    color: #b45309 !important;
+}
+
+.badge--featured,
+.badge-featured {
+    background: #fce7f3 !important;
+    color: #be185d !important;
+}
+
+/* Dark mode badge colors */
+[data-theme="dark"] .badge--type,
+[data-theme="dark"] .badge-type {
+    background: rgba(99, 102, 241, 0.16) !important;
+    color: #c7d2fe !important;
+    box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.45) !important;
+}
+
+[data-theme="dark"] .badge--remote,
+[data-theme="dark"] .badge-remote {
+    background: rgba(16, 185, 129, 0.16) !important;
+    color: #6ee7b7 !important;
+    box-shadow: inset 0 0 0 1px rgba(52, 211, 153, 0.45) !important;
+}
+
+[data-theme="dark"] .badge--salary,
+[data-theme="dark"] .badge-salary {
+    background: rgba(245, 158, 11, 0.16) !important;
+    color: #fcd34d !important;
+    box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.45) !important;
+}
+
+/* Job description - grow to fill space */
+.job-description,
+.job-card p,
+.job-excerpt,
+article.job-listing .content,
+.job-listing-excerpt {
+    flex-grow: 1 !important;
+    margin: 12px 0 !important;
+    line-height: 1.6 !important;
+    color: #475569 !important;
+    font-size: 14px !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 3 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+}
+
+/* Apply/View button - fixed at bottom */
+.apply-btn,
+.job-apply-btn,
+.tj-job-card__apply-btn,
+.tjobs-apply-btn,
+.job-listing .job-apply,
+article.job-listing .apply-link {
+    align-self: flex-start !important;
+    margin-top: auto !important;
+    background: #2563eb !important;
+    color: white !important;
+    padding: 10px 20px !important;
+    border-radius: 6px !important;
+    text-decoration: none !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    transition: all 0.2s ease !important;
+    display: inline-block !important;
+    border: none !important;
+    cursor: pointer !important;
+}
+
+.apply-btn:hover,
+.job-apply-btn:hover,
+.tj-job-card__apply-btn:hover {
+    background: #1d4ed8 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3) !important;
+    text-decoration: none !important;
+}
+
+.apply-btn:active {
+    transform: translateY(0) !important;
+}
+
+/* Mobile responsive - single column */
+@media (max-width: 640px) {
+    .recent-jobs,
+    .jobs-grid,
+    .job-listings-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    .job-card h3,
+    .tj-job-card__title,
+    .tjobs-header-card h3 {
+        font-size: 16px !important;
+        min-height: 48px !important;
+    }
+
+    .badge {
+        font-size: 11px !important;
+        padding: 5px 10px !important;
+    }
+
+    .apply-btn,
+    .job-apply-btn,
+    .tj-job-card__apply-btn {
+        width: 100% !important;
+        text-align: center !important;
+    }
+}
+
+/* ========================================================================
+   5. AD PLACEMENT & SIZING - Fix viewability and alignment
+   ======================================================================== */
+
+.ad-container,
+.ad-widget,
+[class*="ad-"],
+[id*="ad-"],
+.adsbygoogle,
+ins.adsbygoogle {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 20px !important;
+    margin-bottom: 20px !important;
+    padding: 0 !important;
+    text-align: center !important;
+    display: block !important;
+}
+
+/* CRITICAL: Remove height clipping that kills ad viewability */
+.adsbygoogle,
+ins.adsbygoogle {
+    min-height: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+/* Desktop: 728px leaderboard */
+@media (min-width: 768px) {
+    .ad-container,
+    .adsbygoogle {
+        max-width: 728px !important;
+    }
+}
+
+/* Tablet: 300px wide skyscraper */
+@media (min-width: 481px) and (max-width: 767px) {
+    .adsbygoogle,
+    ins.adsbygoogle {
+        max-width: 300px !important;
+    }
+}
+
+/* Mobile: 320px banner */
+@media (max-width: 480px) {
+    .adsbygoogle,
+    ins.adsbygoogle {
+        max-width: 320px !important;
+    }
+}
+
+/* Sidebar ads - fill width */
+#secondary .adsbygoogle,
+#secondary ins.adsbygoogle,
+.sidebar-ad,
+.widget .adsbygoogle {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* ========================================================================
+   6. ARTICLE & POST ALIGNMENT
+   ======================================================================== */
+
+article,
+.hentry,
+.post,
+.job_listing {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-bottom: 30px !important;
+}
+
+/* ========================================================================
+   7. HEADER & NAVIGATION - Fixed height for stability
+   ======================================================================== */
+
+body .site-header,
+body #masthead,
+body .ast-primary-header-bar {
+    min-height: 72px !important;
+    max-height: 72px !important;
+    height: 72px !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 999 !important;
+}
+
+body .site-header .ast-container {
+    min-height: 72px !important;
+    max-height: 72px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+/* Mobile header */
+@media (max-width: 768px) {
+    body .site-header,
+    body .ast-primary-header-bar {
+        min-height: 64px !important;
+        max-height: 64px !important;
+        height: 64px !important;
+    }
+
+    body .site-header .ast-container {
+        min-height: 64px !important;
+        max-height: 64px !important;
+    }
+}
+
+/* ========================================================================
+   8. TEXT & TYPOGRAPHY - Readability & alignment
+   ======================================================================== */
+
+p, li, span, div {
+    color: #1e293b !important;
+}
+
+a {
+    color: #2563eb !important;
+    text-decoration: none !important;
+    transition: color 0.2s ease !important;
+}
+
+a:hover {
+    color: #1d4ed8 !important;
+    text-decoration: underline !important;
+}
+
+/* ========================================================================
+   9. VERTICAL ALIGNMENT FIX
+   ======================================================================== */
+
+#primary,
+#secondary,
+.site-main,
+.widget-area {
+    vertical-align: top !important;
+    align-self: flex-start !important;
+}
+
+.ast-container > * {
+    vertical-align: top !important;
+}
+
+/* ========================================================================
+   10. RESPONSIVE UTILITIES
+   ======================================================================== */
+
+@media (max-width: 921px) {
+    .show-on-desktop {
+        display: none !important;
+    }
+}
+
+@media (min-width: 922px) {
+    .show-on-mobile {
+        display: none !important;
+    }
+}
+
+/* ========================================================================
+   11. UTILITY CLASSES
+   ======================================================================== */
+
+.w-100 {
+    width: 100% !important;
+}
+
+.max-w-100 {
+    max-width: 100% !important;
+}
+
+.flex {
+    display: flex !important;
+}
+
+.flex-col {
+    flex-direction: column !important;
+}
+
+.flex-wrap {
+    flex-wrap: wrap !important;
+}
+
+.gap-4 {
+    gap: 16px !important;
+}
+
+.gap-6 {
+    gap: 24px !important;
+}
+
+.mt-auto {
+    margin-top: auto !important;
+}
+
+.text-center {
+    text-align: center !important;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+/* ========================================================================
+   VERIFICATION CHECKLIST:
+   ========================================================================
+
+   After applying this CSS:
+
+   [ ] Hard refresh browser (Ctrl+Shift+R Windows / Cmd+Shift+R Mac)
+   [ ] Open page on desktop (1200px+)
+      - Recent jobs display in 3 columns
+      - Cards align vertically (no jagged right edge)
+      - Badges don't wrap
+      - Sidebar stays 28% width
+      - No horizontal scroll
+
+   [ ] Test tablet (768px)
+      - Recent jobs display in 2 columns
+      - Content and sidebar stack vertically
+      - Full width usage
+
+   [ ] Test mobile (375px, 480px)
+      - Recent jobs display in 1 column
+      - Cards full width
+      - Badges on single line or wrap cleanly
+      - Apply button full width
+      - No horizontal scroll
+
+   [ ] Verify ads display
+      - Desktop: 728px banner
+      - Mobile: 320px banner
+      - No height clipping
+      - Centered on page
+
+   [ ] Developer Tools
+      - Open DevTools (F12)
+      - Check responsive design mode
+      - Verify no console errors
+      - Test all screen sizes
+
+   ======================================================================== */
