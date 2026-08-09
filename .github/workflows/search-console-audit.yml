@@ -54,11 +54,22 @@ jobs:
           [ -f gsc_report.md ] || exit 0
           if grep -qE '❌|⚠️|Week-over-week clicks: \*\*-[3-9][0-9]%' gsc_report.md; then
             title="Search Console audit: problems detected"
-            existing=$(gh issue list --label search-console --state open --json number --jq '.[0].number' || true)
+            # Match on title, not on a label. The `search-console` label does
+            # not exist in this repo, so `--label` matched nothing on every run
+            # and the labelled create fell through to the unlabelled fallback —
+            # meaning the lookup could never find what the previous run had
+            # opened. Each run filed a fresh duplicate rather than updating one
+            # issue: #197 and #198 are byte-identical, 13 minutes apart. On the
+            # weekly schedule that is 52 near-identical issues a year, which is
+            # the inbox spam the comment above says this step exists to avoid.
+            # jq reads the title from the environment so the shell never has to
+            # quote it into the filter.
+            existing=$(TITLE="$title" gh issue list --state open --limit 100 \
+              --json number,title \
+              --jq '[.[] | select(.title == env.TITLE)] | .[0].number // empty' || true)
             if [ -n "$existing" ]; then
               gh issue comment "$existing" --body-file gsc_report.md
             else
-              gh issue create --title "$title" --label search-console --body-file gsc_report.md || \
               gh issue create --title "$title" --body-file gsc_report.md
             fi
           else
