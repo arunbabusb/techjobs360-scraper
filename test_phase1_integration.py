@@ -55,8 +55,12 @@ class TestJobPostingSchema(unittest.TestCase):
         )
 
         self.assertIn('baseSalary', schema)
-        self.assertEqual(schema['baseSalary']['priceCurrency'], 'INR')
-        self.assertEqual(schema['baseSalary']['price']['minPrice'], 1200000)
+        self.assertEqual(schema['baseSalary']['@type'], 'MonetaryAmount')
+        self.assertEqual(schema['baseSalary']['currency'], 'INR')
+        self.assertEqual(schema['baseSalary']['value']['@type'], 'QuantitativeValue')
+        self.assertEqual(schema['baseSalary']['value']['minValue'], 1200000)
+        self.assertEqual(schema['baseSalary']['value']['maxValue'], 1800000)
+        self.assertEqual(schema['baseSalary']['value']['unitText'], 'YEAR')
 
     def test_job_posting_with_experience_level(self):
         """Test JobPosting with experience level"""
@@ -213,9 +217,10 @@ class TestSalaryDataSchema(unittest.TestCase):
             currency="INR"
         )
 
-        self.assertEqual(schema['@type'], 'PriceSpecification')
-        self.assertEqual(schema['priceCurrency'], 'INR')
-        self.assertEqual(schema['eligibleRegion'], 'Bangalore')
+        self.assertEqual(schema['@type'], 'MonetaryAmount')
+        self.assertEqual(schema['currency'], 'INR')
+        self.assertEqual(schema['value']['minValue'], 1200000)
+        self.assertIn('Bangalore', schema['name'])
 
 
 class TestIntegration(unittest.TestCase):
