@@ -317385,24 +317385,6 @@
     "first_seen": 1781191242
   },
   {
-    "hash": "7d13dcf233d0b8001c9ca6d5d86246b68afee7f9",
-    "fingerprint": "2b765a673f53692331af30749f80b47240970842",
-    "title": "Marketing Director – Paytm(Agentic AI)",
-    "company": "Paytm",
-    "location": "Noida, Uttar Pradesh",
-    "url": "https://www.techjobs360.com/job/marketing-director-paytmagentic-ai-2/",
-    "first_seen": 1781176317
-  },
-  {
-    "hash": "9cdb9aff4cd80dc1d48007fe5d35a11fe220b137",
-    "fingerprint": "66501363f1e08a517a17e4aa6a81ae7e64ee7833",
-    "title": "Staff Backend Engineer (Ruby on Rails/AI), Verify",
-    "company": "GitLab",
-    "location": "Remote, United Kingdom",
-    "url": "https://www.techjobs360.com/job/staff-backend-engineer-ruby-on-rails-ai-verify/",
-    "first_seen": 1781169784
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466468,5 +466450,59 @@
     "location": "Sydney, Australia",
     "url": "https://www.arbeitnow.co.uk/jobs/companies/andurilindustries/senior-robotics-engineer-sydney-australia-359112",
     "first_seen": 1786350752
+  },
+  {
+    "hash": "482050689dec320860545ab095dbbda310afae25",
+    "fingerprint": "552d61a78fae2a3a19093057ddede822fa695468",
+    "title": "Working Student Data Engineering (f/m/d)",
+    "company": "Pricenow",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/pricenow/working-student-data-engineering-munich-60415",
+    "first_seen": 1786370423
+  },
+  {
+    "hash": "bd587e827ec14b4adac722a401e1a8eaff1239b6",
+    "fingerprint": "c28e39fa93185e2e0c9bd403741c3e87d7b764c9",
+    "title": "(Senior) Platform Engineer (f/m/d)",
+    "company": "Markt Pilot",
+    "location": "Stuttgart",
+    "url": "https://www.arbeitnow.com/jobs/companies/markt-pilot/senior-platform-engineer-stuttgart-289498",
+    "first_seen": 1786370612
+  },
+  {
+    "hash": "99391bef5f40c2397788d28237017192d935752f",
+    "fingerprint": "b9c36a315bf4932a30fb0fd36bdc32cd34efc974",
+    "title": "Technical Product Manager (Superapp)",
+    "company": "Lendable",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/lendable/technical-product-manager-superapp-london-371639",
+    "first_seen": 1786370807
+  },
+  {
+    "hash": "e038172a11ce2e36dcca13346961221775d35504",
+    "fingerprint": "235c20f05118f4fb43ac1f6cc8bd976e6f34b6a6",
+    "title": "Google Ads Manager (AI Native)",
+    "company": "Ruby Labs",
+    "location": "Europe,  Türkiye",
+    "url": "https://jobicy.com/jobs/149058-google-ads-manager-ai-native",
+    "first_seen": 1786370860
+  },
+  {
+    "hash": "7b523b10cdeec297cd9adacd19fa70a4b30feaf3",
+    "fingerprint": "b18988e137a3325375509a4e06d1cd35c173f9d1",
+    "title": "Senior Engineering Manager, Ad Performance Recommendation",
+    "company": "Smartlyio",
+    "location": "Berlin, Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/smartlyio/senior-engineering-manager-ad-performance-recommendation-berlin-berlin-9248",
+    "first_seen": 1786371095
+  },
+  {
+    "hash": "0beb6397abe6a627c86917a7904b77a648d3a140",
+    "fingerprint": "09675a9227dc4a2ed1024b32b98ebbb0db867abb",
+    "title": "Engineering Manager",
+    "company": "prolific",
+    "location": "Remote",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/prolific/remote-engineering-manager-268184",
+    "first_seen": 1786371147
   }
 ]
