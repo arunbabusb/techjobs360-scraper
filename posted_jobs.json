@@ -317484,24 +317484,6 @@
     "first_seen": 1781149117
   },
   {
-    "hash": "fc1b53397c3d355efd636e1d303f92fd7afb6c19",
-    "fingerprint": "c93ed7baf125853cebcef6b0dec2d44114f82327",
-    "title": "Product Marketing Manager, Prediction Markets",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/product-marketing-manager-prediction-markets/",
-    "first_seen": 1781128781
-  },
-  {
-    "hash": "aecf7faa8d15f4d3629d7b1aba2bf5b1dd57a21a",
-    "fingerprint": "a90d5d73bc46ee5b937626a64eac1acf11024b6e",
-    "title": "Product Marketing Manager, Prime & Markets",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/product-marketing-manager-prime-markets/",
-    "first_seen": 1781123493
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466333,5 +466315,86 @@
     "location": "Munich",
     "url": "https://www.arbeitnow.com/jobs/companies/clera/senior-robotic-systems-engineer-munich-468497",
     "first_seen": 1786303342
+  },
+  {
+    "hash": "fbee8c1d19c53f4b895ac967c7e88ff71d25594b",
+    "fingerprint": "70e5e061bf189ca569ef310ca8cb235d2846d8c4",
+    "title": "Senior Simulation Data Engineer",
+    "company": "Physicsx",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/physicsx/senior-simulation-data-engineer-london-262149",
+    "first_seen": 1786329905
+  },
+  {
+    "hash": "215335c59af0ebf96c7e3c1fb487d036304e0c6f",
+    "fingerprint": "e510012e9d043f0edcdf2cde5bf019ee5c62ae31",
+    "title": "Principal Data Scientist",
+    "company": "Physicsx",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/physicsx/principal-data-scientist-london-328815",
+    "first_seen": 1786329968
+  },
+  {
+    "hash": "349c30d26ea0cbb7cdfc018ff719243a6ca5f12a",
+    "fingerprint": "7128c1e97db1e263d03ac4b35dedb875861e543d",
+    "title": "Data Scientist",
+    "company": "Physicsx",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/physicsx/data-scientist-london-133809",
+    "first_seen": 1786330019
+  },
+  {
+    "hash": "ea065bf26897fe5ff42184dd90136292d344fdda",
+    "fingerprint": "b90d65d330e733236d8b7485aebe2e0f78b27de9",
+    "title": "Senior Machine Learning Engineer",
+    "company": "Physicsx",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/physicsx/senior-machine-learning-engineer-london-18841",
+    "first_seen": 1786330082
+  },
+  {
+    "hash": "9b1f70bb9f590a77747b33e1152a2786c9f8ceee",
+    "fingerprint": "0a7b8ba250a76e3261373649e1f75bdfea61d766",
+    "title": "Senior AI Engineer – Notebooks",
+    "company": "Datadog",
+    "location": "Remote",
+    "url": "https://www.arbeitnow.com/jobs/companies/datadog/remote-senior-ai-engineer-notebooks-104660",
+    "first_seen": 1786330190
+  },
+  {
+    "hash": "dd8bf85c2d042c12b1bbb5f3edb5ae856bfa8b5b",
+    "fingerprint": "39ee1d4bc67d3baf345f8917c81364218f2784ad",
+    "title": "Senior Site Reliability Engineer (SRE)",
+    "company": "Nebius",
+    "location": "Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/nebius/senior-site-reliability-engineer-sre-berlin-492842",
+    "first_seen": 1786330276
+  },
+  {
+    "hash": "3a5b5a7c20567eb9bd6c5bdf7b5654d69fb1d569",
+    "fingerprint": "e9088e1cbaef11b4eff5f5cdfd01909a89e541f7",
+    "title": "Staff Platform Engineer, Infrastructure - Core UK & Ireland",
+    "company": "Fanaticsfbg",
+    "location": "Leeds; London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/fanaticsfbg/staff-platform-engineer-infrastructure-core-uk-ireland-leeds-london-420219",
+    "first_seen": 1786330351
+  },
+  {
+    "hash": "752d654c37da854a6699ded36233c9344c00aceb",
+    "fingerprint": "69dbcdc3e094c535647d8f91fdfce689acf18347",
+    "title": "Senior Product Manager - Software",
+    "company": "Riverlane",
+    "location": "Cambridge",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/riverlane/senior-product-manager-software-cambridge-380272",
+    "first_seen": 1786330558
+  },
+  {
+    "hash": "c6dffdabbf8dc39b4b66064843658d477741411d",
+    "fingerprint": "a91a04c2416c0958f18adbc422531998f8e7a59e",
+    "title": "Technical Product Manager (Data Platform)",
+    "company": "Globalwebindex",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/globalwebindex/technical-product-manager-data-platform-london-427659",
+    "first_seen": 1786330606
   }
 ]
