@@ -346,6 +346,94 @@ html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > .menu-item { border-col
 .tj-jcard__title a { color: var(--tj-text); }
 .tj-jcard__meta { align-items: center; color: var(--tj-muted); display: flex; flex-wrap: wrap; font-size: 13.5px; gap: 4px 8px; margin: 0 0 9px; }
 .tj-jcard__side { align-items: flex-end; display: flex; flex-direction: column; flex-shrink: 0; gap: 8px; justify-content: space-between; text-align: right; }
+/* The three card children below were left out of this file and lived only in
+   tj360-pro.css, so UCSS dropped them on every template it optimized: the
+   served homepage carries 15 .tj-jcard rules and zero for .tj-logo, .tj-save
+   and .tj-badge. Unstyled they wreck the 48px / 1fr / auto grid —
+
+     .tj-save svg  has viewBox="0 0 24 24" and no width/height attributes, so
+                   with no CSS it falls back to the replaced-element default
+                   of 300x150 and single-handedly blows out the auto column;
+     .tj-logo      is a bare <span>C</span>, so the 48px column collapses to
+                   the width of one glyph and card bodies start at ragged x;
+     the badge row  loses flex/gap and runs together as inline text, wrapping
+                   to different line counts per card and giving each row a
+                   different height.
+
+   Keep these in sync with tj360-pro.css: anything a .tj-jcard renders has to
+   be here too, or the optimizer strips it. */
+.tj-logo {
+  align-items: center;
+  background: var(--tj-surface-2);
+  border: 1px solid var(--tj-border);
+  border-radius: 10px;
+  display: flex;
+  flex: 0 0 auto;
+  height: 48px;
+  justify-content: center;
+  overflow: hidden;
+  width: 48px;
+}
+.tj-logo img { height: 100%; object-fit: contain; width: 100%; }
+.tj-logo--initials {
+  background: hsl(var(--tj-logo-h, 250), 65%, 93%);
+  border-color: hsl(var(--tj-logo-h, 250), 45%, 85%);
+  color: hsl(var(--tj-logo-h, 250), 55%, 38%);
+  font-size: 15px;
+  font-weight: 800;
+}
+html[data-tj-theme="dark"] .tj-logo--initials {
+  background: hsl(var(--tj-logo-h, 250), 30%, 24%);
+  border-color: hsl(var(--tj-logo-h, 250), 25%, 34%);
+  color: hsl(var(--tj-logo-h, 250), 70%, 80%);
+}
+.tj-jcard__badges { display: flex; flex-wrap: wrap; gap: 6px; }
+.tj-badge {
+  align-items: center;
+  background: var(--tj-surface-2);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--tj-muted);
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.tj-badge--type { background: var(--tj-brand-soft); color: var(--tj-brand); }
+.tj-badge--remote { background: var(--tj-good-soft); color: var(--tj-good); }
+.tj-badge--level { background: var(--tj-info-soft); color: var(--tj-info); }
+.tj-badge--salary { background: var(--tj-good-soft); color: var(--tj-good); }
+.tj-badge--featured { background: var(--tj-warn-soft); color: var(--tj-warn); }
+html[data-tj-theme="dark"] .tj-badge { color: var(--tj-muted); }
+html[data-tj-theme="dark"] .tj-badge--type,
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--level,
+html[data-tj-theme="dark"] .tj-badge--salary,
+html[data-tj-theme="dark"] .tj-badge--featured { border-color: currentColor; }
+html[data-tj-theme="dark"] .tj-badge--type { color: #c7bfff; }
+html[data-tj-theme="dark"] .tj-badge--remote,
+html[data-tj-theme="dark"] .tj-badge--salary { color: #6ee7b7; }
+html[data-tj-theme="dark"] .tj-badge--level { color: #93c5fd; }
+html[data-tj-theme="dark"] .tj-badge--featured { color: #fcd34d; }
+.tj-save {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: var(--tj-faint);
+  cursor: pointer;
+  display: inline-flex;
+  padding: 6px;
+  position: relative;
+  z-index: 1;
+}
+.tj-save svg { height: 18px; width: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tj-save svg path { fill: none !important; stroke: currentColor !important; }
+.tj-save:hover { color: var(--tj-brand); }
+.tj-save.is-saved { color: var(--tj-brand); }
+.tj-save.is-saved svg,
+.tj-save.is-saved svg path { fill: currentColor !important; }
 /* Astra + legacy pro-v9 both hard-code h3/a colors that wash out job titles
    in Chrome dark mode ("Inside Sales Engineer" rendering as dim gray on
    #0d1020). Force our tokens so neither can override the card text. */
@@ -360,6 +448,7 @@ html[data-tj-theme="dark"] #ast-mobile-popup .sub-menu > .menu-item { border-col
 .tj-jcard .tj-jcard__title a:focus { color: var(--tj-brand) !important; }
 @media (max-width: 640px) {
   .tj-jcard { gap: 12px; grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
+  .tj-logo { height: 44px; width: 44px; }
   .tj-jcard__side { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
 }
 /* The hero carries the real H1; hide the theme's duplicate page title on home. */
