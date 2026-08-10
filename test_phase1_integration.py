@@ -18,11 +18,79 @@ try:
 except ImportError:
     SEO_AVAILABLE = False
 
+try:
+    from token_cache import TokenCache
+    CACHE_AVAILABLE = True
+except ImportError:
+    CACHE_AVAILABLE = False
+
+
+class TestJobResultCache(unittest.TestCase):
+    """The cache job_scraper puts JSearch results in.
+
+    token_cache.py is vendored from the avoltium.in repository. These cover
+    the behaviour job_scraper depends on -- chiefly that the 24-hour TTL on a
+    job listing actually expires, which it did not before.
+    """
+
+    def setUp(self):
+        """Point the cache at a throwaway SQLite file for this test."""
+        if not CACHE_AVAILABLE:
+            self.skipTest("token_cache module not available")
+        handle = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
+        handle.close()
+        self.db_path = handle.name
+        self.cache = TokenCache(self.db_path)
+
+    def tearDown(self):
+        """Delete the throwaway SQLite file."""
+        if os.path.exists(self.db_path):
+            os.remove(self.db_path)
+
+    def test_results_round_trip(self):
+        """A cached payload comes back byte for byte."""
+        payload = json.dumps([{"title": "Backend Engineer"}])
+        self.cache.cache_content("jsearch:python:Bangalore", payload,
+                                 {"location": "Bangalore"}, ttl_days=1)
+        self.assertEqual(
+            self.cache.get_cached_content("jsearch:python:Bangalore",
+                                          {"location": "Bangalore"}),
+            payload)
+
+    def test_ttl_expires(self):
+        """An expired entry is a miss, so the scraper refetches.
+
+        This is the one that matters: expiry used to be stored as an ISO
+        timestamp and compared as a bare string against SQLite's
+        datetime('now'), which uses a space where ISO puts a "T". "T" sorts
+        after a space, so nothing ever expired and a day-old listing would
+        have been served indefinitely.
+        """
+        self.cache.cache_content("jsearch:stale:x", "[]", {}, ttl_days=0)
+        self.assertIsNone(self.cache.get_cached_content("jsearch:stale:x", {}))
+
+    def test_separate_databases_get_separate_caches(self):
+        """get_cache is keyed by path.
+
+        The deployment guide opens "job_scraper_cache.db" by name; a single
+        global instance would have handed back whichever file was opened
+        first.
+        """
+        from token_cache import get_cache
+        other = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
+        other.close()
+        try:
+            self.assertIsNot(get_cache(self.db_path), get_cache(other.name))
+            self.assertEqual(get_cache(other.name).db_path, other.name)
+        finally:
+            os.remove(other.name)
+
 
 class TestJobPostingSchema(unittest.TestCase):
     """Test JobPosting schema generation"""
 
     def setUp(self):
+        """Skip the class when the SEO module is not importable."""
         if not SEO_AVAILABLE:
             self.skipTest("seo_for_jobs module not available")
 
@@ -109,6 +177,7 @@ class TestLocationLandingPageSchema(unittest.TestCase):
     """Test location landing page schemas"""
 
     def setUp(self):
+        """Skip the class when the SEO module is not importable."""
         if not SEO_AVAILABLE:
             self.skipTest("seo_for_jobs module not available")
 
@@ -130,6 +199,7 @@ class TestCareerGuideSchema(unittest.TestCase):
     """Test career guide schemas"""
 
     def setUp(self):
+        """Skip the class when the SEO module is not importable."""
         if not SEO_AVAILABLE:
             self.skipTest("seo_for_jobs module not available")
 
@@ -154,6 +224,7 @@ class TestSEOConfiguration(unittest.TestCase):
     """Test SEO configuration"""
 
     def setUp(self):
+        """Skip the class when the SEO module is not importable."""
         if not SEO_AVAILABLE:
             self.skipTest("seo_for_jobs module not available")
 
@@ -203,6 +274,7 @@ class TestSalaryDataSchema(unittest.TestCase):
     """Test salary data schemas"""
 
     def setUp(self):
+        """Skip the class when the SEO module is not importable."""
         if not SEO_AVAILABLE:
             self.skipTest("seo_for_jobs module not available")
 
@@ -282,6 +354,7 @@ def run_tests():
     suite = unittest.TestSuite()
 
     # Add test classes
+    suite.addTests(loader.loadTestsFromTestCase(TestJobResultCache))
     suite.addTests(loader.loadTestsFromTestCase(TestJobPostingSchema))
     suite.addTests(loader.loadTestsFromTestCase(TestLocationLandingPageSchema))
     suite.addTests(loader.loadTestsFromTestCase(TestCareerGuideSchema))
