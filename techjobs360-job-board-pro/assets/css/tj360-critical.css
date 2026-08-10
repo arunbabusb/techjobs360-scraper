@@ -449,7 +449,15 @@ html[data-tj-theme="dark"] .tj-badge--featured { color: #fcd34d; }
 @media (max-width: 640px) {
   .tj-jcard { gap: 12px; grid-template-columns: 44px minmax(0, 1fr); padding: 14px; }
   .tj-logo { height: 44px; width: 44px; }
-  .tj-jcard__side { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
+  /* Two templates render a .tj-jcard and they name this element differently:
+     the homepage/similar-jobs markup calls it __side, the /jobs/ archive
+     calls it __right. Dropping to two columns leaves a third child with
+     nowhere to go, so it auto-places into row 2 column 1 — the 44px logo
+     column — and the Apply pill spills out past the card's left edge. Both
+     names have to span the full row. */
+  .tj-jcard__side,
+  .tj-jcard__right { align-items: center; flex-direction: row; grid-column: 1 / -1; text-align: left; width: 100%; }
+  .tj-jcard__right { justify-content: space-between; }
 }
 /* The hero carries the real H1; hide the theme's duplicate page title on home. */
 body.home .entry-header,
