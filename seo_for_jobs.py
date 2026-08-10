@@ -77,16 +77,26 @@ class JobPostingSchema:
             "url": job_url
         }
 
-        # Add salary if provided
+        # Add salary if provided.
+        #
+        # Google's JobPosting spec requires baseSalary to be a MonetaryAmount
+        # whose `value` is a QuantitativeValue. PriceSpecification is the type
+        # for the price of a product, and Rich Results rejects it here — the
+        # salary simply does not appear in the job card, which is the one
+        # field that makes a listing worth indexing.
         if salary_min or salary_max:
             schema["baseSalary"] = {
-                "@type": "PriceSpecification",
-                "priceCurrency": currency,
-                "price": {
-                    "@type": "PriceSpecification",
-                    "minPrice": salary_min or salary_max,
-                    "maxPrice": salary_max or salary_min
-                }
+                "@type": "MonetaryAmount",
+                "currency": currency,
+                "value": {
+                    "@type": "QuantitativeValue",
+                    "minValue": salary_min or salary_max,
+                    "maxValue": salary_max or salary_min,
+                    # Our sources quote annual figures. Omitting unitText is a
+                    # validator warning and leaves Google to guess, which for
+                    # an INR number in the lakhs it guesses wrong.
+                    "unitText": "YEAR",
+                },
             }
 
         # Add experience level
@@ -334,20 +344,25 @@ class SalaryDataSchema:
         max_salary: int,
         currency: str = "INR"
     ) -> Dict[str, Any]:
-        """Generate salary estimate schema."""
+        """Generate salary estimate schema.
+
+        MonetaryAmount rather than PriceSpecification, for the same reason as
+        JobPosting.baseSalary: a salary is an amount of money, not the price
+        of something for sale. PriceRange is not a schema.org type at all.
+        """
         return {
             "@context": "https://schema.org",
-            "@type": "PriceSpecification",
-            "priceCurrency": currency,
-            "price": {
-                "@type": "PriceRange",
-                "minPrice": min_salary,
-                "maxPrice": max_salary
+            "@type": "MonetaryAmount",
+            "currency": currency,
+            "value": {
+                "@type": "QuantitativeValue",
+                "minValue": min_salary,
+                "maxValue": max_salary,
+                "unitText": "YEAR",
             },
-            "eligibleRegion": location,
             "validFrom": datetime.utcnow().isoformat() + "Z",
-            "validUntil": "2027-01-01",
-            "description": f"{job_title} salary range in {location} for {experience_level} professionals"
+            "validThrough": "2027-01-01",
+            "name": f"{job_title} salary range in {location} for {experience_level} professionals",
         }
 
 

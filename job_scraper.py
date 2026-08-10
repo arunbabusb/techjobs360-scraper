@@ -48,11 +48,12 @@ except ImportError:
     logger = logging.getLogger("techjobs360")
     logger.warning("Quality filter not available (job_quality_filter.py not found)")
 
-# Import token cache for API optimization
+# Import token cache for API optimization. token_cache.py is vendored into this
+# repo alongside shared_performance.py — reaching into a sibling checkout named
+# "avoltium.in" cannot work, because a directory with a dot in its name is not
+# an importable package and the checkout only exists on a development machine.
 try:
-    import sys
-    sys.path.insert(0, str(Path(__file__).parent.parent))
-    from avoltium.in.token_cache import get_cache
+    from token_cache import get_cache
     CACHE_ENABLED = True
     logger.info("API response caching enabled")
 except ImportError:
@@ -414,7 +415,6 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
     results = []
 
     # Check cache first if enabled
-    cache_hit = False
     if CACHE_ENABLED:
         cache = get_cache()
         cache_params = {"location": location, "per_page": per_page}
@@ -422,10 +422,8 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
 
         cached_results = cache.get_cached_content(cache_key, cache_params)
         if cached_results:
-            import json
             try:
                 results = json.loads(cached_results)
-                cache_hit = True
                 logger.info("✓ Cache hit for JSearch query: %s (location: %s)", query, location or "any")
                 cache.log_api_call("jsearch_cache_hit", tokens_used=0, cached=True)
                 return results
@@ -463,7 +461,6 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
                 # Cache the results
                 if CACHE_ENABLED and results:
                     cache = get_cache()
-                    import json
                     cache.cache_content(
                         topic=f"jsearch:{query}:{location}",
                         content=json.dumps(results),
@@ -507,7 +504,6 @@ def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20
                 # Cache the results
                 if CACHE_ENABLED and results:
                     cache = get_cache()
-                    import json
                     cache.cache_content(
                         topic=f"jsearch:{query}:{location}",
                         content=json.dumps(results),

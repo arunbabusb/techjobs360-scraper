@@ -16,20 +16,14 @@
 
 ## Step 1: Deploy Caching Infrastructure (10 minutes)
 
-### 1.1 Copy Cache Module
+### 1.1 Cache Module
 
-Since `token_cache.py` is in the parent directory (shared), ensure it's accessible:
+Nothing to copy. `token_cache.py` lives in this repository, next to
+`shared_performance.py`, and `job_scraper.py` imports it directly.
 
-```bash
-# Option A: Copy to techjobs360-scraper
-cp ../avoltium.in/token_cache.py ./
-
-# Option B: Create symlink (recommended)
-ln -s ../avoltium.in/token_cache.db ./token_cache.db
-
-# Option C: Modify import path in job_scraper.py
-# Already done - it uses sys.path.insert(0, ...)
-```
+An identical copy lives in the avoltium.in repository. The two sites deploy
+separately and share no package, so a module both need is vendored into both.
+If you change one, change the other.
 
 ### 1.2 Initialize Cache Database
 
@@ -154,12 +148,19 @@ $schema = array(
     "datePosted" => get_the_date("c")
 );
 
+// baseSalary must be a MonetaryAmount wrapping a QuantitativeValue.
+// PriceSpecification is the type for the price of a product; Rich Results
+// rejects it here and the salary drops out of the job card.
 if ($salary_min && $salary_max) {
     $schema["baseSalary"] = array(
-        "@type" => "PriceSpecification",
-        "priceCurrency" => "INR",
-        "minPrice" => $salary_min,
-        "maxPrice" => $salary_max
+        "@type" => "MonetaryAmount",
+        "currency" => "INR",
+        "value" => array(
+            "@type" => "QuantitativeValue",
+            "minValue" => $salary_min,
+            "maxValue" => $salary_max,
+            "unitText" => "YEAR"
+        )
     );
 }
 
@@ -264,7 +265,7 @@ add_action('wp_head', function() {
 ### 5.3 Setup Performance Monitoring
 
 **In GSC:**
-1. **Core Web Vitals** - Monitor LCP, FID, CLS
+1. **Core Web Vitals** - Monitor LCP, INP, CLS
 2. **Mobile Usability** - Check for mobile issues
 3. **Coverage** - Monitor indexing
 4. **Enhancements** - Enable job card indexing
@@ -378,7 +379,7 @@ if (current_user_can('manage_options') && SAVEQUERIES) {
 | Jobs indexed | 100%+ | ⏳ |
 | Crawl errors | 0 | ⏳ |
 | LCP | <2.5s | ⏳ |
-| FID | <100ms | ⏳ |
+| INP | <200ms | ⏳ |
 | CLS | <0.1 | ⏳ |
 
 ---
@@ -453,7 +454,10 @@ Once deployment is validated:
 
 **Caching Issues:**
 - Verify token_cache.py is imported
-- Check database permissions: `chmod 666 job_scraper_cache.db`
+- Check database permissions: the file must be writable by the user the
+  scraper runs as — `chown` it to that user and `chmod 644`. Do not use `666`:
+  it makes the cache world-writable, and anything on the host can then poison
+  the job listings the site publishes.
 - Check available disk space
 
 **SEO Issues:**
