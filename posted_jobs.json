@@ -316845,42 +316845,6 @@
     "first_seen": 1781273166
   },
   {
-    "hash": "88d4ba21d12f5880658d03ace681155a5ecf4323",
-    "fingerprint": "abf91a055cfac859f9f7ca6f25ecf8400b317a46",
-    "title": "Technical Lead -Backend (Gold)",
-    "company": "Paytm",
-    "location": "Noida, Uttar Pradesh",
-    "url": "https://www.techjobs360.com/job/technical-lead-backend-gold-2/",
-    "first_seen": 1781262891
-  },
-  {
-    "hash": "610545cf5d980a0a1793303ee6e87316ddf51f5a",
-    "fingerprint": "a2e862f4d71a2d92060b0c5ef76b76f091e3e26e",
-    "title": "Senior Software Engineer- Backend(Gold)",
-    "company": "Paytm",
-    "location": "Noida, Uttar Pradesh",
-    "url": "https://www.techjobs360.com/job/senior-software-engineer-backendgold-2/",
-    "first_seen": 1781262632
-  },
-  {
-    "hash": "a807c0c351d8b2d0c6729aa51cef7d8657ddd5da",
-    "fingerprint": "34a6596135cf3a1407cf7597d71e85ae15bf879b",
-    "title": "Merchant Partnership",
-    "company": "Paytm",
-    "location": "Noida, Uttar Pradesh",
-    "url": "https://www.techjobs360.com/job/merchant-partnership/",
-    "first_seen": 1781259699
-  },
-  {
-    "hash": "55e7c11f6b145f6fef679bd4bc857f55d0235ed4",
-    "fingerprint": "ba410838a2fb6ac7381e0220eea87f2da4b094aa",
-    "title": "Customer Success Manager, SEUR",
-    "company": "GitLab",
-    "location": "Remote, France; Remote, Spain",
-    "url": "https://www.techjobs360.com/job/customer-success-manager-seur/",
-    "first_seen": 1781254605
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466162,5 +466126,32 @@
     "location": "Cardiff",
     "url": "https://www.arbeitnow.co.uk/jobs/companies/monzo/lead-data-scientist-cardiff-315923",
     "first_seen": 1786434773
+  },
+  {
+    "hash": "2ae97012f370e24c89e6e06eb733dfc154254ff2",
+    "fingerprint": "abdc9f3c8fca6835c0423312107fef534a633fdb",
+    "title": "Technical Product Manager (m/f/d) with a Focus on Platforms",
+    "company": "ARISE GmbH",
+    "location": "Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/arise-gmbh/technical-product-manager-with-a-focus-on-platforms-berlin-103186",
+    "first_seen": 1786456899
+  },
+  {
+    "hash": "2ac11d4a69131ee86f92254e707e2c13b0312426",
+    "fingerprint": "b5fd6e4b11dd108195da9c3bc76e76b5c1749d95",
+    "title": "Senior Network Engineer - Low Latency Trading",
+    "company": "Wehrtyou",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/wehrtyou/senior-network-engineer-low-latency-trading-london-88807",
+    "first_seen": 1786457054
+  },
+  {
+    "hash": "f5aea2471d43726a7808ab1d40d8681de3a11e3d",
+    "fingerprint": "34f47bd75547a22e8bd04ade812a52e7a76cddf9",
+    "title": "Engineering Manager - Data",
+    "company": "Primer.io",
+    "location": "United Kingdom",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/primerio/engineering-manager-data-united-kingdom-12359",
+    "first_seen": 1786457176
   }
 ]
