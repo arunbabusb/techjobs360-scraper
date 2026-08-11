@@ -316908,69 +316908,6 @@
     "first_seen": 1781237859
   },
   {
-    "hash": "a4529b31ff81fb48b2788eb83f99781b3ca28905",
-    "fingerprint": "e56043d8439b4d89a1acb87ff3b8a46d7c71ff39",
-    "title": "People Operational Excellence Specialist (Workday Automation)",
-    "company": "Okta",
-    "location": "Bengaluru, India",
-    "url": "https://www.techjobs360.com/job/people-operational-excellence-specialist-workday-automation/",
-    "first_seen": 1781225653
-  },
-  {
-    "hash": "f2402dd6588ec8bcbf3b37de23e1216712a210c9",
-    "fingerprint": "1703a9e2a7dae5f2262438bc3073c145c9103d9c",
-    "title": "People Operations Specialist",
-    "company": "Okta",
-    "location": "Bengaluru, India",
-    "url": "https://www.techjobs360.com/job/people-operations-specialist-2/",
-    "first_seen": 1781225653
-  },
-  {
-    "hash": "9dfd05d9cb3abb0788af67cb8c011d7119d7e9b8",
-    "fingerprint": "5dfb15d065a7aa6c01bcd0cc58e1b178e05337d1",
-    "title": "People Operations Specialist (ServiceNow Automation)",
-    "company": "Okta",
-    "location": "Bengaluru, India",
-    "url": "https://www.techjobs360.com/job/people-operations-specialist-servicenow-automation/",
-    "first_seen": 1781225653
-  },
-  {
-    "hash": "8aa06daa596a09a34d6c2f586dfdfd937122fe56",
-    "fingerprint": "70f29c8613e732c15955961f8ca5aacdd04016dd",
-    "title": "Staff Software Engineer, Backend, Spring",
-    "company": "Okta",
-    "location": "Bengaluru, India",
-    "url": "https://www.techjobs360.com/?post_type=job_listing&p=92078",
-    "first_seen": 1781225647
-  },
-  {
-    "hash": "b149b2e55fe0d269ca81ef25df43f6cc182a540a",
-    "fingerprint": "a8c324e9d4e16ce096202a13ea01375258ab25ab",
-    "title": "Senior Performance Marketing Manager – Paid Social",
-    "company": "Samsara",
-    "location": "Remote - CA",
-    "url": "https://www.techjobs360.com/job/senior-performance-marketing-manager-paid-social/",
-    "first_seen": 1781220910
-  },
-  {
-    "hash": "9a93fc2cea1847699005572a362e0050ff5aa882",
-    "fingerprint": "66cfe9f8bdd479638f99bb42397394fa74aa82ad",
-    "title": "Senior Counsel, Shareholder Litigation",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/senior-counsel-shareholder-litigation/",
-    "first_seen": 1781215469
-  },
-  {
-    "hash": "4c3455fa63763f4e1035e6db7febf0a93f8e5571",
-    "fingerprint": "615f6087f69ef164aed387eea48663d027b7cebd",
-    "title": "Deputy Chief Regulatory Officer, Coinbase Derivatives",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/deputy-chief-regulatory-officer-coinbase-derivatives/",
-    "first_seen": 1781214171
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466126,5 +466063,86 @@
     "location": "Berlin, Berlin, Germany",
     "url": "https://www.arbeitnow.com/jobs/companies/smartly/senior-engineering-manager-ad-performance-recommendation-berlin-242083",
     "first_seen": 1786391114
+  },
+  {
+    "hash": "8ed70f92c7de34e91e19e3aa424d3a44bc10044a",
+    "fingerprint": "d1ef91ceadf6959c5f0319fddbef50addb2ef3f1",
+    "title": "Senior Manager, Data Engineering",
+    "company": "Baringa",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/baringa/senior-manager-data-engineering-london-414352",
+    "first_seen": 1786415906
+  },
+  {
+    "hash": "5340ff8377fdd886c21d770ffec92c27810c72b8",
+    "fingerprint": "472069b0f62e397ff39b6fcb551b2e6613bb5315",
+    "title": "Senior AI Engineer (Core Engine)",
+    "company": "jetbrains",
+    "location": "Berlin; Munich; Remote",
+    "url": "https://www.arbeitnow.com/jobs/companies/jetbrains/remote-senior-ai-engineer-core-engine-327724",
+    "first_seen": 1786416017
+  },
+  {
+    "hash": "244ea86e5342b77d40a1a735cb2256c23d67c7a2",
+    "fingerprint": "9f00389a84f762c429b1642989839a1db5794694",
+    "title": "Senior Manager, Forward Deployed AI Engineer",
+    "company": "Baringa",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/baringa/senior-manager-forward-deployed-ai-engineer-london-62733",
+    "first_seen": 1786416068
+  },
+  {
+    "hash": "726a93a4658b9c885ed0c68154d1e73689e38d8f",
+    "fingerprint": "c53cc88316ab098a48d6d09237155caaedd9912e",
+    "title": "Principal AI Engineer",
+    "company": "Datacamp",
+    "location": "",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/datacamp/principal-ai-engineer-26383",
+    "first_seen": 1786416142
+  },
+  {
+    "hash": "dee52c5395132de011bedacc9b5209afc8c0185c",
+    "fingerprint": "c2b2fa62bbff69e8045c3c31c66189b8e9e3ece7",
+    "title": "Senior Technical Program Manager (IDE Department)",
+    "company": "jetbrains",
+    "location": "Berlin; Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/jetbrains/senior-technical-program-manager-ide-department-berlin-munich-155912",
+    "first_seen": 1786416380
+  },
+  {
+    "hash": "79b77ee56d4ecb2a8992fa07cc0952e7c62ff42a",
+    "fingerprint": "b1977da734eaaa2e145b04e51591cfce0672323d",
+    "title": "Product Manager - B2B Integration",
+    "company": "freenow",
+    "location": "Berlin; Hamburg",
+    "url": "https://www.arbeitnow.com/jobs/companies/freenow/product-manager-b2b-integration-berlin-hamburg-405597",
+    "first_seen": 1786416453
+  },
+  {
+    "hash": "68b09ef0e50b67d72a47ae5a7d40d58c37a4852c",
+    "fingerprint": "924469ad766ef0005a72ad50ec0d7579821a68bc",
+    "title": "Technical Product Manager (IntelliJ Scala Plugin)",
+    "company": "jetbrains",
+    "location": "Berlin; Munich; Remote",
+    "url": "https://www.arbeitnow.com/jobs/companies/jetbrains/remote-technical-product-manager-intellij-scala-plugin-271563",
+    "first_seen": 1786416523
+  },
+  {
+    "hash": "fecd73627b3ddd55d9d17cd5653171566f3d76e9",
+    "fingerprint": "6f925b85da35c8dd02df7a48d2081e877290142c",
+    "title": "Engineering Manager, Data Operations",
+    "company": "sonymusicentertainment",
+    "location": "London",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/sonymusicentertainment/engineering-manager-data-operations-london-191982",
+    "first_seen": 1786416744
+  },
+  {
+    "hash": "c1610c6c47706434da7401f89bf1dd7fb9f10bda",
+    "fingerprint": "8529c30c711d6d123697d1b66972874904da0591",
+    "title": "Engineering Manager, Dedicated Integrations",
+    "company": "gitlab",
+    "location": "Remote",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/gitlab/remote-engineering-manager-dedicated-integrations-326822",
+    "first_seen": 1786416797
   }
 ]
