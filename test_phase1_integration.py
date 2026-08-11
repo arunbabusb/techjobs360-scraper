@@ -9,20 +9,16 @@ import os
 import tempfile
 from pathlib import Path
 
-try:
-    from seo_for_jobs import (
-        JobPostingSchema, LocationLandingPageSchema, TechJobsSEOConfig,
-        CareerGuideSchema, SalaryDataSchema
-    )
-    SEO_AVAILABLE = True
-except ImportError:
-    SEO_AVAILABLE = False
-
-try:
-    from token_cache import TokenCache
-    CACHE_AVAILABLE = True
-except ImportError:
-    CACHE_AVAILABLE = False
+# Imported unconditionally. Both modules live in this repository, so an
+# ImportError means the suite itself is broken, not that an optional feature is
+# absent — and wrapping them in try/except turned a broken suite into a green
+# one: with token_cache.py removed the runner reported "17 run, 17 successes,
+# 0 failures" and exit code 0, having skipped every cache test.
+from seo_for_jobs import (
+    JobPostingSchema, LocationLandingPageSchema, TechJobsSEOConfig,
+    CareerGuideSchema, SalaryDataSchema
+)
+from token_cache import TokenCache
 
 
 class TestJobResultCache(unittest.TestCase):
@@ -35,8 +31,6 @@ class TestJobResultCache(unittest.TestCase):
 
     def setUp(self):
         """Point the cache at a throwaway SQLite file for this test."""
-        if not CACHE_AVAILABLE:
-            self.skipTest("token_cache module not available")
         handle = tempfile.NamedTemporaryFile(delete=False, suffix=".db")
         handle.close()
         self.db_path = handle.name
@@ -88,11 +82,6 @@ class TestJobResultCache(unittest.TestCase):
 
 class TestJobPostingSchema(unittest.TestCase):
     """Test JobPosting schema generation"""
-
-    def setUp(self):
-        """Skip the class when the SEO module is not importable."""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
 
     def test_basic_job_posting_schema(self):
         """Test basic JobPosting schema generation"""
@@ -176,11 +165,6 @@ class TestJobPostingSchema(unittest.TestCase):
 class TestLocationLandingPageSchema(unittest.TestCase):
     """Test location landing page schemas"""
 
-    def setUp(self):
-        """Skip the class when the SEO module is not importable."""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
-
     def test_location_page_schema(self):
         """Test location landing page schema"""
         schema = LocationLandingPageSchema.generate(
@@ -197,11 +181,6 @@ class TestLocationLandingPageSchema(unittest.TestCase):
 
 class TestCareerGuideSchema(unittest.TestCase):
     """Test career guide schemas"""
-
-    def setUp(self):
-        """Skip the class when the SEO module is not importable."""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
 
     def test_career_guide_schema(self):
         """Test career guide article schema"""
@@ -222,11 +201,6 @@ class TestCareerGuideSchema(unittest.TestCase):
 
 class TestSEOConfiguration(unittest.TestCase):
     """Test SEO configuration"""
-
-    def setUp(self):
-        """Skip the class when the SEO module is not importable."""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
 
     def test_primary_keywords_exist(self):
         """Test primary keywords are configured"""
@@ -273,11 +247,6 @@ class TestSEOConfiguration(unittest.TestCase):
 class TestSalaryDataSchema(unittest.TestCase):
     """Test salary data schemas"""
 
-    def setUp(self):
-        """Skip the class when the SEO module is not importable."""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
-
     def test_salary_estimate_schema(self):
         """Test salary estimate schema generation"""
         schema = SalaryDataSchema.generate_salary_estimate(
@@ -300,9 +269,6 @@ class TestIntegration(unittest.TestCase):
 
     def test_schema_generation_chain(self):
         """Test generating multiple schemas in sequence"""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
-
         # Generate job posting
         job_schema = JobPostingSchema.generate(
             job_title="Full Stack Developer",
@@ -332,9 +298,6 @@ class TestIntegration(unittest.TestCase):
 
     def test_all_seo_modules_available(self):
         """Test all SEO modules can be accessed"""
-        if not SEO_AVAILABLE:
-            self.skipTest("seo_for_jobs module not available")
-
         # Try to instantiate/use all components
         modules_used = [
             JobPostingSchema,
