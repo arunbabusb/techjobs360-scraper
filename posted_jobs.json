@@ -316674,33 +316674,6 @@
     "first_seen": 1781342273
   },
   {
-    "hash": "a879ceed8fd8674df6ca087788766df0b0d61f6c",
-    "fingerprint": "03e9bccbba8af6e989f1e0050df72fcab4d90510",
-    "title": "Strategic Account Executive 3",
-    "company": "Twilio",
-    "location": "Remote - US",
-    "url": "https://www.techjobs360.com/job/strategic-account-executive-3-4/",
-    "first_seen": 1781298130
-  },
-  {
-    "hash": "66582f0c1da1c0f25a8b02f6456c10121f2b5027",
-    "fingerprint": "0e86c4c89ed511a65defaaf8b52c848301ece643",
-    "title": "Staff Machine Learning Engineer(Platform – Identity)",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/staff-machine-learning-engineerplatform-identity-2/",
-    "first_seen": 1781297011
-  },
-  {
-    "hash": "4b820822ccded20c6d1e6e6c0e8cb2d597dade04",
-    "fingerprint": "4160124fe34d54408bc3526b9317d10535c8f384",
-    "title": "Staff Software Engineer, Frontend (Consumer – Advanced Trading)",
-    "company": "Coinbase",
-    "location": "Remote - USA",
-    "url": "https://www.techjobs360.com/job/staff-software-engineer-frontend-consumer-advanced-trading-2/",
-    "first_seen": 1781296408
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466063,5 +466036,104 @@
     "location": "Berlin, Berlin",
     "url": "https://www.arbeitnow.com/jobs/companies/doctolib/staff-site-reliability-engineer-berlin-berlin-66031",
     "first_seen": 1786477414
+  },
+  {
+    "hash": "5178aea094153aadb9f4b9ad339e328af32f84ce",
+    "fingerprint": "3c28ab283c6af63c568fae27f2bd6edaf0130a5f",
+    "title": "Data Scientist / Data Engineer",
+    "company": "Nucs AI",
+    "location": "Berlin, Berlin, Germany",
+    "url": "https://www.arbeitnow.com/jobs/companies/nucs-ai/data-scientist-data-engineer-berlin-12132",
+    "first_seen": 1786504100
+  },
+  {
+    "hash": "7b0d6abc78c6089882714499026d34086e53977e",
+    "fingerprint": "e54163004f4f104bb061cb3ee22aa2cf75e1eb38",
+    "title": "Staff Core Platform Engineer",
+    "company": "N8N",
+    "location": "Berlin Office",
+    "url": "https://www.arbeitnow.com/jobs/companies/n8n/staff-core-platform-engineer-berlin-112717",
+    "first_seen": 1786504251
+  },
+  {
+    "hash": "b5b8eaa14173c4b5b202089ee25fade1b69bf9d2",
+    "fingerprint": "9b723cf778227cb0efcc88f4751c068c16f6d43b",
+    "title": "Senior Platform Engineer (m/f/d)",
+    "company": "autoscout24",
+    "location": "",
+    "url": "https://www.arbeitnow.com/jobs/companies/autoscout24/senior-platform-engineer-310177",
+    "first_seen": 1786504304
+  },
+  {
+    "hash": "e985c810e7eb385e9ba4a2fa51ee3ab48aa0c8d7",
+    "fingerprint": "e6398ea9d1300f46b2a82c280b1e0831b066f357",
+    "title": "Senior Data Scientist, Member Lifecycle",
+    "company": "Vinteden",
+    "location": "Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/vinteden/senior-data-scientist-member-lifecycle-berlin-227633",
+    "first_seen": 1786504380
+  },
+  {
+    "hash": "c0f2705d7340f3acb757bb25e665903e22c34946",
+    "fingerprint": "1fbfa4b07bb09243b0fc0e94bd16f5ed12df24cb",
+    "title": "Principal Data Scientist",
+    "company": "Comind",
+    "location": "London, UK",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/comind/principal-data-scientist-london-499587",
+    "first_seen": 1786504433
+  },
+  {
+    "hash": "de29e05d33f41ad9f3ab20ab6fcd32598b728bdd",
+    "fingerprint": "4e83c90aa28b64bc16166a1496214a17bfd6e1fa",
+    "title": "Senior Technical Project Manager",
+    "company": "Comind",
+    "location": "London, UK",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/comind/senior-technical-project-manager-london-410798",
+    "first_seen": 1786504583
+  },
+  {
+    "hash": "51d9318561bad30df878d83723d06d8077827c5a",
+    "fingerprint": "627817a3d42f28d1336bc4fb45dcdc325279f387",
+    "title": "Senior Mechanical Ground Systems Engineer (f/m/d)",
+    "company": "Isaraerospace",
+    "location": "Parsdorf, Bavaria",
+    "url": "https://www.arbeitnow.com/jobs/companies/isaraerospace/senior-mechanical-ground-systems-engineer-parsdorf-bavaria-196583",
+    "first_seen": 1786504745
+  },
+  {
+    "hash": "81363eee435e7e77c64244d3d093331b58a7df97",
+    "fingerprint": "255fd8a5a8192caffd08e3276706093dd7de80f1",
+    "title": "Engineering Manager - Cloud & Security (m/f/x)",
+    "company": "FINN",
+    "location": "Munich",
+    "url": "https://www.arbeitnow.com/jobs/companies/finn/engineering-manager-cloud-security-munich-158179",
+    "first_seen": 1786504883
+  },
+  {
+    "hash": "8cf553a28e1ec69a52eecb4da167d043527c7dc1",
+    "fingerprint": "5f91a46f40a55e0815b21f8dbd8b1c7ccbab3ef9",
+    "title": "Software Engineering Manager (Test & Devops)",
+    "company": "Comind",
+    "location": "London, UK",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/comind/software-engineering-manager-test-devops-london-214691",
+    "first_seen": 1786504939
+  },
+  {
+    "hash": "381f20b373cf4a83c4c9f93f537a37421b15fc97",
+    "fingerprint": "061f228f4094afadda7789ad6c0177967f951a7d",
+    "title": "Optical Engineering Manager",
+    "company": "Comind",
+    "location": "London, UK",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/comind/optical-engineering-manager-london-4945",
+    "first_seen": 1786504988
+  },
+  {
+    "hash": "1975babbf1d95c88757b8a8e94442449e8431810",
+    "fingerprint": "457ebd9cbc5eca8e6e66041296a8036bc1bc2e49",
+    "title": "Software Engineering Manager",
+    "company": "Comind",
+    "location": "London, UK",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/comind/software-engineering-manager-london-412815",
+    "first_seen": 1786505041
   }
 ]
