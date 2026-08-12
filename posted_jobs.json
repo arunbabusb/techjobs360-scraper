@@ -316665,15 +316665,6 @@
     "first_seen": 1781440191
   },
   {
-    "hash": "678a7125d7a5063a017f1d9d6e783899f8f028b9",
-    "fingerprint": "133d1d5c2cce3a18ce43d83ded165f27d32af66c",
-    "title": "Senior Events Marketing Manager",
-    "company": "Samsara",
-    "location": "Remote - SF Bay Area",
-    "url": "https://www.techjobs360.com/job/senior-events-marketing-manager/",
-    "first_seen": 1781342273
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -466270,5 +466261,14 @@
     "location": "Munich, Germany",
     "url": "https://www.arbeitnow.com/jobs/companies/cesiumastro/senior-mechanical-engineer-i-munich-germany-134666",
     "first_seen": 1786522061
+  },
+  {
+    "hash": "1d4b1a0d0ea631d53dbaa8be5b8d7ac28381bd5c",
+    "fingerprint": "46e939afc72f229858340682e65b32ab99c235e2",
+    "title": "Senior Platform Engineer (United Kingdom)",
+    "company": "Second Front Systems",
+    "location": "United Kingdom, London and Surrounding Areas",
+    "url": "https://www.arbeitnow.co.uk/jobs/companies/second-front-systems/senior-platform-engineer-united-kingdom-united-kingdom-london-and-surrounding-areas-362401",
+    "first_seen": 1786543366
   }
 ]
