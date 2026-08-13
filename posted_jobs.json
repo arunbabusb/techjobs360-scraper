@@ -466450,5 +466450,41 @@
     "location": "Berlin",
     "url": "https://www.arbeitnow.com/jobs/companies/stark/gnc-autopilot-engineering-manager-all-genders-berlin-161851",
     "first_seen": 1786565232
+  },
+  {
+    "hash": "78d68f4c8ac78797c6a4f08c87e4e72ef226bba6",
+    "fingerprint": "e9676d261024a18717b8311db0e0b1d655bc2d07",
+    "title": "Senior Director of Machine Learning Engineering",
+    "company": "hellofresh",
+    "location": "Berlin, Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/hellofresh/senior-director-of-machine-learning-engineering-berlin-berlin-421334",
+    "first_seen": 1786590701
+  },
+  {
+    "hash": "3006f9565f88735ac35ea38ba4845cbc3c3befb6",
+    "fingerprint": "cd739c732e7175e88aa7d81aa1a6337bb8a715af",
+    "title": "Senior Machine Learning Engineer",
+    "company": "Berlitz",
+    "location": "Germany Remote",
+    "url": "https://www.arbeitnow.com/jobs/companies/berlitz/remote-senior-machine-learning-engineer-284220",
+    "first_seen": 1786590754
+  },
+  {
+    "hash": "965906036458c0948c93b5d2b6abd82c11233b6d",
+    "fingerprint": "ab5e0cd2f1f09061696f6db36fcef6040a5e051f",
+    "title": "Functional Consultant & Project Manager",
+    "company": "BLP Digital AG",
+    "location": "Germany",
+    "url": "https://www.arbeitnow.com/jobs/companies/blp-digital-ag/functional-consultant-project-manager-munich-461799",
+    "first_seen": 1786590911
+  },
+  {
+    "hash": "3b658ee432e9a53c68ae3258a8f033b14240fb65",
+    "fingerprint": "68ad9a1938fd613b02eeccc9241a230cf3e5b153",
+    "title": "Senior Shopify Project Manager / Project Lead (m/k/d)",
+    "company": "Strix Group B.V.",
+    "location": "Praca zdalna",
+    "url": "https://www.arbeitnow.com/jobs/companies/strix-group-bv/remote-senior-shopify-project-manager-project-lead-bochum-218589",
+    "first_seen": 1786590985
   }
 ]
