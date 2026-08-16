@@ -648,3 +648,43 @@ html[data-tj-theme="dark"] .tj-discover-more > * { color: var(--tj-text); }
   html:not([data-tj-theme="light"]) .tj-dark-toggle__moon { display: block; }
   html:not([data-tj-theme="light"]) .tj-dark-toggle__sun { display: none; }
 }
+
+/* ─── Ad units (tj360p ads module) ────────────────────────────
+   Space is reserved up front so a filling ad does not shove the job list
+   down (CLS). The reservation is deliberately smaller than the ad Google
+   usually returns: over-reserving leaves a visible gap when a slot goes
+   unfilled, and the legacy tj360-ad-control snippet already taught us what
+   clipping does to viewability — so height is a floor here, never a cap. */
+.tj360-ad {
+  margin: 16px 0;
+  min-height: 100px;
+  overflow: visible;
+  text-align: center;
+}
+.tj360-ad__label {
+  color: var(--tj-muted);
+  display: block;
+  font-size: 11px;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+/* !important is load-bearing here, not laziness: the legacy tj360-ad-control
+   block still live on the site declares
+   `.adsbygoogle { max-height:100px !important }` under 768px. An important
+   declaration beats specificity, so a plain rule would lose and every mobile
+   ad would render ~35% visible again — the exact problem that collapsed CPMs.
+   This holds whether or not techjobs360-ad-revenue-fix.php is also active. */
+.tj360-ad ins.adsbygoogle {
+  display: block;
+  max-height: none !important;
+  overflow: visible !important;
+}
+/* A slot Google could not fill collapses instead of leaving a hole. */
+.tj360-ad ins.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.tj360-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { min-height: 0; margin: 0; }
+
+.tj360-ad--infeed { margin: 20px 0; }
+.tj360-ad--sidebar { margin: 0 0 20px; }
+
+html[data-tj-theme="dark"] .tj360-ad__label { color: var(--tj-muted); }
