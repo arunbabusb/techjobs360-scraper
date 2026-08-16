@@ -25,6 +25,11 @@ script does not appear until byte 203,170 — roughly **83KB of HTML later**, in
 Ad Inserter `code-block-1` div sitting just after the About / Contact / Privacy footer
 links.
 
+Confirmed at source in wp-admin: **Ad Inserter 2.8.18 → Block 1**, containing only the
+`adsbygoogle.js` tag, with **Insertion: `Footer`**. Nothing about the block is wrong
+except that one dropdown — the publisher ID and the page-type checkboxes are all
+correct, so the fix is to switch it to `Header`, not to rewrite the block.
+
 Auto ads needs that tag in `<head>`. Served from the footer, Google is asked to place
 ads only once the page has essentially finished rendering, which suppresses
 above-the-fold placements and delays every ad request. This is the same *class* of
@@ -104,10 +109,21 @@ The code cannot create AdSense units or edit Ad Inserter's settings for you.
 2. **wp-admin → Job Listings → Job Board Pro → AdSense.** Confirm the publisher ID
    (`ca-pub-8459363476525914`, prefilled from the live site) and paste the three slot
    IDs. Leave any you are not ready for blank.
-3. **Disable the Ad Inserter footer block** that currently injects `adsbygoogle.js`
-   (the `code-block-1` one). The loader now comes from `<head>`; leaving both means the
-   script loads twice, which AdSense treats as a setup error. An admin notice will
-   remind you until you dismiss it.
+3. **Settle who owns the loader — exactly one thing may print it.** The culprit is
+   confirmed: Ad Inserter 2.8.18, **Block 1**, holding nothing but the
+   `adsbygoogle.js` tag, with **Insertion set to `Footer`**. Two ways to fix it, and
+   the first is simpler:
+
+   - **Keep Ad Inserter (recommended).** Change Block 1's Insertion dropdown from
+     `Footer` to `Header`, save, and then switch **off** "Print the AdSense loader"
+     in this plugin's settings. One dropdown, no deploy needed — the loader is fixed
+     the moment it is saved and purged, independently of this PR. This plugin then
+     only supplies the ad units.
+   - **Or hand it to this plugin.** Disable Ad Inserter Block 1 entirely and leave
+     "Print the AdSense loader" on.
+
+   Either is fine. Both on is not: the script loads twice, which AdSense treats as a
+   setup error. An admin notice nags until one is switched off.
 4. **Sidebar unit:** add `[tj360_ad placement="sidebar"]` to a sidebar widget.
 5. **Purge all caches** — LiteSpeed/QUIC.cloud "Purge All" plus Perfmatters "Clear Used
    CSS". Until you purge, visitors keep getting the old footer-loader markup.
