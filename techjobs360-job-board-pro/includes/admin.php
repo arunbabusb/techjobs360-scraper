@@ -28,7 +28,7 @@ add_action( 'admin_init', function () {
 function tj360p_sanitize_options( $input ) {
 	$defaults = tj360p_defaults();
 	$out      = array();
-	$toggles = array( 'enable_design', 'enable_home', 'enable_single', 'enable_extras', 'enable_alerts', 'enable_schema', 'enable_perf', 'enable_ads', 'takeover' );
+	$toggles = array( 'enable_design', 'enable_home', 'enable_single', 'enable_extras', 'enable_alerts', 'enable_schema', 'enable_perf', 'enable_ads', 'ads_loader', 'takeover' );
 	foreach ( $defaults as $key => $default ) {
 		if ( is_int( $default ) && ! in_array( $key, $toggles, true ) ) {
 			$out[ $key ] = isset( $input[ $key ] ) ? max( 0, (int) $input[ $key ] ) : $default;
@@ -116,6 +116,15 @@ function tj360p_settings_page() {
 				<?php esc_html_e( 'Create each unit in AdSense → Ads → By ad unit → Display ad (responsive), then paste its numeric slot ID here. A placement with an empty slot renders nothing at all, so you can enable them one at a time.', 'tj360p' ); ?>
 			</p>
 			<table class="form-table" role="presentation">
+				<?php
+				$toggle(
+					'ads_loader',
+					__( 'Print the AdSense loader', 'tj360p' ),
+					tj360p_ads_sitekit_active()
+						? __( 'Site Kit is active — if its AdSense module is connected it already prints the loader. Turn this OFF so the script is not loaded twice. The ad units below keep working either way.', 'tj360p' )
+						: __( 'Adds adsbygoogle.js to <head>. Turn OFF only if Site Kit or another plugin already does it — loading it twice is an AdSense setup error. The ad units below keep working either way.', 'tj360p' )
+				);
+				?>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Publisher ID', 'tj360p' ); ?></th>
 					<td>

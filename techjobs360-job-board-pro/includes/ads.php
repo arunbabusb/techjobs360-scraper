@@ -39,11 +39,25 @@ function tj360p_ads_placements() {
 	);
 }
 
+/**
+ * Is Site Kit active? Site Kit's AdSense module prints its own loader in
+ * <head>, so the two can collide. This only detects that the plugin is
+ * installed and running — it cannot tell whether its AdSense module is
+ * switched on — so it drives a warning, never an automatic decision. The
+ * 'ads_loader' setting is what actually decides.
+ */
+function tj360p_ads_sitekit_active() {
+	return defined( 'GOOGLESITEKIT_VERSION' ) || class_exists( '\\Google\\Site_Kit\\Plugin' );
+}
+
 add_action( 'init', function () {
 	if ( ! tj360p_on( 'enable_ads' ) ) {
 		return;
 	}
 	// Priority 1: the loader must be the first thing Google sees in <head>.
+	// Separately switchable from the ad units below: when Site Kit (or any
+	// other plugin) already prints the loader, this one must be turned off so
+	// adsbygoogle.js is not fetched twice — while the units keep rendering.
 	add_action( 'wp_head', 'tj360p_ads_loader', 1 );
 
 	// In-content unit sits after the description but before the related-jobs
@@ -71,7 +85,7 @@ function tj360p_ads_client() {
  */
 function tj360p_ads_loader() {
 	static $printed = false;
-	if ( $printed ) {
+	if ( $printed || ! tj360p_on( 'ads_loader' ) ) {
 		return;
 	}
 	$client = tj360p_ads_client();
@@ -185,7 +199,20 @@ add_action( 'admin_notices', function () {
 	if ( ! tj360p_on( 'enable_ads' ) || ! tj360p_ads_client() ) {
 		return;
 	}
-	if ( get_option( 'tj360p_ads_loader_ack' ) ) {
+
+	// Site Kit collision outranks the generic reminder and is NOT dismissible:
+	// two loaders is a live misconfiguration, not a one-time setup chore, and
+	// it can appear later (the day Site Kit gets installed) rather than now.
+	if ( tj360p_ads_sitekit_active() && tj360p_on( 'ads_loader' ) ) {
+		echo '<div class="notice notice-error"><p><strong>'
+			. esc_html__( 'Job Board Pro — AdSense:', 'tj360p' ) . '</strong> '
+			. esc_html__( 'Site Kit is active. If its AdSense module is connected, it prints the ad loader too — meaning adsbygoogle.js loads twice, which AdSense treats as a setup error. Keep one: either turn off Site Kit\'s AdSense snippet, or switch off "Print the AdSense loader" below.', 'tj360p' )
+			. ' <a href="' . esc_url( admin_url( 'edit.php?post_type=job_listing&page=tj360p' ) ) . '">'
+			. esc_html__( 'Open settings', 'tj360p' ) . '</a></p></div>';
+		return;
+	}
+
+	if ( get_option( 'tj360p_ads_loader_ack' ) || ! tj360p_on( 'ads_loader' ) ) {
 		return;
 	}
 	echo '<div class="notice notice-warning is-dismissible"><p><strong>'
