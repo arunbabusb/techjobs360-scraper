@@ -1,18 +1,31 @@
-# 💰 TechJobs360 Complete Ad Monetization Strategy
+# 💰 TechJobs360 Ad Monetization Guide
 
-## Premium Ad Networks & Revenue Optimization Guide
+## Premium Ad Networks & Revenue Optimization
+
+> **Fact-checked 2026-08-16.** The original version of this guide recommended two
+> affiliate programs that had already shut down, and quoted network thresholds and
+> commission rates that were wrong. Programme status, traffic thresholds and
+> commission rates below were verified against sources on that date and are dated
+> individually. **Anything not carrying a verification date is an estimate, not a
+> fact** — treat it accordingly. Re-check before acting on any of it: affiliate
+> programmes in this sector close with little notice, which is exactly what went
+> wrong here.
 
 ---
 
-## 📊 **Revenue Potential for Tech Job Board:**
+## 📊 **Revenue potential — read this before any number below**
 
-**Industry Benchmarks:**
-- PageViews: 10,000/month = $100-300
-- PageViews: 50,000/month = $500-1,500
-- PageViews: 100,000/month = $1,500-5,000
-- PageViews: 500,000/month = $10,000-25,000
+The original guide opened with a table of "industry benchmarks" ($100-300 at 10k
+pageviews, and so on) and asserted this site could hit 50,000 pageviews/month in
+three months. **None of that was sourced, and it has been removed.**
 
-**With 600+ jobs and good SEO, you can reach 50,000+ pageviews/month in 3 months!**
+Real RPM depends on visitor geography, niche, device mix, ad placement and
+viewability history. A tech job board serving mostly Indian traffic and one serving
+mostly US traffic can differ by more than 10x on identical layouts. Any figure
+quoted without knowing which you are is guesswork dressed up as a benchmark.
+
+**Get your own number instead:** AdSense → Reports → compare a full week against the
+previous week. That single figure is worth more than every projection in this file.
 
 ---
 
@@ -43,22 +56,37 @@
 
 ---
 
-#### 3. **Ezoic** ⭐⭐⭐⭐⭐
-- **CPM:** $8-25 (with AI optimization)
-- **Why:** AI-powered ad testing, higher RPM than AdSense
-- **Requirements:** 10K sessions/month
-- **Revenue Boost:** 50-300% vs AdSense alone
+#### 3. **Ezoic** — threshold changed, check before planning around it
+- **Requirements (verified 2026-08-16):** Ezoic raised its bar to **250,000+ monthly
+  active users** for new publishers on **2026-02-19**. Its *Access Now* tier has no
+  traffic minimum, but the full-featured monetization most people mean by "Ezoic"
+  sits behind the higher threshold.
+- **Why this matters here:** the original guide said 10K sessions, and advice given
+  verbally in August 2026 repeated that. It is out of date by a wide margin —
+  TechJobs360 is nowhere near 250K.
 - **Setup:** https://www.ezoic.com
-- **NOTE:** Use ALONGSIDE AdSense (not instead of)
+- Use alongside AdSense, not instead of it.
 
 ---
 
-#### 4. **Mediavine** ⭐⭐⭐⭐⭐
-- **CPM:** $15-30 (HIGHEST!)
-- **Why:** Premium advertisers, best rates
-- **Requirements:** 50K sessions/month (strict)
+#### 4. **Raptive** — now the most reachable premium network
+- **Requirements (verified 2026-08-16):** dropped to **25,000 monthly visits** on
+  **2025-10-16**, down from 100,000.
+- **Why it's listed first among the premium networks now:** at 25K it is the nearest
+  realistic target for this site, well before Mediavine or Ezoic come into range.
+- **Apply:** https://raptive.com
+
+---
+
+#### 5. **Mediavine** — the long-term goal
+- **Requirements (verified 2026-08-16):** **50,000 sessions** in the last 30 days,
+  measured in GA4. Sessions, not pageviews — a session bundles a visitor's
+  interactions, so this is a higher bar than 50K pageviews.
 - **Apply:** https://www.mediavine.com
-- **Goal:** Work towards this as you grow
+
+*CPM ranges previously quoted for these three ($8-25, $15-30) were unsourced and have
+been removed. Networks publish revenue-share terms, not guaranteed CPMs, and actual
+RPM depends on your traffic mix.*
 
 ---
 
@@ -78,49 +106,85 @@
 
 ---
 
-### Tier 3: Affiliate Networks (High Commission)
+### Tier 3: Affiliate programmes
 
-#### 7. **Tech Job Board Affiliates** ⭐⭐⭐⭐⭐
-- **Indeed Affiliate:** $5-15 per click
-- **ZipRecruiter Affiliate:** $10-30 per qualified lead
-- **LinkedIn Jobs:** Varies
-- **Why:** Pay-per-click, not impressions
-- **Setup:** Apply to each platform's affiliate program
+#### 7. ~~Job board affiliates~~ — **BOTH SHUT DOWN. Do not plan around these.**
 
-#### 8. **Course Affiliates** ⭐⭐⭐⭐
-- **Udemy:** 15-50% commission
-- **Coursera:** $10-45 per enrollment
-- **Pluralsight:** $150 per sale
-- **Why:** Tech job seekers buy courses
-- **Placement:** Sidebar "Recommended Courses"
+The original guide recommended Indeed and ZipRecruiter as the highest-ROI
+opportunity available. Both publisher programmes are dead, and had been for years
+when that advice was written:
+
+| Programme | Status (verified 2026-08-16) |
+|---|---|
+| **Indeed Publisher Program** | Closed to new publishers **Oct 2022**; Publisher API shut down **2023** for the vast majority of publishers. No public reopening. |
+| **ZipRecruiter ZipSearch / publisher** | Deprecated **2025-03-31**; the API stopped returning jobs and publishers were told to disconnect. The per-click publisher model ended with it. No replacement announced. |
+
+**Beware the search results.** Affiliate directories and SEO round-ups still publish
+"Indeed affiliate program" and "ZipRecruiter affiliate program" pages describing the
+old per-click publisher model. Those pages outlived the programmes they describe.
+That is very likely where the original recommendation in this file came from.
+
+The one live remnant: ZipRecruiter *consumer-side* referral offers still appear on
+networks like FlexOffers, paying per job-seeker signup or employer trial. That is a
+fundamentally different and much smaller thing than being paid to host listings —
+and network listings sometimes outlive their offers, so verify on the network itself
+before building anything.
+
+#### 8. Course affiliates — live, but the old rates here were wrong
+
+Tech job seekers do buy courses, so the *idea* holds. The numbers did not.
+
+| Programme | Actual terms (verified 2026-08-16) | What this file used to claim |
+|---|---|---|
+| **Udemy** | 10-15% on paid courses, up to 20% for top performers; ~14% monthly / 7% annual on Personal Plan. Via Impact, 7-day cookie. **Affiliate API discontinued 2025-01-01** — the programme runs, the API does not. | "15-50% commission" |
+| **Coursera** | 15-45% depending on offering and performance. Via Impact, 30-day cookie. | "$10-45 per enrollment" — wrong model; it is a percentage, not a flat fee |
+| **Pluralsight** | $5 per free-trial signup, 50% of first month (monthly plans), 15% (annual). Via Impact. | "$150 per sale" |
+
+All three run through **Impact** (impact.com), so one account covers them.
+
+**Realistic assessment:** with a 7-day cookie on Udemy and single-digit-to-teens
+percentages on courses that often sell for $10-20, this is a supplementary income
+line, not a business. Do not model it as one.
 
 ---
 
-## 🎯 **RECOMMENDED STRATEGY (Maximum Revenue):**
+## 🎯 **Recommended strategy**
 
-### **Month 1-2:** (0-10K pageviews)
+Sequenced by the thresholds verified above, not by wishful monthly targets.
+
+### **Now — AdSense, done properly**
 ```
-Primary:   Google AdSense
-Secondary: Affiliate links (Indeed, ZipRecruiter)
-Goal:      Build traffic, test ad positions
+Primary:   Google AdSense (Auto ads + the manual units in Job Board Pro)
+Goal:      Loader in <head>, ads unclipped, in-feed + in-content slots filled
+```
+This is where the money is at current traffic. It was also, until 2026-08-16, badly
+broken: the loader sat in the footer and there were no manual units at all. See
+`ADSENSE_PLACEMENT_FIX.md`.
+
+### **Next — Media.net as a second demand source**
+```
+Requirement: 10K+ pageviews/month
+Why:         Contextual demand alongside AdSense; strongest on US/UK/CA traffic
 ```
 
-### **Month 3-6:** (10K-50K pageviews)
+### **At 25K monthly visits — Raptive**
 ```
-Primary:   Google AdSense + Ezoic
-Secondary: Media.net
-Tertiary:  Course affiliates (Udemy, Coursera)
-Goal:      Optimize RPM with Ezoic AI
+Requirement: 25,000 monthly visits (verified 2026-08-16)
+Why:         The first premium network that comes into range for this site
 ```
 
-### **Month 6-12:** (50K-200K pageviews)
+### **At 50K sessions — Mediavine**
 ```
-Primary:   Mediavine (if qualified)
-Or:        Ezoic + AdSense combo
-Secondary: BuySellAds direct sales
-Tertiary:  Full affiliate strategy
-Goal:      $2,000-5,000/month revenue
+Requirement: 50,000 GA4 sessions / 30 days (verified 2026-08-16)
 ```
+
+**Ezoic is no longer an early-stage option.** Its threshold moved to 250,000+ monthly
+active users on 2026-02-19. Ignore any advice — including earlier versions of this
+file — that lists it as a 10K-sessions step.
+
+**Affiliates are not in this sequence on purpose.** The two job-board programmes that
+made affiliates worth sequencing are shut down (see Tier 3). Course affiliates are
+real but supplementary; add them when there is spare attention, not as a growth step.
 
 ---
 
@@ -285,32 +349,28 @@ Then enable **Auto Ads** in AdSense dashboard.
 
 ## 🚀 **AFFILIATE SETUP:**
 
-### **Job Board Affiliates (Highest ROI):**
+### ~~Job board affiliates~~ — removed, programmes are closed
 
-**1. Indeed Affiliate Program:**
-- Apply: https://www.indeed.com/hire/affiliate
-- Earn: $5-15 per click
-- Placement: "Post Your Job" button
+This section used to give sign-up links and sample markup for Indeed and
+ZipRecruiter. Both publisher programmes are shut down (Indeed 2022/2023,
+ZipRecruiter 2025-03-31 — see Tier 3 above). The links returned sign-up pages that
+no longer lead anywhere useful, so following them cost time and produced nothing.
 
-**2. ZipRecruiter Affiliate:**
-- Apply: https://www.ziprecruiter.com/c/about-us/affiliate
-- Earn: $10-30 per qualified lead
-- Placement: Sidebar widget
-
-**Implementation:**
-
-```html
-<!-- Indeed Affiliate Link -->
-<a href="https://www.indeed.com?pub=YOUR_PUB_ID" target="_blank" rel="nofollow sponsored">
-    <button style="background: #298c07; color: white; padding: 15px 30px; border: none; border-radius: 6px; font-size: 16px; cursor: pointer;">
-        Post Your Job on Indeed →
-    </button>
-</a>
-```
+**If you want per-click revenue from job traffic**, the remaining routes are:
+- **Direct deals** with recruiters and staffing agencies — sell placement yourself.
+  At this site's scale this is realistic and nobody can deprecate it.
+- **Consumer-side referral offers** on networks like FlexOffers (job-seeker signups
+  rather than listing syndication). Verify the offer is live on the network before
+  building anything around it.
 
 ---
 
-### **Course Affiliates:**
+### **Course affiliates** — live; terms in Tier 3 above
+
+⚠️ **The site currently has no sidebar.** Verified 2026-08-16: the homepage carries
+the `ast-no-sidebar` body class and job pages render no sidebar container at all.
+The widget below has nowhere to go until the theme layout changes — place course
+units in-content instead, or skip this.
 
 **Sidebar Widget:**
 
@@ -378,80 +438,58 @@ Allow only:
 
 ---
 
-## 💰 **REVENUE PROJECTIONS:**
+## 💰 **Revenue projections — deleted, and here is why**
 
-### **Conservative Estimate:**
+This section previously projected $1,150, $2,900 and $9,250 per month across three
+scenarios. Every one of those totals was dominated by **Indeed affiliate clicks** —
+$800, $2,000 and $6,000 respectively — from a programme that had already been closed
+to new publishers for years when the projections were written.
 
-```
-Traffic:        50,000 pageviews/month
-Ad Network:     AdSense + Media.net
-RPM:            $4 (reasonable for tech)
-Revenue:        $200/month
+Strip out the dead line and the "optimistic $9,250/month" becomes about $3,250, most
+of the rest resting on an Ezoic RPM the site cannot access at its current traffic and
+course sales at rates this file also got wrong.
 
-With Affiliate:
-Indeed Clicks:  100 clicks × $8 = $800
-Course Sales:   10 sales × $15 = $150
+The projections have been removed rather than corrected. Rebuilding them would mean
+inventing a different set of numbers with no more evidence behind them than the
+first set had.
 
-Total:          $1,150/month
-```
-
-### **Optimized Estimate (With Ezoic):**
-
-```
-Traffic:        50,000 pageviews/month
-Ad Network:     Ezoic + AdSense
-RPM:            $10 (with AI optimization)
-Revenue:        $500/month
-
-With Affiliate:
-Indeed Clicks:  200 clicks × $10 = $2,000
-Course Sales:   20 sales × $20 = $400
-
-Total:          $2,900/month
-```
-
-### **At Scale (100K+ pageviews):**
-
-```
-Traffic:        100,000 pageviews/month
-Ad Network:     Mediavine
-RPM:            $20
-Revenue:        $2,000/month
-
-With Affiliate:
-Indeed Clicks:  500 clicks × $12 = $6,000
-Course Sales:   50 sales × $25 = $1,250
-
-Total:          $9,250/month 🎉
-```
+**Measure instead:**
+1. AdSense → Reports → this week vs last week, once a full week has passed since any
+   change. Changing settings mid-week resets Google's viewability re-learning and
+   makes the comparison meaningless.
+2. Once you have four clean weeks, you have a real RPM. Multiply *that* by realistic
+   traffic growth.
 
 ---
 
-## ✅ **IMPLEMENTATION CHECKLIST:**
+## ✅ **Implementation checklist**
 
-### **Week 1: Foundation**
-- [ ] Apply for Google AdSense
-- [ ] Install Ad Inserter plugin
-- [ ] Add 3-4 ad units (top, sidebar, in-content)
-- [ ] Apply for Indeed affiliate program
+### **Done (2026-08-16)**
+- [x] AdSense loader moved from footer to `<head>` — was at 87.6% of the document
+- [x] Ad Inserter deactivated (it existed only to inject that footer loader)
+- [x] Job Board Pro 1.7.0 deployed with the ads module
+- [x] In-feed unit live on the homepage, after job card 4
+- [x] In-content unit live on job pages
+- [x] Verified: exactly one loader per page, in `<head>`, no duplicates
 
-### **Week 2: Optimization**
-- [ ] Monitor AdSense reports
-- [ ] Test ad positions
-- [ ] Apply for Media.net (if 10K+ views)
-- [ ] Add course affiliate widgets
+### **Next**
+- [ ] AdSense → Ads → By site: confirm **Auto ads ON** and **Anchor ads ON**
+      (mobile-heavy traffic; anchor often outperforms everything else)
+- [ ] Wait a full 7 days without touching ad settings, then compare weeks
+- [ ] LiteSpeed Cache → Cache → **"Cache REST API" OFF** (unrelated to ads; it has
+      been feeding stale data to the deploy scripts since July)
 
-### **Month 2: Scale**
-- [ ] Apply for Ezoic (if 10K+ sessions)
-- [ ] Set up ZipRecruiter affiliate
-- [ ] Add more affiliate offers
-- [ ] A/B test ad placements
+### **When traffic supports it**
+- [ ] Media.net at 10K+ pageviews/month
+- [ ] Raptive at 25,000 monthly visits *(verified threshold, 2026-08-16)*
+- [ ] Mediavine at 50,000 GA4 sessions/30 days *(verified 2026-08-16)*
+- [ ] Direct recruiter/agency ad sales — no platform can deprecate these
 
-### **Month 3+: Premium**
-- [ ] Apply for Mediavine (if 50K sessions)
-- [ ] Implement BuySellAds
-- [ ] Add direct ad sales
-- [ ] Optimize for RPM > $10
+### **Not on the list any more**
+- ~~Indeed affiliate~~ — programme closed
+- ~~ZipRecruiter affiliate~~ — programme closed
+- ~~Ezoic at 10K sessions~~ — threshold is now 250,000+ monthly active users
+- ~~Sidebar ad units~~ — the theme renders no sidebar on any page type
 
 ---
 
@@ -473,40 +511,47 @@ Total:          $9,250/month 🎉
 
 ---
 
-## 🎯 **RECOMMENDED STARTING SETUP:**
+## 🎯 **Current setup (as of 2026-08-16)**
 
-**For TechJobs360 Right Now:**
+1. **Google AdSense** — the only live revenue source
+   - Loader printed in `<head>` by Job Board Pro's ads module
+   - Auto ads on, anchor ads to confirm
+   - Manual units: **in-feed** (homepage, after card 4) and **in-content** (job pages)
+   - Sidebar unit created in AdSense but deliberately unconfigured — no sidebar exists
 
-1. **Google AdSense** (primary)
-   - Auto Ads: ON (easiest)
-   - Manual placements: 3 units (top, sidebar, in-feed)
+2. **No affiliate revenue.** The job-board programmes are closed; course affiliates
+   are live but unimplemented and would be supplementary at best.
 
-2. **Indeed Affiliate** (high ROI)
-   - "Post Your Job" button
-   - Sidebar widget
-
-3. **Course Affiliates** (Udemy/Coursera)
-   - Sidebar "Recommended Courses" widget
-   - After job description on individual pages
-
-**Expected Revenue with 600 jobs:**
-- Month 1: $100-300
-- Month 3: $500-1,000
-- Month 6: $1,500-3,000
-- Month 12: $3,000-5,000+
+**Expected revenue:** deliberately not stated. See the projections section — the
+previous figures were built on a dead programme. Measure a clean week and use that.
 
 ---
 
-## 📚 **RESOURCES:**
+## 📚 **Resources**
 
 - **AdSense:** https://adsense.google.com
-- **Ezoic:** https://www.ezoic.com
-- **Mediavine:** https://www.mediavine.com
-- **Media.net:** https://www.media.net
-- **Indeed Affiliate:** https://www.indeed.com/hire/affiliate
-- **Ad Inserter Plugin:** WordPress.org
+- **Raptive:** https://raptive.com — 25,000 monthly visits *(verified 2026-08-16)*
+- **Mediavine:** https://www.mediavine.com — 50,000 GA4 sessions/30d *(verified 2026-08-16)*
+- **Media.net:** https://www.media.net — 10K+ pageviews
+- **Ezoic:** https://www.ezoic.com — 250,000+ monthly active users *(verified 2026-08-16)*
+- **Impact:** https://impact.com — runs the Udemy, Coursera and Pluralsight programmes
+
+**Removed:** Indeed affiliate and ZipRecruiter affiliate links — both publisher
+programmes are closed. **Ad Inserter** — deactivated on this site 2026-08-16; its
+only function was injecting the AdSense loader into the footer.
+
+### Sources for the verified claims
+- Indeed / ZipRecruiter publisher programme closures: https://www.jobboardsecrets.com/2025/02/10/ziprecruiter-kills-its-affiliate-program-for-publishers/ · https://www.jobboardly.com/blog/indeed-affiliate-program
+- ZipRecruiter status: https://www.jobboardly.com/blog/ziprecruiter-affiliate-program
+- Udemy programme + API discontinuation: https://www.udemy.com/affiliate/ · https://commissiondex.com/programs/udemy/
+- Coursera / Pluralsight terms: https://getlasso.co/affiliate/coursera/ · https://getlasso.co/affiliate/pluralsight/
+- Network thresholds: https://www.jupiter.co/blog/mediavine-requirements-2026-how-to-qualify · https://ppc.land/is-your-site-finally-ready-the-new-math-behind-premium-ad-network-approvals/
 
 ---
 
-**Last Updated:** 2025-12-01
-**Version:** 1.0.0
+**Last fact-check:** 2026-08-16
+**Version:** 2.0.0
+
+> Programme terms in this sector change without notice — that is precisely how v1.0.0
+> came to recommend two shut-down programmes as its highest-ROI opportunity. Re-verify
+> anything here before acting on it, and date what you check.
