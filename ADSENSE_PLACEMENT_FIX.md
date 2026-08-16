@@ -78,6 +78,14 @@ would render ~35% visible again. The new units are also wrapped in a `.tj360-ad`
 which means the legacy `.tj-jobs-list .adsbygoogle:nth-child(n+2) { display:none }`
 rule cannot match them — the `<ins>` is no longer a direct child of the list.
 
+**The loader has its own switch, separate from the ad units.** Site Kit's AdSense
+module prints a loader in `<head>` too, as do several ad plugins. Tying both to one
+setting would mean the only way to avoid two loaders was to switch off the ad units as
+well. With `ads_loader` off, this plugin renders the units and lets the other plugin
+own the loader. Site Kit's presence is detected and surfaced as a non-dismissible
+admin notice, but it never flips the setting automatically — detection can only see
+that Site Kit is installed, not whether its AdSense module is actually connected.
+
 **Ad markup is spliced outside the transient cache**, so toggling a slot in settings
 takes effect without waiting for the 15-minute job-list cache to expire. The cache key
 was bumped to `latest_cards_v2_` because the cached value changed from a string to an

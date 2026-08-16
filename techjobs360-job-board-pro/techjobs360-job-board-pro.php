@@ -77,6 +77,7 @@ function tj360p_defaults() {
 		// AdSense. Slots are blank by default: each placement stays unrendered
 		// until its unit is created in AdSense and its ID pasted in, so the
 		// site never ships an empty <ins> that reserves space and never fills.
+		'ads_loader'           => 1,  // print adsbygoogle.js in <head>; off when Site Kit does it
 		'ads_client'           => 'ca-pub-8459363476525914',
 		'ads_slot_infeed'      => '',
 		'ads_slot_incontent'   => '',
