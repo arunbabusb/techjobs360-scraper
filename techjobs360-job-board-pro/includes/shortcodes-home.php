@@ -245,18 +245,26 @@ function tj360p_sc_latest( $atts = array() ) {
 	$atts  = shortcode_atts( array( 'count' => tj360p_opt( 'latest_count' ) ), $atts, 'tj360_latest_jobs' );
 	$count = max( 1, (int) $atts['count'] );
 
-	$cards = tj360p_cache_get( 'latest_' . $count, tj360p_opt( 'cache_ttl' ), function () use ( $count ) {
+	// Cached as an array of cards, not one blob, so the in-feed ad can be
+	// spliced between two of them. New cache key: an older install's cached
+	// string must not be read back where an array is expected.
+	$cards = tj360p_cache_get( 'latest_cards_v2_' . $count, tj360p_opt( 'cache_ttl' ), function () use ( $count ) {
 		$posts = tj360p_query_jobs( array( 'posts_per_page' => $count ) );
-		$out   = '';
+		$out   = array();
 		foreach ( $posts as $p ) {
-			$out .= tj360p_render_job_card( tj360p_job_data( $p ), 'row' );
+			$out[] = tj360p_render_job_card( tj360p_job_data( $p ), 'row' );
 		}
 		return $out;
 	} );
 
-	if ( '' === $cards ) {
+	if ( ! is_array( $cards ) || ! $cards ) {
 		return '';
 	}
+
+	// Ad markup is spliced outside the cache: the units are cheap to build and
+	// keeping them out of the transient means toggling a slot in settings takes
+	// effect without waiting for the job list cache to expire.
+	$cards = tj360p_ads_splice_into_list( $cards );
 
 	// Chips are plain links to the type archives — filtering happens on a page
 	// designed for it, not by re-querying the homepage.
