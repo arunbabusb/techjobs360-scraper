@@ -28,13 +28,25 @@ add_action( 'admin_init', function () {
 function tj360p_sanitize_options( $input ) {
 	$defaults = tj360p_defaults();
 	$out      = array();
+	$toggles = array( 'enable_design', 'enable_home', 'enable_single', 'enable_extras', 'enable_alerts', 'enable_schema', 'enable_perf', 'enable_ads', 'takeover' );
 	foreach ( $defaults as $key => $default ) {
-		if ( is_int( $default ) && ! in_array( $key, array( 'enable_design', 'enable_home', 'enable_single', 'enable_extras', 'enable_alerts', 'enable_schema', 'enable_perf', 'takeover' ), true ) ) {
+		if ( is_int( $default ) && ! in_array( $key, $toggles, true ) ) {
 			$out[ $key ] = isset( $input[ $key ] ) ? max( 0, (int) $input[ $key ] ) : $default;
 		} elseif ( 'brand_color' === $key ) {
 			$out[ $key ] = isset( $input[ $key ] ) ? ( sanitize_hex_color( $input[ $key ] ) ?: $default ) : $default;
 		} elseif ( 'alerts_from' === $key ) {
 			$out[ $key ] = isset( $input[ $key ] ) ? sanitize_email( $input[ $key ] ) : '';
+		} elseif ( 'ads_client' === $key ) {
+			// Accept a bare publisher number too, and normalise it. Anything
+			// that still isn't a valid ca-pub-… ID is stored blank, which
+			// switches every ad unit off rather than emitting broken markup.
+			$raw = isset( $input[ $key ] ) ? trim( (string) $input[ $key ] ) : '';
+			if ( preg_match( '/^[0-9]{10,20}$/', $raw ) ) {
+				$raw = 'ca-pub-' . $raw;
+			}
+			$out[ $key ] = preg_match( '/^ca-pub-[0-9]{10,20}$/', $raw ) ? $raw : '';
+		} elseif ( 0 === strpos( $key, 'ads_slot_' ) ) {
+			$out[ $key ] = isset( $input[ $key ] ) ? preg_replace( '/[^0-9]/', '', (string) $input[ $key ] ) : '';
 		} else {
 			$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
@@ -82,6 +94,7 @@ function tj360p_settings_page() {
 				$toggle( 'enable_alerts', __( 'Email job alerts', 'tj360p' ) );
 				$toggle( 'enable_schema', __( 'JobPosting schema', 'tj360p' ), __( 'Keep OFF while the SEO Enhancer snippet is active — duplicate JobPosting markup hurts.', 'tj360p' ) );
 				$toggle( 'enable_perf', __( 'Performance tweaks', 'tj360p' ) );
+				$toggle( 'enable_ads', __( 'AdSense placements', 'tj360p' ), __( 'Prints the AdSense loader in <head> and renders the ad units configured below.', 'tj360p' ) );
 				?>
 			</table>
 			<h2><?php esc_html_e( 'Homepage', 'tj360p' ); ?></h2>
@@ -96,6 +109,41 @@ function tj360p_settings_page() {
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Brand color', 'tj360p' ); ?></th>
 					<td><input type="text" name="tj360p_options[brand_color]" value="<?php echo esc_attr( $o['brand_color'] ); ?>" class="regular-text" placeholder="#654cf6"></td>
+				</tr>
+			</table>
+			<h2><?php esc_html_e( 'AdSense', 'tj360p' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Create each unit in AdSense → Ads → By ad unit → Display ad (responsive), then paste its numeric slot ID here. A placement with an empty slot renders nothing at all, so you can enable them one at a time.', 'tj360p' ); ?>
+			</p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Publisher ID', 'tj360p' ); ?></th>
+					<td>
+						<input type="text" name="tj360p_options[ads_client]" value="<?php echo esc_attr( $o['ads_client'] ); ?>" class="regular-text" placeholder="ca-pub-0000000000000000">
+						<p class="description"><?php esc_html_e( 'Blank or malformed switches every ad unit off.', 'tj360p' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'In-feed slot', 'tj360p' ); ?></th>
+					<td>
+						<input type="text" name="tj360p_options[ads_slot_infeed]" value="<?php echo esc_attr( $o['ads_slot_infeed'] ); ?>" class="regular-text" placeholder="1234567890">
+						<p class="description"><?php esc_html_e( 'Rendered between job cards in the Latest Jobs list.', 'tj360p' ); ?></p>
+					</td>
+				</tr>
+				<?php $number( 'ads_infeed_after', __( 'In-feed after card #', 'tj360p' ), __( 'Skipped when the list is not longer than this, so the ad is never the last item.', 'tj360p' ) ); ?>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'In-content slot', 'tj360p' ); ?></th>
+					<td>
+						<input type="text" name="tj360p_options[ads_slot_incontent]" value="<?php echo esc_attr( $o['ads_slot_incontent'] ); ?>" class="regular-text" placeholder="1234567890">
+						<p class="description"><?php esc_html_e( 'Single job pages, after the description and before Similar jobs.', 'tj360p' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Sidebar slot', 'tj360p' ); ?></th>
+					<td>
+						<input type="text" name="tj360p_options[ads_slot_sidebar]" value="<?php echo esc_attr( $o['ads_slot_sidebar'] ); ?>" class="regular-text" placeholder="1234567890">
+						<p class="description"><?php esc_html_e( 'Place with the [tj360_ad placement="sidebar"] shortcode in a widget area.', 'tj360p' ); ?></p>
+					</td>
 				</tr>
 			</table>
 			<h2><?php esc_html_e( 'Caching & alerts', 'tj360p' ); ?></h2>
