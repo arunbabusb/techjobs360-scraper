@@ -3,7 +3,7 @@
  * Plugin Name: TechJobs360 Job Board Pro
  * Plugin URI:  https://www.techjobs360.com
  * Description: The complete front-end suite for the TechJobs360 job board. Replaces the scattered pro-v9 / UI-kit / Additional-CSS patches with ONE plugin: server-rendered homepage sections driven by real taxonomy data (categories are always visible, with live counts), richer job cards (salary, work-mode, seniority badges, logo fallbacks), an upgraded single-job page (quick facts, related jobs, share/save, sticky mobile apply, expired notice), saved-jobs & recently-viewed, email job alerts with a daily digest, dark mode, and a performance module (transient caching, inline critical CSS, no admin-ajax skeletons).
- * Version:     1.6.1
+ * Version:     1.7.0
  * Author:      TechJobs360
  * License:     GPL-2.0-or-later
  * Text Domain: tj360p
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TJ360P_VERSION', '1.6.1' );
+define( 'TJ360P_VERSION', '1.7.0' );
 define( 'TJ360P_FILE', __FILE__ );
 define( 'TJ360P_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TJ360P_URL', plugin_dir_url( __FILE__ ) );
@@ -43,6 +43,7 @@ require_once TJ360P_DIR . 'includes/extras.php';
 require_once TJ360P_DIR . 'includes/alerts.php';
 require_once TJ360P_DIR . 'includes/schema.php';
 require_once TJ360P_DIR . 'includes/performance.php';
+require_once TJ360P_DIR . 'includes/ads.php';
 
 if ( is_admin() ) {
 	require_once TJ360P_DIR . 'includes/admin.php';
@@ -61,6 +62,7 @@ function tj360p_defaults() {
 		'enable_alerts'        => 1, // email job alerts + daily digest
 		'enable_schema'        => 0, // JobPosting JSON-LD (off: SEO Enhancer already emits it)
 		'enable_perf'          => 1, // performance tweaks
+		'enable_ads'           => 1, // AdSense loader in <head> + manual ad units
 		'takeover'             => 1, // dequeue legacy pro-v9 / ui-kit styles to stop CSS fights
 		'categories_count'     => 12,
 		'featured_count'       => 6,
@@ -72,6 +74,15 @@ function tj360p_defaults() {
 		'brand_color'          => '#654cf6',
 		'alerts_from'          => '',   // empty = WordPress default
 		'digest_hour'          => 8,    // local hour to send the daily digest
+		// AdSense. Slots are blank by default: each placement stays unrendered
+		// until its unit is created in AdSense and its ID pasted in, so the
+		// site never ships an empty <ins> that reserves space and never fills.
+		'ads_loader'           => 1,  // print adsbygoogle.js in <head>; off when Site Kit does it
+		'ads_client'           => 'ca-pub-8459363476525914',
+		'ads_slot_infeed'      => '',
+		'ads_slot_incontent'   => '',
+		'ads_slot_sidebar'     => '',
+		'ads_infeed_after'     => 4, // insert the in-feed unit after the Nth job card
 	);
 }
 
