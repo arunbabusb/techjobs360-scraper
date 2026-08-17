@@ -60,7 +60,7 @@ print("\nTesting job posting endpoints...")
 # Test 1: WP Job Manager
 try:
     resp = requests.options(
-        f"{WP_URL}/wp-json/wp/v2/job_listing",
+        f"{WP_URL}/wp-json/wp/v2/job-listings",
         auth=(WP_USERNAME, WP_APP_PASSWORD),
         timeout=10
     )

@@ -93,7 +93,7 @@ jobs:
           WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
         run: |
           python3 - <<'PYEOF'
-          import os, json, requests
+          import os, sys, json, requests
           from datetime import datetime, timezone, timedelta
 
           WP_URL  = os.environ.get("WP_URL", "https://www.techjobs360.com").rstrip("/")
@@ -112,7 +112,7 @@ jobs:
           while True:
               try:
                   r = requests.get(
-                      f"{WP_URL}/wp-json/wp/v2/job_listing",
+                      f"{WP_URL}/wp-json/wp/v2/job-listings",
                       auth=(WP_USER, WP_PASS) if WP_USER else None,
                       params={"per_page": 100, "page": page, "status": "publish",
                               "after": since, "orderby": "date", "order": "desc"},
@@ -121,7 +121,16 @@ jobs:
               except Exception as e:
                   print(f"WP fetch error: {e}")
                   break
+              if r.status_code == 404:
+                  # A 404 here is a wrong endpoint, not a bad day: it can never
+                  # recover on its own. This step asked for the non-existent
+                  # /wp/v2/job_listing (WP exposes job-listings) and printed
+                  # "stopping" on every run for months while staying green, so
+                  # Bing/Yandex were never told about a single job. Fail loudly.
+                  sys.exit(f"WP API 404 for {r.url} — REST route is wrong, so no "
+                           "URLs can ever be submitted. Fix the endpoint.")
               if r.status_code != 200:
+                  # 5xx / 429 / timeouts are this host's normal weather: warn only.
                   print(f"WP API returned {r.status_code} — stopping")
                   break
               jobs = r.json()
@@ -174,7 +183,7 @@ jobs:
           pip install google-auth requests --quiet
 
           python3 - << 'PYEOF'
-          import os, json, requests, time
+          import os, sys, json, requests, time
           from google.oauth2 import service_account
           from google.auth.transport.requests import Request
 
@@ -224,13 +233,22 @@ jobs:
           page, submitted = 1, 0
           while True:
               r = requests.get(
-                  f"{WP_URL}/wp-json/wp/v2/job_listing",
+                  f"{WP_URL}/wp-json/wp/v2/job-listings",
                   auth=(WP_USER, WP_PASS),
                   params={"per_page": 50, "page": page, "status": "publish",
                           "after": since, "orderby": "date", "order": "desc"},
                   timeout=30
               )
+              if r.status_code == 404:
+                  # Same trap as the IndexNow step above: a 404 is a permanently
+                  # wrong route, not a transient outage. This is the line that
+                  # printed "WP API error 404 — stopping / Submitted 0 URLs" on
+                  # every run, which is why Search Console reports "last crawl:
+                  # None" for every job URL. Never let it pass as success again.
+                  sys.exit(f"WP API 404 for {r.url} — REST route is wrong, so no "
+                           "URLs can ever be submitted. Fix the endpoint.")
               if r.status_code != 200:
+                  # 5xx / 429 / timeouts are this host's normal weather: warn only.
                   print(f"WP API error {r.status_code} — stopping")
                   break
               jobs = r.json()

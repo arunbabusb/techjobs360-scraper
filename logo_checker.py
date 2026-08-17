@@ -36,7 +36,7 @@ def check_job_logos():
     print("🔍 Checking company logos on job listings...\n")
 
     # Fetch all published jobs
-    url = f"{WP_URL}/wp-json/wp/v2/job_listing"
+    url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"status": "publish", "per_page": 100, "page": 1}
 
     jobs_with_logos = 0
@@ -169,7 +169,7 @@ def add_missing_logos():
     print("🔧 Adding missing logos to jobs...\n")
 
     # Fetch jobs without featured media
-    url = f"{WP_URL}/wp-json/wp/v2/job_listing"
+    url = f"{WP_URL}/wp-json/wp/v2/job-listings"
     params = {"status": "publish", "per_page": 50}
 
     fixed_count = 0
