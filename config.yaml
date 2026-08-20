@@ -17,10 +17,10 @@ posting:
 # ============================================================================
 sources:
   # === FREE, DIRECTLY-INTEGRATED SOURCES ===
-  # No paid third-party scraping connectors/marketplaces (e.g. Apify, RapidAPI
-  # JSearch) or excerpt-only APIs (Adzuna, Reed) are used — every source below
-  # is queried directly against its own JSON API and returns full job
-  # descriptions, not truncated snippets.
+  # Excerpt-only APIs (Adzuna, Reed) are not used — every source below is
+  # queried directly against its own JSON API and returns full job
+  # descriptions, not truncated snippets. An optional paid source, JSearch,
+  # is defined further down (disabled by default).
 
   remotive:
     enabled: true
@@ -51,6 +51,17 @@ sources:
     enabled: true
     limit: 100
     comment: "Free tech/creative jobs API - high quality descriptions, no key required"
+
+  # === OPTIONAL PAID SOURCE (disabled by default) ===
+  # JSearch (RapidAPI/OpenWeb Ninja) returns full job_description text, not a
+  # truncated excerpt like Adzuna/Reed did. Costs money per API call, so it
+  # stays off until you set enabled: true AND provide JSEARCH_API_KEY (or
+  # JSEARCH_OPENWEBNINJA_KEY) as an env var / GitHub Actions secret. See
+  # README.md "Restoring JSearch" for the exact steps.
+  jsearch:
+    enabled: false
+    limit: 20
+    comment: "Paid RapidAPI JSearch - full descriptions, requires JSEARCH_API_KEY secret. Disabled by default."
 
 # ============================================================================
 # CONTINENT & LOCATION CONFIGURATION

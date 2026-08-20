@@ -77,6 +77,9 @@ jobs:
           # July 11 outages. At 4 runs/day, rotation still covers every
           # continent daily at a fraction of the per-run load.
           AUTO_ROTATE: "true"
+          # Optional paid source, off unless this secret is set AND
+          # sources.jsearch.enabled is true in config.yaml. See README.md.
+          JSEARCH_API_KEY: ${{ secrets.JSEARCH_API_KEY }}
         run: python run_scraper_enriched.py
 
       - name: Submit new job URLs to IndexNow (Bing/Yandex/Seznam instant indexing)
