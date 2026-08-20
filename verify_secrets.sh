@@ -37,12 +37,6 @@ else
     echo "✅ WP_APP_PASSWORD is set: ${WP_APP_PASSWORD:0:4}*******************"
 fi
 
-if [ -z "$JSEARCH_API_KEY" ]; then
-    echo "⚠️  JSEARCH_API_KEY is not set (optional - scraper will use free sources only)"
-else
-    echo "✅ JSEARCH_API_KEY is set: ${JSEARCH_API_KEY:0:4}*******************"
-fi
-
 echo ""
 
 if [ $MISSING_SECRETS -eq 1 ]; then
@@ -63,7 +57,6 @@ if [ $MISSING_SECRETS -eq 1 ]; then
     echo "  export WP_URL='https://techjobs360.com'"
     echo "  export WP_USERNAME='your-wordpress-username'"
     echo "  export WP_APP_PASSWORD='xxxx xxxx xxxx xxxx'"
-    echo "  export JSEARCH_API_KEY='your-rapidapi-key'  # optional"
     echo ""
     echo "Then run this script again."
     echo ""

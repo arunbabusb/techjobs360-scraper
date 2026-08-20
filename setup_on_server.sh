@@ -116,9 +116,6 @@ if [ ! -f ".env" ]; then
     read -s wp_password
     echo ""
 
-    # Get optional API key
-    read -p "JSearch API Key (optional, press Enter to skip): " jsearch_key
-
     # Create .env file
     cat > .env << EOF
 # TechJobs360 Scraper - Environment Configuration
@@ -128,9 +125,6 @@ if [ ! -f ".env" ]; then
 WP_URL=$wp_url
 WP_USERNAME=$wp_username
 WP_APP_PASSWORD=$wp_password
-
-# Optional: JSearch API Key (for RapidAPI)
-JSEARCH_API_KEY=$jsearch_key
 
 # Auto-rotation (rotates continents by weekday)
 AUTO_ROTATE=true

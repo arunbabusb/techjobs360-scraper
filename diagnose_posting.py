@@ -25,7 +25,6 @@ def test_env_vars():
         "WP_URL": os.environ.get("WP_URL"),
         "WP_USERNAME": os.environ.get("WP_USERNAME"),
         "WP_APP_PASSWORD": os.environ.get("WP_APP_PASSWORD"),
-        "JSEARCH_API_KEY": os.environ.get("JSEARCH_API_KEY"),
     }
 
     all_good = True
@@ -39,8 +38,7 @@ def test_env_vars():
             print(f"{GREEN}✓{RESET} {var_name}: {display_value}")
         else:
             print(f"{RED}✗{RESET} {var_name}: NOT SET")
-            if var_name != "JSEARCH_API_KEY":  # JSEARCH is optional
-                all_good = False
+            all_good = False
 
     return all_good
 
@@ -140,7 +138,10 @@ def test_job_sources():
     # Import the scraper functions
     sys.path.insert(0, str(Path(__file__).parent))
     try:
-        from job_scraper import query_remotive, query_remoteok, parse_weworkremotely, query_jsearch
+        from job_scraper import (
+            query_remotive, query_remoteok, query_arbeitnow,
+            query_jobicy, query_himalayas, query_themuse,
+        )
     except ImportError as e:
         print(f"{RED}✗{RESET} Failed to import job_scraper.py: {e}")
         return False
@@ -148,12 +149,11 @@ def test_job_sources():
     sources = [
         ("Remotive", lambda: query_remotive("python developer", limit=5)),
         ("RemoteOK", lambda: query_remoteok("backend", limit=5)),
-        ("WeWorkRemotely", lambda: parse_weworkremotely("software engineer", limit=5)),
+        ("Arbeitnow", lambda: query_arbeitnow("developer", limit=5)),
+        ("Jobicy", lambda: query_jobicy("developer", limit=5)),
+        ("Himalayas", lambda: query_himalayas("developer", limit=5)),
+        ("The Muse", lambda: query_themuse("developer", limit=5)),
     ]
-
-    # Only test JSearch if API key is available
-    if os.environ.get("JSEARCH_API_KEY"):
-        sources.append(("JSearch", lambda: query_jsearch("developer", per_page=5)))
 
     any_working = False
     for source_name, source_func in sources:
