@@ -1,53 +1,38 @@
 # TechJobs360 Scraper
 
 ## Overview
-Automated Python scraper for posting tech jobs (from JSearch API) to a WordPress job board (WP Job Manager).
+Automated Python scraper for posting tech jobs to a WordPress job board (WP Job Manager).
 
-### JSearch API Endpoints
+### Job Sources
 
-This scraper utilizes **ALL 4 JSearch API endpoints** for comprehensive job data:
+Every source is queried directly against its own free, public JSON API — no
+paid third-party scraping connectors/marketplaces (e.g. Apify, RapidAPI
+JSearch) and no excerpt-only APIs (Adzuna, Reed) are used, since those return
+truncated snippets rather than full descriptions:
 
-1. **Job Search** (`/search`) - Primary endpoint for discovering jobs
-   - Searches for jobs based on query, location, and filters
-   - Supports pagination for bulk job collection
-   - Filters: date_posted, country, employment_type, etc.
+- Remotive
+- RemoteOK
+- Arbeitnow
+- Jobicy
+- Himalayas
+- The Muse
 
-2. **Job Details** (`/job-details`) - Enhanced job information
-   - Fetches detailed information for specific job IDs
-   - Provides comprehensive job descriptions
-   - Returns job highlights and requirements
-
-3. **Job Salary** (`/salary`) - Salary estimations
-   - Estimates salary ranges for job titles
-   - Location-specific salary data
-   - Currency-aware salary information
-
-4. **Company Job Salary** (`/company-job-salary`) - Company-specific salary data
-   - Salary ranges for specific company + job title combinations
-   - More accurate than general salary estimates
-   - Helps candidates understand company compensation
-
-### Enhanced Features
-
-✅ **Multi-Endpoint Integration** - Enriches each job with data from multiple API calls
-✅ **Salary Information** - Automatically adds salary ranges to job listings
-✅ **Job Highlights** - Displays key job requirements and benefits
-✅ **Smart Rate Limiting** - Prevents API throttling with intelligent delays
-✅ **Error Handling** - Gracefully handles API failures and continues scraping
+The quality filter (`job_quality_filter.py`) additionally rejects any listing
+whose description reads as a truncated excerpt (ends in an ellipsis, or is
+too short to be a standalone posting) regardless of which source it came
+from, so a source that starts truncating gets caught automatically.
 
 ## Scraping Policy and Compliance Steps
 - **Privacy**: Only public job info is processed—title, company, location, logo, description, source, expiry. No personal or sensitive data is ever collected/posted.
 - **Renewal/Expiry**: Jobs are regularly checked for expiry based on either posting date or provided deadlines, and expired jobs are removed.
 - **Deduplication**: Each job is checked for duplicates by job ID and by title/company combo; previously posted jobs are never re-added.
 - **Logo Accessibility**: Logos are uploaded with descriptive alt text (company/name) for accessibility.
-- **Source Attribution**: All posts add explicit source attribution (‘Powered by JSearch API’ plus original publisher).
-
-## Attribution
-Job data is powered by [JSearch API](https://rapidapi.com/letscrape-6bRBa3QguO5/api/jsearch/) and original listing sources.
+- **Source Attribution**: All posts add explicit source attribution to the original publisher.
 
 ## Usage
-- Set WP/App credentials and RapidAPI key in environment.
-- Run `job_scraper.py` (Python 3) with scheduler/cron.
+- Set WP credentials in environment (`WP_URL`, `WP_USERNAME`, `WP_APP_PASSWORD`).
+- Run `run_scraper_enriched.py` (Python 3) with scheduler/cron — this is the
+  entrypoint used by `.github/workflows/scraper.yml`.
 
 ## Job Categories
 Every posted job is filed under WP Job Manager `job-categories` terms:
@@ -108,16 +93,19 @@ Three bugs in the per-job header card and description were fixed in
   they weren't separated by whitespace,
 - a company blurb containing a word like "leading" could false-match the
   "lead" seniority keyword and mislabel a listing "Senior",
-- JSearch occasionally serves one company's "About Us" boilerplate on a
+- some sources occasionally serve one company's "About Us" boilerplate on a
   different company's job; a leading paragraph that doesn't name the actual
   employer is now stripped.
 
 These fixes apply automatically to new jobs. To correct the existing
 backlog, run the **Backfill Listing Badges & Description Fixes** workflow
-(Actions tab) — dry-run first, then with `execute = true`. Note: it cannot
-upgrade already-published short/truncated JSearch descriptions to the full
-text (that requires the original JSearch job_id, which isn't stored on
-already-published posts) — only newly scraped jobs get the full description.
+(Actions tab) — dry-run first, then with `execute = true`.
+
+Thousands of already-published listings predate the source cleanup above and
+carry a truncated Adzuna/Reed excerpt as their description. Those can't be
+upgraded in place (the excerpt sources never returned full text) — run the
+**Cleanup Junk Job Listings** workflow with `purge_truncated = true` (dry-run
+first) to remove them from the site.
 
 ## Compliance Notes
 This project strictly avoids scraping or publishing any personal, sensitive, or user-identifiable data. Only open employment/listing information is processed, with full attribution and deletion of expired content.

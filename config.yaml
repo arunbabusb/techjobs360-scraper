@@ -16,41 +16,11 @@ posting:
 # JOB SOURCES CONFIGURATION
 # ============================================================================
 sources:
-  # === PAID/API SOURCES (Requires API Keys) ===
-
-  jsearch:
-    enabled: true  # RapidAPI JSearch - Uses JSEARCH_API_KEY from GitHub Secrets
-    limit: 50
-    comment: "Premium API - up to 50 jobs per query, excellent quality"
-
-  adzuna:
-    enabled: false  # DISABLED 2026-08-08 — excerpt-only API, see comment
-    limit: 50
-    countries:  # Country-specific searches
-      - us      # United States
-      - gb      # United Kingdom
-      - ca      # Canada
-      - au      # Australia
-      - in      # India
-    comment: >-
-      Disabled: Adzuna's /search endpoint returns only a ~500-character excerpt
-      in its description field, cut mid-word and closed with an ellipsis, and
-      Adzuna publishes no full-description endpoint — the sole route to full
-      text is scraping redirect_url. It supplied ~84% of the ~22,000 listings
-      on the site, every one of them a fragment of someone else's posting. The
-      quality filter now rejects truncated descriptions outright, so leaving
-      this on would only spend API quota and run time on jobs that get thrown
-      away. Re-enable only alongside a working full-description path.
-
-  reed:
-    enabled: false  # DISABLED 2026-08-08 — same truncation problem as Adzuna
-    limit: 50
-    comment: >-
-      Disabled: Reed's /search endpoint returns a truncated jobDescription
-      snippet, the same shape of problem as Adzuna. Full text needs a per-job
-      /jobs/{id} call this scraper does not make. Re-enable once it does.
-
-  # === FREE SOURCES (No API keys required) ===
+  # === FREE, DIRECTLY-INTEGRATED SOURCES ===
+  # No paid third-party scraping connectors/marketplaces (e.g. Apify, RapidAPI
+  # JSearch) or excerpt-only APIs (Adzuna, Reed) are used — every source below
+  # is queried directly against its own JSON API and returns full job
+  # descriptions, not truncated snippets.
 
   remotive:
     enabled: true
@@ -81,25 +51,6 @@ sources:
     enabled: true
     limit: 100
     comment: "Free tech/creative jobs API - high quality descriptions, no key required"
-
-  weworkremotely:
-    enabled: false  # Disabled: HTML scraper was pulling forum comments as jobs
-    limit: 40
-    comment: "HTML scraper - established remote job board"
-
-  # === HTML SCRAPERS (Best effort, may break) ===
-
-  indeed:
-    enabled: false  # Disabled: HTML scraping was pulling junk titles into job listings
-    enabled_html: false
-    limit: 30
-    comment: "World's largest job board - scraping is fragile"
-
-  linkedin:
-    enabled: false  # Disabled: ToS violation + active bot-blocking causes IP bans
-    enabled_html: false
-    limit: 20
-    comment: "Professional network - scraping is very fragile"
 
 # ============================================================================
 # CONTINENT & LOCATION CONFIGURATION
@@ -652,20 +603,18 @@ classification:
 # ============================================================================
 # NOTES
 # ============================================================================
-# 
-# API KEYS REQUIRED (Set in GitHub Secrets):
-# - JSEARCH_API_KEY          - RapidAPI JSearch (optional but recommended)
-# - JSEARCH_OPENWEBNINJA_KEY - Fallback for JSearch (optional)
-# - ADZUNA_APP_ID            - Adzuna API (optional)
-# - ADZUNA_APP_KEY           - Adzuna API (optional)
-# - REED_API_KEY             - Reed UK Jobs (optional)
+#
+# No third-party scraping connectors/plugins (Apify, RapidAPI JSearch, Adzuna,
+# Reed, Indeed/LinkedIn HTML scraping) are used. Every source is a free,
+# directly-integrated JSON API with no key required, so no API keys are
+# needed for job sourcing.
 #
 # WORDPRESS CREDENTIALS (Required in GitHub Secrets):
 # - WP_URL                   - https://techjobs360.com
 # - WP_USERNAME              - WordPress admin username
 # - WP_APP_PASSWORD          - WordPress Application Password
 #
-# Without API keys, scraper will use 6 FREE sources:
-# - Remotive, RemoteOK, Arbeitnow, Jobicy, Himalayas, WeWorkRemotely
+# Active sources (all free, no keys required):
+# - Remotive, RemoteOK, Arbeitnow, Jobicy, Himalayas, The Muse
 #
 # Expected results per run: 20-100 jobs (varies by continent and day)

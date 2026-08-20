@@ -7,8 +7,7 @@ Tests each source independently and WordPress connectivity
 import os
 import sys
 from job_scraper import (
-    query_jsearch, query_remotive, query_remoteok,
-    parse_weworkremotely, load_config
+    query_remotive, query_remoteok, load_config
 )
 import requests
 
@@ -105,18 +104,6 @@ def main():
     # Test each source
     results = {}
 
-    # Only test sources that have implementations
-    if os.environ.get("JSEARCH_API_KEY"):
-        results['jsearch'] = test_source(
-            "JSearch (RapidAPI)",
-            query_jsearch,
-            "software engineer",
-            location="San Francisco",
-            per_page=5
-        )
-    else:
-        print(f"\n⚠️  Skipping JSearch - no JSEARCH_API_KEY set")
-
     results['remotive'] = test_source(
         "Remotive",
         query_remotive,
@@ -128,13 +115,6 @@ def main():
         "RemoteOK",
         query_remoteok,
         "backend",
-        limit=5
-    )
-
-    results['weworkremotely'] = test_source(
-        "WeWorkRemotely",
-        parse_weworkremotely,
-        "software engineer",
         limit=5
     )
 
