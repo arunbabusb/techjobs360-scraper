@@ -5,8 +5,13 @@ TechJobs360 Combined Global Job Scraper (fixed & formatted)
 Features:
 - Free, directly-integrated sources: Remotive, RemoteOK, Arbeitnow, Jobicy,
   Himalayas, The Muse. Each returns full job descriptions from its own JSON
-  API — no third-party scraping connectors/marketplaces (e.g. Apify, RapidAPI
-  JSearch) are used.
+  API.
+- Optional paid source: RapidAPI JSearch (jsearch.p.rapidapi.com), disabled
+  by default. It returns full job_description text (not a truncated
+  excerpt) and, when enrichment is enabled via run_scraper_enriched.py,
+  upgrades short search-endpoint snippets with a /job-details call before a
+  job is published. Requires JSEARCH_API_KEY (or JSEARCH_OPENWEBNINJA_KEY)
+  and enabled: true on the jsearch source in config.yaml — see README.md.
 - Dedup (legacy list of hashes or list of dicts), pruning, and saving to posted_jobs.json
 - Clearbit logo fetch + WP media upload
 - Posts jobs to WordPress via REST API (App Password)
@@ -72,6 +77,11 @@ WP_USERNAME = os.environ.get("WP_USERNAME")
 WP_APP_PASSWORD = os.environ.get("WP_APP_PASSWORD")
 PROCESS_CONTINENT = os.environ.get("PROCESS_CONTINENT")
 AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
+
+# JSearch (RapidAPI / OpenWeb Ninja) — paid, disabled unless a key is set and
+# the source is explicitly enabled in config.yaml. See README.md for setup.
+JSEARCH_API_KEY = os.environ.get("JSEARCH_API_KEY")
+JSEARCH_OPENWEBNINJA_KEY = os.environ.get("JSEARCH_OPENWEBNINJA_KEY")
 
 REQUESTS_TIMEOUT = 20
 USER_AGENT = "TechJobs360Scraper-final (+https://techjobs360.com)"
@@ -390,6 +400,124 @@ def http_request(method: str, url: str, **kwargs) -> requests.Response:
             time.sleep(delay + random.random())
             delay *= 2
     raise RuntimeError("unreachable")
+
+# -------------------------
+# RapidAPI JSearch (paid, disabled by default — see README.md)
+# -------------------------
+def query_jsearch(query: str, location: Optional[str] = None, per_page: int = 20) -> List[Dict]:
+    """Query JSearch with fallback: tries RapidAPI first, then OpenWeb Ninja.
+
+    JSearch's job_description field is the full description text pulled from
+    the original posting (not a truncated excerpt like Adzuna/Reed) — see
+    README.md for the source citation. Only called if JSEARCH_API_KEY or
+    JSEARCH_OPENWEBNINJA_KEY is set AND the jsearch source is enabled in
+    config.yaml; both are off by default because this API is metered/paid.
+
+    Implements caching to reduce API calls and costs.
+    """
+    results: List[Dict] = []
+
+    if CACHE_ENABLED:
+        cache = get_cache()
+        cache_params = {"location": location, "per_page": per_page}
+        cache_key = f"jsearch:{query}:{location}"
+
+        cached_results = cache.get_cached_content(cache_key, cache_params)
+        if cached_results:
+            try:
+                results = json.loads(cached_results)
+                logger.info("✓ Cache hit for JSearch query: %s (location: %s)", query, location or "any")
+                cache.log_api_call("jsearch_cache_hit", tokens_used=0, cached=True)
+                return results
+            except json.JSONDecodeError:
+                logger.warning("Corrupted cache entry for %s, refetching", cache_key)
+
+    if JSEARCH_API_KEY:
+        try:
+            url = "https://jsearch.p.rapidapi.com/search"
+            headers = {
+                "X-RapidAPI-Key": JSEARCH_API_KEY,
+                "X-RapidAPI-Host": "jsearch.p.rapidapi.com",
+                "Accept": "application/json",
+            }
+            num_pages = max(1, (per_page + 9) // 10)
+            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": num_pages}
+            resp = http_request("GET", url, headers=headers, params=params)
+
+            if resp.status_code == 200:
+                data = resp.json()
+                for item in data.get("data", []):
+                    results.append({
+                        "id": item.get("job_id") or item.get("id"),
+                        "title": item.get("job_title") or item.get("title"),
+                        "company": item.get("employer_name") or item.get("company"),
+                        "location": item.get("job_city") or item.get("location") or location,
+                        "description": item.get("job_description") or "",
+                        "url": item.get("job_apply_link") or item.get("apply_link") or item.get("url"),
+                        "raw": item
+                    })
+                logger.info("RapidAPI JSearch returned %d jobs", len(results))
+                if CACHE_ENABLED and results:
+                    cache = get_cache()
+                    cache.cache_content(
+                        topic=f"jsearch:{query}:{location}",
+                        content=json.dumps(results),
+                        params={"location": location, "per_page": per_page},
+                        tokens_saved=len(results) * 100,
+                        ttl_days=1
+                    )
+                    cache.log_api_call("jsearch", tokens_used=len(results) * 50, cost_usd=0.001)
+                return results
+            elif resp.status_code == 429:
+                logger.warning("RapidAPI rate limit (429), trying OpenWeb Ninja fallback")
+            else:
+                logger.warning("RapidAPI returned %s, trying OpenWeb Ninja fallback", resp.status_code)
+        except Exception as e:
+            logger.warning("RapidAPI JSearch failed: %s, trying OpenWeb Ninja fallback", e)
+
+    if JSEARCH_OPENWEBNINJA_KEY:
+        try:
+            url = "https://api.openwebninja.com/jsearch/search"
+            headers = {
+                "x-api-key": JSEARCH_OPENWEBNINJA_KEY,
+                "Accept": "application/json"
+            }
+            params = {"query": query or "", "location": location or "", "page": 1, "num_pages": 1}
+            resp = http_request("GET", url, headers=headers, params=params)
+
+            if resp.status_code == 200:
+                data = resp.json()
+                for item in data.get("data", []):
+                    results.append({
+                        "id": item.get("job_id") or item.get("id"),
+                        "title": item.get("job_title") or item.get("title"),
+                        "company": item.get("employer_name") or item.get("company"),
+                        "location": item.get("job_city") or item.get("location") or location,
+                        "description": item.get("job_description") or "",
+                        "url": item.get("job_apply_link") or item.get("apply_link") or item.get("url"),
+                        "raw": item
+                    })
+                logger.info("OpenWeb Ninja JSearch returned %d jobs", len(results))
+                if CACHE_ENABLED and results:
+                    cache = get_cache()
+                    cache.cache_content(
+                        topic=f"jsearch:{query}:{location}",
+                        content=json.dumps(results),
+                        params={"location": location, "per_page": per_page},
+                        tokens_saved=len(results) * 100,
+                        ttl_days=1
+                    )
+                    cache.log_api_call("jsearch_openwebninja", tokens_used=len(results) * 50, cost_usd=0.001)
+                return results
+            else:
+                logger.warning("OpenWeb Ninja returned %s", resp.status_code)
+        except Exception as e:
+            logger.warning("OpenWeb Ninja JSearch failed: %s", e)
+
+    if not JSEARCH_API_KEY and not JSEARCH_OPENWEBNINJA_KEY:
+        logger.debug("No JSearch API keys set; skipping jsearch")
+    return results
+
 
 # -------------------------
 # Remotive (free JSON)
@@ -2127,7 +2255,12 @@ def main():
             for src in sources_cfg:
                 stype = src.get("type")
                 try:
-                    if stype == "remotive":
+                    if stype == "jsearch":
+                        if not (JSEARCH_API_KEY or JSEARCH_OPENWEBNINJA_KEY):
+                            logger.debug("Skipping jsearch source: no JSEARCH_API_KEY/JSEARCH_OPENWEBNINJA_KEY set")
+                        else:
+                            candidate_jobs += _tag_source(query_jsearch(query, per_page=src.get("limit", 20)), stype)
+                    elif stype == "remotive":
                         candidate_jobs += _tag_source(query_remotive(query, limit=src.get("limit", 60)), stype)
                     elif stype == "remoteok":
                         candidate_jobs += _tag_source(query_remoteok(query, limit=src.get("limit", 80)), stype)

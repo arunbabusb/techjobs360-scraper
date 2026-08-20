@@ -5,10 +5,8 @@ Automated Python scraper for posting tech jobs to a WordPress job board (WP Job 
 
 ### Job Sources
 
-Every source is queried directly against its own free, public JSON API — no
-paid third-party scraping connectors/marketplaces (e.g. Apify, RapidAPI
-JSearch) and no excerpt-only APIs (Adzuna, Reed) are used, since those return
-truncated snippets rather than full descriptions:
+Six sources are enabled by default, each queried directly against its own
+free, public JSON API and each returning full job descriptions:
 
 - Remotive
 - RemoteOK
@@ -17,10 +15,38 @@ truncated snippets rather than full descriptions:
 - Himalayas
 - The Muse
 
+Excerpt-only APIs (Adzuna, Reed) are not used — they only ever returned
+~500-character truncated snippets with no full-description endpoint.
+
 The quality filter (`job_quality_filter.py`) additionally rejects any listing
 whose description reads as a truncated excerpt (ends in an ellipsis, or is
 too short to be a standalone posting) regardless of which source it came
 from, so a source that starts truncating gets caught automatically.
+
+#### Optional paid source: JSearch (disabled by default)
+
+`jsearch` (RapidAPI JSearch / OpenWeb Ninja marketplace connector,
+`jsearch.p.rapidapi.com`) is wired into `job_scraper.py` and `config.yaml`
+but **disabled by default** — it's metered/paid, unlike the six free sources
+above. Unlike Adzuna/Reed, JSearch's `/search` endpoint's `job_description`
+field is the full description text scraped from the original job posting,
+not a short excerpt (per JSearch's own API documentation on RapidAPI); when
+run via `run_scraper_enriched.py` (the entrypoint the workflow uses), any
+JSearch job about to be published whose description is still short also gets
+a `/job-details` lookup to fill in the full text, highlights, skills,
+benefits and salary before it's posted. `job_quality_filter.py`'s
+ellipsis/too-short truncation guard applies to `jsearch` jobs exactly the
+same as every other source, as a safety net.
+
+To turn it on:
+1. Get a RapidAPI key for JSearch (or an OpenWeb Ninja key) — this is a paid,
+   metered API.
+2. Add it as a GitHub Actions secret named `JSEARCH_API_KEY` (or
+   `JSEARCH_OPENWEBNINJA_KEY`) in this repo's Settings → Secrets → Actions.
+3. In `config.yaml`, set `sources.jsearch.enabled: true`.
+
+Without both of those, `jsearch` is skipped entirely and the scraper runs on
+the six free sources only — it will never silently start spending money.
 
 ## Scraping Policy and Compliance Steps
 - **Privacy**: Only public job info is processed—title, company, location, logo, description, source, expiry. No personal or sensitive data is ever collected/posted.
