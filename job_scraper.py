@@ -913,6 +913,31 @@ def query_reed(query: str, location: Optional[str] = None, limit: int = 20) -> L
 # -------------------------
 # Apify: Indeed (bulk, cheap, full descriptions)
 # -------------------------
+def _apify_text(value) -> str:
+    """Coerce an Apify field to plain text.
+
+    Some actors nest a field that is normally a plain string inside an
+    object instead (e.g. {"text": "..."} or {"name": "..."}) for certain
+    rows -- observed directly: a live run crashed the whole scraper with
+    'dict object has no attribute strip' because job_quality_filter.py
+    calls .strip() on title unconditionally, and one Apify item's title
+    was a dict, not a string. Downstream code (quality filter, dedup,
+    WordPress posting) all assume every job field is a string, so this
+    normalises at the source rather than trusting the actor's output shape.
+    """
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    if isinstance(value, dict):
+        for key in ("text", "name", "value", "title"):
+            v = value.get(key)
+            if isinstance(v, str):
+                return v
+        return ""
+    return str(value)
+
+
 def query_apify_indeed(query: str, location: Optional[str] = None, limit: int = 30) -> List[Dict]:
     """Run the kaix/indeed-scraper Actor synchronously and return full job postings.
 
@@ -949,12 +974,14 @@ def query_apify_indeed(query: str, location: Optional[str] = None, limit: int = 
         items = resp.json() if resp.content else []
         jobs = []
         for item in items:
+            if not isinstance(item, dict):
+                continue
             jobs.append({
                 "id": item.get("jobKey") or item.get("id") or item.get("url"),
-                "title": item.get("title") or item.get("positionName"),
-                "company": item.get("company") or item.get("companyName"),
-                "location": item.get("location") or location or "",
-                "description": item.get("description") or item.get("descriptionText") or "",
+                "title": _apify_text(item.get("title") or item.get("positionName")),
+                "company": _apify_text(item.get("company") or item.get("companyName")),
+                "location": _apify_text(item.get("location")) or location or "",
+                "description": _apify_text(item.get("description") or item.get("descriptionText")),
                 "url": item.get("url") or item.get("applyUrl") or item.get("externalApplyLink") or "",
                 "raw": item,
             })
@@ -1000,14 +1027,15 @@ def query_apify_linkedin(query: str, location: Optional[str] = None, limit: int 
         items = resp.json() if resp.content else []
         jobs = []
         for item in items:
-            company = item.get("companyName") or (item.get("company") or {}).get("name") \
-                if isinstance(item.get("company"), dict) else item.get("companyName") or item.get("company")
+            if not isinstance(item, dict):
+                continue
+            company = _apify_text(item.get("companyName")) or _apify_text(item.get("company"))
             jobs.append({
                 "id": item.get("id") or item.get("jobId") or item.get("link"),
-                "title": item.get("title") or item.get("jobTitle"),
+                "title": _apify_text(item.get("title") or item.get("jobTitle")),
                 "company": company,
-                "location": item.get("location") or location or "",
-                "description": item.get("descriptionText") or item.get("description") or "",
+                "location": _apify_text(item.get("location")) or location or "",
+                "description": _apify_text(item.get("descriptionText") or item.get("description")),
                 "url": item.get("link") or item.get("jobUrl") or item.get("url") or "",
                 "raw": item,
             })
