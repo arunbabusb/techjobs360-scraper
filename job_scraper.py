@@ -383,12 +383,20 @@ def prune_dedup(dedup_list: List[Dict], max_age_days: int) -> List[Dict]:
 def http_request(method: str, url: str, **kwargs) -> requests.Response:
     attempts = 4
     delay = 1.0
+    # Callers with a genuinely long-running remote operation (e.g. Apify's
+    # run-sync endpoint, which can legitimately take minutes) pass their own
+    # timeout in kwargs. Previously this was silently discarded -- the
+    # request always used the fixed 20s REQUESTS_TIMEOUT regardless, so a
+    # caller asking for a 180s budget still got cut off at 20s on every one
+    # of the 4 retries. Respect an explicit timeout; fall back to the
+    # short default for every other (fast, best-effort) call site.
+    request_timeout = kwargs.pop("timeout", REQUESTS_TIMEOUT)
     for attempt in range(1, attempts + 1):
         try:
             headers = kwargs.pop("headers", {}) or {}
             if "User-Agent" not in headers:
                 headers["User-Agent"] = USER_AGENT
-            return requests.request(method, url, timeout=REQUESTS_TIMEOUT, headers=headers, **kwargs)
+            return requests.request(method, url, timeout=request_timeout, headers=headers, **kwargs)
         except Exception as e:
             logger.debug("HTTP %s %s failed (%d/%d): %s", method, url, attempt, attempts, e)
             if attempt == attempts:
@@ -962,6 +970,7 @@ def query_apify_indeed(query: str, location: Optional[str] = None, limit: int = 
             "POST", url,
             params={"token": APIFY_API_TOKEN, "timeout": 120},
             json=payload,
+            timeout=130,
         )
         # run-sync-get-dataset-items returns 201 (Created) on a normal
         # successful run, not 200 -- confirmed against a live run (200
@@ -1018,6 +1027,7 @@ def query_apify_linkedin(query: str, location: Optional[str] = None, limit: int 
             "POST", url,
             params={"token": APIFY_API_TOKEN, "timeout": 180},
             json=payload,
+            timeout=190,
         )
         if resp.status_code not in (200, 201):
             logger.warning("Apify linkedin-jobs-scraper returned %s for %r: %s",
