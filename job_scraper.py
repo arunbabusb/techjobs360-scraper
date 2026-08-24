@@ -1238,12 +1238,29 @@ def generate_job_card(title: str, company: str, location: str) -> bytes:
 def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         return None
-    endpoint = WP_URL.rstrip("/") + "/wp-json/wp/v2/media"
-    headers = {"Content-Disposition": f'attachment; filename="{filename}"'}
+    # IMPORTANT: upload via the ?rest_route= form, NOT the /wp-json/ path, for
+    # the exact reason the job-listing create does (see the comment at the
+    # job_manager_endpoint definition): this host's WAF 403s any write to
+    # /wp-json/wp/v2/* . The direct /wp-json/wp/v2/media path this used before
+    # was silently blocked on every call -- which is why featured images never
+    # attached, _company_logo/_thumbnail_id stayed empty, and Instagram shares
+    # failed 100% of the time with "An image/video is required". A content-type
+    # header is required here because, unlike the JSON job payload, the body is
+    # raw image bytes with no extension for WP to sniff.
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else "png"
+    mime = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+            "gif": "image/gif", "webp": "image/webp"}.get(ext, "image/png")
+    endpoint = WP_URL.rstrip("/") + "/?rest_route=/wp/v2/media"
+    headers = {
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "Content-Type": mime,
+    }
     try:
         resp = wp_session().post(endpoint, headers=headers, data=image_bytes, timeout=30)
-        resp.raise_for_status()
-        return resp.json().get("id")
+        if resp.status_code in (200, 201):
+            return resp.json().get("id")
+        logger.warning("WP media upload returned %s: %s", resp.status_code, (resp.text or "")[:200])
+        return None
     except Exception as e:
         logger.warning("WP media upload failed: %s", e)
         return None
