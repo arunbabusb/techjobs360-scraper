@@ -1153,6 +1153,88 @@ def fetch_logo(domain: str) -> Optional[bytes]:
             continue
     return None
 
+def generate_job_card(title: str, company: str, location: str) -> bytes:
+    """Render a branded "NOW HIRING" card as a PNG, matching the visual
+    design of techjobs360-seo-enhancer.php's tj360_serve_og_image() (navy
+    background, blue accent bar, green NOW HIRING badge) so Instagram posts
+    look consistent with the site's existing OG-image branding.
+
+    Used as the fallback featured image whenever fetch_logo() returns
+    nothing (many companies aren't in any logo provider) or returns a
+    favicon too small to look presentable (16x16/32x32 stretched to fill a
+    post looks broken) -- Instagram's API hard-rejects any post with no
+    image at all, so every job needs *some* real image, not just a logo
+    when one happens to exist.
+    """
+    from PIL import ImageDraw, ImageFont
+
+    W, H = 1200, 630
+    c_navy = (15, 23, 42)
+    c_blue = (10, 102, 194)
+    c_card = (30, 41, 59)
+    c_white = (255, 255, 255)
+    c_muted = (148, 163, 184)
+    c_green = (34, 197, 94)
+
+    img = Image.new("RGB", (W, H), c_navy)
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([48, 48, W - 48, H - 48], fill=c_card)
+    draw.rectangle([48, 48, W - 48, 108], fill=c_blue)
+
+    def _font(size: int, bold: bool = False):
+        candidates = [
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
+            else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf",
+        ]
+        for path in candidates:
+            try:
+                return ImageFont.truetype(path, size)
+            except Exception:
+                continue
+        return ImageFont.load_default()
+
+    f_brand = _font(28, bold=True)
+    f_tagline = _font(18)
+    f_title = _font(34, bold=True)
+    f_meta = _font(22)
+    f_badge = _font(20, bold=True)
+
+    draw.text((80, 130), "TECHJOBS360", font=f_brand, fill=c_blue)
+    draw.text((80, 170), "Global Remote & International Tech Jobs", font=f_tagline, fill=c_muted)
+    draw.rectangle([80, 210, W - 80, 212], fill=c_blue)
+
+    # Wrap title across up to 3 lines, ~30 chars/line at this font size.
+    words = (title or "Tech Job").split()
+    lines, cur = [], ""
+    for w in words:
+        test = w if not cur else f"{cur} {w}"
+        if len(test) > 34 and cur:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = test
+    if cur:
+        lines.append(cur)
+
+    y = 240
+    for line in lines[:3]:
+        draw.text((80, y), line, font=f_title, fill=c_white)
+        y += 44
+
+    meta = " · ".join(p for p in (company, location) if p)
+    if meta:
+        draw.text((80, y + 14), meta, font=f_meta, fill=c_muted)
+
+    draw.rectangle([80, H - 128, 260, H - 90], fill=c_green)
+    draw.text((96, H - 118), "NOW HIRING", font=f_badge, fill=c_navy)
+    draw.text((280, H - 116), "Apply at techjobs360.com", font=f_meta, fill=c_muted)
+
+    out = BytesIO()
+    img.save(out, format="PNG")
+    return out.getvalue()
+
+
 def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         return None
@@ -2788,23 +2870,48 @@ def main():
                 cls = classify_job(job.get("title") or "", job.get("description") or "")
                 job["_classification"] = cls
 
-                # Logo
+                # Logo, with a generated branded card as guaranteed fallback.
+                # A job with no featured image at all is a guaranteed
+                # Instagram-share failure (Instagram's API hard-rejects any
+                # post without an image) -- confirmed against 3,509 real
+                # attempts, 0 successes, 100% "image/video is required"
+                # errors. A tiny stretched favicon is barely better than
+                # nothing, so anything under 128px either dimension also
+                # falls back to the generated card rather than being used
+                # as-is.
                 raw = job.get("raw") or {}
                 domain = raw.get("company_domain") or raw.get("company_website") or (slugify(job.get("company") or "").replace("-", "") + ".com")
                 logo_bytes = fetch_logo(domain) if domain else None
-                if logo_bytes:
-                    try:
+                image_bytes = None
+                image_fmt = "png"
+                try:
+                    if logo_bytes:
                         img = Image.open(BytesIO(logo_bytes))
-                        img.thumbnail((600, 600))
-                        out = BytesIO()
-                        fmt = img.format or "PNG"
-                        img.save(out, format=fmt)
-                        filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{fmt.lower()}"
-                        media_id = upload_media_to_wp(out.getvalue(), filename)
-                        if media_id:
-                            job["_featured_media_id"] = media_id
-                    except Exception as e:
-                        logger.debug("Logo processing error: %s", e)
+                        if min(img.size) >= 128:
+                            img.thumbnail((600, 600))
+                            out = BytesIO()
+                            fmt = img.format or "PNG"
+                            img.save(out, format=fmt)
+                            image_bytes = out.getvalue()
+                            image_fmt = fmt.lower()
+                    if not image_bytes:
+                        image_bytes = generate_job_card(
+                            job.get("title") or "", job.get("company") or "", job.get("location") or "")
+                        image_fmt = "png"
+                except Exception as e:
+                    logger.debug("Logo processing error: %s", e)
+                    try:
+                        image_bytes = generate_job_card(
+                            job.get("title") or "", job.get("company") or "", job.get("location") or "")
+                        image_fmt = "png"
+                    except Exception as e2:
+                        logger.debug("Fallback card generation also failed: %s", e2)
+
+                if image_bytes:
+                    filename = f"{slugify(job.get('company') or 'company')}-{jhash[:8]}.{image_fmt}"
+                    media_id = upload_media_to_wp(image_bytes, filename)
+                    if media_id:
+                        job["_featured_media_id"] = media_id
 
                 if max_results and total_new >= max_results:
                     logger.info("Reached max_results_per_run limit (%d); stopping.", max_results)
