@@ -184743,42 +184743,6 @@
     "first_seen": 1782391642
   },
   {
-    "hash": "0784116636fefff616758529f545fe14520dcf9c",
-    "fingerprint": "85bba4728d3c276560e2945182f8e5e0478b6af9",
-    "title": "Senior Analyst- Payment Risk",
-    "company": "Airbnb",
-    "location": "Gurugram, India",
-    "url": "https://www.techjobs360.com/job/senior-analyst-payment-risk/",
-    "first_seen": 1782391117
-  },
-  {
-    "hash": "352d1a0a2c55b4a82de8b4b23408b9262e8f05ce",
-    "fingerprint": "b5a08c8d50e0f05ad0441c78e502a292d8d118d7",
-    "title": "Enterprise Account Executive – IT/ITES, Dehli NCR",
-    "company": "Postman",
-    "location": "India",
-    "url": "https://www.techjobs360.com/job/enterprise-account-executive-it-ites-dehli-ncr/",
-    "first_seen": 1782390345
-  },
-  {
-    "hash": "2452b419f10e8acbb0e1b873c5eaef79a8bd851d",
-    "fingerprint": "c15b5b37721e197f014dfc2873f4da6616a29ec1",
-    "title": "Civil Engineering Graduate / Water – Belfast (Summer 2026 starts)",
-    "company": "AECOM",
-    "location": "Belfast, Northern Ireland",
-    "url": "https://www.adzuna.co.uk/jobs/land/ad/5762301626?se=DEfJ5Y9w8RGCZa1JrHVjmg&utm_medium=api&utm_source=54182324&v=AB80F9AC9BB97C59DE04675EDE299F3CDD6B2381",
-    "first_seen": 1782389969
-  },
-  {
-    "hash": "47251f6f0f75d00028f95c501654482590228ab5",
-    "fingerprint": "f6aaf1b54ebf9aa09034147b673e97e11b4c71b3",
-    "title": "Sr. Electrical Engineer",
-    "company": "Micross",
-    "location": "San Jose, Santa Clara County",
-    "url": "https://www.adzuna.com/land/ad/5775723355?se=YsV9io9w8RG-bZCfeJjscw&utm_medium=api&utm_source=54182324&v=2AE454CE77A23070146F404E09E3760E47A2F9A4",
-    "first_seen": 1782389818
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -344941,5 +344905,14 @@
     "location": "Cambridge, England, United Kingdom",
     "url": "https://uk.linkedin.com/jobs/view/software-engineer-ii-clock-tree-synthesis-cts-innovus-r-d-at-cadence-4436080809?position=2&pageNum=0&refId=4xrvpUOMt1UoPWPgWlkx%2BA%3D%3D&trackingId=kbIou2MeIj5iZEY3Of3c9w%3D%3D",
     "first_seen": 1787573794
+  },
+  {
+    "hash": "c89202801954cd725f92df70b5241e0e204dec27",
+    "fingerprint": "4c532b9d8b3fe7e125c4dc2be938f15f4773fd05",
+    "title": "AI Engineer (m/f/d)",
+    "company": "Lucid Labs",
+    "location": "Berlin",
+    "url": "https://www.arbeitnow.com/jobs/companies/lucid-labs/ai-engineer-berlin-57173",
+    "first_seen": 1787575879
   }
 ]
