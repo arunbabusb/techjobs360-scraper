@@ -184779,33 +184779,6 @@
     "first_seen": 1782389818
   },
   {
-    "hash": "3ba2916ef0cd6af810615e8a9a64320795633373",
-    "fingerprint": "d3f7c7d28e75b2b3c73e72a800db1c7183805d7f",
-    "title": "Senior PHP Developer",
-    "company": "Searchability Ltd",
-    "location": "UK",
-    "url": "https://www.adzuna.co.uk/jobs/details/5776007730?utm_medium=api&utm_source=54182324",
-    "first_seen": 1782389520
-  },
-  {
-    "hash": "dcbf865fba77fd04669eeb192faca00ad3367152",
-    "fingerprint": "2fc959da7d8c5358af590ff97dd752e7a8998a66",
-    "title": "Engineering Senior Specialist – Customer Application Engineering (M/F/D)",
-    "company": "Baker Hughes",
-    "location": "Italy",
-    "url": "https://www.techjobs360.com/job/engineering-senior-specialist-customer-application-engineering-m-f-d/",
-    "first_seen": 1782389152
-  },
-  {
-    "hash": "2338faa0ce2b54938c5a79eb986039d83258b078",
-    "fingerprint": "f1b13052c90e5f13120340e98f07c7daef2a1aba",
-    "title": "Power Platform Developer",
-    "company": "SThree UK",
-    "location": "The City, Central London",
-    "url": "https://www.adzuna.co.uk/jobs/details/5760928320?utm_medium=api&utm_source=54182324",
-    "first_seen": 1782388746
-  },
-  {
     "hash": "03e6ba1e964b7e5b65b4ae193ce11593ded373e7",
     "fingerprint": "477bda92944279da5282ad7c3e69b7943bea091f",
     "title": "Software Development Manager - Law - Manchester",
@@ -344941,5 +344914,32 @@
     "location": "Warren, MI",
     "url": "https://www.linkedin.com/jobs/view/senior-software-engineer-%E2%80%93-go-golang-at-general-motors-4419969671?position=1&pageNum=0&refId=vAOmf6%2BMmYRvH1kNUf2rfg%3D%3D&trackingId=zOmQi5mCC5JkH1o0sii7fQ%3D%3D",
     "first_seen": 1787571645
+  },
+  {
+    "hash": "3920d36f7eb14242feff7cd965dc9ec6a876406a",
+    "fingerprint": "6593d5cc5627331df38e0600f00ec3f1c4c8f611",
+    "title": "Software Engineer",
+    "company": "QinetiQ",
+    "location": "Manchester, England, United Kingdom",
+    "url": "https://uk.linkedin.com/jobs/view/software-engineer-at-qinetiq-4344103547?position=4&pageNum=0&refId=4xrvpUOMt1UoPWPgWlkx%2BA%3D%3D&trackingId=rkB6ImZuV0tQOp2jLNKS0w%3D%3D",
+    "first_seen": 1787573728
+  },
+  {
+    "hash": "c35e804861cb348a2b19b5354f7ecd7ecfb06c2e",
+    "fingerprint": "b5d6d802f9cd9bfe01e0e07d578cfa09fc009187",
+    "title": "Software Engineer",
+    "company": "Nuvo",
+    "location": "New York, NY",
+    "url": "https://www.linkedin.com/jobs/view/software-engineer-at-nuvo-4378357766?position=5&pageNum=0&refId=4xrvpUOMt1UoPWPgWlkx%2BA%3D%3D&trackingId=3ZTltH9p0xdNLLWznbpbBA%3D%3D",
+    "first_seen": 1787573767
+  },
+  {
+    "hash": "17b4b2928db0fbb9871849910fdf232a62ad14fa",
+    "fingerprint": "b54d7ec9c0b233e0cb78eb1b833e9c5b8518c262",
+    "title": "Software Engineer II - Clock Tree Synthesis (CTS), Innovus R&D",
+    "company": "Cadence",
+    "location": "Cambridge, England, United Kingdom",
+    "url": "https://uk.linkedin.com/jobs/view/software-engineer-ii-clock-tree-synthesis-cts-innovus-r-d-at-cadence-4436080809?position=2&pageNum=0&refId=4xrvpUOMt1UoPWPgWlkx%2BA%3D%3D&trackingId=kbIou2MeIj5iZEY3Of3c9w%3D%3D",
+    "first_seen": 1787573794
   }
 ]
