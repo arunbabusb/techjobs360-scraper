@@ -1258,12 +1258,43 @@ def upload_media_to_wp(image_bytes: bytes, filename: str) -> Optional[int]:
     try:
         resp = wp_session().post(endpoint, headers=headers, data=image_bytes, timeout=30)
         if resp.status_code in (200, 201):
-            return resp.json().get("id")
+            mid = resp.json().get("id")
+            logger.info("Media uploaded OK: id=%s (%s)", mid, filename)
+            return mid
         logger.warning("WP media upload returned %s: %s", resp.status_code, (resp.text or "")[:200])
         return None
     except Exception as e:
         logger.warning("WP media upload failed: %s", e)
         return None
+
+
+def set_featured_media(post_id: int, media_id: int) -> None:
+    """Explicitly attach the featured image to an already-created listing.
+
+    Belt-and-suspenders to setting featured_media in the create payload: on
+    this host the custom job-listings REST route did not reliably persist the
+    featured image from the create call (listings came back with
+    featured_media=0 and empty _company_logo/_thumbnail_id even after the
+    media upload was fixed). A dedicated update sets the core featured_media
+    field AND the _thumbnail_id/_company_logo meta WP Job Manager's theme
+    reads for the company logo, via the same ?rest_route= WAF-safe form.
+    """
+    if not (post_id and media_id):
+        return
+    url = WP_URL.rstrip("/") + f"/?rest_route=/wp/v2/job-listings/{post_id}"
+    payload = {
+        "featured_media": media_id,
+        "meta": {"_thumbnail_id": media_id, "_company_logo": media_id},
+    }
+    try:
+        r = wp_session().post(url, json=payload, timeout=30)
+        if r.status_code in (200, 201):
+            logger.info("Featured image set: post=%s media=%s", post_id, media_id)
+        else:
+            logger.warning("Set featured image on %s returned %s: %s",
+                           post_id, r.status_code, (r.text or "")[:150])
+    except Exception as e:
+        logger.warning("Set featured image failed for %s: %s", post_id, e)
 
 # -------------------------
 # Description HTML cleaner
@@ -2929,6 +2960,9 @@ def main():
                     media_id = upload_media_to_wp(image_bytes, filename)
                     if media_id:
                         job["_featured_media_id"] = media_id
+                    logger.info("Image: source=%s bytes=%d media_id=%s for %r",
+                                "logo" if (logo_bytes and image_fmt != "png") else "card",
+                                len(image_bytes), media_id, (job.get("title") or "")[:50])
 
                 if max_results and total_new >= max_results:
                     logger.info("Reached max_results_per_run limit (%d); stopping.", max_results)
@@ -2938,6 +2972,11 @@ def main():
                 job["_fingerprint"] = jfp
                 post_id = post_to_wp(job, cont_id, "", posting_cfg)
                 if post_id:
+                    # Attach the featured image explicitly (the create payload's
+                    # featured_media did not reliably persist on this host's
+                    # custom job-listings REST route).
+                    if job.get("_featured_media_id"):
+                        set_featured_media(post_id, job["_featured_media_id"])
                     total_new += 1
                     dedup.append({
                         "hash": jhash,
