@@ -75,6 +75,7 @@ JSEARCH_OPENWEBNINJA_KEY = os.environ.get("JSEARCH_OPENWEBNINJA_KEY")
 ADZUNA_APP_ID = os.environ.get("ADZUNA_APP_ID")
 ADZUNA_APP_KEY = os.environ.get("ADZUNA_APP_KEY")
 REED_API_KEY = os.environ.get("REED_API_KEY")
+APIFY_API_TOKEN = os.environ.get("APIFY_API_TOKEN")
 PROCESS_CONTINENT = os.environ.get("PROCESS_CONTINENT")
 AUTO_ROTATE_ENV = os.environ.get("AUTO_ROTATE", "false").lower() in ("1", "true", "yes")
 
@@ -906,6 +907,110 @@ def query_reed(query: str, location: Optional[str] = None, limit: int = 20) -> L
         return jobs
     except Exception as e:
         logger.warning("Reed request exception for %r/%r: %s", query, location, e)
+        return []
+
+
+# -------------------------
+# Apify: Indeed (bulk, cheap, full descriptions)
+# -------------------------
+def query_apify_indeed(query: str, location: Optional[str] = None, limit: int = 30) -> List[Dict]:
+    """Run the kaix/indeed-scraper Actor synchronously and return full job postings.
+
+    Uses Apify's run-sync-get-dataset-items endpoint so no polling/second call
+    is needed: the request blocks until the run finishes and returns the
+    dataset directly. Cost is ~$0.00005/job (kaix/indeed-scraper pricing) --
+    the bulk, cheap half of the Apify mix (vs. the curated LinkedIn batch).
+    """
+    if not APIFY_API_TOKEN:
+        logger.debug("No APIFY_API_TOKEN set; skipping apify_indeed")
+        return []
+
+    try:
+        url = "https://api.apify.com/v2/acts/kaix~indeed-scraper/run-sync-get-dataset-items"
+        payload = {
+            "keyword": query or "",
+            "location": location or "Remote",
+            "country": "US",
+            "maxItems": limit,
+        }
+        resp = http_request(
+            "POST", url,
+            params={"token": APIFY_API_TOKEN, "timeout": 120},
+            json=payload,
+        )
+        if resp.status_code != 200:
+            logger.warning("Apify indeed-scraper returned %s for %r: %s",
+                           resp.status_code, query, (resp.text or "")[:300])
+            return []
+
+        items = resp.json() if resp.content else []
+        jobs = []
+        for item in items:
+            jobs.append({
+                "id": item.get("jobKey") or item.get("id") or item.get("url"),
+                "title": item.get("title") or item.get("positionName"),
+                "company": item.get("company") or item.get("companyName"),
+                "location": item.get("location") or location or "",
+                "description": item.get("description") or item.get("descriptionText") or "",
+                "url": item.get("url") or item.get("applyUrl") or item.get("externalApplyLink") or "",
+                "raw": item,
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Apify indeed-scraper exception for %r/%r: %s", query, location, e)
+        return []
+
+
+# -------------------------
+# Apify: LinkedIn (small curated batch -- LinkedIn itself throttles hard,
+# see the FSPoster share-limit errors this is deliberately kept small)
+# -------------------------
+def query_apify_linkedin(query: str, location: Optional[str] = None, limit: int = 10) -> List[Dict]:
+    """Run the curious_coder/linkedin-jobs-scraper Actor synchronously.
+
+    Kept to a small limit by design/config (see config.yaml comment): LinkedIn
+    throttles aggressively, and inflating this source just produces more
+    listings than can ever be shared back to LinkedIn via FSPoster anyway.
+    Cost ~$0.002/result.
+    """
+    if not APIFY_API_TOKEN:
+        logger.debug("No APIFY_API_TOKEN set; skipping apify_linkedin")
+        return []
+
+    try:
+        url = "https://api.apify.com/v2/acts/curious_coder~linkedin-jobs-scraper/run-sync-get-dataset-items"
+        payload = {
+            "keywords": query or "",
+            "location": location or "Remote",
+            "limitPerSource": limit,
+        }
+        resp = http_request(
+            "POST", url,
+            params={"token": APIFY_API_TOKEN, "timeout": 180},
+            json=payload,
+        )
+        if resp.status_code != 200:
+            logger.warning("Apify linkedin-jobs-scraper returned %s for %r: %s",
+                           resp.status_code, query, (resp.text or "")[:300])
+            return []
+
+        items = resp.json() if resp.content else []
+        jobs = []
+        for item in items:
+            company = item.get("companyName") or (item.get("company") or {}).get("name") \
+                if isinstance(item.get("company"), dict) else item.get("companyName") or item.get("company")
+            jobs.append({
+                "id": item.get("id") or item.get("jobId") or item.get("link"),
+                "title": item.get("title") or item.get("jobTitle"),
+                "company": company,
+                "location": item.get("location") or location or "",
+                "description": item.get("descriptionText") or item.get("description") or "",
+                "url": item.get("link") or item.get("jobUrl") or item.get("url") or "",
+                "raw": item,
+            })
+        return jobs
+    except Exception as e:
+        logger.warning("Apify linkedin-jobs-scraper exception for %r/%r: %s", query, location, e)
         return []
 
 
@@ -2538,6 +2643,10 @@ def main():
                             ), f"adzuna:{country_code}")
                     elif stype == "reed":
                         candidate_jobs += _tag_source(query_reed(query, limit=src.get("limit", 25)), stype)
+                    elif stype == "apify_indeed":
+                        candidate_jobs += _tag_source(query_apify_indeed(query, limit=src.get("limit", 30)), stype)
+                    elif stype == "apify_linkedin":
+                        candidate_jobs += _tag_source(query_apify_linkedin(query, limit=src.get("limit", 10)), stype)
                     elif stype == "indeed":
                         if src.get("enabled_html", False):
                             candidate_jobs += _tag_source(parse_indeed(query, limit=src.get("limit", 30)), stype)

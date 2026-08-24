@@ -23,6 +23,28 @@ sources:
     limit: 50
     comment: "Premium API - up to 50 jobs per query, excellent quality"
 
+  apify_indeed:
+    enabled: true  # Apify kaix/indeed-scraper - Uses APIFY_API_TOKEN from GitHub Secrets
+    limit: 30
+    comment: >-
+      Bulk, cheap source: full Indeed descriptions at ~$0.00005/job
+      (~$0.05 per 1,000). This is the volume half of the Apify mix — raise
+      `limit` here, not on apify_linkedin, to grow toward the 10k/month
+      target.
+
+  apify_linkedin:
+    enabled: true  # Apify curious_coder/linkedin-jobs-scraper - Uses APIFY_API_TOKEN from GitHub Secrets
+    limit: 5
+    comment: >-
+      Deliberately small curated batch, not a bulk source. LinkedIn itself
+      enforces a low daily posting quota (see FSPoster's
+      "Resource level throttle ... DAY limit reached" errors from 2026-07-16
+      onward) — scraping more LinkedIn jobs than FSPoster can ever share back
+      to LinkedIn just wastes Apify spend ($0.002/result, ~10x apify_indeed's
+      per-job cost) on jobs that pile up unshared. Raise this only alongside
+      narrowing FSPoster's LinkedIn auto-share rule to a curated taxonomy
+      (see conversation notes) so the two stay in balance.
+
   adzuna:
     enabled: false  # DISABLED 2026-08-08 — excerpt-only API, see comment
     limit: 50
@@ -659,6 +681,7 @@ classification:
 # - ADZUNA_APP_ID            - Adzuna API (optional)
 # - ADZUNA_APP_KEY           - Adzuna API (optional)
 # - REED_API_KEY             - Reed UK Jobs (optional)
+# - APIFY_API_TOKEN          - Apify (apify_indeed + apify_linkedin sources)
 #
 # WORDPRESS CREDENTIALS (Required in GitHub Secrets):
 # - WP_URL                   - https://techjobs360.com
