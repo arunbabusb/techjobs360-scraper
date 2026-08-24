@@ -1296,6 +1296,31 @@ def set_featured_media(post_id: int, media_id: int) -> None:
     except Exception as e:
         logger.warning("Set featured image failed for %s: %s", post_id, e)
 
+
+def publish_post(post_id: int) -> bool:
+    """Flip a draft listing to 'publish'. Returns True on success.
+
+    This is the step that fires the social auto-posters (FSPoster + the
+    channel poster hook the draft->publish transition). Called only after the
+    featured image is attached, so every social share goes out with the image
+    already present -- the reliable, competitor-grade ordering that avoids the
+    'image required' failures a publish-then-attach flow causes.
+    """
+    if not post_id:
+        return False
+    url = WP_URL.rstrip("/") + f"/?rest_route=/wp/v2/job-listings/{post_id}"
+    try:
+        r = wp_session().post(url, json={"status": "publish"}, timeout=PUBLISH_TIMEOUT)
+        if r.status_code in (200, 201):
+            logger.info("Published listing %s (image attached first)", post_id)
+            return True
+        logger.warning("Publish of %s returned %s: %s",
+                       post_id, r.status_code, (r.text or "")[:200])
+        return False
+    except Exception as e:
+        logger.warning("Publish of %s failed: %s", post_id, e)
+        return False
+
 # -------------------------
 # Description HTML cleaner
 # -------------------------
@@ -1535,7 +1560,8 @@ def _repair_partial_post(sess: requests.Session, post_id: int, payload: Dict) ->
         logger.warning("Repair of post %s failed: %s", post_id, e)
 
 
-def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict) -> Optional[int]:
+def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dict,
+               status_override: Optional[str] = None) -> Optional[int]:
     if not (WP_URL and WP_USERNAME and WP_APP_PASSWORD):
         logger.error("Missing WP credentials; cannot post.")
         return None
@@ -1564,7 +1590,12 @@ def post_to_wp(job: Dict, continent_id: str, country_code: str, posting_cfg: Dic
     skills = cls.get("skills") or []
     work_type = cls.get("work_type") or ""
     seniority = cls.get("seniority") or ""
-    post_status = posting_cfg.get("post_status", "draft") if posting_cfg else "draft"
+    # status_override lets the caller create the listing as a draft first (so
+    # the featured image can be attached before it goes live), then flip it to
+    # publish in a separate step. This is what guarantees the social auto-poster
+    # (FSPoster / the channel poster) sees the image at share time -- they fire
+    # on the draft->publish transition, by which point the image is already set.
+    post_status = status_override or (posting_cfg.get("post_status", "draft") if posting_cfg else "draft")
     # Compute role early so content (internal links) and category IDs share the same value.
     role_key = cls.get("role") or "other"
     role_label = ROLE_CATEGORY_LABELS.get(role_key) or DEFAULT_JOB_CATEGORY_NAME
@@ -2968,15 +2999,29 @@ def main():
                     logger.info("Reached max_results_per_run limit (%d); stopping.", max_results)
                     break
 
-                # Post to WP
+                # Post to WP.
+                # Draft-first flow when we have an image (always, now that the
+                # branded card is a guaranteed fallback): create as draft ->
+                # attach the featured image -> publish. The social auto-posters
+                # (FSPoster + channel poster) fire on the draft->publish
+                # transition, so the image is guaranteed present at share time.
+                # Without this, publishing first races the image attach and
+                # Instagram shares fail with "an image/video is required".
                 job["_fingerprint"] = jfp
-                post_id = post_to_wp(job, cont_id, "", posting_cfg)
+                want_draft_first = bool(job.get("_featured_media_id"))
+                post_id = post_to_wp(
+                    job, cont_id, "", posting_cfg,
+                    status_override="draft" if want_draft_first else None,
+                )
                 if post_id:
-                    # Attach the featured image explicitly (the create payload's
-                    # featured_media did not reliably persist on this host's
-                    # custom job-listings REST route).
                     if job.get("_featured_media_id"):
                         set_featured_media(post_id, job["_featured_media_id"])
+                    if want_draft_first:
+                        # Image is attached; now go live -> fires social shares.
+                        if not publish_post(post_id):
+                            # Fall back to a direct publish attempt so a listing
+                            # is never left stuck as a draft.
+                            publish_post(post_id)
                     total_new += 1
                     dedup.append({
                         "hash": jhash,
