@@ -2605,6 +2605,16 @@ def main():
 
         logger.info("== Continent: %s (%s) ==", cont_name, cont_id)
 
+        # Apify actors run once per continent, not once per query. Each
+        # run-sync call blocks for tens of seconds to a few minutes (actor
+        # cold start + real scrape time), and continents have 30-40+ queries
+        # -- calling Apify per query turned a normal ~15 minute scraper run
+        # into one that was still running after 20+ minutes with zero posts
+        # published (observed directly: run 32717903009, cancelled). A single
+        # broad call per continent keeps the two Apify sources' cost and
+        # runtime bounded regardless of how many queries a continent lists.
+        apify_done_this_continent = False
+
         # Process each query for this continent
         for query in queries:
             logger.info("Searching: %s", query)
@@ -2644,9 +2654,11 @@ def main():
                     elif stype == "reed":
                         candidate_jobs += _tag_source(query_reed(query, limit=src.get("limit", 25)), stype)
                     elif stype == "apify_indeed":
-                        candidate_jobs += _tag_source(query_apify_indeed(query, limit=src.get("limit", 30)), stype)
+                        if not apify_done_this_continent:
+                            candidate_jobs += _tag_source(query_apify_indeed("software engineer", limit=src.get("limit", 30)), stype)
                     elif stype == "apify_linkedin":
-                        candidate_jobs += _tag_source(query_apify_linkedin(query, limit=src.get("limit", 10)), stype)
+                        if not apify_done_this_continent:
+                            candidate_jobs += _tag_source(query_apify_linkedin("software engineer", limit=src.get("limit", 10)), stype)
                     elif stype == "indeed":
                         if src.get("enabled_html", False):
                             candidate_jobs += _tag_source(parse_indeed(query, limit=src.get("limit", 30)), stype)
@@ -2660,6 +2672,8 @@ def main():
 
                 # polite pause per source
                 time.sleep(0.5 + random.random())
+
+            apify_done_this_continent = True
 
             # Decode HTML entities (e.g. "&amp;" -> "&") some source APIs leave
             # encoded, before quality filtering, dedup, and posting see these
