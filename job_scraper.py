@@ -938,7 +938,10 @@ def query_apify_indeed(query: str, location: Optional[str] = None, limit: int = 
             params={"token": APIFY_API_TOKEN, "timeout": 120},
             json=payload,
         )
-        if resp.status_code != 200:
+        # run-sync-get-dataset-items returns 201 (Created) on a normal
+        # successful run, not 200 -- confirmed against a live run (200
+        # was rejecting valid dataset responses, see PR #217 history).
+        if resp.status_code not in (200, 201):
             logger.warning("Apify indeed-scraper returned %s for %r: %s",
                            resp.status_code, query, (resp.text or "")[:300])
             return []
@@ -989,7 +992,7 @@ def query_apify_linkedin(query: str, location: Optional[str] = None, limit: int 
             params={"token": APIFY_API_TOKEN, "timeout": 180},
             json=payload,
         )
-        if resp.status_code != 200:
+        if resp.status_code not in (200, 201):
             logger.warning("Apify linkedin-jobs-scraper returned %s for %r: %s",
                            resp.status_code, query, (resp.text or "")[:300])
             return []
