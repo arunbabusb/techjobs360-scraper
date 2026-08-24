@@ -75,6 +75,7 @@ jobs:
           ADZUNA_APP_ID: ${{ secrets.ADZUNA_APP_ID }}
           ADZUNA_APP_KEY: ${{ secrets.ADZUNA_APP_KEY || secrets.ADZUNA_API_KEY }}
           REED_API_KEY: ${{ secrets.REED_API_KEY }}
+          APIFY_API_TOKEN: ${{ secrets.APIFY_API_TOKEN }}
           # Rotate one continent per run instead of ALL continents at once.
           # The all-at-once mode floods the host with publishes for hours,
           # exhausting PHP workers — the site times out for real visitors
