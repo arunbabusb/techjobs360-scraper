@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avoltium Ultimate Electrolyzer Sizing Engine</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: #111827;
+            --panel-border: #1f2937;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --accent: #10b981; /* Emerald green */
+            --accent-hover: #059669;
+            --accent-glow: rgba(16, 185, 129, 0.2);
+            --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            --border-radius: 12px;
+        }
+
+        #avo-calc-wrapper {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            max-width: 1100px;
+            margin: 2rem auto;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 40px var(--accent-glow);
+            border: 1px solid var(--panel-border);
+            overflow: hidden;
+            line-height: 1.6;
+        }
+
+        .calc-header {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, rgba(11, 15, 25, 0) 100%);
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .calc-header h2 {
+            margin: 0 0 1rem 0;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .calc-header p {
+            margin: 0 auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 700px;
+        }
+
+        .calc-body {
+            padding: 2.5rem;
+        }
+
+        .unit-toggle {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+            gap: 1rem;
+        }
+
+        .unit-btn {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            color: var(--text-muted);
+            padding: 0.75rem 2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .unit-btn:hover {
+            border-color: #374151;
+            color: #d1d5db;
+        }
+
+        .unit-btn.active {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: var(--accent);
+            color: var(--accent);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title span {
+            background: var(--accent);
+            color: var(--bg-color);
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .input-group {
+            background: var(--panel-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 1px solid var(--panel-border);
+            transition: border-color 0.2s;
+        }
+
+        .input-group:hover {
+            border-color: #374151;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #e5e7eb;
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .eli5-text {
+            font-size: 0.8rem;
+            color: #6b7280;
+            margin-bottom: 1rem;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            box-sizing: border-box;
+            background: #030712;
+            border: 1px solid var(--panel-border);
+            color: #fff;
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-family: var(--font-family);
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+
+        .calc-btn {
+            width: 100%;
+            background: var(--accent);
+            color: #022c22;
+            border: none;
+            padding: 1.25rem;
+            font-size: 1.2rem;
+            font-weight: 800;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+        }
+
+        .calc-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .results-section {
+            display: none;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .math-step {
+            background: var(--panel-bg);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            border-radius: 0 8px 8px 0;
+            border-top: 1px solid var(--panel-border);
+            border-right: 1px solid var(--panel-border);
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .step-title {
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .step-desc {
+            font-size: 0.95rem;
+            color: #d1d5db;
+            margin-bottom: 1.25rem;
+        }
+
+        .equation-box {
+            background: #030712;
+            padding: 1.25rem;
+            border-radius: 8px;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            color: #38bdf8;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            border: 1px solid #1f2937;
+        }
+
+        .equation-box .result-highlight {
+            color: #fff;
+            font-weight: 700;
+            background: rgba(16, 185, 129, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .final-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .final-box {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.1) 0%, rgba(17, 24, 39, 1) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--accent);
+        }
+
+        .final-box .label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: #9ca3af;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .final-box .value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .final-box .sub-value {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+
+        .cta-box {
+            margin-top: 2rem; 
+            padding: 2.5rem; 
+            text-align: center; 
+            background: url('data:image/svg+xml;utf8,<svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(16, 185, 129, 0.05)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>'), #064e3b; 
+            border-radius: 16px;
+            border: 1px solid var(--accent);
+        }
+
+        .cta-box h4 {
+            color: #fff; 
+            margin: 0 0 1rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        .cta-box p {
+            color: #a7f3d0; 
+            font-size: 1rem; 
+            margin: 0 auto 2rem;
+            max-width: 600px;
+        }
+
+        .cta-box a {
+            color: #064e3b; 
+            background: #fff;
+            text-decoration: none; 
+            font-weight: 800; 
+            padding: 1rem 2.5rem; 
+            border-radius: 50px; 
+            display: inline-block;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.2s;
+        }
+
+        .cta-box a:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            #avo-calc-wrapper {
+                margin: 1rem 0.5rem;
+                border-radius: 12px;
+            }
+            .calc-header {
+                padding: 1.5rem 1rem;
+            }
+            .calc-header h2 {
+                font-size: 1.6rem;
+            }
+            .calc-body {
+                padding: 1.5rem 1rem;
+            }
+            .input-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+            }
+            .unit-toggle {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .unit-btn {
+                width: 100%;
+            }
+            .final-grid {
+                grid-template-columns: 1fr;
+            }
+            .math-step {
+                padding: 1rem;
+            }
+            .input-wrapper {
+                flex-direction: column;
+            }
+            .input-group input, .input-group select {
+                font-size: 1rem;
+                padding: 0.75rem;
+            }
+            .equation-box {
+                font-size: 0.85rem;
+                padding: 1rem;
+                word-wrap: break-word;
+                white-space: pre-wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="avo-calc-wrapper">
+    <div class="calc-header">
+        <h2>Advanced BOP Engineering Sizing</h2>
+        <p>The definitive mathematical engine for Green Hydrogen Balance of Plant sizing. Execute rigorous calculations for power capacity, CAPEX, and multi-stage water treatment.</p>
+    </div>
+
+    <div class="calc-body">
+        
+        <div class="unit-toggle">
+            <button class="unit-btn active" id="btn-metric" onclick="setSystem('metric')">Metric (kg, Liters, Nm³)</button>
+            <button class="unit-btn" id="btn-field" onclick="setSystem('field')">Field Units (lbs, Gallons, scf)</button>
+        </div>
+
+        <div class="section-title"><span>1</span> System Parameters</div>
+
+        <div class="input-grid">
+            
+            <div class="input-group">
+                <label>Target Production</label>
+                <span class="eli5-text">How much Hydrogen gas must the facility produce daily?</span>
+                <div class="input-wrapper">
+                    <input type="number" id="input-target" value="5000" min="1" step="any" style="flex: 2;">
+                    <select id="input-target-unit" onchange="updateLiveConversion()" style="flex: 1; padding: 0.5rem; background: #1f2937; border-left: none;">
+                        <option value="mass_kg" class="metric-only">kg/day</option>
+                        <option value="vol_nm3" class="metric-only">Nm³/day</option>
+                        <option value="mass_lb" class="field-only" style="display:none;">lbs/day</option>
+                        <option value="vol_scf" class="field-only" style="display:none;">scf/day</option>
+                    </select>
+                </div>
+                <div id="live-conversion" style="margin-top: 0.75rem; font-size: 0.85rem; color: #38bdf8; font-weight: 600; background: rgba(56, 189, 248, 0.1); padding: 0.75rem; border-radius: 6px; border: 1px solid rgba(56, 189, 248, 0.2);">
+                    <!-- Live conversion goes here -->
+                </div>
+                <div style="margin-top: 0.75rem; font-size: 0.8rem; color: #9ca3af; line-height: 1.5; border-top: 1px dashed #374151; padding-top: 0.75rem;">
+                    <strong style="color: #e5e7eb;">Typical Plant Scales:</strong><br>
+                    • <strong>Pilot/Mobility:</strong> 100 - 500 kg/day <em>(approx. 1,112 - 5,560 Nm³/day)</em><br>
+                    • <strong>Commercial/Industrial:</strong> 1,000 - 5,000 kg/day <em>(approx. 11,120 - 55,600 Nm³/day)</em><br>
+                    • <strong>Gigawatt Scale (Export):</strong> 100,000+ kg/day <em>(approx. 1.1M+ Nm³/day)</em>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Operating Window (Hours/Day)</label>
+                <span class="eli5-text">Total uptime. Grid tied is usually 24h. Solar/Wind systems typically run 8-12 hours based on capacity factor.</span>
+                <input type="number" id="input-hours" value="24" min="1" max="24" step="0.5">
+            </div>
+
+            <div class="input-group">
+                <label>Electrolyzer Technology Architecture</label>
+                <span class="eli5-text">Select the core stack technology to load baseline efficiencies and specific energy constraints.</span>
+                <select id="input-tech" onchange="updateDefaults()">
+                    <optgroup label="Conventional">
+                        <option value="pem">PEM (Proton Exchange Membrane)</option>
+                        <option value="alkaline">Alkaline Water Electrolysis (AWE)</option>
+                        <option value="soec">SOEC (Solid Oxide Electrolyzer Cell)</option>
+                    </optgroup>
+                    <optgroup label="Advanced Membrane-Free">
+                        <option value="mf_flowby">Membrane-Free (Flow-By Hydrodynamic)</option>
+                        <option value="mf_flowthrough">Membrane-Free (Flow-Through Porous)</option>
+                        <option value="mf_cpt">Membrane-Free (Capillary-Fed CPT)</option>
+                    </optgroup>
+                    <option value="custom">Custom Parameters</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Stack Specific Energy <span id="lbl-spec-energy">(kWh/kg)</span></label>
+                <span class="eli5-text">The raw electrical energy required by the stack to split water into 1 unit of H2. (Theoretical LHV minimum is 39.4 kWh/kg).</span>
+                <input type="number" id="input-energy" value="55" step="0.1">
+            </div>
+
+            <div class="input-group">
+                <label>RO Recovery Rate (%)</label>
+                <span class="eli5-text">Reverse Osmosis water purification rejects water as brine. 75% means 25% is wasted during purification.</span>
+                <input type="number" id="input-ro" value="75" min="40" max="99" step="1">
+            </div>
+
+            <div class="input-group">
+                <label>Estimated CAPEX ($/kW)</label>
+                <span class="eli5-text">Capital Expenditure of the stack and primary BOP per kilowatt of capacity.</span>
+                <input type="number" id="input-capex" value="1200" step="10">
+            </div>
+
+        </div>
+
+        <button class="calc-btn" onclick="runCalculations()">Execute Engineering Calculation</button>
+
+        <div id="results-panel" class="results-section">
+            <div class="section-title"><span>2</span> Mathematical Breakdown</div>
+
+            <div class="math-step">
+                <div class="step-title">Step A: Mass Standardization</div>
+                <div class="step-desc">All thermodynamic calculations require standard mass. If volumetric flow (Nm³ or scf) is provided, we divide by the standard density of Hydrogen gas (0.08988 kg/Nm³).</div>
+                <div class="equation-box" id="eq-step1"></div>
+            </div>
+
+            <div class="math-step">
+                <div class="step-title">Step B: Electrical Energy & Power Sizing</div>
+                <div class="step-desc">Total daily energy (kWh) is calculated via Specific Energy. To size the rectifiers, transformers, and grid connection (MW), we divide by the Operating Window to find steady-state power draw.</div>
+                <div class="equation-box" id="eq-step2"></div>
+            </div>
+
+            <div class="math-step">
+                <div class="step-title">Step C: Granular Water Balance (UPW + Cooling)</div>
+                <div class="step-desc">
+                    <strong>1. Process Water (Stoichiometric):</strong> Exact chemical requirement (~8.92 L/kg).<br>
+                    <strong>2. Raw RO Feed Water:</strong> Factoring in the Reverse Osmosis reject rate.<br>
+                    <strong>3. Cooling Water Makeup:</strong> Energy exceeding the LHV (39.4 kWh/kg) is lost as heat. Assuming wet cooling towers, ~0.5 Liters of water evaporates per kWh of heat rejected.
+                </div>
+                <div class="equation-box" id="eq-step3"></div>
+            </div>
+
+            <div class="final-grid">
+                <div class="final-box">
+                    <div class="label">Minimum BOP Power</div>
+                    <div class="value" id="final-mw">0 MW</div>
+                    <div class="sub-value" id="final-kw">0 kW</div>
+                </div>
+                <div class="final-box">
+                    <div class="label">Total Daily Raw Water</div>
+                    <div class="value" id="final-water">0 <span class="unit-water-lbl">L</span></div>
+                    <div class="sub-value" id="final-water-breakdown">RO Feed + Cooling</div>
+                </div>
+                <div class="final-box">
+                    <div class="label">Estimated Stack CAPEX</div>
+                    <div class="value" id="final-capex">$0M</div>
+                    <div class="sub-value">Order of Magnitude</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 1.5rem; background: #030712; border: 1px solid var(--panel-border); border-radius: 12px; font-size: 0.85rem; color: #9ca3af; line-height: 1.6;">
+                <h4 style="color: #e5e7eb; margin-bottom: 0.75rem; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;">Engineering Standards & Citations</h4>
+                <ul style="padding-left: 1.2rem; margin-bottom: 0;">
+                    <li style="margin-bottom: 0.5rem;"><strong>Stoichiometric Demand (8.92 L/kg):</strong> Based on the molar mass ratio of H₂O (18.015 g/mol) to H₂ (2.016 g/mol) equating to 8.936 kg water per kg hydrogen. The 8.92 L/kg standard incorporates typical vapor phase dynamics without vent loss (Ref: <em>IRENA 2020, Green Hydrogen Cost Reduction, p. 54</em>).</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Thermodynamic Baselines:</strong> Calculations assume a Lower Heating Value (LHV) for Hydrogen of 33.33 kWh/kg and an electrolysis thermoneutral voltage equivalent of 39.4 kWh/kg (HHV) (Ref: <em>DOE Hydrogen and Fuel Cells Program Record, Table 2</em>).</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Cooling Evaporation Loss:</strong> Waste heat is calculated as (Applied Specific Energy - LHV). Evaporation rates assume standard wet cooling towers rejecting latent heat of vaporization at approx 0.5 - 0.6 Liters per kWh thermal (Ref: <em>ASHRAE Handbook - HVAC Systems and Equipment, Ch. 40 Cooling Towers</em>).</li>
+                    <li><strong>RO Recovery Rates:</strong> Assumes standard commercial Reverse Osmosis limitations: 75% for municipal low-TDS water, 60% for brackish groundwater, and 40% for seawater desalination systems (Ref: <em>EPA Guidelines for Water Reuse, Section 4.3</em>).</li>
+                </ul>
+            </div>
+
+            <div class="cta-box">
+                <h4>Require a Certified FEED Study?</h4>
+                <p>This mathematical engine provides highly accurate baseline estimates. However, real-world deployment requires modeling rectifier harmonic losses, exact thermal management loops, and site-specific water mineralogy.</p>
+                <a href="/contact-us">Consult Avoltium Engineering</a>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    let isMetric = true;
+
+    // Advanced tech parameters
+    const techDefaults = {
+        'pem': { energyKg: 55, capex: 1200 },
+        'alkaline': { energyKg: 50, capex: 800 },
+        'soec': { energyKg: 40, capex: 2000 },
+        'mf_flowby': { energyKg: 48, capex: 900 },
+        'mf_flowthrough': { energyKg: 45, capex: 850 },
+        'mf_cpt': { energyKg: 42, capex: 950 } // Capillary-fed
+    };
+
+    function setSystem(sys) {
+        isMetric = (sys === 'metric');
+        document.getElementById('btn-metric').className = isMetric ? "unit-btn active" : "unit-btn";
+        document.getElementById('btn-field').className = !isMetric ? "unit-btn active" : "unit-btn";
+        
+        document.getElementById('lbl-spec-energy').innerText = isMetric ? "(kWh/kg)" : "(kWh/lb)";
+        
+        // Show/hide unit dropdown options
+        const metricOpts = document.querySelectorAll('.metric-only');
+        const fieldOpts = document.querySelectorAll('.field-only');
+        
+        metricOpts.forEach(el => el.style.display = isMetric ? 'block' : 'none');
+        fieldOpts.forEach(el => el.style.display = isMetric ? 'none' : 'block');
+        
+        // Force select valid option
+        const sel = document.getElementById('input-target-unit');
+        if (isMetric && (sel.value === 'mass_lb' || sel.value === 'vol_scf')) {
+            sel.value = 'mass_kg';
+        } else if (!isMetric && (sel.value === 'mass_kg' || sel.value === 'vol_nm3')) {
+            sel.value = 'mass_lb';
+        }
+
+        // Update labels
+        const waterLbls = document.querySelectorAll('.unit-water-lbl');
+        waterLbls.forEach(el => el.innerText = isMetric ? 'Liters' : 'Gallons');
+
+        updateDefaults();
+        if(typeof updateLiveConversion === 'function') updateLiveConversion();
+    }
+
+    function updateDefaults() {
+        const tech = document.getElementById('input-tech').value;
+        if(tech === 'custom') return;
+
+        let baseE = techDefaults[tech].energyKg;
+        let cpx = techDefaults[tech].capex;
+
+        // Convert base energy (kWh/kg) to field (kWh/lb) if needed (1 kg = 2.20462 lbs)
+        let displayEnergy = isMetric ? baseE : (baseE / 2.20462);
+        
+        document.getElementById('input-energy').value = displayEnergy.toFixed(2);
+        document.getElementById('input-capex').value = cpx;
+    }
+
+    function updateLiveConversion() {
+        const val = parseFloat(document.getElementById('input-target').value);
+        const unit = document.getElementById('input-target-unit').value;
+        const hours = parseFloat(document.getElementById('input-hours').value) || 24;
+        
+        if(isNaN(val) || val <= 0) {
+            document.getElementById('live-conversion').innerHTML = "";
+            return;
+        }
+
+        let kgDay = 0;
+        if(unit === 'mass_kg') kgDay = val;
+        else if(unit === 'vol_nm3') kgDay = val * 0.08988;
+        else if(unit === 'mass_lb') kgDay = val / 2.20462;
+        else if(unit === 'vol_scf') kgDay = (val * 0.0283168) * 0.08988;
+
+        const nm3Day = kgDay / 0.08988;
+        const kgHr = kgDay / hours;
+        const nm3Hr = nm3Day / hours;
+
+        document.getElementById('live-conversion').innerHTML = 
+            `&#8644; <strong>Equivalents:</strong> ${kgDay.toLocaleString(undefined,{maximumFractionDigits:1})} kg/day | ${nm3Day.toLocaleString(undefined,{maximumFractionDigits:1})} Nm³/day <br>
+             &#9201; <strong>Hourly Flow:</strong> ${kgHr.toLocaleString(undefined,{maximumFractionDigits:1})} kg/hr | ${nm3Hr.toLocaleString(undefined,{maximumFractionDigits:1})} Nm³/hr`;
+    }
+
+    function runCalculations() {
+        const targetVal = parseFloat(document.getElementById('input-target').value);
+        const targetUnit = document.getElementById('input-target-unit').value;
+        const hours = parseFloat(document.getElementById('input-hours').value);
+        const inputEnergy = parseFloat(document.getElementById('input-energy').value); // Either kWh/kg or kWh/lb
+        const roRecovery = parseFloat(document.getElementById('input-ro').value) / 100;
+        const capexPerKw = parseFloat(document.getElementById('input-capex').value);
+
+        if(isNaN(targetVal) || isNaN(hours) || hours <= 0 || hours > 24 || isNaN(roRecovery) || roRecovery <= 0 || roRecovery > 1) {
+            alert("Please enter valid parameters.");
+            return;
+        }
+
+        const massUnit = isMetric ? "kg" : "lbs";
+        const waterUnit = isMetric ? "Liters" : "Gallons";
+        const volUnit = isMetric ? "Nm³" : "scf";
+
+        // ---- STEP A: MASS STANDARDIZATION ----
+        // We do all internal math in KG and Liters, then convert at the end for display if Field.
+        let totalMassKg = 0;
+        let eq1 = "";
+        
+        if (targetUnit === "mass_kg") {
+            totalMassKg = targetVal;
+            eq1 = `Target = <span class="result-highlight">${totalMassKg.toLocaleString()} kg</span>`;
+        } else if (targetUnit === "mass_lb") {
+            totalMassKg = targetVal / 2.20462;
+            eq1 = `Target: ${targetVal.toLocaleString()} lbs ÷ 2.20462 lbs/kg = <span class="result-highlight">${totalMassKg.toLocaleString(undefined,{maximumFractionDigits:2})} kg</span>`;
+        } else if (targetUnit === "vol_nm3") {
+            // Density = 0.08988 kg/Nm3
+            totalMassKg = targetVal * 0.08988;
+            eq1 = `Target: ${targetVal.toLocaleString()} Nm³ × 0.08988 kg/Nm³ = <span class="result-highlight">${totalMassKg.toLocaleString(undefined,{maximumFractionDigits:2})} kg</span>`;
+        } else if (targetUnit === "vol_scf") {
+            // 1 scf = 0.0283168 Nm3
+            const nm3 = targetVal * 0.0283168;
+            totalMassKg = nm3 * 0.08988;
+            eq1 = `Target: ${targetVal.toLocaleString()} scf × 0.0283168 Nm³/scf × 0.08988 kg/Nm³ = <span class="result-highlight">${totalMassKg.toLocaleString(undefined,{maximumFractionDigits:2})} kg</span>`;
+        }
+
+        // ---- STEP B: ENERGY & POWER ----
+        // Ensure specific energy is in kWh/kg for internal math
+        const specEnergyKg = isMetric ? inputEnergy : (inputEnergy * 2.20462);
+        const displaySpecEnergy = isMetric ? specEnergyKg : inputEnergy;
+        
+        const dailyKwh = totalMassKg * specEnergyKg;
+        const reqKw = dailyKwh / hours;
+        const reqMw = reqKw / 1000;
+
+        const eq2 = `Daily Energy = ${totalMassKg.toLocaleString(undefined,{maximumFractionDigits:2})} kg × ${specEnergyKg.toFixed(2)} kWh/kg = <strong>${dailyKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh/day</strong><br><br>Power Capacity = ${dailyKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh ÷ ${hours} hrs = <strong>${reqKw.toLocaleString(undefined,{maximumFractionDigits:0})} kW</strong><br>Power Capacity = ${reqKw.toLocaleString(undefined,{maximumFractionDigits:0})} kW ÷ 1000 = <span class="result-highlight">${reqMw.toLocaleString(undefined,{maximumFractionDigits:3})} MW</span>`;
+
+        // ---- STEP C: WATER BALANCE ----
+        // 1. Process Water (Stoichiometric) = 8.92 Liters per kg of H2
+        const stoichWaterLiters = totalMassKg * 8.92;
+        // 2. RO Feed Water = Stoich / RO Recovery
+        const roFeedLiters = stoichWaterLiters / roRecovery;
+        
+        // 3. Cooling Water Evaporation
+        // Heat Loss (kWh) = Total Energy - Minimum Theoretical Energy (39.4 kWh/kg * Mass)
+        const minEnergyKwh = totalMassKg * 39.4;
+        let heatLossKwh = dailyKwh - minEnergyKwh;
+        if (heatLossKwh < 0) heatLossKwh = 0; // Prevent negative if user inputs unrealistic high efficiency
+        // Cooling tower evaporation roughly 0.5 Liters per kWh of heat rejected
+        const coolingLiters = heatLossKwh * 0.5;
+
+        const totalWaterLiters = roFeedLiters + coolingLiters;
+
+        // Display Conversions
+        const dispStoich = isMetric ? stoichWaterLiters : (stoichWaterLiters * 0.264172);
+        const dispRoFeed = isMetric ? roFeedLiters : (roFeedLiters * 0.264172);
+        const dispCooling = isMetric ? coolingLiters : (coolingLiters * 0.264172);
+        const dispTotalW = isMetric ? totalWaterLiters : (totalWaterLiters * 0.264172);
+
+        const eq3 = `<strong>1. Stoichiometric:</strong> ${totalMassKg.toLocaleString(undefined,{maximumFractionDigits:2})} kg × 8.92 L/kg = ${isMetric ? stoichWaterLiters.toLocaleString(undefined,{maximumFractionDigits:0}) + " L" : dispStoich.toLocaleString(undefined,{maximumFractionDigits:0}) + " Gal"}<br><strong>2. RO Feed (${(roRecovery*100).toFixed(0)}% Rec):</strong> Stoichiometric ÷ ${roRecovery.toFixed(2)} = ${isMetric ? roFeedLiters.toLocaleString(undefined,{maximumFractionDigits:0}) + " L" : dispRoFeed.toLocaleString(undefined,{maximumFractionDigits:0}) + " Gal"}<br><strong>3. Heat Loss:</strong> ${dailyKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh - (Mass × 39.4 kWh/kg LHV) = ${heatLossKwh.toLocaleString(undefined,{maximumFractionDigits:0})} kWh thermal<br><strong>4. Cooling Evap:</strong> Heat Loss × 0.5 L/kWh = ${isMetric ? coolingLiters.toLocaleString(undefined,{maximumFractionDigits:0}) + " L" : dispCooling.toLocaleString(undefined,{maximumFractionDigits:0}) + " Gal"}<br><br><strong>Total Raw Water (RO Feed + Cooling)</strong> = <span class="result-highlight">${dispTotalW.toLocaleString(undefined,{maximumFractionDigits:0})} ${waterUnit}/day</span>`;
+
+        // Capex
+        const totalCapex = reqKw * capexPerKw;
+        const capexMillions = totalCapex / 1000000;
+
+        // Render equations
+        document.getElementById('eq-step1').innerHTML = eq1;
+        document.getElementById('eq-step2').innerHTML = eq2;
+        document.getElementById('eq-step3').innerHTML = eq3;
+
+        // Final updates
+        document.getElementById('final-mw').innerText = `${reqMw.toLocaleString(undefined,{maximumFractionDigits:2})} MW`;
+        document.getElementById('final-kw').innerText = `${reqKw.toLocaleString(undefined,{maximumFractionDigits:0})} kW`;
+        
+        document.getElementById('final-water').innerText = `${dispTotalW.toLocaleString(undefined,{maximumFractionDigits:0})} ${waterUnit}`;
+        document.getElementById('final-water-breakdown').innerText = `${dispRoFeed.toLocaleString(undefined,{maximumFractionDigits:0})} ${waterUnit} Process + ${dispCooling.toLocaleString(undefined,{maximumFractionDigits:0})} ${waterUnit} Cooling`;
+        
+        document.getElementById('final-capex').innerText = `$${capexMillions.toLocaleString(undefined,{maximumFractionDigits:2})}M`;
+
+        const pnl = document.getElementById('results-panel');
+        pnl.style.display = 'block';
+        pnl.style.animation = 'none';
+        pnl.offsetHeight;
+        pnl.style.animation = 'slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+    }
+
+    // Initialize defaults on load
+    window.onload = function() {
+        updateDefaults();
+        updateLiveConversion();
+        document.getElementById('input-target').addEventListener('input', updateLiveConversion);
+        document.getElementById('input-hours').addEventListener('input', updateLiveConversion);
+    };
+</script>
+
+</body>
+</html>

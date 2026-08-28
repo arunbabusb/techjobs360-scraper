@@ -1,0 +1,149 @@
+<div id="avoltium-advanced-calculator" style="font-family: 'Inter', system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 2.5rem; background: #0f172a; border-radius: 16px; border: 1px solid #1e293b; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); color: #f8fafc;">
+    
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+        <h2 style="margin: 0 0 1rem 0; font-size: 2rem; font-weight: 800; color: #10b981; text-transform: uppercase; letter-spacing: -0.025em;">Advanced Electrolyzer Sizing Engine</h2>
+        <p style="margin: 0; font-size: 1rem; color: #94a3b8; line-height: 1.6;">Calculate exact Balance of Plant (BOP) requirements and understand the underlying engineering mathematics step-by-step.</p>
+    </div>
+
+    <!-- Inputs Section -->
+    <div style="background: rgba(30, 41, 59, 0.5); padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border: 1px solid rgba(255,255,255,0.05);">
+        <h3 style="margin: 0 0 1.5rem 0; font-size: 1.25rem; color: #e2e8f0; border-bottom: 1px solid #334155; padding-bottom: 0.5rem;">1. Define Operating Parameters</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; color: #cbd5e1; text-transform: uppercase;">Target H2 Output (kg/day)</label>
+                <input type="number" id="adv-h2" value="5000" min="10" style="width: 100%; padding: 0.75rem 1rem; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 1rem; outline: none;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; color: #cbd5e1; text-transform: uppercase;">Operating Hours / Day</label>
+                <input type="number" id="adv-hours" value="24" min="1" max="24" style="width: 100%; padding: 0.75rem 1rem; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 1rem; outline: none;">
+                <div style="font-size: 0.75rem; color: #64748b; margin-top: 0.25rem;">(Solar/Wind systems usually operate 8-12 hours)</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+            <label style="display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 600; color: #cbd5e1; text-transform: uppercase;">Electrolyzer Technology</label>
+            <select id="adv-tech" style="width: 100%; padding: 0.75rem 1rem; background: #1e293b; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 1rem; outline: none; cursor: pointer;">
+                <option value="pem">PEM (Proton Exchange Membrane) - Specific Energy: 55 kWh/kg | CAPEX: $1,200/kW</option>
+                <option value="alkaline">Alkaline Water Electrolysis - Specific Energy: 50 kWh/kg | CAPEX: $800/kW</option>
+                <option value="soec">SOEC (Solid Oxide) - Specific Energy: 40 kWh/kg | CAPEX: $2,000/kW</option>
+                <option value="membranefree">Membrane-Free Electrolyzer - Specific Energy: 45 kWh/kg | CAPEX: $950/kW</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="button" onclick="runAdvancedMath()" style="width: 100%; padding: 1.25rem; background: #10b981; color: #022c22; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 800; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: background 0.2s;" onmouseover="this.style.background='#34d399'" onmouseout="this.style.background='#10b981'">Execute Engineering Calculation</button>
+
+    <!-- Step-by-Step Educational Output -->
+    <div id="adv-results" style="display: none; margin-top: 2.5rem; animation: slideDown 0.5s ease-out;">
+        
+        <h3 style="margin: 0 0 1.5rem 0; font-size: 1.25rem; color: #e2e8f0; border-bottom: 1px solid #334155; padding-bottom: 0.5rem;">2. Engineering Mathematics Breakdown</h3>
+
+        <!-- Step 1 -->
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-radius: 4px;">
+            <div style="font-weight: 700; color: #10b981; margin-bottom: 0.5rem;">STEP A: Total Daily Energy Requirement</div>
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #94a3b8;">To find out how much raw energy is needed, we multiply the Target Output by the specific energy efficiency of your chosen technology.</p>
+            <div style="font-family: monospace; background: #020617; padding: 0.75rem; border-radius: 6px; color: #38bdf8; font-size: 0.95rem;">
+                Equation: <span id="math-step1-eq">5000 kg × 55 kWh/kg</span> = <strong style="color: #fff;" id="math-step1-res">275,000 kWh/day</strong>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-radius: 4px;">
+            <div style="font-weight: 700; color: #10b981; margin-bottom: 0.5rem;">STEP B: Required Stack Capacity (MW)</div>
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #94a3b8;">To size the electrical Balance of Plant (transformers, rectifiers), we divide the daily energy by your operating hours, then convert kilowatts (kW) to Megawatts (MW).</p>
+            <div style="font-family: monospace; background: #020617; padding: 0.75rem; border-radius: 6px; color: #38bdf8; font-size: 0.95rem;">
+                Equation: <span id="math-step2-eq">(275,000 kWh ÷ 24 hrs) ÷ 1000</span> = <strong style="color: #fff;" id="math-step2-res">11.46 MW</strong>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div style="margin-bottom: 2rem; padding: 1rem; background: rgba(16, 185, 129, 0.05); border-left: 4px solid #10b981; border-radius: 4px;">
+            <div style="font-weight: 700; color: #10b981; margin-bottom: 0.5rem;">STEP C: Estimated Stack CAPEX</div>
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem; color: #94a3b8;">We multiply the total kilowatts (kW) of the system by the industry-standard capital expenditure per kW for this technology.</p>
+            <div style="font-family: monospace; background: #020617; padding: 0.75rem; border-radius: 6px; color: #38bdf8; font-size: 0.95rem;">
+                Equation: <span id="math-step3-eq">11,458 kW × $1,200/kW</span> = <strong style="color: #fff;" id="math-step3-res">$13.75 Million</strong>
+            </div>
+        </div>
+
+        <h3 style="margin: 0 0 1rem 0; font-size: 1.25rem; color: #e2e8f0; border-bottom: 1px solid #334155; padding-bottom: 0.5rem;">3. Final Sizing Results</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="background: #1e293b; padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid #334155;">
+                <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Minimum BOP Power Rating</div>
+                <div id="final-mw" style="color: #10b981; font-size: 2.5rem; font-weight: 800;">0 MW</div>
+            </div>
+            <div style="background: #1e293b; padding: 1.5rem; border-radius: 12px; text-align: center; border: 1px solid #334155;">
+                <div style="color: #94a3b8; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Estimated Core CAPEX</div>
+                <div id="final-capex" style="color: #fff; font-size: 2.5rem; font-weight: 800;">$0M</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #022c22 0%, #064e3b 100%); border-radius: 12px; text-align: center; border: 1px solid #10b981;">
+            <h4 style="color: #34d399; margin: 0 0 0.5rem 0; font-size: 1.2rem;">Ready for a Precise FEED Study?</h4>
+            <p style="color: #a7f3d0; font-size: 0.95rem; margin: 0 0 1.5rem 0; line-height: 1.5;">This mathematical model provides a baseline. Real-world BOP sizing requires factoring in rectifier losses, water purification loads, and cooling system parasitic draw. Let Avoltium engineer your exact system.</p>
+            <a href="/work-with-us" style="display: inline-block; padding: 0.75rem 2rem; background: #10b981; color: #022c22; text-decoration: none; font-weight: 700; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">Contact Engineering Team</a>
+        </div>
+
+    </div>
+
+    <style>
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <script>
+        function runAdvancedMath() {
+            try {
+                const output = parseFloat(document.getElementById('adv-h2').value) || 0;
+                const hours = parseFloat(document.getElementById('adv-hours').value) || 0;
+                const tech = document.getElementById('adv-tech').value;
+
+                if (output <= 0 || hours <= 0 || hours > 24) {
+                    alert("Please enter valid positive numbers. Operating hours cannot exceed 24.");
+                    return;
+                }
+
+                // Constants
+                let energyPerKg = 0;
+                let capexPerKW = 0;
+
+                switch(tech) {
+                    case 'pem': energyPerKg = 55; capexPerKW = 1200; break;
+                    case 'alkaline': energyPerKg = 50; capexPerKW = 800; break;
+                    case 'soec': energyPerKg = 40; capexPerKW = 2000; break;
+                    case 'membranefree': energyPerKg = 45; capexPerKW = 950; break;
+                }
+
+                // Step A: Daily Energy
+                const dailyEnergyKwh = output * energyPerKg;
+                document.getElementById('math-step1-eq').innerText = `${output.toLocaleString()} kg × ${energyPerKg} kWh/kg`;
+                document.getElementById('math-step1-res').innerText = `${dailyEnergyKwh.toLocaleString()} kWh/day`;
+
+                // Step B: Capacity MW
+                const kwCapacity = dailyEnergyKwh / hours;
+                const mwCapacity = kwCapacity / 1000;
+                document.getElementById('math-step2-eq').innerText = `(${dailyEnergyKwh.toLocaleString()} kWh ÷ ${hours} hrs) ÷ 1000`;
+                document.getElementById('math-step2-res').innerText = `${mwCapacity.toFixed(2)} MW`;
+
+                // Step C: CAPEX
+                const totalCapex = kwCapacity * capexPerKW;
+                const capexMillions = totalCapex / 1000000;
+                document.getElementById('math-step3-eq').innerText = `${Math.round(kwCapacity).toLocaleString()} kW × $${capexPerKW.toLocaleString()}/kW`;
+                document.getElementById('math-step3-res').innerText = `$${capexMillions.toFixed(2)} Million`;
+
+                // Final UI Update
+                document.getElementById('final-mw').innerText = `${mwCapacity.toFixed(2)} MW`;
+                document.getElementById('final-capex').innerText = `$${capexMillions.toFixed(2)}M`;
+
+                const resDiv = document.getElementById('adv-results');
+                resDiv.style.display = 'block';
+                resDiv.style.animation = 'none';
+                resDiv.offsetHeight; 
+                resDiv.style.animation = 'slideDown 0.5s ease-out';
+            } catch(e) {
+                console.error("Calculator Error:", e);
+                alert("An error occurred processing the math.");
+            }
+        }
+    </script>
+</div>
