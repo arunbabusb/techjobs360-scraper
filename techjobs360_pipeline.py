@@ -161,83 +161,101 @@ def generate_rich_seo_job_content(job):
     raw_desc = job.get('description', 'Exciting opportunity for high-caliber engineers.')
     
     prompt = f"""
-    Act as a senior tech recruiter and career coach at TechJobs360.
-    Write 3 HTML sections for a job post. Use inline styling (font-family, colors) that looks extremely premium, SaaS-like, and professional.
+    Act as a principal tech recruiter and engineering career advisor at TechJobs360.
+    Write an exhaustive, high-value, Google Discover & Search E-E-A-T compliant hiring breakdown in HTML (no markdown code blocks, no ```html).
+    
     Job Title: {title}
     Company: {company}
+    Location: {location}
+    Salary: {salary}
+    Raw Context: {raw_desc}
     
-    Generate exactly this HTML without markdown formatting blocks (no ```html):
-    <h2>1. TechJobs360 Exclusive Verdict</h2>
+    Generate exactly the following sections with rich formatting:
+    
+    <h2>1. Executive Opportunity Summary & TechJobs360 Verdict</h2>
     <div class="tj360-verdict-box">
-        <p>[Write a highly opinionated, brutally honest 3-sentence verdict on whether this is a good opportunity, how the pay is for {company}, and work culture.]</p>
+        <p>[Write an authoritative 3-paragraph executive overview of this role at {company}, work culture, team tier, engineering stack impact, and honest career ROI for engineers joining this team.]</p>
     </div>
     
-    <h2>2. How to Crack the {company} Interview</h2>
-    <div style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px;">
-        <p>[Write 2 practical, insider tips on what {company} asks in their technical rounds for this specific role, mentioning specific algorithms or system design concepts.]</p>
+    <h2>2. Key Technical Stack & Core Competencies Matrix</h2>
+    <div style="margin-bottom: 24px;">
+        <p>[Provide a detailed analysis of required languages, frameworks, databases, and cloud architecture paradigms necessary to succeed in this role at {company}.]</p>
+    </div>
+    
+    <h2>3. Complete Round-by-Round Interview Preparation Blueprint</h2>
+    <div style="margin-bottom: 24px;">
+        <p><strong>Round 1: Online Assessment (OA) / Screening</strong> - [Specific DSA topics, time complexity constraints, and screening mechanics for {company}.]</p>
+        <p><strong>Round 2: Technical DSA & Core Coding</strong> - [Specific data structures, dynamic programming/graph algorithms, and problem patterns frequently asked.]</p>
+        <p><strong>Round 3: System Design & Architectural Scalability</strong> - [Expected Low-Level (LLD) or High-Level Design (HLD) concepts, microservices, concurrency, or DB indexing topics.]</p>
+        <p><strong>Round 4: Engineering Manager & Leadership Behavioral Fit</strong> - [Company-specific cultural principles and behavioral interview questions using the STAR framework.]</p>
+    </div>
+    
+    <h2>4. Estimated In-Hand Take-Home Salary & CTC Analysis</h2>
+    <div style="margin-bottom: 24px;">
+        <p>[Break down estimated monthly in-hand take-home salary from this package ({salary}) under India's FY 2026-27 New Tax Regime, considering EPF (12%), Professional Tax, and Section 115BAC tax slabs.]</p>
     </div>
     """
     
     ai_content = ask_gemini(prompt)
     
     content = f"""<!-- wp:html -->
-<div class="tj360-rich-job-container google-anno-skip" data-google-anno-skip="true" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.8;">
+<div class="tj360-rich-job-container google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #334155; line-height: 1.85; font-size: 16px;">
     <style>
-        /* Fix Astra Theme Mobile Gaps & Cramping */
         @media (max-width: 768px) {{
-            .ast-container {{ padding-left: 10px !important; padding-right: 10px !important; }}
+            .ast-container {{ padding-left: 8px !important; padding-right: 8px !important; }}
             .ast-separate-container .ast-article-single, .ast-separate-container .ast-article-post {{
                 padding: 12px !important; margin: 0 !important;
             }}
             .tj360-rich-job-container {{ margin-top: 0 !important; padding-top: 0 !important; }}
-            .tj360-spec-card, .tj360-tools-box, .tj360-verdict-box {{ padding: 14px !important; }}
-            .tj360-rich-job-container h2 {{ font-size: 20px !important; margin: 20px 0 10px 0 !important; }}
+            .tj360-spec-card, .tj360-tools-box, .tj360-verdict-box {{ padding: 16px !important; }}
+            .tj360-rich-job-container h2 {{ font-size: 20px !important; margin: 24px 0 10px 0 !important; }}
         }}
-        .tj360-spec-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: clamp(16px, 4vw, 24px); margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }}
-        .tj360-verdict-box {{ background: #f8fafc; border-left: 4px solid #3b82f6; padding: clamp(14px, 3vw, 16px); color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px; border-radius: 0 8px 8px 0; }}
-        .tj360-tools-box {{ background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 12px; padding: clamp(16px, 4vw, 22px); margin: 32px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }}
-        .tj360-cta-btn {{ background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 16px clamp(20px, 5vw, 42px); border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block; text-align: center; width: 100%; box-sizing: border-box; max-width: 400px; }}
-        .tj360-rich-job-container h2 {{ font-size: clamp(20px, 4vw, 22px); font-weight: 600; color: #1e293b; margin: 28px 0 12px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }}
+        .tj360-spec-card {{ background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }}
+        .tj360-verdict-box {{ background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px 22px; color: #334155; line-height: 1.8; font-size: 15.5px; margin-bottom: 24px; border-radius: 0 10px 10px 0; }}
+        .tj360-tools-box {{ background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 14px; padding: 24px; margin: 32px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }}
+        .tj360-cta-btn {{ background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block; text-align: center; width: 100%; box-sizing: border-box; max-width: 420px; transition: transform 0.18s ease; }}
+        .tj360-cta-btn:hover {{ transform: translateY(-2px); }}
+        .tj360-rich-job-container h2 {{ font-size: 22px; font-weight: 700; color: #0f172a; margin: 32px 0 14px 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; letter-spacing: -0.015em; }}
     </style>
 
     <!-- Top Specifications Card -->
     <div class="tj360-spec-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
-            <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: #1e293b;">📌 Job Opening Specifications</h3>
-            <span style="background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 12px;">🟢 100% Verified</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px;">
+            <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">📌 Verified Job Opening Details</h3>
+            <span style="background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 12px;">🟢 100% Official Recruitment</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; font-size: 14px;">
-            <div><span style="color: #64748b;">🏢 Employer:</span><br /><strong style="color: #0f172a; font-weight: 600;">{company}</strong></div>
-            <div><span style="color: #64748b;">📍 Location:</span><br /><strong style="color: #0f172a; font-weight: 600;">{location}</strong></div>
-            <div><span style="color: #64748b;">💰 CTC Package:</span><br /><strong style="color: #059669; font-weight: 600;">{salary}</strong></div>
-            <div><span style="color: #64748b;">🎓 Eligibility:</span><br /><strong style="color: #2563eb; font-weight: 600;">2024 / 2025 / 2026</strong></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: 14.5px;">
+            <div><span style="color: #64748b; font-size: 13px;">🏢 Hiring Enterprise:</span><br /><strong style="color: #0f172a; font-weight: 700;">{company}</strong></div>
+            <div><span style="color: #64748b; font-size: 13px;">📍 Job Location:</span><br /><strong style="color: #0f172a; font-weight: 700;">{location}</strong></div>
+            <div><span style="color: #64748b; font-size: 13px;">💰 Annual CTC Package:</span><br /><strong style="color: #16a34a; font-weight: 800;">{salary}</strong></div>
+            <div><span style="color: #64748b; font-size: 13px;">🎓 Target Experience/Batch:</span><br /><strong style="color: #2563eb; font-weight: 700;">2024 / 2025 / 2026 Batch</strong></div>
         </div>
     </div>
 
     <!-- Section 1 -->
-    <h2>1. Role Overview & Core Architecture</h2>
+    <h2>Official Job Description & Scope</h2>
     <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
         <p>{raw_desc}</p>
     </div>
 
     {ai_content}
 
-    <!-- Career Tools Integration -->
+    <!-- Career Suite Tools Integration -->
     <div class="tj360-tools-box">
-        <div style="flex: 1 1 250px;">
-            <h4 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: #1e40af;">📄 Optimize Your Resume</h4>
-            <p style="margin: 0; font-size: 13.5px; color: #1e3a8a;">Build a verified 98/100 ATS resume and calculate take-home salary.</p>
+        <div style="flex: 1 1 280px;">
+            <h4 style="margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: #1e40af;">🚀 Accelerate Your Application</h4>
+            <p style="margin: 0; font-size: 14px; color: #1e3a8a; line-height: 1.5;">Build an ATS-optimized single-column resume and simulate your exact monthly take-home pay.</p>
         </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="https://www.techjobs360.com/cv-builder/" style="background: #2563eb; color: #ffffff; padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">Resume &rarr;</a>
-            <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #059669; color: #ffffff; padding: 10px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; text-decoration: none;">Salary &rarr;</a>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="https://www.techjobs360.com/cv-builder/" style="background: #2563eb; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none;">ATS CV Builder &rarr;</a>
+            <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #059669; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none;">Salary Calculator &rarr;</a>
         </div>
     </div>
 
     <!-- Official Apply CTA Button -->
     <div style="text-align: center; margin: 36px 0 16px 0; width: 100%;">
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" class="tj360-cta-btn">👉 Apply on Official Portal &rarr;</a>
-        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">100% Free & Verified Official Application Link</div>
+        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" class="tj360-cta-btn">👉 Apply on Official Career Portal &rarr;</a>
+        <div style="font-size: 13px; color: #64748b; margin-top: 10px;">100% Free & Verified Official Application Gateway</div>
     </div>
 
 </div>
