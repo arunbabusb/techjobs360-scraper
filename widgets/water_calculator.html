@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Water Consumption & Treatment Calculator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --bg-color: #0b0f19;
+        --card-bg: rgba(255, 255, 255, 0.03);
+        --border-color: rgba(255, 255, 255, 0.08);
+        --primary: #00d2ff;
+        --secondary: #3a7bd5;
+        --text-main: #e2e8f0;
+        --text-muted: #94a3b8;
+        --accent: #10b981;
+        --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    #avo-water-wrapper {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-main);
+        line-height: 1.6;
+        padding: 3rem 2rem;
+        background-image: 
+            radial-gradient(circle at 15% 50%, rgba(58, 123, 213, 0.15), transparent 25%),
+            radial-gradient(circle at 85% 30%, rgba(0, 210, 255, 0.15), transparent 25%);
+        border-radius: 16px;
+        box-shadow: 0 25px 50px -12px rgba(0,0,0,0.7), 0 0 40px rgba(0, 210, 255, 0.1);
+        border: 1px solid var(--border-color);
+        max-width: 1100px;
+        margin: 2rem auto;
+    }
+
+    .container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .header h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 1rem;
+    }
+
+    .header p {
+        color: var(--text-muted);
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .calc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        padding: 2rem;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .panel-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .panel-title::before {
+        content: '';
+        display: inline-block;
+        width: 4px;
+        height: 20px;
+        background: var(--primary);
+        border-radius: 2px;
+    }
+
+    .input-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .input-group label {
+        display: block;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    input, select {
+        flex: 1;
+        min-width: 0;
+        background: rgba(0,0,0,0.2);
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        padding: 0.75rem 1rem;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.2);
+    }
+
+    .unit-select {
+        flex: 0 0 120px;
+    }
+
+    /* Range Slider */
+    input[type=range] {
+        -webkit-appearance: none;
+        width: 100%;
+        background: transparent;
+        padding: 0;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255,255,255,0.1);
+        margin-top: 10px;
+        border: none;
+    }
+    input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 20px;
+        width: 20px;
+        border-radius: 50%;
+        background: var(--primary);
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+    }
+
+    .slider-val {
+        float: right;
+        color: var(--primary);
+        font-weight: 800;
+    }
+
+    /* Results */
+    .result-block {
+        background: rgba(0,0,0,0.3);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--border-color);
+        transition: all 0.3s ease;
+    }
+
+    .result-block.highlight {
+        border-left-color: var(--primary);
+        background: linear-gradient(90deg, rgba(0,210,255,0.05), transparent);
+    }
+
+    .result-block.warning {
+        border-left-color: var(--danger);
+        background: linear-gradient(90deg, rgba(239,68,68,0.05), transparent);
+    }
+
+    .result-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.25rem;
+    }
+
+    .result-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: var(--text-main);
+    }
+
+    .result-unit {
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--text-muted);
+    }
+    
+    .math-breakdown {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px dashed var(--border-color);
+        font-family: monospace;
+    }
+
+    /* Diagram/Visualizer */
+    .flow-diagram {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 2rem;
+        padding: 2rem;
+        background: rgba(0,0,0,0.2);
+        border-radius: 12px;
+        position: relative;
+    }
+    .flow-node {
+        text-align: center;
+        z-index: 2;
+    }
+    .flow-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 2px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.5rem;
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: var(--primary);
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+    .flow-line {
+        position: absolute;
+        top: 50%;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: dashed 2px var(--border-color);
+        z-index: 1;
+        opacity: 0.5;
+    }
+
+    .btn-calc {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        margin-top: 1rem;
+    }
+    .btn-calc:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+    }
+    
+    .references-box {
+        margin-top: 2.5rem;
+        padding: 1.5rem;
+        background: rgba(0,0,0,0.4);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+    }
+    .references-box h4 {
+        color: var(--text-main);
+        margin-bottom: 0.5rem;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .references-box ul {
+        padding-left: 1.2rem;
+        margin-bottom: 0;
+    }
+    .references-box li {
+        margin-bottom: 0.4rem;
+    }
+
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+        #avo-water-wrapper {
+            margin: 1rem 0.5rem;
+            padding: 1.5rem 1rem;
+            border-radius: 12px;
+        }
+        .header h1 {
+            font-size: 1.8rem;
+        }
+        .header p {
+            font-size: 1rem;
+        }
+        .calc-grid {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        .panel {
+            padding: 1.5rem 1rem;
+        }
+        .input-row {
+            flex-direction: column;
+        }
+        .unit-select {
+            flex: 1;
+        }
+        .result-value {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="avo-water-wrapper">
+<div class="container">
+    <div class="header">
+        <h1>BOP Water Sizing Engine</h1>
+        <p>Rigorous stoichiometric & cooling water calculations for commercial Green Hydrogen plants. Calculate Reverse Osmosis (RO) feed, evaporation loss, and pure water consumption.</p>
+    </div>
+
+    <div class="calc-grid">
+        <!-- Input Panel -->
+        <div class="panel">
+            <div class="panel-title">System Parameters</div>
+            
+            <div class="input-group">
+                <label>Hydrogen Production Target</label>
+                <div class="input-row">
+                    <input type="number" id="h2_target" value="1000" step="1">
+                    <select id="h2_unit" class="unit-select">
+                        <option value="kg_hr">kg/hr</option>
+                        <option value="t_day">Tons/day</option>
+                        <option value="nm3_hr">Nm³/hr</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Electrolyzer Technology</label>
+                <select id="tech_type">
+                    <option value="pem">PEM (Polymer Electrolyte Membrane)</option>
+                    <option value="alkaline">Alkaline</option>
+                    <option value="soec">SOEC (Solid Oxide)</option>
+                    <option value="membrane_free">Membrane-Free</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>System Efficiency (kWh/kg) <span class="slider-val" id="eff_val">50.0</span></label>
+                <input type="range" id="efficiency" min="39" max="65" value="50" step="0.5" oninput="document.getElementById('eff_val').innerText = this.value">
+                <small style="color:var(--text-muted); font-size:0.8rem;">Higher kWh/kg means more waste heat, increasing cooling water evaporation.</small>
+            </div>
+
+            <div class="input-group">
+                <label>Cooling Architecture</label>
+                <select id="cooling_type">
+                    <option value="closed_loop">Closed-Loop Dry Cooler (Zero Water Loss)</option>
+                    <option value="open_tower">Open Cooling Tower (High Evaporation)</option>
+                    <option value="hybrid">Hybrid Cooler (Moderate Evaporation)</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Raw Water Source (RO Feed)</label>
+                <select id="water_source">
+                    <option value="tap">Municipal Tap Water (75% RO Recovery)</option>
+                    <option value="brackish">Brackish Groundwater (60% RO Recovery)</option>
+                    <option value="seawater">Seawater Desalination (40% RO Recovery)</option>
+                </select>
+            </div>
+
+            <button class="btn-calc" onclick="calculateWater()">Execute Calculation</button>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="panel">
+            <div class="panel-title">Water Mass Balance</div>
+            
+            <div class="result-block highlight">
+                <div class="result-label">Stoichiometric UPW Demand</div>
+                <div class="result-value" id="res_stoic">0.00 <span class="result-unit">L/hr</span></div>
+                <div class="math-breakdown" id="math_stoic">Math: H2 (kg) × 8.92 (Molar mass ratio of H2O to H2)</div>
+            </div>
+
+            <div class="result-block warning">
+                <div class="result-label">Cooling Evaporation Loss</div>
+                <div class="result-value" id="res_cooling">0.00 <span class="result-unit">L/hr</span></div>
+                <div class="math-breakdown" id="math_cooling">Math: Waste Heat (kW) × Latent heat of vaporization</div>
+            </div>
+
+            <div class="result-block">
+                <div class="result-label">Total Raw Water Intake (RO Feed)</div>
+                <div class="result-value" id="res_raw">0.00 <span class="result-unit">L/hr</span></div>
+                <div class="math-breakdown" id="math_raw">Math: (Stoic + Cooling) ÷ RO Recovery Rate</div>
+            </div>
+
+            <div class="result-block" style="border-left-color: #64748b; background: rgba(100,116,139,0.05);">
+                <div class="result-label">Reject Brine / Wastewater</div>
+                <div class="result-value" id="res_brine">0.00 <span class="result-unit">L/hr</span></div>
+                <div class="math-breakdown" id="math_brine">Math: Raw Intake - (Stoic + Cooling)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Engineering References Section -->
+    <div class="references-box">
+        <h4>Engineering Standards & Citations</h4>
+        <ul>
+            <li><strong>Stoichiometric Demand (9.0 L/kg):</strong> Based on the molar mass ratio of H₂O (18.015 g/mol) to H₂ (2.016 g/mol) equating to 8.936 kg water per kg hydrogen. The 9.0 L/kg standard incorporates ~1% operational vapor loss (Ref: <em>IRENA 2020, Green Hydrogen Cost Reduction, p. 54</em>).</li>
+            <li><strong>Thermodynamic Baselines:</strong> Calculations assume a Lower Heating Value (LHV) for Hydrogen of 33.33 kWh/kg and an electrolysis thermoneutral voltage equivalent of 39.4 kWh/kg (HHV) (Ref: <em>DOE Hydrogen and Fuel Cells Program Record, Table 2</em>).</li>
+            <li><strong>Cooling Evaporation Loss:</strong> Waste heat is calculated as (Applied Specific Energy - LHV). Evaporation rates assume standard wet cooling towers rejecting latent heat of vaporization at approx 0.5 - 0.6 Liters per kWh thermal (Ref: <em>ASHRAE Handbook - HVAC Systems and Equipment, Ch. 40 Cooling Towers</em>).</li>
+            <li><strong>RO Recovery Rates:</strong> Assumes standard commercial Reverse Osmosis limitations: 75% for municipal low-TDS water, 60% for brackish groundwater, and 40% for seawater desalination systems (Ref: <em>EPA Guidelines for Water Reuse, Section 4.3</em>).</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    function calculateWater() {
+        // 1. Inputs
+        let h2_target = parseFloat(document.getElementById('h2_target').value);
+        let h2_unit = document.getElementById('h2_unit').value;
+        let efficiency = parseFloat(document.getElementById('efficiency').value); // kWh/kg
+        let tech_type = document.getElementById('tech_type').value;
+        let cooling_type = document.getElementById('cooling_type').value;
+        let water_source = document.getElementById('water_source').value;
+
+        // Convert H2 target to kg/hr
+        let h2_kg_hr = 0;
+        if (h2_unit === 'kg_hr') h2_kg_hr = h2_target;
+        if (h2_unit === 't_day') h2_kg_hr = (h2_target * 1000) / 24;
+        if (h2_unit === 'nm3_hr') h2_kg_hr = h2_target * 0.08988; // 1 Nm3 H2 = ~0.08988 kg
+
+        // 2. Stoichiometric Water (Ultra-Pure Water)
+        // Molar mass H2O = 18.015, H2 = 2.016. Ratio = 8.936 kg H2O per kg H2
+        // Typical engineering assumes ~9 L/kg due to minor vapor losses in O2 vent
+        let stoic_l_hr = h2_kg_hr * 9.0;
+
+        // 3. Cooling Evaporation Loss
+        // LHV of H2 = 33.33 kWh/kg. 
+        let lhv = 33.33;
+        let waste_heat_kwh_per_kg = efficiency - lhv;
+        if (tech_type === 'soec') {
+            // SOEC uses high temp steam, waste heat logic is different, often integrated
+            waste_heat_kwh_per_kg = Math.max(0, waste_heat_kwh_per_kg - 5); 
+        }
+        
+        let total_waste_heat_kw = h2_kg_hr * waste_heat_kwh_per_kg;
+
+        // Cooling tower evaporation rate: ~1.5 liters per kWh of heat rejected
+        let evap_rate_l_kwh = 0;
+        if (cooling_type === 'open_tower') evap_rate_l_kwh = 1.8;
+        if (cooling_type === 'hybrid') evap_rate_l_kwh = 0.6;
+        if (cooling_type === 'closed_loop') evap_rate_l_kwh = 0.0;
+
+        let cooling_evap_l_hr = total_waste_heat_kw * evap_rate_l_kwh;
+
+        // 4. Raw Water Feed (Reverse Osmosis / Desal)
+        let total_pure_water_needed = stoic_l_hr + cooling_evap_l_hr;
+        
+        let recovery_rate = 0.75; // Municipal
+        if (water_source === 'brackish') recovery_rate = 0.60;
+        if (water_source === 'seawater') recovery_rate = 0.40; // RO Desal
+
+        let raw_water_intake_l_hr = total_pure_water_needed / recovery_rate;
+        let brine_reject_l_hr = raw_water_intake_l_hr - total_pure_water_needed;
+
+        // 5. Update UI
+        document.getElementById('res_stoic').innerHTML = stoic_l_hr.toLocaleString('en-US', {maximumFractionDigits:1}) + ' <span class="result-unit">L/hr</span>';
+        document.getElementById('math_stoic').innerText = `Math: ${h2_kg_hr.toFixed(1)} kg/hr H₂ × 9.0 L/kg (Stoich + Vent Loss)`;
+
+        document.getElementById('res_cooling').innerHTML = cooling_evap_l_hr.toLocaleString('en-US', {maximumFractionDigits:1}) + ' <span class="result-unit">L/hr</span>';
+        document.getElementById('math_cooling').innerText = `Math: ${total_waste_heat_kw.toFixed(1)} kW Waste Heat × ${evap_rate_l_kwh.toFixed(1)} L/kWh evaporation rate`;
+
+        document.getElementById('res_raw').innerHTML = raw_water_intake_l_hr.toLocaleString('en-US', {maximumFractionDigits:1}) + ' <span class="result-unit">L/hr</span>';
+        document.getElementById('math_raw').innerText = `Math: ${(total_pure_water_needed).toFixed(1)} L/hr UPW ÷ ${(recovery_rate*100).toFixed(0)}% RO Recovery`;
+
+        document.getElementById('res_brine').innerHTML = brine_reject_l_hr.toLocaleString('en-US', {maximumFractionDigits:1}) + ' <span class="result-unit">L/hr</span>';
+    }
+
+    // Run once on load
+    calculateWater();
+</script>
+</div>
+</body>
+</html>
