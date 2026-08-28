@@ -1,11 +1,15 @@
 import os
-import json
-import base64
-import random
+import sys
 import time
 import urllib.request
 import urllib.parse
+import json
+import base64
+import random
 from datetime import datetime
+from dotenv import load_dotenv
+
+load_dotenv()
 
 WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
 WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
@@ -50,6 +54,8 @@ CORE_CATEGORY_SLUGS = {
     'hyderabad-tech-jobs': 'Hyderabad Tech Jobs',
     'pune-tech-jobs': 'Pune Tech Jobs',
     'delhi-ncr-tech-jobs': 'Delhi NCR Tech Jobs',
+    'chennai-tech-jobs': 'Chennai Tech Jobs',
+    'mumbai-tech-jobs': 'Mumbai Tech Jobs',
     'remote-tech-jobs': 'Remote Tech Jobs',
     'off-campus-drives-2026': 'Off-Campus Drives 2026',
     'career-guide': 'Career Guide'
@@ -63,6 +69,16 @@ def get_or_create_category_ids():
             existing = json.loads(res.read())
             for c in existing:
                 cat_map[c['slug']] = c['id']
+                
+        # Create missing
+        for slug, name in CORE_CATEGORY_SLUGS.items():
+            if slug not in cat_map:
+                payload = json.dumps({"name": name, "slug": slug}).encode('utf-8')
+                creq = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/categories", data=payload, headers=wp_headers(), method="POST")
+                with urllib.request.urlopen(creq, timeout=15) as cres:
+                    new_cat = json.loads(cres.read())
+                    cat_map[new_cat['slug']] = new_cat['id']
+                    log(f"  [+] Created missing category: {name}")
     except Exception as e:
         log(f"Category fetch note: {e}")
     return cat_map
@@ -101,9 +117,13 @@ def resolve_job_categories(title, company, location, cat_map):
     if 'bangalore' in l or 'bengaluru' in l or 'bangalore' in t: assigned.append(cat_map.get('bangalore-tech-jobs'))
     if 'hyderabad' in l or 'hyderabad' in t: assigned.append(cat_map.get('hyderabad-tech-jobs'))
     if 'pune' in l or 'pune' in t: assigned.append(cat_map.get('pune-tech-jobs'))
-    if 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l: assigned.append(cat_map.get('delhi-ncr-tech-jobs'))
+    if 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l: 
+        assigned.append(cat_map.get('delhi-ncr-tech-jobs'))
+    if 'chennai' in l or 'chennai' in t: assigned.append(cat_map.get('chennai-tech-jobs'))
+    if 'mumbai' in l or 'mumbai' in t: assigned.append(cat_map.get('mumbai-tech-jobs'))
     if 'remote' in l or 'remote' in t: assigned.append(cat_map.get('remote-tech-jobs'))
-    if any(k in t for k in ['off campus', 'drive', '2026', 'fresher']): assigned.append(cat_map.get('off-campus-drives-2026'))
+    if any(k in t for k in ['off campus', 'drive', '2026', 'fresher']): 
+        assigned.append(cat_map.get('off-campus-drives-2026'))
     
     return [cid for cid in assigned if cid]
 
