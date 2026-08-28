@@ -52,7 +52,16 @@ def generate_news_article(title, summary):
     Use <h2> and <h3> tags for subheadings.
     Add a final section called <h3>TechJobs360 Takeaway</h3> at the end.
     """
-    return ask_gemini(prompt)
+    astra_fix = """<style>
+    @media (max-width: 768px) {
+        .ast-container { padding-left: 10px !important; padding-right: 10px !important; }
+        .ast-separate-container .ast-article-single, .ast-separate-container .ast-article-post {
+            padding: 15px !important; margin: 0 !important;
+        }
+    }
+    </style>
+    """
+    return astra_fix + ask_gemini(prompt)
 
 def get_or_create_news_category():
     url = f"{WP_URL}/wp-json/wp/v2/categories?search=Tech News"

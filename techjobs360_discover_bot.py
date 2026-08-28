@@ -72,6 +72,17 @@ def generate_discover_article():
             response = response[:-3]
             
         data = json.loads(response.strip())
+        
+        astra_fix = """<style>
+        @media (max-width: 768px) {
+            .ast-container { padding-left: 10px !important; padding-right: 10px !important; }
+            .ast-separate-container .ast-article-single, .ast-separate-container .ast-article-post {
+                padding: 15px !important; margin: 0 !important;
+            }
+        }
+        </style>
+        """
+        data['content'] = astra_fix + data['content']
         return data
     except Exception as e:
         print(f"Error parsing Gemini response: {e}")

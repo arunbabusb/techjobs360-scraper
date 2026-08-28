@@ -163,8 +163,18 @@ def generate_rich_seo_job_content(job):
     content = f"""<!-- wp:html -->
 <div class="tj360-rich-job-container google-anno-skip" data-google-anno-skip="true" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #334155; line-height: 1.8;">
     <style>
+        /* Fix Astra Theme Mobile Gaps & Cramping */
+        @media (max-width: 768px) {{
+            .ast-container {{ padding-left: 10px !important; padding-right: 10px !important; }}
+            .ast-separate-container .ast-article-single, .ast-separate-container .ast-article-post {{
+                padding: 12px !important; margin: 0 !important;
+            }}
+            .tj360-rich-job-container {{ margin-top: 0 !important; padding-top: 0 !important; }}
+            .tj360-spec-card, .tj360-tools-box, .tj360-verdict-box {{ padding: 14px !important; }}
+            .tj360-rich-job-container h2 {{ font-size: 20px !important; margin: 20px 0 10px 0 !important; }}
+        }}
         .tj360-spec-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: clamp(16px, 4vw, 24px); margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }}
-        .tj360-verdict-box {{ background: #f8fafc; border-left: 4px solid #3b82f6; padding: clamp(12px, 3vw, 16px); color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px; border-radius: 0 8px 8px 0; }}
+        .tj360-verdict-box {{ background: #f8fafc; border-left: 4px solid #3b82f6; padding: clamp(14px, 3vw, 16px); color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px; border-radius: 0 8px 8px 0; }}
         .tj360-tools-box {{ background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 12px; padding: clamp(16px, 4vw, 22px); margin: 32px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }}
         .tj360-cta-btn {{ background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 16px clamp(20px, 5vw, 42px); border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block; text-align: center; width: 100%; box-sizing: border-box; max-width: 400px; }}
         .tj360-rich-job-container h2 {{ font-size: clamp(20px, 4vw, 22px); font-weight: 600; color: #1e293b; margin: 28px 0 12px 0; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; }}
