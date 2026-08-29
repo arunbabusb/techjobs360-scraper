@@ -24,6 +24,7 @@ WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
 INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
+ADSENSE_PUB_ID = os.getenv("ADSENSE_PUB_ID", "")
 if not WP_APP_PASS and __name__ == "__main__":
     raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 
@@ -47,7 +48,7 @@ CAREER_BLOG_POSTS = [
 <!-- Top Ad Unit -->
 <div style="margin: 24px auto; text-align: center; max-width: 100%; overflow: hidden;">
     <div style="font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Advertisement</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_PUB_ID}" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -96,7 +97,7 @@ CAREER_BLOG_POSTS = [
 <!-- Mid Content Ad -->
 <div style="margin: 28px auto; text-align: center; max-width: 100%; overflow: hidden;">
     <div style="font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Advertisement</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_PUB_ID}" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -134,7 +135,7 @@ CAREER_BLOG_POSTS = [
 <!-- Top Ad Unit -->
 <div style="margin: 24px auto; text-align: center; max-width: 100%; overflow: hidden;">
     <div style="font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Advertisement</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_PUB_ID}" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -203,7 +204,7 @@ CAREER_BLOG_POSTS = [
 <!-- Mid Content Ad -->
 <div style="margin: 28px auto; text-align: center; max-width: 100%; overflow: hidden;">
     <div style="font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;">Advertisement</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <ins class="adsbygoogle" style="display:block" data-ad-client="{ADSENSE_PUB_ID}" data-ad-slot="" data-ad-format="auto" data-full-width-responsive="true"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
@@ -282,7 +283,10 @@ def publish_career_blog(blog):
 """
     
     full_content = blog["content"] + schema_html
-    
+    # Inject actual AdSense ID from environment (security: never commit IDs to code)
+    if ADSENSE_PUB_ID:
+        full_content = full_content.replace("{ADSENSE_PUB_ID}", ADSENSE_PUB_ID)
+
     post_payload = {
         "title": title,
         "slug": blog["slug"],

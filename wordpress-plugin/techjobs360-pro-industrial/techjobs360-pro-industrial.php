@@ -204,11 +204,12 @@ add_action('wp_enqueue_scripts', function () {
     // Feed the real AdSense ids into the app so every JS-rendered ad slot (jobs feed,
     // MNC hub) uses the same values as the PHP templates. Changing a slot in WordPress
     // options then updates the whole site without editing any JS.
+    // SECURITY: Always load from WordPress options — never use hardcoded values in code.
     $tj_ads = [
-        'client'      => get_option('tjads_pub_id', 'ca-pub-8459363476525914'),
-        'displaySlot' => get_option('tjads_slot_display', '9876543210'),
-        'articleSlot' => get_option('tjads_slot_article', '5555555555'),
-        'feedSlot'    => get_option('tjads_slot_feed', '1234567890'),
+        'client'      => get_option('tjads_pub_id'),
+        'displaySlot' => get_option('tjads_slot_display'),
+        'articleSlot' => get_option('tjads_slot_article'),
+        'feedSlot'    => get_option('tjads_slot_feed'),
     ];
 
     // If an MNC drive has been published as a real post (slug == the drive id, set by
@@ -351,6 +352,72 @@ add_action('template_include', function ($template) {
     }
     return $template;
 });
+
+// =========================================================================
+// 5. ADSENSE CONFIGURATION ADMIN PAGE
+//    Securely manage AdSense Publisher ID and slot IDs through WordPress options.
+//    Never commit these IDs to public code — always load from WordPress.
+// =========================================================================
+add_action('admin_menu', function () {
+    add_submenu_page(
+        'options-general.php',
+        'TechJobs360 Ad Settings',
+        'TechJobs360 Ads',
+        'manage_options',
+        'techjobs360-ads',
+        'tj_pro_render_ads_settings'
+    );
+});
+
+function tj_pro_render_ads_settings() {
+    if (!current_user_can('manage_options')) {
+        wp_die('Unauthorized');
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['tj_ads_nonce'])) {
+        check_admin_referer('tj_ads_save', 'tj_ads_nonce');
+
+        update_option('tjads_pub_id', sanitize_text_field($_POST['tjads_pub_id'] ?? ''));
+        update_option('tjads_slot_display', sanitize_text_field($_POST['tjads_slot_display'] ?? ''));
+        update_option('tjads_slot_article', sanitize_text_field($_POST['tjads_slot_article'] ?? ''));
+        update_option('tjads_slot_feed', sanitize_text_field($_POST['tjads_slot_feed'] ?? ''));
+
+        echo '<div class="notice notice-success is-dismissible"><p>AdSense settings saved.</p></div>';
+    }
+
+    $pub_id = get_option('tjads_pub_id', '');
+    $slot_display = get_option('tjads_slot_display', '');
+    $slot_article = get_option('tjads_slot_article', '');
+    $slot_feed = get_option('tjads_slot_feed', '');
+    ?>
+    <div class="wrap">
+        <h1>TechJobs360 Ad Settings</h1>
+        <p>Configure AdSense Publisher ID and ad slots. These values are stored securely in the WordPress database, never in public code.</p>
+        <form method="post" style="max-width: 500px;">
+            <?php wp_nonce_field('tj_ads_save', 'tj_ads_nonce'); ?>
+            <table class="form-table">
+                <tr>
+                    <th><label for="tjads_pub_id">AdSense Publisher ID</label></th>
+                    <td><input type="text" name="tjads_pub_id" id="tjads_pub_id" value="<?php echo esc_attr($pub_id); ?>" class="regular-text" placeholder="ca-pub-XXXXXXXXXXXXXXXX"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_display">Display Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_display" id="tjads_slot_display" value="<?php echo esc_attr($slot_display); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_article">Article Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_article" id="tjads_slot_article" value="<?php echo esc_attr($slot_article); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_feed">Feed Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_feed" id="tjads_slot_feed" value="<?php echo esc_attr($slot_feed); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+    </div>
+    <?php
+}
 
 // =========================================================================
 // 5. SEED POLICY PAGES ON ACTIVATION
