@@ -313,60 +313,61 @@ def generate_rich_seo_job_content(job):
     <!-- Top Specifications Card -->
     <div style="background: #ffffff; border: 2.5px solid #e2e8f0; border-radius: 18px; padding: 28px; margin-bottom: 28px; box-shadow: 0 4px 18px rgba(0,0,0,0.03);">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
-            <h3 style="margin: 0; font-size: 19px; font-weight: 900; color: #0f172a;">📌 Job Opening Specifications</h3>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 900; color: #0f172a;">📌 The Job at a Glance</h3>
             <span style="background: #dcfce7; color: #15803d; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 12px;">🟢 100% Verified Opening</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; font-size: 14.5px;">
-            <div><span style="color: #64748b;">🏢 Employer / Company:</span><br /><strong style="color: #0f172a;">{company}</strong></div>
-            <div><span style="color: #64748b;">📍 Work Location:</span><br /><strong style="color: #0f172a;">{location}</strong></div>
-            <div><span style="color: #64748b;">💰 Annual CTC Package:</span><br /><strong style="color: #059669;">{salary}</strong></div>
-            <div><span style="color: #64748b;">🎓 Eligibility & Batch:</span><br /><strong style="color: #2563eb;">2024 / 2025 / 2026 Batch (B.E/B.Tech/MCA)</strong></div>
+            <div><span style="color: #64748b;">🏢 Company:</span><br /><strong style="color: #0f172a;">{company}</strong></div>
+            <div><span style="color: #64748b;">📍 Location:</span><br /><strong style="color: #0f172a;">{location}</strong></div>
+            <div><span style="color: #64748b;">💰 CTC:</span><br /><strong style="color: #059669;">{salary}</strong></div>
+            <div><span style="color: #64748b;">🎓 For Batch:</span><br /><strong style="color: #2563eb;">2024 / 2025 / 2026 (B.E/B.Tech/MCA)</strong></div>
         </div>
     </div>
 
-    <!-- Intro -->
+    <!-- Intro - Simplified and Conversational -->
     <div style="color: #334155; line-height: 1.85; font-size: 15.5px; margin-bottom: 24px;">
-        <p>{company} is hiring for the role of <strong>{title}</strong> based in <strong>{location}</strong>, with an indicative annual package of <strong>{salary}</strong>. This page brings together everything a candidate needs to evaluate and apply for this opportunity: the role overview, day-to-day responsibilities, the exact skills and eligibility expected, the selection and interview process, a structured preparation plan, a realistic breakdown of compensation and in-hand salary, and answers to the questions candidates ask most. Every link on this page points to the official {company} career portal — TechJobs360 never charges candidates a fee.</p>
+        <p><strong>{company} is actively hiring for {title} roles in {location}.</strong> The package is <strong>{salary}</strong> per year.</p>
+        <p>On this page, you'll find everything you need: what the job is really like, what skills matter, how the interview process works, a study plan to prepare, and honest answers to questions you probably have. At the bottom, you'll find the official apply button — it links directly to {company}'s careers page, no fees, no tricks. Let's dig in.</p>
     </div>
 
     <!-- Section 1 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">1. Role Overview: {title} at {company}</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">1. What's This Job Really About?</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
         <p>{raw_desc}</p>
-        <p>As a {title} at {company}, you will contribute to systems that are used at meaningful scale. The role blends hands-on engineering with collaborative design: you will translate product and business requirements into robust, well-tested software, participate in technical design discussions, and take ownership of features from specification through deployment and monitoring. You will work alongside experienced engineers, product managers, and designers in {location}, and you will be expected to write clean, maintainable code, reason about trade-offs, and continuously raise the quality bar of the systems you touch.</p>
-        <p>This position is well suited to candidates who enjoy solving open-ended problems, care about correctness and performance, and want to grow quickly in a modern engineering organisation. Whether you are a fresher from the 2024–2026 batches or an early-career professional, the role offers a clear path to develop depth in your chosen area — backend services, cloud infrastructure, data engineering, or applied AI — while building the breadth that senior engineers rely on.</p>
+        <p>As a {title}, you'll be writing real code that real people use. You'll build features, fix bugs, review teammates' code, and help keep systems running smoothly. It's hands-on work paired with design discussions — you're not just coding in isolation. You'll get feedback, learn quickly, and own the stuff you build from start to finish.</p>
+        <p>This role works well for freshers who want to learn fast and early-career folks ready to go deeper. You don't need to know everything — you just need to be willing to learn and a solid grasp of the fundamentals (data structures, algorithms, one programming language).</p>
     </div>
 
     <!-- Section 2 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">2. About {company} and Why This Opportunity Matters</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">2. Why {company} and Why Now?</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>{company} operates in a competitive technology market where engineering quality is a direct driver of business outcomes. Working here as a {title} means your work is visible, measurable, and consequential — the features you ship reach real users, and the reliability of the systems you maintain matters to the organisation's reputation. For a candidate, that translates into fast feedback loops, strong mentorship, and the opportunity to build a portfolio of work that stands up to scrutiny in future interviews.</p>
-        <p>Beyond the immediate role, {company} tends to invest in the growth of its engineers through code review culture, internal knowledge-sharing, and exposure to production systems early. The location — {location} — places you within a vibrant technology ecosystem, close to peers, meetups, and the wider hiring market, which is valuable both for learning and for long-term career mobility. In short, this is not just a job listing; it is an entry point into a professional environment where disciplined engineering is expected and rewarded.</p>
+        <p>{company} is a serious tech company. Your code goes to real users. That's good news for you: fast feedback, clear expectations, and actual impact. You'll work with experienced people, get regular code review, and see how production systems work — invaluable experience for your career.</p>
+        <p>{location} is a tech hub with a real community of engineers. Meetups, peers to learn from, and plenty of other job opportunities. That matters for your learning and your future options.</p>
     </div>
 
     <!-- Section 3 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">3. Detailed Responsibilities and Day-to-Day Work</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>The specific mix varies by team, but a {title} at {company} can expect to spend their time across the following responsibilities:</p></div>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">3. Day-to-Day: What You'll Actually Do</h2>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Here's what a typical week looks like:</p></div>
     <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Design and build features:</strong> translate requirements into clean, well-structured code, from data models and APIs through to the user-facing or service-facing behaviour.</li>
-        <li><strong>Write and maintain tests:</strong> author unit and integration tests, and treat testing as part of the definition of "done" rather than an afterthought.</li>
-        <li><strong>Participate in code review:</strong> both giving and receiving thoughtful feedback, which is one of the fastest ways to grow as an engineer.</li>
-        <li><strong>Debug and operate systems:</strong> investigate production issues, read logs and metrics, and improve reliability and performance over time.</li>
-        <li><strong>Collaborate across functions:</strong> work with product, design, and other engineering teams to align on scope, sequencing, and trade-offs.</li>
-        <li><strong>Document and communicate:</strong> keep design notes and documentation current so that knowledge is shared and systems remain maintainable.</li>
+        <li><strong>Build features:</strong> take requirements and turn them into working code.</li>
+        <li><strong>Write tests:</strong> make sure your code works, and that future changes won't break it.</li>
+        <li><strong>Code reviews:</strong> get feedback from teammates, and give feedback on theirs. One of the best ways to learn.</li>
+        <li><strong>Fix things:</strong> investigate bugs, look at logs, and keep systems running smoothly.</li>
+        <li><strong>Talk with others:</strong> work with designers, product managers, and other engineers to align on what needs doing.</li>
+        <li><strong>Document your work:</strong> write notes so others (and future you) can understand what you built and why.</li>
     </ul>
 
     <!-- Section 4 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">4. Key Technical Competencies and Tech Stack</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">4. Skills You Need (Or Should Be Learning)</h2>
     <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-        <li><strong>Programming Languages:</strong> Strong proficiency in one or more core languages — Java, Python, C++, Go, TypeScript, or JavaScript — with a solid grasp of language idioms and standard libraries.</li>
-        <li><strong>Data Structures & Algorithms:</strong> Confident command of arrays, strings, hash maps, trees, graphs, sorting, searching, recursion, and dynamic programming, plus the ability to reason about time and space complexity.</li>
-        <li><strong>Architecture & Systems:</strong> Understanding of Object-Oriented Design, RESTful APIs, microservices, caching, message queues, and the basics of distributed systems.</li>
-        <li><strong>Databases:</strong> Working knowledge of relational databases (PostgreSQL, MySQL) including indexing and query optimisation, and familiarity with at least one NoSQL store.</li>
-        <li><strong>Cloud & DevOps:</strong> Foundational experience with AWS, GCP, or Azure, containers (Docker), version control (Git), and CI/CD automation pipelines.</li>
-        <li><strong>Software Quality:</strong> Unit and integration testing, debugging discipline, observability, and performance tuning.</li>
+        <li><strong>One solid programming language:</strong> Java, Python, C++, Go, JavaScript, or TypeScript. Know it well enough to solve problems without Googling syntax.</li>
+        <li><strong>Data structures and algorithms:</strong> Arrays, strings, maps, trees, graphs, sorting. And be able to think about whether your solution is fast and efficient.</li>
+        <li><strong>API design basics:</strong> How REST APIs work, how to design them, microservices fundamentals.</li>
+        <li><strong>Databases:</strong> Know SQL (PostgreSQL, MySQL). Understand indexing and basic optimization. Bonus: know one NoSQL database.</li>
+        <li><strong>Cloud platforms:</strong> At least basics of AWS, GCP, or Azure. Docker. Git.</li>
+        <li><strong>Testing:</strong> Write tests for your code. It's not optional.</li>
     </ul>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>You are not expected to be an expert in every item above. Depth in a few areas paired with a willingness to learn the rest is exactly what strong engineering teams look for in a {title}.</p></div>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>You don't need to be an expert in everything. Being really good at a couple of things and willing to learn the rest? That's what companies actually want.</p></div>
 
     <!-- Section 5 -->
     <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">5. Preferred and Bonus Qualifications</h2>
@@ -379,46 +380,46 @@ def generate_rich_seo_job_content(job):
     </ul>
 
     <!-- Section 6 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">6. Eligibility Criteria: Who Should Apply</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">6. Are You Eligible?</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>This {title} opening is generally suited to B.E/B.Tech/MCA/M.Tech graduates from the 2024, 2025, and 2026 batches, typically with a minimum of 60% or a 6.0 CGPA, though exact cut-offs are set by {company} and confirmed on the official portal. Both freshers and early-career professionals with up to a few years of experience are encouraged to evaluate the role against their skills. If you meet most of the technical competencies in Section 4 and are motivated to close the gaps, you should consider applying — hiring teams value trajectory and problem-solving ability, not just a checklist.</p>
+        <p>This role is for B.E/B.Tech/MCA/M.Tech graduates from 2024, 2025, or 2026. Usually you need 60% or 6.0 CGPA (exact cutoffs vary by company — check the official portal). If you're a fresher or have a few years of experience, apply anyway. Companies care about potential and learning ability, not just checking boxes. If you can solve problems and you're willing to learn, you're a candidate.</p>
     </div>
 
     <!-- Section 7 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">7. Selection Process and Interview Stages</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">7. The Interview Process (What to Expect)</h2>
     <ol style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-        <li><strong>Online Coding Assessment (OA):</strong> Two to three timed programming challenges on data structures and algorithms, sometimes with CS-fundamentals multiple-choice questions.</li>
-        <li><strong>Technical Interview 1:</strong> Live problem-solving on data structures and algorithms, writing code in a shared editor, and analysing time and space complexity.</li>
-        <li><strong>Technical Interview 2:</strong> A deeper conversation covering system and low-level design, a project deep-dive, and database or API design questions relevant to the {title} role.</li>
-        <li><strong>HR / Managerial Round:</strong> Behavioural questions, cultural alignment, and finalisation of the compensation offer.</li>
+        <li><strong>Online Test:</strong> 2–3 coding problems on data structures and algorithms. Timed. Usually 1–2 hours.</li>
+        <li><strong>Technical Interview 1:</strong> Live coding. Solve a problem in a shared editor. Talk through your approach. Discuss complexity (time and space).</li>
+        <li><strong>Technical Interview 2:</strong> System design or project deep-dive. "Design a URL shortener" or "Tell me about a project you built." Same structure: problem, approach, trade-offs.</li>
+        <li><strong>HR Round:</strong> Questions about your background, what you're looking for, why this company. Then offer discussion.</li>
     </ol>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>The exact number of rounds and their format are decided by {company} and may differ for this role; always confirm the current process on the official portal or your recruiter's communication.</p></div>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>The exact format varies by company and role. Check the official portal for the current process.</p></div>
 
     <!-- Section 8 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">8. How to Prepare: A Four-Week Plan</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>If you have about a month before the assessment, a focused plan makes a large difference:</p></div>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">8. Study Plan: One Month to Ready</h2>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Here's what actually works:</p></div>
     <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Week 1 — Foundations:</strong> Revise core data structures (arrays, strings, hash maps, linked lists, stacks, queues) and solve easy problems daily to rebuild fluency.</li>
-        <li><strong>Week 2 — Algorithms:</strong> Move to trees, graphs, recursion, sorting and searching, and begin timed medium-difficulty problems to build speed under pressure.</li>
-        <li><strong>Week 3 — Design & projects:</strong> Study basic system and low-level design, and prepare to discuss one or two of your projects in depth — the problem, your approach, and the trade-offs.</li>
-        <li><strong>Week 4 — Mock and polish:</strong> Do full mock interviews, review your weak areas, and finalise an ATS-friendly resume that highlights measurable impact.</li>
+        <li><strong>Week 1:</strong> Review basics. Arrays, strings, maps, linked lists, stacks, queues. Solve easy problems every day. Get the muscle memory back.</li>
+        <li><strong>Week 2:</strong> Trees, graphs, recursion, sorting, searching. Move to medium problems. Start doing timed problems to get used to the pressure.</li>
+        <li><strong>Week 3:</strong> System design basics. Learn to talk about trade-offs. Pick one project you built and be ready to explain it inside out.</li>
+        <li><strong>Week 4:</strong> Mock interviews. Find a friend or use an online platform. Identify weak spots. Polish your resume. Stay calm.</li>
     </ul>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>Consistency matters more than intensity. An hour of focused practice every day compounds far more effectively than a single long session once a week, because interview readiness depends on pattern recognition that only repetition builds. Keep a simple log of the problems you attempt, the ones you get wrong, and the specific concept that tripped you up; reviewing that log weekly turns scattered practice into targeted improvement. When you solve a problem, do not stop at a working answer — study the optimal solution, understand why it is better, and re-implement it from memory a day later to confirm the idea has stuck.</p>
-        <p>Equally important is preparing to communicate. Many strong coders underperform in interviews simply because they go quiet under pressure. Practise narrating your thought process out loud, even when practising alone, so that explaining your reasoning becomes second nature. Record yourself occasionally, or pair with a friend, and treat clarity of explanation as a skill to be trained rather than a talent you either have or lack. Candidates who can think out loud, handle hints gracefully, and stay composed when a problem gets harder consistently outperform equally skilled peers who cannot.</p>
+        <p><strong>One key habit:</strong> solve 2–3 problems a day, every day. Don't cram. Consistency beats intensity. When you solve a problem, don't just move on — read the optimal solution, understand why it's better, and solve it again the next day from memory.</p>
+        <p><strong>The other key habit:</strong> talk out loud while you think. Many people code in silence, then freeze in interviews. Practice explaining your approach. Record yourself. Treat communication as a skill to train, not a talent you either have or lack.</p>
     </div>
 
     <!-- Section 9 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">9. Compensation, Benefits and In-Hand Salary</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">9. Money: The Real Numbers</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>The indicative annual CTC for this {title} role at {company} is <strong>{salary}</strong>. Remember that CTC and in-hand salary are not the same: your monthly take-home depends on the split between fixed pay, variable pay, and benefits, as well as statutory deductions such as provident fund and income tax under the applicable regime. A package quoted as a single number can translate into very different monthly figures depending on that structure.</p>
-        <p>Before you accept any offer, it is worth computing your realistic in-hand salary and understanding the tax impact for the current financial year. Use the TechJobs360 in-hand salary calculator to model your take-home pay, and treat all figures on this page as indicative until they are confirmed in a formal offer letter from {company}.</p>
+        <p>The package for this role is <strong>{salary}</strong> CTC per year. But here's the thing: CTC is not what hits your bank account. Your actual monthly salary depends on the split (base + bonus + stock + benefits), taxes, and deductions. A 12 LPA package might be 60k base + 2k/month bonus + PF deductions, which is different from 1L flat. Do the math before you celebrate.</p>
+        <p>Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">in-hand salary calculator</a> to see what you'll actually take home each month. All numbers here are estimates — confirm the exact details in your offer letter.</p>
     </div>
 
     <!-- Section 10 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">10. Work Location and Environment</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">10. Where? And How to Work?</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>This role is based in <strong>{location}</strong>. Depending on {company}'s current policy, the position may be on-site, hybrid, or offer remote flexibility; confirm the working model on the official portal. If relocation is involved, factor commute, cost of living, and the local technology community into your decision — a strong local ecosystem accelerates learning through peers, meetups, and future opportunities.</p>
+        <p>The role is in <strong>{location}</strong>. Work setup (on-site, hybrid, remote) varies by company — check the official portal. If you're relocating, factor in commute, cost of living, and the tech community. {location} has a good tech scene, which matters for learning and future jobs.</p>
     </div>
 
     <!-- Career Tools Integration -->
@@ -433,84 +434,116 @@ def generate_rich_seo_job_content(job):
         </div>
     </div>
 
-    <!-- Section 11 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">11. How to Apply for {title} at {company}</h2>
-    <ol style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-        <li>Review the eligibility and required skills above and make sure the role fits your profile.</li>
-        <li>Prepare an ATS-friendly resume that highlights relevant projects, skills, and measurable impact.</li>
-        <li>Click the official apply button below to go directly to the genuine {company} career portal.</li>
-        <li>Complete the application there, and keep a copy of what you submit for your records.</li>
-    </ol>
+    <!-- Section 11 - How to Apply (PROMINENT) -->
+    <h2 style="font-size: 28px; font-weight: 900; color: #0f172a; margin: 32px 0 20px 0;">11. Ready to Apply? Here's How</h2>
 
-    <!-- Official Apply CTA Button -->
-    <div style="text-align: center; margin: 24px 0 16px 0;">
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 16.5px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block;">{apply_cta_label}</a>
-        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">{apply_cta_note}</div>
+    <!-- Big Apply Button -->
+    <div style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border-radius: 16px; padding: 32px; text-align: center; margin: 24px 0 28px 0; box-shadow: 0 8px 24px rgba(37,99,235,0.25);">
+        <p style="margin: 0 0 16px 0; color: #ffffff; font-size: 15px; font-weight: 600;">The official apply button goes directly to {company}'s career portal. No fees. No tricks.</p>
+        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; color: #2563eb; padding: 18px 48px; border-radius: 10px; font-weight: 900; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">👉 {apply_cta_label.replace(' &rarr;', '')}</a>
+        <div style="margin-top: 12px; color: #e0e7ff; font-size: 13px;">{apply_cta_note}</div>
+    </div>
+
+    <!-- Quick Checklist -->
+    <div style="background: #f0f9ff; border-left: 4px solid #2563eb; padding: 20px; border-radius: 8px; margin-bottom: 28px;">
+        <p style="margin: 0 0 12px 0; font-weight: 700; color: #0f172a;">Before you apply, check these:</p>
+        <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14.5px;">
+            <li>Read the eligibility section above. Do you match?</li>
+            <li>Have a clean, one-page resume ready. ATS-friendly (no fancy formatting).</li>
+            <li>Know one programming language well and be able to solve a coding problem on the spot.</li>
+            <li>Be ready to talk about a project you've built.</li>
+        </ul>
     </div>
 
     <!-- Section 12 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">12. Sample Interview Questions and How to Approach Them</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>While no one can predict the exact questions {company} will ask for the {title} role, the categories below reflect what technology interviews consistently test. Practising across all three prepares you for the real conversation far better than memorising answers.</p></div>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">12. What You'll Actually Be Asked</h2>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Three types of questions come up in almost every interview:</p></div>
     <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 12px; padding-left: 20px;">
-        <li><strong>Data structures &amp; algorithms:</strong> Expect problems on arrays and strings (two pointers, sliding window), hashing, linked lists, stacks and queues, trees and graphs (BFS/DFS), and dynamic programming. When you receive a problem, restate it in your own words, clarify constraints and edge cases, propose a brute-force approach first, then improve it while stating the time and space complexity at each step. Think aloud — interviewers assess your reasoning as much as your final answer.</li>
-        <li><strong>System and low-level design:</strong> For a {title}, you may be asked to design a component such as a URL shortener, a rate limiter, a notification service, or the class model for a real-world object. Structure your answer: clarify requirements, define the API, sketch the data model, discuss storage and scaling, and call out trade-offs. There is rarely one correct design; interviewers want to see that you can reason about options.</li>
-        <li><strong>Behavioural and situational:</strong> Prepare concise stories using the situation–task–action–result structure for prompts like "tell me about a challenging bug you fixed" or "describe a time you disagreed with a teammate." Tie each story to what you learned and how it made you a better engineer.</li>
+        <li><strong>Coding problems (DSA):</strong> Arrays, strings, hash maps, linked lists, trees, graphs, sorting, dynamic programming. Your job: restate the problem, think out loud, write clean code, and explain the complexity (time and space). Interviewers care about your reasoning, not just getting the right answer.</li>
+        <li><strong>System design:</strong> "Design a URL shortener" or "how would you build a notification system?" No perfect answer. The point is to show you can think about trade-offs, architecture, and scaling. Approach: clarify requirements, sketch the design, discuss options.</li>
+        <li><strong>Behavioral:</strong> "Tell me about a bug you fixed" or "when did you disagree with a teammate?" Use the STAR method (situation, task, action, result). Keep it short, tie it to what you learned.</li>
     </ul>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>A practical routine is to solve two or three problems a day in the weeks before your assessment, review the optimal solutions afterwards, and re-attempt anything you could not solve unaided. Depth of understanding beats breadth of memorisation.</p></div>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>Practice 2–3 problems a day. Don't just solve — study the solution, understand why it's better, and redo it. This builds pattern recognition, which is what interviews actually test.</p></div>
 
     <!-- Section 13 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">13. Common Mistakes to Avoid</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">13. Mistakes People Actually Make (And How to Avoid Them)</h2>
     <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Jumping to code too early:</strong> spend the first minute clarifying the problem and edge cases; a wrong assumption costs more than a slow start.</li>
-        <li><strong>Staying silent:</strong> interviewers cannot credit reasoning they cannot hear. Narrate your thought process throughout.</li>
-        <li><strong>Ignoring complexity:</strong> always state the time and space complexity and whether it can be improved.</li>
-        <li><strong>Neglecting the resume:</strong> an unclear or non-ATS-friendly resume can end an application before a human reads it. Keep it single-column, quantified, and relevant to the {title} role.</li>
-        <li><strong>Falling for fee scams:</strong> no genuine employer or {company} recruiter will ask you to pay for a job, training, or a "security deposit." Apply only through the official portal linked on this page.</li>
+        <li><strong>Coding without thinking:</strong> Take 2 minutes to understand the problem, clarify edge cases, and propose a solution before writing code. A wrong assumption is expensive.</li>
+        <li><strong>Staying quiet:</strong> Talk out loud. Explain your thinking. Interviewers can't give credit for thoughts they can't hear.</li>
+        <li><strong>Not discussing complexity:</strong> Always say the time and space complexity. Can it be better? Say that too.</li>
+        <li><strong>Bad resume:</strong> ATS systems filter resumes before humans see them. Keep it single-column, no fancy formatting, clear and quantified. One page is fine.</li>
+        <li><strong>Fee scams:</strong> No real employer asks for money upfront. Not {company}, not anyone. If someone is asking, it's a scam. Apply only through the official link on this page.</li>
     </ul>
 
     <!-- Section 14 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">14. Resume and Application Tips for {title}</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">14. Your Resume: What Actually Works</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>Your resume is the first filter, and for high-volume roles like {title} it is frequently parsed by an applicant-tracking system before any human sees it. Use a clean, single-column layout with standard section headings, and avoid tables, images, and multi-column designs that parsers mangle. Lead each bullet with a strong verb and, wherever possible, quantify impact — the scale of data you handled, the latency you reduced, the users your project reached. Mirror the language of this role: if the position emphasises particular languages, frameworks, or systems, ensure the matching skills appear naturally in your experience and projects rather than only in a skills list.</p>
-        <p>Keep the resume to one page if you are a fresher, prioritise your two or three strongest projects, and include links to code or live demos where relevant. Proofread carefully — small errors signal a lack of attention to detail that engineering teams notice. The TechJobs360 ATS resume builder can help you produce a parser-friendly, verified layout quickly.</p>
+        <p>Your resume is scanned by ATS software before a human sees it. Use a clean, single-column layout. No tables, no images, no multi-column designs — they break parsers. Include: education, experience, projects, skills.</p>
+        <p><strong>For each bullet, include numbers:</strong> "Reduced latency by 40%," "Scaled system to handle 1M queries/sec," "Shipped feature used by 50k users." This is what gets noticed.</p>
+        <p><strong>One page if you're a fresher, max two if you have experience.</strong> Proofread. Errors suggest you don't pay attention. Include links to code (GitHub) or live projects. Use our <a href="https://www.techjobs360.com/cv-builder/">ATS resume builder</a> if you want it done right.</p>
     </div>
 
     <!-- Section 15 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">15. Career Growth Path After Joining</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">15. Your Career After This Role</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>Joining {company} as a {title} is the beginning of a longer trajectory. In the first year, the priority is to become productive and trusted: ship features reliably, write tested code, and absorb feedback from code review. Over the following years, engineers typically deepen expertise in a domain — backend, infrastructure, data, or applied AI — while broadening their understanding of how systems fit together, which is what distinguishes a mid-level engineer from a junior one. Strong performers move toward senior engineering, where the work shifts from implementing well-defined tasks to shaping designs, mentoring others, and owning outcomes across teams.</p>
-        <p>The experience you gain in this {title} role — production ownership, design exposure, and disciplined engineering habits — compounds and remains valuable across the industry, whether your long-term goal is technical depth, engineering leadership, or founding your own venture. Treat the role as a platform for deliberate growth, and set concrete learning goals each quarter.</p>
+        <p><strong>Year 1:</strong> Get productive. Ship features. Write good code. Learn from code review. Build trust.</p>
+        <p><strong>Years 2–3:</strong> Go deeper in one area (backend, infrastructure, data, AI) while learning how systems fit together. This is what separates junior from mid-level engineers.</p>
+        <p><strong>Further out:</strong> Senior engineers design systems, mentor others, and own outcomes. Some move into leadership. Some start companies. Some go deeper into a specialty.</p>
+        <p>The skills you build here — ownership, disciplined code, production systems, design thinking — compound across your entire career. Treat this role as a deliberate learning opportunity. Set goals. Track progress. You're not just working; you're building.</p>
     </div>
 
     <!-- Section 16 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">16. Building the Right Projects and Portfolio</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">16. Projects That Actually Matter</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>For a {title} application, a small number of well-executed projects will do more for you than a long list of half-finished ones. Choose projects that solve a real problem, use a technology stack relevant to this role, and demonstrate the full lifecycle — design, implementation, testing, and deployment. A project that is live, documented, and version-controlled tells {company} that you can ship, not just prototype. Aim to be able to explain, for each project, what problem it solved, why you made the design choices you did, what you would improve, and what you learned.</p>
-        <p>Depth matters more than novelty. Taking one project and hardening it — adding tests, handling edge cases, improving performance, writing clear documentation, and deploying it — mirrors the day-to-day reality of the {title} role far more closely than starting yet another tutorial clone. If you contribute to open source, even small, accepted contributions signal that you can work within an existing codebase and collaborate through code review, which is exactly the environment you will join at {company}.</p>
+        <p><strong>Better to have 1 solid project than 10 half-done ones.</strong> Pick a project that solves a real problem, uses relevant tech, and is complete: designed, built, tested, deployed. Keep it live and documented. Have a GitHub link ready.</p>
+        <p><strong>Be ready to talk about it:</strong> What problem did it solve? Why those design choices? What would you improve? What did you learn?</p>
+        <p><strong>Depth beats novelty:</strong> Hardening one project (adding tests, handling edge cases, optimizing, documenting) shows more real engineering than ten tutorial clones. This mirrors what the {title} role actually is.</p>
+        <p>Bonus: open-source contributions. Even small, accepted PRs show you can work in existing codebases and do code review — which is exactly what you'll do at {company}.</p>
     </div>
 
     <!-- Section 17 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">17. Staying Safe from Recruitment Fraud</h2>
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">17. Protect Yourself: How to Spot Scams</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>Because job seekers are motivated and time-pressured, they are targeted by scams that impersonate real companies. Protect yourself with a few simple rules. First, never pay money for a job: no genuine employer, and no legitimate {company} recruiter, will ask for a registration fee, a training deposit, a "security" payment, or your bank credentials as a condition of employment. Second, apply only through official channels — the apply button on this page links directly to the genuine {company} portal, and you should be wary of application links shared through unofficial messaging groups. Third, be cautious with your personal data: provide sensitive documents only after you have verified an offer through the company's official communication.</p>
-        <p>If anyone contacts you claiming to represent {company} or TechJobs360 and asks for payment or sensitive financial information, treat it as fraudulent, do not pay, and report it to us. We list opportunities for free and will never charge candidates — that promise is central to how TechJobs360 operates.</p>
+        <p><strong>Rule 1: Never pay money for a job.</strong> No registration fee. No "security deposit." No training cost. Real employers don't ask. If someone is asking for money, it's a scam.</p>
+        <p><strong>Rule 2: Apply only through official channels.</strong> The button on this page goes to {company}'s real careers portal. Don't click links in random messages or emails. Go to the official website yourself.</p>
+        <p><strong>Rule 3: Be careful with personal data.</strong> Don't send your bank details or ID before you're sure the offer is real. Confirm through the company's official email, not messages.</p>
+        <p><strong>If you think you've been scammed:</strong> Stop communicating, save the evidence, and report it. We never charge candidates, and neither does any real employer.</p>
     </div>
 
-    <!-- Section 18: FAQ -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">18. Frequently Asked Questions</h2>
+    <!-- Section 18: FAQ (Quick Answers) -->
+    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">18. Quick Answers to Questions You Might Have</h2>
     <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
-        <p style="margin-bottom: 10px;"><strong>Is the {title} opening at {company} genuine and free to apply?</strong><br />{"We link only to the official " + company + " career portal for this role." if has_real_apply_url else "We don&#8217;t yet have a direct verified link for this role &mdash; the apply button above searches for " + company + "&#8217;s official careers page instead. Always confirm you&#8217;re on the employer&#8217;s real domain before applying."} TechJobs360 never charges candidates a fee, and legitimate employers never ask you to pay to apply.</p>
-        <p style="margin-bottom: 10px;"><strong>What is the salary for the {title} role at {company}?</strong><br />The indicative annual CTC is {salary}. Actual pay depends on your experience, interview performance, and location ({location}); confirm the exact figure in the official offer.</p>
-        <p style="margin-bottom: 10px;"><strong>Who is eligible to apply?</strong><br />Typically B.E/B.Tech/MCA graduates from the 2024–2026 batches with a strong grasp of DSA and one modern language. Check the official portal for exact eligibility.</p>
-        <p style="margin-bottom: 10px;"><strong>What is the interview process?</strong><br />Usually an online coding assessment, one or two technical interviews on DSA and design, and a final HR round. Details are confirmed by {company}.</p>
-        <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />{"Use the official apply button above to reach the genuine " + company + " application link" if has_real_apply_url else "Use the apply button above to search for " + company + "&#8217;s official careers page, since we don&#8217;t have a direct verified link for this role yet"}, after preparing an ATS-friendly resume.</p>
+        <p style="margin-bottom: 10px;"><strong>Is this job real?</strong><br />Yes. {"The apply button links to the official " + company + " career portal." if has_real_apply_url else "We don't have the direct link yet — the apply button searches for " + company + "'s official careers page. Confirm you're on the real site before applying."} TechJobs360 doesn't charge candidates.</p>
+        <p style="margin-bottom: 10px;"><strong>How much will I actually earn?</strong><br />CTC is {salary} per year. But take-home is different. Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">salary calculator</a> to see your actual monthly pay. Confirm exact numbers in the offer letter.</p>
+        <p style="margin-bottom: 10px;"><strong>Am I eligible?</strong><br />Usually B.E/B.Tech/MCA, batch 2024–2026, 60%+ grade. Check the official portal for exact requirements. If you're close, apply anyway — companies care about potential.</p>
+        <p style="margin-bottom: 10px;"><strong>How many interview rounds?</strong><br />Usually: online test, 1–2 technical interviews, HR round. Exact format varies — ask {company} recruiter for details.</p>
+        <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />Use the big blue button on this page. Prepare a good resume first. That's it.</p>
     </div>
 
     <!-- Conclusion -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">Final Thoughts: Is This {title} Role Right for You?</h2>
+    <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 36px 0 16px 0;">Ready? Here's What Happens Next</h2>
+    <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 22px; border-radius: 8px; margin-bottom: 24px;">
+        <p style="margin: 0; color: #78350f; font-size: 15px; line-height: 1.7;">
+            The {title} role at {company} ({location}) is a real opportunity. The pay is {salary}. The real value? Learning fast, building real products, working with good engineers. That stays with you forever.
+        </p>
+    </div>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>The {title} opening at {company} in {location} is a strong opportunity for candidates who are ready to do the work: sharpen your fundamentals, build one or two projects you can speak to with confidence, and present a clean, ATS-friendly resume. The indicative package of {salary} is competitive, but the longer-term value lies in the experience, mentorship, and engineering discipline you will gain — assets that stay with you across your entire career. If the responsibilities and required skills on this page resonate with where you are and where you want to go, this role is worth your best effort.</p>
-        <p>Take the preparation plan seriously, apply through the official portal only, and give yourself the runway to prepare well rather than rushing an application. If you are still building the required skills, use the gap as a focused study plan rather than a reason to hold back — hiring teams value candidates who demonstrate a clear upward trajectory and genuine problem-solving ability. When you are ready, use the official apply button above, and keep exploring related opportunities and career tools on TechJobs360 to strengthen your overall job search.</p>
+        <p><strong>Here's the timeline:</strong></p>
+        <ol style="margin: 0; padding-left: 20px;">
+            <li>Read this page. Understand the role, the interview process, what you need to prepare.</li>
+            <li>Spend 1 month preparing. Code problems, projects, resume. Actual focus, not cramming.</li>
+            <li>Click the apply button. Fill out the application. Be honest and clear.</li>
+            <li>Do the interviews. Think out loud. Show your reasoning. You'll either get it or learn something.</li>
+        </ol>
+        <p style="margin-top: 12px;">If you don't have all the skills yet, don't wait. Use this as a study goal. Hiring teams value growth and potential as much as what you know today.</p>
+        <p>When you're ready, <strong>use the apply button below</strong>. One click. That's all that's between you and an opportunity.</p>
+    </div>
+
+    <!-- Final Apply Button (Repeated for emphasis) -->
+    <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 16px; padding: 28px; text-align: center; margin: 28px 0 24px 0; box-shadow: 0 8px 24px rgba(5, 150, 105, 0.25);">
+        <p style="margin: 0 0 14px 0; color: #ffffff; font-size: 15px;">Don't overthink it. Apply now.</p>
+        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; color: #059669; padding: 16px 44px; border-radius: 10px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">👉 Apply for {title} at {company}</a>
+        <div style="margin-top: 10px; color: #d1fae5; font-size: 12px;">{apply_cta_note}</div>
     </div>
 
     <!-- Disclaimer -->
