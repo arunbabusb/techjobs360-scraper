@@ -724,7 +724,14 @@
   right: 0;
   width: 100%;
   max-width: 640px;
+  /* 100vh ignores mobile browser chrome (address bar / toolbars), so the drawer ends
+     up taller than the visible area and its footer — which holds the Apply button —
+     is pushed off-screen. 100dvh tracks the actual visible viewport; 100vh stays as
+     the fallback for browsers without dvh support. */
   height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
   background: var(--bg-surface);
   z-index: 101;
   box-shadow: var(--shadow-xl);
@@ -746,6 +753,8 @@
   align-items: flex-start;
   justify-content: space-between;
   background: var(--bg-surface-elevated);
+  /* Fixed-height, so only the drawer body scrolls. */
+  flex: 0 0 auto;
 }
 
 .tj-drawer-close {
@@ -772,6 +781,8 @@
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-surface);
   overflow-x: auto;
+  /* Fixed-height like the header/footer, so only the body scrolls. */
+  flex: 0 0 auto;
 }
 
 .tj-tab-btn {
@@ -796,7 +807,12 @@
 .tj-drawer-body {
   padding: 1.5rem;
   overflow-y: auto;
-  flex: 1;
+  /* min-height:0 lets this flex child actually shrink so the footer stays pinned;
+     without it a long body forces the drawer taller than the viewport and pushes the
+     Apply button out of view. */
+  flex: 1 1 auto;
+  min-height: 0;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tj-drawer-tab-content {
@@ -815,6 +831,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  /* Never shrink or scroll away — Apply must stay visible whatever the body length.
+     The safe-area inset keeps it clear of the iOS home indicator. */
+  flex: 0 0 auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .tj-apply-official-btn {
