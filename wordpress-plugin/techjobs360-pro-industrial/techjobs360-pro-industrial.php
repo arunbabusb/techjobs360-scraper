@@ -335,8 +335,14 @@ add_shortcode('techjobs360_resume_builder', function () {
     return '<div id="resume-builder-standalone"><script>document.addEventListener("DOMContentLoaded", function() { ResumeBuilder.renderUI("resume-builder-standalone"); });</script></div>';
 });
 
+add_shortcode('techjobs360_blog_archive', function () {
+    ob_start();
+    include TJ_PRO_PATH . 'templates/blog-archive-template.php';
+    return ob_get_clean();
+});
+
 // =========================================================================
-// 4. AUTO-OVERRIDE HOMEPAGE OPTION, AND JOB SINGLE PAGES
+// 4. AUTO-OVERRIDE HOMEPAGE OPTION, JOB SINGLES, AND BLOG ARCHIVE
 // =========================================================================
 add_action('template_include', function ($template) {
     if (is_front_page() || is_home()) {
@@ -349,6 +355,12 @@ add_action('template_include', function ($template) {
     // instead of the site theme's generic single-post layout.
     if (tj_pro_is_job_single() && file_exists(TJ_PRO_PATH . 'templates/job-single-template.php')) {
         return TJ_PRO_PATH . 'templates/job-single-template.php';
+    }
+    // Blog archive page (/blog/) uses dedicated template for SEO and UX
+    if (is_page() && (get_the_ID() == get_option('tj_blog_page_id') || get_page_by_path('blog', OBJECT, 'page'))) {
+        if (file_exists(TJ_PRO_PATH . 'templates/blog-archive-template.php')) {
+            return TJ_PRO_PATH . 'templates/blog-archive-template.php';
+        }
     }
     return $template;
 });
@@ -420,12 +432,23 @@ function tj_pro_render_ads_settings() {
 }
 
 // =========================================================================
-// 5. SEED POLICY PAGES ON ACTIVATION
-//    Creates Privacy Policy, Terms of Service, and Editorial Policy pages
-//    (only if a page with that slug does not already exist), so the portal
-//    footer links resolve and AdSense has a live Privacy Policy.
+// 5. SEED PAGES ON ACTIVATION
+//    Creates /blog/, /privacy-policy/, /terms-of-service/, and /editorial-policy/ pages
 // =========================================================================
-function tj_pro_seed_policy_pages() {
+function tj_pro_seed_pages() {
+    // Create blog archive page
+    if (!get_page_by_path('blog')) {
+        $blog_page = wp_insert_post([
+            'post_title'   => 'Blog',
+            'post_name'    => 'blog',
+            'post_content' => '[techjobs360_blog_archive]',
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+        ]);
+        update_option('tj_blog_page_id', $blog_page);
+    }
+
+    // Create policy pages
     $pages = [
         'privacy-policy'   => 'Privacy Policy',
         'terms-of-service' => 'Terms of Service',
@@ -454,4 +477,4 @@ function tj_pro_seed_policy_pages() {
         ]);
     }
 }
-register_activation_hook(__FILE__, 'tj_pro_seed_policy_pages');
+register_activation_hook(__FILE__, 'tj_pro_seed_pages');
