@@ -384,6 +384,15 @@ if (!defined('ABSPATH')) exit;
                 </div>
 
                 <div class="sidebar-section">
+                    <?php
+                    $sidebar_ad = tj_get_sidebar_ad();
+                    if (!empty($sidebar_ad)) {
+                        echo $sidebar_ad;
+                    }
+                    ?>
+                </div>
+
+                <div class="sidebar-section">
                     <h4 class="sidebar-title">Recent Posts</h4>
                     <div class="category-list">
                         <?php
