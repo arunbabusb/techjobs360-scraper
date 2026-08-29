@@ -1,10 +1,13 @@
+import os
 import urllib.request
 import json
 import base64
 
-wp_url = "https://www.techjobs360.com"
-user = "admin"
-pwd = "***REMOVED***"
+wp_url = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
+user = os.getenv("TECHJOBS_WP_USERNAME", "admin")
+pwd = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
+if not pwd:
+    raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 
 php_code = r"""/**

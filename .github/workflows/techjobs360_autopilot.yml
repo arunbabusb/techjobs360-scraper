@@ -30,24 +30,24 @@ jobs:
 
       - name: Execute Autonomous Job Ingestion Pipeline
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || '***REMOVED***' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '***REMOVED***' }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001183899008' }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d' }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           python techjobs360_pipeline.py
 
       - name: Execute Autonomous Career Blog & SEO Engine
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || '***REMOVED***' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '***REMOVED***' }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001183899008' }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d' }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           python techjobs360_blog_engine.py
@@ -55,7 +55,7 @@ jobs:
       - name: Execute 100-Year Google Search Console Sentinel Audit
         env:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY || '45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d' }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           python gsc_auto_sentinel.py

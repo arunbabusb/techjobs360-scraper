@@ -9,10 +9,26 @@ from datetime import datetime
 
 WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
 WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
-WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "***REMOVED***")
-INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "***REMOVED***")
-TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "-1001183899008")
+WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
+INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
+
+# These credentials must come from the environment (GitHub Actions secrets locally,
+# or your shell env). Real values were previously hardcoded here and were exposed in
+# git history — they must be rotated (new WP application password, new Telegram bot
+# token) even after this fix; a value that already leaked stays compromised regardless
+# of where it's read from now.
+_REQUIRED_SECRETS = {
+    "TECHJOBS_WP_APP_PASSWORD": WP_APP_PASS,
+}
+_missing = [name for name, val in _REQUIRED_SECRETS.items() if not val]
+if _missing and __name__ == "__main__":
+    raise SystemExit(
+        "Missing required environment variable(s): " + ", ".join(_missing) +
+        ". Set them as GitHub Actions secrets (or in your local shell env) — "
+        "do not hardcode credentials in this file."
+    )
 
 def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
@@ -485,6 +501,9 @@ def publish_job_post(job, cat_map):
         return False
 
 def submit_to_indexnow(url):
+    if not INDEXNOW_KEY:
+        log("  [INDEXNOW] Skipped: INDEXNOW_KEY not set.")
+        return
     try:
         payload = {
             "host": "www.techjobs360.com",

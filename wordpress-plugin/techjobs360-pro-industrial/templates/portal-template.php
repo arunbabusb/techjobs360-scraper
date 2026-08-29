@@ -9,7 +9,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title><?php echo esc_html(wp_get_document_title()); ?></title>
-  
+
+  <?php
+  $tj_meta_desc = 'Discover verified tech jobs, 2026 MNC off-campus drives, an in-hand salary & tax calculator, and a free ATS resume builder — 100% free for candidates, direct official application links only.';
+  $tj_canonical = tj_pro_is_portal() && (is_front_page() || is_home()) ? home_url('/') : get_permalink();
+  $tj_site_name = get_bloginfo('name');
+  if (!tj_pro_seo_plugin_active()) :
+  ?>
+  <meta name="description" content="<?php echo esc_attr($tj_meta_desc); ?>">
+  <link rel="canonical" href="<?php echo esc_url($tj_canonical); ?>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<?php echo esc_attr($tj_site_name); ?>">
+  <meta property="og:title" content="<?php echo esc_attr(wp_get_document_title()); ?>">
+  <meta property="og:description" content="<?php echo esc_attr($tj_meta_desc); ?>">
+  <meta property="og:url" content="<?php echo esc_url($tj_canonical); ?>">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?php echo esc_attr(wp_get_document_title()); ?>">
+  <meta name="twitter:description" content="<?php echo esc_attr($tj_meta_desc); ?>">
+  <?php endif; ?>
+
   <!-- Google AdSense -->
   <?php 
   $ad_client = get_option('tjads_pub_id', 'ca-pub-8459363476525914');
