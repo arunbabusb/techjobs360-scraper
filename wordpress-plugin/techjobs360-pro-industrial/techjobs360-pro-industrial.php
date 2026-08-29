@@ -48,6 +48,18 @@ function tj_pro_is_job_single() {
     return is_singular('post') && has_category(tj_pro_job_category_slugs());
 }
 
+// MNC drive ids. Must stay in sync with the `id` fields in js/data/mnc-drives-data.js —
+// publish_mnc_drives.py uses the same ids as the post slug, which is how a drive card
+// finds its published page.
+function tj_pro_mnc_drive_ids() {
+    return [
+        'mnc-tcs-nqt-2026',
+        'mnc-amazon-aws-2026',
+        'mnc-google-2026',
+        'mnc-infosys-dse-2026',
+    ];
+}
+
 // True when another SEO plugin already emits robots/schema, so we don't duplicate.
 function tj_pro_seo_plugin_active() {
     return defined('WPSEO_VERSION')      // Yoast
@@ -184,6 +196,34 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('tj-pro-resume', TJ_PRO_URL . 'js/modules/resume-builder.js', [], '2026.1.0', true);
     wp_enqueue_script('tj-pro-search', TJ_PRO_URL . 'js/modules/search-filter.js', ['tj-pro-jobs-data', 'tj-pro-drawer'], '2026.1.0', true);
     wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume'], '2026.1.0', true);
+
+    // Feed the real AdSense ids into the app so every JS-rendered ad slot (jobs feed,
+    // MNC hub) uses the same values as the PHP templates. Changing a slot in WordPress
+    // options then updates the whole site without editing any JS.
+    $tj_ads = [
+        'client'      => get_option('tjads_pub_id', 'ca-pub-8459363476525914'),
+        'displaySlot' => get_option('tjads_slot_display', '9876543210'),
+        'articleSlot' => get_option('tjads_slot_article', '5555555555'),
+        'feedSlot'    => get_option('tjads_slot_feed', '1234567890'),
+    ];
+
+    // If an MNC drive has been published as a real post (slug == the drive id, set by
+    // publish_mnc_drives.py), hand the app its permalink so the card opens that full
+    // page instead of the in-page drawer.
+    $tj_drive_urls = [];
+    foreach (tj_pro_mnc_drive_ids() as $drive_id) {
+        $drive_post = get_page_by_path($drive_id, OBJECT, 'post');
+        if ($drive_post && $drive_post->post_status === 'publish') {
+            $tj_drive_urls[$drive_id] = get_permalink($drive_post);
+        }
+    }
+
+    wp_add_inline_script(
+        'tj-pro-app',
+        'window.TJ_ADS = ' . wp_json_encode($tj_ads) . ';'
+        . 'window.TJ_DRIVE_URLS = ' . wp_json_encode((object) $tj_drive_urls) . ';',
+        'before'
+    );
 
     // Pass dynamic WordPress Job listings if available.
     // Jobs are identified by category, NOT by the scraper's _company_name post meta:

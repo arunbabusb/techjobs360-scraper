@@ -478,14 +478,24 @@ def generate_rich_seo_job_content(job):
 <!-- /wp:html -->"""
     return content
 
-def publish_job_post(job, cat_map):
+def publish_job_post(job, cat_map, content=None, slug=None):
+    """Publish a job (or an MNC drive) as a WordPress post.
+
+    content: pre-built HTML body. Defaults to generate_rich_seo_job_content(job).
+             Callers with richer source data (e.g. MNC drives, which carry cadre
+             tables and test patterns) can supply their own; the same word-count
+             gate still applies, so custom content can't bypass the SEO floor.
+    slug:    optional post_name. Used by publish_mnc_drives.py to set the slug to the
+             drive id, which is how the portal finds a drive's published page.
+    """
     title = job['title']
     company = job.get('company', 'Top Tech MNC')
     location = job.get('location', 'Bengaluru, Karnataka, India')
     salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA')
-    
+
     categories = resolve_job_categories(title, company, location, cat_map)
-    content = generate_rich_seo_job_content(job)
+    if content is None:
+        content = generate_rich_seo_job_content(job)
 
     # SEO / Google helpful-content gate: never publish thin job posts.
     word_count = _visible_word_count(content)
@@ -507,7 +517,9 @@ def publish_job_post(job, cat_map):
             'fsp_salary': salary
         }
     }
-    
+    if slug:
+        payload['slug'] = slug
+
     try:
         req = urllib.request.Request(
             f"{WP_URL}/wp-json/wp/v2/posts",

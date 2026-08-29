@@ -1,6 +1,22 @@
 /**
  * TechJobs360 - Main App Orchestrator & Mobile Sheet Handler (Enhanced Mobile UX)
  */
+
+// AdSense identifiers. The plugin overwrites this via wp_add_inline_script with the
+// real values from WP options (tjads_pub_id / tjads_slot_*), so changing a slot in
+// WordPress updates every ad slot the app renders — no need to edit this file.
+// These defaults only apply if that injection is missing.
+window.TJ_ADS = window.TJ_ADS || {
+  client: 'ca-pub-8459363476525914',
+  displaySlot: '9876543210',
+  articleSlot: '5555555555',
+  feedSlot: '1234567890'
+};
+
+// Map of MNC drive id -> real published page URL, injected by the plugin when a drive
+// has been published as a WordPress post. Empty until those posts exist.
+window.TJ_DRIVE_URLS = window.TJ_DRIVE_URLS || {};
+
 document.addEventListener('DOMContentLoaded', () => {
   // Ensure Light Mode is permanently active
   document.documentElement.setAttribute('data-theme', 'light');
@@ -148,6 +164,17 @@ document.addEventListener('DOMContentLoaded', () => {
         <p style="font-size: 0.92rem;">Comprehensive syllabi, package breakdowns, and official direct application portals for major IT & Product MNCs.</p>
       </div>
 
+      <!-- Leaderboard ad above the drive grid -->
+      <div class="tj-ad-wrap" style="margin-bottom: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
+        <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="${TJ_ADS.client}"
+             data-ad-slot="${TJ_ADS.displaySlot}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+      </div>
+
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
         ${MNC_DRIVES_DATABASE.map((drive, index) => `
           <div class="tj-job-card" data-drive-id="${drive.id}" role="button" tabindex="0" aria-label="View details for ${drive.company} ${drive.badge}">
@@ -186,18 +213,29 @@ document.addEventListener('DOMContentLoaded', () => {
               Open Official Registration Portal ↗
             </a>
           </div>
-          ${(index + 1) % 3 === 0 && (index + 1) !== MNC_DRIVES_DATABASE.length ? `
+          ${(index + 1) % 2 === 0 && (index + 1) !== MNC_DRIVES_DATABASE.length ? `
           <div class="tj-ad-wrap" style="padding: 1rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); text-align: center;">
             <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Sponsored Career Partner</div>
             <ins class="adsbygoogle"
                  style="display:block"
                  data-ad-format="fluid"
                  data-ad-layout-key="-fb+5w+4e-db+86"
-                 data-ad-client="ca-pub-8459363476525914"
-                 data-ad-slot="1234567890"></ins>
+                 data-ad-client="${TJ_ADS.client}"
+                 data-ad-slot="${TJ_ADS.feedSlot}"></ins>
           </div>
           ` : ''}
         `).join('')}
+      </div>
+
+      <!-- Closing ad below the drive grid -->
+      <div class="tj-ad-wrap" style="margin-top: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
+        <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored</div>
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="${TJ_ADS.client}"
+             data-ad-slot="${TJ_ADS.articleSlot}"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
       </div>
     `;
 
@@ -209,9 +247,16 @@ document.addEventListener('DOMContentLoaded', () => {
       } catch (e) {}
     }
 
-    // Open the same job detail drawer used by regular job cards.
+    // Prefer a real published drive page (its own indexable URL, full write-up and
+    // apply button) when one exists; fall back to the detail drawer otherwise.
     const openDriveCard = (card) => {
-      const drive = MNC_DRIVES_DATABASE.find(d => d.id === card.getAttribute('data-drive-id'));
+      const driveId = card.getAttribute('data-drive-id');
+      const realUrl = window.TJ_DRIVE_URLS && window.TJ_DRIVE_URLS[driveId];
+      if (realUrl) {
+        window.location.assign(realUrl);
+        return;
+      }
+      const drive = MNC_DRIVES_DATABASE.find(d => d.id === driveId);
       if (drive && window.JobDrawer) JobDrawer.open(driveToJobObject(drive));
     };
     container.querySelectorAll('[data-drive-id]').forEach(card => {
