@@ -1,0 +1,184 @@
+<?php
+/*
+Plugin Name: TechJobs360 Industrial Pro Suite 2026
+Plugin URI: https://techjobs360.com
+Description: Industrial-Standard Frontend Portal for TechJobs360. Permanent High-Contrast Light Theme, Mobile-First Ergonomics, Google Search & Discover Schema.org Integration, Slide-Over Job Drawer, FY 2026-27 In-Hand Salary Calculator, and ATS Resume Builder.
+Version: 2026.1.0
+Author: TechJobs360 Engineering
+Author URI: https://techjobs360.com
+License: GPL2
+*/
+
+if (!defined('ABSPATH')) exit;
+
+define('TJ_PRO_PATH', plugin_dir_path(__FILE__));
+define('TJ_PRO_URL', plugin_dir_url(__FILE__));
+
+// =========================================================================
+// 1. INJECT GOOGLE SEO, DISCOVER & SCHEMA.ORG JSON-LD METADATA
+// =========================================================================
+add_action('wp_head', function () {
+    ?>
+    <!-- Googlebot & Discover Directives -->
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#4F46E5">
+
+    <!-- Preconnect Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "<?php echo home_url('/#organization'); ?>",
+          "name": "TechJobs360",
+          "url": "<?php echo home_url('/'); ?>"
+        },
+        {
+          "@type": "WebSite",
+          "@id": "<?php echo home_url('/#website'); ?>",
+          "url": "<?php echo home_url('/'); ?>",
+          "name": "TechJobs360",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "<?php echo home_url('/?s={search_term_string}'); ?>",
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "<?php echo home_url('/#faq'); ?>",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "When will TCS NQT 2026 Batch registrations open?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "TCS National Qualifier Test (NQT) for the 2026 batch is actively ongoing for Ninja (₹3.36 LPA), Digital (₹7.0 LPA), and Prime (₹11.5 LPA) cadres."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is In-Hand Monthly Salary calculated under FY 2026-27 New Tax Slabs?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Under Section 115BAC for FY 2026-27, salaried employees receive a ₹75,000 Standard Deduction. Taxable income up to ₹7 Lakhs incurs zero tax with Section 87A rebate."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <?php
+}, 1);
+
+// =========================================================================
+// 2. ENQUEUE PORTAL ASSETS
+// =========================================================================
+add_action('wp_enqueue_scripts', function () {
+    wp_enqueue_style('tj-pro-design', TJ_PRO_URL . 'css/design-system.css', [], '2026.1.0');
+    wp_enqueue_style('tj-pro-components', TJ_PRO_URL . 'css/components.css', ['tj-pro-design'], '2026.1.0');
+    wp_enqueue_style('tj-pro-responsive', TJ_PRO_URL . 'css/responsive.css', ['tj-pro-components'], '2026.1.0');
+
+    wp_enqueue_script('tj-pro-jobs-data', TJ_PRO_URL . 'js/data/jobs-data.js', [], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-mnc-data', TJ_PRO_URL . 'js/data/mnc-drives-data.js', [], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-tracker', TJ_PRO_URL . 'js/modules/tracker.js', [], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-drawer', TJ_PRO_URL . 'js/modules/drawer.js', ['tj-pro-tracker'], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-calc', TJ_PRO_URL . 'js/modules/salary-calculator.js', [], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-resume', TJ_PRO_URL . 'js/modules/resume-builder.js', [], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-search', TJ_PRO_URL . 'js/modules/search-filter.js', ['tj-pro-jobs-data', 'tj-pro-drawer'], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume'], '2026.1.0', true);
+
+    // Pass dynamic WordPress Job listings if available
+    $wp_jobs = [];
+    $query = new WP_Query([
+        'post_type' => 'job_listing',
+        'posts_per_page' => 50,
+        'post_status' => 'publish'
+    ]);
+
+    if ($query->have_posts()) {
+        while ($query->have_posts()) {
+            $query->the_post();
+            $id = get_the_ID();
+            $wp_jobs[] = [
+                'id' => 'wp-' . $id,
+                'title' => get_the_title(),
+                'company' => get_post_meta($id, '_company_name', true) ?: 'Verified Tech Partner',
+                'companyLogo' => substr(get_the_title(), 0, 1),
+                'logoColor' => '#4F46E5',
+                'verified' => true,
+                'featured' => is_sticky(),
+                'isMncDrive' => false,
+                'batch' => '2025 & 2026 Batch',
+                'batchYears' => ['2026', '2025'],
+                'roleCategory' => 'software-engineering',
+                'workMode' => get_post_meta($id, '_job_location', true) ?: 'Remote',
+                'location' => get_post_meta($id, '_job_location', true) ?: 'India / Remote',
+                'country' => 'India',
+                'experience' => '0 - 2 Years',
+                'ctcRange' => '₹8L – ₹24L PA',
+                'ctcMin' => 8,
+                'ctcMax' => 24,
+                'basePay' => '₹8,00,000+',
+                'joiningBonus' => 'Applicable',
+                'stocks' => 'N/A',
+                'postedDate' => human_time_diff(get_the_time('U'), current_time('timestamp')) . ' ago',
+                'applyUrl' => get_permalink($id),
+                'skills' => ['Java', 'Python', 'React', 'SQL'],
+                'description' => wp_strip_all_tags(get_the_excerpt() ?: get_the_content()),
+                'eligibility' => [
+                    'degree' => 'B.Tech / B.E / MCA / M.Tech',
+                    'cgpa' => '60% or 6.0 CGPA',
+                    'batchesAllowed' => '2024, 2025, 2026 Batches'
+                ],
+                'interviewRounds' => [
+                    ['round' => 'Round 1: Online Assessment', 'details' => 'Aptitude and Coding questions.'],
+                    ['round' => 'Round 2: Technical Interview', 'details' => 'Core concepts, projects, and live problem-solving.']
+                ]
+            ];
+        }
+        wp_reset_postdata();
+    }
+
+    if (!empty($wp_jobs)) {
+        wp_add_inline_script('tj-pro-jobs-data', 'if (typeof TECH_JOBS_DATABASE !== "undefined") { TECH_JOBS_DATABASE.unshift(...' . json_encode($wp_jobs) . '); }', 'after');
+    }
+});
+
+// =========================================================================
+// 3. SHORTCODES FOR SEAMLESS EMBEDDING
+// =========================================================================
+add_shortcode('techjobs360_portal', function () {
+    ob_start();
+    include TJ_PRO_PATH . 'templates/portal-template.php';
+    return ob_get_clean();
+});
+
+add_shortcode('techjobs360_salary_calc', function () {
+    return '<div id="salary-calc-standalone"><script>document.addEventListener("DOMContentLoaded", function() { SalaryCalculator.renderUI("salary-calc-standalone"); });</script></div>';
+});
+
+add_shortcode('techjobs360_resume_builder', function () {
+    return '<div id="resume-builder-standalone"><script>document.addEventListener("DOMContentLoaded", function() { ResumeBuilder.renderUI("resume-builder-standalone"); });</script></div>';
+});
+
+// =========================================================================
+// 4. AUTO-OVERRIDE HOMEPAGE OPTION
+// =========================================================================
+add_action('template_include', function ($template) {
+    if (is_front_page() || is_home()) {
+        $override = get_option('tj_override_homepage', 'yes');
+        if ($override === 'yes' && file_exists(TJ_PRO_PATH . 'templates/portal-template.php')) {
+            return TJ_PRO_PATH . 'templates/portal-template.php';
+        }
+    }
+    return $template;
+});
