@@ -109,6 +109,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Adapt an MNC drive record into the job-shaped object JobDrawer.populate() expects,
+  // so a drive card can open the same slide-over detail view as a regular job card.
+  function driveToJobObject(drive) {
+    return {
+      id: drive.id,
+      title: `${drive.company} — ${drive.badge}`,
+      company: drive.company,
+      companyLogo: drive.company.charAt(0),
+      logoColor: 'var(--brand-primary)',
+      ctcRange: drive.cadres.map(c => c.ctc).join(' • '),
+      location: 'India (Multiple Locations)',
+      batch: drive.badge,
+      applyUrl: drive.directLink,
+      description: `${drive.status}. Hiring cadres: ${drive.cadres.map(c => `${c.name} (${c.role}) — ${c.ctc}`).join('; ')}.`,
+      skills: [],
+      eligibility: {
+        degree: drive.eligibility,
+        cgpa: '',
+        batchesAllowed: ''
+      },
+      interviewRounds: drive.testPattern.map(p => ({
+        round: `${p.section} (${p.duration})`,
+        details: p.topics
+      }))
+    };
+  }
+  window.driveToJobObject = driveToJobObject;
+
   // Render MNC Drives View
   function renderMncDrivesHub() {
     const container = document.getElementById('mnc-hub-container');
@@ -122,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
         ${MNC_DRIVES_DATABASE.map((drive, index) => `
-          <div class="tj-job-card">
+          <div class="tj-job-card" data-drive-id="${drive.id}" role="button" tabindex="0" aria-label="View details for ${drive.company} ${drive.badge}">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
               <div>
                 <h3 style="font-size: 1.2rem; margin-bottom: 0.2rem;">${drive.company}</h3>
@@ -154,7 +182,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <strong>Eligibility:</strong> ${drive.eligibility}
             </div>
 
-            <a href="${drive.directLink}" target="_blank" class="tj-card-apply-btn" style="display: block; text-align: center; text-decoration: none;">
+            <a href="${drive.directLink}" target="_blank" onclick="event.stopPropagation()" class="tj-card-apply-btn" style="display: block; text-align: center; text-decoration: none;">
               Open Official Registration Portal ↗
             </a>
           </div>
@@ -180,6 +208,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       } catch (e) {}
     }
+
+    // Open the same job detail drawer used by regular job cards.
+    const openDriveCard = (card) => {
+      const drive = MNC_DRIVES_DATABASE.find(d => d.id === card.getAttribute('data-drive-id'));
+      if (drive && window.JobDrawer) JobDrawer.open(driveToJobObject(drive));
+    };
+    container.querySelectorAll('[data-drive-id]').forEach(card => {
+      card.addEventListener('click', () => openDriveCard(card));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDriveCard(card);
+        }
+      });
+    });
   }
 
   // Render Saved Jobs & Pipeline Tracker

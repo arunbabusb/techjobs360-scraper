@@ -166,8 +166,24 @@ def generate_rich_seo_job_content(job):
     company = job.get('company') or 'Top Tech MNC'
     location = job.get('location') or 'Bengaluru, Karnataka, India / Remote'
     salary = job.get('salary') or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
-    apply_url = job.get('apply_url') or 'https://www.techjobs360.com/jobs/'
     raw_desc = job.get('description') or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
+
+    # Never claim a generic/self-referential link is the "official" employer portal —
+    # that was a real, live bug: most published jobs had no real apply_url and fell
+    # back to linking techjobs360.com back to itself, presented as if it were the
+    # verified employer link. When we don't have a genuine external URL, be honest
+    # about it: offer a real, working Google search for the employer's own careers
+    # page instead of a dead internal loop dressed up as a direct apply link.
+    raw_apply_url = (job.get('apply_url') or '').strip()
+    has_real_apply_url = bool(raw_apply_url) and 'techjobs360.com' not in raw_apply_url
+    if has_real_apply_url:
+        apply_url = raw_apply_url
+        apply_cta_label = '👉 Apply on Official Company Career Portal &rarr;'
+        apply_cta_note = '100% Free & Verified Official Application Link'
+    else:
+        apply_url = 'https://www.google.com/search?q=' + urllib.parse.quote(f'{company} careers {title}')
+        apply_cta_label = f'🔎 Search {company}&#8217;s Official Careers Page &rarr;'
+        apply_cta_note = "We don't have a direct verified link for this role yet — this searches for it. Always confirm you're on the employer's real domain before applying."
 
     # ---- Structured data: JobPosting + FAQPage (built as dicts to avoid f-string brace issues) ----
     posted_dt = datetime.now()
@@ -186,7 +202,6 @@ def generate_rich_seo_job_content(job):
         "hiringOrganization": {
             "@type": "Organization",
             "name": company,
-            "sameAs": apply_url,
         },
         "jobLocation": {
             "@type": "Place",
@@ -197,8 +212,13 @@ def generate_rich_seo_job_content(job):
             },
         },
         "directApply": False,
-        "url": apply_url,
     }
+    # Only claim a real link as the org's own URL / the posting's URL — a Google
+    # search fallback isn't the employer's official page and shouldn't be presented
+    # as one in structured data either.
+    if has_real_apply_url:
+        job_posting["hiringOrganization"]["sameAs"] = apply_url
+        job_posting["url"] = apply_url
     if sal_min:
         job_posting["baseSalary"] = {
             "@type": "MonetaryAmount",
@@ -216,7 +236,11 @@ def generate_rich_seo_job_content(job):
         "@type": "FAQPage",
         "mainEntity": [
             {"@type": "Question", "name": f"Is the {title} opening at {company} genuine and free to apply?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"Yes. TechJobs360 links only to the official {company} career portal for this {title} role. We never charge candidates any fee, and legitimate employers never ask for payment to apply."}},
+             "acceptedAnswer": {"@type": "Answer", "text": (
+                 f"TechJobs360 links only to the official {company} career portal for this {title} role."
+                 if has_real_apply_url else
+                 f"We don't yet have a direct verified link for this {title} role — the apply button searches for {company}'s official careers page instead. Always confirm you're on the employer's real domain before applying."
+             ) + " We never charge candidates any fee, and legitimate employers never ask for payment to apply."}},
             {"@type": "Question", "name": f"What is the salary for the {title} role at {company}?",
              "acceptedAnswer": {"@type": "Answer", "text": f"The indicative annual CTC for this {title} position is {salary}. Actual compensation depends on your experience, interview performance, and location ({location}); confirm the exact package on the official offer."}},
             {"@type": "Question", "name": f"Who is eligible to apply for {title} at {company}?",
@@ -224,7 +248,11 @@ def generate_rich_seo_job_content(job):
             {"@type": "Question", "name": f"What is the interview process for {title} at {company}?",
              "acceptedAnswer": {"@type": "Answer", "text": "Most technology hiring runs an online coding assessment, one or two technical interviews covering DSA and system design, and a final HR/managerial round. Details vary by role and are confirmed by the employer."}},
             {"@type": "Question", "name": "How do I apply for this job?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"Use the 'Apply on Official Company Career Portal' button on this page to go directly to the genuine {company} application link. Prepare an ATS-friendly resume before applying."}},
+             "acceptedAnswer": {"@type": "Answer", "text": (
+                 f"Use the apply button on this page to go directly to the genuine {company} application link."
+                 if has_real_apply_url else
+                 f"Use the apply button on this page to search for {company}'s official careers page, since we don't have a direct verified link for this role yet."
+             ) + " Prepare an ATS-friendly resume before applying."}},
         ],
     }
 
@@ -368,8 +396,8 @@ def generate_rich_seo_job_content(job):
 
     <!-- Official Apply CTA Button -->
     <div style="text-align: center; margin: 24px 0 16px 0;">
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 16.5px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block;">👉 Apply on Official Company Career Portal &rarr;</a>
-        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">100% Free & Verified Official Application Link</div>
+        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 16.5px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block;">{apply_cta_label}</a>
+        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">{apply_cta_note}</div>
     </div>
 
     <!-- Section 12 -->
@@ -423,11 +451,11 @@ def generate_rich_seo_job_content(job):
     <!-- Section 18: FAQ -->
     <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">18. Frequently Asked Questions</h2>
     <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
-        <p style="margin-bottom: 10px;"><strong>Is the {title} opening at {company} genuine and free to apply?</strong><br />Yes. We link only to the official {company} career portal, and TechJobs360 never charges candidates a fee. Legitimate employers never ask you to pay to apply.</p>
+        <p style="margin-bottom: 10px;"><strong>Is the {title} opening at {company} genuine and free to apply?</strong><br />{"We link only to the official " + company + " career portal for this role." if has_real_apply_url else "We don&#8217;t yet have a direct verified link for this role &mdash; the apply button above searches for " + company + "&#8217;s official careers page instead. Always confirm you&#8217;re on the employer&#8217;s real domain before applying."} TechJobs360 never charges candidates a fee, and legitimate employers never ask you to pay to apply.</p>
         <p style="margin-bottom: 10px;"><strong>What is the salary for the {title} role at {company}?</strong><br />The indicative annual CTC is {salary}. Actual pay depends on your experience, interview performance, and location ({location}); confirm the exact figure in the official offer.</p>
         <p style="margin-bottom: 10px;"><strong>Who is eligible to apply?</strong><br />Typically B.E/B.Tech/MCA graduates from the 2024–2026 batches with a strong grasp of DSA and one modern language. Check the official portal for exact eligibility.</p>
         <p style="margin-bottom: 10px;"><strong>What is the interview process?</strong><br />Usually an online coding assessment, one or two technical interviews on DSA and design, and a final HR round. Details are confirmed by {company}.</p>
-        <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />Use the official apply button above to reach the genuine {company} application link, after preparing an ATS-friendly resume.</p>
+        <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />{"Use the official apply button above to reach the genuine " + company + " application link" if has_real_apply_url else "Use the apply button above to search for " + company + "&#8217;s official careers page, since we don&#8217;t have a direct verified link for this role yet"}, after preparing an ATS-friendly resume.</p>
     </div>
 
     <!-- Conclusion -->
