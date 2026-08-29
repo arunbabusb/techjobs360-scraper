@@ -216,7 +216,7 @@
           </div>
 
           <!-- Google AdSense Sidebar Display Unit -->
-          <div style="margin-top: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
+          <div class="tj-ad-wrap" style="margin-top: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
             <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored</div>
             <!-- Google AdSense 300x250 Responsive Slot -->
             <ins class="adsbygoogle"
@@ -396,7 +396,7 @@
       </div>
 
       <!-- AdSense Inside Drawer -->
-      <div style="margin-top: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
+      <div class="tj-ad-wrap" style="margin-top: 1.5rem; padding: 0.75rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-md); text-align: center;">
         <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored Ad</div>
         <ins class="adsbygoogle"
              style="display:block"
