@@ -404,19 +404,43 @@ def fetch_apify_jobs():
         log("No APIFY_API_KEY found, skipping scraper.")
         return []
     
-    # Example dataset or actor run - pulling latest from Apify dataset
-    DATASET_ID = "GGRvqDpvXgjeWXzd7"
-    log("Fetching fresh jobs from Apify Scraper...")
+    log("Dynamically discovering latest successful Apify scraper runs...")
+    headers = {"Authorization": f"Bearer {APIFY_KEY}"}
+    
+    # 1. First attempt: Find the dataset from the most recent successful run
     try:
-        url = f"https://api.apify.com/v2/datasets/{DATASET_ID}/items?format=json&clean=true&limit=15"
-        req = urllib.request.Request(url, headers={"Authorization": f"Bearer {APIFY_KEY}"})
-        with urllib.request.urlopen(req, timeout=30) as res:
-            items = json.loads(res.read())
-            log(f"Fetched {len(items)} raw jobs from Apify.")
-            return items
+        runs_url = "https://api.apify.com/v2/actor-runs?status=SUCCEEDED&desc=true&limit=3"
+        req = urllib.request.Request(runs_url, headers=headers)
+        with urllib.request.urlopen(req, timeout=20) as res:
+            runs_data = json.loads(res.read()).get("data", {}).get("items", [])
+            for run in runs_data:
+                ds_id = run.get("defaultDatasetId")
+                if ds_id:
+                    items_url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=25"
+                    req_items = urllib.request.Request(items_url, headers=headers)
+                    with urllib.request.urlopen(req_items, timeout=25) as ds_res:
+                        items = json.loads(ds_res.read())
+                        if items and len(items) > 0:
+                            log(f"Fetched {len(items)} fresh jobs from latest Apify Run ({run.get('actId')}, Dataset: {ds_id}).")
+                            return items
     except Exception as e:
-        log(f"Apify Error: {e}")
-        return []
+        log(f"Dynamic run discovery note: {e}")
+
+    # 2. Fallback to known active dataset IDs
+    fallback_datasets = ["a48OqpJAoeNEcroCJ", "AAjmJn90NXG5PoYaj", "GGRvqDpvXgjeWXzd7"]
+    for ds_id in fallback_datasets:
+        try:
+            url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=25"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=25) as res:
+                items = json.loads(res.read())
+                if items:
+                    log(f"Fetched {len(items)} raw jobs from Apify fallback dataset {ds_id}.")
+                    return items
+        except Exception as e:
+            log(f"Apify Fallback Note: {e}")
+
+    return []
 
 def job_exists(title):
     enc = urllib.parse.quote(title[:40])
@@ -440,7 +464,7 @@ def run_pipeline():
     raw_jobs = fetch_apify_jobs()
     published = 0
     for raw in raw_jobs:
-        if published >= 5: # Limit per run to avoid timeout/spam
+        if published >= 8: # Optimal batch size per run
             break
             
         title = raw.get("title", "").strip()
@@ -451,20 +475,38 @@ def run_pipeline():
         if job_exists(full_title):
             continue
             
+        # Extract full, complete description HTML / Text without truncation
+        full_description = (
+            raw.get("descriptionHtml") or 
+            raw.get("description") or 
+            raw.get("descriptionText") or 
+            ""
+        ).strip()
+        
+        apply_url = (
+            raw.get("applyUrl") or 
+            raw.get("link") or 
+            raw.get("url") or 
+            "https://techjobs360.com/jobs/"
+        ).strip()
+        
+        salary = raw.get("salary") or raw.get("salaryRange") or "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)"
+        location = raw.get("location") or raw.get("place") or "Bengaluru, Hyderabad, Pune, India / Remote"
+        
         job_dict = {
             'title': full_title,
             'company': company,
-            'location': raw.get("location", "India / Remote").strip(),
-            'description': raw.get("descriptionText", raw.get("descriptionHtml", ""))[:1500],
-            'apply_url': raw.get("link", raw.get("applyUrl", "https://techjobs360.com")).strip(),
-            'salary': raw.get("salary", "₹8,00,000 – ₹18,00,000 PA").strip() or "Market Standard CTC"
+            'location': location.strip(),
+            'description': full_description, # Complete, un-cut job description!
+            'apply_url': apply_url,
+            'salary': str(salary).strip()
         }
         
-        log(f"Processing new job: {full_title}")
+        log(f"Processing new deep technical job: {full_title}")
         success = publish_job_post(job_dict, cat_map)
         if success:
             published += 1
-            time.sleep(5) # Rate limit Gemini API
+            time.sleep(2)
             
     try:
         urllib.request.urlopen(f"{WP_URL}/wp-cron.php?doing_wp_cron", timeout=10)
@@ -475,7 +517,7 @@ def run_pipeline():
     prewarm_litespeed_cache()
     
     log("\n" + "=" * 70)
-    log(f"✅ Ingestion Pipeline Finished. Published {published} new jobs.")
+    log(f"✅ Ingestion Pipeline Finished. Published {published} deep technical masterclass jobs.")
     log("=" * 70)
 
 if __name__ == "__main__":
