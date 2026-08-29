@@ -123,6 +123,43 @@ def resolve_job_categories(title, company, location, cat_map):
 MIN_JOB_WORDS = 3000  # SEO / Google helpful-content floor for a published job post.
 
 
+def _plain_text(value, limit=None, escape=True):
+    """Reduce arbitrary source text to safe, tag-free plain text for embedding in HTML.
+
+    escape=True (default) HTML-escapes the result for interpolation into the page body.
+    Pass escape=False for JSON-LD values, where json.dumps does its own escaping and
+    HTML entities would show up literally in the structured data.
+
+    This exists because of a real production bug: job descriptions had been populated
+    with raw HTML scraped from an earlier version of a generated page, truncated
+    mid-markup. That left an UNCLOSED <style> tag inside the description, and because
+    the description was interpolated into the page as-is, the browser treated
+    everything after it as CSS — silently swallowing the rest of the article,
+    including the apply button and every ad below it. 109 of 110 live job posts were
+    affected.
+
+    So: strip script/style blocks (closed OR unclosed), strip all remaining tags,
+    decode entities, then re-escape. The result can never introduce markup.
+    """
+    import re
+    import html as _html
+    text = str(value or '')
+    # Remove complete script/style blocks first.
+    text = re.sub(r'(?is)<script.*?</script>', ' ', text)
+    text = re.sub(r'(?is)<style.*?</style>', ' ', text)
+    # Then drop any UNCLOSED script/style block and everything after it — that
+    # trailing content is CSS/JS source, not prose, and is what broke the pages.
+    text = re.sub(r'(?is)<script[\s>].*$', ' ', text)
+    text = re.sub(r'(?is)<style[\s>].*$', ' ', text)
+    text = re.sub(r'<!--.*?-->', ' ', text, flags=re.S)
+    text = re.sub(r'<[^>]*>', ' ', text)          # remaining tags, incl. a trailing '<div'
+    text = _html.unescape(text)
+    text = re.sub(r'\s+', ' ', text).strip()
+    if limit and len(text) > limit:
+        text = text[:limit].rsplit(' ', 1)[0] + '…'
+    return _html.escape(text, quote=True) if escape else text
+
+
 def _visible_word_count(html_content):
     """Count human-visible words, excluding scripts/styles/JSON-LD and HTML tags."""
     import re
@@ -162,11 +199,14 @@ def generate_rich_seo_job_content(job):
 
     # Use `or` so empty strings fall back to meaningful defaults (job.get(k, default)
     # returns "" when the key exists but is blank, which would starve the content).
-    title = job.get('title') or 'Software Engineering Opening'
-    company = job.get('company') or 'Top Tech MNC'
-    location = job.get('location') or 'Bengaluru, Karnataka, India / Remote'
-    salary = job.get('salary') or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
-    raw_desc = job.get('description') or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
+    # Every one of these is interpolated straight into the page body, so each is run
+    # through _plain_text(): source data has in practice contained raw HTML/CSS, and
+    # embedding that unescaped silently truncated the rendered page (see _plain_text).
+    title = _plain_text(job.get('title')) or 'Software Engineering Opening'
+    company = _plain_text(job.get('company')) or 'Top Tech MNC'
+    location = _plain_text(job.get('location')) or 'Bengaluru, Karnataka, India / Remote'
+    salary = _plain_text(job.get('salary')) or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
+    raw_desc = _plain_text(job.get('description'), limit=1200) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
 
     # Never claim a generic/self-referential link is the "official" employer portal —
     # that was a real, live bug: most published jobs had no real apply_url and fell
@@ -185,6 +225,14 @@ def generate_rich_seo_job_content(job):
         apply_cta_label = f'🔎 Search {company}&#8217;s Official Careers Page &rarr;'
         apply_cta_note = "We don't have a direct verified link for this role yet — this searches for it. Always confirm you're on the employer's real domain before applying."
 
+    # Unescaped variants for JSON-LD (json.dumps handles its own escaping; HTML
+    # entities would otherwise appear literally in the structured data).
+    title_ld = _plain_text(job.get('title'), escape=False) or 'Software Engineering Opening'
+    company_ld = _plain_text(job.get('company'), escape=False) or 'Top Tech MNC'
+    location_ld = _plain_text(job.get('location'), escape=False) or 'Bengaluru, Karnataka, India / Remote'
+    salary_ld = _plain_text(job.get('salary'), escape=False) or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
+    desc_ld = _plain_text(job.get('description'), limit=1200, escape=False) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
+
     # ---- Structured data: JobPosting + FAQPage (built as dicts to avoid f-string brace issues) ----
     posted_dt = datetime.now()
     posted = posted_dt.strftime('%Y-%m-%d')
@@ -194,20 +242,20 @@ def generate_rich_seo_job_content(job):
     job_posting = {
         "@context": "https://schema.org/",
         "@type": "JobPosting",
-        "title": title,
-        "description": raw_desc,
+        "title": title_ld,
+        "description": desc_ld,
         "datePosted": posted,
         "validThrough": valid_through,
         "employmentType": "FULL_TIME",
         "hiringOrganization": {
             "@type": "Organization",
-            "name": company,
+            "name": company_ld,
         },
         "jobLocation": {
             "@type": "Place",
             "address": {
                 "@type": "PostalAddress",
-                "addressLocality": location,
+                "addressLocality": location_ld,
                 "addressCountry": "IN",
             },
         },
@@ -235,23 +283,23 @@ def generate_rich_seo_job_content(job):
         "@context": "https://schema.org/",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": f"Is the {title} opening at {company} genuine and free to apply?",
+            {"@type": "Question", "name": f"Is the {title_ld} opening at {company_ld} genuine and free to apply?",
              "acceptedAnswer": {"@type": "Answer", "text": (
-                 f"TechJobs360 links only to the official {company} career portal for this {title} role."
+                 f"TechJobs360 links only to the official {company_ld} career portal for this {title_ld} role."
                  if has_real_apply_url else
-                 f"We don't yet have a direct verified link for this {title} role — the apply button searches for {company}'s official careers page instead. Always confirm you're on the employer's real domain before applying."
+                 f"We don't yet have a direct verified link for this {title_ld} role — the apply button searches for {company_ld}'s official careers page instead. Always confirm you're on the employer's real domain before applying."
              ) + " We never charge candidates any fee, and legitimate employers never ask for payment to apply."}},
-            {"@type": "Question", "name": f"What is the salary for the {title} role at {company}?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"The indicative annual CTC for this {title} position is {salary}. Actual compensation depends on your experience, interview performance, and location ({location}); confirm the exact package on the official offer."}},
-            {"@type": "Question", "name": f"Who is eligible to apply for {title} at {company}?",
+            {"@type": "Question", "name": f"What is the salary for the {title_ld} role at {company_ld}?",
+             "acceptedAnswer": {"@type": "Answer", "text": f"The indicative annual CTC for this {title_ld} position is {salary_ld}. Actual compensation depends on your experience, interview performance, and location ({location_ld}); confirm the exact package on the official offer."}},
+            {"@type": "Question", "name": f"Who is eligible to apply for {title_ld} at {company_ld}?",
              "acceptedAnswer": {"@type": "Answer", "text": "Typically B.E/B.Tech/MCA graduates from the 2024, 2025, and 2026 batches with a strong grasp of data structures, algorithms, and at least one modern programming language. Check the official portal for exact eligibility."}},
-            {"@type": "Question", "name": f"What is the interview process for {title} at {company}?",
+            {"@type": "Question", "name": f"What is the interview process for {title_ld} at {company_ld}?",
              "acceptedAnswer": {"@type": "Answer", "text": "Most technology hiring runs an online coding assessment, one or two technical interviews covering DSA and system design, and a final HR/managerial round. Details vary by role and are confirmed by the employer."}},
             {"@type": "Question", "name": "How do I apply for this job?",
              "acceptedAnswer": {"@type": "Answer", "text": (
-                 f"Use the apply button on this page to go directly to the genuine {company} application link."
+                 f"Use the apply button on this page to go directly to the genuine {company_ld} application link."
                  if has_real_apply_url else
-                 f"Use the apply button on this page to search for {company}'s official careers page, since we don't have a direct verified link for this role yet."
+                 f"Use the apply button on this page to search for {company_ld}'s official careers page, since we don't have a direct verified link for this role yet."
              ) + " Prepare an ATS-friendly resume before applying."}},
         ],
     }
