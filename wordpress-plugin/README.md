@@ -41,8 +41,11 @@ modified `search-filter.js` in the path the plugin actually loads.
   links resolve via `tj_pro_page_url()` (permalink-independent).
 - **Policy pages:** on activation the plugin seeds `privacy-policy`, `terms-of-service`, and
   `editorial-policy` pages (only if absent) via `register_activation_hook`, so the footer
-  links resolve and AdSense has a live Privacy Policy. The seeded copy is starter text —
-  review and edit it in the WordPress editor.
+  links resolve and AdSense has a live Privacy Policy. The page bodies live as editable
+  HTML in `content/*.html` (3,000+ words each, covering GDPR/CCPA/DPDP, AdSense cookie
+  disclosure, and E-E-A-T / Google Search-Discover-News alignment); the seeder loads them
+  and fills the `{{DATE}}` token at activation. Review and personalise the bracketed
+  placeholders (business name, jurisdiction, editorial team) in the WordPress editor.
 - **Misc:** `wp_title()` → `wp_get_document_title()`; `substr` → `mb_substr` for the logo
   initial; removed the unused `theme.js`.
 
