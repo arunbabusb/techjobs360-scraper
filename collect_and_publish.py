@@ -33,6 +33,8 @@ import sys
 
 import ats_scraper
 from techjobs360_pipeline import (
+    WP_APP_PASS,
+    credential_report,
     get_or_create_category_ids,
     log,
     prewarm_litespeed_cache,
@@ -124,6 +126,12 @@ def main():
     ap.add_argument("--ignore-seen", action="store_true",
                     help="Republish jobs already recorded as published.")
     args = ap.parse_args()
+
+    log(f"Credential check: {credential_report()}")
+    if not WP_APP_PASS and not args.dry_run:
+        log("ERROR: No WordPress application password found — publishing will fail.")
+        log("Set one of: TECHJOBS_WP_APP_PASSWORD, WP_APP_PASS, WP_APP_PASSWORD")
+        return 1
 
     use_apify = args.with_apify and bool(os.getenv("APIFY_TOKEN"))
     if args.with_apify and not use_apify:

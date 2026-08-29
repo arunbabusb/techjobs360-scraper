@@ -60,9 +60,10 @@ jobs:
 
       - name: Collect and publish jobs
         env:
-          TECHJOBS_WP_URL:           ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME:      ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD:  ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TECHJOBS_WP_URL:           ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL }}
+          TECHJOBS_WP_USERNAME:      ${{ secrets.TECHJOBS_WP_USERNAME || secrets.WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD:  ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          WP_APP_PASS:               ${{ secrets.WP_APP_PASS || secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASSWORD }}
           TELEGRAM_BOT_TOKEN:        ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:          ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY:              ${{ secrets.INDEXNOW_KEY }}

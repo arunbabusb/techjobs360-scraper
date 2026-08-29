@@ -30,9 +30,10 @@ jobs:
 
       - name: Execute Autonomous Job Ingestion Pipeline
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || secrets.WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS || secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASSWORD }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
@@ -42,9 +43,10 @@ jobs:
 
       - name: Execute Autonomous Career Blog & SEO Engine
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || secrets.WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS || secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASSWORD }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
@@ -54,7 +56,7 @@ jobs:
 
       - name: Execute 100-Year Google Search Console Sentinel Audit
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL || 'https://www.techjobs360.com' }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |

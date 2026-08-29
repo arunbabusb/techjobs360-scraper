@@ -7,12 +7,34 @@ import urllib.request
 import urllib.parse
 from datetime import datetime
 
-WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
-WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
-WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
-INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
+def _first_env(*names, default=""):
+    """Return the first environment variable among `names` that has a value.
+
+    This repository's Actions secrets were created over time under inconsistent
+    names — the WordPress application password lives under WP_APP_PASS, while
+    most workflows asked only for TECHJOBS_WP_APP_PASSWORD and so received an
+    empty string. That mismatch is what failed the scheduled scraper, the 24/7
+    autopilot and the news bot with "Missing required environment variable(s)",
+    while the one workflow that probed several names kept working.
+
+    Accepting any of the known aliases means a correctly configured repository
+    works regardless of which name the secret was originally saved under.
+    """
+    for n in names:
+        v = os.getenv(n, "").strip()
+        if v:
+            return v
+    return default
+
+
+WP_URL      = _first_env("TECHJOBS_WP_URL", "WP_URL", default="https://www.techjobs360.com")
+WP_USERNAME = _first_env("TECHJOBS_WP_USERNAME", "WP_USERNAME", default="admin")
+WP_APP_PASS = _first_env(
+    "TECHJOBS_WP_APP_PASSWORD", "WP_APP_PASS", "WP_APP_PASSWORD", "WORDPRESS_APP_PASSWORD",
+)
+INDEXNOW_KEY = _first_env("INDEXNOW_KEY")
+TELEGRAM_BOT_TOKEN = _first_env("TELEGRAM_BOT_TOKEN", "TG_BOT_TOKEN")
+TELEGRAM_CHAT_ID   = _first_env("TELEGRAM_CHAT_ID", "TG_CHAT_ID")
 
 # These credentials must come from the environment (GitHub Actions secrets locally,
 # or your shell env). Real values were previously hardcoded here and were exposed in
@@ -25,10 +47,26 @@ _REQUIRED_SECRETS = {
 _missing = [name for name, val in _REQUIRED_SECRETS.items() if not val]
 if _missing and __name__ == "__main__":
     raise SystemExit(
-        "Missing required environment variable(s): " + ", ".join(_missing) +
-        ". Set them as GitHub Actions secrets (or in your local shell env) — "
-        "do not hardcode credentials in this file."
+        "No WordPress application password found. Set ONE of these as a GitHub "
+        "Actions secret (value = a WordPress Application Password, not your login "
+        "password): TECHJOBS_WP_APP_PASSWORD, WP_APP_PASS, WP_APP_PASSWORD, "
+        "WORDPRESS_APP_PASSWORD. Do not hardcode credentials in this file."
     )
+
+
+def credential_report():
+    """Which credentials resolved — names and presence only, never values.
+
+    Printed at the start of a run so a failure caused by a misnamed secret is
+    obvious from the log instead of surfacing as an opaque 401 later on.
+    """
+    return {
+        "wp_url": WP_URL,
+        "wp_username": WP_USERNAME,
+        "wp_app_password": "set" if WP_APP_PASS else "MISSING",
+        "indexnow_key": "set" if INDEXNOW_KEY else "not set (optional)",
+        "telegram": "set" if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID else "not set (optional)",
+    }
 
 def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
