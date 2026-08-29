@@ -60,6 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Deep-link support (e.g. /#mnc, /#calculator) so a link from a job page's nav
+  // lands on the right tab instead of always opening the default Jobs view.
+  const initialHash = window.location.hash.replace('#', '');
+  if (initialHash && views[initialHash]) {
+    switchView(initialHash);
+  }
+
   // Mobile Filter Bottom Sheet Controls
   const mobileFilterBtn = document.getElementById('mobile-filter-trigger');
   const sidebar = document.getElementById('tj-filter-sidebar');
@@ -114,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.25rem;">
-        ${MNC_DRIVES_DATABASE.map(drive => `
+        ${MNC_DRIVES_DATABASE.map((drive, index) => `
           <div class="tj-job-card">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem;">
               <div>
@@ -151,9 +158,28 @@ document.addEventListener('DOMContentLoaded', () => {
               Open Official Registration Portal ↗
             </a>
           </div>
+          ${(index + 1) % 3 === 0 && (index + 1) !== MNC_DRIVES_DATABASE.length ? `
+          <div class="tj-ad-wrap" style="padding: 1rem; background: #F8FAFC; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); text-align: center;">
+            <div style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">Sponsored Career Partner</div>
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-format="fluid"
+                 data-ad-layout-key="-fb+5w+4e-db+86"
+                 data-ad-client="ca-pub-8459363476525914"
+                 data-ad-slot="1234567890"></ins>
+          </div>
+          ` : ''}
         `).join('')}
       </div>
     `;
+
+    if (window.adsbygoogle && window.adsbygoogle.push) {
+      try {
+        container.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])').forEach(() => {
+          (adsbygoogle = window.adsbygoogle || []).push({});
+        });
+      } catch (e) {}
+    }
   }
 
   // Render Saved Jobs & Pipeline Tracker

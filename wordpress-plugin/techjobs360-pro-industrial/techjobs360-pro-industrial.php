@@ -31,6 +31,23 @@ function tj_pro_is_portal() {
     return false;
 }
 
+// The Tier-1 "company" category resolve_job_categories() in techjobs360_pipeline.py
+// always assigns exactly one of these to every scraped job post. Used both to pull
+// real job listings into the portal feed and to detect a job single page.
+function tj_pro_job_category_slugs() {
+    return [
+        'tcs-jobs', 'infosys-jobs', 'cognizant-jobs', 'harman-jobs', 'google-jobs',
+        'amazon-jobs', 'accenture-jobs', 'wipro-jobs', 'capgemini-jobs', 'cisco-jobs',
+        'oracle-jobs', 'mnc-tech-jobs',
+    ];
+}
+
+// True when the current single post is a scraped job listing (identified by category,
+// since the pipeline's postmeta is never actually persisted — see tj_pro_extract_field).
+function tj_pro_is_job_single() {
+    return is_singular('post') && has_category(tj_pro_job_category_slugs());
+}
+
 // True when another SEO plugin already emits robots/schema, so we don't duplicate.
 function tj_pro_seo_plugin_active() {
     return defined('WPSEO_VERSION')      // Yoast
@@ -139,12 +156,25 @@ add_action('wp_head', function () {
 // 2. ENQUEUE PORTAL ASSETS
 // =========================================================================
 add_action('wp_enqueue_scripts', function () {
-    if (!tj_pro_is_portal()) {
+    $is_portal = tj_pro_is_portal();
+    $is_job_single = tj_pro_is_job_single();
+    if (!$is_portal && !$is_job_single) {
         return;
     }
+
+    // Both the portal SPA and individual job pages share the same design system,
+    // so a job page visually matches the home page instead of falling back to the
+    // site theme's generic post layout.
     wp_enqueue_style('tj-pro-design', TJ_PRO_URL . 'css/design-system.css', [], '2026.1.0');
     wp_enqueue_style('tj-pro-components', TJ_PRO_URL . 'css/components.css', ['tj-pro-design'], '2026.1.0');
     wp_enqueue_style('tj-pro-responsive', TJ_PRO_URL . 'css/responsive.css', ['tj-pro-components'], '2026.1.0');
+
+    // The JS bundle below drives the portal's single-page app (search, filters,
+    // calculator, resume builder) — a job page is a plain content page and doesn't
+    // need any of it.
+    if (!$is_portal) {
+        return;
+    }
 
     wp_enqueue_script('tj-pro-jobs-data', TJ_PRO_URL . 'js/data/jobs-data.js', [], '2026.1.0', true);
     wp_enqueue_script('tj-pro-mnc-data', TJ_PRO_URL . 'js/data/mnc-drives-data.js', [], '2026.1.0', true);
@@ -160,14 +190,8 @@ add_action('wp_enqueue_scripts', function () {
     // that meta key is never registered via register_post_meta(), so when the Python
     // pipeline POSTs a job through the REST API, WordPress silently drops that
     // unregistered meta key on write — it is never actually saved. A meta_query on it
-    // therefore matches nothing. Every job post DOES get exactly one of these Tier-1
-    // "company" categories from resolve_job_categories() in techjobs360_pipeline.py,
-    // and categories are unaffected by REST meta registration, so use those instead.
-    $tj_job_category_slugs = [
-        'tcs-jobs', 'infosys-jobs', 'cognizant-jobs', 'harman-jobs', 'google-jobs',
-        'amazon-jobs', 'accenture-jobs', 'wipro-jobs', 'capgemini-jobs', 'cisco-jobs',
-        'oracle-jobs', 'mnc-tech-jobs',
-    ];
+    // therefore matches nothing. Categories are unaffected by REST meta registration.
+    $tj_job_category_slugs = tj_pro_job_category_slugs();
     $wp_jobs = [];
     $query = new WP_Query([
         'post_type'           => ['post', 'job_listing'],
@@ -267,7 +291,7 @@ add_shortcode('techjobs360_resume_builder', function () {
 });
 
 // =========================================================================
-// 4. AUTO-OVERRIDE HOMEPAGE OPTION
+// 4. AUTO-OVERRIDE HOMEPAGE OPTION, AND JOB SINGLE PAGES
 // =========================================================================
 add_action('template_include', function ($template) {
     if (is_front_page() || is_home()) {
@@ -275,6 +299,11 @@ add_action('template_include', function ($template) {
         if ($override === 'yes' && file_exists(TJ_PRO_PATH . 'templates/portal-template.php')) {
             return TJ_PRO_PATH . 'templates/portal-template.php';
         }
+    }
+    // Give an individual job post the same header/footer/branding as the portal,
+    // instead of the site theme's generic single-post layout.
+    if (tj_pro_is_job_single() && file_exists(TJ_PRO_PATH . 'templates/job-single-template.php')) {
+        return TJ_PRO_PATH . 'templates/job-single-template.php';
     }
     return $template;
 });
