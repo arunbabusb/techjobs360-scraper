@@ -181,6 +181,10 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_style('tj-pro-components', TJ_PRO_URL . 'css/components.css', ['tj-pro-design'], '2026.1.0');
     wp_enqueue_style('tj-pro-responsive', TJ_PRO_URL . 'css/responsive.css', ['tj-pro-components'], '2026.1.0');
 
+    // Ad handling is needed on BOTH the portal and individual job pages: ad containers
+    // are hidden until a unit actually fills, and this is what reveals them.
+    wp_enqueue_script('tj-pro-ads', TJ_PRO_URL . 'js/modules/ads.js', [], '2026.1.0', true);
+
     // The JS bundle below drives the portal's single-page app (search, filters,
     // calculator, resume builder) — a job page is a plain content page and doesn't
     // need any of it.
@@ -195,7 +199,7 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('tj-pro-calc', TJ_PRO_URL . 'js/modules/salary-calculator.js', [], '2026.1.0', true);
     wp_enqueue_script('tj-pro-resume', TJ_PRO_URL . 'js/modules/resume-builder.js', [], '2026.1.0', true);
     wp_enqueue_script('tj-pro-search', TJ_PRO_URL . 'js/modules/search-filter.js', ['tj-pro-jobs-data', 'tj-pro-drawer'], '2026.1.0', true);
-    wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume'], '2026.1.0', true);
+    wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume', 'tj-pro-ads'], '2026.1.0', true);
 
     // Feed the real AdSense ids into the app so every JS-rendered ad slot (jobs feed,
     // MNC hub) uses the same values as the PHP templates. Changing a slot in WordPress
