@@ -9,6 +9,22 @@ if (!defined('ABSPATH')) exit;
 
 class TJ_Blog_Job_Linking {
 
+    // True while a related-content section is being built. Both renderers run inside
+    // `the_content`, and building one runs a secondary WP_Query whose posts can
+    // themselves apply `the_content` — without this guard that recurses until the
+    // request dies (a 500 after the PHP time limit, which is what job pages hit).
+    private static $rendering = false;
+
+    /**
+     * Excerpt for a post in a secondary loop, without ever applying `the_content`.
+     * get_the_excerpt() falls through to wp_trim_excerpt(), which does apply it —
+     * that is the recursion this whole class has to avoid.
+     */
+    private static function safe_excerpt($post, $words = 20) {
+        $text = $post->post_excerpt !== '' ? $post->post_excerpt : $post->post_content;
+        return wp_trim_words(wp_strip_all_tags(strip_shortcodes($text)), $words);
+    }
+
     /**
      * Get jobs related to a blog post
      */
@@ -43,8 +59,11 @@ class TJ_Blog_Job_Linking {
                 $query->the_post();
                 $job_id = get_the_ID();
 
-                // Extract job details from content
-                $content = get_the_content();
+                // Extract job details from the raw stored content. get_the_content()
+                // is safe here, but read the post object directly so nothing in this
+                // loop can reach a filter that re-enters the renderer.
+                $job_post = get_post($job_id);
+                $content = $job_post ? $job_post->post_content : '';
                 $company = self::extract_field($content, ['Employer / Company:', 'Hiring Enterprise:', 'Company:']);
                 $location = self::extract_field($content, ['Work Location:', 'Location:', 'Primary Location:']);
                 $salary = self::extract_field($content, ['Annual CTC Package:', 'Salary:', 'Compensation Range:']);
@@ -56,7 +75,7 @@ class TJ_Blog_Job_Linking {
                     'company'  => $company ?: 'Verified Tech Partner',
                     'location' => $location ?: 'India',
                     'salary'   => $salary ?: 'Competitive',
-                    'excerpt'  => wp_strip_all_tags(get_the_excerpt() ?: wp_trim_words(get_the_content(), 20)),
+                    'excerpt'  => $job_post ? self::safe_excerpt($job_post, 20) : '',
                 ];
             }
             wp_reset_postdata();
@@ -116,11 +135,12 @@ class TJ_Blog_Job_Linking {
         if ($query->have_posts()) {
             while ($query->have_posts()) {
                 $query->the_post();
+                $blog_post = get_post(get_the_ID());
                 $posts[] = [
                     'id'       => get_the_ID(),
                     'title'    => get_the_title(),
                     'url'      => get_permalink(),
-                    'excerpt'  => wp_strip_all_tags(get_the_excerpt()),
+                    'excerpt'  => $blog_post ? self::safe_excerpt($blog_post, 20) : '',
                     'date'     => get_the_date('F j, Y'),
                 ];
             }
@@ -167,7 +187,10 @@ class TJ_Blog_Job_Linking {
      * Render related jobs section for blog posts
      */
     public static function render_related_jobs($post_id, $limit = 5) {
+        if (self::$rendering) return '';
+        self::$rendering = true;
         $jobs = self::get_related_jobs($post_id, $limit);
+        self::$rendering = false;
 
         if (empty($jobs)) return '';
 
@@ -207,7 +230,10 @@ class TJ_Blog_Job_Linking {
      * Render related blog posts for job listings
      */
     public static function render_related_blog_posts($job_id, $limit = 3) {
+        if (self::$rendering) return '';
+        self::$rendering = true;
         $posts = self::get_related_blog_posts($job_id, $limit);
+        self::$rendering = false;
 
         if (empty($posts)) return '';
 
@@ -243,6 +269,12 @@ class TJ_Blog_Job_Linking {
 // Hook into blog post content to add related jobs
 add_filter('the_content', function($content) {
     if (!is_singular('post') || !is_main_query() || is_admin()) {
+        return $content;
+    }
+
+    // A scraped job listing is also a 'post' with categories, and it gets the blog
+    // section from the filter below instead — never the job section.
+    if (function_exists('tj_pro_is_job_single') && tj_pro_is_job_single()) {
         return $content;
     }
 
