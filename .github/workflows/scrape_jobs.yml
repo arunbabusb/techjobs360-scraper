@@ -24,9 +24,12 @@ jobs:
 
       - name: Run TechJobs360 MNC Pipeline
         env:
-          WP_URL:           ${{ secrets.WP_URL }}
-          WP_USERNAME:      ${{ secrets.WP_USERNAME }}
-          WP_APP_PASS:      ${{ secrets.WP_APP_PASS }}
+          TECHJOBS_WP_URL:           ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:      ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD:  ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN:        ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:          ${{ secrets.TELEGRAM_CHAT_ID }}
+          INDEXNOW_KEY:              ${{ secrets.INDEXNOW_KEY }}
           PYTHONIOENCODING: "utf-8"
         run: |
           python techjobs360_pipeline.py

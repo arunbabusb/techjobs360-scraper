@@ -1,10 +1,13 @@
+import os
 import urllib.request
 import json
 import base64
 
-wp_url = "https://www.techjobs360.com"
-user = "admin"
-pwd = "vgPl O24r nMOq dRF7 GhBN i9l4"
+wp_url = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
+user = os.getenv("TECHJOBS_WP_USERNAME", "admin")
+pwd = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
+if not pwd:
+    raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 
 php_code = r"""/**
@@ -132,22 +135,29 @@ function tj360_inject_ads_and_internal_links($content) {
     $pub_id = 'ca-pub-8459363476525914';
 
     // Ad Unit 1: Top in-article banner (High viewability)
-    $ad_top = '<div class="tj360-ad-slot tj360-ad-top" style="margin:20px 0;text-align:center;min-height:90px;background:#f8fafc;border-radius:10px;padding:12px;border:1px dashed #cbd5e1;">
-        <span style="display:block;font-size:10px;letter-spacing:1px;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Advertisement</span>
+    // NOTE: data-ad-slot is required by AdSense for a manual placement — without it
+    // the unit silently renders nothing. It reads the same tjads_slot_display option
+    // the portal template uses, so setting one real slot ID fills both places.
+    $slot_display = get_option('tjads_slot_display', '9876543210');
+    $ad_top = '<div class="tj-ad-wrap tj360-ad-slot tj360-ad-top" style="margin:20px 0;text-align:center;min-height:90px;background:#F8FAFC;border-radius:12px;padding:12px;border:1px dashed #CBD5E1;">
+        <span style="display:block;font-size:10px;letter-spacing:1px;color:#5C6373;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Advertisement</span>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="' . $pub_id . '"
+             data-ad-slot="' . esc_attr($slot_display) . '"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>';
 
     // Ad Unit 2: Bottom pre-apply action banner
-    $ad_bottom = '<div class="tj360-ad-slot tj360-ad-bottom" style="margin:24px 0;text-align:center;min-height:90px;background:#f8fafc;border-radius:10px;padding:12px;border:1px dashed #cbd5e1;">
-        <span style="display:block;font-size:10px;letter-spacing:1px;color:#94a3b8;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Sponsored Opportunity</span>
+    $slot_article = get_option('tjads_slot_article', '5555555555');
+    $ad_bottom = '<div class="tj-ad-wrap tj360-ad-slot tj360-ad-bottom" style="margin:24px 0;text-align:center;min-height:90px;background:#F8FAFC;border-radius:12px;padding:12px;border:1px dashed #CBD5E1;">
+        <span style="display:block;font-size:10px;letter-spacing:1px;color:#5C6373;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Sponsored Opportunity</span>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="' . $pub_id . '"
+             data-ad-slot="' . esc_attr($slot_article) . '"
              data-ad-format="rectangle,horizontal"
              data-full-width-responsive="true"></ins>
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -161,12 +171,12 @@ function tj360_inject_ads_and_internal_links($content) {
     }
     $comp_slug = sanitize_title($comp ?: 'technology');
 
-    $internal_links = '<div class="tj360-seo-hubs" style="margin:30px 0 20px;padding:20px;background:#f1f5f9;border-radius:12px;border-left:4px solid #2563eb;">
-        <h4 style="margin:0 0 12px;font-size:16px;color:#1e293b;font-weight:700;display:flex;align-items:center;gap:8px;">
+    $internal_links = '<div class="tj360-seo-hubs" style="margin:30px 0 20px;padding:20px;background:#EEF2FF;border-radius:12px;border-left:4px solid #4F46E5;">
+        <h4 style="margin:0 0 12px;font-size:16px;color:#0F172A;font-weight:700;display:flex;align-items:center;gap:8px;">
             <span>&#128640;</span> Explore More Top Tech Drives &amp; Off-Campus Jobs
         </h4>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-            <a href="' . home_url('/category/' . $comp_slug . '/') . '" style="background:#ffffff;color:#2563eb;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #bfdbfe;display:inline-flex;align-items:center;gap:6px;"><span>&#127970;</span> More ' . esc_html($comp) . ' Jobs</a>
+            <a href="' . home_url('/category/' . $comp_slug . '/') . '" style="background:#ffffff;color:#4F46E5;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #C7D2FE;display:inline-flex;align-items:center;gap:6px;"><span>&#127970;</span> More ' . esc_html($comp) . ' Jobs</a>
             <a href="' . home_url('/jobs/') . '" style="background:#ffffff;color:#0f766e;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #99f6e4;display:inline-flex;align-items:center;gap:6px;"><span>&#9889;</span> All India Tech Drives</a>
             <a href="' . home_url('/category/software-engineer/') . '" style="background:#ffffff;color:#7c3aed;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #ddd6fe;display:inline-flex;align-items:center;gap:6px;"><span>&#128187;</span> Software Engineer Roles</a>
             <a href="' . home_url('/category/fresheres/') . '" style="background:#ffffff;color:#c026d3;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #f5d0fe;display:inline-flex;align-items:center;gap:6px;"><span>&#127891;</span> 2026 Batch Freshers</a>
