@@ -39,6 +39,19 @@ function tj_pro_seo_plugin_active() {
         || defined('SEOPRESS_VERSION');  // SEOPress
 }
 
+// Best-effort extraction of a specifications-card field ("Company:", "Location:", etc.)
+// out of a job post's rendered content, since the pipeline's custom postmeta
+// (_company_name, etc.) is never actually persisted — see the tax_query note above.
+// Different content-generation passes used different label wording, so try each.
+function tj_pro_extract_field($content, $label_variants) {
+    foreach ($label_variants as $label) {
+        if (preg_match('/' . preg_quote($label, '/') . '.*?<strong[^>]*>(.*?)<\/strong>/s', $content, $m)) {
+            return trim(wp_strip_all_tags(html_entity_decode($m[1])));
+        }
+    }
+    return '';
+}
+
 // Resolve a policy page's URL by slug, whatever the permalink structure;
 // falls back to a pretty path if the page does not exist yet.
 function tj_pro_page_url($slug) {
@@ -143,32 +156,59 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume'], '2026.1.0', true);
 
     // Pass dynamic WordPress Job listings if available.
-    // Jobs are published as standard posts carrying a _company_name meta (set by the
-    // scraper pipeline), so query those — each becomes a real, openable job page.
+    // Jobs are identified by category, NOT by the scraper's _company_name post meta:
+    // that meta key is never registered via register_post_meta(), so when the Python
+    // pipeline POSTs a job through the REST API, WordPress silently drops that
+    // unregistered meta key on write — it is never actually saved. A meta_query on it
+    // therefore matches nothing. Every job post DOES get exactly one of these Tier-1
+    // "company" categories from resolve_job_categories() in techjobs360_pipeline.py,
+    // and categories are unaffected by REST meta registration, so use those instead.
+    $tj_job_category_slugs = [
+        'tcs-jobs', 'infosys-jobs', 'cognizant-jobs', 'harman-jobs', 'google-jobs',
+        'amazon-jobs', 'accenture-jobs', 'wipro-jobs', 'capgemini-jobs', 'cisco-jobs',
+        'oracle-jobs', 'mnc-tech-jobs',
+    ];
     $wp_jobs = [];
     $query = new WP_Query([
-        'post_type'      => ['post', 'job_listing'],
-        'posts_per_page' => 50,
-        'post_status'    => 'publish',
+        'post_type'           => ['post', 'job_listing'],
+        'posts_per_page'      => 50,
+        'post_status'         => 'publish',
         'ignore_sticky_posts' => true,
-        'meta_query'     => [
+        'tax_query'           => [
             [
-                'key'     => '_company_name',
-                'compare' => 'EXISTS',
+                'taxonomy' => 'category',
+                'field'    => 'slug',
+                'terms'    => $tj_job_category_slugs, // OR relation across all listed slugs
             ],
         ],
     ]);
+
+    $tj_company_labels  = ['Employer / Company:', 'Hiring Enterprise:', 'Employer:', 'Company:'];
+    $tj_location_labels = ['Work Location:', 'Primary Location:', 'Location:'];
+    $tj_salary_labels   = ['Annual CTC Package:', 'Compensation Range:', 'CTC Package:', 'Salary:'];
 
     if ($query->have_posts()) {
         while ($query->have_posts()) {
             $query->the_post();
             $id = get_the_ID();
+            $raw_content = get_the_content();
+
+            $company = get_post_meta($id, '_company_name', true)
+                ?: tj_pro_extract_field($raw_content, $tj_company_labels)
+                ?: 'Verified Tech Partner';
+            $location = get_post_meta($id, '_job_location', true)
+                ?: tj_pro_extract_field($raw_content, $tj_location_labels)
+                ?: 'India / Remote';
+            $salary = get_post_meta($id, 'fsp_salary', true)
+                ?: tj_pro_extract_field($raw_content, $tj_salary_labels)
+                ?: '₹8,00,000 – ₹24,00,000 PA';
+
             $wp_jobs[] = [
                 'id' => 'wp-' . $id,
                 'url' => get_permalink($id),
                 'title' => get_the_title(),
-                'company' => get_post_meta($id, '_company_name', true) ?: 'Verified Tech Partner',
-                'companyLogo' => mb_substr(get_the_title(), 0, 1),
+                'company' => $company,
+                'companyLogo' => mb_substr($company !== 'Verified Tech Partner' ? $company : get_the_title(), 0, 1),
                 'logoColor' => '#4F46E5',
                 'verified' => true,
                 'featured' => is_sticky(),
@@ -176,14 +216,14 @@ add_action('wp_enqueue_scripts', function () {
                 'batch' => '2025 & 2026 Batch',
                 'batchYears' => ['2026', '2025'],
                 'roleCategory' => 'software-engineering',
-                'workMode' => get_post_meta($id, '_job_location', true) ?: 'Remote',
-                'location' => get_post_meta($id, '_job_location', true) ?: 'India / Remote',
+                'workMode' => (stripos($location, 'remote') !== false) ? 'Remote' : 'On-site',
+                'location' => $location,
                 'country' => 'India',
                 'experience' => '0 - 2 Years',
-                'ctcRange' => '₹8L – ₹24L PA',
+                'ctcRange' => $salary,
                 'ctcMin' => 8,
                 'ctcMax' => 24,
-                'basePay' => '₹8,00,000+',
+                'basePay' => $salary,
                 'joiningBonus' => 'Applicable',
                 'stocks' => 'N/A',
                 'postedDate' => human_time_diff(get_the_time('U'), current_time('timestamp')) . ' ago',

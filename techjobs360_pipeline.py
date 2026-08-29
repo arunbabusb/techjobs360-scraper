@@ -123,14 +123,15 @@ def resolve_job_categories(title, company, location, cat_map):
 MIN_JOB_WORDS = 3000  # SEO / Google helpful-content floor for a published job post.
 
 
-def _visible_word_count(html):
+def _visible_word_count(html_content):
     """Count human-visible words, excluding scripts/styles/JSON-LD and HTML tags."""
     import re
-    text = re.sub(r'(?is)<script.*?</script>', ' ', html)
+    import html as _html
+    text = re.sub(r'(?is)<script.*?</script>', ' ', html_content)
     text = re.sub(r'(?is)<style.*?</style>', ' ', text)
     text = re.sub(r'<!--.*?-->', ' ', text, flags=re.S)
     text = re.sub(r'<[^>]+>', ' ', text)
-    text = re.sub(r'&[a-zA-Z]+;', ' ', text)
+    text = _html.unescape(text)  # decode both named (&amp;) and numeric (&#8211;) entities
     text = re.sub(r'\s+', ' ', text)
     return len([w for w in text.split() if w.strip()])
 
