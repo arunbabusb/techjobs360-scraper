@@ -1026,8 +1026,17 @@
    spots never render an empty box to visitors.
    ========================================================================= */
 .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
-.tj-ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),
-.tj-ad-card:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
+
+/* An ad container stays hidden until an ad actually fills it.
+   Hiding only on data-ad-status="unfilled" was not enough: when a slot id is wrong
+   or missing, AdSense never processes the <ins> at all, so that attribute is never
+   set and the empty labelled box ("SPONSORED CAREER PARTNER" over blank grey) stayed
+   on the page. Defaulting to hidden means a slot that cannot fill simply leaves no
+   trace. tj-ad-ready is added by JS once the unit reports as filled. */
+.tj-ad-wrap,
+.tj-ad-card { display: none; }
+.tj-ad-wrap.tj-ad-ready,
+.tj-ad-card.tj-ad-ready { display: block; }
 
 /* =========================================================================
    Job single page: safety-net typography for generated job content that
