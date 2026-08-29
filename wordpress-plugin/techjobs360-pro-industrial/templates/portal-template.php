@@ -32,12 +32,8 @@
   <meta name="twitter:description" content="<?php echo esc_attr($tj_meta_desc); ?>">
   <?php endif; ?>
 
-  <!-- Google AdSense -->
-  <?php
-  $ad_client = TJ_AdSense_Auto_Placement::client_id();
-  if ($ad_client) : ?>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?php echo esc_attr($ad_client); ?>" crossorigin="anonymous"></script>
-  <?php endif; ?>
+  <!-- Google AdSense (printed once per request; the footer loader reuses this) -->
+  <?php TJ_AdSense_Auto_Placement::print_script_once(); ?>
 
   <?php wp_head(); ?>
 </head>

@@ -145,43 +145,63 @@ class TJ_AdSense_Auto_Placement {
     /**
      * Load AdSense script once at footer (with lazy ad processing)
      */
-    public static function load_adsense_script() {
+    /**
+     * Print the AdSense loader at most once per request.
+     * portal-template.php and job-single-template.php also need it (in <head>), so
+     * they call this too — loading adsbygoogle.js twice makes Google log an error
+     * and re-runs the whole auto-ads pass, which is pure wasted work on the page.
+     */
+    public static function print_script_once() {
+        static $printed = false;
+        if ($printed) return;
+
         $pub_id = self::client_id();
-        if (empty($pub_id)) {
+        if (empty($pub_id)) return;
+
+        $printed = true;
+        printf(
+            '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s" crossorigin="anonymous"></script>' . "\n",
+            esc_attr($pub_id)
+        );
+    }
+
+    public static function load_adsense_script() {
+        if (empty(self::client_id())) {
             return;
         }
 
+        self::print_script_once();
         ?>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?php echo esc_attr($pub_id); ?>" crossorigin="anonymous"></script>
         <script>
-            (function() {
-                // Process lazy-loaded ads
-                function pushAds() {
-                    if (window.adsbygoogle && window.adsbygoogle.length) {
-                        window.adsbygoogle.push({});
-                    }
+            (function () {
+                // One push per <ins>, exactly once. adsbygoogle.push({}) fills a single
+                // slot, so pushing on every scroll/intersection (as this used to) asks
+                // Google to fill slots that are already filled and it logs an error for
+                // each one. Mark each element as we claim it.
+                function fillAds() {
+                    document.querySelectorAll('ins.adsbygoogle:not([data-tj-filled])').forEach(function (ad) {
+                        if (!ad.offsetParent && ad.offsetWidth === 0) return; // not laid out yet
+                        ad.setAttribute('data-tj-filled', '1');
+                        try {
+                            (window.adsbygoogle = window.adsbygoogle || []).push({});
+                        } catch (e) {}
+                    });
                 }
 
-                // Initial load
-                pushAds();
-
-                // Re-process on AJAX load
-                document.addEventListener('DOMContentLoaded', pushAds);
-                window.addEventListener('load', pushAds);
-
-                // Observer for dynamically added ads
                 if ('IntersectionObserver' in window) {
-                    const observer = new IntersectionObserver((entries) => {
-                        entries.forEach(entry => {
-                            if (entry.isIntersecting) {
-                                pushAds();
-                            }
+                    var observer = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (!entry.isIntersecting) return;
+                            observer.unobserve(entry.target); // claim once, then stop watching
+                            fillAds();
                         });
-                    });
+                    }, { rootMargin: '200px' });
 
-                    document.querySelectorAll('.tj-lazy-ad').forEach(ad => {
+                    document.querySelectorAll('ins.adsbygoogle').forEach(function (ad) {
                         observer.observe(ad);
                     });
+                } else {
+                    window.addEventListener('load', fillAds);
                 }
             })();
         </script>
