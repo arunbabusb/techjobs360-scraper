@@ -34,7 +34,7 @@
 
   <!-- Google AdSense -->
   <?php
-  $ad_client = get_option('tjads_pub_id');
+  $ad_client = TJ_AdSense_Auto_Placement::client_id();
   if ($ad_client) : ?>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?php echo esc_attr($ad_client); ?>" crossorigin="anonymous"></script>
   <?php endif; ?>
@@ -244,7 +244,7 @@
             <!-- Google AdSense 300x250 Responsive Slot -->
             <ins class="adsbygoogle"
                  style="display:block"
-                 data-ad-client="<?php echo esc_attr(get_option('tjads_pub_id')); ?>"
+                 data-ad-client="<?php echo esc_attr(TJ_AdSense_Auto_Placement::client_id()); ?>"
                  data-ad-slot="<?php echo esc_attr(get_option('tjads_slot_display')); ?>"
                  data-ad-format="auto"
                  data-full-width-responsive="true"></ins>
@@ -423,7 +423,7 @@
         <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored Ad</div>
         <ins class="adsbygoogle"
              style="display:block"
-             data-ad-client="<?php echo esc_attr(get_option('tjads_pub_id')); ?>"
+             data-ad-client="<?php echo esc_attr(TJ_AdSense_Auto_Placement::client_id()); ?>"
              data-ad-slot="<?php echo esc_attr(get_option('tjads_slot_article')); ?>"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>

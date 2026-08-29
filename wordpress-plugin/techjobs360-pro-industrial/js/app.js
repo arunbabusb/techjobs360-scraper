@@ -7,10 +7,10 @@
 // WordPress updates every ad slot the app renders — no need to edit this file.
 // These defaults only apply if that injection is missing.
 window.TJ_ADS = window.TJ_ADS || {
-  client: 'ca-pub-8459363476525914',
-  displaySlot: '9876543210',
-  articleSlot: '5555555555',
-  feedSlot: '1234567890'
+  client: '',
+  displaySlot: '',
+  articleSlot: '',
+  feedSlot: ''
 };
 
 // Map of MNC drive id -> real published page URL, injected by the plugin when a drive

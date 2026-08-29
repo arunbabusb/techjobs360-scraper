@@ -212,7 +212,7 @@ add_action('wp_enqueue_scripts', function () {
     // options then updates the whole site without editing any JS.
     // SECURITY: Always load from WordPress options — never use hardcoded values in code.
     $tj_ads = [
-        'client'      => get_option('tjads_pub_id'),
+        'client'      => TJ_AdSense_Auto_Placement::client_id(),
         'displaySlot' => get_option('tjads_slot_display'),
         'articleSlot' => get_option('tjads_slot_article'),
         'feedSlot'    => get_option('tjads_slot_feed'),
