@@ -19,7 +19,10 @@ import urllib.parse
 from datetime import datetime
 
 WP_URL = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
-INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d")
+# Note: per the IndexNow protocol this key is meant to be publicly served at
+# {WP_URL}/{key}.txt, so it is not secret the way the WP password is — but it
+# should still come from the environment so it's not tied to this hardcoded value.
+INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
 
 def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
@@ -40,6 +43,9 @@ def get_latest_job_urls(count=50):
 
 def submit_indexnow(urls):
     if not urls:
+        return
+    if not INDEXNOW_KEY:
+        log("  [INDEXNOW] Skipped: INDEXNOW_KEY not set.")
         return
     log("\n=== 2. SUBMITTING ACTIVE URLS TO INDEXNOW (BING, GOOGLE, YANDEX) ===")
     payload = {
