@@ -38,7 +38,11 @@ modified `search-filter.js` in the path the plugin actually loads.
 - **SEO:** robots/schema injection is skipped when Yoast/Rank Math/AIOSEO/SEOPress is active,
   to avoid duplicate metadata.
 - **Content honesty:** hero stats are labelled indicative; footer Privacy/Terms/Editorial
-  links point at real `home_url()` pages.
+  links resolve via `tj_pro_page_url()` (permalink-independent).
+- **Policy pages:** on activation the plugin seeds `privacy-policy`, `terms-of-service`, and
+  `editorial-policy` pages (only if absent) via `register_activation_hook`, so the footer
+  links resolve and AdSense has a live Privacy Policy. The seeded copy is starter text —
+  review and edit it in the WordPress editor.
 - **Misc:** `wp_title()` → `wp_get_document_title()`; `substr` → `mb_substr` for the logo
   initial; removed the unused `theme.js`.
 

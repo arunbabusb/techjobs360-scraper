@@ -455,9 +455,9 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted);">
         <div>© 2026 TechJobs360.com</div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="<?php echo esc_url(home_url('/editorial-policy/')); ?>">Editorial Policy</a>
-          <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>
-          <a href="<?php echo esc_url(home_url('/terms-of-service/')); ?>">Terms of Service</a>
+          <a href="<?php echo esc_url(tj_pro_page_url('editorial-policy')); ?>">Editorial Policy</a>
+          <a href="<?php echo esc_url(tj_pro_page_url('privacy-policy')); ?>">Privacy Policy</a>
+          <a href="<?php echo esc_url(tj_pro_page_url('terms-of-service')); ?>">Terms of Service</a>
           <a href="<?php echo esc_url(home_url('/sitemap.xml')); ?>">XML Sitemap</a>
         </div>
       </div>

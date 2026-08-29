@@ -39,6 +39,16 @@ function tj_pro_seo_plugin_active() {
         || defined('SEOPRESS_VERSION');  // SEOPress
 }
 
+// Resolve a policy page's URL by slug, whatever the permalink structure;
+// falls back to a pretty path if the page does not exist yet.
+function tj_pro_page_url($slug) {
+    $page = get_page_by_path($slug);
+    if ($page) {
+        return get_permalink($page);
+    }
+    return home_url('/' . $slug . '/');
+}
+
 // =========================================================================
 // 1. INJECT GOOGLE SEO, DISCOVER & SCHEMA.ORG JSON-LD METADATA
 // =========================================================================
@@ -218,3 +228,40 @@ add_action('template_include', function ($template) {
     }
     return $template;
 });
+
+// =========================================================================
+// 5. SEED POLICY PAGES ON ACTIVATION
+//    Creates Privacy Policy, Terms of Service, and Editorial Policy pages
+//    (only if a page with that slug does not already exist), so the portal
+//    footer links resolve and AdSense has a live Privacy Policy.
+// =========================================================================
+function tj_pro_seed_policy_pages() {
+    $pages = [
+        'privacy-policy' => [
+            'title'   => 'Privacy Policy',
+            'content' => "<h2>Privacy Policy</h2>\n<p><em>Last updated: " . date('F Y') . ". Please review and edit this starter policy to match your practices.</em></p>\n<p>TechJobs360 (\"we\", \"us\") operates techjobs360.com. This policy explains what we collect and how we use it.</p>\n<h3>Information we collect</h3>\n<p>We collect standard server logs (IP address, browser type, pages viewed) and any details you voluntarily submit. We do not charge candidates or sell personal data.</p>\n<h3>Cookies and advertising</h3>\n<p>We use cookies to run the site and to serve ads. Third-party vendors, including Google, use cookies to serve ads based on prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits. You may opt out of personalised advertising via <a href=\"https://www.google.com/settings/ads\">Google Ads Settings</a> or <a href=\"https://www.aboutads.info\">aboutads.info</a>.</p>\n<h3>Analytics</h3>\n<p>We may use analytics services to understand aggregate usage. These services set their own cookies.</p>\n<h3>Your choices</h3>\n<p>You can disable cookies in your browser. To request access to or deletion of your data, contact us.</p>\n<h3>Contact</h3>\n<p>Questions about this policy: contact us via the details on our site.</p>",
+        ],
+        'terms-of-service' => [
+            'title'   => 'Terms of Service',
+            'content' => "<h2>Terms of Service</h2>\n<p><em>Last updated: " . date('F Y') . ". Please review and edit before relying on this text.</em></p>\n<h3>Use of the site</h3>\n<p>TechJobs360 provides job information and career tools for free. We never charge candidates. By using the site you agree to these terms.</p>\n<h3>External links</h3>\n<p>Listings link to official employer portals. We are not responsible for the content, hiring decisions, or accuracy of third-party sites.</p>\n<h3>No warranty</h3>\n<p>Information is provided \"as is\" without warranty. Verify details on the official employer portal before applying.</p>\n<h3>Limitation of liability</h3>\n<p>We are not liable for any loss arising from use of the site or reliance on its content.</p>\n<h3>Changes</h3>\n<p>We may update these terms; continued use constitutes acceptance.</p>",
+        ],
+        'editorial-policy' => [
+            'title'   => 'Editorial Policy',
+            'content' => "<h2>Editorial Policy</h2>\n<p><em>Last updated: " . date('F Y') . ". Edit to reflect your actual process.</em></p>\n<h3>Verification</h3>\n<p>We aim to link only to official corporate career portals and verified drive announcements. Listings are checked against primary sources before publication.</p>\n<h3>Sourcing</h3>\n<p>Salary, eligibility, and hiring-round details are drawn from official notifications and reputable reporting, and are labelled as indicative where exact figures vary.</p>\n<h3>Corrections</h3>\n<p>If you spot an error, contact us and we will review and correct it promptly.</p>\n<h3>Independence</h3>\n<p>We never charge candidates. Advertising is clearly labelled and kept separate from editorial listings.</p>",
+        ],
+    ];
+
+    foreach ($pages as $slug => $data) {
+        if (get_page_by_path($slug)) {
+            continue; // Respect any existing page with this slug.
+        }
+        wp_insert_post([
+            'post_title'   => $data['title'],
+            'post_name'    => $slug,
+            'post_content' => $data['content'],
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+        ]);
+    }
+}
+register_activation_hook(__FILE__, 'tj_pro_seed_policy_pages');
