@@ -1,0 +1,613 @@
+"""
+Free ATS job scraper for TechJobs360 — zero per-job cost.
+
+WHY THIS EXISTS INSTEAD OF A PAID SCRAPING SERVICE
+--------------------------------------------------
+Greenhouse, Lever, Ashby, Workable, SmartRecruiters and Recruitee all publish
+*public, unauthenticated JSON endpoints* so that customer companies can embed
+their own job board on their own marketing site. They are documented, intended
+for programmatic reads, and require no key.
+
+The paid "Greenhouse/Lever/Ashby scraper" products sold on scraping
+marketplaces at $1–$12 per 1,000 jobs are wrappers around these same endpoints.
+Calling them directly costs nothing.
+
+WHY ATS BOARDS AND NOT LINKEDIN / INDEED
+----------------------------------------
+The single most important field for TechJobs360 is a real apply URL. Scraping
+an aggregator yields links back to that aggregator, which gives a visitor no
+reason to come here instead of going there. An ATS posting *is* the employer's
+own application page, so every job this module emits carries a genuine,
+permanent, direct apply link.
+
+CONTRACT
+--------
+scrape_all() returns a list of dicts shaped for
+techjobs360_pipeline.publish_job_post():
+
+    title, company, location, salary, description, apply_url,
+    plus extras: skills, posted_date, valid_through, work_mode,
+    experience_level, source_ats, domain
+
+A posting without a resolvable apply URL is dropped, never published.
+"""
+
+import html
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+
+USER_AGENT = "TechJobs360-JobBot/1.0 (+https://www.techjobs360.com)"
+REQUEST_TIMEOUT = 20
+RETRY_DELAY_SECONDS = 2
+
+
+def log(msg):
+    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
+
+
+def _get_json(url, retries=2):
+    """GET a public JSON endpoint. Returns parsed JSON or None (never raises)."""
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+            })
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as res:
+                return json.loads(res.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            # 404 means the board token is wrong or the company left the ATS.
+            # Retrying will not help, so give up immediately and let the caller prune it.
+            if e.code in (404, 403, 410):
+                return None
+            if attempt == retries:
+                log(f"    HTTP {e.code} on {url}")
+                return None
+        except Exception as e:
+            if attempt == retries:
+                log(f"    Fetch failed for {url}: {e}")
+                return None
+        time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+    return None
+
+
+# ---------------------------------------------------------------------------
+# ATS adapters
+#
+# Each adapter takes a board token and returns a list of raw-ish job dicts in
+# this module's common shape. Field availability differs per platform; missing
+# values are left empty rather than invented, because a fabricated salary or
+# location would end up in JobPosting structured data.
+# ---------------------------------------------------------------------------
+
+def _fetch_greenhouse(token):
+    data = _get_json(
+        f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs?content=true"
+    )
+    if not data or "jobs" not in data:
+        return None
+    out = []
+    for j in data["jobs"]:
+        out.append({
+            "title": j.get("title", ""),
+            "location": (j.get("location") or {}).get("name", ""),
+            # Greenhouse returns the body HTML-*escaped* ("&lt;p&gt;..."), so it
+            # arrives double-encoded. Unescape once here; the publisher strips
+            # the resulting real tags. Without this the page shows literal
+            # "&lt;div class=&quot;...&quot;&gt;" as visible text.
+            "description": html.unescape(j.get("content") or ""),
+            "apply_url": j.get("absolute_url", ""),
+            "posted_date": (j.get("updated_at") or j.get("first_published") or "")[:10],
+            "salary": "",
+            "skills": [],
+        })
+    return out
+
+
+def _fetch_lever(token):
+    data = _get_json(f"https://api.lever.co/v0/postings/{token}?mode=json")
+    if not isinstance(data, list):
+        return None
+    out = []
+    for j in data:
+        cats = j.get("categories") or {}
+        # Lever splits the body into descriptionPlain plus structured "lists"
+        # (Requirements, Responsibilities...). Flatten them into one text blob.
+        body = j.get("descriptionPlain") or j.get("description") or ""
+        for lst in (j.get("lists") or []):
+            body += "\n\n" + (lst.get("text") or "") + "\n" + (lst.get("content") or "")
+        out.append({
+            "title": j.get("text", ""),
+            "location": cats.get("location", ""),
+            "description": body,
+            "apply_url": j.get("hostedUrl") or j.get("applyUrl") or "",
+            "posted_date": _epoch_ms_to_iso(j.get("createdAt")),
+            "salary": (j.get("salaryRange") or {}).get("min") and _lever_salary(j) or "",
+            "skills": [],
+        })
+    return out
+
+
+def _lever_salary(j):
+    r = j.get("salaryRange") or {}
+    lo, hi, cur = r.get("min"), r.get("max"), r.get("currency") or ""
+    if lo and hi:
+        return f"{cur} {lo:,} – {hi:,}".strip()
+    return ""
+
+
+def _epoch_ms_to_iso(ms):
+    if not ms:
+        return ""
+    try:
+        return datetime.utcfromtimestamp(int(ms) / 1000).strftime("%Y-%m-%d")
+    except Exception:
+        return ""
+
+
+def _fetch_ashby(token):
+    data = _get_json(
+        f"https://api.ashbyhq.com/posting-api/job-board/{token}?includeCompensation=true"
+    )
+    if not data or "jobs" not in data:
+        return None
+    out = []
+    for j in data["jobs"]:
+        comp = j.get("compensation") or {}
+        out.append({
+            "title": j.get("title", ""),
+            "location": j.get("location") or "",
+            "description": j.get("descriptionPlain") or j.get("descriptionHtml") or "",
+            "apply_url": j.get("applyUrl") or j.get("jobUrl") or "",
+            "posted_date": (j.get("publishedAt") or "")[:10],
+            "salary": comp.get("compensationTierSummary") or "",
+            "skills": [],
+            "work_mode": "Remote" if j.get("isRemote") else "",
+        })
+    return out
+
+
+def _fetch_workable(token):
+    data = _get_json(
+        f"https://apply.workable.com/api/v1/widget/accounts/{token}?details=true"
+    )
+    if not data or "jobs" not in data:
+        return None
+    out = []
+    for j in data["jobs"]:
+        loc = j.get("location") or {}
+        city = loc.get("city") or ""
+        country = loc.get("country") or ""
+        out.append({
+            "title": j.get("title", ""),
+            "location": ", ".join([p for p in (city, country) if p]),
+            "description": j.get("description") or "",
+            "apply_url": j.get("application_url") or j.get("url") or "",
+            "posted_date": (j.get("published_on") or "")[:10],
+            "salary": "",
+            "skills": [],
+            "work_mode": "Remote" if loc.get("telecommuting") else "",
+        })
+    return out
+
+
+def _fetch_smartrecruiters(token):
+    data = _get_json(
+        f"https://api.smartrecruiters.com/v1/companies/{token}/postings?limit=100"
+    )
+    if not data or "content" not in data:
+        return None
+    out = []
+    for j in data["content"]:
+        loc = j.get("location") or {}
+        city = loc.get("city") or ""
+        country = loc.get("country") or ""
+        out.append({
+            "title": j.get("name", ""),
+            "location": ", ".join([p for p in (city, country) if p]),
+            # The list endpoint omits the body; the detail endpoint costs an extra
+            # request per job. Left empty here and enriched later only for jobs
+            # that survive filtering, to keep request volume sane.
+            "description": "",
+            "apply_url": (j.get("ref") or "").replace(
+                "api.smartrecruiters.com/v1/companies", "jobs.smartrecruiters.com"
+            ) or f"https://jobs.smartrecruiters.com/{token}/{j.get('id', '')}",
+            "posted_date": (j.get("releasedDate") or "")[:10],
+            "salary": "",
+            "skills": [],
+            "_sr_detail": f"https://api.smartrecruiters.com/v1/companies/{token}/postings/{j.get('id','')}",
+        })
+    return out
+
+
+def _fetch_recruitee(token):
+    data = _get_json(f"https://{token}.recruitee.com/api/offers/")
+    if not data or "offers" not in data:
+        return None
+    out = []
+    for j in data["offers"]:
+        out.append({
+            "title": j.get("title", ""),
+            "location": ", ".join(
+                [p for p in (j.get("city"), j.get("country")) if p]
+            ),
+            "description": j.get("description") or "",
+            "apply_url": j.get("careers_url") or j.get("careers_apply_url") or "",
+            "posted_date": (j.get("published_at") or "")[:10],
+            "salary": "",
+            "skills": [],
+        })
+    return out
+
+
+ATS_ADAPTERS = {
+    "greenhouse": _fetch_greenhouse,
+    "lever": _fetch_lever,
+    "ashby": _fetch_ashby,
+    "workable": _fetch_workable,
+    "smartrecruiters": _fetch_smartrecruiters,
+    "recruitee": _fetch_recruitee,
+}
+
+
+# ---------------------------------------------------------------------------
+# Company registry
+#
+# Loaded from ats_companies.json so the list can be edited without touching
+# code. Probe mode (`python ats_scraper.py --probe`) verifies every entry and
+# reports which tokens are dead, so the registry stays honest over time.
+# ---------------------------------------------------------------------------
+
+REGISTRY_PATH = "ats_companies.json"
+
+# A board token is a URL slug, not a brand. Publishing "gitlab is hiring" instead
+# of "GitLab is hiring" looks careless on a page whose whole pitch is that the
+# listing is verified, so brands whose casing is not simple title-case are named
+# explicitly. Anything absent falls back to title-casing the slug.
+DISPLAY_NAMES = {
+    "gitlab": "GitLab", "mongodb": "MongoDB", "postman": "Postman",
+    "observeai": "Observe.AI", "olaelectric": "Ola Electric",
+    "browserstack": "BrowserStack", "clevertap": "CleverTap",
+    "leadsquared": "LeadSquared", "mindtickle": "Mindtickle",
+    "sharechat": "ShareChat", "phonepe": "PhonePe", "byjus": "BYJU'S",
+    "cred": "CRED", "zerodha": "Zerodha", "cars24": "CARS24",
+    "healthifyme": "HealthifyMe", "curefit": "Cult.fit",
+    "urbancompany": "Urban Company", "pristyncare": "Pristyn Care",
+    "sumologic": "Sumo Logic", "hashicorp": "HashiCorp",
+    "gocardless": "GoCardless", "thoughtworks": "Thoughtworks",
+    "smartrecruiters": "SmartRecruiters", "doordash": "DoorDash",
+    "airtable": "Airtable", "squarespace": "Squarespace",
+    "zscaler": "Zscaler", "nutanix": "Nutanix", "freshworks": "Freshworks",
+    "chargebee": "Chargebee", "darwinbox": "Darwinbox", "atlan": "Atlan",
+    "entropik": "Entropik", "whatfix": "Whatfix", "unacademy": "Unacademy",
+    "meesho": "Meesho", "swiggy": "Swiggy", "slice": "Slice", "groww": "Groww",
+}
+
+
+def display_name(slug):
+    if slug in DISPLAY_NAMES:
+        return DISPLAY_NAMES[slug]
+    return " ".join(w.capitalize() for w in re.split(r"[-_]", str(slug or "")))
+
+
+def load_registry(path=REGISTRY_PATH):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        log(f"Registry {path} not found — no companies to scrape.")
+        return []
+
+
+# ---------------------------------------------------------------------------
+# Filtering and classification
+# ---------------------------------------------------------------------------
+
+INDIA_LOCATION_TOKENS = (
+    "india", "bengaluru", "bangalore", "hyderabad", "pune", "chennai",
+    "mumbai", "delhi", "gurgaon", "gurugram", "noida", "kolkata",
+    "ahmedabad", "kochi", "cochin", "trivandrum", "thiruvananthapuram",
+    "coimbatore", "jaipur", "indore", "chandigarh", "mysore", "mysuru",
+    "vizag", "visakhapatnam", "bhubaneswar", "nagpur",
+)
+
+REMOTE_TOKENS = ("remote", "anywhere", "work from home", "distributed")
+
+# A remote posting is only useful to this audience if an Indian candidate can
+# actually take it. "Remote, Canada" and "Remote - United States" are remote in
+# name only; they are tied to a jurisdiction nobody reading this site can work
+# from. Matching on the word "remote" alone let those through, so a remote job
+# is accepted only when it either names India or names no other country at all.
+FOREIGN_LOCATION_TOKENS = (
+    "united states", "usa", "u.s.", "canada", "united kingdom", "england",
+    "scotland", "ireland", "germany", "france", "spain", "italy", "portugal",
+    "netherlands", "belgium", "poland", "romania", "czech", "sweden", "norway",
+    "denmark", "finland", "switzerland", "austria", "australia", "new zealand",
+    "singapore", "japan", "china", "korea", "brazil", "mexico", "argentina",
+    "colombia", "chile", "israel", "uae", "dubai", "philippines", "vietnam",
+    "indonesia", "malaysia", "thailand", "nigeria", "kenya", "south africa",
+    "estonia", "latvia", "lithuania", "hungary", "bulgaria", "greece",
+    "croatia", "serbia", "slovakia", "slovenia", "ukraine", "turkey", "egypt",
+    "morocco", "ghana", "peru", "uruguay", "costa rica", "panama", "taiwan",
+    "hong kong", "pakistan", "bangladesh", "sri lanka", "nepal", "armenia",
+    "georgia", "kazakhstan", "cyprus", "malta", "luxembourg", "iceland",
+    "emea", "latam", "amer", "namer", "north america", "south america",
+    "europe", "united arab",
+)
+
+# Country/state abbreviations must match as whole words: a substring test for
+# "us" hits "Austin" and "Belarus", and "ca" hits "Chandigarh". Spelling them out
+# as \b-anchored alternatives is what catches "San Francisco, CA, US; Remote, US",
+# which the long-form list above misses entirely.
+FOREIGN_ABBREV_RE = re.compile(
+    r"\b(us|usa|uk|ca|eu|uae|nyc|sf|dc|"
+    r"ny|nj|tx|wa|il|ma|va|ga|co|az|or|nc|pa|oh|mi|mn|"
+    r"on|bc|qc|ab)\b",
+    re.I,
+)
+
+# Maps a job to one of the site's existing WordPress category slugs.
+# Order matters: the first matching domain wins, so the more specific
+# domains are listed before the general software one.
+DOMAIN_RULES = [
+    ("data-science-ai", (
+        "data scien", "machine learning", " ml ", "deep learning", "ai engineer",
+        "data engineer", "analytics", "nlp", "computer vision", "llm",
+        "data analyst", "big data", "mlops",
+    )),
+    ("cloud-devops", (
+        "devops", "site reliability", " sre", "platform engineer", "cloud engineer",
+        "infrastructure", "kubernetes", "aws", "azure", "gcp", "observability",
+    )),
+    ("qa-automation-testing", (
+        "qa ", "quality assurance", "test engineer", "sdet", "automation engineer",
+        "quality engineer", "test automation",
+    )),
+    ("android-mobile-developer", (
+        "android", "ios ", "mobile engineer", "mobile developer", "react native",
+        "flutter", "swift", "kotlin",
+    )),
+    ("frontend-developer", (
+        "frontend", "front-end", "front end", "react", "angular", "vue",
+        "ui engineer", "web developer",
+    )),
+    ("backend-developer", (
+        "backend", "back-end", "back end", "java developer", "golang", "python engineer",
+        "node", "api engineer", "server", "microservice",
+    )),
+    ("full-stack-developer", ("full stack", "fullstack", "full-stack")),
+    ("software-engineering", (
+        "software engineer", "sde", "developer", "programmer", "engineer",
+    )),
+]
+
+# Titles that are not engineering roles, even when they appear on a tech
+# company's board. Keeps the feed on-topic for the site's audience.
+EXCLUDE_TITLE_TOKENS = (
+    "sales", "account executive", "recruiter", "talent acquisition",
+    "customer success", "marketing", "hr ", "human resources", "legal",
+    "counsel", "finance", "accountant", "office manager", "executive assistant",
+    "business development", "partnerships", "content writer", "copywriter",
+    "social media", "community manager", "procurement", "facilities",
+)
+
+
+def _norm(s):
+    return re.sub(r"\s+", " ", str(s or "")).strip().lower()
+
+
+def is_india_or_remote(location):
+    """True when an India-based candidate could plausibly take this role.
+
+    India is matched first, so "Remote, Bangalore, India" wins regardless of any
+    other country also listed. Otherwise a remote role qualifies only if it is
+    unscoped — naming another country disqualifies it (see FOREIGN_LOCATION_TOKENS).
+    """
+    loc = _norm(location)
+    if not loc:
+        return False
+    if any(tok in loc for tok in INDIA_LOCATION_TOKENS):
+        return True
+    if any(tok in loc for tok in REMOTE_TOKENS):
+        if any(tok in loc for tok in FOREIGN_LOCATION_TOKENS):
+            return False
+        return not FOREIGN_ABBREV_RE.search(loc)
+    return False
+
+
+def classify_domain(title):
+    """Return a WordPress category slug for the job, or None if it isn't tech."""
+    t = " " + _norm(title) + " "
+    if any(tok in t for tok in EXCLUDE_TITLE_TOKENS):
+        return None
+    for slug, tokens in DOMAIN_RULES:
+        if any(tok in t for tok in tokens):
+            return slug
+    return None
+
+
+def detect_work_mode(location, existing=""):
+    if existing:
+        return existing
+    loc = _norm(location)
+    if any(tok in loc for tok in REMOTE_TOKENS):
+        return "Remote"
+    if "hybrid" in loc:
+        return "Hybrid"
+    return "On-site"
+
+
+def guess_experience_level(title):
+    t = _norm(title)
+    if any(k in t for k in ("intern", "trainee", "graduate", "fresher", "campus")):
+        return "0-2"
+    if any(k in t for k in ("principal", "staff", "director", "head of", "vp ")):
+        return "10+"
+    if any(k in t for k in ("senior", "sr.", "lead", "architect")):
+        return "5-10"
+    if re.search(r"\b(i{1,3}|1|2)\b", t) and "engineer" in t:
+        return "0-2"
+    return "2-5"
+
+
+# ---------------------------------------------------------------------------
+# Orchestration
+# ---------------------------------------------------------------------------
+
+def scrape_company(entry):
+    """Fetch and normalise one company's board. Returns (jobs, status)."""
+    ats = entry.get("ats")
+    token = entry.get("token")
+    # Registry entries written by discover_ats_boards.py carry the slug as
+    # "name"; map it to a presentable brand unless a human set one explicitly.
+    name = entry.get("display_name") or display_name(entry.get("name") or token)
+    adapter = ATS_ADAPTERS.get(ats)
+    if not adapter:
+        return [], "unknown-ats"
+
+    raw = adapter(token)
+    if raw is None:
+        return [], "dead"
+
+    jobs = []
+    for r in raw:
+        title = (r.get("title") or "").strip()
+        apply_url = (r.get("apply_url") or "").strip()
+
+        # Hard gate. A posting we cannot link to has no value to a visitor and
+        # must never reach the publisher.
+        if not title or not apply_url.startswith("http"):
+            continue
+
+        location = (r.get("location") or "").strip()
+        if not is_india_or_remote(location):
+            continue
+
+        domain = classify_domain(title)
+        if not domain:
+            continue
+
+        jobs.append({
+            "title": title,
+            "company": name,
+            "location": location,
+            "salary": (r.get("salary") or "").strip(),
+            "description": r.get("description") or "",
+            "apply_url": apply_url,
+            "skills": r.get("skills") or [],
+            "posted_date": r.get("posted_date") or "",
+            "work_mode": detect_work_mode(location, r.get("work_mode", "")),
+            "experience_level": guess_experience_level(title),
+            "source_ats": ats,
+            "domain": domain,
+        })
+    return jobs, "ok"
+
+
+def dedupe(jobs):
+    """Drop repeats of the same role. Keyed on apply URL, then company+title."""
+    seen_urls = set()
+    seen_pairs = set()
+    out = []
+    for j in jobs:
+        url_key = j["apply_url"].split("?")[0].rstrip("/").lower()
+        pair_key = (_norm(j["company"]), _norm(j["title"]), _norm(j["location"]))
+        if url_key in seen_urls or pair_key in seen_pairs:
+            continue
+        seen_urls.add(url_key)
+        seen_pairs.add(pair_key)
+        out.append(j)
+    return out
+
+
+def scrape_all(registry=None, per_domain_cap=None, total_cap=None):
+    """Scrape every company in the registry and return filtered, deduped jobs.
+
+    per_domain_cap balances the feed across domains so one large board cannot
+    flood the site with a single category.
+    """
+    registry = registry if registry is not None else load_registry()
+    if not registry:
+        return []
+
+    all_jobs = []
+    dead = []
+    log(f"Scraping {len(registry)} company boards across "
+        f"{len(set(e.get('ats') for e in registry))} ATS platforms...")
+
+    for entry in registry:
+        jobs, status = scrape_company(entry)
+        if status == "dead":
+            dead.append(f"{entry.get('name')} ({entry.get('ats')}/{entry.get('token')})")
+            continue
+        if jobs:
+            log(f"  {entry.get('name')}: {len(jobs)} matching roles")
+        all_jobs.extend(jobs)
+
+    all_jobs = dedupe(all_jobs)
+
+    if per_domain_cap:
+        counts = {}
+        capped = []
+        for j in all_jobs:
+            d = j["domain"]
+            if counts.get(d, 0) >= per_domain_cap:
+                continue
+            counts[d] = counts.get(d, 0) + 1
+            capped.append(j)
+        all_jobs = capped
+
+    if total_cap:
+        all_jobs = all_jobs[:total_cap]
+
+    if dead:
+        log(f"\n{len(dead)} dead board token(s) — prune these from {REGISTRY_PATH}:")
+        for d in dead:
+            log(f"  - {d}")
+
+    by_domain = {}
+    for j in all_jobs:
+        by_domain[j["domain"]] = by_domain.get(j["domain"], 0) + 1
+    log(f"\nCollected {len(all_jobs)} jobs, all with direct apply links.")
+    for d, n in sorted(by_domain.items(), key=lambda kv: -kv[1]):
+        log(f"  {d}: {n}")
+
+    return all_jobs
+
+
+def probe(registry=None):
+    """Verify every registry entry. Prints which boards are live and which are dead."""
+    registry = registry if registry is not None else load_registry()
+    live, dead = [], []
+    log(f"Probing {len(registry)} board tokens...\n")
+    for entry in registry:
+        adapter = ATS_ADAPTERS.get(entry.get("ats"))
+        if not adapter:
+            dead.append((entry, "unknown ats"))
+            continue
+        raw = adapter(entry.get("token"))
+        if raw is None:
+            dead.append((entry, "no response / 404"))
+            log(f"  DEAD  {entry.get('name'):<28} {entry.get('ats')}/{entry.get('token')}")
+        else:
+            india = [r for r in raw if is_india_or_remote(r.get("location", ""))]
+            tech = [r for r in india if classify_domain(r.get("title", ""))]
+            live.append((entry, len(raw), len(tech)))
+            log(f"  LIVE  {entry.get('name'):<28} {len(raw):>4} total, "
+                f"{len(tech):>3} India/remote tech roles")
+    log(f"\n{len(live)} live, {len(dead)} dead.")
+    return live, dead
+
+
+if __name__ == "__main__":
+    import sys
+    if "--probe" in sys.argv:
+        probe()
+    else:
+        jobs = scrape_all(per_domain_cap=40)
+        print(json.dumps(jobs[:3], indent=2)[:3000])

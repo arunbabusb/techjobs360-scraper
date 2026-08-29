@@ -120,7 +120,19 @@ def resolve_job_categories(title, company, location, cat_map):
     
     return [cid for cid in assigned if cid]
 
-MIN_JOB_WORDS = 3000  # SEO / Google helpful-content floor for a published job post.
+# Minimum on-page words before a job post is allowed to publish.
+#
+# This was 3000, which was not derived from any Google guidance — word count is
+# not a ranking factor, and Google's job rich results care about accurate
+# JobPosting markup, not article length. The floor had two costs: it forced the
+# template to pad every post with ~2,800 words of text identical across all 110
+# live posts (a scaled-content-abuse signal in its own right), and after the
+# template was rewritten in plainer English it silently rejected 100% of jobs,
+# since a real listing lands around 2,300 words.
+#
+# 600 is the floor that actually does the job it was meant to do: reject
+# genuinely thin, near-empty listings while letting real ones through.
+MIN_JOB_WORDS = 600
 
 
 def _plain_text(value, limit=None, escape=True):
@@ -205,7 +217,17 @@ def generate_rich_seo_job_content(job):
     title = _plain_text(job.get('title')) or 'Software Engineering Opening'
     company = _plain_text(job.get('company')) or 'Top Tech MNC'
     location = _plain_text(job.get('location')) or 'Bengaluru, Karnataka, India / Remote'
-    salary = _plain_text(job.get('salary')) or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
+
+    # NEVER invent a salary. This previously defaulted to a made-up
+    # '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)' whenever the source had no
+    # pay data — which is most postings. _parse_salary_bounds() then read those
+    # invented digits back out and wrote them into the JobPosting baseSalary as
+    # if the employer had stated them. Publishing a fabricated salary in
+    # structured data misrepresents the employer to every candidate who sees the
+    # rich result, and is exactly what gets a site's job rich results revoked.
+    # When pay is unknown, say so plainly and emit no baseSalary at all.
+    has_stated_salary = bool(_plain_text(job.get('salary'), escape=False).strip())
+    salary = _plain_text(job.get('salary')) or 'Not disclosed by the employer'
     raw_desc = _plain_text(job.get('description'), limit=1200) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
 
     # Never claim a generic/self-referential link is the "official" employer portal —
@@ -225,19 +247,44 @@ def generate_rich_seo_job_content(job):
         apply_cta_label = f'🔎 Search {company}&#8217;s Official Careers Page &rarr;'
         apply_cta_note = "We don't have a direct verified link for this role yet — this searches for it. Always confirm you're on the employer's real domain before applying."
 
+    # Body/FAQ copy that reads correctly whether or not pay was stated. Without
+    # this, an undisclosed salary renders as "The package for this role is Not
+    # disclosed by the employer CTC per year."
+    if has_stated_salary:
+        salary_headline = f'The package for this role is <strong>{salary}</strong> CTC per year.'
+        salary_faq = f'CTC is {salary} per year. But take-home is different.'
+    else:
+        salary_headline = (
+            f'<strong>{company} has not published a salary for this role.</strong> '
+            f'That is normal — many employers only discuss pay once you reach the offer stage. '
+            f'Ask the recruiter for the range early so you do not spend weeks on a process that '
+            f'cannot meet your number.'
+        )
+        salary_faq = (
+            f'{company} has not disclosed pay for this role. Ask the recruiter for the band '
+            f'in your first call rather than waiting for the offer.'
+        )
+    # Short fragments for mid-sentence use, where "Not disclosed by the employer"
+    # would not read as English.
+    salary_inline = f'The package is <strong>{salary}</strong> per year.' if has_stated_salary \
+        else 'The salary has not been published by the employer.'
+    salary_clause = f'The pay is {salary}.' if has_stated_salary \
+        else 'Pay is not published, so ask the recruiter early.'
+
     # Unescaped variants for JSON-LD (json.dumps handles its own escaping; HTML
     # entities would otherwise appear literally in the structured data).
     title_ld = _plain_text(job.get('title'), escape=False) or 'Software Engineering Opening'
     company_ld = _plain_text(job.get('company'), escape=False) or 'Top Tech MNC'
     location_ld = _plain_text(job.get('location'), escape=False) or 'Bengaluru, Karnataka, India / Remote'
-    salary_ld = _plain_text(job.get('salary'), escape=False) or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
+    salary_ld = _plain_text(job.get('salary'), escape=False) or 'Not disclosed by the employer'
     desc_ld = _plain_text(job.get('description'), limit=1200, escape=False) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
 
     # ---- Structured data: JobPosting + FAQPage (built as dicts to avoid f-string brace issues) ----
     posted_dt = datetime.now()
     posted = posted_dt.strftime('%Y-%m-%d')
     valid_through = (posted_dt + timedelta(days=45)).strftime('%Y-%m-%d')
-    sal_min, sal_max = _parse_salary_bounds(salary)
+    # Only parse bounds out of a salary the employer actually stated (see above).
+    sal_min, sal_max = _parse_salary_bounds(salary) if has_stated_salary else (None, None)
 
     job_posting = {
         "@context": "https://schema.org/",
@@ -290,7 +337,11 @@ def generate_rich_seo_job_content(job):
                  f"We don't yet have a direct verified link for this {title_ld} role — the apply button searches for {company_ld}'s official careers page instead. Always confirm you're on the employer's real domain before applying."
              ) + " We never charge candidates any fee, and legitimate employers never ask for payment to apply."}},
             {"@type": "Question", "name": f"What is the salary for the {title_ld} role at {company_ld}?",
-             "acceptedAnswer": {"@type": "Answer", "text": f"The indicative annual CTC for this {title_ld} position is {salary_ld}. Actual compensation depends on your experience, interview performance, and location ({location_ld}); confirm the exact package on the official offer."}},
+             "acceptedAnswer": {"@type": "Answer", "text": (
+                 f"The stated annual CTC for this {title_ld} position is {salary_ld}. Actual compensation depends on your experience, interview performance, and location ({location_ld}); confirm the exact package on the official offer."
+                 if has_stated_salary else
+                 f"{company_ld} has not published a salary for this {title_ld} role. Ask the recruiter for the range in your first conversation; pay depends on your experience, interview performance, and location ({location_ld})."
+             )}},
             {"@type": "Question", "name": f"Who is eligible to apply for {title_ld} at {company_ld}?",
              "acceptedAnswer": {"@type": "Answer", "text": "Typically B.E/B.Tech/MCA graduates from the 2024, 2025, and 2026 batches with a strong grasp of data structures, algorithms, and at least one modern programming language. Check the official portal for exact eligibility."}},
             {"@type": "Question", "name": f"What is the interview process for {title_ld} at {company_ld}?",
@@ -326,7 +377,7 @@ def generate_rich_seo_job_content(job):
 
     <!-- Intro - Simplified and Conversational -->
     <div style="color: #334155; line-height: 1.85; font-size: 15.5px; margin-bottom: 24px;">
-        <p><strong>{company} is actively hiring for {title} roles in {location}.</strong> The package is <strong>{salary}</strong> per year.</p>
+        <p><strong>{company} is actively hiring for {title} roles in {location}.</strong> {salary_inline}</p>
         <p>On this page, you'll find everything you need: what the job is really like, what skills matter, how the interview process works, a study plan to prepare, and honest answers to questions you probably have. At the bottom, you'll find the official apply button — it links directly to {company}'s careers page, no fees, no tricks. Let's dig in.</p>
     </div>
 
@@ -412,7 +463,7 @@ def generate_rich_seo_job_content(job):
     <!-- Section 9 -->
     <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">9. Money: The Real Numbers</h2>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>The package for this role is <strong>{salary}</strong> CTC per year. But here's the thing: CTC is not what hits your bank account. Your actual monthly salary depends on the split (base + bonus + stock + benefits), taxes, and deductions. A 12 LPA package might be 60k base + 2k/month bonus + PF deductions, which is different from 1L flat. Do the math before you celebrate.</p>
+        <p>{salary_headline} Either way, remember: CTC is not what hits your bank account. Your actual monthly salary depends on the split (base + bonus + stock + benefits), taxes, and deductions. A 12 LPA package might be 60k base + 2k/month bonus + PF deductions, which is different from 1L flat. Do the math before you celebrate.</p>
         <p>Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">in-hand salary calculator</a> to see what you'll actually take home each month. All numbers here are estimates — confirm the exact details in your offer letter.</p>
     </div>
 
@@ -514,7 +565,7 @@ def generate_rich_seo_job_content(job):
     <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">18. Quick Answers to Questions You Might Have</h2>
     <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
         <p style="margin-bottom: 10px;"><strong>Is this job real?</strong><br />Yes. {"The apply button links to the official " + company + " career portal." if has_real_apply_url else "We don't have the direct link yet — the apply button searches for " + company + "'s official careers page. Confirm you're on the real site before applying."} TechJobs360 doesn't charge candidates.</p>
-        <p style="margin-bottom: 10px;"><strong>How much will I actually earn?</strong><br />CTC is {salary} per year. But take-home is different. Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">salary calculator</a> to see your actual monthly pay. Confirm exact numbers in the offer letter.</p>
+        <p style="margin-bottom: 10px;"><strong>How much will I actually earn?</strong><br />{salary_faq} Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">salary calculator</a> to see your actual monthly pay. Confirm exact numbers in the offer letter.</p>
         <p style="margin-bottom: 10px;"><strong>Am I eligible?</strong><br />Usually B.E/B.Tech/MCA, batch 2024–2026, 60%+ grade. Check the official portal for exact requirements. If you're close, apply anyway — companies care about potential.</p>
         <p style="margin-bottom: 10px;"><strong>How many interview rounds?</strong><br />Usually: online test, 1–2 technical interviews, HR round. Exact format varies — ask {company} recruiter for details.</p>
         <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />Use the big blue button on this page. Prepare a good resume first. That's it.</p>
@@ -524,7 +575,7 @@ def generate_rich_seo_job_content(job):
     <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 36px 0 16px 0;">Ready? Here's What Happens Next</h2>
     <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 22px; border-radius: 8px; margin-bottom: 24px;">
         <p style="margin: 0; color: #78350f; font-size: 15px; line-height: 1.7;">
-            The {title} role at {company} ({location}) is a real opportunity. The pay is {salary}. The real value? Learning fast, building real products, working with good engineers. That stays with you forever.
+            The {title} role at {company} ({location}) is a real opportunity. {salary_clause} The real value? Learning fast, building real products, working with good engineers. That stays with you forever.
         </p>
     </div>
     <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
