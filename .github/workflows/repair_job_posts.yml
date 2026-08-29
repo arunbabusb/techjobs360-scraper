@@ -1,0 +1,80 @@
+name: Repair Job Posts (fix truncated pages / thin content)
+
+# Manually triggered maintenance job.
+#
+# Regenerates existing job posts through the current content pipeline. This fixes the
+# unclosed-<style> truncation bug that hid the apply button and all ads below it on
+# 109 of 110 live job posts, and brings each post up to the 3000-word SEO floor.
+#
+# Runs inside GitHub Actions so it can use the repository's secrets — those secrets
+# cannot be read outside a workflow, which is why this has to run here rather than
+# from a local machine without credentials.
+#
+# SAFE BY DEFAULT: dry_run is "true" unless you explicitly set it to "false".
+# Recommended sequence:
+#   1. dry_run=true,  limit=3   -> confirm it finds the posts and reports sane numbers
+#   2. dry_run=false, limit=3   -> repair 3 posts, then check them in a browser
+#   3. dry_run=false, limit=0   -> repair everything remaining
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run? "true" reports only and writes nothing. Set "false" to actually update posts.'
+        required: true
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+      limit:
+        description: 'Max posts to process. Use a small number (e.g. 3) to test; 0 means no limit.'
+        required: true
+        default: '3'
+        type: string
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify WordPress credentials are configured
+        env:
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: |
+          if [ -z "$TECHJOBS_WP_APP_PASSWORD" ]; then
+            echo "::error::TECHJOBS_WP_APP_PASSWORD is not set in this repository's Actions secrets."
+            echo "Add it under Settings -> Secrets and variables -> Actions, then re-run."
+            echo "(Also set TECHJOBS_WP_URL and TECHJOBS_WP_USERNAME if your site/user differ from the defaults.)"
+            exit 1
+          fi
+          echo "Credential secret is present."
+
+      - name: Repair job posts
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          PYTHONIOENCODING: 'utf-8'
+          PYTHONUNBUFFERED: '1'
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "false" ]; then
+            ARGS="$ARGS --apply"
+            echo "Mode: APPLY — posts WILL be updated."
+          else
+            echo "Mode: DRY RUN — nothing will be written."
+          fi
+          if [ "${{ inputs.limit }}" != "0" ]; then
+            ARGS="$ARGS --limit ${{ inputs.limit }}"
+          fi
+          echo "Running: python backfill_thin_job_content.py $ARGS"
+          python backfill_thin_job_content.py $ARGS
