@@ -152,6 +152,8 @@ def ask_gemini(prompt):
         log(f"Gemini API Error: {e}")
         return ""
 
+from deep_job_masterclass_engine import generate_3000_word_job_guide
+
 def generate_rich_seo_job_content(job):
     title = job.get('title', 'Software Engineering Opening')
     company = job.get('company', 'Top Tech MNC')
@@ -159,6 +161,15 @@ def generate_rich_seo_job_content(job):
     salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)')
     apply_url = job.get('apply_url', 'https://www.techjobs360.com/jobs/')
     raw_desc = job.get('description', 'Exciting opportunity for high-caliber engineers.')
+    
+    return generate_3000_word_job_guide(
+        title=title,
+        company=company,
+        location=location,
+        salary=salary,
+        raw_desc=raw_desc,
+        apply_url=apply_url
+    )
     
     prompt = f"""
     Act as a principal tech recruiter and engineering career advisor at TechJobs360.
