@@ -35,7 +35,14 @@ const SearchFilter = {
 
   openJob(id) {
     const job = this.findJob(id);
-    if (job && window.JobDrawer) JobDrawer.open(job);
+    if (!job) return;
+    // Real job posts have their own indexable page — open it directly.
+    // Static/demo jobs (no url) fall back to the slide-over preview drawer.
+    if (job.url) {
+      window.location.assign(job.url);
+      return;
+    }
+    if (window.JobDrawer) JobDrawer.open(job);
   },
 
   saveJob(id) {
