@@ -45,23 +45,36 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Different generations of these workflows used different secret names, so probe
+      # every plausible one and report which (if any) exist. Only presence is printed —
+      # never a value.
       - name: Verify WordPress credentials are configured
         env:
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          A: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          B: ${{ secrets.WP_APP_PASS }}
+          C: ${{ secrets.WP_APP_PASSWORD }}
+          D: ${{ secrets.WORDPRESS_APP_PASSWORD }}
         run: |
-          if [ -z "$TECHJOBS_WP_APP_PASSWORD" ]; then
-            echo "::error::TECHJOBS_WP_APP_PASSWORD is not set in this repository's Actions secrets."
-            echo "Add it under Settings -> Secrets and variables -> Actions, then re-run."
-            echo "(Also set TECHJOBS_WP_URL and TECHJOBS_WP_USERNAME if your site/user differ from the defaults.)"
+          echo "Secret presence check (values never printed):"
+          for pair in "TECHJOBS_WP_APP_PASSWORD:$A" "WP_APP_PASS:$B" "WP_APP_PASSWORD:$C" "WORDPRESS_APP_PASSWORD:$D"; do
+            name="${pair%%:*}"; val="${pair#*:}"
+            if [ -n "$val" ]; then echo "  $name = SET"; else echo "  $name = (not set)"; fi
+          done
+          if [ -z "$A$B$C$D" ]; then
+            echo "::error::No WordPress application password is configured in this repository's Actions secrets."
+            echo "Add one under: Settings -> Secrets and variables -> Actions -> New repository secret"
+            echo "Name it TECHJOBS_WP_APP_PASSWORD (value = a WordPress Application Password, not your login password)."
+            echo "Optionally also add TECHJOBS_WP_URL and TECHJOBS_WP_USERNAME if they differ from the defaults."
             exit 1
           fi
-          echo "Credential secret is present."
+          echo "At least one credential secret is present — continuing."
 
       - name: Repair job posts
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
+          # Accept whichever secret name is actually configured.
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONIOENCODING: 'utf-8'
           PYTHONUNBUFFERED: '1'
