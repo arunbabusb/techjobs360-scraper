@@ -1019,3 +1019,12 @@
   from { transform: translateY(100%); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
 }
+
+/* =========================================================================
+   AdSense: collapse any unit (and its "Sponsored" frame) when Google
+   returns no ad, so approved-site Auto ads fill naturally and manual
+   spots never render an empty box to visitors.
+   ========================================================================= */
+.adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
+.tj-ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),
+.tj-ad-card:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
