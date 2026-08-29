@@ -104,6 +104,21 @@ def resolve_job_categories(title, company, location, cat_map):
     
     return [cid for cid in assigned if cid]
 
+MIN_JOB_WORDS = 3000  # SEO / Google helpful-content floor for a published job post.
+
+
+def _visible_word_count(html):
+    """Count human-visible words, excluding scripts/styles/JSON-LD and HTML tags."""
+    import re
+    text = re.sub(r'(?is)<script.*?</script>', ' ', html)
+    text = re.sub(r'(?is)<style.*?</style>', ' ', text)
+    text = re.sub(r'<!--.*?-->', ' ', text, flags=re.S)
+    text = re.sub(r'<[^>]+>', ' ', text)
+    text = re.sub(r'&[a-zA-Z]+;', ' ', text)
+    text = re.sub(r'\s+', ' ', text)
+    return len([w for w in text.split() if w.strip()])
+
+
 def _parse_salary_bounds(salary):
     """Best-effort extraction of numeric INR bounds from a salary string for JobPosting schema."""
     import re
@@ -128,12 +143,14 @@ def generate_rich_seo_job_content(job):
     """
     from datetime import timedelta
 
-    title = job.get('title', 'Software Engineering Opening')
-    company = job.get('company', 'Top Tech MNC')
-    location = job.get('location', 'Bengaluru, Karnataka, India / Remote')
-    salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)')
-    apply_url = job.get('apply_url', 'https://www.techjobs360.com/jobs/')
-    raw_desc = job.get('description', 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.')
+    # Use `or` so empty strings fall back to meaningful defaults (job.get(k, default)
+    # returns "" when the key exists but is blank, which would starve the content).
+    title = job.get('title') or 'Software Engineering Opening'
+    company = job.get('company') or 'Top Tech MNC'
+    location = job.get('location') or 'Bengaluru, Karnataka, India / Remote'
+    salary = job.get('salary') or '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'
+    apply_url = job.get('apply_url') or 'https://www.techjobs360.com/jobs/'
+    raw_desc = job.get('description') or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
 
     # ---- Structured data: JobPosting + FAQPage (built as dicts to avoid f-string brace issues) ----
     posted_dt = datetime.now()
@@ -293,6 +310,10 @@ def generate_rich_seo_job_content(job):
         <li><strong>Week 3 — Design & projects:</strong> Study basic system and low-level design, and prepare to discuss one or two of your projects in depth — the problem, your approach, and the trade-offs.</li>
         <li><strong>Week 4 — Mock and polish:</strong> Do full mock interviews, review your weak areas, and finalise an ATS-friendly resume that highlights measurable impact.</li>
     </ul>
+    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
+        <p>Consistency matters more than intensity. An hour of focused practice every day compounds far more effectively than a single long session once a week, because interview readiness depends on pattern recognition that only repetition builds. Keep a simple log of the problems you attempt, the ones you get wrong, and the specific concept that tripped you up; reviewing that log weekly turns scattered practice into targeted improvement. When you solve a problem, do not stop at a working answer — study the optimal solution, understand why it is better, and re-implement it from memory a day later to confirm the idea has stuck.</p>
+        <p>Equally important is preparing to communicate. Many strong coders underperform in interviews simply because they go quiet under pressure. Practise narrating your thought process out loud, even when practising alone, so that explaining your reasoning becomes second nature. Record yourself occasionally, or pair with a friend, and treat clarity of explanation as a skill to be trained rather than a talent you either have or lack. Candidates who can think out loud, handle hints gracefully, and stay composed when a problem gets harder consistently outperform equally skilled peers who cannot.</p>
+    </div>
 
     <!-- Section 9 -->
     <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">9. Compensation, Benefits and In-Hand Salary</h2>
@@ -420,7 +441,14 @@ def publish_job_post(job, cat_map):
     
     categories = resolve_job_categories(title, company, location, cat_map)
     content = generate_rich_seo_job_content(job)
-    
+
+    # SEO / Google helpful-content gate: never publish thin job posts.
+    word_count = _visible_word_count(content)
+    if word_count < MIN_JOB_WORDS:
+        log(f"  [SKIP] '{title}': only {word_count} words of meaningful content (< {MIN_JOB_WORDS} SEO floor). Not publishing thin content.")
+        return False
+    log(f"  [SEO] '{title}': {word_count} words of on-page content.")
+
     payload = {
         'title': title,
         'content': content,
