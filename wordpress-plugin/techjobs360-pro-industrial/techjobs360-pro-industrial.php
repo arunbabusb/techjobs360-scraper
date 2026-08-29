@@ -17,6 +17,9 @@ define('TJ_PRO_URL', plugin_dir_url(__FILE__));
 // Load blog-to-job linking system
 require_once TJ_PRO_PATH . 'includes/blog-job-linking.php';
 
+// Load automated AdSense placement engine
+require_once TJ_PRO_PATH . 'includes/adsense-auto-placement.php';
+
 // =========================================================================
 // 0. PORTAL DETECTION — only run the plugin where the portal is shown
 //    (the overridden homepage, or any page using [techjobs360_portal]).
