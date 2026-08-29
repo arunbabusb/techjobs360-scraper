@@ -1,17 +1,47 @@
-name: TechJobs360 — Daily MNC Jobs Scraper
+name: TechJobs360 — Daily Job Scraper & Publisher
+
+# Previously this ran techjobs360_pipeline.py, whose run_pipeline() only loaded
+# categories and warmed the cache — it never fetched or published a job. It now
+# runs collect_and_publish.py, which actually collects from the ATS sources and
+# publishes.
 
 on:
   schedule:
-    # Runs at 6:00 AM IST (00:30 UTC), 12:00 PM IST (06:30 UTC), 6:00 PM IST (12:30 UTC)
+    # 06:00 IST (00:30 UTC) daily. One run a day is enough: the per-domain caps
+    # in collect_and_publish.py are sized against a 30-run month, and ATS boards
+    # do not turn over fast enough to justify polling three times a day.
     - cron: '30 0 * * *'
-    - cron: '30 6 * * *'
-    - cron: '30 12 * * *'
-  workflow_dispatch:   # Allow manual trigger from GitHub UI
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Collect and report without publishing'
+        type: boolean
+        default: false
+      limit:
+        description: 'Max jobs to publish this run (blank = domain caps decide)'
+        type: string
+        default: ''
+      with_apify:
+        description: 'Also pull MNC jobs from the paid Apify source'
+        type: boolean
+        default: false
+      refresh_boards:
+        description: 'Re-probe ATS boards and refresh the company registry first'
+        type: boolean
+        default: false
+
+# Two runs publishing at once would double-post: each reads published_jobs.json
+# before the other has written it back.
+concurrency:
+  group: techjobs360-publish
+  cancel-in-progress: false
 
 jobs:
-  scrape-and-publish:
+  collect-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    permissions:
+      contents: write   # to commit the refreshed published-jobs ledger
 
     steps:
       - name: Checkout repository
@@ -22,7 +52,13 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Run TechJobs360 MNC Pipeline
+      - name: Refresh ATS board registry
+        if: inputs.refresh_boards
+        env:
+          PYTHONIOENCODING: "utf-8"
+        run: python discover_ats_boards.py
+
+      - name: Collect and publish jobs
         env:
           TECHJOBS_WP_URL:           ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:      ${{ secrets.TECHJOBS_WP_USERNAME }}
@@ -30,9 +66,33 @@ jobs:
           TELEGRAM_BOT_TOKEN:        ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID:          ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY:              ${{ secrets.INDEXNOW_KEY }}
+          # Optional. Absent, the paid source is skipped and the free ATS
+          # scraper runs alone — the workflow still succeeds.
+          APIFY_TOKEN:               ${{ secrets.APIFY_TOKEN }}
+          APIFY_MAX_JOBS:            ${{ vars.APIFY_MAX_JOBS || '35' }}
           PYTHONIOENCODING: "utf-8"
         run: |
-          python techjobs360_pipeline.py
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          if [ "${{ inputs.with_apify }}" = "true" ]; then ARGS="$ARGS --with-apify"; fi
+          echo "Running: python collect_and_publish.py $ARGS"
+          python collect_and_publish.py $ARGS 2>&1 | tee pipeline.log
+
+      - name: Commit published-jobs ledger
+        if: ${{ !inputs.dry_run }}
+        run: |
+          # published_jobs.json is how the next run knows not to re-post a role
+          # that is still open. Losing it means re-publishing everything.
+          if [ -n "$(git status --porcelain published_jobs.json ats_companies.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add published_jobs.json ats_companies.json
+            git commit -m "chore: update published-jobs ledger [skip ci]"
+            git push
+          else
+            echo "No ledger changes to commit."
+          fi
 
       - name: Upload run log
         if: always()
