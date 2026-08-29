@@ -18,9 +18,11 @@ import urllib.parse
 import urllib.error
 from datetime import datetime
 
-WP_URL = os.getenv("WP_URL", "https://www.techjobs360.com")
-WP_USERNAME = os.getenv("WP_USERNAME", "admin")
-WP_APP_PASS = os.getenv("WP_APP_PASSWORD", os.getenv("WP_APP_PASS", "***REMOVED***"))
+WP_URL = os.getenv("TECHJOBS_WP_URL", os.getenv("WP_URL", "https://www.techjobs360.com"))
+WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", os.getenv("WP_USERNAME", "admin"))
+WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", os.getenv("WP_APP_PASSWORD", os.getenv("WP_APP_PASS", "")))
+if not WP_APP_PASS:
+    raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 
 COMPANY_DOMAINS = {
     "google": "google.com",

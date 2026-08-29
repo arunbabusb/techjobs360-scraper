@@ -20,10 +20,12 @@ from datetime import datetime
 
 WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
 WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
-WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "***REMOVED***")
-INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "***REMOVED***")
-TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "-1001183899008")
+WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
+INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
+TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
+if not WP_APP_PASS and __name__ == "__main__":
+    raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 
 def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
@@ -313,6 +315,9 @@ def publish_career_blog(blog):
         return False
 
 def submit_to_indexnow(url):
+    if not INDEXNOW_KEY:
+        log("  [INDEXNOW] Skipped: INDEXNOW_KEY not set.")
+        return
     try:
         payload = {
             "host": "www.techjobs360.com",
