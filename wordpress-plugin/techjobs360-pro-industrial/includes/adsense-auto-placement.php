@@ -9,9 +9,13 @@ if (!defined('ABSPATH')) exit;
 
 class TJ_AdSense_Auto_Placement {
 
-    const DISPLAY_AD_SLOT = 2;
-    const ARTICLE_AD_SLOT = 3;
-    const FEED_AD_SLOT = 4;
+    // Accepts "ca-pub-123", "pub-123" or "123" and always returns "ca-pub-123",
+    // so a publisher id typed either way in Settings produces a valid client id.
+    public static function client_id() {
+        $raw = trim((string) get_option('tjads_pub_id'));
+        $digits = preg_replace('/\D/', '', $raw);
+        return $digits === '' ? '' : 'ca-pub-' . $digits;
+    }
 
     public static function init() {
         add_action('wp_enqueue_scripts', [__CLASS__, 'enqueue_styles']);
@@ -32,8 +36,8 @@ class TJ_AdSense_Auto_Placement {
             return $content;
         }
 
-        $pub_id = get_option('tjads_pub_id');
-        $article_slot = get_option('tjads_article_slot', self::ARTICLE_AD_SLOT);
+        $pub_id = self::client_id();
+        $article_slot = get_option('tjads_slot_article');
 
         if (empty($pub_id) || empty($article_slot)) {
             return $content;
@@ -65,8 +69,8 @@ class TJ_AdSense_Auto_Placement {
             return $content;
         }
 
-        $pub_id = get_option('tjads_pub_id');
-        $article_slot = get_option('tjads_article_slot', self::ARTICLE_AD_SLOT);
+        $pub_id = self::client_id();
+        $article_slot = get_option('tjads_slot_article');
 
         if (empty($pub_id) || empty($article_slot)) {
             return $content;
@@ -90,8 +94,8 @@ class TJ_AdSense_Auto_Placement {
      * Inject in-feed ads on job portal (every 3rd item)
      */
     public static function inject_portal_feed_ads() {
-        $pub_id = get_option('tjads_pub_id');
-        $feed_slot = get_option('tjads_feed_slot', self::FEED_AD_SLOT);
+        $pub_id = self::client_id();
+        $feed_slot = get_option('tjads_slot_feed');
 
         if (empty($pub_id) || empty($feed_slot)) {
             return;
@@ -123,7 +127,7 @@ class TJ_AdSense_Auto_Placement {
                 <div id="%s" class="tj-adsense-wrapper" style="min-height: 250px; display: flex; align-items: center; justify-content: center; background: #f5f5f5; border-radius: 8px;">
                     <ins class="adsbygoogle tj-lazy-ad"
                         style="display:block"
-                        data-ad-client="ca-pub-%s"
+                        data-ad-client="%s"
                         data-ad-slot="%s"
                         data-ad-format="%s"
                         data-full-width-responsive="true"
@@ -132,7 +136,7 @@ class TJ_AdSense_Auto_Placement {
             </div>',
             $label_html,
             esc_attr($ad_id),
-            esc_attr(str_replace('ca-pub-', '', $pub_id)),
+            esc_attr($pub_id),
             esc_attr($slot_id),
             esc_attr($ad_format)
         );
@@ -142,13 +146,13 @@ class TJ_AdSense_Auto_Placement {
      * Load AdSense script once at footer (with lazy ad processing)
      */
     public static function load_adsense_script() {
-        $pub_id = get_option('tjads_pub_id');
+        $pub_id = self::client_id();
         if (empty($pub_id)) {
             return;
         }
 
         ?>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-<?php echo esc_attr(str_replace('ca-pub-', '', $pub_id)); ?>" crossorigin="anonymous"></script>
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?php echo esc_attr($pub_id); ?>" crossorigin="anonymous"></script>
         <script>
             (function() {
                 // Process lazy-loaded ads
@@ -227,8 +231,8 @@ class TJ_AdSense_Auto_Placement {
      * Sidebar ad for blog archive (for manual placement in templates)
      */
     public static function render_sidebar_ad() {
-        $pub_id = get_option('tjads_pub_id');
-        $display_slot = get_option('tjads_display_slot', self::DISPLAY_AD_SLOT);
+        $pub_id = self::client_id();
+        $display_slot = get_option('tjads_slot_display');
 
         if (empty($pub_id) || empty($display_slot)) {
             return '';
