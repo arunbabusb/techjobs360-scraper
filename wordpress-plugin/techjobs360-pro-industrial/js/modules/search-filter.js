@@ -360,9 +360,11 @@ const SearchFilter = {
 
     listContainer.innerHTML = html;
 
-    // Push AdSense ads if adsbygoogle script is loaded
+    // Push AdSense units and reveal only those that actually fill (see tjInitAds).
     try {
-      if (window.adsbygoogle && window.adsbygoogle.push) {
+      if (typeof window.tjInitAds === 'function') {
+        window.tjInitAds(listContainer);
+      } else if (window.adsbygoogle && window.adsbygoogle.push) {
         document.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])').forEach(() => {
           (adsbygoogle = window.adsbygoogle || []).push({});
         });

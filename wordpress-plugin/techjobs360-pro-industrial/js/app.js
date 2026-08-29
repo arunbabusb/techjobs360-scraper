@@ -17,6 +17,10 @@ window.TJ_ADS = window.TJ_ADS || {
 // has been published as a WordPress post. Empty until those posts exist.
 window.TJ_DRIVE_URLS = window.TJ_DRIVE_URLS || {};
 
+// tjInitAds() lives in js/modules/ads.js, which is enqueued on both the portal and
+// individual job pages. Guard so the app still works if that file fails to load.
+window.tjInitAds = window.tjInitAds || function () {};
+
 document.addEventListener('DOMContentLoaded', () => {
   // Ensure Light Mode is permanently active
   document.documentElement.setAttribute('data-theme', 'light');
@@ -239,13 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
     `;
 
-    if (window.adsbygoogle && window.adsbygoogle.push) {
-      try {
-        container.querySelectorAll('.adsbygoogle:not([data-adsbygoogle-status])').forEach(() => {
-          (adsbygoogle = window.adsbygoogle || []).push({});
-        });
-      } catch (e) {}
-    }
+    window.tjInitAds(container);
 
     // Prefer a real published drive page (its own indexable URL, full write-up and
     // apply button) when one exists; fall back to the detail drawer otherwise.
