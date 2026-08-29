@@ -44,7 +44,7 @@ class TJ_AdSense_Auto_Placement {
         }
 
         // Top-of-post ad (before content)
-        $top_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Top-of-Post Ad');
+        $top_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Advertisement');
 
         // Split content into paragraphs and inject mid-post ad
         $paragraphs = array_filter(preg_split('/<\/p>/', $content));
@@ -54,7 +54,7 @@ class TJ_AdSense_Auto_Placement {
             $first_half = implode('</p>', array_slice($paragraphs, 0, $mid_point)) . '</p>';
             $second_half = implode('</p>', array_slice($paragraphs, $mid_point));
 
-            $mid_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'In-Content Ad');
+            $mid_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Advertisement');
             $content = $first_half . $mid_ad . $second_half;
         }
 
@@ -77,14 +77,15 @@ class TJ_AdSense_Auto_Placement {
         }
 
         // Top-of-job ad
-        $top_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Job Top Ad');
+        $top_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Advertisement');
 
-        // Insert after job details (after first major section break)
-        if (preg_match('/<h[2-3]/', $content, $matches, PREG_OFFSET_CAPTURE)) {
-            $offset = $matches[0][1] + strlen($matches[0][0]);
-            $mid_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Job Mid-Content Ad');
-
-            $content = substr_replace($content, $mid_ad . "\n", $offset, 0);
+        // Insert immediately BEFORE the first section heading. The offset has to be the
+        // start of the tag: `/<h[2-3]/` matches only the three characters "<h2", so
+        // adding the match length landed inside the opening tag and split it in half —
+        // which broke the heading and printed its attributes as visible text.
+        if (preg_match('/<h[2-3][\s>]/', $content, $matches, PREG_OFFSET_CAPTURE)) {
+            $mid_ad = self::get_responsive_ad($pub_id, $article_slot, 'responsive', 'Advertisement');
+            $content = substr_replace($content, $mid_ad . "\n", $matches[0][1], 0);
         }
 
         return $top_ad . $content;
@@ -106,7 +107,7 @@ class TJ_AdSense_Auto_Placement {
         $counter++;
 
         if ($counter % 3 == 0) {
-            echo self::get_responsive_ad($pub_id, $feed_slot, '300x250', 'Portal Feed Ad');
+            echo self::get_responsive_ad($pub_id, $feed_slot, '300x250', 'Advertisement');
         }
     }
 
@@ -118,23 +119,24 @@ class TJ_AdSense_Auto_Placement {
             return '';
         }
 
-        $ad_id = 'tjads-' . sanitize_key($label) . '-' . uniqid();
-        $label_html = $label ? sprintf('<div class="tj-ad-label">%s</div>', esc_html($label)) : '';
+        $ad_id = 'tjads-' . uniqid();
 
+        // No reserved height and no placeholder panel. The old markup set
+        // min-height:250px on a grey wrapper, so every slot that failed to fill left a
+        // near-screen-height blank gap, and several of those stacked down a page. The
+        // <ins> is simply 0px tall until Google puts an ad in it; CSS then reveals the
+        // label on fill and hides the whole block on unfilled.
         return sprintf(
-            '<div class="tj-adsense-container" style="margin: 20px 0; text-align: center;">
-                %s
-                <div id="%s" class="tj-adsense-wrapper" style="min-height: 250px; display: flex; align-items: center; justify-content: center; background: #f5f5f5; border-radius: 8px;">
-                    <ins class="adsbygoogle tj-lazy-ad"
-                        style="display:block"
-                        data-ad-client="%s"
-                        data-ad-slot="%s"
-                        data-ad-format="%s"
-                        data-full-width-responsive="true"
-                        loading="lazy"></ins>
-                </div>
+            '<div class="tj-adsense-container" data-tj-ad>
+                <div class="tj-ad-label">%s</div>
+                <ins id="%s" class="adsbygoogle"
+                    style="display:block"
+                    data-ad-client="%s"
+                    data-ad-slot="%s"
+                    data-ad-format="%s"
+                    data-full-width-responsive="true"></ins>
             </div>',
-            $label_html,
+            esc_html($label ?: 'Advertisement'),
             esc_attr($ad_id),
             esc_attr($pub_id),
             esc_attr($slot_id),
@@ -142,9 +144,6 @@ class TJ_AdSense_Auto_Placement {
         );
     }
 
-    /**
-     * Load AdSense script once at footer (with lazy ad processing)
-     */
     /**
      * Print the AdSense loader at most once per request.
      * portal-template.php and job-single-template.php also need it (in <head>), so
@@ -174,14 +173,28 @@ class TJ_AdSense_Auto_Placement {
         ?>
         <script>
             (function () {
+                // Google stamps data-ad-status="filled"/"unfilled" on the <ins> once it
+                // answers. Mirror that onto the container so the label only shows with a
+                // real ad and an unfilled block collapses instead of leaving a gap.
+                function watch(ad) {
+                    var box = ad.closest('.tj-adsense-container[data-tj-ad]');
+                    if (!box || typeof MutationObserver === 'undefined') return;
+                    new MutationObserver(function (muts, obs) {
+                        var status = ad.getAttribute('data-ad-status');
+                        if (!status) return;
+                        box.classList.add(status === 'unfilled' ? 'tj-ad-unfilled' : 'tj-ad-filled');
+                        obs.disconnect();
+                    }).observe(ad, { attributes: true, attributeFilter: ['data-ad-status'] });
+                }
+
                 // One push per <ins>, exactly once. adsbygoogle.push({}) fills a single
                 // slot, so pushing on every scroll/intersection (as this used to) asks
-                // Google to fill slots that are already filled and it logs an error for
-                // each one. Mark each element as we claim it.
+                // Google to refill slots that are already filled, erroring each time.
                 function fillAds() {
                     document.querySelectorAll('ins.adsbygoogle:not([data-tj-filled])').forEach(function (ad) {
-                        if (!ad.offsetParent && ad.offsetWidth === 0) return; // not laid out yet
+                        if (ad.offsetWidth === 0) return; // not laid out yet
                         ad.setAttribute('data-tj-filled', '1');
+                        watch(ad);
                         try {
                             (window.adsbygoogle = window.adsbygoogle || []).push({});
                         } catch (e) {}
@@ -213,24 +226,34 @@ class TJ_AdSense_Auto_Placement {
      */
     private static function get_ad_styles() {
         return '
-        .tj-adsense-container {
+        /* Stays in flow so AdSense can measure a real width — a display:none container
+           reports availableWidth=0 and never fills. It just reserves no height: the
+           <ins> is 0px tall until Google puts an ad in it, so an unfilled slot costs
+           nothing instead of leaving a 250px blank panel. */
+        .tj-adsense-container[data-tj-ad] {
+            margin: 20px 0;
+            text-align: center;
             page-break-inside: avoid;
-        }
-
-        .tj-adsense-wrapper {
             overflow: hidden;
         }
 
-        .tj-ad-label {
-            font-size: 0.75rem;
-            color: #999;
+        /* Label appears only alongside a real ad. */
+        .tj-adsense-container[data-tj-ad] .tj-ad-label {
+            display: none;
+            font-size: 0.7rem;
+            color: #9ca3af;
             margin-bottom: 4px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
         }
 
-        .adsbygoogle {
-            display: block !important;
+        .tj-adsense-container[data-tj-ad].tj-ad-filled .tj-ad-label {
+            display: block;
+        }
+
+        /* Google marks a slot it could not fill; drop the whole block. */
+        .tj-adsense-container[data-tj-ad].tj-ad-unfilled {
+            display: none;
         }
 
         @media (max-width: 768px) {
@@ -258,7 +281,7 @@ class TJ_AdSense_Auto_Placement {
             return '';
         }
 
-        return self::get_responsive_ad($pub_id, $display_slot, '300x250', 'Sidebar Ad');
+        return self::get_responsive_ad($pub_id, $display_slot, '300x250', 'Advertisement');
     }
 }
 
