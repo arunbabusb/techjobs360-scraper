@@ -8,7 +8,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <title><?php wp_title('|', true, 'right'); bloginfo('name'); ?></title>
+  <title><?php echo esc_html(wp_get_document_title()); ?></title>
   
   <!-- Google AdSense -->
   <?php 
@@ -106,6 +106,7 @@
             <div class="tj-stat-lbl">Official Gateways</div>
           </div>
         </div>
+        <p class="tj-stats-note" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.6rem; text-align: center;">Figures are indicative platform highlights, not live counts.</p>
       </div>
     </section>
 
@@ -454,10 +455,10 @@
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border-subtle); font-size: 0.8rem; color: var(--text-muted);">
         <div>© 2026 TechJobs360.com</div>
         <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-          <a href="#">Editorial Policy</a>
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="<?php echo home_url('/sitemap.xml'); ?>">XML Sitemap</a>
+          <a href="<?php echo esc_url(home_url('/editorial-policy/')); ?>">Editorial Policy</a>
+          <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Policy</a>
+          <a href="<?php echo esc_url(home_url('/terms-of-service/')); ?>">Terms of Service</a>
+          <a href="<?php echo esc_url(home_url('/sitemap.xml')); ?>">XML Sitemap</a>
         </div>
       </div>
     </div>

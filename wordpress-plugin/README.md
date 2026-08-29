@@ -14,7 +14,7 @@ techjobs360-pro-industrial/
 └── js/
     ├── app.js                       # boot + light-theme lock
     ├── data/                        # jobs-data.js, mnc-drives-data.js
-    └── modules/                     # search-filter.js (in-feed AdSense), drawer, salary, resume, tracker, theme
+    └── modules/                     # search-filter.js (in-feed AdSense), drawer, salary, resume, tracker
 ```
 
 ## Fix recorded here
@@ -25,6 +25,22 @@ every 3rd job card) landed in the extra-nested `js/js/modules/` path, while the 
 enqueues `js/modules/search-filter.js`. WordPress therefore kept loading the stale copy
 and the modification never appeared. This tree has the single, correct layout with the
 modified `search-filter.js` in the path the plugin actually loads.
+
+## Hardening (audit fixes on this branch)
+
+- **Scope:** `wp_head` injection, asset enqueue, and the `WP_Query` for jobs now run only
+  where the portal is shown — the overridden homepage or a page using
+  `[techjobs360_portal]` (`tj_pro_is_portal()`), instead of on every front-end request.
+- **XSS:** all job fields are HTML-escaped before rendering in `search-filter.js`
+  (`esc()` / `safeColor()`); card interactions use `data-job-id` + delegation instead of
+  inline `onclick` string-building.
+- **Accessibility:** job cards are `role="button"` + `tabindex="0"` and open on Enter/Space.
+- **SEO:** robots/schema injection is skipped when Yoast/Rank Math/AIOSEO/SEOPress is active,
+  to avoid duplicate metadata.
+- **Content honesty:** hero stats are labelled indicative; footer Privacy/Terms/Editorial
+  links point at real `home_url()` pages.
+- **Misc:** `wp_title()` → `wp_get_document_title()`; `substr` → `mb_substr` for the logo
+  initial; removed the unused `theme.js`.
 
 ## AdSense
 

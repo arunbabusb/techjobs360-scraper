@@ -15,13 +15,44 @@ define('TJ_PRO_PATH', plugin_dir_path(__FILE__));
 define('TJ_PRO_URL', plugin_dir_url(__FILE__));
 
 // =========================================================================
+// 0. PORTAL DETECTION — only run the plugin where the portal is shown
+//    (the overridden homepage, or any page using [techjobs360_portal]).
+// =========================================================================
+function tj_pro_is_portal() {
+    if ((is_front_page() || is_home()) && get_option('tj_override_homepage', 'yes') === 'yes') {
+        return true;
+    }
+    if (is_singular()) {
+        $post = get_post();
+        if ($post && has_shortcode((string) $post->post_content, 'techjobs360_portal')) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// True when another SEO plugin already emits robots/schema, so we don't duplicate.
+function tj_pro_seo_plugin_active() {
+    return defined('WPSEO_VERSION')      // Yoast
+        || class_exists('RankMath')      // Rank Math
+        || defined('AIOSEO_VERSION')     // All in One SEO
+        || defined('SEOPRESS_VERSION');  // SEOPress
+}
+
+// =========================================================================
 // 1. INJECT GOOGLE SEO, DISCOVER & SCHEMA.ORG JSON-LD METADATA
 // =========================================================================
 add_action('wp_head', function () {
+    if (!tj_pro_is_portal()) {
+        return;
+    }
+    $emit_seo = !tj_pro_seo_plugin_active();
     ?>
+    <?php if ($emit_seo) : ?>
     <!-- Googlebot & Discover Directives -->
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <?php endif; ?>
     <meta name="theme-color" content="#4F46E5">
 
     <!-- Preconnect Fonts -->
@@ -29,6 +60,7 @@ add_action('wp_head', function () {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
+    <?php if ($emit_seo) : ?>
     <!-- Schema.org Structured Data -->
     <script type="application/ld+json">
     {
@@ -76,6 +108,7 @@ add_action('wp_head', function () {
       ]
     }
     </script>
+    <?php endif; ?>
     <?php
 }, 1);
 
@@ -83,6 +116,9 @@ add_action('wp_head', function () {
 // 2. ENQUEUE PORTAL ASSETS
 // =========================================================================
 add_action('wp_enqueue_scripts', function () {
+    if (!tj_pro_is_portal()) {
+        return;
+    }
     wp_enqueue_style('tj-pro-design', TJ_PRO_URL . 'css/design-system.css', [], '2026.1.0');
     wp_enqueue_style('tj-pro-components', TJ_PRO_URL . 'css/components.css', ['tj-pro-design'], '2026.1.0');
     wp_enqueue_style('tj-pro-responsive', TJ_PRO_URL . 'css/responsive.css', ['tj-pro-components'], '2026.1.0');
@@ -112,7 +148,7 @@ add_action('wp_enqueue_scripts', function () {
                 'id' => 'wp-' . $id,
                 'title' => get_the_title(),
                 'company' => get_post_meta($id, '_company_name', true) ?: 'Verified Tech Partner',
-                'companyLogo' => substr(get_the_title(), 0, 1),
+                'companyLogo' => mb_substr(get_the_title(), 0, 1),
                 'logoColor' => '#4F46E5',
                 'verified' => true,
                 'featured' => is_sticky(),
