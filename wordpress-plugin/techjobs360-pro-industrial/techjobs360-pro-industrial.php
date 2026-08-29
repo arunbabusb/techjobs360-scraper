@@ -14,6 +14,12 @@ if (!defined('ABSPATH')) exit;
 define('TJ_PRO_PATH', plugin_dir_path(__FILE__));
 define('TJ_PRO_URL', plugin_dir_url(__FILE__));
 
+// Load blog-to-job linking system
+require_once TJ_PRO_PATH . 'includes/blog-job-linking.php';
+
+// Load automated AdSense placement engine
+require_once TJ_PRO_PATH . 'includes/adsense-auto-placement.php';
+
 // =========================================================================
 // 0. PORTAL DETECTION — only run the plugin where the portal is shown
 //    (the overridden homepage, or any page using [techjobs360_portal]).
@@ -204,11 +210,12 @@ add_action('wp_enqueue_scripts', function () {
     // Feed the real AdSense ids into the app so every JS-rendered ad slot (jobs feed,
     // MNC hub) uses the same values as the PHP templates. Changing a slot in WordPress
     // options then updates the whole site without editing any JS.
+    // SECURITY: Always load from WordPress options — never use hardcoded values in code.
     $tj_ads = [
-        'client'      => get_option('tjads_pub_id', 'ca-pub-8459363476525914'),
-        'displaySlot' => get_option('tjads_slot_display', '9876543210'),
-        'articleSlot' => get_option('tjads_slot_article', '5555555555'),
-        'feedSlot'    => get_option('tjads_slot_feed', '1234567890'),
+        'client'      => TJ_AdSense_Auto_Placement::client_id(),
+        'displaySlot' => get_option('tjads_slot_display'),
+        'articleSlot' => get_option('tjads_slot_article'),
+        'feedSlot'    => get_option('tjads_slot_feed'),
     ];
 
     // If an MNC drive has been published as a real post (slug == the drive id, set by
@@ -334,8 +341,14 @@ add_shortcode('techjobs360_resume_builder', function () {
     return '<div id="resume-builder-standalone"><script>document.addEventListener("DOMContentLoaded", function() { ResumeBuilder.renderUI("resume-builder-standalone"); });</script></div>';
 });
 
+add_shortcode('techjobs360_blog_archive', function () {
+    ob_start();
+    include TJ_PRO_PATH . 'templates/blog-archive-template.php';
+    return ob_get_clean();
+});
+
 // =========================================================================
-// 4. AUTO-OVERRIDE HOMEPAGE OPTION, AND JOB SINGLE PAGES
+// 4. AUTO-OVERRIDE HOMEPAGE OPTION, JOB SINGLES, AND BLOG ARCHIVE
 // =========================================================================
 add_action('template_include', function ($template) {
     if (is_front_page() || is_home()) {
@@ -349,16 +362,99 @@ add_action('template_include', function ($template) {
     if (tj_pro_is_job_single() && file_exists(TJ_PRO_PATH . 'templates/job-single-template.php')) {
         return TJ_PRO_PATH . 'templates/job-single-template.php';
     }
+    // Blog archive page (/blog/) uses dedicated template for SEO and UX
+    if (is_page() && (get_the_ID() == get_option('tj_blog_page_id') || get_page_by_path('blog', OBJECT, 'page'))) {
+        if (file_exists(TJ_PRO_PATH . 'templates/blog-archive-template.php')) {
+            return TJ_PRO_PATH . 'templates/blog-archive-template.php';
+        }
+    }
     return $template;
 });
 
 // =========================================================================
-// 5. SEED POLICY PAGES ON ACTIVATION
-//    Creates Privacy Policy, Terms of Service, and Editorial Policy pages
-//    (only if a page with that slug does not already exist), so the portal
-//    footer links resolve and AdSense has a live Privacy Policy.
+// 5. ADSENSE CONFIGURATION ADMIN PAGE
+//    Securely manage AdSense Publisher ID and slot IDs through WordPress options.
+//    Never commit these IDs to public code — always load from WordPress.
 // =========================================================================
-function tj_pro_seed_policy_pages() {
+add_action('admin_menu', function () {
+    add_submenu_page(
+        'options-general.php',
+        'TechJobs360 Ad Settings',
+        'TechJobs360 Ads',
+        'manage_options',
+        'techjobs360-ads',
+        'tj_pro_render_ads_settings'
+    );
+});
+
+function tj_pro_render_ads_settings() {
+    if (!current_user_can('manage_options')) {
+        wp_die('Unauthorized');
+    }
+
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['tj_ads_nonce'])) {
+        check_admin_referer('tj_ads_save', 'tj_ads_nonce');
+
+        update_option('tjads_pub_id', sanitize_text_field($_POST['tjads_pub_id'] ?? ''));
+        update_option('tjads_slot_display', sanitize_text_field($_POST['tjads_slot_display'] ?? ''));
+        update_option('tjads_slot_article', sanitize_text_field($_POST['tjads_slot_article'] ?? ''));
+        update_option('tjads_slot_feed', sanitize_text_field($_POST['tjads_slot_feed'] ?? ''));
+
+        echo '<div class="notice notice-success is-dismissible"><p>AdSense settings saved.</p></div>';
+    }
+
+    $pub_id = get_option('tjads_pub_id', '');
+    $slot_display = get_option('tjads_slot_display', '');
+    $slot_article = get_option('tjads_slot_article', '');
+    $slot_feed = get_option('tjads_slot_feed', '');
+    ?>
+    <div class="wrap">
+        <h1>TechJobs360 Ad Settings</h1>
+        <p>Configure AdSense Publisher ID and ad slots. These values are stored securely in the WordPress database, never in public code.</p>
+        <form method="post" style="max-width: 500px;">
+            <?php wp_nonce_field('tj_ads_save', 'tj_ads_nonce'); ?>
+            <table class="form-table">
+                <tr>
+                    <th><label for="tjads_pub_id">AdSense Publisher ID</label></th>
+                    <td><input type="text" name="tjads_pub_id" id="tjads_pub_id" value="<?php echo esc_attr($pub_id); ?>" class="regular-text" placeholder="ca-pub-XXXXXXXXXXXXXXXX"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_display">Display Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_display" id="tjads_slot_display" value="<?php echo esc_attr($slot_display); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_article">Article Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_article" id="tjads_slot_article" value="<?php echo esc_attr($slot_article); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+                <tr>
+                    <th><label for="tjads_slot_feed">Feed Ad Slot</label></th>
+                    <td><input type="text" name="tjads_slot_feed" id="tjads_slot_feed" value="<?php echo esc_attr($slot_feed); ?>" class="regular-text" placeholder="1234567890"></td>
+                </tr>
+            </table>
+            <?php submit_button(); ?>
+        </form>
+    </div>
+    <?php
+}
+
+// =========================================================================
+// 5. SEED PAGES ON ACTIVATION
+//    Creates /blog/, /privacy-policy/, /terms-of-service/, and /editorial-policy/ pages
+// =========================================================================
+function tj_pro_seed_pages() {
+    // Create blog archive page
+    if (!get_page_by_path('blog')) {
+        $blog_page = wp_insert_post([
+            'post_title'   => 'Blog',
+            'post_name'    => 'blog',
+            'post_content' => '[techjobs360_blog_archive]',
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+        ]);
+        update_option('tj_blog_page_id', $blog_page);
+    }
+
+    // Create policy pages
     $pages = [
         'privacy-policy'   => 'Privacy Policy',
         'terms-of-service' => 'Terms of Service',
@@ -387,4 +483,4 @@ function tj_pro_seed_policy_pages() {
         ]);
     }
 }
-register_activation_hook(__FILE__, 'tj_pro_seed_policy_pages');
+register_activation_hook(__FILE__, 'tj_pro_seed_pages');
