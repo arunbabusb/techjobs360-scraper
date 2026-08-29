@@ -47,7 +47,7 @@ $tj_salary = get_post_meta($tj_job_id, 'fsp_salary', true)
 
   <!-- Google AdSense -->
   <?php
-  $ad_client = get_option('tjads_pub_id', 'ca-pub-8459363476525914');
+  $ad_client = get_option('tjads_pub_id');
   if ($ad_client) : ?>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=<?php echo esc_attr($ad_client); ?>" crossorigin="anonymous"></script>
   <?php endif; ?>
@@ -109,8 +109,8 @@ $tj_salary = get_post_meta($tj_job_id, 'fsp_salary', true)
         <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 0.35rem;">Sponsored</div>
         <ins class="adsbygoogle"
              style="display:block"
-             data-ad-client="<?php echo esc_attr(get_option('tjads_pub_id', 'ca-pub-8459363476525914')); ?>"
-             data-ad-slot="<?php echo esc_attr(get_option('tjads_slot_display', '9876543210')); ?>"
+             data-ad-client="<?php echo esc_attr(get_option('tjads_pub_id')); ?>"
+             data-ad-slot="<?php echo esc_attr(get_option('tjads_slot_display')); ?>"
              data-ad-format="auto"
              data-full-width-responsive="true"></ins>
       </div>
