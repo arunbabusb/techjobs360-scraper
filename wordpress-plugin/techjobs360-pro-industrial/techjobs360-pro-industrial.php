@@ -14,6 +14,9 @@ if (!defined('ABSPATH')) exit;
 define('TJ_PRO_PATH', plugin_dir_path(__FILE__));
 define('TJ_PRO_URL', plugin_dir_url(__FILE__));
 
+// Load blog-to-job linking system
+require_once TJ_PRO_PATH . 'includes/blog-job-linking.php';
+
 // =========================================================================
 // 0. PORTAL DETECTION — only run the plugin where the portal is shown
 //    (the overridden homepage, or any page using [techjobs360_portal]).
