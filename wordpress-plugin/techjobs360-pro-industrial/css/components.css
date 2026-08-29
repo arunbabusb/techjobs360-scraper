@@ -1028,3 +1028,16 @@
 .adsbygoogle[data-ad-status="unfilled"] { display: none !important; }
 .tj-ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]),
 .tj-ad-card:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none !important; }
+
+/* =========================================================================
+   Job single page: safety-net typography for generated job content that
+   doesn't fully inline-style itself, so the page still reads cleanly.
+   ========================================================================= */
+.tj-job-article { font-size: 1rem; line-height: 1.75; color: var(--text-secondary); }
+.tj-job-article h2 { font-size: 1.4rem; margin: 2rem 0 0.85rem; color: var(--text-primary); }
+.tj-job-article h3 { font-size: 1.15rem; margin: 1.5rem 0 0.6rem; color: var(--text-primary); }
+.tj-job-article p { margin-bottom: 1rem; }
+.tj-job-article ul, .tj-job-article ol { margin: 0 0 1rem 1.25rem; }
+.tj-job-article li { margin-bottom: 0.4rem; }
+.tj-job-article img { max-width: 100%; height: auto; border-radius: var(--radius-md); }
+.tj-job-article a { color: var(--brand-primary); }
