@@ -142,12 +142,21 @@ add_action('wp_enqueue_scripts', function () {
     wp_enqueue_script('tj-pro-search', TJ_PRO_URL . 'js/modules/search-filter.js', ['tj-pro-jobs-data', 'tj-pro-drawer'], '2026.1.0', true);
     wp_enqueue_script('tj-pro-app', TJ_PRO_URL . 'js/app.js', ['tj-pro-search', 'tj-pro-calc', 'tj-pro-resume'], '2026.1.0', true);
 
-    // Pass dynamic WordPress Job listings if available
+    // Pass dynamic WordPress Job listings if available.
+    // Jobs are published as standard posts carrying a _company_name meta (set by the
+    // scraper pipeline), so query those — each becomes a real, openable job page.
     $wp_jobs = [];
     $query = new WP_Query([
-        'post_type' => 'job_listing',
+        'post_type'      => ['post', 'job_listing'],
         'posts_per_page' => 50,
-        'post_status' => 'publish'
+        'post_status'    => 'publish',
+        'ignore_sticky_posts' => true,
+        'meta_query'     => [
+            [
+                'key'     => '_company_name',
+                'compare' => 'EXISTS',
+            ],
+        ],
     ]);
 
     if ($query->have_posts()) {
@@ -156,6 +165,7 @@ add_action('wp_enqueue_scripts', function () {
             $id = get_the_ID();
             $wp_jobs[] = [
                 'id' => 'wp-' . $id,
+                'url' => get_permalink($id),
                 'title' => get_the_title(),
                 'company' => get_post_meta($id, '_company_name', true) ?: 'Verified Tech Partner',
                 'companyLogo' => mb_substr(get_the_title(), 0, 1),
