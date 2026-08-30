@@ -86,7 +86,7 @@ auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 php_code = r"""/**
  * Plugin Name: TechJobs360 SEO, Breadcrumbs & Ad Placement
  * Description: Verified breadcrumb structured data, compliant AdSense placement, crawl hygiene and security headers. Emits no JobPosting markup — the publishing pipeline owns that.
- * Version: 4.3.0
+ * Version: 4.4.0
  * Author: TechJobs360
  */
 
@@ -341,6 +341,88 @@ function tj360_inject_ads_and_internal_links($content) {
 }
 
 // ============================================================
+// 2b. KEEP THE MOBILE BOTTOM NAV TAPPABLE
+// ============================================================
+/**
+ * The five bottom-nav buttons (Jobs / MNC / Salary / Resume / Saved) were dead
+ * on mobile. The navigation JS is fine — verified by loading the page with its
+ * real bundles and no third-party scripts, where all five switch views
+ * correctly. What kills them is stacking.
+ *
+ *   .tj-bottom-nav      position:fixed; bottom:0; z-index:150
+ *   AdSense anchor ad   position:fixed; bottom:0; z-index:2147483647
+ *
+ * The anchor ad lands on exactly the same strip of screen roughly fourteen
+ * million z-index levels higher, so every tap hits the ad iframe instead of the
+ * button. Reproduced: with a fixed bottom overlay at that z-index injected,
+ * elementFromPoint over a nav button returns the overlay and every click is
+ * intercepted; remove it and the buttons work again.
+ *
+ * The real fix is turning off Anchor ads in the AdSense console — this cannot
+ * do that. What it can do is stop the two occupying the same space: measure any
+ * bottom-pinned fixed element stacked above the nav and lift the nav clear of
+ * it, so both stay visible and usable.
+ *
+ * Note this does NOT raise the nav above the ad. Covering an ad to win the
+ * click would trade a usability bug for an AdSense policy problem; moving the
+ * nav keeps both viewable, which is what the policy asks for.
+ */
+add_action('wp_footer', 'tj360_nav_anchor_guard', 99);
+function tj360_nav_anchor_guard(): void {
+    ?>
+<style id="tj360-nav-guard-css">
+.tj-bottom-nav{transition:bottom .18s ease;}
+@media (prefers-reduced-motion:reduce){.tj-bottom-nav{transition:none;}}
+</style>
+<script id="tj360-nav-guard">
+(function(){
+  var nav = document.querySelector('.tj-bottom-nav');
+  if(!nav) return;
+  var NAV_Z = 150, MAX_LIFT = 160;
+
+  function overlayHeight(){
+    var lift = 0, vh = window.innerHeight;
+    var all = document.body ? document.body.querySelectorAll('*') : [];
+    for(var i=0;i<all.length;i++){
+      var el = all[i];
+      if(el === nav || nav.contains(el)) continue;
+      var cs = window.getComputedStyle(el);
+      if(cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      var z = parseInt(cs.zIndex, 10);
+      if(!(z > NAV_Z)) continue;
+      var r = el.getBoundingClientRect();
+      if(r.height < 20 || r.width < window.innerWidth * 0.5) continue;
+      // Pinned to the bottom of the viewport, i.e. sharing the nav's strip.
+      if(r.bottom >= vh - 2 && r.top > vh * 0.4){
+        lift = Math.max(lift, Math.min(r.height, MAX_LIFT));
+      }
+    }
+    return lift;
+  }
+
+  function apply(){
+    var lift = overlayHeight();
+    nav.style.bottom = lift ? lift + 'px' : '';
+  }
+
+  var t;
+  function schedule(){ clearTimeout(t); t = setTimeout(apply, 150); }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', schedule);
+  } else { schedule(); }
+  window.addEventListener('resize', schedule);
+  // Anchor ads arrive late and can be dismissed, so keep watching the body.
+  if(window.MutationObserver && document.body){
+    new MutationObserver(schedule).observe(document.body, {childList:true, subtree:false});
+  }
+  [1500, 4000, 8000].forEach(function(ms){ setTimeout(apply, ms); });
+})();
+</script>
+    <?php
+}
+
+// ============================================================
 // 3. CRAWL HYGIENE
 // ============================================================
 
@@ -569,7 +651,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.3.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.4.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
