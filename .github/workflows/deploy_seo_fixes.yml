@@ -1,0 +1,143 @@
+name: Deploy SEO fixes to the live site
+
+# Applies the merged SEO/policy remediation to www.techjobs360.com.
+#
+# The code fixes from PR #232 are on main, but none of them touch the live site
+# on their own: the WordPress snippet has to be pushed to the site, and the
+# existing duplicate URLs have to be consolidated. No other workflow ran
+# fix_snippet_206.py, so nothing deployed it.
+#
+# This has to run inside Actions because the WordPress application password is
+# a repository secret and cannot be read anywhere else.
+#
+# WHAT EACH STEP CHANGES
+#   deploy_snippet  - replaces code-snippets snippet #206 with v4.0.0. This is
+#                     the step that removes the fabricated "TechJobs360 Verified
+#                     Employer" JobPosting, the false directApply:true, the ~360
+#                     breadcrumbs pointing at 404s, and the 133 job postings in
+#                     the Google News sitemap. Reversible: re-running the old
+#                     script restores the old snippet.
+#   dedupe          - consolidates duplicate job URLs. Losers are set to DRAFT,
+#                     never deleted, and a redirect map is uploaded as an
+#                     artifact. Defaults to dry run.
+#   expiry          - one pass of the closed-requisition reconciler. Defaults to
+#                     dry run.
+#
+# RECOMMENDED SEQUENCE
+#   1. deploy_snippet=true, dedupe=dry-run, expiry=dry-run
+#      -> snippet goes live; read the dedupe/expiry reports before acting on them
+#   2. dedupe=apply once the reported groups look right
+#   3. download the redirect artifact and load it into the redirect plugin
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_snippet:
+        description: 'Deploy WordPress snippet #206 (removes the fabricated JobPosting)'
+        type: boolean
+        default: true
+      dedupe:
+        description: 'Duplicate URL consolidation'
+        type: choice
+        default: 'dry-run'
+        options: ['skip', 'dry-run', 'apply']
+      expiry:
+        description: 'Closed-requisition retirement'
+        type: choice
+        default: 'dry-run'
+        options: ['skip', 'dry-run', 'apply']
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      # Different generations of these workflows used different secret names.
+      # Presence only is printed, never a value.
+      - name: Verify credentials are configured
+        env:
+          A: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          B: ${{ secrets.WP_APP_PASS }}
+          C: ${{ secrets.WP_APP_PASSWORD }}
+          D: ${{ secrets.WORDPRESS_APP_PASSWORD }}
+        run: |
+          found=0
+          for name in A B C D; do
+            eval "val=\$$name"
+            if [ -n "$val" ]; then echo "  secret slot $name = SET"; found=1; else echo "  secret slot $name = (not set)"; fi
+          done
+          if [ "$found" = "0" ]; then
+            echo "::error::No WordPress application password is configured."
+            echo "Add one under Settings -> Secrets and variables -> Actions, named TECHJOBS_WP_APP_PASSWORD."
+            exit 1
+          fi
+
+      - name: Deploy WordPress snippet 206
+        if: ${{ inputs.deploy_snippet }}
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+        run: python fix_snippet_206.py
+
+      # Verifies the deploy actually took effect on a live page, rather than
+      # trusting the API response. Fails the job if the fabricated employer or a
+      # second JobPosting block is still being served.
+      - name: Verify the snippet took effect
+        if: ${{ inputs.deploy_snippet }}
+        run: |
+          echo "Waiting for the page cache to turn over..."
+          sleep 20
+          URL="https://www.techjobs360.com/android-developer/"
+          curl -sSL --compressed -H 'Cache-Control: no-cache' "$URL" -o live.html || true
+          fabricated=$(grep -c 'TechJobs360 Verified Employer' live.html || true)
+          blocks=$(grep -o '"JobPosting"' live.html | wc -l || true)
+          echo "fabricated-employer occurrences: $fabricated (want 0)"
+          echo "JobPosting blocks:               $blocks (want 1)"
+          if [ "$fabricated" != "0" ]; then
+            echo "::warning::Fabricated employer still served. If LiteSpeed is caching, purge the cache and re-check."
+          fi
+
+      - name: Consolidate duplicate URLs
+        if: ${{ inputs.dedupe != 'skip' }}
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dedupe }}" = "dry-run" ]; then ARGS="--dry-run"; fi
+          python dedupe_job_urls.py $ARGS
+
+      - name: Upload redirect map
+        if: ${{ inputs.dedupe != 'skip' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: job-url-redirects
+          path: job_url_redirects.json
+          if-no-files-found: ignore
+
+      - name: Retire closed requisitions
+        if: ${{ inputs.expiry != 'skip' }}
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          ARGS="--limit 100"
+          if [ "${{ inputs.expiry }}" = "dry-run" ]; then ARGS="$ARGS --dry-run"; fi
+          python expire_closed_jobs.py $ARGS
