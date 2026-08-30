@@ -86,7 +86,7 @@ auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 php_code = r"""/**
  * Plugin Name: TechJobs360 SEO, Breadcrumbs & Ad Placement
  * Description: Verified breadcrumb structured data, compliant AdSense placement, crawl hygiene and security headers. Emits no JobPosting markup — the publishing pipeline owns that.
- * Version: 4.1.0
+ * Version: 4.2.0
  * Author: TechJobs360
  */
 
@@ -281,6 +281,54 @@ function tj360_noindex_utility_pages(array $robots): array {
 add_filter('wp_sitemaps_enabled', '__return_false');
 
 /**
+ * 301 a drafted duplicate to the copy that survived.
+ *
+ * dedupe_job_urls.py drafted 59 duplicate URLs (software-engineer-at-cisco-2,
+ * ai-engineer-2, ...). Drafting removes them from the index, but it also makes
+ * them 404 for anyone holding the old link, which is worse than the duplicate
+ * was. This recovers the link equity by sending them to their survivor.
+ *
+ * Deliberately a RULE, not the 59-entry map the script emits, so it also covers
+ * any suffixed URL created before the slug guard landed, with nothing to
+ * maintain.
+ *
+ * The safety property that makes this sound: it only ever fires on a 404, and
+ * only when the un-suffixed slug resolves to something published. A live post
+ * always wins. That matters because "technical-support-engineer-2" is a real,
+ * distinct requisition, not a collision suffix — it is published, so it never
+ * reaches this code, and it keeps its own URL.
+ */
+add_action('template_redirect', 'tj360_redirect_drafted_duplicates', 1);
+function tj360_redirect_drafted_duplicates(): void {
+    if (!is_404()) return;
+
+    $path = trim(strtok($_SERVER['REQUEST_URI'] ?? '', '?'), '/');
+    if ($path === '' || strpos($path, '/') !== false) return;
+
+    // Only slugs that look like a WordPress collision suffix: name-2 ... name-12.
+    if (!preg_match('/^(.+)-(\d{1,2})$/', $path, $m)) return;
+    $base   = $m[1];
+    $suffix = (int) $m[2];
+    if ($suffix < 2 || $suffix > 12) return;
+    // Leave years alone: "in-hand-salary-2026-2" must not collapse to a year.
+    if (preg_match('/\d{4}$/', $base)) return;
+
+    foreach (['post', 'job_listing'] as $post_type) {
+        $found = get_posts([
+            'name'             => $base,
+            'post_type'        => $post_type,
+            'post_status'      => 'publish',
+            'numberposts'      => 1,
+            'suppress_filters' => false,
+        ]);
+        if (!empty($found)) {
+            wp_redirect(get_permalink($found[0]->ID), 301);
+            exit;
+        }
+    }
+}
+
+/**
  * /sitemap.xml served a full 103KB HTML page under a 404 status — a textbook
  * soft 404 on the one URL crawlers probe by convention.
  */
@@ -438,7 +486,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.1.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.2.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
