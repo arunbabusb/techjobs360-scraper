@@ -86,7 +86,7 @@ auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 php_code = r"""/**
  * Plugin Name: TechJobs360 SEO, Breadcrumbs & Ad Placement
  * Description: Verified breadcrumb structured data, compliant AdSense placement, crawl hygiene and security headers. Emits no JobPosting markup — the publishing pipeline owns that.
- * Version: 4.4.0
+ * Version: 4.5.0
  * Author: TechJobs360
  */
 
@@ -277,23 +277,32 @@ ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;}
  * with the unfilled-slot problem above, a reader landed on a heading, a blank
  * screen, and then the content.
  */
-function tj360_insert_after_blocks(string $content, string $insert, int $after): string {
+function tj360_insert_after_blocks(string $content, string $insert, int $min_words): string {
     if ($insert === '') return $content;
     $parts = preg_split('/(<\/(?:p|ul|ol|div|h2|h3|table|blockquote)>)/i', $content,
                         -1, PREG_SPLIT_DELIM_CAPTURE);
     if (!$parts) return $content . $insert;
 
     $out = '';
-    $closed = 0;
+    $words = 0;
     $done = false;
     foreach ($parts as $chunk) {
         $out .= $chunk;
-        if (!$done && preg_match('/^<\/(?:p|ul|ol|div|h2|h3|table|blockquote)>$/i', $chunk)) {
-            $closed++;
-            if ($closed >= $after) { $out .= $insert; $done = true; }
+        if ($done) continue;
+
+        if (preg_match('/^<\/(?:p|ul|ol|div|h2|h3|table|blockquote)>$/i', $chunk)) {
+            // A block boundary only counts once enough READING material has gone
+            // past. Counting blocks alone did not work: on the job_listing
+            // template the first four closing tags were the location list,
+            // "Website <company>", and two company-header wrappers, so the ad
+            // still landed 15 words into the page -- visually still at the top,
+            // which is what was reported.
+            if ($words >= $min_words) { $out .= $insert; $done = true; }
+        } else {
+            $words += str_word_count(wp_strip_all_tags($chunk));
         }
     }
-    // Short content that never reached the threshold: append rather than drop.
+    // Content that never accumulates that much text: append rather than drop.
     return $done ? $out : $out . $insert;
 }
 
@@ -334,8 +343,9 @@ function tj360_inject_ads_and_internal_links($content) {
     <style>.tj360-chip{background:#fff;color:#4F46E5;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #C7D2FE;display:inline-flex;align-items:center;}
     .tj360-chip-tg{background:#0284c7;color:#fff;border-color:#0284c7;}</style>';
 
-    // Ad sits after the reader has had some content, never above it.
-    $content = tj360_insert_after_blocks($content, $ad_mid, 4);
+    // Ad sits after the reader has had real content, never above it. Measured
+    // in words rather than blocks so template chrome cannot consume the budget.
+    $content = tj360_insert_after_blocks($content, $ad_mid, 120);
 
     return $content . $ad_bottom . $internal_links;
 }
@@ -419,6 +429,52 @@ function tj360_nav_anchor_guard(): void {
   [1500, 4000, 8000].forEach(function(ms){ setTimeout(apply, ms); });
 })();
 </script>
+    <?php
+}
+
+// ============================================================
+// 2c. PAGINATION STYLING ON ARCHIVES
+// ============================================================
+/**
+ * The archive pagination rendered as a bulleted, vertically stacked list with
+ * the number boxes overlapping each other.
+ *
+ * The custom archive template styles its `.pagination` wrapper, but WordPress
+ * renders the control inside it as <ul class="page-numbers"><li>...</li></ul>,
+ * and that template's inline CSS has no rule for `.page-numbers` and no
+ * list-style reset. The wrapper picked up styling while the list itself fell
+ * back to browser defaults -- hence the bullets and the vertical stack.
+ *
+ * Emitted on archives specifically. Everything else in this snippet is gated to
+ * is_singular(), which is why none of it reached that page.
+ */
+add_action('wp_head', 'tj360_pagination_css', 20);
+function tj360_pagination_css(): void {
+    if (is_singular()) return;
+    ?>
+<style id="tj360-pagination-css">
+.pagination ul.page-numbers,
+ul.page-numbers{list-style:none!important;margin:28px 0;padding:0;
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;}
+.pagination ul.page-numbers li,
+ul.page-numbers li{list-style:none!important;margin:0;padding:0;display:inline-flex;}
+.pagination ul.page-numbers li::marker,
+ul.page-numbers li::marker{content:"";}
+a.page-numbers,
+span.page-numbers{display:inline-flex;align-items:center;justify-content:center;
+  /* 44px keeps these a real tap target on mobile. */
+  min-width:44px;min-height:44px;padding:0 12px;border-radius:8px;
+  border:1px solid #C7D2FE;background:#fff;color:#4F46E5;
+  font-size:15px;font-weight:600;text-decoration:none;line-height:1;}
+a.page-numbers:hover,a.page-numbers:focus-visible{background:#EEF2FF;}
+span.page-numbers.current{background:#4F46E5;border-color:#4F46E5;color:#fff;}
+span.page-numbers.dots{border-color:transparent;background:transparent;color:#64748B;
+  min-width:24px;padding:0 4px;}
+a.page-numbers.next,a.page-numbers.prev{padding:0 16px;font-weight:700;}
+@media(max-width:480px){
+  a.page-numbers,span.page-numbers{min-width:40px;min-height:40px;padding:0 9px;font-size:14px;}
+}
+</style>
     <?php
 }
 
@@ -651,7 +707,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.4.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.5.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
