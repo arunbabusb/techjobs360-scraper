@@ -86,7 +86,7 @@ auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 php_code = r"""/**
  * Plugin Name: TechJobs360 SEO, Breadcrumbs & Ad Placement
  * Description: Verified breadcrumb structured data, compliant AdSense placement, crawl hygiene and security headers. Emits no JobPosting markup — the publishing pipeline owns that.
- * Version: 4.2.0
+ * Version: 4.3.0
  * Author: TechJobs360
  */
 
@@ -193,7 +193,18 @@ function tj360_inject_breadcrumbs(): void {
  *
  * v3.2.0 shipped placeholder defaults ('9876543210', '5555555555'), so an
  * unconfigured site rendered an "Advertisement" caption above a permanently
- * empty bordered box on every page. A missing slot now suppresses the unit.
+ * empty bordered box on every page. A missing slot suppresses the unit.
+ *
+ * v4.3.0: RESERVES NO SPACE. The previous version set min-height:90px on the
+ * wrapper and data-ad-format="auto" with full-width-responsive on the <ins>.
+ * On an unfilled impression AdSense keeps the responsive slot expanded, so a
+ * live job page rendered an "Advertisement" caption above roughly a full screen
+ * of blank white, twice per page — pushing the job description and the apply
+ * button below several screens of nothing.
+ *
+ * The wrapper is now zero-height until an ad actually fills, and both the label
+ * and the box are hidden while unfilled. AdSense stamps data-ad-status on the
+ * <ins> once it resolves, which is what drives the collapse.
  */
 function tj360_ad_unit(string $option_key, string $format): string {
     $slot = trim((string) get_option($option_key, ''));
@@ -203,10 +214,10 @@ function tj360_ad_unit(string $option_key, string $format): string {
 
     // "Advertisement" is one of AdSense's approved labels. The previous
     // "Sponsored Opportunity" was not, and on a jobs site it implied the ad
-    // itself was a job opening — which is the accidental-click pattern the
-    // program policies prohibit.
-    return '<div class="tj-ad-wrap tj360-ad-slot" style="margin:24px 0;text-align:center;min-height:90px;padding:12px;">
-        <span style="display:block;font-size:10px;letter-spacing:1px;color:#5C6373;text-transform:uppercase;margin-bottom:6px;font-weight:700;">Advertisement</span>
+    // itself was a job opening — the accidental-click pattern the program
+    // policies prohibit.
+    return '<div class="tj-ad-wrap tj360-ad-slot">
+        <span class="tj-ad-label">Advertisement</span>
         <ins class="adsbygoogle"
              style="display:block"
              data-ad-client="' . esc_attr($pub_id) . '"
@@ -217,6 +228,75 @@ function tj360_ad_unit(string $option_key, string $format): string {
     </div>';
 }
 
+/** Styles + the collapse behaviour for unfilled units. Printed once per page. */
+add_action('wp_head', 'tj360_ad_styles', 5);
+function tj360_ad_styles(): void {
+    if (!is_singular(['post', 'job_listing'])) return;
+    ?>
+<style id="tj360-ad-css">
+/* Reserve nothing. An unfilled slot must not occupy the page. */
+.tj-ad-wrap{margin:28px 0;text-align:center;min-height:0;padding:0;}
+.tj-ad-label{display:block;font-size:10px;letter-spacing:1px;color:#5C6373;
+  text-transform:uppercase;margin-bottom:6px;font-weight:700;}
+/* AdSense stamps data-ad-status once the slot resolves. Hide both states of
+   "nothing to show" so no caption floats above empty space. */
+ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important;}
+.tj-ad-wrap:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important;}
+.tj-ad-wrap.tj-ad-empty{display:none!important;}
+/* Before resolution, never let a responsive unit balloon. */
+.tj-ad-wrap ins.adsbygoogle{max-height:340px;}
+</style>
+<script id="tj360-ad-collapse">
+// :has() covers modern browsers; this is the fallback, and it also catches a
+// unit that never resolves at all (ad blocker, no fill, script blocked) —
+// which is the case that left a full screen of white on live job pages.
+(function(){
+  function sweep(){
+    document.querySelectorAll('.tj-ad-wrap').forEach(function(w){
+      var ins = w.querySelector('ins.adsbygoogle');
+      if(!ins){ w.classList.add('tj-ad-empty'); return; }
+      var status = ins.getAttribute('data-ad-status');
+      if(status === 'unfilled' || (!status && ins.offsetHeight === 0)){
+        w.classList.add('tj-ad-empty');
+      }
+    });
+  }
+  if(document.readyState !== 'loading') setTimeout(sweep, 2000);
+  else document.addEventListener('DOMContentLoaded', function(){ setTimeout(sweep, 2000); });
+  setTimeout(sweep, 6000);
+})();
+</script>
+    <?php
+}
+
+/**
+ * Insert an ad after the Nth top-level block of the content, not before it.
+ *
+ * The old code returned $ad_top . $content, which put an ad between the page
+ * heading and the first word of the job description on every page. Combined
+ * with the unfilled-slot problem above, a reader landed on a heading, a blank
+ * screen, and then the content.
+ */
+function tj360_insert_after_blocks(string $content, string $insert, int $after): string {
+    if ($insert === '') return $content;
+    $parts = preg_split('/(<\/(?:p|ul|ol|div|h2|h3|table|blockquote)>)/i', $content,
+                        -1, PREG_SPLIT_DELIM_CAPTURE);
+    if (!$parts) return $content . $insert;
+
+    $out = '';
+    $closed = 0;
+    $done = false;
+    foreach ($parts as $chunk) {
+        $out .= $chunk;
+        if (!$done && preg_match('/^<\/(?:p|ul|ol|div|h2|h3|table|blockquote)>$/i', $chunk)) {
+            $closed++;
+            if ($closed >= $after) { $out .= $insert; $done = true; }
+        }
+    }
+    // Short content that never reached the threshold: append rather than drop.
+    return $done ? $out : $out . $insert;
+}
+
 add_filter('the_content', 'tj360_inject_ads_and_internal_links', 25);
 function tj360_inject_ads_and_internal_links($content) {
     if (!is_singular(['post', 'job_listing']) || is_admin() || !in_the_loop() || !is_main_query()) {
@@ -225,7 +305,7 @@ function tj360_inject_ads_and_internal_links($content) {
     global $post;
     if (!$post) return $content;
 
-    $ad_top    = tj360_ad_unit('tjads_slot_display', 'auto');
+    $ad_mid    = tj360_ad_unit('tjads_slot_display', 'auto');
     $ad_bottom = tj360_ad_unit('tjads_slot_article', 'rectangle,horizontal');
 
     // Internal links: only emit a chip whose target resolves. An empty company
@@ -254,7 +334,10 @@ function tj360_inject_ads_and_internal_links($content) {
     <style>.tj360-chip{background:#fff;color:#4F46E5;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid #C7D2FE;display:inline-flex;align-items:center;}
     .tj360-chip-tg{background:#0284c7;color:#fff;border-color:#0284c7;}</style>';
 
-    return $ad_top . $content . $ad_bottom . $internal_links;
+    // Ad sits after the reader has had some content, never above it.
+    $content = tj360_insert_after_blocks($content, $ad_mid, 4);
+
+    return $content . $ad_bottom . $internal_links;
 }
 
 // ============================================================
@@ -486,7 +569,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.2.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.3.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
