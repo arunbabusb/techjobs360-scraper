@@ -75,6 +75,20 @@ def _slug_base(slug):
     return stem
 
 
+def _normalise_title(title):
+    """Comparable form of a post title.
+
+    Strips HTML entities, collapses whitespace and punctuation, lowercases.
+    Two posts that are genuine WordPress slug collisions always share a title;
+    two distinct roles that happen to share a slug stem do not.
+    """
+    import html
+    t = html.unescape(title or "")
+    t = re.sub(r"<[^>]*>", " ", t)
+    t = re.sub(r"[^a-z0-9]+", " ", t.lower())
+    return " ".join(t.split())
+
+
 def fetch_all(post_type):
     """Every published item of one post type."""
     out, page = [], 1
@@ -145,10 +159,35 @@ def main():
         log(f"{pt}: {len(found)} published")
         items.extend(found)
 
-    groups = defaultdict(list)
+    # Group by base slug, then split each group by title.
+    #
+    # Base slug alone is not enough. The first dry run against the live site
+    # grouped "technical-support-engineer-1" with "technical-support-engineer-2"
+    # and would have drafted one of them — but those are two genuinely different
+    # requisitions (Technical Support Engineer 1 and 2 are separate seniority
+    # levels at the same employer), not a WordPress collision suffix.
+    #
+    # Real collisions always carry the SAME title, because WordPress only
+    # appends -2 when a post with that exact derived slug already exists. So
+    # titles are the discriminator: within a base-slug group, only entries whose
+    # normalised title matches are duplicates of each other.
+    slug_groups = defaultdict(list)
     for it in items:
-        groups[_slug_base(it["slug"])].append(it)
-    dupes = {k: v for k, v in groups.items() if len(v) > 1}
+        slug_groups[_slug_base(it["slug"])].append(it)
+
+    dupes = {}
+    for base, group in slug_groups.items():
+        if len(group) < 2:
+            continue
+        by_title = defaultdict(list)
+        for it in group:
+            by_title[_normalise_title(it["title"])].append(it)
+        for title_key, same_title in by_title.items():
+            if len(same_title) > 1:
+                dupes[f"{base}::{title_key[:40]}"] = same_title
+            elif len(group) > 1:
+                log(f"  [KEPT APART] {it['slug']!r}-family: '{same_title[0]['title']}' "
+                    f"has a unique title, treating as a distinct role.")
 
     log(f"\n{len(items)} published items, {len(dupes)} duplicate groups "
         f"covering {sum(len(v) for v in dupes.values())} URLs.")
