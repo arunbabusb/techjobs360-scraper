@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import base64
 import random
@@ -120,19 +121,27 @@ def resolve_job_categories(title, company, location, cat_map):
     
     return [cid for cid in assigned if cid]
 
-# Minimum on-page words before a job post is allowed to publish.
+# Publishing gate.
 #
-# This was 3000, which was not derived from any Google guidance — word count is
-# not a ranking factor, and Google's job rich results care about accurate
-# JobPosting markup, not article length. The floor had two costs: it forced the
-# template to pad every post with ~2,800 words of text identical across all 110
-# live posts (a scaled-content-abuse signal in its own right), and after the
-# template was rewritten in plainer English it silently rejected 100% of jobs,
-# since a real listing lands around 2,300 words.
+# This used to be a floor on TOTAL on-page words (3000, then 600). That was
+# always the wrong measurement, and the rewrite made the flaw obvious: with the
+# boilerplate template, a job whose source description was completely empty
+# still rendered 461 words of generic scaffolding and sailed through a 420-word
+# floor. A total-word gate cannot distinguish a rich listing from a thin one —
+# it only measures how much padding the template adds, which is why the old
+# 3000-word floor forced ~2,800 words of identical filler onto every page.
 #
-# 600 is the floor that actually does the job it was meant to do: reject
-# genuinely thin, near-empty listings while letting real ones through.
-MIN_JOB_WORDS = 600
+# So the gate now measures the thing that actually matters: how much real text
+# the EMPLOYER published. Page length is left to fall out naturally from the
+# source — a detailed req produces a long page, a terse one produces a short
+# page, and neither is padded to hit a number. Word count is not a ranking
+# factor; substance is.
+MIN_SOURCE_DESC_WORDS = int(os.getenv("MIN_SOURCE_DESC_WORDS", "35"))
+
+# Sanity floor for callers that supply their own pre-built body (MNC drives),
+# where there is no source description to measure. Deliberately low: it catches
+# an empty render, not a short one.
+MIN_CUSTOM_CONTENT_WORDS = 150
 
 
 def _plain_text(value, limit=None, escape=True):
@@ -197,6 +206,80 @@ def _parse_salary_bounds(salary):
     return min(digits), max(digits)
 
 
+def _paragraphs_html(text):
+    """Render plain text as paragraphs, preserving the employer's own breaks.
+
+    ATS descriptions arrive as text with blank-line paragraphs and sometimes
+    bullet lines. Dumping that into a single <p> produced an unreadable wall,
+    which was half of why the old pages needed so much padding around them.
+    """
+    if not text:
+        return ''
+    blocks = [b.strip() for b in re.split(r'\n\s*\n', text) if b.strip()]
+    out = []
+    for block in blocks:
+        lines = [ln.strip() for ln in block.split('\n') if ln.strip()]
+        # A block whose lines all start with a bullet marker is a real list.
+        bullets = [ln for ln in lines if re.match(r'^[-*\u2022\u2013]\s+', ln)]
+        if len(bullets) >= 2 and len(bullets) == len(lines):
+            items = ''.join(
+                '<li>' + re.sub(r'^[-*\u2022\u2013]\s+', '', ln) + '</li>' for ln in lines
+            )
+            out.append(f'<ul>{items}</ul>')
+        else:
+            out.append('<p>' + ' '.join(lines) + '</p>')
+    return '\n'.join(out)
+
+
+def _skills_html(skills):
+    """Render the posting's own skill list, or '' when the source stated none.
+
+    These come from the Apify actor's ai_key_skills and are genuinely unique per
+    posting — exactly the per-job signal the old template buried under a
+    hardcoded "One solid programming language / Data structures and algorithms"
+    list that was byte-identical on every page.
+    """
+    if not skills:
+        return ''
+    if isinstance(skills, str):
+        skills = [s for s in re.split(r'[,;|]', skills) if s.strip()]
+    cleaned, seen = [], set()
+    for sk in skills:
+        label = _plain_text(str(sk)).strip()
+        key = label.lower()
+        if label and key not in seen and len(label) <= 60:
+            seen.add(key)
+            cleaned.append(label)
+    if not cleaned:
+        return ''
+    items = ''.join(f'<li>{s}</li>' for s in cleaned[:18])
+    return ('<h2>Skills this posting asks for</h2>\n'
+            f'<ul class="tj-skills">{items}</ul>\n')
+
+
+def _requisition_id(apply_url):
+    """Pull the employer's requisition id out of an ATS apply URL.
+
+    Greenhouse, Lever, SmartRecruiters, Ashby and Workable all put a stable id
+    in the path. Returns '' when no confident id is present — a wrong
+    identifier is worse than none, because it tells Google two different reqs
+    are the same posting.
+    """
+    if not apply_url:
+        return ''
+    patterns = (
+        r'/jobs/(\d{4,})',            # greenhouse
+        r'/postings/(\d{4,})',        # smartrecruiters
+        r'/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})',  # lever/ashby uuid
+        r'/j/([A-Za-z0-9]{6,})',      # workable
+    )
+    for pat in patterns:
+        m = re.search(pat, apply_url)
+        if m:
+            return m.group(1)
+    return ''
+
+
 def generate_rich_seo_job_content(job):
     """
     Build a comprehensive, SEO-oriented job post body (~3000 words) plus JobPosting and
@@ -226,9 +309,18 @@ def generate_rich_seo_job_content(job):
     # structured data misrepresents the employer to every candidate who sees the
     # rich result, and is exactly what gets a site's job rich results revoked.
     # When pay is unknown, say so plainly and emit no baseSalary at all.
+    experience_raw = _plain_text(job.get('experience_level')) or ''
     has_stated_salary = bool(_plain_text(job.get('salary'), escape=False).strip())
     salary = _plain_text(job.get('salary')) or 'Not disclosed by the employer'
-    raw_desc = _plain_text(job.get('description'), limit=1200) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
+    # The employer's own text is the only genuinely unique content on the page,
+    # so it gets room. It was previously truncated to 1200 characters while
+    # ~2,400 words of generic boilerplate sat underneath it.
+    raw_desc = _plain_text(job.get('description'), limit=4000) or ''
+    has_real_desc = bool(raw_desc.strip())
+    if not has_real_desc:
+        raw_desc = (f'{company} has not published a detailed description for this role. '
+                    f'The full requirements are on their careers portal, linked below.')
+    raw_desc_html = _paragraphs_html(raw_desc)
 
     # Never claim a generic/self-referential link is the "official" employer portal —
     # that was a real, live bug: most published jobs had no real apply_url and fell
@@ -240,11 +332,11 @@ def generate_rich_seo_job_content(job):
     has_real_apply_url = bool(raw_apply_url) and 'techjobs360.com' not in raw_apply_url
     if has_real_apply_url:
         apply_url = raw_apply_url
-        apply_cta_label = '👉 Apply on Official Company Career Portal &rarr;'
-        apply_cta_note = '100% Free & Verified Official Application Link'
+        apply_cta_label = 'Apply on the official careers portal &rarr;'
+        apply_cta_note = 'Links directly to the employer&#8217;s own application form. Free to apply.'
     else:
         apply_url = 'https://www.google.com/search?q=' + urllib.parse.quote(f'{company} careers {title}')
-        apply_cta_label = f'🔎 Search {company}&#8217;s Official Careers Page &rarr;'
+        apply_cta_label = f'Search {company}&#8217;s official careers page &rarr;'
         apply_cta_note = "We don't have a direct verified link for this role yet — this searches for it. Always confirm you're on the employer's real domain before applying."
 
     # Body/FAQ copy that reads correctly whether or not pay was stated. Without
@@ -279,10 +371,36 @@ def generate_rich_seo_job_content(job):
     salary_ld = _plain_text(job.get('salary'), escape=False) or 'Not disclosed by the employer'
     desc_ld = _plain_text(job.get('description'), limit=1200, escape=False) or 'Exciting opportunity for high-caliber engineers to work on scalable distributed systems, cloud architecture, and modern technologies.'
 
+    # Answers used both in the visible FAQ and in the FAQPage markup. Google
+    # requires structured-data FAQ content to match what the reader sees, so
+    # these are built once and used in both places rather than drifting apart.
+    if has_real_apply_url:
+        genuine_answer = (f'Yes. The apply button links to the requisition on {company}&#8217;s '
+                          f'own applicant tracking system, not to a third-party form.')
+    else:
+        genuine_answer = (f'We do not yet have a direct link for this requisition, so the apply '
+                          f'button searches for {company}&#8217;s official careers page. '
+                          f'Confirm you are on the company&#8217;s real domain before applying.')
+
+    if experience_raw:
+        eligibility_answer = (f'{company} lists this as a {experience_raw} role. Exact eligibility — '
+                              f'degree, batch year and cut-offs — is set by the employer and stated '
+                              f'on the official posting.')
+    else:
+        eligibility_answer = (f'{company} sets the eligibility criteria for this role and states them '
+                              f'on the official posting. If you are close but not an exact match, '
+                              f'applying is still usually worthwhile.')
+
     # ---- Structured data: JobPosting + FAQPage (built as dicts to avoid f-string brace issues) ----
     posted_dt = datetime.now()
-    posted = posted_dt.strftime('%Y-%m-%d')
-    valid_through = (posted_dt + timedelta(days=45)).strftime('%Y-%m-%d')
+    # Prefer the employer's own dates. The arbitrary publish-date arithmetic
+    # below is a fallback, not a claim: a computed validThrough has no
+    # relationship to when the req actually closes, and expire_closed_jobs.py
+    # is what keeps that honest for postings where the source states nothing.
+    posted = _plain_text(job.get('posted_date'), escape=False).strip() \
+        or posted_dt.strftime('%Y-%m-%d')
+    valid_through = _plain_text(job.get('valid_through'), escape=False).strip() \
+        or (posted_dt + timedelta(days=45)).strftime('%Y-%m-%d')
     # Only parse bounds out of a salary the employer actually stated (see above).
     sal_min, sal_max = _parse_salary_bounds(salary) if has_stated_salary else (None, None)
 
@@ -306,8 +424,27 @@ def generate_rich_seo_job_content(job):
                 "addressCountry": "IN",
             },
         },
+        # False, always: every apply link on this site goes to the employer's
+        # own ATS. directApply means the application can be completed here
+        # without intermediate steps, and Google verifies the claim by fetching
+        # the page.
         "directApply": False,
     }
+    # The employer's own requisition id, when the apply URL carries one. Google
+    # uses identifier to reconcile the same req across the sites that list it,
+    # which is what stops our copy competing with the employer's own posting.
+    req_id = _requisition_id(apply_url) if has_real_apply_url else ''
+    if req_id:
+        job_posting["identifier"] = {
+            "@type": "PropertyValue",
+            "name": company_ld,
+            "value": req_id,
+        }
+    # Remote roles need jobLocationType for Google to surface them in remote
+    # searches at all; without it a remote posting is treated as on-site.
+    work_mode = _plain_text(job.get('work_mode'), escape=False).lower()
+    if 'remote' in work_mode or 'remote' in location_ld.lower():
+        job_posting["jobLocationType"] = "TELECOMMUTE"
     # Only claim a real link as the org's own URL / the posting's URL — a Google
     # search fallback isn't the employer's official page and shouldn't be presented
     # as one in structured data either.
@@ -326,281 +463,176 @@ def generate_rich_seo_job_content(job):
             },
         }
 
+    # FAQPage markup MUST mirror the questions and answers a reader actually
+    # sees on the page; Google treats markup-only FAQ content as a violation.
+    # These four are the same four rendered in the body, in the same order.
+    #
+    # The previous version also asserted eligibility the employer never stated
+    # ("B.E/B.Tech/MCA graduates from the 2024, 2025 and 2026 batches") and a
+    # fixed interview process, on every job, regardless of source data. Both
+    # are gone: an invented requirement in a rich result misleads candidates
+    # about a real employer's hiring bar.
+    if has_real_apply_url:
+        genuine_ld = (f"Yes. The apply button links to the requisition on {company_ld}'s own "
+                      f"applicant tracking system, not to a third-party form.")
+    else:
+        genuine_ld = (f"We do not yet have a direct link for this requisition, so the apply button "
+                      f"searches for {company_ld}'s official careers page. Confirm you are on the "
+                      f"company's real domain before applying.")
+
+    if experience_raw:
+        eligibility_ld = (f"{company_ld} lists this as a {experience_raw} role. Exact eligibility is "
+                          f"set by the employer and stated on the official posting.")
+    else:
+        eligibility_ld = (f"{company_ld} sets the eligibility criteria for this role and states them "
+                          f"on the official posting.")
+
+    salary_ld_answer = (
+        f"The stated annual CTC for this {title_ld} position is {salary_ld}. CTC is not take-home: "
+        f"employer PF, gratuity and any variable component sit inside it."
+        if has_stated_salary else
+        f"{company_ld} has not published a salary for this {title_ld} role. Ask the recruiter for the "
+        f"range in your first conversation."
+    )
+
     faq_page = {
         "@context": "https://schema.org/",
         "@type": "FAQPage",
         "mainEntity": [
-            {"@type": "Question", "name": f"Is the {title_ld} opening at {company_ld} genuine and free to apply?",
-             "acceptedAnswer": {"@type": "Answer", "text": (
-                 f"TechJobs360 links only to the official {company_ld} career portal for this {title_ld} role."
-                 if has_real_apply_url else
-                 f"We don't yet have a direct verified link for this {title_ld} role — the apply button searches for {company_ld}'s official careers page instead. Always confirm you're on the employer's real domain before applying."
-             ) + " We never charge candidates any fee, and legitimate employers never ask for payment to apply."}},
-            {"@type": "Question", "name": f"What is the salary for the {title_ld} role at {company_ld}?",
-             "acceptedAnswer": {"@type": "Answer", "text": (
-                 f"The stated annual CTC for this {title_ld} position is {salary_ld}. Actual compensation depends on your experience, interview performance, and location ({location_ld}); confirm the exact package on the official offer."
-                 if has_stated_salary else
-                 f"{company_ld} has not published a salary for this {title_ld} role. Ask the recruiter for the range in your first conversation; pay depends on your experience, interview performance, and location ({location_ld})."
-             )}},
-            {"@type": "Question", "name": f"Who is eligible to apply for {title_ld} at {company_ld}?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Typically B.E/B.Tech/MCA graduates from the 2024, 2025, and 2026 batches with a strong grasp of data structures, algorithms, and at least one modern programming language. Check the official portal for exact eligibility."}},
-            {"@type": "Question", "name": f"What is the interview process for {title_ld} at {company_ld}?",
-             "acceptedAnswer": {"@type": "Answer", "text": "Most technology hiring runs an online coding assessment, one or two technical interviews covering DSA and system design, and a final HR/managerial round. Details vary by role and are confirmed by the employer."}},
-            {"@type": "Question", "name": "How do I apply for this job?",
-             "acceptedAnswer": {"@type": "Answer", "text": (
-                 f"Use the apply button on this page to go directly to the genuine {company_ld} application link."
-                 if has_real_apply_url else
-                 f"Use the apply button on this page to search for {company_ld}'s official careers page, since we don't have a direct verified link for this role yet."
-             ) + " Prepare an ATS-friendly resume before applying."}},
+            {"@type": "Question",
+             "name": "Is this listing genuine?",
+             "acceptedAnswer": {"@type": "Answer",
+                                "text": genuine_ld + " TechJobs360 never charges candidates."}},
+            {"@type": "Question",
+             "name": f"What is the salary for the {title_ld} role at {company_ld}?",
+             "acceptedAnswer": {"@type": "Answer", "text": salary_ld_answer}},
+            {"@type": "Question",
+             "name": f"What are the eligibility requirements for {title_ld} at {company_ld}?",
+             "acceptedAnswer": {"@type": "Answer", "text": eligibility_ld}},
+            {"@type": "Question",
+             "name": "How do I apply?",
+             "acceptedAnswer": {"@type": "Answer",
+                                "text": f"Use the apply button on this page. It opens {company_ld}'s "
+                                        f"official application form; there is no TechJobs360 step in "
+                                        f"between and no account needed here."}},
         ],
     }
 
     job_posting_ld = json.dumps(job_posting, ensure_ascii=False)
     faq_page_ld = json.dumps(faq_page, ensure_ascii=False)
 
+    # ---- Page body ----------------------------------------------------
+    #
+    # REBUILT to fix the duplication that made every job page 73-92% identical
+    # to every other one (7-gram Jaccard across five sampled roles; two GitLab
+    # postings measured 91.6%). The previous template ran 18 numbered sections
+    # of generic careers advice with only {company}/{title}/{location} swapped
+    # in, so a 2,700-word page carried a few hundred words of real information.
+    #
+    # The ratio is now inverted. The employer's own text and the per-posting
+    # fields lead and occupy most of the page; the general guidance that has to
+    # appear on every page is kept short and honestly labelled as general. A
+    # 900-word page that is mostly unique is worth more than a 2,700-word page
+    # that is mostly boilerplate, and it is cheaper to generate.
+    #
+    # Formatting is also rebuilt for readability: one scoped stylesheet instead
+    # of ~130 inline style attributes, a real heading hierarchy, a definition
+    # list for the facts, and no decorative emoji (the old template averaged 28
+    # per page, which undercut the credibility the writing earned).
+
+    skills_block = _skills_html(job.get('skills'))
+    experience = _plain_text(job.get('experience_level')) or ''
+    work_mode_label = _plain_text(job.get('work_mode')) or ''
+    source_ats = _plain_text(job.get('source_ats')) or ''
+
+    facts = [('Company', company), ('Role', title), ('Location', location)]
+    if work_mode_label:
+        facts.append(('Work arrangement', work_mode_label))
+    if experience:
+        facts.append(('Experience level', experience))
+    facts.append(('Compensation', salary if has_stated_salary else 'Not published by the employer'))
+    if source_ats:
+        facts.append(('Listed on', source_ats))
+    facts_html = '\n'.join(
+        f'        <div class="tj-fact"><dt>{k}</dt><dd>{v}</dd></div>' for k, v in facts
+    )
+
     content = f"""<!-- wp:html -->
-<div class="tj360-rich-job-container google-anno-skip" data-google-anno-skip="true" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #0f172a; line-height: 1.8;">
+<div class="tj360-job google-anno-skip" data-google-anno-skip="true">
+<style>
+.tj360-job{{--tj-ink:#0f172a;--tj-body:#334155;--tj-muted:#64748b;--tj-line:#e2e8f0;--tj-accent:#1d4ed8;--tj-panel:#f8fafc;
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  color:var(--tj-body);line-height:1.75;font-size:16.5px;max-width:72ch}}
+.tj360-job h2{{font-size:24px;font-weight:800;color:var(--tj-ink);line-height:1.25;margin:38px 0 14px;letter-spacing:-.01em}}
+.tj360-job h3{{font-size:18px;font-weight:700;color:var(--tj-ink);margin:26px 0 10px}}
+.tj360-job p{{margin:0 0 16px}}
+.tj360-job ul,.tj360-job ol{{margin:0 0 18px;padding-left:22px}}
+.tj360-job li{{margin-bottom:8px}}
+.tj360-job a{{color:var(--tj-accent)}}
+.tj360-byline{{font-size:13.5px;color:var(--tj-muted);border-bottom:1px solid var(--tj-line);padding-bottom:14px;margin-bottom:22px}}
+.tj-facts{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;
+  background:var(--tj-line);border:1px solid var(--tj-line);border-radius:10px;overflow:hidden;margin:0 0 26px}}
+.tj-fact{{background:#fff;padding:14px 16px}}
+.tj-fact dt{{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--tj-muted);font-weight:700;margin-bottom:5px}}
+.tj-fact dd{{margin:0;font-size:15.5px;font-weight:600;color:var(--tj-ink)}}
+.tj-source{{background:var(--tj-panel);border-left:3px solid var(--tj-accent);border-radius:0 8px 8px 0;padding:18px 22px;margin:0 0 24px}}
+.tj-source p:last-child{{margin-bottom:0}}
+.tj-skills{{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}}
+.tj-skills li{{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe;border-radius:20px;
+  padding:5px 13px;font-size:14px;font-weight:600;margin:0}}
+.tj-apply{{border:2px solid var(--tj-accent);border-radius:12px;padding:24px;text-align:center;margin:30px 0}}
+.tj-apply a.tj-btn{{background:var(--tj-accent);color:#fff;padding:14px 34px;border-radius:8px;font-weight:700;
+  font-size:16px;text-decoration:none;display:inline-block}}
+.tj-apply .tj-note{{font-size:13px;color:var(--tj-muted);margin:12px 0 0}}
+.tj-general{{background:var(--tj-panel);border:1px solid var(--tj-line);border-radius:10px;padding:20px 24px;margin:28px 0}}
+.tj-general h2{{margin-top:0;font-size:20px}}
+.tj-general .tj-tag{{display:inline-block;font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--tj-muted);font-weight:700;margin-bottom:10px}}
+.tj-disclaimer{{font-size:13px;color:var(--tj-muted);line-height:1.6;border-top:1px solid var(--tj-line);padding-top:16px;margin-top:32px}}
+@media(max-width:600px){{.tj360-job{{font-size:16px}}.tj360-job h2{{font-size:21px}}}}
+</style>
 
-    <!-- Top Specifications Card -->
-    <div style="background: #ffffff; border: 2.5px solid #e2e8f0; border-radius: 18px; padding: 28px; margin-bottom: 28px; box-shadow: 0 4px 18px rgba(0,0,0,0.03);">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
-            <h3 style="margin: 0; font-size: 19px; font-weight: 900; color: #0f172a;">📌 The Job at a Glance</h3>
-            <span style="background: #dcfce7; color: #15803d; font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 12px;">🟢 100% Verified Opening</span>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; font-size: 14.5px;">
-            <div><span style="color: #64748b;">🏢 Company:</span><br /><strong style="color: #0f172a;">{company}</strong></div>
-            <div><span style="color: #64748b;">📍 Location:</span><br /><strong style="color: #0f172a;">{location}</strong></div>
-            <div><span style="color: #64748b;">💰 CTC:</span><br /><strong style="color: #059669;">{salary}</strong></div>
-            <div><span style="color: #64748b;">🎓 For Batch:</span><br /><strong style="color: #2563eb;">2024 / 2025 / 2026 (B.E/B.Tech/MCA)</strong></div>
-        </div>
-    </div>
+<p class="tj360-byline">Listing compiled by the TechJobs360 editorial desk from {company}&#8217;s official careers feed. Verify current details on the employer&#8217;s portal before applying.</p>
 
-    <!-- Intro - Simplified and Conversational -->
-    <div style="color: #334155; line-height: 1.85; font-size: 15.5px; margin-bottom: 24px;">
-        <p><strong>{company} is actively hiring for {title} roles in {location}.</strong> {salary_inline}</p>
-        <p>On this page, you'll find everything you need: what the job is really like, what skills matter, how the interview process works, a study plan to prepare, and honest answers to questions you probably have. At the bottom, you'll find the official apply button — it links directly to {company}'s careers page, no fees, no tricks. Let's dig in.</p>
-    </div>
+<dl class="tj-facts">
+{facts_html}
+</dl>
 
-    <!-- Section 1 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">1. What's This Job Really About?</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>{raw_desc}</p>
-        <p>As a {title}, you'll be writing real code that real people use. You'll build features, fix bugs, review teammates' code, and help keep systems running smoothly. It's hands-on work paired with design discussions — you're not just coding in isolation. You'll get feedback, learn quickly, and own the stuff you build from start to finish.</p>
-        <p>This role works well for freshers who want to learn fast and early-career folks ready to go deeper. You don't need to know everything — you just need to be willing to learn and a solid grasp of the fundamentals (data structures, algorithms, one programming language).</p>
-    </div>
+<p><strong>{company} is hiring a {title}</strong> in {location}. {salary_inline} Everything below comes from the employer&#8217;s own posting, with the apply link going directly to their careers portal.</p>
 
-    <!-- Section 2 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">2. Why {company} and Why Now?</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>{company} is a serious tech company. Your code goes to real users. That's good news for you: fast feedback, clear expectations, and actual impact. You'll work with experienced people, get regular code review, and see how production systems work — invaluable experience for your career.</p>
-        <p>{location} is a tech hub with a real community of engineers. Meetups, peers to learn from, and plenty of other job opportunities. That matters for your learning and your future options.</p>
-    </div>
+<h2>About this role</h2>
+<div class="tj-source">
+{raw_desc_html}
+</div>
+{skills_block}
+<div class="tj-apply">
+    <a class="tj-btn" href="{apply_url}" target="_blank" rel="noopener noreferrer">{apply_cta_label}</a>
+    <p class="tj-note">{apply_cta_note}</p>
+</div>
 
-    <!-- Section 3 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">3. Day-to-Day: What You'll Actually Do</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Here's what a typical week looks like:</p></div>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Build features:</strong> take requirements and turn them into working code.</li>
-        <li><strong>Write tests:</strong> make sure your code works, and that future changes won't break it.</li>
-        <li><strong>Code reviews:</strong> get feedback from teammates, and give feedback on theirs. One of the best ways to learn.</li>
-        <li><strong>Fix things:</strong> investigate bugs, look at logs, and keep systems running smoothly.</li>
-        <li><strong>Talk with others:</strong> work with designers, product managers, and other engineers to align on what needs doing.</li>
-        <li><strong>Document your work:</strong> write notes so others (and future you) can understand what you built and why.</li>
-    </ul>
+<h2>What the pay looks like</h2>
+<p>{salary_headline}</p>
+<p>Whatever figure you are quoted is CTC, not take-home. Employer PF, gratuity and any variable component sit inside it. Our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">in-hand salary calculator</a> converts a CTC figure into a realistic monthly number.</p>
 
-    <!-- Section 4 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">4. Skills You Need (Or Should Be Learning)</h2>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-        <li><strong>One solid programming language:</strong> Java, Python, C++, Go, JavaScript, or TypeScript. Know it well enough to solve problems without Googling syntax.</li>
-        <li><strong>Data structures and algorithms:</strong> Arrays, strings, maps, trees, graphs, sorting. And be able to think about whether your solution is fast and efficient.</li>
-        <li><strong>API design basics:</strong> How REST APIs work, how to design them, microservices fundamentals.</li>
-        <li><strong>Databases:</strong> Know SQL (PostgreSQL, MySQL). Understand indexing and basic optimization. Bonus: know one NoSQL database.</li>
-        <li><strong>Cloud platforms:</strong> At least basics of AWS, GCP, or Azure. Docker. Git.</li>
-        <li><strong>Testing:</strong> Write tests for your code. It's not optional.</li>
-    </ul>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>You don't need to be an expert in everything. Being really good at a couple of things and willing to learn the rest? That's what companies actually want.</p></div>
+<div class="tj-general">
+    <span class="tj-tag">General guidance &mdash; applies to any listing</span>
+    <h2>Before you apply</h2>
+    <p><strong>Never pay to apply.</strong> No genuine employer charges a registration fee, security deposit or training cost. Any request for money is a scam, without exception.</p>
+    <p><strong>Apply through the employer&#8217;s own domain.</strong> The button above points at {company}&#8217;s careers portal. If you reach this role through a message or email instead, navigate to the company&#8217;s site yourself rather than following the link.</p>
+    <p><strong>Hold back personal documents.</strong> Bank details and identity documents belong at the offer stage, confirmed over official company email &mdash; never during a chat-app conversation.</p>
+</div>
 
-    <!-- Section 5 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">5. Preferred and Bonus Qualifications</h2>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li>Personal or open-source projects that demonstrate real, working software beyond coursework.</li>
-        <li>Internship experience or hackathon participation relevant to the {title} domain.</li>
-        <li>Exposure to modern frameworks and tools aligned with {company}'s stack.</li>
-        <li>Competitive-programming background or a strong profile on coding platforms.</li>
-        <li>Clear written and verbal communication — the ability to explain a technical decision simply.</li>
-    </ul>
+<h2>Common questions</h2>
+<h3>Is this listing genuine?</h3>
+<p>{genuine_answer} TechJobs360 never charges candidates.</p>
+<h3>How current is it?</h3>
+<p>This listing was published on {posted} and is checked against the employer&#8217;s portal daily. If {company} closes the requisition, the page is withdrawn. Openings can still close between checks, so treat the employer&#8217;s own portal as authoritative.</p>
+<h3>What are the eligibility requirements?</h3>
+<p>{eligibility_answer}</p>
+<h3>How do I apply?</h3>
+<p>Use the apply button above. It opens {company}&#8217;s official application form &mdash; there is no TechJobs360 step in between and no account needed here.</p>
 
-    <!-- Section 6 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">6. Are You Eligible?</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>This role is for B.E/B.Tech/MCA/M.Tech graduates from 2024, 2025, or 2026. Usually you need 60% or 6.0 CGPA (exact cutoffs vary by company — check the official portal). If you're a fresher or have a few years of experience, apply anyway. Companies care about potential and learning ability, not just checking boxes. If you can solve problems and you're willing to learn, you're a candidate.</p>
-    </div>
-
-    <!-- Section 7 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">7. The Interview Process (What to Expect)</h2>
-    <ol style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 20px; padding-left: 20px;">
-        <li><strong>Online Test:</strong> 2–3 coding problems on data structures and algorithms. Timed. Usually 1–2 hours.</li>
-        <li><strong>Technical Interview 1:</strong> Live coding. Solve a problem in a shared editor. Talk through your approach. Discuss complexity (time and space).</li>
-        <li><strong>Technical Interview 2:</strong> System design or project deep-dive. "Design a URL shortener" or "Tell me about a project you built." Same structure: problem, approach, trade-offs.</li>
-        <li><strong>HR Round:</strong> Questions about your background, what you're looking for, why this company. Then offer discussion.</li>
-    </ol>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>The exact format varies by company and role. Check the official portal for the current process.</p></div>
-
-    <!-- Section 8 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">8. Study Plan: One Month to Ready</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Here's what actually works:</p></div>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Week 1:</strong> Review basics. Arrays, strings, maps, linked lists, stacks, queues. Solve easy problems every day. Get the muscle memory back.</li>
-        <li><strong>Week 2:</strong> Trees, graphs, recursion, sorting, searching. Move to medium problems. Start doing timed problems to get used to the pressure.</li>
-        <li><strong>Week 3:</strong> System design basics. Learn to talk about trade-offs. Pick one project you built and be ready to explain it inside out.</li>
-        <li><strong>Week 4:</strong> Mock interviews. Find a friend or use an online platform. Identify weak spots. Polish your resume. Stay calm.</li>
-    </ul>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p><strong>One key habit:</strong> solve 2–3 problems a day, every day. Don't cram. Consistency beats intensity. When you solve a problem, don't just move on — read the optimal solution, understand why it's better, and solve it again the next day from memory.</p>
-        <p><strong>The other key habit:</strong> talk out loud while you think. Many people code in silence, then freeze in interviews. Practice explaining your approach. Record yourself. Treat communication as a skill to train, not a talent you either have or lack.</p>
-    </div>
-
-    <!-- Section 9 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">9. Money: The Real Numbers</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 20px;">
-        <p>{salary_headline} Either way, remember: CTC is not what hits your bank account. Your actual monthly salary depends on the split (base + bonus + stock + benefits), taxes, and deductions. A 12 LPA package might be 60k base + 2k/month bonus + PF deductions, which is different from 1L flat. Do the math before you celebrate.</p>
-        <p>Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">in-hand salary calculator</a> to see what you'll actually take home each month. All numbers here are estimates — confirm the exact details in your offer letter.</p>
-    </div>
-
-    <!-- Section 10 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">10. Where? And How to Work?</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>The role is in <strong>{location}</strong>. Work setup (on-site, hybrid, remote) varies by company — check the official portal. If you're relocating, factor in commute, cost of living, and the tech community. {location} has a good tech scene, which matters for learning and future jobs.</p>
-    </div>
-
-    <!-- Career Tools Integration -->
-    <div style="background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 14px; padding: 22px; margin: 32px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;">
-        <div>
-            <h4 style="margin: 0 0 4px 0; font-size: 16px; font-weight: 800; color: #1e40af;">📄 Optimize Your Resume & Calculate In-Hand Salary</h4>
-            <p style="margin: 0; font-size: 13.5px; color: #1e3a8a;">Build a verified 98/100 single-column ATS resume and compute your monthly take-home salary after taxes.</p>
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="https://www.techjobs360.com/cv-builder/" style="background: #2563eb; color: #ffffff; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none;">Build ATS Resume &rarr;</a>
-            <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #059669; color: #ffffff; padding: 10px 18px; border-radius: 8px; font-weight: 800; font-size: 13px; text-decoration: none;">Calculate In-Hand &rarr;</a>
-        </div>
-    </div>
-
-    <!-- Section 11 - How to Apply (PROMINENT) -->
-    <h2 style="font-size: 28px; font-weight: 900; color: #0f172a; margin: 32px 0 20px 0;">11. Ready to Apply? Here's How</h2>
-
-    <!-- Big Apply Button -->
-    <div style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border-radius: 16px; padding: 32px; text-align: center; margin: 24px 0 28px 0; box-shadow: 0 8px 24px rgba(37,99,235,0.25);">
-        <p style="margin: 0 0 16px 0; color: #ffffff; font-size: 15px; font-weight: 600;">The official apply button goes directly to {company}'s career portal. No fees. No tricks.</p>
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; color: #2563eb; padding: 18px 48px; border-radius: 10px; font-weight: 900; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">👉 {apply_cta_label.replace(' &rarr;', '')}</a>
-        <div style="margin-top: 12px; color: #e0e7ff; font-size: 13px;">{apply_cta_note}</div>
-    </div>
-
-    <!-- Quick Checklist -->
-    <div style="background: #f0f9ff; border-left: 4px solid #2563eb; padding: 20px; border-radius: 8px; margin-bottom: 28px;">
-        <p style="margin: 0 0 12px 0; font-weight: 700; color: #0f172a;">Before you apply, check these:</p>
-        <ul style="margin: 0; padding-left: 20px; color: #334155; font-size: 14.5px;">
-            <li>Read the eligibility section above. Do you match?</li>
-            <li>Have a clean, one-page resume ready. ATS-friendly (no fancy formatting).</li>
-            <li>Know one programming language well and be able to solve a coding problem on the spot.</li>
-            <li>Be ready to talk about a project you've built.</li>
-        </ul>
-    </div>
-
-    <!-- Section 12 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">12. What You'll Actually Be Asked</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 12px;"><p>Three types of questions come up in almost every interview:</p></div>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 12px; padding-left: 20px;">
-        <li><strong>Coding problems (DSA):</strong> Arrays, strings, hash maps, linked lists, trees, graphs, sorting, dynamic programming. Your job: restate the problem, think out loud, write clean code, and explain the complexity (time and space). Interviewers care about your reasoning, not just getting the right answer.</li>
-        <li><strong>System design:</strong> "Design a URL shortener" or "how would you build a notification system?" No perfect answer. The point is to show you can think about trade-offs, architecture, and scaling. Approach: clarify requirements, sketch the design, discuss options.</li>
-        <li><strong>Behavioral:</strong> "Tell me about a bug you fixed" or "when did you disagree with a teammate?" Use the STAR method (situation, task, action, result). Keep it short, tie it to what you learned.</li>
-    </ul>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;"><p>Practice 2–3 problems a day. Don't just solve — study the solution, understand why it's better, and redo it. This builds pattern recognition, which is what interviews actually test.</p></div>
-
-    <!-- Section 13 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">13. Mistakes People Actually Make (And How to Avoid Them)</h2>
-    <ul style="color: #334155; line-height: 1.9; font-size: 15px; margin-bottom: 24px; padding-left: 20px;">
-        <li><strong>Coding without thinking:</strong> Take 2 minutes to understand the problem, clarify edge cases, and propose a solution before writing code. A wrong assumption is expensive.</li>
-        <li><strong>Staying quiet:</strong> Talk out loud. Explain your thinking. Interviewers can't give credit for thoughts they can't hear.</li>
-        <li><strong>Not discussing complexity:</strong> Always say the time and space complexity. Can it be better? Say that too.</li>
-        <li><strong>Bad resume:</strong> ATS systems filter resumes before humans see them. Keep it single-column, no fancy formatting, clear and quantified. One page is fine.</li>
-        <li><strong>Fee scams:</strong> No real employer asks for money upfront. Not {company}, not anyone. If someone is asking, it's a scam. Apply only through the official link on this page.</li>
-    </ul>
-
-    <!-- Section 14 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">14. Your Resume: What Actually Works</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p>Your resume is scanned by ATS software before a human sees it. Use a clean, single-column layout. No tables, no images, no multi-column designs — they break parsers. Include: education, experience, projects, skills.</p>
-        <p><strong>For each bullet, include numbers:</strong> "Reduced latency by 40%," "Scaled system to handle 1M queries/sec," "Shipped feature used by 50k users." This is what gets noticed.</p>
-        <p><strong>One page if you're a fresher, max two if you have experience.</strong> Proofread. Errors suggest you don't pay attention. Include links to code (GitHub) or live projects. Use our <a href="https://www.techjobs360.com/cv-builder/">ATS resume builder</a> if you want it done right.</p>
-    </div>
-
-    <!-- Section 15 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">15. Your Career After This Role</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p><strong>Year 1:</strong> Get productive. Ship features. Write good code. Learn from code review. Build trust.</p>
-        <p><strong>Years 2–3:</strong> Go deeper in one area (backend, infrastructure, data, AI) while learning how systems fit together. This is what separates junior from mid-level engineers.</p>
-        <p><strong>Further out:</strong> Senior engineers design systems, mentor others, and own outcomes. Some move into leadership. Some start companies. Some go deeper into a specialty.</p>
-        <p>The skills you build here — ownership, disciplined code, production systems, design thinking — compound across your entire career. Treat this role as a deliberate learning opportunity. Set goals. Track progress. You're not just working; you're building.</p>
-    </div>
-
-    <!-- Section 16 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">16. Projects That Actually Matter</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p><strong>Better to have 1 solid project than 10 half-done ones.</strong> Pick a project that solves a real problem, uses relevant tech, and is complete: designed, built, tested, deployed. Keep it live and documented. Have a GitHub link ready.</p>
-        <p><strong>Be ready to talk about it:</strong> What problem did it solve? Why those design choices? What would you improve? What did you learn?</p>
-        <p><strong>Depth beats novelty:</strong> Hardening one project (adding tests, handling edge cases, optimizing, documenting) shows more real engineering than ten tutorial clones. This mirrors what the {title} role actually is.</p>
-        <p>Bonus: open-source contributions. Even small, accepted PRs show you can work in existing codebases and do code review — which is exactly what you'll do at {company}.</p>
-    </div>
-
-    <!-- Section 17 -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 28px 0 12px 0;">17. Protect Yourself: How to Spot Scams</h2>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p><strong>Rule 1: Never pay money for a job.</strong> No registration fee. No "security deposit." No training cost. Real employers don't ask. If someone is asking for money, it's a scam.</p>
-        <p><strong>Rule 2: Apply only through official channels.</strong> The button on this page goes to {company}'s real careers portal. Don't click links in random messages or emails. Go to the official website yourself.</p>
-        <p><strong>Rule 3: Be careful with personal data.</strong> Don't send your bank details or ID before you're sure the offer is real. Confirm through the company's official email, not messages.</p>
-        <p><strong>If you think you've been scammed:</strong> Stop communicating, save the evidence, and report it. We never charge candidates, and neither does any real employer.</p>
-    </div>
-
-    <!-- Section 18: FAQ (Quick Answers) -->
-    <h2 style="font-size: 23px; font-weight: 900; color: #0f172a; margin: 32px 0 12px 0;">18. Quick Answers to Questions You Might Have</h2>
-    <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
-        <p style="margin-bottom: 10px;"><strong>Is this job real?</strong><br />Yes. {"The apply button links to the official " + company + " career portal." if has_real_apply_url else "We don't have the direct link yet — the apply button searches for " + company + "'s official careers page. Confirm you're on the real site before applying."} TechJobs360 doesn't charge candidates.</p>
-        <p style="margin-bottom: 10px;"><strong>How much will I actually earn?</strong><br />{salary_faq} Use our <a href="https://www.techjobs360.com/in-hand-salary-calculator/">salary calculator</a> to see your actual monthly pay. Confirm exact numbers in the offer letter.</p>
-        <p style="margin-bottom: 10px;"><strong>Am I eligible?</strong><br />Usually B.E/B.Tech/MCA, batch 2024–2026, 60%+ grade. Check the official portal for exact requirements. If you're close, apply anyway — companies care about potential.</p>
-        <p style="margin-bottom: 10px;"><strong>How many interview rounds?</strong><br />Usually: online test, 1–2 technical interviews, HR round. Exact format varies — ask {company} recruiter for details.</p>
-        <p style="margin-bottom: 0;"><strong>How do I apply?</strong><br />Use the big blue button on this page. Prepare a good resume first. That's it.</p>
-    </div>
-
-    <!-- Conclusion -->
-    <h2 style="font-size: 26px; font-weight: 900; color: #0f172a; margin: 36px 0 16px 0;">Ready? Here's What Happens Next</h2>
-    <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 22px; border-radius: 8px; margin-bottom: 24px;">
-        <p style="margin: 0; color: #78350f; font-size: 15px; line-height: 1.7;">
-            The {title} role at {company} ({location}) is a real opportunity. {salary_clause} The real value? Learning fast, building real products, working with good engineers. That stays with you forever.
-        </p>
-    </div>
-    <div style="color: #334155; line-height: 1.85; font-size: 15px; margin-bottom: 24px;">
-        <p><strong>Here's the timeline:</strong></p>
-        <ol style="margin: 0; padding-left: 20px;">
-            <li>Read this page. Understand the role, the interview process, what you need to prepare.</li>
-            <li>Spend 1 month preparing. Code problems, projects, resume. Actual focus, not cramming.</li>
-            <li>Click the apply button. Fill out the application. Be honest and clear.</li>
-            <li>Do the interviews. Think out loud. Show your reasoning. You'll either get it or learn something.</li>
-        </ol>
-        <p style="margin-top: 12px;">If you don't have all the skills yet, don't wait. Use this as a study goal. Hiring teams value growth and potential as much as what you know today.</p>
-        <p>When you're ready, <strong>use the apply button below</strong>. One click. That's all that's between you and an opportunity.</p>
-    </div>
-
-    <!-- Final Apply Button (Repeated for emphasis) -->
-    <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); border-radius: 16px; padding: 28px; text-align: center; margin: 28px 0 24px 0; box-shadow: 0 8px 24px rgba(5, 150, 105, 0.25);">
-        <p style="margin: 0 0 14px 0; color: #ffffff; font-size: 15px;">Don't overthink it. Apply now.</p>
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" style="background: #ffffff; color: #059669; padding: 16px 44px; border-radius: 10px; font-weight: 900; font-size: 16px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.15);">👉 Apply for {title} at {company}</a>
-        <div style="margin-top: 10px; color: #d1fae5; font-size: 12px;">{apply_cta_note}</div>
-    </div>
-
-    <!-- Disclaimer -->
-    <div style="font-size: 12.5px; color: #64748b; line-height: 1.6; border-top: 1px solid #e2e8f0; padding-top: 14px;">
-        <p>Disclaimer: TechJobs360 is an independent career-information platform and is not the employer for this role. Job details, eligibility, compensation, and deadlines are set by {company} and may change without notice; figures shown here are indicative. Always verify the current details on the official portal before applying. We never charge candidates a fee.</p>
-    </div>
+<p class="tj-disclaimer">TechJobs360 is an independent career-information platform and is not the employer for this role. Eligibility, compensation and deadlines are set by {company} and can change without notice. Always confirm current details on the official portal before applying. We never charge candidates a fee.</p>
 
 </div>
 <!-- /wp:html -->
@@ -609,6 +641,38 @@ def generate_rich_seo_job_content(job):
 <script type="application/ld+json">{faq_page_ld}</script>
 <!-- /wp:html -->"""
     return content
+
+def _job_slug(title, company):
+    """Stable slug for a job, so the same role always maps to the same URL."""
+    raw = f"{title} at {company}" if company and company.lower() not in title.lower() else title
+    slug = re.sub(r"[^a-z0-9]+", "-", raw.lower()).strip("-")
+    # WordPress truncates very long slugs inconsistently across versions; cap it
+    # here so the value we check for collisions is the value that gets stored.
+    return slug[:180].rstrip("-")
+
+
+def _find_post_by_slug(slug):
+    """Return the id of an existing post/job_listing with this slug, else None.
+
+    Checks both post types: the same job existing as a post AND a job_listing is
+    the single largest source of duplicate URLs on the site.
+    """
+    for post_type in ("posts", "job_listing"):
+        try:
+            req = urllib.request.Request(
+                f"{WP_URL}/wp-json/wp/v2/{post_type}"
+                f"?slug={urllib.parse.quote(slug)}&status=publish,draft,pending&_fields=id",
+                headers=wp_headers(),
+            )
+            with urllib.request.urlopen(req, timeout=15) as res:
+                hits = json.loads(res.read())
+                if hits:
+                    return hits[0].get("id")
+        except Exception:
+            # An unknown post type 404s; that is not an error worth failing on.
+            continue
+    return None
+
 
 def publish_job_post(job, cat_map, content=None, slug=None):
     """Publish a job (or an MNC drive) as a WordPress post.
@@ -626,15 +690,28 @@ def publish_job_post(job, cat_map, content=None, slug=None):
     salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA')
 
     categories = resolve_job_categories(title, company, location, cat_map)
+    caller_supplied_content = content is not None
     if content is None:
         content = generate_rich_seo_job_content(job)
 
-    # SEO / Google helpful-content gate: never publish thin job posts.
-    word_count = _visible_word_count(content)
-    if word_count < MIN_JOB_WORDS:
-        log(f"  [SKIP] '{title}': only {word_count} words of meaningful content (< {MIN_JOB_WORDS} SEO floor). Not publishing thin content.")
-        return False
-    log(f"  [SEO] '{title}': {word_count} words of on-page content.")
+    # Quality gate. For generated pages, measure the employer's own description
+    # — the only part that is unique to this posting. For a caller-supplied body
+    # there is no source description to measure, so fall back to a low floor on
+    # the rendered content that catches an empty render.
+    if caller_supplied_content:
+        word_count = _visible_word_count(content)
+        if word_count < MIN_CUSTOM_CONTENT_WORDS:
+            log(f"  [SKIP] '{title}': supplied body rendered only {word_count} words. Not publishing.")
+            return False
+    else:
+        source_words = len(_plain_text(job.get('description'), escape=False).split())
+        if source_words < MIN_SOURCE_DESC_WORDS:
+            log(f"  [SKIP] '{title}': employer description is only {source_words} words "
+                f"(< {MIN_SOURCE_DESC_WORDS}). Publishing it would be a page of boilerplate "
+                f"around nothing.")
+            return False
+        log(f"  [OK] '{title}': {source_words} words of employer text -> "
+            f"{_visible_word_count(content)} words on page.")
 
     payload = {
         'title': title,
@@ -644,13 +721,32 @@ def publish_job_post(job, cat_map, content=None, slug=None):
         'meta': {
             '_company_name': company,
             '_job_location': location,
+            # expire_closed_jobs.py re-probes this URL to detect a closed req.
+            # Without it there is no way to tell a live posting from a dead one,
+            # which is why the site accumulated job pages that were never retired.
+            '_apply_url': job.get('apply_url', ''),
+            '_source_ats': job.get('source_ats', ''),
             'fsp_employer': company,
             'fsp_location': location,
             'fsp_salary': salary
         }
     }
-    if slug:
-        payload['slug'] = slug
+
+    # Deterministic slug, checked for collisions before posting.
+    #
+    # Without an explicit slug WordPress derives one from the title and appends
+    # -2, -3, ... on collision. That is how the site ended up with 134 duplicated
+    # slugs, one guide live at seven self-canonical URLs, and 103 jobs published
+    # under both a post and a job_listing URL. Reusing the existing post is
+    # always better than minting a near-duplicate of it.
+    if not slug:
+        slug = _job_slug(title, company)
+    existing_id = _find_post_by_slug(slug)
+    if existing_id:
+        log(f"  [SKIP] '{title}': slug '{slug}' already published as post {existing_id}. "
+            f"Not creating a duplicate.")
+        return False
+    payload['slug'] = slug
 
     try:
         req = urllib.request.Request(

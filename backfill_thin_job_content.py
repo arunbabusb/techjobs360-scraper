@@ -2,7 +2,7 @@
 Backfill thin job posts up to the 3,000-word SEO floor.
 
 techjobs360_pipeline.py now refuses to *publish* any new job post below
-MIN_JOB_WORDS (see generate_rich_seo_job_content / publish_job_post), but that
+MIN_CUSTOM_CONTENT_WORDS (see generate_rich_seo_job_content / publish_job_post), but that
 gate only applies going forward. Job posts already live on the site — published
 before this change — were written with the old, much shorter template and are
 not touched retroactively by that fix.
@@ -49,7 +49,7 @@ from techjobs360_pipeline import (
     log,
     generate_rich_seo_job_content,
     _visible_word_count,
-    MIN_JOB_WORDS,
+    MIN_CUSTOM_CONTENT_WORDS,
 )
 
 
@@ -206,10 +206,10 @@ def main():
     for p in posts:
         raw_html = p.get('content', {}).get('rendered', '') if isinstance(p.get('content'), dict) else ''
         wc = _visible_word_count(raw_html)
-        if wc < MIN_JOB_WORDS:
+        if wc < MIN_CUSTOM_CONTENT_WORDS:
             thin.append((p, wc))
 
-    log(f"{len(thin)} of {len(posts)} job posts are below the {MIN_JOB_WORDS}-word SEO floor.")
+    log(f"{len(thin)} of {len(posts)} job posts are below the {MIN_CUSTOM_CONTENT_WORDS}-word SEO floor.")
     if not thin:
         log("Nothing to do.")
         return

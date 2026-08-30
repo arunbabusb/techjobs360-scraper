@@ -1,0 +1,66 @@
+name: Retire closed job postings
+
+# Google's job posting policies require an expired posting to be removed,
+# 404'd, or given a validThrough in the past. Nothing in this repository did
+# that before, so closed requisitions stayed live and indexed indefinitely.
+#
+# Runs daily, after the morning publish, so newly published jobs are checked
+# from the following day rather than minutes after going live.
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report only, change nothing'
+        type: boolean
+        default: false
+      limit:
+        description: 'Max jobs to check this run'
+        required: false
+
+jobs:
+  retire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Retire closed requisitions
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          python expire_closed_jobs.py $ARGS
+
+      # The confirmation tally must survive between runs, otherwise every run
+      # starts from zero and CONFIRMATIONS_REQUIRED can never be reached.
+      - name: Persist expiry state
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          if [ -n "$(git status --porcelain job_expiry_state.json)" ]; then
+            git config user.name  "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add job_expiry_state.json
+            git commit -m "chore: update job expiry state [skip ci]"
+            git push
+          else
+            echo "No expiry state changes to commit."
+          fi

@@ -6,3 +6,6 @@ __pycache__/
 .vscode/
 *.DS_Store
 publish_jobs_test.py
+
+# Apify run-claim record (per-checkout runtime state, not source)
+.apify_pending_run.json
