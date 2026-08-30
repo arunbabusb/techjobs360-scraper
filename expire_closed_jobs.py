@@ -134,12 +134,54 @@ def probe_apply_url(url):
 
 # --------------------------------------------------------------- WordPress --
 
+def _from_content(content):
+    """Extract (apply_url, company) from a rendered job post body.
+
+    Two reasons this exists rather than relying on post meta:
+
+    1. WordPress does not expose unregistered (and underscore-prefixed,
+       therefore protected) meta over REST. The first live run of this script
+       filtered on meta['_company_name'], got an empty meta object on every
+       post, and reported "Checking 0 published job posts" — it did nothing at
+       all. The snippet now registers those keys with show_in_rest, but that
+       only helps where the values exist.
+
+    2. _apply_url was only added to publish_job_post() recently. None of the
+       ~360 job posts already live carry it, so meta alone can never reconcile
+       the existing backlog. The JobPosting JSON-LD in the body does carry the
+       employer URL, and it is there on every generated post.
+    """
+    apply_url, company = "", ""
+    for block in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>',
+                            content, re.S):
+        try:
+            data = json.loads(block.strip())
+        except (ValueError, TypeError):
+            continue
+        for node in (data if isinstance(data, list) else [data]):
+            if not isinstance(node, dict) or node.get("@type") != "JobPosting":
+                continue
+            url = node.get("url") or ""
+            if isinstance(url, str) and url.startswith("http") and "techjobs360.com" not in url:
+                apply_url = apply_url or url
+            org = node.get("hiringOrganization") or {}
+            if isinstance(org, dict):
+                name = org.get("name") or ""
+                if name and name != "TechJobs360 Verified Employer":
+                    company = company or name
+                same = org.get("sameAs") or ""
+                if not apply_url and isinstance(same, str) and same.startswith("http") \
+                        and "techjobs360.com" not in same:
+                    apply_url = same
+    return apply_url, company
+
+
 def fetch_published_jobs(limit=None):
-    """Every published post carrying employer meta, newest first."""
+    """Every published post that looks like a job, newest first."""
     jobs, page = [], 1
     while True:
         url = (f"{WP_URL}/wp-json/wp/v2/posts"
-               f"?status=publish&per_page=100&page={page}&_fields=id,link,title,meta,date")
+               f"?status=publish&per_page=100&page={page}&_fields=id,link,title,meta,date,content")
         try:
             req = urllib.request.Request(url, headers=wp_headers())
             with urllib.request.urlopen(req, timeout=30) as res:
@@ -156,18 +198,29 @@ def fetch_published_jobs(limit=None):
         if not batch:
             break
         for p in batch:
-            meta = p.get("meta") or {}
+            meta = p.get("meta") if isinstance(p.get("meta"), dict) else {}
             apply_url = (meta.get("_apply_url") or meta.get("fsp_apply_url") or "").strip()
             company = (meta.get("_company_name") or meta.get("fsp_employer") or "").strip()
-            # Only job posts have employer meta; editorial articles are skipped.
-            if not company:
+
+            # Fall back to the body's JobPosting markup when meta is absent —
+            # which is the case for every post published before _apply_url
+            # existed, and for any site where the meta is not REST-registered.
+            if not apply_url or not company:
+                body = ((p.get("content") or {}).get("rendered") or "")
+                found_url, found_company = _from_content(body)
+                apply_url = apply_url or found_url
+                company = company or found_company
+
+            # A post with neither an employer nor an employer apply URL is an
+            # editorial article, not a job. Skip it.
+            if not company and not apply_url:
                 continue
             jobs.append({
                 "id": p["id"],
                 "title": (p.get("title") or {}).get("rendered", ""),
                 "link": p.get("link", ""),
                 "apply_url": apply_url,
-                "company": company,
+                "company": company or "(employer not recorded)",
             })
         if limit and len(jobs) >= limit:
             return jobs[:limit]

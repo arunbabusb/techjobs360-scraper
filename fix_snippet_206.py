@@ -86,7 +86,7 @@ auth_str = base64.b64encode(f"{user}:{pwd}".encode("utf-8")).decode("utf-8")
 php_code = r"""/**
  * Plugin Name: TechJobs360 SEO, Breadcrumbs & Ad Placement
  * Description: Verified breadcrumb structured data, compliant AdSense placement, crawl hygiene and security headers. Emits no JobPosting markup — the publishing pipeline owns that.
- * Version: 4.0.0
+ * Version: 4.1.0
  * Author: TechJobs360
  */
 
@@ -297,21 +297,71 @@ function tj360_sitemap_redirect(): void {
  * Google News does not accept job postings. The news sitemap was 133 job
  * postings and zero articles, which is a removal signal for the whole surface.
  *
+ * NOTE: v4.0.0 of this snippet used wpseo_* filters here. This site runs
+ * RANK MATH, not Yoast (confirmed from the rankmath/v1 REST namespaces and the
+ * main-sitemap.xsl stylesheet), so those filters never fired and the news
+ * sitemap was unchanged after deploy. These are Rank Math's documented hooks.
+ *
  * Jobs are published as regular `post` records carrying a _company_name meta
  * key, so post type alone cannot separate them — the meta key is the reliable
  * discriminator, with the job_listing CPT excluded outright.
  */
-add_filter('wpseo_news_post_types', 'tj360_news_post_types');
-function tj360_news_post_types($post_types) {
-    return array_values(array_diff((array) $post_types, ['job_listing']));
-}
-
-add_filter('wpseo_news_exclude_post', 'tj360_news_exclude_jobs', 10, 2);
-function tj360_news_exclude_jobs($exclude, $post_id) {
+function tj360_is_job_post($post_id): bool {
     if (get_post_type($post_id) === 'job_listing') return true;
     if (get_post_meta($post_id, '_company_name', true)) return true;
     if (get_post_meta($post_id, 'fsp_employer', true)) return true;
+    return false;
+}
+
+/** True when the request being served is the news sitemap specifically. */
+function tj360_is_news_sitemap_request(): bool {
+    $uri = $_SERVER['REQUEST_URI'] ?? '';
+    return strpos($uri, 'news-sitemap') !== false;
+}
+
+/**
+ * rank_math/sitemap/entry fires for every URL before it is added. Returning a
+ * falsy value drops it. Scoped to the news sitemap so job pages stay in the
+ * regular post sitemap, where they belong — they should be indexed, just not
+ * submitted to Google News.
+ */
+add_filter('rank_math/sitemap/entry', 'tj360_drop_jobs_from_news_sitemap', 10, 3);
+function tj360_drop_jobs_from_news_sitemap($url, $type, $object) {
+    if (!tj360_is_news_sitemap_request()) return $url;
+    if ($type !== 'post') return $url;
+    $post_id = is_object($object) ? ($object->ID ?? 0) : 0;
+    if ($post_id && tj360_is_job_post($post_id)) {
+        return false;
+    }
+    return $url;
+}
+
+/** Keep the job_listing CPT out of the news sitemap entirely. */
+add_filter('rank_math/sitemap/exclude_post_type', 'tj360_exclude_jobs_post_type', 10, 2);
+function tj360_exclude_jobs_post_type($exclude, $type) {
+    if ($type === 'job_listing' && tj360_is_news_sitemap_request()) return true;
     return $exclude;
+}
+
+/**
+ * Expose the job meta the maintenance scripts need over the REST API.
+ *
+ * WordPress does not return unregistered (and underscore-prefixed, therefore
+ * protected) meta in REST responses. expire_closed_jobs.py filtered posts on
+ * _company_name and so saw an empty meta object on every post — its first live
+ * run reported "Checking 0 published job posts" and did nothing at all.
+ * auth_callback keeps these readable but not writable by unprivileged users.
+ */
+add_action('init', 'tj360_register_job_meta');
+function tj360_register_job_meta(): void {
+    foreach (['_company_name', '_job_location', '_apply_url', '_source_ats', '_valid_through', '_job_closed'] as $key) {
+        register_post_meta('post', $key, [
+            'show_in_rest'  => true,
+            'single'        => true,
+            'type'          => 'string',
+            'auth_callback' => function () { return current_user_can('edit_posts'); },
+        ]);
+    }
 }
 
 /**
@@ -388,7 +438,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.0.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.1.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
