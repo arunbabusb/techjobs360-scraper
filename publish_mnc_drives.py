@@ -38,7 +38,7 @@ from techjobs360_pipeline import (
     get_or_create_category_ids,
     publish_job_post,
     _visible_word_count,
-    MIN_JOB_WORDS,
+    MIN_CUSTOM_CONTENT_WORDS,
 )
 
 MNC_DATA_JS = os.path.join(
@@ -288,8 +288,8 @@ def main():
             skipped += 1
             continue
 
-        if wc < MIN_JOB_WORDS:
-            log(f"  [SKIP] {slug} — only {wc} words (< {MIN_JOB_WORDS} floor).")
+        if wc < MIN_CUSTOM_CONTENT_WORDS:
+            log(f"  [SKIP] {slug} — only {wc} words (< {MIN_CUSTOM_CONTENT_WORDS} floor).")
             failed += 1
             continue
 
