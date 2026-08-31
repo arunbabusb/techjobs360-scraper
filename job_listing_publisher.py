@@ -50,6 +50,7 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
+import listing_styles
 from techjobs360_pipeline import (
     WP_URL,
     generate_rich_seo_job_content,
@@ -264,7 +265,10 @@ def publish_job_listing(job, dry_run=False):
     payload = {
         "title": title,
         "slug": slug,
-        "content": generate_rich_seo_job_content(job),
+        # WP Job Manager renders the description through wp_kses_post(), which
+        # permits no <style> element: it drops the tags and keeps their text, so
+        # an un-inlined body opens with 300 words of raw CSS as visible copy.
+        "content": listing_styles.inline(generate_rich_seo_job_content(job)),
         "status": "publish",
         "meta": {
             "_company_name": company,

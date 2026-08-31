@@ -1,0 +1,59 @@
+name: Repair listing styles
+
+# Listings published before the style-inlining fix open with raw CSS as visible
+# body copy, because WP Job Manager renders the description through
+# wp_kses_post(), which strips <style> and keeps its text.
+#
+# Dry run by default. Only listings that still carry a stylesheet are touched,
+# so a second run is a no-op.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually rewrite the listing bodies (leave off for a dry run)'
+        type: boolean
+        default: false
+      limit:
+        description: 'Cap how many listings are rewritten (blank = all)'
+        type: string
+        default: ''
+
+concurrency:
+  group: techjobs360-listing-styles
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Repair listing styles
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          python repair_listing_styles.py $ARGS 2>&1 | tee styles.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: styles-log-${{ github.run_id }}
+          path: styles.log
+          retention-days: 14
+          if-no-files-found: ignore
