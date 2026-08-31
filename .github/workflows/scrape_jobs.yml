@@ -29,6 +29,14 @@ on:
         description: 'Re-probe ATS boards and refresh the company registry first'
         type: boolean
         default: false
+      no_caps:
+        description: 'Ignore per-domain caps (for a first-time backfill, not daily runs)'
+        type: boolean
+        default: false
+      ignore_seen:
+        description: 'Republish jobs already in the ledger (needed once, to move jobs published as posts over to job listings)'
+        type: boolean
+        default: false
 
 # Two runs publishing at once would double-post: each reads published_jobs.json
 # before the other has written it back.
@@ -76,6 +84,8 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           if [ "${{ inputs.with_apify }}" = "true" ]; then ARGS="$ARGS --with-apify"; fi
+          if [ "${{ inputs.no_caps }}" = "true" ]; then ARGS="$ARGS --no-caps"; fi
+          if [ "${{ inputs.ignore_seen }}" = "true" ]; then ARGS="$ARGS --ignore-seen"; fi
           echo "Running: python collect_and_publish.py $ARGS"
           python collect_and_publish.py $ARGS 2>&1 | tee pipeline.log
 
