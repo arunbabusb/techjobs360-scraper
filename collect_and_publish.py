@@ -32,6 +32,7 @@ import os
 import sys
 
 import ats_scraper
+import job_listing_publisher
 from techjobs360_pipeline import (
     get_or_create_category_ids,
     log,
@@ -123,17 +124,30 @@ def main():
                     help="Also pull from the paid Apify source (needs APIFY_TOKEN).")
     ap.add_argument("--ignore-seen", action="store_true",
                     help="Republish jobs already recorded as published.")
+    ap.add_argument("--as-post", action="store_true",
+                    help="Publish as plain WordPress posts instead of job_listing "
+                         "entries. Posts are invisible to every job surface the "
+                         "JobScout theme renders, so this is only for the archive "
+                         "behaviour the site used before.")
+    ap.add_argument("--no-caps", action="store_true",
+                    help="Ignore the per-domain caps. The caps are sized for "
+                         "steady-state drip publishing; a site being filled for "
+                         "the first time needs the whole backlog.")
     args = ap.parse_args()
 
     use_apify = args.with_apify and bool(os.getenv("APIFY_TOKEN"))
     if args.with_apify and not use_apify:
         log("--with-apify given but APIFY_TOKEN is not set; using free sources only.")
 
-    per_run_caps = {
-        d: max(1, round(n / RUNS_PER_MONTH))
-        for d, n in MONTHLY_DOMAIN_TARGETS.items()
-    }
-    log(f"Per-run domain caps: {per_run_caps}")
+    if args.no_caps:
+        per_run_caps = None
+        log("Per-domain caps disabled for this run.")
+    else:
+        per_run_caps = {
+            d: max(1, round(n / RUNS_PER_MONTH))
+            for d, n in MONTHLY_DOMAIN_TARGETS.items()
+        }
+        log(f"Per-run domain caps: {per_run_caps}")
 
     jobs = collect(use_apify=use_apify, per_run_caps=per_run_caps)
 
@@ -146,9 +160,14 @@ def main():
         fresh = fresh[:args.limit]
 
     if args.dry_run:
-        log(f"\n[DRY RUN] Would publish {len(fresh)} jobs:")
-        for j in fresh[:25]:
-            log(f"  [{j['domain']}] {j['title']} @ {j['company']} — {j['location']}")
+        log(f"\n[DRY RUN] Would publish {len(fresh)} jobs "
+            f"as {'posts' if args.as_post else 'job listings'}:")
+        if args.as_post:
+            for j in fresh[:25]:
+                log(f"  [{j['domain']}] {j['title']} @ {j['company']} — {j['location']}")
+        else:
+            for j in fresh[:25]:
+                job_listing_publisher.publish_job_listing(j, dry_run=True)
         if len(fresh) > 25:
             log(f"  ... and {len(fresh) - 25} more")
         return 0
@@ -157,13 +176,21 @@ def main():
         log("Nothing new to publish.")
         return 0
 
-    cat_map = get_or_create_category_ids()
-    log(f"Loaded {len(cat_map)} WordPress categories.")
+    # job_listing is what the theme renders. Plain posts are reachable by URL
+    # but invisible to the homepage job block, the /jobs/ archive and every
+    # filter, which is why the site showed leftover imported listings while its
+    # own scraped jobs were published and unseen.
+    if args.as_post:
+        cat_map = get_or_create_category_ids()
+        log(f"Loaded {len(cat_map)} WordPress categories.")
+        publish = lambda j: publish_job_post(j, cat_map)
+    else:
+        publish = job_listing_publisher.publish_job_listing
 
     published = failed = 0
     for j in fresh:
         try:
-            if publish_job_post(j, cat_map):
+            if publish(j):
                 published += 1
                 seen.add(normalise_url(j["apply_url"]))
             else:
