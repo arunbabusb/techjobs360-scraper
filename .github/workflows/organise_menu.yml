@@ -1,0 +1,54 @@
+name: Organise header menu
+
+# Manual only. Rewriting the primary navigation is a visible, site-wide change,
+# so it never runs on a schedule — someone has to ask for it.
+#
+# The default is a dry run: it prints the current menu (so the previous state is
+# recorded in the run log and can be rebuilt by hand) and the planned menu, and
+# changes nothing. Set apply=true once the plan looks right.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually rewrite the menu (leave off for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-menu
+  cancel-in-progress: false
+
+jobs:
+  organise-menu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Organise menu
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="--apply"; fi
+          python organise_menu.py $ARGS 2>&1 | tee menu.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: menu-log-${{ github.run_id }}
+          path: menu.log
+          retention-days: 30
+          if-no-files-found: ignore
