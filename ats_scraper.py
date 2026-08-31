@@ -214,9 +214,18 @@ def _fetch_smartrecruiters(token):
             # request per job. Left empty here and enriched later only for jobs
             # that survive filtering, to keep request volume sane.
             "description": "",
-            "apply_url": (j.get("ref") or "").replace(
-                "api.smartrecruiters.com/v1/companies", "jobs.smartrecruiters.com"
-            ) or f"https://jobs.smartrecruiters.com/{token}/{j.get('id', '')}",
+            # Built from token and id, not from j["ref"]. ref is the API self
+            # link (.../v1/companies/<token>/postings/<id>); swapping only the
+            # host leaves "/postings/" in the path, and that URL 404s on the
+            # public careers site. Every SmartRecruiters listing on the site was
+            # published with a dead apply link because of it.
+            "apply_url": (
+                f"https://jobs.smartrecruiters.com/{token}/{j['id']}"
+                if j.get("id") else
+                (j.get("ref") or "").replace(
+                    "api.smartrecruiters.com/v1/companies", "jobs.smartrecruiters.com"
+                ).replace("/postings/", "/")
+            ),
             "posted_date": (j.get("releasedDate") or "")[:10],
             "salary": "",
             "skills": [],
