@@ -1,0 +1,67 @@
+name: Fix post archives
+
+# Repairs what /category/<slug>/ shows: four double-escaped category names in
+# the archive H1, and the card images — most posts have none (JobScout falls
+# back to a grey first-letter tile) while the rest carry a 128px logo the card
+# upscales into a soft, oversized wordmark.
+#
+# Dry run by default.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually write the changes (leave off for a dry run)'
+        type: boolean
+        default: false
+      replace_small:
+        description: 'Also replace featured images under 300px, which the card upscales'
+        type: boolean
+        default: false
+      limit:
+        description: 'Cap how many posts are touched (blank = all)'
+        type: string
+        default: ''
+
+concurrency:
+  group: techjobs360-post-archives
+  cancel-in-progress: false
+
+jobs:
+  fix-archives:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+
+      - name: Fix post archives
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          if [ "${{ inputs.replace_small }}" = "true" ]; then ARGS="$ARGS --replace-small"; fi
+          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          python fix_post_archives.py $ARGS 2>&1 | tee archives.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: archives-log-${{ github.run_id }}
+          path: archives.log
+          retention-days: 14
+          if-no-files-found: ignore
