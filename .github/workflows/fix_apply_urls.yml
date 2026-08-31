@@ -1,0 +1,56 @@
+name: Fix broken apply URLs
+
+# _fetch_smartrecruiters() built apply URLs that keep "/postings/" in the path,
+# which 404s on the public careers site. Every SmartRecruiters listing went out
+# with a dead Apply button. This repoints them, in both the _application meta
+# and the Apply link inside the body.
+#
+# Dry run by default. Each corrected URL is probed before it is written, so a
+# genuinely closed requisition is reported rather than swapped for another dead
+# link.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually rewrite the URLs (leave off for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-apply-urls
+  cancel-in-progress: false
+
+jobs:
+  fix-urls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fix apply URLs
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          python fix_apply_urls.py $ARGS 2>&1 | tee apply-urls.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: apply-urls-log-${{ github.run_id }}
+          path: apply-urls.log
+          retention-days: 14
+          if-no-files-found: ignore
