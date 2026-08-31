@@ -151,8 +151,13 @@ def main():
 
     jobs = collect(use_apify=use_apify, per_run_caps=per_run_caps)
 
-    seen = set() if args.ignore_seen else load_seen()
-    fresh = [j for j in jobs if normalise_url(j["apply_url"]) not in seen]
+    # The ledger is always loaded, even with --ignore-seen. That flag means
+    # "consider these jobs for publishing again", not "forget what was already
+    # published": starting from an empty set and saving at the end truncates the
+    # file to just this run's URLs, throwing away every earlier record.
+    seen = load_seen()
+    candidates = seen if not args.ignore_seen else set()
+    fresh = [j for j in jobs if normalise_url(j["apply_url"]) not in candidates]
     log(f"{len(jobs)} collected, {len(jobs) - len(fresh)} already published, "
         f"{len(fresh)} new.")
 
