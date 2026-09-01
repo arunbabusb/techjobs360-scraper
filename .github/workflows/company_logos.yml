@@ -1,14 +1,21 @@
 name: Fill company logos
 
-# Manual only. Every listing on the site has no featured image, so WP Job
-# Manager falls back to its bundled grey placeholder — that is the building icon
-# filling the homepage job block. This uploads one monogram tile per company and
-# assigns it as the featured image.
+# Uploads one monogram tile per company and assigns it as the featured image,
+# for job listings and for ordinary posts alike.
 #
-# Dry run by default: it reports which companies would get a tile, with the
-# initials and colour each would use, and uploads nothing.
+# Runs nightly, because this is not a one-off repair. Nothing in the publishing
+# path sets a featured image on a post, so every day's new posts arrive without
+# one and the /category/ archives fill up with headlines and no thumbnails. A
+# manual run fixes the backlog and then rots. The schedule is 40 minutes after
+# scrape_jobs so the night's posts already exist.
+#
+# Scheduled runs apply. A manual run is a dry run unless "apply" is ticked: it
+# reports which companies would get a tile, with the initials and colour each
+# would use, and uploads nothing.
 
 on:
+  schedule:
+    - cron: '10 1 * * *'
   workflow_dispatch:
     inputs:
       apply:
@@ -16,7 +23,7 @@ on:
         type: boolean
         default: false
       limit:
-        description: 'Cap how many listings are touched (blank = all)'
+        description: 'Cap how many records are touched (blank = all)'
         type: string
         default: ''
 
@@ -48,8 +55,11 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
         run: |
+          # A scheduled run has no inputs and must apply; a manual run opts in.
           ARGS=""
-          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
+            ARGS="$ARGS --apply"
+          fi
           if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           python company_logos.py $ARGS 2>&1 | tee logos.log
 
