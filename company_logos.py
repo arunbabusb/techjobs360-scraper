@@ -55,7 +55,16 @@ from PIL import Image, ImageDraw, ImageFont
 
 from techjobs360_pipeline import WP_URL, log, wp_headers
 
-SIZE = 512
+# 1200x675 (16:9). Google Discover only considers an image for a large card if
+# it is at least 1200px wide, and the site must additionally opt in with
+# max-image-preview:large -- one without the other does nothing. The previous
+# 512x512 tile was below that floor, so every post on this site was ineligible
+# for a large preview no matter what the robots directive said.
+CARD_W, CARD_H = 1200, 675
+# Everything legible is kept inside the centred square, because WordPress crops
+# the thumbnail sizes the theme requests (150x150 on a job card) from the middle
+# of the image. A wordmark placed in a corner would be cropped away there.
+SAFE = CARD_H
 FONT_PATH = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 # Brand colours for the companies actually in the registry. Anything not listed
@@ -146,19 +155,45 @@ def initials(company):
 
 
 def render(company):
-    """PNG bytes for one company's monogram tile."""
+    """PNG bytes for one company's card: monogram over the company name.
+
+    Sized for Discover's 1200px floor, composed so the centred square crop the
+    theme takes for a job card still contains both the monogram and the name.
+    """
     bg = colour_for(company)
     text = initials(company)
-    img = Image.new("RGB", (SIZE, SIZE), bg)
+    img = Image.new("RGB", (CARD_W, CARD_H), bg)
     draw = ImageDraw.Draw(img)
-    # Size the type to the glyph count so "TCS" and "GL" fill the tile equally.
-    font = ImageFont.truetype(FONT_PATH, int(SIZE * (0.42 if len(text) > 2 else 0.52)))
-    box = draw.textbbox((0, 0), text, font=font)
-    draw.text(
-        ((SIZE - (box[2] - box[0])) / 2 - box[0],
-         (SIZE - (box[3] - box[1])) / 2 - box[1]),
-        text, font=font, fill="#FFFFFF",
-    )
+
+    # Size the type to the glyph count so "TCS" and "GL" fill the card equally.
+    mono_font = ImageFont.truetype(
+        FONT_PATH, int(SAFE * (0.42 if len(text) > 2 else 0.52)))
+    name_font = ImageFont.truetype(FONT_PATH, int(SAFE * 0.072))
+
+    name = (company or "").strip()
+    # An abbreviation is its own monogram: IBM over "IBM" is the name twice.
+    if name.upper() == text.upper():
+        name = ""
+    # Long names are shortened rather than shrunk to unreadability or spilled
+    # outside the safe square.
+    while name and draw.textlength(name, font=name_font) > SAFE * 0.86:
+        name = name[:-1]
+    if name != (company or "").strip():
+        name = name.rstrip(" ,.-") + "…"
+
+    mono_box = draw.textbbox((0, 0), text, font=mono_font)
+    name_box = draw.textbbox((0, 0), name, font=name_font) if name else (0, 0, 0, 0)
+    gap = int(SAFE * 0.06)
+    block_h = (mono_box[3] - mono_box[1]) + (gap + (name_box[3] - name_box[1]) if name else 0)
+    top = (CARD_H - block_h) / 2
+
+    draw.text(((CARD_W - (mono_box[2] - mono_box[0])) / 2 - mono_box[0], top - mono_box[1]),
+              text, font=mono_font, fill="#FFFFFF")
+    if name:
+        draw.text(((CARD_W - (name_box[2] - name_box[0])) / 2 - name_box[0],
+                   top + (mono_box[3] - mono_box[1]) + gap - name_box[1]),
+                  name, font=name_font, fill="#FFFFFFCC" and "#F1F5F9")
+
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
@@ -211,13 +246,23 @@ def company_from_post(post):
     return "" if value.lower() in ("", "company") else value
 
 
-def upload_logo(company, cache):
-    """Media id for a company's tile, uploading it once and reusing it after."""
+# Bumped when render() changes shape. The slug carries it, so a regenerated
+# card is a new media item rather than an edit to the one posts already point
+# at -- nothing is mutated out from under a published post.
+CARD_REVISION = "c2"
+
+
+def upload_logo(company, cache, regenerate=False):
+    """Media id for a company's card, uploading it once and reusing it after.
+
+    With regenerate, the current revision's slug is used, so companies whose
+    card was uploaded at the old 512x512 size get a fresh 1200x675 one.
+    """
     k = _key(company)
     if k in cache:
         return cache[k]
 
-    slug = f"logo-{k}"
+    slug = f"logo-{k}-{CARD_REVISION}" if regenerate else f"logo-{k}"
     existing = _req("GET", f"/wp/v2/media?slug={urllib.parse.quote(slug)}")
     if existing:
         cache[k] = existing[0]["id"]
@@ -249,6 +294,10 @@ def main():
     ap.add_argument("--limit", type=int, default=None, help="Cap records touched.")
     ap.add_argument("--only", choices=("job-listings", "posts"), default=None,
                     help="Restrict to one post type. Default: both.")
+    ap.add_argument("--regenerate", action="store_true",
+                    help="Re-render every card at the current size and reassign "
+                         "it, including on records that already have one. Use "
+                         "after render() changes; otherwise old cards are kept.")
     args = ap.parse_args()
 
     # (endpoint, how to read the company off one record)
@@ -265,8 +314,12 @@ def main():
         if args.only and args.only != endpoint:
             continue
         records = _get_all(f"/wp/v2/{endpoint}?_fields={fields}")
-        need = [x for x in records if not x.get("featured_media")]
-        log(f"{len(records)} {endpoint}, {len(need)} without a logo.")
+        # Normally only the gaps are filled, so a real logo added by hand is
+        # never overwritten. A regeneration is explicitly about replacing the
+        # cards this script itself made, so it covers everything.
+        need = records if args.regenerate else [x for x in records if not x.get("featured_media")]
+        log(f"{len(records)} {endpoint}, {len(need)} to process"
+            f"{'' if args.regenerate else ' (missing a logo)'}.")
         for x in need:
             company = read_company(x)
             (named if company else unnamed).append((endpoint, x, company))
@@ -289,7 +342,7 @@ def main():
     cache, done, failed = {}, 0, 0
     for endpoint, record, company in named:
         try:
-            media_id = upload_logo(company, cache)
+            media_id = upload_logo(company, cache, regenerate=args.regenerate)
             _req("POST", f"/wp/v2/{endpoint}/{record['id']}",
                  {"featured_media": media_id})
             done += 1
