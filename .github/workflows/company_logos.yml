@@ -26,6 +26,10 @@ on:
         description: 'Cap how many records are touched (blank = all)'
         type: string
         default: ''
+      regenerate:
+        description: 'Re-render every card at the current size, including records that already have one'
+        type: boolean
+        default: false
 
 concurrency:
   group: techjobs360-logos
@@ -61,6 +65,9 @@ jobs:
             ARGS="$ARGS --apply"
           fi
           if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
+          # Regeneration is a manual, deliberate act: a nightly run must keep
+          # filling gaps, not re-upload every card every night.
+          if [ "${{ inputs.regenerate }}" = "true" ]; then ARGS="$ARGS --regenerate"; fi
           python company_logos.py $ARGS 2>&1 | tee logos.log
 
       - name: Upload run log

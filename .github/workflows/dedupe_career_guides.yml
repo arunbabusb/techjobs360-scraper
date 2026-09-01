@@ -1,0 +1,56 @@
+name: Dedupe career guides
+
+# One-off cleanup, kept as a workflow so it is run with the site's credentials
+# and leaves a log, rather than from someone's laptop.
+#
+# The blog engine republished the two evergreen guides on every autopilot pass
+# until the slug guard landed, leaving nine extra copies of each. This drafts
+# those copies; snippet 206 then 301s their URLs to the surviving guide.
+#
+# Dry run by default.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually draft the duplicate copies (leave off for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-dedupe-guides
+  cancel-in-progress: false
+
+jobs:
+  dedupe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Dedupe career guides
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="--apply"; fi
+          python dedupe_career_guides.py $ARGS 2>&1 | tee dedupe.log
+
+      - name: Upload run log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dedupe-log-${{ github.run_id }}
+          path: dedupe.log
+          retention-days: 14
+          if-no-files-found: ignore
