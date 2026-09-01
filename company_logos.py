@@ -1,11 +1,25 @@
 """
-Give every job listing a company logo, so the theme stops rendering placeholders.
+Give every job listing and job post a company logo, so archives stop rendering
+placeholders.
 
 WHY
 ---
 JobScout renders a listing's company logo from its featured image. Every
 listing on the site has featured_media = 0, so WP Job Manager falls back to its
 bundled company.png — the grey building icon filling the homepage job block.
+
+TWO POST TYPES, NOT ONE
+-----------------------
+The homepage reads the `job_listing` type. The /category/ archives read
+ordinary posts, which are a separate set of records that nothing has ever set a
+featured image on: not this script, which queried only job-listings, and not
+the publisher, which never set one at all. So /category/mnc-tech-jobs/ rendered
+20 headlines and a single image — the site logo — while the homepage looked
+finished. Both types are handled here now.
+
+A post carries no _company_name meta, and its slug is usually just the job
+title, so the company is read out of the "Company:" row of the spec grid in the
+body. A post whose company cannot be read is skipped, not guessed at.
 
 WHAT THIS DRAWS
 ---------------
@@ -177,6 +191,26 @@ def _get_all(path):
     return out
 
 
+COMPANY_IN_BODY = re.compile(r"Company\s*:\s*([A-Za-z0-9 .&'-]{2,40})")
+
+
+def company_from_post(post):
+    """The company named in a post's spec grid, or "" if the row is absent.
+
+    The grid renders as "🏢 Company: Rubrik" once tags are stripped. Trailing
+    text runs into the next cell's label, so the value is cut at the first
+    field emoji as well as at the end of the line.
+    """
+    text = re.sub(r"<[^>]+>", " ", post.get("content", {}).get("rendered", ""))
+    m = COMPANY_IN_BODY.search(text)
+    if not m:
+        return ""
+    value = re.split(r"[📍💰🎓🏢]", m.group(1))[0]
+    value = re.sub(r"\s+", " ", value).strip(" .-–—")
+    # "Company" itself means the regex matched the label of an empty cell.
+    return "" if value.lower() in ("", "company") else value
+
+
 def upload_logo(company, cache):
     """Media id for a company's tile, uploading it once and reusing it after."""
     k = _key(company)
@@ -212,27 +246,39 @@ def upload_logo(company, cache):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true", help="Actually upload and assign.")
-    ap.add_argument("--limit", type=int, default=None, help="Cap listings touched.")
+    ap.add_argument("--limit", type=int, default=None, help="Cap records touched.")
+    ap.add_argument("--only", choices=("job-listings", "posts"), default=None,
+                    help="Restrict to one post type. Default: both.")
     args = ap.parse_args()
 
-    listings = _get_all("/wp/v2/job-listings?_fields=id,title,featured_media,meta")
-    need = [x for x in listings if not x.get("featured_media")]
-    log(f"{len(listings)} listings, {len(need)} without a logo.")
+    # (endpoint, how to read the company off one record)
+    SOURCES = [
+        ("job-listings", "id,title,featured_media,meta",
+         lambda x: ((x.get("meta") or {}).get("_company_name") or "").strip()),
+        ("posts", "id,slug,featured_media,content", company_from_post),
+    ]
 
-    # A listing whose company is unknown gets nothing rather than a "?" tile:
+    # A record whose company is unknown gets nothing rather than a "?" tile:
     # a wrong logo is worse than the placeholder it replaces.
     named, unnamed = [], []
-    for x in need:
-        company = ((x.get("meta") or {}).get("_company_name") or "").strip()
-        (named if company else unnamed).append((x, company))
+    for endpoint, fields, read_company in SOURCES:
+        if args.only and args.only != endpoint:
+            continue
+        records = _get_all(f"/wp/v2/{endpoint}?_fields={fields}")
+        need = [x for x in records if not x.get("featured_media")]
+        log(f"{len(records)} {endpoint}, {len(need)} without a logo.")
+        for x in need:
+            company = read_company(x)
+            (named if company else unnamed).append((endpoint, x, company))
     if unnamed:
-        log(f"{len(unnamed)} skipped: no company name recorded.")
+        log(f"{len(unnamed)} skipped: no company name readable "
+            f"({', '.join(str(x['id']) for _, x, _ in unnamed[:8])}).")
 
     if args.limit:
         named = named[:args.limit]
 
-    companies = sorted({c for _, c in named}, key=str.lower)
-    log(f"{len(named)} listings across {len(companies)} companies.")
+    companies = sorted({c for _, _, c in named}, key=str.lower)
+    log(f"{len(named)} records across {len(companies)} companies.")
     for c in companies[:40]:
         log(f"    {initials(c):>3}  {colour_for(c)}  {c}")
 
@@ -241,18 +287,18 @@ def main():
         return
 
     cache, done, failed = {}, 0, 0
-    for listing, company in named:
+    for endpoint, record, company in named:
         try:
             media_id = upload_logo(company, cache)
-            _req("POST", f"/wp/v2/job-listings/{listing['id']}",
+            _req("POST", f"/wp/v2/{endpoint}/{record['id']}",
                  {"featured_media": media_id})
             done += 1
         except urllib.error.HTTPError as e:
             body = e.read().decode("utf-8", errors="replace")[:160]
-            log(f"  [FAIL] {listing['id']} ({company}): HTTP {e.code} {body}")
+            log(f"  [FAIL] {endpoint} {record['id']} ({company}): HTTP {e.code} {body}")
             failed += 1
         except Exception as e:
-            log(f"  [ERR] {listing['id']} ({company}): {e}")
+            log(f"  [ERR] {endpoint} {record['id']} ({company}): {e}")
             failed += 1
 
     log(f"\nAssigned {done} logos from {len(cache)} images, {failed} failed.")
