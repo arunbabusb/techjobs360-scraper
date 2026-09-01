@@ -50,7 +50,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 import image_sourcing
-from company_logos import CARD_W, CARD_H, _hsl_to_hex, _req, _get_all
+from company_logos import CARD_W, CARD_H, _req, _get_all
 from techjobs360_pipeline import WP_URL, log, wp_headers
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -59,6 +59,10 @@ FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 INK = "#0F172A"       # the site's deep navy
 ACCENT = "#1D4ED8"
 PAPER = "#F8FAFC"
+# One band colour for every card, not a hue per category. Per-category colours
+# made the archive look like four unrelated publications; a single accent reads
+# as one masthead, which is what a reader scanning a feed is actually sorting on.
+BAND = "#4FD345"
 
 # Category id -> the label printed above the headline. Anything unmapped gets
 # no label rather than a guessed one.
@@ -100,10 +104,7 @@ def render_card(title, label=""):
     img = Image.new("RGB", (CARD_W, CARD_H), INK)
     draw = ImageDraw.Draw(img)
 
-    # A colour band keyed to the label, so the guides are not all identical.
-    seed = sum(ord(c) for c in (label or title)[:24])
-    band = _hsl_to_hex(seed % 360, 0.62, 0.55)
-    draw.rectangle([0, CARD_H - 14, CARD_W, CARD_H], fill=band)
+    draw.rectangle([0, CARD_H - 14, CARD_W, CARD_H], fill=BAND)
 
     margin = 96
     max_w = CARD_W - 2 * margin
@@ -122,7 +123,7 @@ def render_card(title, label=""):
     top = (CARD_H - block_h) / 2 - 18
 
     if label:
-        draw.text((margin, top), label.upper(), font=label_font, fill=band)
+        draw.text((margin, top), label.upper(), font=label_font, fill=BAND)
         top += 58
 
     for line in lines:
