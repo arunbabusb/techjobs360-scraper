@@ -1,0 +1,62 @@
+name: Fill article images
+
+# Gives an article a featured image: a correctly-licensed photograph when one
+# honestly exists for the subject, otherwise a card typeset from the article's
+# own title.
+#
+# Runs nightly after the logo fill, so it only ever sees what that leaves
+# behind -- the editorial posts that carry no company name and so cannot have a
+# company card.
+#
+# Scheduled runs apply. A manual run is a dry run unless "apply" is ticked.
+
+on:
+  schedule:
+    - cron: '40 1 * * *'
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually upload and assign the images (leave off for a dry run)'
+        type: boolean
+        default: false
+      no_search:
+        description: 'Skip photo sourcing and go straight to cards'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-article-images
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+      - name: Fill article images
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PEXELS_API_KEY:           ${{ secrets.PEXELS_API_KEY }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
+            ARGS="$ARGS --apply"
+          fi
+          if [ "${{ inputs.no_search }}" = "true" ]; then ARGS="$ARGS --no-search"; fi
+          python article_cards.py $ARGS 2>&1 | tee article-images.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: article-images-log-${{ github.run_id }}
+          path: article-images.log
+          retention-days: 14
+          if-no-files-found: ignore
