@@ -16,7 +16,7 @@ branch, not in `main`.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
-`deploy_seo_fixes.yml`, `fix_apply_urls.yml`,
+`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 
@@ -48,6 +48,39 @@ If thumbnails go missing on an archive again, check the post type first:
 
 A post's company is read from the `Company:` row of its spec grid, not from its
 slug — only 1 of 35 slugs contained the company name.
+
+## Google Discover and large previews
+
+Two things are required together, and either alone does nothing:
+
+1. `max-image-preview:large` in the robots directive — added by snippet 206
+   (`tj360_large_image_preview`, deployed with `fix_snippet_206.py`). Without
+   it Google caps the preview at a thumbnail regardless of image quality.
+2. A featured image **at least 1200px wide** — `company_logos.py` renders
+   1200x675 cards for this reason. The earlier 512x512 tiles were below the
+   floor, so no post was eligible for a large preview.
+
+After changing `render()`, bump `CARD_REVISION` and run the workflow with
+**regenerate** ticked. Regeneration uploads a new media item rather than
+editing the one live posts point at, and covers records that already have a
+card; the nightly run only ever fills gaps.
+
+Worth being plain about: this makes the site *eligible* for a large preview. It
+does not make an aggregator competitive in Discover, which favours original
+reporting. The channel that actually fits this site is Google for Jobs, fed by
+the `JobPosting` markup in `techjobs360_pipeline.py`.
+
+## Duplicate posts
+
+`publish_career_blog()` POSTed on a fixed slug every autopilot pass until the
+slug guard landed, so each evergreen guide reached ten copies. The guard stops
+new ones; `dedupe_career_guides.py` drafts the existing copies, and snippet
+206's `tj360_redirect_drafted_duplicates()` 301s their URLs to the survivor.
+
+**A trailing number is not evidence of a duplicate.** This site publishes
+`technical-support-engineer-1` and `technical-support-engineer-2` as two
+different requisitions. The dedupe script works from an explicit slug list and
+compares titles; do not replace that with a pattern rule.
 
 ## Before claiming something is broken
 
