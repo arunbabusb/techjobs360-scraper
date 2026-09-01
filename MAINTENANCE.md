@@ -11,6 +11,7 @@ branch, not in `main`.
 | `scrape_jobs.yml` | `30 0 * * *` | `collect_and_publish.py`, `discover_ats_boards.py` |
 | `retire_closed_jobs.yml` | `0 3 * * *` | `expire_closed_jobs.py` |
 | `company_logos.yml` | `10 1 * * *` | `company_logos.py` |
+| `article_images.yml` | `40 1 * * *` | `article_cards.py` |
 | `daily_bot.yml` | `0 4 * * *` | `daily_news_bot.py` |
 | `techjobs360_autopilot.yml` | `30 0,12 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
 
@@ -69,6 +70,27 @@ Worth being plain about: this makes the site *eligible* for a large preview. It
 does not make an aggregator competitive in Discover, which favours original
 reporting. The channel that actually fits this site is Google for Jobs, fed by
 the `JobPosting` markup in `techjobs360_pipeline.py`.
+
+## Images on editorial posts
+
+`company_logos.py` can only card a record whose company it can read. What it
+leaves behind are the editorial posts -- guides, analysis, news -- and
+`article_cards.py` covers those, running 30 minutes later.
+
+It tries `image_sourcing.find_image()` first (vendored from the Avoltium
+repo: Wikimedia, Openverse, Pexels, filtered to licences that permit use).
+For the five articles that needed an image it returned **None every time**,
+which is correct: there is no honest photograph of "In-Hand Salary vs CTC in
+India 2026", and the alternative to None is a stock photo of a stranger at a
+laptop. Sourcing stays because a news post about a real subject may have one.
+
+The fallback is a card typeset from the article's own title. It cannot be
+wrong about the subject, needs no licence, and credits nobody falsely --
+unlike a generated picture, which put a photograph of a bedroom on Avoltium's
+mixed-bed ion exchange article because the model read "bed".
+
+A sourced photo under CC BY or CC BY-SA gets a visible credit appended to the
+post body. That is the licence condition, not a nicety.
 
 ## Duplicate posts
 

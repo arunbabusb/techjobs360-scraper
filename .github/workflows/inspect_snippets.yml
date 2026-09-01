@@ -19,6 +19,14 @@ on:
         description: 'Print one snippet id in full (blank = just the list)'
         type: string
         default: ''
+      deactivate:
+        description: 'Snippet id to turn OFF (blank = none). Prints its code first.'
+        type: string
+        default: ''
+      apply:
+        description: 'Actually perform the deactivation (leave off for a dry run)'
+        type: boolean
+        default: false
 
 jobs:
   inspect:
@@ -39,6 +47,8 @@ jobs:
           ARGS=""
           if [ -n "${{ inputs.find }}" ]; then ARGS="--find '${{ inputs.find }}'"; fi
           if [ -n "${{ inputs.show }}" ]; then ARGS="$ARGS --show ${{ inputs.show }}"; fi
+          if [ -n "${{ inputs.deactivate }}" ]; then ARGS="$ARGS --deactivate ${{ inputs.deactivate }}"; fi
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
           eval python inspect_snippets.py $ARGS 2>&1 | tee snippets.log
       - uses: actions/upload-artifact@v4
         if: always()
