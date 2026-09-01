@@ -24,6 +24,8 @@ jobs:
   retire:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    permissions:
+      contents: write   # to commit the refreshed job-expiry state
     steps:
       - uses: actions/checkout@v4
 
