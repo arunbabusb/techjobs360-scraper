@@ -144,12 +144,20 @@ MIN_SOURCE_DESC_WORDS = int(os.getenv("MIN_SOURCE_DESC_WORDS", "35"))
 MIN_CUSTOM_CONTENT_WORDS = 150
 
 
-def _plain_text(value, limit=None, escape=True):
+def _plain_text(value, limit=None, escape=True, keep_breaks=False):
     """Reduce arbitrary source text to safe, tag-free plain text for embedding in HTML.
 
     escape=True (default) HTML-escapes the result for interpolation into the page body.
     Pass escape=False for JSON-LD values, where json.dumps does its own escaping and
     HTML entities would show up literally in the structured data.
+
+    keep_breaks=True keeps the paragraph and list structure of the source, which
+    is what _paragraphs_html() needs to do its job. Without it this function
+    ends by collapsing every run of whitespace -- newlines included -- so an
+    employer description arrived at _paragraphs_html() as a single line, its
+    blank-line split found nothing, and the whole posting rendered as one
+    paragraph. On the Mindtickle listing that was 4,044 characters in one <p>.
+    The two functions disagreed, and the wall of text was the result.
 
     This exists because of a real production bug: job descriptions had been populated
     with raw HTML scraped from an earlier version of a generated page, truncated
@@ -173,9 +181,24 @@ def _plain_text(value, limit=None, escape=True):
     text = re.sub(r'(?is)<script[\s>].*$', ' ', text)
     text = re.sub(r'(?is)<style[\s>].*$', ' ', text)
     text = re.sub(r'<!--.*?-->', ' ', text, flags=re.S)
+    if keep_breaks:
+        # Turn the source's own block structure into newlines BEFORE the tags
+        # are stripped, so it survives as something to split on. A list item
+        # becomes a bullet line, which _paragraphs_html() reads back as a <ul>.
+        text = re.sub(r'(?i)<br\s*/?>', '\n', text)
+        text = re.sub(r'(?i)<li[^>]*>', '\n\u2022 ', text)
+        text = re.sub(r'(?i)</(p|div|li|ul|ol|h[1-6]|section|tr)\s*>', '\n\n', text)
+        text = re.sub(r'(?i)<(p|div|ul|ol|h[1-6]|section)[^>]*>', '\n\n', text)
     text = re.sub(r'<[^>]*>', ' ', text)          # remaining tags, incl. a trailing '<div'
     text = _html.unescape(text)
-    text = re.sub(r'\s+', ' ', text).strip()
+    if keep_breaks:
+        # Collapse horizontal runs only; newlines carry the structure. Three or
+        # more blank lines is never meaningful, so cap the gap at one.
+        text = re.sub(r'[^\S\n]+', ' ', text)
+        text = re.sub(r' *\n *', '\n', text)
+        text = re.sub(r'\n{3,}', '\n\n', text).strip()
+    else:
+        text = re.sub(r'\s+', ' ', text).strip()
     if limit and len(text) > limit:
         text = text[:limit].rsplit(' ', 1)[0] + '…'
     return _html.escape(text, quote=True) if escape else text
@@ -206,6 +229,52 @@ def _parse_salary_bounds(salary):
     return min(digits), max(digits)
 
 
+# A heading the employer wrote in capitals: "POSITION RESPONSIBILITIES",
+# "REQUIREMENTS:", "WHO WE ARE". Two or more capitalised words in a row, which
+# an ordinary sentence does not produce.
+_CAPS_HEADING = re.compile(r'(?<=[.\s])((?:[A-Z][A-Z&/\'-]{2,}\s+){1,5}[A-Z][A-Z&/\'-]{2,}:?)\s')
+# A numbered section marker mid-sentence: "... deploy them. 2. Operational ..."
+_NUMBERED = re.compile(r'(?<=[.!?])\s+(\d{1,2}\.\s+[A-Z])')
+# Prose long enough that a reader loses their place in it.
+_WALL = 700
+_TARGET = 450
+
+
+def _split_flat_block(block):
+    """Break a run-on block into paragraphs using the structure still visible in it.
+
+    Descriptions that reach us with their newlines already gone -- flattened by
+    a source, or by _plain_text() before keep_breaks existed -- arrive as one
+    unbroken run. The Mindtickle posting rendered as a single 4,044-character
+    paragraph this way. Nothing here invents or reorders content: it only cuts
+    at boundaries the employer's own text already marks.
+    """
+    if '\n' in block or len(block) <= _WALL:
+        return [block]
+
+    parts = _NUMBERED.sub(r'\n\1', block)
+    parts = _CAPS_HEADING.sub(r'\n\1\n', parts)
+    chunks = [c.strip() for c in parts.split('\n') if c.strip()]
+
+    # Anything still oversized is cut at sentence ends, near enough to _TARGET
+    # that paragraphs come out an even size instead of one long and one short.
+    out = []
+    for chunk in chunks:
+        if len(chunk) <= _WALL:
+            out.append(chunk)
+            continue
+        current = ''
+        for sentence in re.split(r'(?<=[.!?])\s+', chunk):
+            if current and len(current) + len(sentence) > _TARGET:
+                out.append(current.strip())
+                current = sentence
+            else:
+                current = f'{current} {sentence}'.strip()
+        if current.strip():
+            out.append(current.strip())
+    return out
+
+
 def _paragraphs_html(text):
     """Render plain text as paragraphs, preserving the employer's own breaks.
 
@@ -216,6 +285,7 @@ def _paragraphs_html(text):
     if not text:
         return ''
     blocks = [b.strip() for b in re.split(r'\n\s*\n', text) if b.strip()]
+    blocks = [piece for b in blocks for piece in _split_flat_block(b)]
     out = []
     for block in blocks:
         lines = [ln.strip() for ln in block.split('\n') if ln.strip()]
@@ -227,7 +297,22 @@ def _paragraphs_html(text):
             )
             out.append(f'<ul>{items}</ul>')
         else:
-            out.append('<p>' + ' '.join(lines) + '</p>')
+            joined = ' '.join(lines)
+            # A short all-capitals line is the employer's own section heading
+            # ("POSITION RESPONSIBILITIES", "REQUIREMENTS:"). Rendering it as a
+            # paragraph is what made the page one undifferentiated column; as a
+            # heading it also gives the posting a document outline.
+            letters = re.sub(r'[^A-Za-z]', '', joined)
+            words = joined.split()
+            # A run of acronyms is a skills line, not a heading: "AWS GCP CI CD"
+            # is all capitals and short. A real section label carries at least
+            # one full word -- POSITION, REQUIREMENTS, QUALIFICATIONS.
+            longest = max((len(re.sub(r'[^A-Za-z]', '', w)) for w in words), default=0)
+            if (len(joined) <= 60 and len(letters) >= 4 and letters.isupper()
+                    and len(words) <= 6 and longest >= 6):
+                out.append('<h3>' + joined.rstrip(':') + '</h3>')
+            else:
+                out.append('<p>' + joined + '</p>')
     return '\n'.join(out)
 
 
@@ -350,7 +435,7 @@ def generate_rich_seo_job_content(job):
     # The employer's own text is the only genuinely unique content on the page,
     # so it gets room. It was previously truncated to 1200 characters while
     # ~2,400 words of generic boilerplate sat underneath it.
-    raw_desc = _plain_text(job.get('description'), limit=4000) or ''
+    raw_desc = _plain_text(job.get('description'), limit=4000, keep_breaks=True) or ''
     has_real_desc = bool(raw_desc.strip())
     if not has_real_desc:
         raw_desc = (f'{company} has not published a detailed description for this role. '
