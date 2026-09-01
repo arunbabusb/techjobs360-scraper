@@ -552,8 +552,17 @@ function tj360_redirect_drafted_duplicates(): void {
     $base   = $m[1];
     $suffix = (int) $m[2];
     if ($suffix < 2 || $suffix > 12) return;
-    // Leave years alone: "in-hand-salary-2026-2" must not collapse to a year.
-    if (preg_match('/\d{4}$/', $base)) return;
+    // A slug that merely ENDS in a year never reaches here: "in-hand-salary-2026"
+    // does not match the pattern above, because the hyphen sits before the whole
+    // 2026 and \d{1,2} cannot take four digits. An earlier version guarded
+    // against that case anyway, by skipping any base ending in four digits --
+    // which blocked the one shape it should have handled. The evergreen guides
+    // live on "...-2026" and their copies on "...-2026-2" upward, so every one
+    // of them was skipped and 404ed instead of redirecting.
+    //
+    // The real safety properties are the suffix range above and the published
+    // check below: a suffix outside 2..12 is not a collision suffix, and a
+    // canonical that is not published is not a redirect target.
 
     foreach (['post', 'job_listing'] as $post_type) {
         $found = get_posts([
@@ -728,7 +737,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.6.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.7.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
