@@ -1,0 +1,49 @@
+name: Inspect site snippets
+
+# Read-only. Lists the Code Snippets entries installed on the live site and
+# reports which one contains a given string.
+#
+# The site runs custom PHP this repository has never seen -- a tj360/v1
+# REST route and an x-tj360-cache-fix header that snippet 206 does not
+# register -- and one of those snippets 301s /category/<slug>/ to an empty
+# /job-category/<slug>/ term, which 404s. This finds the owner.
+
+on:
+  workflow_dispatch:
+    inputs:
+      find:
+        description: 'Report snippets containing this string'
+        type: string
+        default: 'job-category'
+      show:
+        description: 'Print one snippet id in full (blank = just the list)'
+        type: string
+        default: ''
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Inspect snippets
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.find }}" ]; then ARGS="--find '${{ inputs.find }}'"; fi
+          if [ -n "${{ inputs.show }}" ]; then ARGS="$ARGS --show ${{ inputs.show }}"; fi
+          eval python inspect_snippets.py $ARGS 2>&1 | tee snippets.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: snippets-log-${{ github.run_id }}
+          path: snippets.log
+          retention-days: 14
+          if-no-files-found: ignore
