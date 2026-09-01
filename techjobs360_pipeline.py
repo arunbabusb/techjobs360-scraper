@@ -257,6 +257,41 @@ def _skills_html(skills):
             f'<ul class="tj-skills">{items}</ul>\n')
 
 
+# Country names this site's location strings actually contain, mapped to the
+# spelling Google expects. A location naming no known country yields nothing:
+# an applicantLocationRequirements of the wrong country is worse for a
+# candidate than none at all, and worse for the site than the omission.
+_COUNTRY_PATTERNS = (
+    (r'\b(india|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|noida|gurgaon|gurugram|kolkata|ahmedabad|\bIN\b)', 'India'),
+    (r'\b(united states|usa|u\.s\.|\bus\b)', 'United States'),
+    (r'\b(united kingdom|\buk\b|england|london)', 'United Kingdom'),
+    (r'\b(israel)', 'Israel'),
+    (r'\b(germany|deutschland|berlin|munich)', 'Germany'),
+    (r'\b(canada)', 'Canada'),
+    (r'\b(australia)', 'Australia'),
+    (r'\b(singapore)', 'Singapore'),
+    (r'\b(ireland|dublin)', 'Ireland'),
+    (r'\b(netherlands|amsterdam)', 'Netherlands'),
+    (r'\b(poland|warsaw|krakow)', 'Poland'),
+    (r'\b(spain|madrid|barcelona)', 'Spain'),
+)
+
+
+def _applicant_countries(location):
+    """Countries named in a location string, in the order Google should see them.
+
+    "Remote, India; Remote, Israel; Remote, United Kingdom" -> the three named.
+    "Remote - India" -> India. "Remote" alone -> nothing, because a worldwide
+    claim this site cannot support is a misrepresentation of the employer.
+    """
+    text = (location or '').lower()
+    out = []
+    for pattern, name in _COUNTRY_PATTERNS:
+        if name not in out and re.search(pattern, text, re.I):
+            out.append(name)
+    return out
+
+
 def _requisition_id(apply_url):
     """Pull the employer's requisition id out of an ATS apply URL.
 
@@ -445,6 +480,17 @@ def generate_rich_seo_job_content(job):
     work_mode = _plain_text(job.get('work_mode'), escape=False).lower()
     if 'remote' in work_mode or 'remote' in location_ld.lower():
         job_posting["jobLocationType"] = "TELECOMMUTE"
+        # Google requires applicantLocationRequirements alongside TELECOMMUTE:
+        # jobLocationType says the work is done remotely, this says who may
+        # apply, and a posting carrying only the first is dropped from the
+        # remote results it was meant to reach. The countries come from the
+        # location text the employer wrote -- "Remote, India; Remote, US" is a
+        # real value from this site's own sources -- and never from a guess.
+        countries = _applicant_countries(location_ld)
+        if countries:
+            job_posting["applicantLocationRequirements"] = [
+                {"@type": "Country", "name": c} for c in countries
+            ] if len(countries) > 1 else {"@type": "Country", "name": countries[0]}
     # Only claim a real link as the org's own URL / the posting's URL — a Google
     # search fallback isn't the employer's official page and shouldn't be presented
     # as one in structured data either.

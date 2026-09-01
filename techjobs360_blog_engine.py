@@ -224,6 +224,25 @@ CAREER_BLOG_POSTS = [
     }
 ]
 
+def find_post_by_slug(slug):
+    """The published post on this slug, or None.
+
+    WordPress suffixes a colliding slug rather than rejecting it, so the guide
+    published yesterday is findable only under its own slug; the -2 and -3
+    copies are separate posts and are left for a human to clear out.
+    """
+    try:
+        url = f"{WP_URL}/wp-json/wp/v2/posts?slug={urllib.parse.quote(slug)}&status=publish"
+        req = urllib.request.Request(url, headers=wp_headers(), method="GET")
+        with urllib.request.urlopen(req, timeout=20) as res:
+            found = json.loads(res.read())
+        return found[0] if found else None
+    except Exception as e:
+        # Failing open would publish a duplicate, which is the bug being fixed.
+        log(f"  [WARN] Slug lookup failed for {slug}: {e}. Not publishing.")
+        raise
+
+
 def publish_career_blog(blog):
     title = blog["title"]
     log(f"\n[BLOG ENGINE] Preparing: {title}")
@@ -292,23 +311,43 @@ def publish_career_blog(blog):
         "categories": blog["categories"]
     }
     
+    # These are evergreen guides on a fixed slug, and this function runs on every
+    # autopilot pass -- twice a day. A plain POST does not overwrite: WordPress
+    # keeps the existing post and gives the new one a -2, -3, -4 slug, so the
+    # site accumulated nine copies of each guide in under five days, every one
+    # of them pushed to IndexNow and to Telegram. Update the post that is
+    # already there instead, and create one only when there is none.
+    existing = find_post_by_slug(blog["slug"])
+
     try:
+        if existing:
+            endpoint = f"{WP_URL}/wp-json/wp/v2/posts/{existing['id']}"
+            # The slug is what identifies this post; resending it is a no-op at
+            # best and a rename at worst if WordPress has suffixed it.
+            payload = {k: v for k, v in post_payload.items() if k != "slug"}
+        else:
+            endpoint = f"{WP_URL}/wp-json/wp/v2/posts"
+            payload = post_payload
+
         req = urllib.request.Request(
-            f"{WP_URL}/wp-json/wp/v2/posts",
-            data=json.dumps(post_payload).encode("utf-8"),
+            endpoint,
+            data=json.dumps(payload).encode("utf-8"),
             headers=wp_headers(),
             method="POST"
         )
         with urllib.request.urlopen(req, timeout=20) as res:
             res_data = json.loads(res.read())
             post_url = res_data.get("link", "")
-            log(f"  [OK] Published Blog: ID {res_data.get('id')} -> {post_url}")
-            
-            # Submit to IndexNow
-            submit_to_indexnow(post_url)
-            
-            # Broadcast to Telegram
-            broadcast_blog_telegram(title, blog["summary"], post_url)
+
+            if existing:
+                # Refreshed in place. Search engines were told about this URL
+                # when it was created, and the subscribers were told once; a
+                # ping and a broadcast on every pass is what made this noise.
+                log(f"  [OK] Updated Blog: ID {res_data.get('id')} -> {post_url}")
+            else:
+                log(f"  [OK] Published Blog: ID {res_data.get('id')} -> {post_url}")
+                submit_to_indexnow(post_url)
+                broadcast_blog_telegram(title, blog["summary"], post_url)
             return True
     except Exception as e:
         log(f"  [ERR] Blog publish failed: {e}")

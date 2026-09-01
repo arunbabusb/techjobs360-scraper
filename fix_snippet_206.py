@@ -498,6 +498,27 @@ function tj360_noindex_utility_pages(array $robots): array {
     return $robots;
 }
 
+/**
+ * Opt in to large image previews.
+ *
+ * Google Discover and the large-thumbnail search result both require
+ * max-image-preview:large; the default is a thumbnail-sized preview, and no
+ * amount of image quality overrides the directive. This site emitted no robots
+ * meta at all, so every post was capped at a small preview.
+ *
+ * The directive is necessary, not sufficient: the image must also be at least
+ * 1200px wide, which is why company_logos.py renders 1200x675 cards.
+ *
+ * Applied last so it cannot re-index anything tj360_noindex_utility_pages()
+ * has just excluded -- a noindex page keeps its noindex and simply carries a
+ * preview directive that will never be used.
+ */
+add_filter('wp_robots', 'tj360_large_image_preview', 20);
+function tj360_large_image_preview(array $robots): array {
+    $robots['max-image-preview'] = 'large';
+    return $robots;
+}
+
 /** Core's wp-sitemap.xml duplicates the SEO plugin's sitemap_index.xml. */
 add_filter('wp_sitemaps_enabled', '__return_false');
 
@@ -707,7 +728,7 @@ def main() -> int:
     try:
         with urllib.request.urlopen(req, timeout=30) as res:
             data = json.loads(res.read().decode("utf-8"))
-            print("Snippet 206 updated to v4.5.0. Active:", data.get("active"))
+            print("Snippet 206 updated to v4.6.0. Active:", data.get("active"))
             return 0
     except urllib.error.HTTPError as e:
         # Never echo the request URL here: it is built from credentials-adjacent
