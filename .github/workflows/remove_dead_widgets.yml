@@ -1,0 +1,48 @@
+name: Remove dead sidebar widgets
+
+# A Custom HTML widget held the literal text "[tj360_sidebar_filters]", which
+# showed as visible copy at the top of the sidebar on every archive, page and
+# post. Nothing registers that shortcode, and a Custom HTML widget does not run
+# shortcodes in any case, so it could never have rendered anything.
+#
+# Dry run by default: it prints every widget and its content, and marks the
+# ones that are shortcode-only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Actually delete the dead widgets (leave off for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-widgets
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Remove dead widgets
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="--apply"; fi
+          python remove_dead_widgets.py $ARGS 2>&1 | tee widgets.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: widgets-log-${{ github.run_id }}
+          path: widgets.log
+          retention-days: 14
+          if-no-files-found: ignore

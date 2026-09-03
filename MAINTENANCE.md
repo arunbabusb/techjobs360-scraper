@@ -104,6 +104,13 @@ new ones; `dedupe_career_guides.py` drafts the existing copies, and snippet
 different requisitions. The dedupe script works from an explicit slug list and
 compares titles; do not replace that with a pattern rule.
 
+## Sitemaps: Rank Math owns them now
+
+Rank Math serves `/sitemap_index.xml`, and robots.txt points there. Snippet 206
+disables core's sitemap (`wp_sitemaps_enabled` → false), so `/wp-sitemap.xml`
+404s on its own and is 301'd to the Rank Math index. Do not re-point robots.txt
+at `wp-sitemap.xml`; that URL no longer serves anything.
+
 ## Before claiming something is broken
 
 Check it, don't infer it. A text scrape of the homepage reports the
