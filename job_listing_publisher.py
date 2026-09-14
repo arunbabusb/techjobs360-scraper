@@ -260,7 +260,9 @@ def publish_job_listing(job, dry_run=False):
 
     if _existing(slug):
         log(f"  [SKIP] '{title}': already listed as '{slug}'.")
-        return False
+        # Not a failure: the listing is live, the ledger just never recorded it.
+        # The caller records it so later runs stop re-checking the same slug.
+        return "exists"
 
     payload = {
         "title": title,
