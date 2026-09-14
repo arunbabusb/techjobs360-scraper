@@ -98,20 +98,29 @@ def collect(use_apify=False, per_run_caps=None):
             # A paid source failing must never take down the free pipeline.
             log(f"Apify source failed ({e}) — continuing with free sources only.")
 
-    jobs = ats_scraper.dedupe(jobs)
+    return ats_scraper.dedupe(jobs)
 
-    if per_run_caps:
-        counts = {}
-        capped = []
-        for j in jobs:
-            d = j.get("domain", "software-engineering")
-            cap = per_run_caps.get(d, 0)
-            if counts.get(d, 0) >= cap:
-                continue
-            counts[d] = counts.get(d, 0) + 1
-            capped.append(j)
-        jobs = capped
-    return jobs
+
+def apply_caps(jobs, per_run_caps):
+    """Keep at most per_run_caps[domain] jobs per domain, in list order.
+
+    Apply this AFTER the published-jobs ledger filter, never before. Capping the
+    raw list takes the same first N roles off each board every run - roles that
+    were published days ago - so the cap is spent on the ledger and nothing new
+    is ever reached. That is why 185 collected jobs produced 0 published for
+    three days straight.
+    """
+    if not per_run_caps:
+        return jobs
+    counts = {}
+    capped = []
+    for j in jobs:
+        d = j.get("domain", "software-engineering")
+        if counts.get(d, 0) >= per_run_caps.get(d, 0):
+            continue
+        counts[d] = counts.get(d, 0) + 1
+        capped.append(j)
+    return capped
 
 
 def main():
@@ -149,7 +158,7 @@ def main():
         }
         log(f"Per-run domain caps: {per_run_caps}")
 
-    jobs = collect(use_apify=use_apify, per_run_caps=per_run_caps)
+    jobs = collect(use_apify=use_apify)
 
     # The ledger is always loaded, even with --ignore-seen. That flag means
     # "consider these jobs for publishing again", not "forget what was already
@@ -160,6 +169,9 @@ def main():
     fresh = [j for j in jobs if normalise_url(j["apply_url"]) not in candidates]
     log(f"{len(jobs)} collected, {len(jobs) - len(fresh)} already published, "
         f"{len(fresh)} new.")
+    fresh = apply_caps(fresh, per_run_caps)
+    if per_run_caps:
+        log(f"{len(fresh)} left after per-run domain caps.")
 
     if args.limit:
         fresh = fresh[:args.limit]
@@ -195,7 +207,12 @@ def main():
     published = failed = 0
     for j in fresh:
         try:
-            if publish(j):
+            result = publish(j)
+            if result == "exists":
+                # Already on the site under this slug but missing from the
+                # ledger, so every run re-checked it and burned a cap slot.
+                seen.add(normalise_url(j["apply_url"]))
+            elif result:
                 published += 1
                 seen.add(normalise_url(j["apply_url"]))
             else:
