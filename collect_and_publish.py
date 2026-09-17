@@ -81,8 +81,14 @@ def normalise_url(url):
     return (url or "").split("?")[0].rstrip("/").lower()
 
 
-def collect(use_apify=False, per_run_caps=None):
-    """Gather jobs from every enabled source. Returns a deduped list."""
+def collect(use_apify=False):
+    """Gather jobs from every enabled source. Returns a deduped list.
+
+    Deliberately uncapped. The per-domain quota is a *publishing* budget and is
+    applied further down, after the ledger filter: capping here spent the daily
+    quota on roles that were already on the site, which is how a run could scrape
+    181 jobs, admit 31, and publish one.
+    """
     jobs = ats_scraper.scrape_all()
     log(f"Free ATS sources returned {len(jobs)} jobs.")
 
@@ -98,20 +104,7 @@ def collect(use_apify=False, per_run_caps=None):
             # A paid source failing must never take down the free pipeline.
             log(f"Apify source failed ({e}) — continuing with free sources only.")
 
-    jobs = ats_scraper.dedupe(jobs)
-
-    if per_run_caps:
-        counts = {}
-        capped = []
-        for j in jobs:
-            d = j.get("domain", "software-engineering")
-            cap = per_run_caps.get(d, 0)
-            if counts.get(d, 0) >= cap:
-                continue
-            counts[d] = counts.get(d, 0) + 1
-            capped.append(j)
-        jobs = capped
-    return jobs
+    return ats_scraper.dedupe(jobs)
 
 
 def main():
@@ -149,7 +142,7 @@ def main():
         }
         log(f"Per-run domain caps: {per_run_caps}")
 
-    jobs = collect(use_apify=use_apify, per_run_caps=per_run_caps)
+    jobs = collect(use_apify=use_apify)
 
     # The ledger is always loaded, even with --ignore-seen. That flag means
     # "consider these jobs for publishing again", not "forget what was already
@@ -188,24 +181,50 @@ def main():
     if args.as_post:
         cat_map = get_or_create_category_ids()
         log(f"Loaded {len(cat_map)} WordPress categories.")
-        publish = lambda j: publish_job_post(j, cat_map)
+        # publish_job_post predates the three-way outcome and still answers
+        # True/False, so map it onto the same vocabulary the loop below reads.
+        # It has no duplicate check of its own, hence only CREATED or FAILED.
+        def publish(j, _cats=cat_map):
+            return (job_listing_publisher.CREATED if publish_job_post(j, _cats)
+                    else job_listing_publisher.FAILED)
     else:
         publish = job_listing_publisher.publish_job_listing
 
-    published = failed = 0
+    # The per-domain quota is spent here, on jobs that survived the ledger
+    # filter, and a duplicate does not consume any of it. Both matter: a role
+    # already on the site is recorded as handled so it is never reconsidered,
+    # and the slot it would have wasted goes to a job that is genuinely new.
+    budget = dict(per_run_caps) if per_run_caps else None
+
+    published = failed = duplicates = 0
     for j in fresh:
+        domain = j.get("domain", "software-engineering")
+        if budget is not None and budget.get(domain, 0) <= 0:
+            continue
         try:
-            if publish(j):
-                published += 1
-                seen.add(normalise_url(j["apply_url"]))
-            else:
-                failed += 1
+            outcome = publish(j)
         except Exception as e:
             log(f"  [ERR] {j['title']} @ {j['company']}: {e}")
             failed += 1
+            continue
+
+        if outcome == job_listing_publisher.CREATED:
+            published += 1
+            seen.add(normalise_url(j["apply_url"]))
+            if budget is not None:
+                budget[domain] -= 1
+        elif outcome == job_listing_publisher.DUPLICATE:
+            # Already on the site under this slug, so it will be a duplicate on
+            # every future run too. Recording it stops the pipeline rediscovering
+            # it as "new" every night; not charging the budget stops it starving
+            # the jobs that are new.
+            duplicates += 1
+            seen.add(normalise_url(j["apply_url"]))
+        else:
+            failed += 1
 
     save_seen(seen)
-    log(f"\nPublished {published}, skipped/failed {failed}.")
+    log(f"\nPublished {published}, already on site {duplicates}, failed {failed}.")
 
     if published:
         prewarm_litespeed_cache()
