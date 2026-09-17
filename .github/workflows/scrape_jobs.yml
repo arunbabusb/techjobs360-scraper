@@ -94,15 +94,46 @@ jobs:
         run: |
           # published_jobs.json is how the next run knows not to re-post a role
           # that is still open. Losing it means re-publishing everything.
-          if [ -n "$(git status --porcelain published_jobs.json ats_companies.json)" ]; then
-            git config user.name  "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add published_jobs.json ats_companies.json
-            git commit -m "chore: update published-jobs ledger [skip ci]"
-            git push
-          else
+          if [ -z "$(git status --porcelain published_jobs.json ats_companies.json)" ]; then
             echo "No ledger changes to commit."
+            exit 0
           fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Anything else pushing to the branch while this run publishes — a
+          # merged PR, another workflow's commit — used to make this push bounce
+          # and leave the ledger uncommitted, which silently re-opens the
+          # duplicate problem the ledger exists to prevent. Reconcile against
+          # whatever landed and retry. The ledger is a set of apply URLs, so the
+          # two sides do not really conflict: the answer is the union.
+          for attempt in 1 2 3 4 5; do
+            git add published_jobs.json ats_companies.json
+            if git diff --cached --quiet; then
+              echo "Ledger already up to date with the remote."
+              exit 0
+            fi
+            git commit -m "chore: update published-jobs ledger [skip ci]"
+
+            if git push; then
+              echo "Ledger pushed on attempt $attempt."
+              exit 0
+            fi
+
+            echo "Push rejected; reconciling with the remote (attempt $attempt)."
+            git fetch origin "$GITHUB_REF_NAME"
+            ours_ledger="$(mktemp)"
+            ours_boards="$(mktemp)"
+            git show HEAD:published_jobs.json > "$ours_ledger"
+            git show HEAD:ats_companies.json  > "$ours_boards"
+            git reset --hard "origin/$GITHUB_REF_NAME"
+            cp "$ours_boards" ats_companies.json
+            python reconcile_ledger.py "$ours_ledger"
+          done
+
+          echo "::error::Could not push the published-jobs ledger after 5 attempts."
+          exit 1
 
       - name: Upload run log
         if: always()
