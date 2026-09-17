@@ -57,12 +57,28 @@ jobs:
       - name: Persist expiry state
         if: ${{ inputs.dry_run != true }}
         run: |
-          if [ -n "$(git status --porcelain job_expiry_state.json)" ]; then
-            git config user.name  "github-actions[bot]"
-            git config user.email "github-actions[bot]@users.noreply.github.com"
-            git add job_expiry_state.json
-            git commit -m "chore: update job expiry state [skip ci]"
-            git push
-          else
+          if [ -z "$(git status --porcelain job_expiry_state.json)" ]; then
             echo "No expiry state changes to commit."
+            exit 0
           fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add job_expiry_state.json
+          git commit -m "chore: update job expiry state [skip ci]"
+
+          # A bare push is lost whenever anything else lands on the branch while
+          # this run works, and losing the tally resets every confirmation count
+          # to zero. Only this workflow writes job_expiry_state.json, so rebasing
+          # onto whatever arrived replays our commit cleanly.
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Expiry state pushed on attempt $attempt."
+              exit 0
+            fi
+            echo "Push rejected; rebasing onto the remote (attempt $attempt)."
+            git pull --rebase origin "$GITHUB_REF_NAME"
+          done
+
+          echo "::error::Could not push the job expiry state after 5 attempts."
+          exit 1
