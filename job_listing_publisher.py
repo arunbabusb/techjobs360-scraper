@@ -238,14 +238,28 @@ def _existing(slug):
         return None
 
 
+# Outcome of a publish attempt. DUPLICATE is deliberately distinct from a plain
+# failure: a slug that is already on the site will be a duplicate on every future
+# run too, so the caller records it as handled instead of retrying it nightly.
+# A failure is transient (HTTP error, bad payload) and must stay retryable.
+CREATED = "created"
+DUPLICATE = "duplicate"
+FAILED = "failed"
+
+
 def publish_job_listing(job, dry_run=False):
-    """Publish one job as a job_listing. Returns True when a listing was created."""
+    """Publish one job as a job_listing.
+
+    Returns CREATED, DUPLICATE or FAILED. The three are distinct because the
+    caller records a duplicate in the published-jobs ledger (it is permanently
+    handled) but leaves a failure out of it (worth retrying tomorrow).
+    """
     title = (job.get("title") or "").strip()
     company = (job.get("company") or "").strip() or "Employer"
     apply_url = (job.get("apply_url") or "").strip()
     if not title or not apply_url.startswith("http"):
         log(f"  [SKIP] '{title or 'untitled'}': no usable apply URL.")
-        return False
+        return FAILED
 
     slug = _slug_for(job)
     city = parse_city(job.get("location"))
@@ -256,11 +270,11 @@ def publish_job_listing(job, dry_run=False):
         log(f"  [DRY] {title} @ {company}")
         log(f"        city={city or '(none)'}  type={type_slug}  "
             f"remote={is_remote(job)}  domain={domain}  expires={_expiry(job)}")
-        return True
+        return CREATED
 
     if _existing(slug):
         log(f"  [SKIP] '{title}': already listed as '{slug}'.")
-        return False
+        return DUPLICATE
 
     payload = {
         "title": title,
@@ -297,8 +311,8 @@ def publish_job_listing(job, dry_run=False):
     except urllib.error.HTTPError as e:
         body = e.read().decode("utf-8", errors="replace")[:250]
         log(f"  [FAIL] '{title}': HTTP {e.code} {body}")
-        return False
+        return FAILED
 
     log(f"  [OK] {title} @ {company} — {city or 'India'} / {type_slug} "
         f"(id {created['id']})")
-    return True
+    return CREATED
