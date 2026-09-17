@@ -24,6 +24,27 @@ WP_USERNAME = os.getenv("WP_USERNAME")
 WP_APP_PASSWORD = os.getenv("WP_APP_PASSWORD")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
+
+def _report_gemini_failure(what, response):
+    """Say why a Gemini call did not return content.
+
+    Every call used to be wrapped in `if response.status_code == 200:` with no
+    else, so a rejected request produced an empty string and no message at all.
+    With the API key unset that made the bot walk all ten articles, publish
+    nothing, print "Complete!" and exit 0 — a green run with no output and no
+    clue why.
+    """
+    body = (response.text or "")[:300].replace("\n", " ")
+    if response.status_code == 200:
+        # The call was fine, the answer just was not usable — a normal fallback,
+        # not an outage. Saying "HTTP 200" as though it failed would send anyone
+        # reading the log after the wrong thing.
+        print(f"    [WARN] {what}: response carried no usable content; using the fallback.")
+        return
+    print(f"    [FAIL] {what}: HTTP {response.status_code} {body}")
+    if not GEMINI_API_KEY:
+        print("    [FAIL] GEMINI_API_KEY is empty — set the repository secret.")
+
 def get_wp_categories():
     try:
         res = requests.get(f"{WP_URL}/wp-json/wp/v2/categories?per_page=100")
@@ -135,6 +156,7 @@ def generate_deep_dive(title, raw_text):
             if content.startswith("```html"): content = content[7:]
             if content.endswith("```"): content = content[:-3]
             return content.strip()
+        _report_gemini_failure("article generation", response)
     except Exception as e:
         print(f"Failed to generate content: {e}")
     return ""
@@ -163,6 +185,7 @@ def proofread_article(html_content):
             if content.startswith("```html"): content = content[7:]
             if content.endswith("```"): content = content[:-3]
             return content.strip()
+        _report_gemini_failure("proofreading", response)
     except Exception as e:
         print(f"Failed to proofread: {e}")
     # Fallback to original content if proofread fails
@@ -194,6 +217,7 @@ def determine_categories(title, content):
             ids = [int(x.strip()) for x in text.split(',') if x.strip().isdigit()]
             if ids:
                 return ids
+        _report_gemini_failure("category selection", response)
     except Exception as e:
         print(f"Failed to determine categories: {e}")
         
@@ -220,8 +244,9 @@ def publish_to_wordpress(title, content, category_ids, featured_media_id=None):
     )
     if response.status_code in (200, 201):
         print(f"-> Published! Link: {response.json().get('link')}")
-    else:
-        print(f"-> Failed to publish. Status: {response.status_code} {response.text}")
+        return True
+    print(f"-> Failed to publish. Status: {response.status_code} {response.text}")
+    return False
 
 if __name__ == "__main__":
     print(f"Starting Avoltium Multi-Article Bot (with Proofreader & Auto-Categorization)...")
@@ -231,6 +256,7 @@ if __name__ == "__main__":
     if not articles:
         exit(0)
         
+    published = 0
     for i, article in enumerate(articles):
         print(f"\nProcessing {i+1}/{len(articles)} [{article['region']}]: {article['title']}")
         
@@ -254,7 +280,17 @@ if __name__ == "__main__":
             category_ids = determine_categories(article['title'], final_content)
             print(f"    -> Assigned Categories: {category_ids}")
             
-            publish_to_wordpress(article['title'], final_content, category_ids, media_id)
-            
+            if publish_to_wordpress(article['title'], final_content, category_ids, media_id):
+                published += 1
+        else:
+            print("    -> No article content returned; skipping this story.")
+
         time.sleep(5)
-    print("\nComplete!")
+
+    # Walking every story and publishing none is a failure, not a quiet success.
+    # Reporting it green is what let an unset GEMINI_API_KEY go unnoticed: the
+    # workflow passed each day while the site received nothing.
+    print(f"\nComplete! Published {published} of {len(articles)} articles.")
+    if not published:
+        print("::error::Processed every article but published none — see the failures above.")
+        exit(1)
