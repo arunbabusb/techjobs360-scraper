@@ -122,7 +122,7 @@ def generate_deep_dive(title, raw_text):
        <p>Text...</p>
     4. Do not include markdown code block backticks.
     5. Write a completely new, catchy, professional SEO title formatted as an <h2> at the very top.
-    6. CRITICAL: Do NOT use LaTeX, MathJax, or $ symbols for chemical formulas or equations (e.g. no $\text{IrO}_2$). Use standard text and HTML tags like <sub> and <sup> instead (e.g. IrO<sub>2</sub>).
+    6. CRITICAL: Do NOT use LaTeX, MathJax, or $ symbols for chemical formulas or equations (e.g. no $\\text{{IrO}}_2$). Use standard text and HTML tags like <sub> and <sup> instead (e.g. IrO<sub>2</sub>).
     
     Raw Scraped Text:
     {raw_text}
@@ -148,7 +148,7 @@ def proofread_article(html_content):
     1. Fix any grammatical errors, spelling mistakes, or awkward phrasing.
     2. Ensure the tone is highly professional, authoritative, and technical.
     3. Ensure the HTML tags (<h2>, <h3>, <p>, <ul>) are perfectly formatted and not broken.
-    4. CRITICAL: Remove ANY LaTeX, MathJax, or $ symbols (e.g. $\text{IrO}_2$) and replace them with standard text and HTML tags like <sub> and <sup> (e.g. IrO<sub>2</sub>).
+    4. CRITICAL: Remove ANY LaTeX, MathJax, or $ symbols (e.g. $\\text{{IrO}}_2$) and replace them with standard text and HTML tags like <sub> and <sup> (e.g. IrO<sub>2</sub>).
     5. Do NOT change the core facts. Just polish it to a 10/10 standard.
     6. RETURN ONLY THE CORRECTED HTML. Do not add any conversational text like "Here is the corrected version".
     
