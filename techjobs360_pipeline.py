@@ -204,10 +204,15 @@ def sanitize_job_input(text):
     cleaned = re.sub(r'#LI_[A-Za-z0-9_-]+', '', cleaned)
     cleaned = re.sub(r'#P\d+_\d+', '', cleaned)
     cleaned = re.sub(r'<p style="color:\s*white;?">.*?</p>', '', cleaned, flags=re.IGNORECASE)
+    # Strip micro font sizes, awkward italics, and inline fonts
+    cleaned = re.sub(r'font-size:\s*[0-9]+(?:\.[0-9]+)?(?:pt|px);?', '', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'font-style:\s*italic;?', '', cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r'font-family:\s*[^;"]+;?', '', cleaned, flags=re.IGNORECASE)
     cleaned = cleaned.replace('&nbsp;', ' ').replace('\xa0', ' ')
     cleaned = re.sub(r'<p>\s*</p>', '', cleaned)
     cleaned = re.sub(r'<div>\s*</div>', '', cleaned)
     cleaned = re.sub(r'<br\s*/?>\s*<br\s*/?>', '<br>', cleaned)
+    cleaned = cleaned.replace('style=""', '').replace('style=" "', '')
     return cleaned.strip()
 
 from deep_job_masterclass_engine import generate_3000_word_job_guide
