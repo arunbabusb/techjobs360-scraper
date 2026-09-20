@@ -343,7 +343,7 @@ def attach_featured_card(post_id, company, title):
         comp_clean = brand_info["name"]
         slug = re.sub(r'[^a-zA-Z0-9]+', '-', comp_clean).strip('-').lower()
         
-        filename = f"discover-brand-{slug}.jpg"
+        filename = f"discover-hero-{slug}.jpg"
         
         # Check if 1200x675 media already exists for this company
         search_url = f"{WP_URL}/wp-json/wp/v2/media?search={slug}&per_page=5"

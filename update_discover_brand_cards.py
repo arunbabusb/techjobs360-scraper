@@ -99,26 +99,26 @@ def backfill_recent_posts(limit=30):
         fm = embedded.get("wp:featuredmedia", [])
         src = fm[0].get("source_url", "") if fm else ""
         
-        # Only update if post is using old benchmarked card or missing, or if it's a Coinbase post
-        is_benchmarked = "benchmarked-" in src
-        is_coinbase = "coinbase" in title.lower()
-        
-        if not is_benchmarked and not is_coinbase:
-            continue
-
+        # Update any post using benchmarked or discover-brand or belonging to our brand registry
+        is_benchmarked = "benchmarked-" in src or "discover-brand-" in src
         brand_info = resolve_brand(title)
         comp_name = brand_info["name"]
         slug = re.sub(r'[^a-zA-Z0-9]+', '-', comp_name).strip('-').lower()
         
+        is_registered = any(k in title.lower() for k in ["pure storage", "rubrik", "coinbase", "inmobi", "stripe", "okta", "datadog", "flexport", "sumo logic"])
+        
+        if not is_benchmarked and not is_registered:
+            continue
+
         if slug in company_media_cache:
             media_id = company_media_cache[slug]
             update_post_featured_media(pid, media_id)
-            print(f"Post {pid}: '{title[:42]}' -> Reused Media ID {media_id} ({comp_name})")
+            print(f"Post {pid}: '{title[:42]}' -> Reused Hero Media ID {media_id} ({comp_name})")
             continue
 
-        # Generate fresh Discover 1200x675 card
-        local_path = f"discover_{slug}.jpg"
-        filename = f"discover-brand-{slug}.jpg"
+        # Generate fresh Discover 1200x675 Hero card
+        local_path = f"hero_{slug}.jpg"
+        filename = f"discover-hero-{slug}.jpg"
         
         generate_discover_brand_card(
             company_name=comp_name,
@@ -129,7 +129,7 @@ def backfill_recent_posts(limit=30):
         company_media_cache[slug] = media_id
         
         update_post_featured_media(pid, media_id)
-        print(f"SUCCESS: Post {pid} ('{title[:42]}') -> Assigned Media ID {media_id}")
+        print(f"SUCCESS: Post {pid} ('{title[:42]}') -> Assigned Hero Media ID {media_id}")
 
         if os.path.exists(local_path):
             os.remove(local_path)
