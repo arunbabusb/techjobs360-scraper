@@ -7,9 +7,18 @@ import json
 import base64
 import random
 from datetime import datetime
-from dotenv import load_dotenv
-
-load_dotenv()
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    env_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if os.path.exists(env_file):
+        with open(env_file, "r", encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if "=" in line and not line.startswith("#"):
+                    k, v = line.split("=", 1)
+                    os.environ.setdefault(k.strip(), v.strip("\"'"))
 
 WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
 WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
@@ -28,7 +37,7 @@ def wp_headers():
     creds = base64.b64encode(f"{WP_USERNAME}:{WP_APP_PASS}".encode()).decode()
     return {"Authorization": f"Basic {creds}", "Content-Type": "application/json"}
 
-# Core Category Slugs for 3-Tier Multi-Taxonomy Mapping
+# Core Category Slugs for 3-Tier Multi-Taxonomy Mapping (Benchmarked)
 CORE_CATEGORY_SLUGS = {
     'tcs-jobs': 'TCS Jobs',
     'infosys-jobs': 'Infosys Jobs',
@@ -50,11 +59,11 @@ CORE_CATEGORY_SLUGS = {
     'data-science-ai': 'Data Science & AI',
     'android-mobile-developer': 'Android & Mobile Developer',
     'qa-automation-testing': 'QA & Automation Testing',
+    'product-tech-operations': 'Product & Tech Operations',
     'bangalore-tech-jobs': 'Bangalore Tech Jobs',
     'hyderabad-tech-jobs': 'Hyderabad Tech Jobs',
     'pune-tech-jobs': 'Pune Tech Jobs',
     'delhi-ncr-tech-jobs': 'Delhi NCR Tech Jobs',
-    'chennai-tech-jobs': 'Chennai Tech Jobs',
     'mumbai-tech-jobs': 'Mumbai Tech Jobs',
     'remote-tech-jobs': 'Remote Tech Jobs',
     'off-campus-drives-2026': 'Off-Campus Drives 2026',
@@ -87,44 +96,63 @@ def resolve_job_categories(title, company, location, cat_map):
     t = str(title).lower()
     c = str(company).lower()
     l = str(location).lower()
-    assigned = []
     
-    # Tier 1: Company
-    if 'tata consultancy' in c or 'tcs' in c or 'tata' in t: assigned.append(cat_map.get('tcs-jobs'))
-    elif 'infosys' in c or 'infosys' in t: assigned.append(cat_map.get('infosys-jobs'))
-    elif 'cognizant' in c or 'cognizant' in t: assigned.append(cat_map.get('cognizant-jobs'))
-    elif 'harman' in c or 'harman' in t: assigned.append(cat_map.get('harman-jobs'))
-    elif 'google' in c or 'google' in t: assigned.append(cat_map.get('google-jobs'))
-    elif 'amazon' in c or 'aws' in c or 'amazon' in t: assigned.append(cat_map.get('amazon-jobs'))
-    elif 'accenture' in c or 'accenture' in t: assigned.append(cat_map.get('accenture-jobs'))
-    elif 'wipro' in c or 'wipro' in t: assigned.append(cat_map.get('wipro-jobs'))
-    elif 'capgemini' in c or 'capgemini' in t: assigned.append(cat_map.get('capgemini-jobs'))
-    elif 'cisco' in c or 'cisco' in t: assigned.append(cat_map.get('cisco-jobs'))
-    elif 'oracle' in c or 'oracle' in t: assigned.append(cat_map.get('oracle-jobs'))
-    else: assigned.append(cat_map.get('mnc-tech-jobs'))
+    # 1. Primary Role Track (Strictly Single - Benchmarked)
+    role_cat = None
     
-    # Tier 2: Role Specialization
-    if 'software' in t or 'developer' in t or 'engineer' in t: assigned.append(cat_map.get('software-engineering'))
-    if any(k in t for k in ['backend', 'java', 'scala', 'c++', 'python', 'node', 'apigee', 'golang']): assigned.append(cat_map.get('backend-developer'))
-    if any(k in t for k in ['frontend', 'react', 'ui', 'angular', 'vue']): assigned.append(cat_map.get('frontend-developer'))
-    if 'full stack' in t or 'fullstack' in t: assigned.append(cat_map.get('full-stack-developer'))
-    if any(k in t for k in ['cloud', 'devops', 'aws', 'azure', 'kubernetes', 'docker', 'site reliability']): assigned.append(cat_map.get('cloud-devops'))
-    if any(k in t for k in ['data', 'ai', 'machine learning', 'big data', 'nlp']): assigned.append(cat_map.get('data-science-ai'))
-    if any(k in t for k in ['android', 'ios', 'mobile', 'hmi']): assigned.append(cat_map.get('android-mobile-developer'))
-    if any(k in t for k in ['qa', 'test', 'quality', 'automation']): assigned.append(cat_map.get('qa-automation-testing'))
-    
-    # Tier 3: Location / Hiring Type
-    if 'bangalore' in l or 'bengaluru' in l or 'bangalore' in t: assigned.append(cat_map.get('bangalore-tech-jobs'))
-    if 'hyderabad' in l or 'hyderabad' in t: assigned.append(cat_map.get('hyderabad-tech-jobs'))
-    if 'pune' in l or 'pune' in t: assigned.append(cat_map.get('pune-tech-jobs'))
-    if 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l: 
-        assigned.append(cat_map.get('delhi-ncr-tech-jobs'))
-    if 'chennai' in l or 'chennai' in t: assigned.append(cat_map.get('chennai-tech-jobs'))
-    if 'mumbai' in l or 'mumbai' in t: assigned.append(cat_map.get('mumbai-tech-jobs'))
-    if 'remote' in l or 'remote' in t: assigned.append(cat_map.get('remote-tech-jobs'))
-    if any(k in t for k in ['off campus', 'drive', '2026', 'fresher']): 
-        assigned.append(cat_map.get('off-campus-drives-2026'))
-    
+    ops_keywords = [
+        'customer success', 'operations manager', 'government relations', 'thought leadership',
+        'account executive', 'product manager', 'product platform', 'business analyst',
+        'program manager', 'sales manager', 'delivery centre', 'solution sales', 'technical writer'
+    ]
+    if any(k in t for k in ops_keywords):
+        role_cat = cat_map.get('product-tech-operations')
+    elif any(k in t for k in ['sdet', 'qa', 'test', 'quality assurance', 'automation engineer in test']):
+        role_cat = cat_map.get('qa-automation-testing')
+    elif any(k in t for k in ['devops', 'sre', 'site reliability', 'cloud engineer', 'cloud architect', 'kubernetes', 'infrastructure']):
+        role_cat = cat_map.get('cloud-devops')
+    elif any(k in t for k in ['data scientist', 'data engineer', 'machine learning', 'ai engineer', 'analytics', 'big data', 'nlp']):
+        role_cat = cat_map.get('data-science-ai')
+    elif any(k in t for k in ['android', 'ios', 'mobile developer', 'flutter', 'react native']):
+        role_cat = cat_map.get('android-mobile-developer')
+    elif 'full stack' in t or 'fullstack' in t:
+        role_cat = cat_map.get('full-stack-developer')
+    elif any(k in t for k in ['frontend', 'front end', 'react developer', 'angular developer', 'vue developer', 'ui developer']):
+        role_cat = cat_map.get('frontend-developer')
+    elif any(k in t for k in ['backend', 'back end', 'golang', 'java developer', 'python developer', 'node developer']):
+        role_cat = cat_map.get('backend-developer')
+    else:
+        role_cat = cat_map.get('software-engineering')
+
+    # 2. Primary Location Track (Strictly Single)
+    loc_cat = None
+    if 'bangalore' in l or 'bengaluru' in l or 'bangalore' in t: loc_cat = cat_map.get('bangalore-tech-jobs')
+    elif 'hyderabad' in l or 'hyderabad' in t: loc_cat = cat_map.get('hyderabad-tech-jobs')
+    elif 'pune' in l or 'pune' in t: loc_cat = cat_map.get('pune-tech-jobs')
+    elif 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l: loc_cat = cat_map.get('delhi-ncr-tech-jobs')
+    elif 'mumbai' in l or 'mumbai' in t: loc_cat = cat_map.get('mumbai-tech-jobs')
+    elif 'remote' in l or 'remote' in t: loc_cat = cat_map.get('remote-tech-jobs')
+    elif any(k in t for k in ['off campus', 'drive', '2026', 'fresher']): loc_cat = cat_map.get('off-campus-drives-2026')
+    else: loc_cat = cat_map.get('mnc-tech-jobs')
+
+    # 3. Optional Company Specific Hub
+    company_cat = None
+    if 'tata consultancy' in c or 'tcs' in c: company_cat = cat_map.get('tcs-jobs')
+    elif 'infosys' in c: company_cat = cat_map.get('infosys-jobs')
+    elif 'cognizant' in c: company_cat = cat_map.get('cognizant-jobs')
+    elif 'harman' in c: company_cat = cat_map.get('harman-jobs')
+    elif 'google' in c: company_cat = cat_map.get('google-jobs')
+    elif 'amazon' in c or 'aws' in c: company_cat = cat_map.get('amazon-jobs')
+    elif 'accenture' in c: company_cat = cat_map.get('accenture-jobs')
+    elif 'wipro' in c: company_cat = cat_map.get('wipro-jobs')
+    elif 'capgemini' in c: company_cat = cat_map.get('capgemini-jobs')
+    elif 'cisco' in c: company_cat = cat_map.get('cisco-jobs')
+    elif 'oracle' in c: company_cat = cat_map.get('oracle-jobs')
+
+    assigned = [role_cat, loc_cat]
+    if company_cat:
+        assigned.append(company_cat)
+
     return [cid for cid in assigned if cid]
 
 import urllib.request
@@ -152,15 +180,45 @@ def ask_gemini(prompt):
         log(f"Gemini API Error: {e}")
         return ""
 
+import html
+import re
+
+def sanitize_job_input(text):
+    if not text:
+        return ""
+    cleaned = str(text)
+    for _ in range(3):
+        if "&lt;" in cleaned or "&gt;" in cleaned or "&amp;" in cleaned:
+            cleaned = html.unescape(cleaned)
+        else:
+            break
+    cleaned = re.sub(r'data-path-to-node="[^"]*"', '', cleaned)
+    cleaned = re.sub(r'data-index-in-node="[^"]*"', '', cleaned)
+    cleaned = re.sub(r'data-turn-source-index="[^"]*"', '', cleaned)
+    cleaned = re.sub(r'id="model-response-[^"]*"', '', cleaned)
+    cleaned = re.sub(r'class="[^"]*luminous[^"]*"', '', cleaned)
+    cleaned = re.sub(r'class="[^"]*citation[^"]*"', '', cleaned)
+    cleaned = re.sub(r'<sup class="superscript"[^>]*>.*?</sup>', '', cleaned)
+    cleaned = re.sub(r'<div class="source-inline-chip-container[^"]*">.*?</div>', '', cleaned)
+    cleaned = re.sub(r'#LI-[A-Za-z0-9_-]+', '', cleaned)
+    cleaned = re.sub(r'#LI_[A-Za-z0-9_-]+', '', cleaned)
+    cleaned = re.sub(r'#P\d+_\d+', '', cleaned)
+    cleaned = re.sub(r'<p style="color:\s*white;?">.*?</p>', '', cleaned, flags=re.IGNORECASE)
+    cleaned = cleaned.replace('&nbsp;', ' ').replace('\xa0', ' ')
+    cleaned = re.sub(r'<p>\s*</p>', '', cleaned)
+    cleaned = re.sub(r'<div>\s*</div>', '', cleaned)
+    cleaned = re.sub(r'<br\s*/?>\s*<br\s*/?>', '<br>', cleaned)
+    return cleaned.strip()
+
 from deep_job_masterclass_engine import generate_3000_word_job_guide
 
 def generate_rich_seo_job_content(job):
-    title = job.get('title', 'Software Engineering Opening')
-    company = job.get('company', 'Top Tech MNC')
-    location = job.get('location', 'Bengaluru, Karnataka, India / Remote')
-    salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)')
+    title = sanitize_job_input(job.get('title', 'Software Engineering Opening'))
+    company = sanitize_job_input(job.get('company', 'Top Tech MNC'))
+    location = sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India / Remote'))
+    salary = sanitize_job_input(job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'))
     apply_url = job.get('apply_url', 'https://www.techjobs360.com/jobs/')
-    raw_desc = job.get('description', 'Exciting opportunity for high-caliber engineers.')
+    raw_desc = sanitize_job_input(job.get('description', 'Exciting opportunity for high-caliber engineers.'))
     
     return generate_3000_word_job_guide(
         title=title,
@@ -210,7 +268,7 @@ def generate_rich_seo_job_content(job):
     ai_content = ask_gemini(prompt)
     
     content = f"""<!-- wp:html -->
-<div class="tj360-rich-job-container google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #334155; line-height: 1.85; font-size: 16px;">
+<div class="tj360-rich-job-container" style="color: #334155; line-height: 1.75; font-size: 16px;">
     <style>
         @media (max-width: 768px) {{
             .ast-container {{ padding-left: 8px !important; padding-right: 8px !important; }}
@@ -219,33 +277,33 @@ def generate_rich_seo_job_content(job):
             }}
             .tj360-rich-job-container {{ margin-top: 0 !important; padding-top: 0 !important; }}
             .tj360-spec-card, .tj360-tools-box, .tj360-verdict-box {{ padding: 16px !important; }}
-            .tj360-rich-job-container h2 {{ font-size: 20px !important; margin: 24px 0 10px 0 !important; }}
+            .tj360-rich-job-container h2 {{ font-size: 19px !important; margin: 22px 0 10px 0 !important; }}
         }}
-        .tj360-spec-card {{ background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-bottom: 28px; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }}
-        .tj360-verdict-box {{ background: #f8fafc; border-left: 4px solid #2563eb; padding: 20px 22px; color: #334155; line-height: 1.8; font-size: 15.5px; margin-bottom: 24px; border-radius: 0 10px 10px 0; }}
-        .tj360-tools-box {{ background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 14px; padding: 24px; margin: 32px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }}
-        .tj360-cta-btn {{ background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 36px; border-radius: 12px; font-weight: 700; font-size: 16px; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.35); display: inline-block; text-align: center; width: 100%; box-sizing: border-box; max-width: 420px; transition: transform 0.18s ease; }}
-        .tj360-cta-btn:hover {{ transform: translateY(-2px); }}
-        .tj360-rich-job-container h2 {{ font-size: 22px; font-weight: 700; color: #0f172a; margin: 32px 0 14px 0; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; letter-spacing: -0.015em; }}
+        .tj360-spec-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; margin-bottom: 26px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }}
+        .tj360-verdict-box {{ background: #f8fafc; border-left: 3px solid #2563eb; padding: 18px 20px; color: #334155; line-height: 1.75; font-size: 15px; margin-bottom: 22px; border-radius: 0 8px 8px 0; }}
+        .tj360-tools-box {{ background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin: 30px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; }}
+        .tj360-cta-btn {{ background: #0f172a; color: #ffffff !important; padding: 14px 32px; border-radius: 8px; font-weight: 600; font-size: 15.5px; text-decoration: none; display: inline-block; text-align: center; width: 100%; box-sizing: border-box; max-width: 380px; transition: background 0.15s ease; }}
+        .tj360-cta-btn:hover {{ background: #2563eb; color: #ffffff !important; }}
+        .tj360-rich-job-container h2 {{ font-size: 20px; font-weight: 700; color: #0f172a; margin: 28px 0 12px 0; border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; letter-spacing: -0.015em; }}
     </style>
 
     <!-- Top Specifications Card -->
     <div class="tj360-spec-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; border-bottom: 1px solid #f1f5f9; padding-bottom: 14px;">
-            <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #0f172a;">📌 Verified Job Opening Details</h3>
-            <span style="background: #dcfce7; color: #15803d; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 12px;">🟢 100% Official Recruitment</span>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
+            <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0f172a;">Role Overview &amp; Key Details</h3>
+            <span style="background: #f0fdf4; color: #166534; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; border: 1px solid #bbf7d0;">Verified Opening</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: 14.5px;">
-            <div><span style="color: #64748b; font-size: 13px;">🏢 Hiring Enterprise:</span><br /><strong style="color: #0f172a; font-weight: 700;">{company}</strong></div>
-            <div><span style="color: #64748b; font-size: 13px;">📍 Job Location:</span><br /><strong style="color: #0f172a; font-weight: 700;">{location}</strong></div>
-            <div><span style="color: #64748b; font-size: 13px;">💰 Annual CTC Package:</span><br /><strong style="color: #16a34a; font-weight: 800;">{salary}</strong></div>
-            <div><span style="color: #64748b; font-size: 13px;">🎓 Target Experience/Batch:</span><br /><strong style="color: #2563eb; font-weight: 700;">2024 / 2025 / 2026 Batch</strong></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: 14px;">
+            <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Company</span><br /><strong style="color: #0f172a; font-weight: 700; font-size: 15px;">{company}</strong></div>
+            <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Location</span><br /><strong style="color: #0f172a; font-weight: 700; font-size: 15px;">{location}</strong></div>
+            <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Salary / CTC</span><br /><strong style="color: #059669; font-weight: 700; font-size: 15px;">{salary}</strong></div>
+            <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Target Experience</span><br /><strong style="color: #0f172a; font-weight: 700; font-size: 15px;">2024 / 2025 / 2026 Batch</strong></div>
         </div>
     </div>
 
     <!-- Section 1 -->
-    <h2>Official Job Description & Scope</h2>
-    <div style="color: #334155; line-height: 1.8; font-size: 15px; margin-bottom: 24px;">
+    <h2>Official Job Description &amp; Scope</h2>
+    <div style="color: #334155; line-height: 1.75; font-size: 15.5px; margin-bottom: 24px;">
         <p>{raw_desc}</p>
     </div>
 
@@ -254,29 +312,89 @@ def generate_rich_seo_job_content(job):
     <!-- Career Suite Tools Integration -->
     <div class="tj360-tools-box">
         <div style="flex: 1 1 280px;">
-            <h4 style="margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: #1e40af;">🚀 Accelerate Your Application</h4>
-            <p style="margin: 0; font-size: 14px; color: #1e3a8a; line-height: 1.5;">Build an ATS-optimized single-column resume and simulate your exact monthly take-home pay.</p>
+            <h4 style="margin: 0 0 4px 0; font-size: 15px; font-weight: 700; color: #0f172a;">Application Tools</h4>
+            <p style="margin: 0; font-size: 13.5px; color: #64748b; line-height: 1.5;">Check estimated take-home pay or create a tailored ATS resume for this role.</p>
         </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="https://www.techjobs360.com/cv-builder/" style="background: #2563eb; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none;">ATS CV Builder &rarr;</a>
-            <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #059669; color: #ffffff; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 13.5px; text-decoration: none;">Salary Calculator &rarr;</a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="https://www.techjobs360.com/cv-builder/" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; text-decoration: none;">Resume Builder &rarr;</a>
+            <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #ffffff; border: 1px solid #cbd5e1; color: #0f172a; padding: 8px 14px; border-radius: 6px; font-weight: 600; font-size: 13px; text-decoration: none;">Salary Calculator &rarr;</a>
         </div>
     </div>
 
     <!-- Official Apply CTA Button -->
-    <div style="text-align: center; margin: 36px 0 16px 0; width: 100%;">
-        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" class="tj360-cta-btn">👉 Apply on Official Career Portal &rarr;</a>
-        <div style="font-size: 13px; color: #64748b; margin-top: 10px;">100% Free & Verified Official Application Gateway</div>
+    <div style="text-align: center; margin: 32px 0 16px 0; width: 100%;">
+        <a href="{apply_url}" target="_blank" rel="noopener noreferrer" class="tj360-cta-btn">Apply on Company Website &rarr;</a>
+        <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">Applications are processed directly through the official employer portal.</div>
     </div>
 
 </div>
 <!-- /wp:html -->"""
     return content
 
+def attach_featured_card(post_id, company, title):
+    try:
+        from generate_discover_brand_logo import generate_discover_brand_card, resolve_brand
+        brand_info = resolve_brand(company)
+        comp_clean = brand_info["name"]
+        slug = re.sub(r'[^a-zA-Z0-9]+', '-', comp_clean).strip('-').lower()
+        
+        filename = f"discover-brand-{slug}.jpg"
+        
+        # Check if 1200x675 media already exists for this company
+        search_url = f"{WP_URL}/wp-json/wp/v2/media?search={slug}&per_page=5"
+        req_search = urllib.request.Request(search_url, headers=wp_headers())
+        media_id = None
+        try:
+            with urllib.request.urlopen(req_search, timeout=10) as s_res:
+                items = json.loads(s_res.read().decode())
+                for item in items:
+                    src = item.get("source_url", "")
+                    details = item.get("media_details", {})
+                    if filename in src and details.get("width") == 1200:
+                        media_id = item["id"]
+                        log(f"  [DISCOVER CARD] Reusing brand asset Media ID {media_id} for {company}")
+                        break
+        except Exception:
+            pass
+            
+        if not media_id:
+            local_path = f"discover_{slug}_{post_id}.jpg"
+            generate_discover_brand_card(comp_clean, output_path=local_path)
+            
+            with open(local_path, "rb") as f:
+                img_data = f.read()
+                
+            headers = {
+                "Authorization": wp_headers()["Authorization"],
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Content-Type": "image/jpeg",
+                "User-Agent": "Mozilla/5.0"
+            }
+            m_req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/media", data=img_data, headers=headers, method="POST")
+            with urllib.request.urlopen(m_req, timeout=15) as m_resp:
+                media_data = json.loads(m_resp.read().decode())
+                media_id = media_data.get("id")
+                
+            if os.path.exists(local_path):
+                os.remove(local_path)
+                
+        if media_id:
+            u_req = urllib.request.Request(
+                f"{WP_URL}/wp-json/wp/v2/posts/{post_id}",
+                data=json.dumps({"featured_media": media_id}).encode('utf-8'),
+                headers=wp_headers(),
+                method="POST"
+            )
+            with urllib.request.urlopen(u_req, timeout=10) as u_resp:
+                log(f"  [DISCOVER CARD] Attached 1200x675 Media ID {media_id} to Post {post_id}")
+    except Exception as e:
+        log(f"  [CARD NOTE] {e}")
+
 def publish_job_post(job, cat_map):
-    title = job['title']
-    company = job.get('company', 'Top Tech MNC')
-    location = job.get('location', 'Bengaluru, Karnataka, India')
+    title = html.unescape(sanitize_job_input(job['title'])).replace('&#8211;', '–').replace('&#038;', '&').strip()
+    title = re.sub(r',([^\s])', r', \1', title)
+    company = html.unescape(sanitize_job_input(job.get('company', 'Top Tech MNC'))).strip()
+    location = html.unescape(sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India'))).strip()
     salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA')
     
     categories = resolve_job_categories(title, company, location, cat_map)
@@ -308,6 +426,9 @@ def publish_job_post(job, cat_map):
             post_id = res_data.get('id')
             post_url = res_data.get('link')
             log(f"  [OK] Published High-SEO Job: ID {post_id} -> {post_url}")
+            
+            # Attach Benchmarked 1200x675 Card
+            attach_featured_card(post_id, company, title)
             
             # Submit to IndexNow & Broadcast
             submit_to_indexnow(post_url)
