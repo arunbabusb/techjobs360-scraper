@@ -1,32 +1,86 @@
 import os
-import requests
 import json
-from dotenv import load_dotenv
+import base64
+import urllib.request
 
-load_dotenv()
+env = {}
+env_path = os.path.join(os.path.dirname(__file__), ".env")
+if os.path.exists(env_path):
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if "=" in line and not line.startswith("#"):
+                k, v = line.split("=", 1)
+                env[k.strip()] = v.strip("\"'")
 
-WP_URL = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
-WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME")
-WP_APP_PASSWORD = os.getenv("TECHJOBS_WP_APP_PASSWORD")
-auth = (WP_USERNAME, WP_APP_PASSWORD)
-headers = {"Content-Type": "application/json"}
+WP_URL = env.get("TECHJOBS_WP_URL", "https://www.techjobs360.com")
+WP_USERNAME = env.get("TECHJOBS_WP_USERNAME", "admin")
+WP_APP_PASSWORD = env.get("TECHJOBS_WP_APP_PASSWORD", "")
+creds = base64.b64encode(f"{WP_USERNAME}:{WP_APP_PASSWORD}".encode("utf-8")).decode("utf-8")
+headers = {
+    "Authorization": f"Basic {creds}",
+    "Content-Type": "application/json",
+    "User-Agent": "Mozilla/5.0"
+}
 
 php_code = r"""/**
  * Plugin Name: TechJobs360 Google Quality, E-E-A-T & Discover Engine
- * Description: Injects Google JobPosting & Article Schema, author verification, zero-CLS AdSense containers, and crawl depth links.
- * Version: 4.0.0
+ * Description: Injects Google JobPosting & Article Schema, author verification, zero-CLS AdSense containers, crawl depth links, and cleans footer menus.
+ * Version: 4.1.0
  * Author: TechJobs360 Elite
  */
 
 if (!defined('ABSPATH')) exit;
 
-// 1. DISCOVER & GOOGLE QUALITY HEAD META & SCHEMA
+// 1. CLEAN FOOTER: Strip Privacy Policy link from all footer and widget menus (keep in header secondary menu)
+add_filter('the_privacy_policy_link', '__return_empty_string', 99);
+
+add_filter('wp_nav_menu', 'tj360_filter_nav_menu_html', 99, 2);
+function tj360_filter_nav_menu_html($nav_menu, $args) {
+    if (isset($args->theme_location) && $args->theme_location === 'secondary') {
+        return $nav_menu;
+    }
+    // Remove Privacy Policy li item completely
+    $nav_menu = preg_replace('/<li[^>]*menu-item-privacy-policy[^>]*>.*?<\/li>/si', '', $nav_menu);
+    return $nav_menu;
+}
+
+add_filter('wp_nav_menu_objects', 'tj360_remove_privacy_from_footer', 99, 2);
+function tj360_remove_privacy_from_footer($items, $args) {
+    if (isset($args->theme_location) && $args->theme_location === 'secondary') {
+        return $items;
+    }
+    return array_filter($items, function($item) {
+        if (isset($item->url) && strpos($item->url, 'privacy-policy') !== false) {
+            return false;
+        }
+        if (isset($item->classes) && is_array($item->classes) && in_array('menu-item-privacy-policy', $item->classes)) {
+            return false;
+        }
+        return true;
+    });
+}
+
+// 2. DISCOVER & GOOGLE QUALITY HEAD META & SCHEMA
 add_action('wp_head', 'tj360_google_quality_head', 1);
 function tj360_google_quality_head(): void {
     // Force max-image-preview:large for Google Discover
     echo '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">' . "\n";
     echo '<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>' . "\n";
     echo '<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>' . "\n";
+    echo '<style>
+        /* Sitewide Footer Cleanliness: Hide Privacy Policy in footer and sidebar widgets */
+        .site-footer .menu-item-privacy-policy,
+        .widget_nav_menu .menu-item-privacy-policy,
+        #secondary .menu-item-privacy-policy,
+        .footer-b .menu-item-privacy-policy,
+        footer .menu-item-privacy-policy,
+        .site-footer a[href*="privacy-policy"],
+        .widget_nav_menu a[href*="privacy-policy"],
+        .privacy-block, .site-footer .privacy-block { 
+            display: none !important; 
+        }
+    </style>' . "\n";
     
     if (!is_singular(['post', 'job_listing'])) return;
     global $post;
@@ -125,7 +179,7 @@ function tj360_google_quality_head(): void {
     echo '<script type="application/ld+json">' . json_encode($breadcrumb_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
 }
 
-// 2. E-E-A-T EDITORIAL BADGE & ADSENSE OPTIMIZED CONTAINERS
+// 3. E-E-A-T EDITORIAL BADGE & ADSENSE OPTIMIZED CONTAINERS
 add_filter('the_content', 'tj360_inject_eeat_and_ads', 25);
 function tj360_inject_eeat_and_ads($content) {
     if (!is_singular(['post', 'job_listing']) || is_admin()) return $content;
@@ -182,11 +236,14 @@ function tj360_inject_eeat_and_ads($content) {
 }
 """
 
-res = requests.post(
+req = urllib.request.Request(
     f"{WP_URL}/wp-json/code-snippets/v1/snippets/206",
-    auth=auth,
+    data=json.dumps({"code": php_code, "active": True}).encode("utf-8"),
     headers=headers,
-    json={"code": php_code, "active": True}
+    method="POST"
 )
-
-print(f"Snippet 206 Update Status: {res.status_code}")
+try:
+    with urllib.request.urlopen(req, timeout=20) as res:
+        print(f"Snippet 206 Update Status: {res.status}")
+except Exception as e:
+    print(f"Update failed: {e}")

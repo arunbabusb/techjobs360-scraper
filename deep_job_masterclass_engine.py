@@ -71,6 +71,10 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         lld_hld_topics = "Distributed Idempotent Payment Gateway, High-Scale Rate Limiter with Redis Token Bucket, Event-Driven Order Processing with Kafka Saga Pattern"
         oa_focus = "2 Medium-to-Hard LeetCode problems (Array/DP and Graph/Tree) with 100% test case pass rate under 70 minutes."
 
+    clean_snapshot = re.sub(r'<[^>]+>', ' ', str(raw_desc)).strip()
+    clean_snapshot = re.sub(r'\s+', ' ', clean_snapshot)[:800]
+    snapshot_box = f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #475569;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">📋 Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{clean_snapshot}</p></div>' if clean_snapshot and len(clean_snapshot) > 30 else ''
+
     html = f"""<!-- wp:html -->
 <div class="tj360-pillar-article google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.85; color: #334155; font-size: 16.5px;">
 
@@ -183,8 +187,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         </div>
     </div>
 
-    <!-- Original Context Box if available -->
-    {f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #475569;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">📋 Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{raw_desc[:900]}</p></div>' if raw_desc and len(raw_desc) > 30 else ''}
+    {snapshot_box}
 
     <!-- Section 4: Tech Stack Matrix -->
     <h2 id="section-stack" style="font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 44px; letter-spacing: -0.02em;">4. Required Core Tech Stack, Languages & Competencies</h2>

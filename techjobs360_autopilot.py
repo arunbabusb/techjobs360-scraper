@@ -16,6 +16,7 @@ from datetime import datetime
 
 # Import core pipeline functions
 import techjobs360_pipeline as pipeline
+import techjobs360_push_engine as push_engine
 
 def run_autopilot_loop(interval_seconds=3600):
     print("=" * 70, flush=True)
@@ -28,10 +29,17 @@ def run_autopilot_loop(interval_seconds=3600):
         try:
             print(f"\n[{datetime.now().strftime('%H:%M:%S')}] ▶️ Starting Autonomous Cycle #{cycle_count}...", flush=True)
             pipeline.run_pipeline()
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] ✅ Cycle #{cycle_count} completed successfully.", flush=True)
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] ✅ Pipeline cycle #{cycle_count} completed successfully.", flush=True)
         except Exception as e:
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ Cycle #{cycle_count} encountered notice: {e}", flush=True)
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ Pipeline cycle #{cycle_count} encountered notice: {e}", flush=True)
         
+        # Check and send scheduled Webpushr push notifications if inside active windows (10:30-11:30 AM or 7:30-8:30 PM IST)
+        try:
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] 🔔 Checking Webpushr scheduled broadcast...", flush=True)
+            push_engine.check_and_send_scheduled_push()
+        except Exception as e:
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] ⚠️ Push broadcast check notice: {e}", flush=True)
+
         cycle_count += 1
         print(f"[{datetime.now().strftime('%H:%M:%S')}] 💤 Sleeping for {interval_seconds // 60} minutes until next cycle...\n", flush=True)
         time.sleep(interval_seconds)
