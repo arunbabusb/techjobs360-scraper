@@ -442,6 +442,8 @@ def publish_job_post(job, cat_map):
             post_id = res_data.get('id')
             post_url = res_data.get('link')
             log(f"  [OK] Published High-SEO Job: ID {post_id} -> {post_url}")
+            global EXISTING_POST_TITLES
+            EXISTING_POST_TITLES.add(title.strip().lower())
             
             # Attach Benchmarked 1200x675 Card
             attach_featured_card(post_id, company, title)
@@ -544,49 +546,71 @@ def fetch_apify_jobs():
     log("Dynamically discovering latest successful Apify scraper runs...")
     headers = {"Authorization": f"Bearer {APIFY_KEY}"}
     
-    # 1. First attempt: Find the dataset from the most recent successful run
+    all_candidates = []
+    seen_identifiers = set()
+    
+    # 1. First attempt: Find datasets from recent successful runs
     try:
-        runs_url = "https://api.apify.com/v2/actor-runs?status=SUCCEEDED&desc=true&limit=3"
+        runs_url = "https://api.apify.com/v2/actor-runs?status=SUCCEEDED&desc=true&limit=6"
         req = urllib.request.Request(runs_url, headers=headers)
         with urllib.request.urlopen(req, timeout=20) as res:
             runs_data = json.loads(res.read()).get("data", {}).get("items", [])
             for run in runs_data:
                 ds_id = run.get("defaultDatasetId")
                 if ds_id:
-                    items_url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=25"
+                    items_url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=50"
                     req_items = urllib.request.Request(items_url, headers=headers)
-                    with urllib.request.urlopen(req_items, timeout=25) as ds_res:
-                        items = json.loads(ds_res.read())
-                        if items and len(items) > 0:
-                            log(f"Fetched {len(items)} fresh jobs from latest Apify Run ({run.get('actId')}, Dataset: {ds_id}).")
-                            return items
+                    try:
+                        with urllib.request.urlopen(req_items, timeout=25) as ds_res:
+                            items = json.loads(ds_res.read())
+                            if items and isinstance(items, list):
+                                for it in items:
+                                    ident = (it.get("url") or it.get("applyUrl") or it.get("title") or "")
+                                    if ident and ident not in seen_identifiers:
+                                        seen_identifiers.add(ident)
+                                        all_candidates.append(it)
+                                log(f"Fetched {len(items)} items from Apify Run {run.get('id')} (Dataset: {ds_id}). Cumulative candidates: {len(all_candidates)}")
+                    except Exception as e:
+                        log(f"Dataset fetch note for {ds_id}: {e}")
+                if len(all_candidates) >= 50:
+                    break
+        if all_candidates:
+            return all_candidates
     except Exception as e:
         log(f"Dynamic run discovery note: {e}")
 
     # 2. Fallback to known active dataset IDs
-    fallback_datasets = ["a48OqpJAoeNEcroCJ", "AAjmJn90NXG5PoYaj", "GGRvqDpvXgjeWXzd7"]
+    fallback_datasets = ["PGcHmqAtJWc79u8b2", "a48OqpJAoeNEcroCJ", "AAjmJn90NXG5PoYaj", "GGRvqDpvXgjeWXzd7"]
     for ds_id in fallback_datasets:
         try:
-            url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=25"
+            url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=50"
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=25) as res:
                 items = json.loads(res.read())
                 if items:
+                    for it in items:
+                        ident = (it.get("url") or it.get("applyUrl") or it.get("title") or "")
+                        if ident and ident not in seen_identifiers:
+                            seen_identifiers.add(ident)
+                            all_candidates.append(it)
                     log(f"Fetched {len(items)} raw jobs from Apify fallback dataset {ds_id}.")
-                    return items
+                    if len(all_candidates) >= 40:
+                        return all_candidates
         except Exception as e:
             log(f"Apify Fallback Note: {e}")
 
-    return []
+    return all_candidates
 
-def fetch_direct_scraped_jobs(limit=15):
+def fetch_direct_scraped_jobs(limit=30):
     boards = [
         {"id": "databricks", "name": "Databricks", "salary": "₹28,00,000 – ₹65,00,000 PA"},
         {"id": "rubrik", "name": "Rubrik", "salary": "₹24,00,000 – ₹55,00,000 PA"},
-        {"id": "elastic", "name": "Elastic", "salary": "₹22,00,000 – ₹50,00,000 PA"},
+        {"id": "affirm", "name": "Affirm", "salary": "₹24,00,000 – ₹52,00,000 PA"},
         {"id": "mongodb", "name": "MongoDB", "salary": "₹20,00,000 – ₹48,00,000 PA"},
         {"id": "coinbase", "name": "Coinbase", "salary": "₹26,00,000 – ₹60,00,000 PA"},
-        {"id": "cloudflare", "name": "Cloudflare", "salary": "₹25,00,000 – ₹52,00,000 PA"}
+        {"id": "cloudflare", "name": "Cloudflare", "salary": "₹25,00,000 – ₹52,00,000 PA"},
+        {"id": "gitlab", "name": "GitLab", "salary": "₹20,00,000 – ₹45,00,000 PA"},
+        {"id": "stripe", "name": "Stripe", "salary": "₹32,00,000 – ₹75,00,000 PA"}
     ]
     
     scraped_jobs = []
@@ -596,59 +620,90 @@ def fetch_direct_scraped_jobs(limit=15):
     for b in boards:
         if len(scraped_jobs) >= limit:
             break
+        board_count = 0
         try:
             bid = b["id"]
-            url = f"https://boards-api.greenhouse.io/v1/boards/{bid}/jobs"
+            url = f"https://boards-api.greenhouse.io/v1/boards/{bid}/jobs?content=true"
             req = urllib.request.Request(url, headers=headers)
-            with urllib.request.urlopen(req, timeout=12) as resp:
+            with urllib.request.urlopen(req, timeout=8) as resp:
                 data = json.loads(resp.read().decode())
                 jobs = data.get("jobs", [])
                 
             for j in jobs:
-                if len(scraped_jobs) >= limit:
+                if len(scraped_jobs) >= limit or board_count >= 3:
                     break
                 loc = (j.get("location", {}) or {}).get("name", "").lower()
                 
-                # Filter for India locations
+                # Filter for India / Remote locations
                 if any(k in loc for k in ["india", "bengaluru", "bangalore", "pune", "hyderabad", "gurgaon", "delhi", "noida", "mumbai"]):
+                    t_lower = j.get("title", "").lower()
+                    if any(bad in t_lower for bad in ["credit", "finance", "financial", "accounting", "tax", "legal", "compliance", "recruiter", "recruiting", "talent", "payroll", "operations team lead", "customer care", "receivable", "hr "]):
+                        continue
+
+                    is_tech = any(k in t_lower for k in [
+                        "engineer", "developer", "software", "architect", "data", "cloud",
+                        "devops", "sre", "qa", "sdet", "test", "frontend", "backend", "fullstack",
+                        "machine learning", "ai", "platform", "infrastructure", "security",
+                        "technical support", "systems", "network", "database", "programmer"
+                    ])
+                    if not is_tech:
+                        continue
+
                     jid = j["id"]
                     full_t = f"{j['title']} at {b['name']}"
                     if job_exists(full_t):
                         continue
-                    detail_url = f"https://boards-api.greenhouse.io/v1/boards/{bid}/jobs/{jid}"
-                    try:
-                        req_det = urllib.request.Request(detail_url, headers=headers)
-                        with urllib.request.urlopen(req_det, timeout=10) as r_det:
-                            det = json.loads(r_det.read().decode())
-                            content = det.get("content", "")
-                            app_url = det.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
-                            
-                            scraped_jobs.append({
-                                "title": full_t,
-                                "company": b["name"],
-                                "location": j.get("location", {}).get("name", "Bengaluru, India"),
-                                "description": content,
-                                "apply_url": app_url,
-                                "salary": b["salary"]
-                            })
-                            log(f"  [DIRECT SCRAPE] Found opening: {full_t}")
-                    except Exception:
-                        pass
+
+                    content = j.get("content", "")
+                    app_url = j.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
+                    
+                    scraped_jobs.append({
+                        "title": full_t,
+                        "company": b["name"],
+                        "location": j.get("location", {}).get("name", "Bengaluru, India"),
+                        "description": content,
+                        "apply_url": app_url,
+                        "salary": b["salary"]
+                    })
+                    board_count += 1
+                    log(f"  [DIRECT SCRAPE] Found opening ({b['name']}): {full_t}")
         except Exception as e:
             log(f"Direct scraper board {b['name']} note: {e}")
             
     log(f"Direct ATS Scraper harvested {len(scraped_jobs)} verified high-tech jobs.")
     return scraped_jobs
 
-def job_exists(title):
-    enc = urllib.parse.quote(title[:40])
+EXISTING_POST_TITLES = set()
+
+def preload_existing_titles():
+    global EXISTING_POST_TITLES
+    if EXISTING_POST_TITLES:
+        return
+    log("Pre-loading recent published job titles from WordPress for O(1) deduplication...")
     try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?search={enc}&per_page=1", headers=wp_headers())
+        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=100&_fields=title", headers=wp_headers())
         with urllib.request.urlopen(req, timeout=15) as res:
-            results = json.loads(res.read())
-            if results: return True
-    except Exception:
-        pass
+            posts = json.loads(res.read())
+            for p in posts:
+                t = p.get("title", {}).get("rendered", "").strip().lower()
+                if t:
+                    t_clean = t.replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'")
+                    EXISTING_POST_TITLES.add(t_clean)
+        log(f"Pre-loaded {len(EXISTING_POST_TITLES)} published titles for instant deduplication.")
+    except Exception as e:
+        log(f"Pre-load titles note: {e}")
+
+def job_exists(title):
+    global EXISTING_POST_TITLES
+    if not EXISTING_POST_TITLES:
+        preload_existing_titles()
+    t_clean = title.strip().lower().replace('&#8211;', '-').replace('&amp;', '&')
+    if t_clean in EXISTING_POST_TITLES:
+        return True
+    prefix = t_clean[:32]
+    for existing in EXISTING_POST_TITLES:
+        if prefix in existing or (len(existing) >= 20 and existing[:32] in t_clean):
+            return True
     return False
 
 def run_pipeline():
@@ -656,6 +711,7 @@ def run_pipeline():
     log("🚀 Starting TechJobs360 Autonomous Google SEO & Discover Job Pipeline")
     log("=" * 70)
     
+    preload_existing_titles()
     cat_map = get_or_create_category_ids()
     log(f"Active Core Categories loaded: {len(cat_map)}")
     
@@ -725,7 +781,7 @@ def run_pipeline():
 
     # 2. BATCH 2: Direct ATS Scraper (Target: 15 verified high-tech MNC jobs)
     log("\n--- Batch 2: Ingesting up to 15 jobs from Direct ATS Scraper ---")
-    direct_jobs = fetch_direct_scraped_jobs(limit=15)
+    direct_jobs = fetch_direct_scraped_jobs(limit=30)
     direct_published = 0
     for job_dict in direct_jobs:
         if direct_published >= 15:
