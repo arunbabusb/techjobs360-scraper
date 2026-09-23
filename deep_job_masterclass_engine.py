@@ -359,7 +359,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Ready to Apply for {title}?</h3>
         <p style="margin: 0 0 20px 0; font-size: 15px; color: #334155; font-weight: 700;">Direct application gateway with zero intermediary fees. Verified official employer link.</p>
         <a href="{apply_url}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(37,99,235,0.35);">Apply on Official Career Portal &rarr;</a>
-        <div style="font-size: 13px; color: #94a3b8; margin-top: 12px;">100% Free & Verified Official Application Gateway</div>
+        <div style="font-size: 13px; color: #475569; font-weight: 600; margin-top: 12px;">100% Free & Verified Official Application Gateway</div>
     </div>
 
 </div>

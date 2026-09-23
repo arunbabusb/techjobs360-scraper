@@ -1167,7 +1167,7 @@ def generate_calculator_html(default_tab="inhand"):
 
         <!-- Master Calculation Formula Box -->
         <div style="background: #0f172a; color: #ffffff; border-radius: 14px; padding: 22px 24px; margin-bottom: 28px;">
-            <div style="font-size: 12.5px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">The Standard Indian In-Hand Salary Formula</div>
+            <div style="font-size: 12.5px; font-weight: 700; color: #38bdf8; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;">The Standard Indian In-Hand Salary Formula</div>
             <div style="font-family: monospace; font-size: clamp(14px, 2.5vw, 17px); font-weight: 700; color: #38bdf8; line-height: 1.5;">
                 Monthly In-Hand = [ Gross Annual - (Employee EPF + State PT + Income Tax TDS) ] &divide; 12
             </div>
