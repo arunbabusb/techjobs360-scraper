@@ -702,15 +702,16 @@ def is_tech_role(title):
     if any(bad in t_lower for bad in [
         "credit", "finance", "financial", "accounting", "tax", "legal", "compliance",
         "recruiter", "recruiting", "talent", "payroll", "operations team lead", "customer care",
-        "receivable", "hr ", "civil", "structural", "bridge", "mechanical", "electrical site",
-        "nurse", "sales executive", "telecaller", "content writer"
+        "receivable", "hr ", "civil", "structural", "bridge", "mechanical", "electrical", "site engineer",
+        "nurse", "sales executive", "telecaller", "content writer", "hotel", "marriott", "hospitality", "chef",
+        "property", "real estate", "construction", "plumbing", "maintenance", "airside", "agl"
     ]):
         return False
     return any(k in t_lower for k in [
-        "engineer", "developer", "software", "architect", "data", "cloud",
-        "devops", "sre", "qa", "sdet", "test", "frontend", "backend", "fullstack",
-        "machine learning", "ai", "platform", "infrastructure", "security",
-        "technical", "support", "systems", "network", "database", "programmer", "analyst", "product", "lead"
+        "software", "developer", "architect", "data", "cloud", "devops", "sre", "qa", "sdet", "test",
+        "frontend", "backend", "fullstack", "full stack", "machine learning", "ai", "platform",
+        "infrastructure", "security", "systems", "network", "database", "programmer", "salesforce",
+        "sap", "firmware", "embedded", "technical support", "web", "mobile", "android", "ios", "fde"
     ])
 
 def preload_existing_titles():
@@ -817,7 +818,7 @@ def run_pipeline():
         if success:
             apify_published += 1
             total_published += 1
-            time.sleep(2)
+        time.sleep(3)
 
     # 2. BATCH 2: Direct ATS Scraper (Target: 15 verified high-tech MNC jobs)
     log("\n--- Batch 2: Ingesting up to 15 jobs from Direct ATS Scraper ---")
@@ -834,7 +835,7 @@ def run_pipeline():
         if success:
             direct_published += 1
             total_published += 1
-            time.sleep(2)
+        time.sleep(3)
             
     try:
         urllib.request.urlopen(f"{WP_URL}/wp-cron.php?doing_wp_cron", timeout=10)
