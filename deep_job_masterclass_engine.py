@@ -73,10 +73,10 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     clean_snapshot = re.sub(r'<[^>]+>', ' ', str(raw_desc)).strip()
     clean_snapshot = re.sub(r'\s+', ' ', clean_snapshot)[:800]
-    snapshot_box = f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #475569;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{clean_snapshot}</p></div>' if clean_snapshot and len(clean_snapshot) > 30 else ''
+    snapshot_box = f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #1e293b; font-weight: 550;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{clean_snapshot}</p></div>' if clean_snapshot and len(clean_snapshot) > 30 else ''
 
     html = f"""<!-- wp:html -->
-<div class="tj360-pillar-article google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.85; color: #334155; font-size: 16.5px;">
+<div class="tj360-pillar-article google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.85; color: #1e293b; font-weight: 550; font-size: 16.5px;">
 
     <!-- Lead / Executive Summary Header -->
     <div style="background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%); border-left: 5px solid #2563eb; border-radius: 0 16px 16px 0; padding: 28px 32px; margin-bottom: 36px;">
@@ -84,10 +84,10 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         <h1 style="font-size: clamp(24px, 3.5vw, 32px); font-weight: 800; color: #0f172a; line-height: 1.3; margin: 0 0 14px 0; letter-spacing: -0.02em;">
             {title}: Complete 360° Hiring Blueprint, Technical Syllabus, In-Hand Salary & Interview Playbook
         </h1>
-        <p style="font-size: 17px; line-height: 1.8; color: #1e293b; font-weight: 500; margin: 0 0 12px 0;">
+        <p style="font-size: 17px; line-height: 1.8; color: #1e293b; font-weight: 600; margin: 0 0 12px 0;">
             The technology and engineering divisions at <strong>{company}</strong> have officially initiated candidate sourcing and recruitment for the <strong>{role_name}</strong> opening in <strong>{location}</strong>. As enterprises accelerate cloud migration, distributed system modernization, and AI-assisted workflows in 2026, engineers joining this division will be instrumental in designing, scaling, and maintaining high-availability software architectures.
         </p>
-        <p style="font-size: 15px; line-height: 1.7; color: #475569; margin: 0;">
+        <p style="font-size: 15px; line-height: 1.7; color: #1e293b; font-weight: 550; margin: 0;">
             This exhaustive technical masterclass covers the complete organizational scope of {company}, verified job specifications, day-to-day deliverables, core technical stack proficiencies, a 4-stage interview preparation roadmap, statutory in-hand salary calculations under India's FY 2026–27 New Tax Regime (Section 115BAC), and proven LinkedIn referral templates.
         </p>
     </div>
@@ -112,27 +112,27 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 14.5px;">
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Hiring Enterprise:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Hiring Enterprise:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{company}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Position Title:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Position Title:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{role_name}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Primary Location:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Primary Location:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{location}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Compensation Range:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Compensation Range:</span><br>
                 <strong style="color: #16a34a; font-size: 16px; font-weight: 800;">{salary}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Target Batches / YOE:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Target Batches / YOE:</span><br>
                 <strong style="color: #2563eb; font-size: 16px; font-weight: 700;">Freshers (2024–2026) & Experienced</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Employment Type:</span><br>
+                <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Employment Type:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">Full-Time, Permanent Role</strong>
             </div>
         </div>
@@ -149,7 +149,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 24px 0;">
         <h4 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #0f172a;">TechJobs360 Career ROI Verdict:</h4>
-        <p style="margin: 0; font-size: 14.5px; color: #475569; line-height: 1.7;">
+        <p style="margin: 0; font-size: 14.5px; color: #1e293b; font-weight: 550; line-height: 1.7;">
             Working as a {role_name} at {company} offers steep learning curves, direct exposure to production-grade distributed architectures, and immense resume pedigree. The compensation band ({salary}) is highly competitive for the {location} technology corridor, providing strong financial upside through annual appraisals, bonuses, and skill acquisition.
         </p>
     </div>
@@ -163,25 +163,25 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;">
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
             <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">1. Architecture, Coding & Feature Implementation</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Design, build, and deploy production-grade software components using <strong>{primary_languages}</strong>. Ensure all new microservices adhere to SOLID design principles, clean architecture separation of concerns, and comprehensive automated unit/integration test coverage (&gt;85%).
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
             <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">2. Low-Latency Performance Optimization & Scalability</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Analyze database query performance, index utilization, and cache hit ratios. Implement multi-level distributed caching (e.g. Redis, Caffeine) and asynchronous queue processing to maintain P99 latency SLAs below 250ms under peak traffic surges.
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
             <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">3. Cloud-Native Deployment & Infrastructure Automation</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Package services into lightweight container images using <strong>Docker</strong> and deploy them across <strong>{primary_cloud}</strong>. Author Infrastructure as Code (IaC) templates using Terraform or Helm charts for repeatable multi-region deployments.
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 18px 20px;">
             <div style="font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">4. Production Telemetry, Observability & Incident RCA</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Instrument distributed tracing, structured logging, and metric alerts using <strong>{primary_observability}</strong>. Participate in engineering on-call rotations, rapidly mitigating production anomalies and authoring blameless Root Cause Analysis (RCA) documents.
             </p>
         </div>
@@ -234,28 +234,28 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="display: flex; flex-direction: column; gap: 20px; margin: 24px 0;">
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px;">
             <div style="font-size: 16.5px; font-weight: 800; color: #2563eb; margin-bottom: 6px;">Stage 1: Online Assessment (OA) / Automated Screening</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 <strong>Test Format:</strong> {oa_focus}<br>
                 <strong>Pro-Tip:</strong> Pay extreme attention to edge cases: null pointers, integer overflow, empty collections, and time limit exceeded (TLE) constraints on large test inputs (N=10^5).
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px;">
             <div style="font-size: 16.5px; font-weight: 800; color: #059669; margin-bottom: 6px;">Stage 2: Live Technical DSA & Problem Solving (1 Hour)</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 <strong>Primary Topics:</strong> {dsa_topics}.<br>
                 <strong>Execution Strategy:</strong> Always communicate your thought process aloud before typing code. State the brute-force approach first (O(N^2)), then optimize using space-time tradeoffs (O(N) with Hash Map or Two Pointers), and write production-grade, cleanly formatted code with descriptive variable names.
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px;">
             <div style="font-size: 16.5px; font-weight: 800; color: #d97706; margin-bottom: 6px;">Stage 3: System Design & Architectural Scalability (LLD / HLD)</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 <strong>Expected Design Challenges:</strong> {lld_hld_topics}.<br>
                 <strong>Design Framework:</strong> 1) Clarify functional/non-functional requirements and scale numbers (RPS, DAU, storage). 2) Define API contracts and data models. 3) Draw high-level component diagrams. 4) Deep-dive into bottlenecks: database sharding, replication lag, caching invalidation strategies, and network partition handling (CAP Theorem).
             </p>
         </div>
         <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px;">
             <div style="font-size: 16.5px; font-weight: 800; color: #7c3aed; margin-bottom: 6px;">Stage 4: Engineering Leadership & Cultural Behavioral Fit</div>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Structure every response using the <strong>STAR Method (Situation, Task, Action, Result)</strong>. Prepare 3 real-world stories showcasing: a time you disagreed with a technical decision and how you resolved it with data, a major production outage you debugged under pressure, and how you mentored junior engineers.
             </p>
         </div>
@@ -319,7 +319,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <!-- Career Suite Utilities Box -->
     <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 16px; padding: 28px; text-align: center; margin: 36px 0;">
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #1e40af;">Calculate Your Exact In-Hand Salary</h3>
-        <p style="margin: 0 0 18px 0; font-size: 15px; color: #334155;">Simulate customized packages, toggle Old vs New tax regimes, and calculate city-wise deductions in real time.</p>
+        <p style="margin: 0 0 18px 0; font-size: 15px; color: #1e293b; font-weight: 550;">Simulate customized packages, toggle Old vs New tax regimes, and calculate city-wise deductions in real time.</p>
         <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #2563eb; color: #ffffff; padding: 12px 28px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">Launch Salary Calculator &rarr;</a>
     </div>
 
@@ -331,7 +331,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; margin: 20px 0;">
         <h4 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #0f172a;">Proven 3-Sentence LinkedIn Cold Referral Script:</h4>
-        <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 14px 18px; font-style: italic; font-size: 14px; color: #334155; line-height: 1.6;">
+        <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 14px 18px; font-style: italic; font-size: 14px; color: #1e293b; font-weight: 550; line-height: 1.6;">
             "Hi [Name], I noticed your inspiring work on the engineering team at {company}. I have 3+ years of experience building high-throughput microservices using {primary_languages}, and recently deployed a project matching the tech stack for Job ID #[Insert ID] ({role_name}). If you're open to reviewing my ATS-formatted resume, I'd be incredibly grateful for an internal referral!"
         </div>
     </div>
@@ -342,13 +342,13 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="display: flex; flex-direction: column; gap: 18px; margin: 20px 0 36px 0;">
         <div>
             <h4 style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Q1: What is the interview cooling-off / cooldown period at {company}?</h4>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Most Tier-1 tech enterprises enforce a <strong>6-month cooldown period</strong> if you fail a technical interview round. You are free to re-apply after 180 days with an updated project portfolio.
             </p>
         </div>
         <div>
             <h4 style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Q2: Can I apply if I don't meet 100% of the tech stack requirements?</h4>
-            <p style="font-size: 14.5px; color: #475569; margin: 0; line-height: 1.6;">
+            <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
                 Yes! Technical hiring managers look for strong fundamentals in CS algorithms, system scalability, and learning agility. Meeting <strong>60%–70% of the core qualifications</strong> is sufficient to be considered for screening.
             </p>
         </div>
@@ -357,7 +357,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <!-- Official Apply CTA -->
     <div style="text-align: center; margin: 40px 0 20px 0; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Ready to Apply for {title}?</h3>
-        <p style="margin: 0 0 20px 0; font-size: 15px; color: #64748b;">Direct application gateway with zero intermediary fees. Verified official employer link.</p>
+        <p style="margin: 0 0 20px 0; font-size: 15px; color: #334155; font-weight: 700;">Direct application gateway with zero intermediary fees. Verified official employer link.</p>
         <a href="{apply_url}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(37,99,235,0.35);">Apply on Official Career Portal &rarr;</a>
         <div style="font-size: 13px; color: #94a3b8; margin-top: 12px;">100% Free & Verified Official Application Gateway</div>
     </div>

@@ -58,8 +58,8 @@ def generate_cv_builder_html():
     --tj-slate-900: #0f172a;
     --tj-slate-800: #1e293b;
     --tj-slate-700: #334155;
-    --tj-slate-600: #475569;
-    --tj-slate-500: #64748b;
+    --tj-slate-600: #1e293b;
+    --tj-slate-500: #334155;
     --tj-slate-200: #e2e8f0;
     --tj-slate-100: #f1f5f9;
     --tj-slate-50: #f8fafc;
@@ -516,7 +516,7 @@ def generate_cv_builder_html():
 }
 .tpl-classic .a4-contacts {
     font-size: 10.5px;
-    color: #475569;
+    color: #1e293b; font-weight: 600;
 }
 .tpl-classic .a4-section-title {
     font-size: 11.5px;
@@ -549,7 +549,7 @@ def generate_cv_builder_html():
 }
 .tpl-modern .a4-contacts {
     font-size: 10.5px;
-    color: #475569;
+    color: #1e293b; font-weight: 600;
 }
 .tpl-modern .a4-section-title {
     font-size: 11.5px;
@@ -578,7 +578,7 @@ def generate_cv_builder_html():
 .tpl-minimal .a4-role {
     font-size: 13px;
     font-weight: 700;
-    color: #475569;
+    color: #1e293b; font-weight: 600;
     margin: 2px 0;
 }
 .tpl-minimal .a4-contacts {
@@ -613,19 +613,19 @@ def generate_cv_builder_html():
     justify-content: space-between;
     font-style: italic;
     font-size: 11px;
-    color: #475569;
+    color: #1e293b; font-weight: 600;
     margin-bottom: 2px;
 }
 .a4-item-bullets {
     margin: 2px 0 0 16px;
     padding: 0;
     font-size: 11px;
-    color: #334155;
+    color: #1e293b; font-weight: 600;
     line-height: 1.45;
 }
 .a4-skills-matrix {
     font-size: 11px;
-    color: #334155;
+    color: #1e293b; font-weight: 600;
     line-height: 1.5;
 }
 
@@ -972,7 +972,7 @@ def generate_cv_builder_html():
                     <!-- Summary -->
                     <div id="prev-sec-summary">
                         <div class="a4-section-title">PROFESSIONAL SUMMARY</div>
-                        <p id="prev-summary-text" style="margin:0; font-size:11px; color:#334155; line-height:1.45;">Results-driven Software Engineer with extensive experience designing resilient distributed backend systems, low-latency RESTful microservices, and automated cloud infrastructure in AWS. Proven record reducing system response times by 35% and supporting over 100k daily active users with 99.9% uptime.</p>
+                        <p id="prev-summary-text" style="margin:0; font-size:11px; color:#1e293b; font-weight:600; line-height:1.45;">Results-driven Software Engineer with extensive experience designing resilient distributed backend systems, low-latency RESTful microservices, and automated cloud infrastructure in AWS. Proven record reducing system response times by 35% and supporting over 100k daily active users with 99.9% uptime.</p>
                     </div>
 
                     <!-- Skills -->
@@ -1486,7 +1486,7 @@ function tjRenderA4() {
         projHtml += `
             <div class="a4-item">
                 <div class="a4-item-head">
-                    <span>${proj.title || ''} ${proj.tech ? `<small style="font-weight:normal; color:#475569;">| ${proj.tech}</small>` : ''}</span>
+                    <span>${proj.title || ''} ${proj.tech ? `<small style="font-weight:normal; color:#1e293b; font-weight:600;">| ${proj.tech}</small>` : ''}</span>
                     <span>${proj.link ? `<span style="font-size:9.5px; color:#2563eb;">${proj.link}</span>` : ''}</span>
                 </div>
                 ${bulletListHtml ? `<ul class="a4-item-bullets">${bulletListHtml}</ul>` : ''}

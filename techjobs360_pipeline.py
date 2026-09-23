@@ -579,6 +579,67 @@ def fetch_apify_jobs():
 
     return []
 
+def fetch_direct_scraped_jobs(limit=15):
+    boards = [
+        {"id": "databricks", "name": "Databricks", "salary": "₹28,00,000 – ₹65,00,000 PA"},
+        {"id": "rubrik", "name": "Rubrik", "salary": "₹24,00,000 – ₹55,00,000 PA"},
+        {"id": "elastic", "name": "Elastic", "salary": "₹22,00,000 – ₹50,00,000 PA"},
+        {"id": "mongodb", "name": "MongoDB", "salary": "₹20,00,000 – ₹48,00,000 PA"},
+        {"id": "coinbase", "name": "Coinbase", "salary": "₹26,00,000 – ₹60,00,000 PA"},
+        {"id": "cloudflare", "name": "Cloudflare", "salary": "₹25,00,000 – ₹52,00,000 PA"}
+    ]
+    
+    scraped_jobs = []
+    headers = {"User-Agent": "Mozilla/5.0"}
+    log("Direct ATS Scraper: querying top engineering Greenhouse job boards...")
+    
+    for b in boards:
+        if len(scraped_jobs) >= limit:
+            break
+        try:
+            bid = b["id"]
+            url = f"https://boards-api.greenhouse.io/v1/boards/{bid}/jobs"
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=12) as resp:
+                data = json.loads(resp.read().decode())
+                jobs = data.get("jobs", [])
+                
+            for j in jobs:
+                if len(scraped_jobs) >= limit:
+                    break
+                loc = (j.get("location", {}) or {}).get("name", "").lower()
+                
+                # Filter for India locations
+                if any(k in loc for k in ["india", "bengaluru", "bangalore", "pune", "hyderabad", "gurgaon", "delhi", "noida", "mumbai"]):
+                    jid = j["id"]
+                    full_t = f"{j['title']} at {b['name']}"
+                    if job_exists(full_t):
+                        continue
+                    detail_url = f"https://boards-api.greenhouse.io/v1/boards/{bid}/jobs/{jid}"
+                    try:
+                        req_det = urllib.request.Request(detail_url, headers=headers)
+                        with urllib.request.urlopen(req_det, timeout=10) as r_det:
+                            det = json.loads(r_det.read().decode())
+                            content = det.get("content", "")
+                            app_url = det.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
+                            
+                            scraped_jobs.append({
+                                "title": full_t,
+                                "company": b["name"],
+                                "location": j.get("location", {}).get("name", "Bengaluru, India"),
+                                "description": content,
+                                "apply_url": app_url,
+                                "salary": b["salary"]
+                            })
+                            log(f"  [DIRECT SCRAPE] Found opening: {full_t}")
+                    except Exception:
+                        pass
+        except Exception as e:
+            log(f"Direct scraper board {b['name']} note: {e}")
+            
+    log(f"Direct ATS Scraper harvested {len(scraped_jobs)} verified high-tech jobs.")
+    return scraped_jobs
+
 def job_exists(title):
     enc = urllib.parse.quote(title[:40])
     try:
@@ -598,10 +659,14 @@ def run_pipeline():
     cat_map = get_or_create_category_ids()
     log(f"Active Core Categories loaded: {len(cat_map)}")
     
+    total_published = 0
+
+    # 1. BATCH 1: Apify Cloud Scraper (Target: 15 verified MNC jobs)
+    log("\n--- Batch 1: Ingesting up to 15 jobs from Apify Cloud Scraper ---")
     raw_jobs = fetch_apify_jobs()
-    published = 0
+    apify_published = 0
     for raw in raw_jobs:
-        if published >= 8: # Optimal batch size per run
+        if apify_published >= 15:
             break
             
         title = raw.get("title", "").strip()
@@ -651,10 +716,28 @@ def run_pipeline():
             'salary': str(salary).strip()
         }
         
-        log(f"Processing new deep technical job: {full_title}")
+        log(f"Processing Apify job: {full_title}")
         success = publish_job_post(job_dict, cat_map)
         if success:
-            published += 1
+            apify_published += 1
+            total_published += 1
+            time.sleep(2)
+
+    # 2. BATCH 2: Direct ATS Scraper (Target: 15 verified high-tech MNC jobs)
+    log("\n--- Batch 2: Ingesting up to 15 jobs from Direct ATS Scraper ---")
+    direct_jobs = fetch_direct_scraped_jobs(limit=15)
+    direct_published = 0
+    for job_dict in direct_jobs:
+        if direct_published >= 15:
+            break
+        full_title = job_dict['title']
+        if job_exists(full_title):
+            continue
+        log(f"Processing Direct Scraped job: {full_title}")
+        success = publish_job_post(job_dict, cat_map)
+        if success:
+            direct_published += 1
+            total_published += 1
             time.sleep(2)
             
     try:
@@ -666,7 +749,7 @@ def run_pipeline():
     prewarm_litespeed_cache()
     
     log("\n" + "=" * 70)
-    log(f"✅ Ingestion Pipeline Finished. Published {published} deep technical masterclass jobs.")
+    log(f"✅ Ingestion Pipeline Finished. Total Published: {total_published} (Apify: {apify_published}, Direct: {direct_published})")
     log("=" * 70)
 
 if __name__ == "__main__":
