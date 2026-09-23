@@ -35,7 +35,11 @@ def log(msg):
 
 def wp_headers():
     creds = base64.b64encode(f"{WP_USERNAME}:{WP_APP_PASS}".encode()).decode()
-    return {"Authorization": f"Basic {creds}", "Content-Type": "application/json"}
+    return {
+        "Authorization": f"Basic {creds}",
+        "Content-Type": "application/json",
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
+    }
 
 # Core Category Slugs for 3-Tier Multi-Taxonomy Mapping (Benchmarked)
 CORE_CATEGORY_SLUGS = {
