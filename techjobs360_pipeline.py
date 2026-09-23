@@ -70,26 +70,48 @@ CORE_CATEGORY_SLUGS = {
     'career-guide': 'Career Guide'
 }
 
+CORE_CATEGORY_MAP = {
+    "accenture-jobs": 629,
+    "amazon-jobs": 628,
+    "android-mobile-developer": 741,
+    "backend-developer": 657,
+    "bangalore-tech-jobs": 668,
+    "capgemini-jobs": 640,
+    "career-guide": 245,
+    "cisco-jobs": 624,
+    "cloud-devops": 739,
+    "cognizant-jobs": 626,
+    "data-science-ai": 740,
+    "delhi-ncr-tech-jobs": 743,
+    "frontend-developer": 656,
+    "full-stack-developer": 655,
+    "google-jobs": 642,
+    "harman-jobs": 736,
+    "hyderabad-tech-jobs": 669,
+    "infosys-jobs": 632,
+    "mnc-tech-jobs": 737,
+    "mumbai-tech-jobs": 772,
+    "off-campus-drives-2026": 744,
+    "oracle-jobs": 644,
+    "product-tech-operations": 786,
+    "pune-tech-jobs": 742,
+    "qa-automation-testing": 660,
+    "remote-tech-jobs": 663,
+    "software-engineering": 738,
+    "tcs-jobs": 631,
+    "wipro-jobs": 630
+}
+
 def get_or_create_category_ids():
-    cat_map = {}
+    cat_map = CORE_CATEGORY_MAP.copy()
     try:
         req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/categories?per_page=100", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=15) as res:
+        with urllib.request.urlopen(req, timeout=20) as res:
             existing = json.loads(res.read())
             for c in existing:
                 cat_map[c['slug']] = c['id']
-                
-        # Create missing
-        for slug, name in CORE_CATEGORY_SLUGS.items():
-            if slug not in cat_map:
-                payload = json.dumps({"name": name, "slug": slug}).encode('utf-8')
-                creq = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/categories", data=payload, headers=wp_headers(), method="POST")
-                with urllib.request.urlopen(creq, timeout=15) as cres:
-                    new_cat = json.loads(cres.read())
-                    cat_map[new_cat['slug']] = new_cat['id']
-                    log(f"  [+] Created missing category: {name}")
     except Exception as e:
-        log(f"Category fetch note: {e}")
+        log(f"Dynamic category fetch note (using pre-mapped IDs): {e}")
     return cat_map
 
 def resolve_job_categories(title, company, location, cat_map):
@@ -681,8 +703,8 @@ def preload_existing_titles():
         return
     log("Pre-loading recent published job titles from WordPress for O(1) deduplication...")
     try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=100&_fields=title", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=15) as res:
+        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=50&_fields=title", headers=wp_headers())
+        with urllib.request.urlopen(req, timeout=25) as res:
             posts = json.loads(res.read())
             for p in posts:
                 t = p.get("title", {}).get("rendered", "").strip().lower()
