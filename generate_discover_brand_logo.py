@@ -135,6 +135,94 @@ BRAND_REGISTRY = {
         "color2": (0, 200, 255),
         "letters": "SL",
         "prefer": "letters"
+    },
+    "gitlab": {
+        "name": "GitLab",
+        "domain": "gitlab.com",
+        "color1": (252, 109, 38),
+        "color2": (226, 67, 41),
+        "letters": "GL",
+        "prefer": "letters"
+    },
+    "twilio": {
+        "name": "Twilio",
+        "domain": "twilio.com",
+        "color1": (242, 47, 70),
+        "color2": (209, 27, 48),
+        "letters": "TW",
+        "prefer": "letters"
+    },
+    "databricks": {
+        "name": "Databricks",
+        "domain": "databricks.com",
+        "color1": (255, 54, 33),
+        "color2": (224, 36, 16),
+        "letters": "DB",
+        "prefer": "letters"
+    },
+    "enpal": {
+        "name": "Enpal",
+        "domain": "enpal.de",
+        "color1": (255, 102, 0),
+        "color2": (230, 92, 0),
+        "letters": "EP",
+        "prefer": "letters"
+    },
+    "zensar": {
+        "name": "Zensar",
+        "domain": "zensar.com",
+        "color1": (0, 102, 153),
+        "color2": (0, 77, 115),
+        "letters": "ZS",
+        "prefer": "letters"
+    },
+    "ramboll": {
+        "name": "Ramboll",
+        "domain": "ramboll.com",
+        "color1": (209, 37, 59),
+        "color2": (168, 26, 45),
+        "letters": "RB",
+        "prefer": "letters"
+    },
+    "marriott": {
+        "name": "Marriott",
+        "domain": "marriott.com",
+        "color1": (180, 25, 45),
+        "color2": (143, 18, 34),
+        "letters": "MC",
+        "prefer": "letters"
+    },
+    "bristlecone": {
+        "name": "Bristlecone",
+        "domain": "bcone.com",
+        "color1": (0, 91, 148),
+        "color2": (0, 68, 110),
+        "letters": "BC",
+        "prefer": "letters"
+    },
+    "orange business": {
+        "name": "Orange Business",
+        "domain": "orange-business.com",
+        "color1": (241, 110, 0),
+        "color2": (214, 98, 0),
+        "letters": "OB",
+        "prefer": "letters"
+    },
+    "honeywell": {
+        "name": "Honeywell",
+        "domain": "honeywell.com",
+        "color1": (234, 28, 36),
+        "color2": (194, 23, 30),
+        "letters": "HW",
+        "prefer": "letters"
+    },
+    "aecom": {
+        "name": "AECOM",
+        "domain": "aecom.com",
+        "color1": (0, 150, 130),
+        "color2": (0, 115, 100),
+        "letters": "AE",
+        "prefer": "letters"
     }
 }
 

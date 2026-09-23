@@ -73,7 +73,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     clean_snapshot = re.sub(r'<[^>]+>', ' ', str(raw_desc)).strip()
     clean_snapshot = re.sub(r'\s+', ' ', clean_snapshot)[:800]
-    snapshot_box = f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #475569;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">📋 Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{clean_snapshot}</p></div>' if clean_snapshot and len(clean_snapshot) > 30 else ''
+    snapshot_box = f'<div style="background: #f1f5f9; border-radius: 12px; padding: 20px; margin: 24px 0; font-size: 14.5px; color: #475569;"><h4 style="margin: 0 0 8px 0; color: #1e293b; font-size: 15px; font-weight: 700;">Primary Job Scope Snapshot:</h4><p style="margin: 0; line-height: 1.6;">{clean_snapshot}</p></div>' if clean_snapshot and len(clean_snapshot) > 30 else ''
 
     html = f"""<!-- wp:html -->
 <div class="tj360-pillar-article google-anno-skip" data-google-anno-skip="true" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.85; color: #334155; font-size: 16.5px;">
@@ -94,7 +94,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     <!-- Quick Table of Contents -->
     <div style="background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 24px 28px; margin-bottom: 36px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);">
-        <h3 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 800; color: #0f172a;">📑 Table of Contents</h3>
+        <h3 style="margin: 0 0 14px 0; font-size: 18px; font-weight: 800; color: #0f172a;">Table of Contents</h3>
         <ol style="margin: 0; padding-left: 22px; font-size: 15px; color: #2563eb; line-height: 2;">
             <li><a href="#section-specs" style="color: #2563eb; text-decoration: none; font-weight: 600;">Verified Job Specifications & Executive Snapshot</a></li>
             <li><a href="#section-about" style="color: #2563eb; text-decoration: none; font-weight: 600;">About {company} & Strategic Mission of the {role_name} Team</a></li>
@@ -112,27 +112,27 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 14.5px;">
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">🏢 Hiring Enterprise:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Hiring Enterprise:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{company}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">📌 Position Title:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Position Title:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{role_name}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">📍 Primary Location:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Primary Location:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{location}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">💰 Compensation Range:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Compensation Range:</span><br>
                 <strong style="color: #16a34a; font-size: 16px; font-weight: 800;">{salary}</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">🎓 Target Batches / YOE:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Target Batches / YOE:</span><br>
                 <strong style="color: #2563eb; font-size: 16px; font-weight: 700;">Freshers (2024–2026) & Experienced</strong>
             </div>
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
-                <span style="color: #64748b; font-size: 13px; font-weight: 600;">💼 Employment Type:</span><br>
+                <span style="color: #64748b; font-size: 13px; font-weight: 600;">Employment Type:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">Full-Time, Permanent Role</strong>
             </div>
         </div>
@@ -148,7 +148,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </p>
 
     <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 24px 0;">
-        <h4 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #0f172a;">💡 TechJobs360 Career ROI Verdict:</h4>
+        <h4 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #0f172a;">TechJobs360 Career ROI Verdict:</h4>
         <p style="margin: 0; font-size: 14.5px; color: #475569; line-height: 1.7;">
             Working as a {role_name} at {company} offers steep learning curves, direct exposure to production-grade distributed architectures, and immense resume pedigree. The compensation band ({salary}) is highly competitive for the {location} technology corridor, providing strong financial upside through annual appraisals, bonuses, and skill acquisition.
         </p>
@@ -330,7 +330,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </p>
 
     <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; margin: 20px 0;">
-        <h4 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #0f172a;">✉️ Proven 3-Sentence LinkedIn Cold Referral Script:</h4>
+        <h4 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #0f172a;">Proven 3-Sentence LinkedIn Cold Referral Script:</h4>
         <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 14px 18px; font-style: italic; font-size: 14px; color: #334155; line-height: 1.6;">
             "Hi [Name], I noticed your inspiring work on the engineering team at {company}. I have 3+ years of experience building high-throughput microservices using {primary_languages}, and recently deployed a project matching the tech stack for Job ID #[Insert ID] ({role_name}). If you're open to reviewing my ATS-formatted resume, I'd be incredibly grateful for an internal referral!"
         </div>
@@ -358,7 +358,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="text-align: center; margin: 40px 0 20px 0; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Ready to Apply for {title}?</h3>
         <p style="margin: 0 0 20px 0; font-size: 15px; color: #64748b;">Direct application gateway with zero intermediary fees. Verified official employer link.</p>
-        <a href="{apply_url}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(37,99,235,0.35);">👉 Apply on Official Career Portal &rarr;</a>
+        <a href="{apply_url}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(37,99,235,0.35);">Apply on Official Career Portal &rarr;</a>
         <div style="font-size: 13px; color: #94a3b8; margin-top: 12px;">100% Free & Verified Official Application Gateway</div>
     </div>
 

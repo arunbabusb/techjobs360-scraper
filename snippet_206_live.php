@@ -1,7 +1,7 @@
 /**
  * Plugin Name: TechJobs360 Elite Growth, Monetization & UX Design System
  * Description: Human-first UI, Best-Practice Typographic Hierarchy, 100% High-Contrast Buttons & Cards, Clean Alert Capture, Mobile Sticky Apply Bar, WhatsApp/Telegram Viral Sharing, Dynamic Salary Teaser, 3-Tier AdSense Engine, Comment Disabler, Calculator & Hub Layout Protection, and /post-a-job/ routing.
- * Version: 7.4.0
+ * Version: 7.5.0
  * Author: TechJobs360 Elite Architecture
  */
 
@@ -316,17 +316,120 @@ function tj360_human_design_and_schemas_head(): void {
             font-size: inherit !important;
         }
 
-        /* AdSense Auto-Ad Overlap Protection Shield */
+        /* ============================================================
+           AD OVERLAP IMMUNITY AND TITLE REFINEMENT ENGINE (v7.5.0)
+           ============================================================ */
+        /* Outer Ad Containers: Safe Margins, Stacking and Absolute Clearance */
         .google-auto-placed,
         ins.adsbygoogle,
         .adsbygoogle,
-        div[id^="aswift_"],
-        iframe[id^="aswift_"] {
+        .tj360-ad-slot,
+        .code-block {
             clear: both !important;
-            margin: 24px auto !important;
+            display: block !important;
+            margin-top: 36px !important;
+            margin-bottom: 42px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
             position: relative !important;
-            z-index: 5 !important;
+            z-index: 2 !important;
             max-width: 100% !important;
+            text-align: center !important;
+        }
+
+        /* CRITICAL RESET: Neutralize inner Google iframe shift.
+           NEVER apply margins or relative positioning to Google internal iframes/hosts! */
+        div[id^="aswift_"],
+        iframe[id^="aswift_"],
+        div[id^="google_ads_iframe_"],
+        iframe[id^="google_ads_iframe_"] {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+        }
+
+        /* Category Archive and Taxonomy Page Header Container */
+        .site-content header.page-header,
+        header.page-header {
+            clear: both !important;
+            display: block !important;
+            margin-top: 40px !important;
+            margin-bottom: 26px !important;
+            padding-top: 14px !important;
+            position: relative !important;
+            z-index: 10 !important;
+            text-align: center !important;
+        }
+
+        /* Category Archive Title */
+        .page-title,
+        .site-content header.page-header .page-title {
+            font-family: var(--tj-font-heading) !important;
+            color: var(--tj-heading) !important;
+            font-size: clamp(26px, 4vw, 36px) !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+            letter-spacing: -0.025em !important;
+            clear: both !important;
+            display: block !important;
+            margin-top: 18px !important;
+            margin-bottom: 16px !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* Single Post and Job Listing Entry Header */
+        header.entry-header,
+        .single .site-main article header.entry-header,
+        .single-post header.entry-header,
+        .single-job_listing header.entry-header {
+            clear: both !important;
+            display: block !important;
+            margin-top: 30px !important;
+            margin-bottom: 24px !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* H1 Title on Single Posts and Pages */
+        h1.entry-title,
+        .single-post h1.entry-title,
+        .single-post .entry-header h1,
+        .single-job_listing h1.entry-title {
+            font-family: var(--tj-font-heading) !important;
+            color: var(--tj-heading) !important;
+            font-size: clamp(24px, 3.5vw, 34px) !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+            letter-spacing: -0.025em !important;
+            clear: both !important;
+            display: block !important;
+            margin-top: 14px !important;
+            margin-bottom: 1.25rem !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* Curated Internal Ad Slot Card */
+        .tj360-ad-slot {
+            background: #f8fafc !important;
+            border: 1px dashed #cbd5e1 !important;
+            border-radius: 12px !important;
+            padding: 18px 16px 14px !important;
+            box-sizing: border-box !important;
+        }
+
+        .tj360-ad-label {
+            display: block !important;
+            font-family: var(--tj-font-stack) !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.08em !important;
+            text-transform: uppercase !important;
+            color: #94a3b8 !important;
+            margin-bottom: 12px !important;
+            line-height: 1 !important;
+            text-align: center !important;
         }
 
         /* ============================================================

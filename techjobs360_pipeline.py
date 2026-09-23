@@ -124,16 +124,27 @@ def resolve_job_categories(title, company, location, cat_map):
     else:
         role_cat = cat_map.get('software-engineering')
 
-    # 2. Primary Location Track (Strictly Single)
-    loc_cat = None
-    if 'bangalore' in l or 'bengaluru' in l or 'bangalore' in t: loc_cat = cat_map.get('bangalore-tech-jobs')
-    elif 'hyderabad' in l or 'hyderabad' in t: loc_cat = cat_map.get('hyderabad-tech-jobs')
-    elif 'pune' in l or 'pune' in t: loc_cat = cat_map.get('pune-tech-jobs')
-    elif 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l: loc_cat = cat_map.get('delhi-ncr-tech-jobs')
-    elif 'mumbai' in l or 'mumbai' in t: loc_cat = cat_map.get('mumbai-tech-jobs')
-    elif 'remote' in l or 'remote' in t: loc_cat = cat_map.get('remote-tech-jobs')
-    elif any(k in t for k in ['off campus', 'drive', '2026', 'fresher']): loc_cat = cat_map.get('off-campus-drives-2026')
-    else: loc_cat = cat_map.get('mnc-tech-jobs')
+    # 2. Location & Remote Work-Mode Tracks
+    loc_cats = []
+    is_remote = any(k in l or k in t for k in ['remote', 'work from home', 'wfh', 'telecommute', 'anywhere in india', 'homeoffice', 'virtual'])
+    if is_remote and cat_map.get('remote-tech-jobs'):
+        loc_cats.append(cat_map.get('remote-tech-jobs'))
+
+    if 'bangalore' in l or 'bengaluru' in l or 'bangalore' in t or 'bengaluru' in t:
+        loc_cats.append(cat_map.get('bangalore-tech-jobs'))
+    elif 'hyderabad' in l or 'hyderabad' in t:
+        loc_cats.append(cat_map.get('hyderabad-tech-jobs'))
+    elif 'pune' in l or 'pune' in t:
+        loc_cats.append(cat_map.get('pune-tech-jobs'))
+    elif 'ncr' in l or 'noida' in l or 'gurgaon' in l or 'delhi' in l or 'noida' in t:
+        loc_cats.append(cat_map.get('delhi-ncr-tech-jobs'))
+    elif 'mumbai' in l or 'mumbai' in t:
+        loc_cats.append(cat_map.get('mumbai-tech-jobs'))
+    elif not is_remote:
+        if any(k in t for k in ['off campus', 'drive', '2026', 'fresher']):
+            loc_cats.append(cat_map.get('off-campus-drives-2026'))
+        else:
+            loc_cats.append(cat_map.get('mnc-tech-jobs'))
 
     # 3. Optional Company Specific Hub
     company_cat = None
@@ -149,11 +160,11 @@ def resolve_job_categories(title, company, location, cat_map):
     elif 'cisco' in c: company_cat = cat_map.get('cisco-jobs')
     elif 'oracle' in c: company_cat = cat_map.get('oracle-jobs')
 
-    assigned = [role_cat, loc_cat]
+    assigned = [role_cat] + loc_cats
     if company_cat:
         assigned.append(company_cat)
 
-    return [cid for cid in assigned if cid]
+    return list(set(cid for cid in assigned if cid))
 
 import urllib.request
 import urllib.parse
@@ -594,35 +605,47 @@ def run_pipeline():
             break
             
         title = raw.get("title", "").strip()
-        company = raw.get("companyName", raw.get("company", "")).strip()
+        company = (
+            raw.get("organization") or 
+            raw.get("org_linkedin_name") or 
+            raw.get("companyName") or 
+            raw.get("company") or 
+            ""
+        ).strip()
         if not title or not company: continue
         
-        full_title = f"{title} at {company}"
+        full_title = f"{title} at {company}" if " at " not in title.lower() else title
         if job_exists(full_title):
             continue
             
         # Extract full, complete description HTML / Text without truncation
         full_description = (
             raw.get("descriptionHtml") or 
+            raw.get("description_text") or 
             raw.get("description") or 
             raw.get("descriptionText") or 
             ""
         ).strip()
         
         apply_url = (
+            raw.get("url") or 
             raw.get("applyUrl") or 
             raw.get("link") or 
-            raw.get("url") or 
             "https://techjobs360.com/jobs/"
         ).strip()
         
         salary = raw.get("salary") or raw.get("salaryRange") or "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)"
-        location = raw.get("location") or raw.get("place") or "Bengaluru, Hyderabad, Pune, India / Remote"
+        
+        loc_val = raw.get("locations_derived")
+        if isinstance(loc_val, list) and len(loc_val) > 0:
+            location = loc_val[0]
+        else:
+            location = raw.get("location") or raw.get("place") or "Bengaluru, Hyderabad, Pune, India / Remote"
         
         job_dict = {
             'title': full_title,
             'company': company,
-            'location': location.strip(),
+            'location': str(location).strip(),
             'description': full_description, # Complete, un-cut job description!
             'apply_url': apply_url,
             'salary': str(salary).strip()

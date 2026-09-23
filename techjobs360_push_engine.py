@@ -179,8 +179,6 @@ def build_push_payload(jobs, slot_name="now"):
         "target_url": HOMEPAGE_URL,
         "icon": TECHJOBS_ICON,
         "image": top_image if top_image else TECHJOBS_ICON,
-        # Segment 683998 = All Users (Default)
-        "segment": ["683998"],
         "action_buttons": [
             {"title": "Explore Jobs", "url": HOMEPAGE_URL},
             {"title": "ATS CV Builder", "url": CV_BUILDER_URL}
@@ -201,7 +199,7 @@ def send_webpushr_notification(payload):
         "Content-Type": "application/json"
     }
 
-    url = "https://api.webpushr.com/v1/notification/send/segment"
+    url = "https://api.webpushr.com/v1/notification/send/all"
     data_bytes = json.dumps(payload).encode("utf-8")
     req = urllib.request.Request(url, data=data_bytes, headers=headers, method="POST")
 
@@ -299,7 +297,7 @@ if __name__ == "__main__":
     parser.add_argument("--status", action="store_true", help="Show current schedule state")
     args = parser.parse_args()
 
-    if args.send-now if hasattr(args, "send-now") else args.send_now:
+    if getattr(args, "send_now", False):
         check_and_send_scheduled_push(force=True)
     elif args.status:
         show_status()
