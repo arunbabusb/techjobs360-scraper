@@ -246,16 +246,39 @@ def resolve_brand(company_name: str) -> dict:
     }
 
 def get_fonts():
-    font_bold = "C:/Windows/Fonts/segoeuib.ttf"
-    font_reg = "C:/Windows/Fonts/segoeui.ttf"
-    if not os.path.exists(font_bold):
-        font_bold = "C:/Windows/Fonts/arialbd.ttf"
-        font_reg = "C:/Windows/Fonts/arial.ttf"
-    return {
-        "lettermark": ImageFont.truetype(font_bold, 160),
-        "company": ImageFont.truetype(font_bold, 68),
-        "watermark": ImageFont.truetype(font_reg, 15)
-    }
+    candidates_bold = [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"
+    ]
+    candidates_reg = [
+        "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/freefont/FreeSans.ttf"
+    ]
+    font_bold = next((f for f in candidates_bold if os.path.exists(f)), None)
+    font_reg = next((f for f in candidates_reg if os.path.exists(f)), None)
+    
+    if font_bold and font_reg:
+        return {
+            "lettermark": ImageFont.truetype(font_bold, 160),
+            "company": ImageFont.truetype(font_bold, 68),
+            "watermark": ImageFont.truetype(font_reg, 15)
+        }
+    else:
+        try:
+            return {
+                "lettermark": ImageFont.load_default(size=120),
+                "company": ImageFont.load_default(size=50),
+                "watermark": ImageFont.load_default(size=14)
+            }
+        except TypeError:
+            def_font = ImageFont.load_default()
+            return {"lettermark": def_font, "company": def_font, "watermark": def_font}
 
 def fetch_official_logo(domain: str, target_size: int = 240) -> Image.Image | None:
     sources = [
