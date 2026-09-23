@@ -423,7 +423,7 @@ def attach_featured_card(post_id, company, title):
                 headers=wp_headers(),
                 method="POST"
             )
-            with urllib.request.urlopen(u_req, timeout=10) as u_resp:
+            with urllib.request.urlopen(u_req, timeout=25) as u_resp:
                 log(f"  [DISCOVER CARD] Attached 1200x675 Media ID {media_id} to Post {post_id}")
     except Exception as e:
         log(f"  [CARD NOTE] {e}")
@@ -459,7 +459,7 @@ def publish_job_post(job, cat_map):
             headers=wp_headers(),
             method='POST'
         )
-        with urllib.request.urlopen(req, timeout=20) as res:
+        with urllib.request.urlopen(req, timeout=45) as res:
             res_data = json.loads(res.read())
             post_id = res_data.get('id')
             post_url = res_data.get('link')
@@ -697,6 +697,22 @@ def fetch_direct_scraped_jobs(limit=30):
 
 EXISTING_POST_TITLES = set()
 
+def is_tech_role(title):
+    t_lower = title.lower()
+    if any(bad in t_lower for bad in [
+        "credit", "finance", "financial", "accounting", "tax", "legal", "compliance",
+        "recruiter", "recruiting", "talent", "payroll", "operations team lead", "customer care",
+        "receivable", "hr ", "civil", "structural", "bridge", "mechanical", "electrical site",
+        "nurse", "sales executive", "telecaller", "content writer"
+    ]):
+        return False
+    return any(k in t_lower for k in [
+        "engineer", "developer", "software", "architect", "data", "cloud",
+        "devops", "sre", "qa", "sdet", "test", "frontend", "backend", "fullstack",
+        "machine learning", "ai", "platform", "infrastructure", "security",
+        "technical", "support", "systems", "network", "database", "programmer", "analyst", "product", "lead"
+    ])
+
 def preload_existing_titles():
     global EXISTING_POST_TITLES
     if EXISTING_POST_TITLES:
@@ -707,9 +723,9 @@ def preload_existing_titles():
         with urllib.request.urlopen(req, timeout=25) as res:
             posts = json.loads(res.read())
             for p in posts:
-                t = p.get("title", {}).get("rendered", "").strip().lower()
+                t = p.get("title", {}).get("rendered", "")
                 if t:
-                    t_clean = t.replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'")
+                    t_clean = html.unescape(t).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
                     EXISTING_POST_TITLES.add(t_clean)
         log(f"Pre-loaded {len(EXISTING_POST_TITLES)} published titles for instant deduplication.")
     except Exception as e:
@@ -719,12 +735,12 @@ def job_exists(title):
     global EXISTING_POST_TITLES
     if not EXISTING_POST_TITLES:
         preload_existing_titles()
-    t_clean = title.strip().lower().replace('&#8211;', '-').replace('&amp;', '&')
+    t_clean = html.unescape(title).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
     if t_clean in EXISTING_POST_TITLES:
         return True
-    prefix = t_clean[:32]
+    prefix = t_clean[:28]
     for existing in EXISTING_POST_TITLES:
-        if prefix in existing or (len(existing) >= 20 and existing[:32] in t_clean):
+        if prefix in existing or (len(existing) >= 20 and existing[:28] in t_clean):
             return True
     return False
 
@@ -756,6 +772,8 @@ def run_pipeline():
             ""
         ).strip()
         if not title or not company: continue
+        if not is_tech_role(title):
+            continue
         
         full_title = f"{title} at {company}" if " at " not in title.lower() else title
         if job_exists(full_title):
