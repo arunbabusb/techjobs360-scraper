@@ -223,6 +223,46 @@ BRAND_REGISTRY = {
         "color2": (0, 115, 100),
         "letters": "AE",
         "prefer": "letters"
+    },
+    "grab": {
+        "name": "Grab",
+        "domain": "grab.com",
+        "color1": (0, 177, 79),
+        "color2": (0, 140, 60),
+        "letters": "GR",
+        "prefer": "logo"
+    },
+    "kldiscovery": {
+        "name": "KLDiscovery",
+        "domain": "kldiscovery.com",
+        "color1": (24, 76, 120),
+        "color2": (15, 45, 75),
+        "letters": "KL",
+        "prefer": "logo"
+    },
+    "jpmorgan": {
+        "name": "JPMorgan Chase",
+        "domain": "jpmorganchase.com",
+        "color1": (10, 34, 64),
+        "color2": (15, 23, 42),
+        "letters": "JPM",
+        "prefer": "logo"
+    },
+    "nokia": {
+        "name": "Nokia",
+        "domain": "nokia.com",
+        "color1": (18, 101, 240),
+        "color2": (10, 70, 180),
+        "letters": "NK",
+        "prefer": "logo"
+    },
+    "mindtickle": {
+        "name": "Mindtickle",
+        "domain": "mindtickle.com",
+        "color1": (22, 101, 246),
+        "color2": (10, 60, 180),
+        "letters": "MT",
+        "prefer": "logo"
     }
 }
 
