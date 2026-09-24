@@ -1,7 +1,7 @@
 /**
- * Plugin Name: TechJobs360 Elite Growth, Monetization & UX Design System
+ * Plugin Name: TechJobs360 Elite Growth, Monetization & UX Design System (v8.0.0)
  * Description: Human-first UI, Best-Practice Typographic Hierarchy, 100% High-Contrast Buttons & Cards, Clean Alert Capture, Mobile Sticky Apply Bar, WhatsApp/Telegram Viral Sharing, Dynamic Salary Teaser, 3-Tier AdSense Engine, Comment Disabler, Calculator & Hub Layout Protection, and /post-a-job/ routing.
- * Version: 7.3.0
+ * Version: 8.0.0 - Standardized Ad Layout & Universal Grid Immunity
  * Author: TechJobs360 Elite Architecture
  */
 
@@ -73,7 +73,9 @@ add_action('wp_head', 'tj360_human_design_and_schemas_head', 1);
 function tj360_human_design_and_schemas_head(): void {
     echo '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">' . "\n";
     echo '<link rel="preconnect" href="https://pagead2.googlesyndication.com" crossorigin>' . "\n";
-    echo '<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>' . "\n";
+        echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n";
+    echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+    echo '<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">' . "\n";
     
     // Human UI, Typography & Visual Elements Stylesheet (data-no-optimize to prevent LiteSpeed combine 404)
     echo '<style id="tj360-human-design-system" data-no-optimize="1" data-optimized="0">
@@ -81,10 +83,11 @@ function tj360_human_design_and_schemas_head(): void {
            1. MODERN COLOR PALETTE & CONTRAST TOKENS
            ============================================================ */
         :root {
-            --tj-font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Helvetica Neue", Arial, sans-serif;
+            --tj-font-stack: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            --tj-font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             --tj-text-main: #111827;       /* Rich Deep Slate (WCAG AAA 14:1 contrast on white) */
             --tj-text-secondary: #334155;  /* Slate 700 for subtitles and secondary copy */
-            --tj-text-muted: #64748b;      /* Slate 500 for timestamps, labels, meta */
+            --tj-text-muted: #475569;      /* Slate 600 for timestamps, labels, meta (7.0:1 WCAG AAA Sunlight Contrast) */
             --tj-heading: #0f172a;         /* Deep Navy Slate 900 for high-impact titles */
             --tj-accent: #2563eb;          /* Interactive Tech Blue */
             --tj-accent-hover: #1d4ed8;    /* Deep Blue hover */
@@ -96,18 +99,70 @@ function tj360_human_design_and_schemas_head(): void {
             --tj-card-shadow: 0 4px 16px -2px rgba(0,0,0,0.06);
         }
 
+        
         /* ============================================================
+           UNIVERSAL HIGH-CONTRAST PROFESSIONAL TYPOGRAPHY STANDARD
+           ============================================================ */
+        body, button, input, select, textarea {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            color: #1e293b !important;
+            -webkit-font-smoothing: antialiased !important;
+            -moz-osx-font-smoothing: grayscale !important;
+        }
+        p, .entry-content p, .ast-single-post .entry-content p, article p, .tj360-rich-job-container p {
+            color: #1e293b !important;
+            font-weight: 550 !important;
+        }
+        .tj360-spec-card p, .tj360-tools-box p, .tj360-verdict-box p, .tj360-pillar-card p, .tj360-tier-card p, .tj360-calc-card p {
+            color: #1e293b !important;
+            font-size: 15px !important;
+            font-weight: 600 !important;
+            line-height: 1.6 !important;
+        }
+        h1, h2, h3, h4, h5, h6, .entry-title, .entry-title a, .ast-single-post .entry-title {
+            color: #0f172a !important;
+            font-weight: 800 !important;
+        }
+        strong, b {
+            color: #0f172a !important;
+            font-weight: 800 !important;
+        }
+        table td {
+            color: #1e293b !important;
+            font-weight: 600 !important;
+        }
+        table th {
+            color: #0f172a !important;
+            font-weight: 800 !important;
+        }
+        label {
+            color: #1e293b !important;
+            font-weight: 700 !important;
+        }
+        .ast-post-meta, .entry-meta, .published, .byline {
+            color: #334155 !important;
+            font-weight: 600 !important;
+        }
+        /* Destroy ad links inside cards */
+        .tj360-pillar-card a, .tj360-tier-card a {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            pointer-events: none !important;
+        }
+/* ============================================================
            2. BASELINE NORMALIZATION & TYPOGRAPHY HIERARCHY
            ============================================================ */
         body {
             font-family: var(--tj-font-stack) !important;
             color: var(--tj-text-main) !important;
-            font-weight: 400 !important;
+            font-weight: 500 !important;
             -webkit-font-smoothing: antialiased !important;
             -moz-osx-font-smoothing: grayscale !important;
         }
 
-        /* Paragraphs & Core Body Text: Crisp, High-Contrast */
+        /* Paragraphs & Core Body Text: Crisp, High-Contrast Desktop Baseline (17.5px / 1.72 Line-Height) */
         .single-post .entry-content,
         .single-post .entry-content p,
         .single-job_listing .entry-content,
@@ -128,9 +183,9 @@ function tj360_human_design_and_schemas_head(): void {
         .content-conclusion p {
             font-family: var(--tj-font-stack) !important;
             color: var(--tj-text-main) !important;
-            font-size: 16px !important;
-            font-weight: 400 !important;
-            line-height: 1.8 !important;
+            font-size: 16.5px !important;
+            font-weight: 550 !important;
+            line-height: 1.72 !important;
             letter-spacing: -0.006em !important;
             -webkit-font-smoothing: antialiased !important;
             -moz-osx-font-smoothing: grayscale !important;
@@ -139,24 +194,32 @@ function tj360_human_design_and_schemas_head(): void {
         .single-post .entry-content p,
         .single-job_listing .entry-content p,
         .entry-content p {
-            margin-bottom: 1.35rem !important;
+            margin-bottom: 1.4rem !important;
         }
 
-        /* H1 Title */
+        h1, h2, h3, h4, h5, h6,
+        h1.entry-title,
+        .entry-content h2,
+        .entry-content h3 {
+            font-family: var(--tj-font-heading) !important;
+        }
+
+        /* H1 Title (Desktop Fluid Scale) */
         h1.entry-title,
         .single-post h1.entry-title,
         .single-post .entry-header h1,
+        .single-job_listing h1.entry-title,
         .page-title {
-            font-family: var(--tj-font-stack) !important;
+            font-family: var(--tj-font-heading) !important;
             color: var(--tj-heading) !important;
-            font-size: clamp(24px, 3.5vw, 34px) !important;
+            font-size: clamp(26px, 3.8vw, 36px) !important;
             font-weight: 800 !important;
             line-height: 1.25 !important;
             letter-spacing: -0.025em !important;
             margin-bottom: 1.25rem !important;
         }
 
-        /* H2 Section Headings with Visual Accent Line */
+        /* H2 Section Headings (Authoritative 27px Desktop Presence) */
         .single-post .entry-content h2,
         .single-job_listing .entry-content h2,
         .entry-content h2,
@@ -164,33 +227,33 @@ function tj360_human_design_and_schemas_head(): void {
         .tj360-job h2,
         .tj360-rich-job-container h2,
         .content-conclusion h2 {
-            font-family: var(--tj-font-stack) !important;
+            font-family: var(--tj-font-heading) !important;
             color: var(--tj-heading) !important;
-            font-size: 1.38rem !important;
+            font-size: 1.68rem !important; /* ~27px */
             font-weight: 800 !important;
-            line-height: 1.35 !important;
+            line-height: 1.32 !important;
             letter-spacing: -0.018em !important;
-            margin-top: 2.25rem !important;
-            margin-bottom: 0.85rem !important;
-            padding-bottom: 0.45rem !important;
+            margin-top: 2.35rem !important;
+            margin-bottom: 0.95rem !important;
+            padding-bottom: 0.5rem !important;
             border-bottom: 2px solid var(--tj-border) !important;
         }
 
-        /* H3 Sub-headings */
+        /* H3 Sub-headings (Clear 20.5px Typographic Step-Down) */
         .single-post .entry-content h3,
         .single-job_listing .entry-content h3,
         .entry-content h3,
         .tj360-job-detail h3,
         .tj360-job h3,
         .tj360-rich-job-container h3 {
-            font-family: var(--tj-font-stack) !important;
+            font-family: var(--tj-font-heading) !important;
             color: #1e293b !important;
-            font-size: 1.16rem !important;
+            font-size: 1.28rem !important; /* ~20.5px */
             font-weight: 750 !important;
-            line-height: 1.4 !important;
+            line-height: 1.38 !important;
             letter-spacing: -0.012em !important;
-            margin-top: 1.75rem !important;
-            margin-bottom: 0.65rem !important;
+            margin-top: 1.85rem !important;
+            margin-bottom: 0.7rem !important;
         }
 
         /* Strong / Bold Emphasis */
@@ -198,164 +261,548 @@ function tj360_human_design_and_schemas_head(): void {
         .entry-content b,
         .single-post .entry-content strong,
         .tj360-job-detail strong {
-            font-weight: 700 !important;
+            font-weight: 800 !important;
             color: var(--tj-heading) !important;
         }
 
-        /* Lists & Bullet Points */
+        /* Lists & Bullet Points: Clean, Normal Upright, Eliminate Ugly Theme Chevron */
+        .single .site-main .entry-content ul li::before,
+        .single-job .site-content .site-main .entry-content ul li::before,
+        .entry-content ul li::before {
+            display: none !important;
+            background: none !important;
+            content: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
         .single-post .entry-content ul,
         .single-job_listing .entry-content ul,
         .entry-content ul,
         .tj360-job-detail ul,
         .tj360-desc-body ul {
-            margin: 1rem 0 1.6rem !important;
-            padding-left: 1.5rem !important;
+            margin: 1.25rem 0 1.75rem !important;
+            padding-left: 1.75rem !important;
+            list-style: disc !important;
         }
         .single-post .entry-content li,
         .single-job_listing .entry-content li,
         .entry-content li,
         .tj360-job-detail li,
         .tj360-desc-body li {
+            display: list-item !important;
             font-family: var(--tj-font-stack) !important;
-            font-size: 15.5px !important;
-            font-weight: 400 !important;
-            line-height: 1.75 !important;
+            font-size: 16px !important;
+            font-weight: 550 !important;
+            font-style: normal !important;
+            line-height: 1.72 !important;
             color: var(--tj-text-main) !important;
-            margin-bottom: 0.55rem !important;
+            margin-bottom: 0.65rem !important;
+            padding-left: 0.25rem !important;
+        }
+
+        /* Strong Emphasis */
+        .entry-content strong,
+        .entry-content b,
+        .entry-content strong em,
+        .entry-content em strong,
+        .single-post .entry-content strong,
+        .tj360-job-detail strong {
+            font-weight: 700 !important;
+            font-style: normal !important;
+            color: var(--tj-heading) !important;
+        }
+
+        /* High-End Employer Compliance & Candidate Policies Box */
+        .content-conclusion {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-left: 4px solid #2563eb !important;
+            border-radius: 12px !important;
+            padding: 24px 28px !important;
+            margin: 32px 0 24px 0 !important;
+            box-shadow: 0 4px 14px -2px rgba(15, 23, 42, 0.04) !important;
+        }
+        .content-conclusion ul {
+            list-style: none !important;
+            padding-left: 0 !important;
+            margin: 0 !important;
+        }
+        .content-conclusion ul li {
+            display: block !important;
+            position: relative !important;
+            padding-left: 26px !important;
+            margin-bottom: 15px !important;
+            font-family: var(--tj-font-stack) !important;
+            font-size: 15px !important;
+            font-weight: 550 !important;
+            font-style: normal !important;
+            line-height: 1.7 !important;
+            color: #334155 !important;
+        }
+        .content-conclusion ul li:last-child {
+            margin-bottom: 0 !important;
+        }
+        .content-conclusion ul li::before {
+            content: "✓" !important;
+            position: absolute !important;
+            left: 0 !important;
+            top: 2px !important;
+            color: #2563eb !important;
+            font-weight: 800 !important;
+            font-size: 14px !important;
+            background: none !important;
+            display: inline-block !important;
+            width: auto !important;
+            height: auto !important;
+        }
+        .content-conclusion strong,
+        .content-conclusion b {
+            color: #0f172a !important;
+            font-weight: 700 !important;
+            font-style: normal !important;
+        }
+        .content-conclusion em,
+        .content-conclusion i,
+        .content-conclusion span {
+            font-style: normal !important;
+            font-size: inherit !important;
         }
 
         /* ============================================================
-           3. CONTENT HYPERLINKS VS BUTTONS SEPARATION (CRITICAL FIX)
+           PERFECT AD ALIGNMENT & CALCULATOR IMMUNITY SYSTEM (v7.8.0)
+           ============================================================ */
+        /* Outer Ad Containers: Mathematically Centered via Flexbox with Safe Margins */
+        .google-auto-placed,
+        ins.adsbygoogle,
+        .adsbygoogle,
+        .tj360-ad-slot,
+        .tj360-calc-ad-slot,
+        .code-block {
+            clear: both !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-top: 28px !important;
+            margin-bottom: 32px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            position: relative !important;
+            z-index: 2 !important;
+            max-width: 100% !important;
+            text-align: center !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Prevent Margin Stacking on Nested Ad Units */
+        .google-auto-placed ins.adsbygoogle,
+        .tj360-ad-slot ins.adsbygoogle,
+        .tj360-calc-ad-slot ins.adsbygoogle,
+        .code-block ins.adsbygoogle {
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* Perfect Center Alignment for Google AdSense Iframes & Host Elements */
+        div[id^="aswift_"],
+        iframe[id^="aswift_"],
+        div[id^="google_ads_iframe_"],
+        iframe[id^="google_ads_iframe_"] {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            display: block !important;
+            max-width: 100% !important;
+            text-align: center !important;
+        }
+
+        /* Curated Calculator Ad Slot Card */
+        .tj360-calc-ad-slot {
+            background: #f8fafc !important;
+            border: 1.5px solid #e2e8f0 !important;
+            border-radius: 16px !important;
+            padding: 16px 14px 14px !important;
+            max-width: 980px !important;
+            width: 100% !important;
+            margin: 28px auto !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.02) !important;
+        }
+
+        .tj360-calc-ad-slot .tj360-ad-label,
+        .tj360-ad-slot .tj360-ad-label {
+            display: block !important;
+            font-family: var(--tj-font-stack, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.08em !important;
+            text-transform: uppercase !important;
+            color: #94a3b8 !important;
+            margin-bottom: 10px !important;
+            line-height: 1 !important;
+            text-align: center !important;
+        }
+
+        .tj360-calc-ad-slot ins.adsbygoogle {
+            min-height: 90px !important;
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        /* CALCULATOR IMMUNITY: Never allow Auto Ads to disrupt interactive calculator controls */
+        .tj360-calculator-root .tj360-calc-grid > .google-auto-placed,
+        .tj360-calculator-root .tj360-calc-card .google-auto-placed,
+        .tj360-calculator-root .tj360-col-grid .google-auto-placed,
+        .tj360-calculator-root .tj360-payslip-grid .google-auto-placed,
+        .tj360-calculator-root .tj360-tabs-box .google-auto-placed,
+        .tj360-calculator-root #old-regime-inputs .google-auto-placed,
+        .tj360-calculator-root .tj360-calc-hero .google-auto-placed {
+            display: none !important;
+        }
+
+        /* ============================================================
+           UNIVERSAL METADATA GRID, TABLE & UI AD IMMUNITY SHIELD (v8.0.0)
+           ============================================================ */
+        /* 1. Strict suppression of any Auto Ads inside Job Specification grids, tables, and UI cards */
+        .tj-facts .google-auto-placed,
+        .tj-fact .google-auto-placed,
+        dl.tj-facts > .google-auto-placed,
+        .tj360-spec-card .google-auto-placed,
+        .tj360-spec-grid .google-auto-placed,
+        .job-overview .google-auto-placed,
+        .job_listing-overview .google-auto-placed,
+        .single_job_listing .overview .google-auto-placed,
+        .company_header .google-auto-placed,
+        .tj-source .google-auto-placed,
+        .tj-apply .google-auto-placed,
+        .tj360-cta-btn .google-auto-placed,
+        .single-job_listing .application_button .google-auto-placed,
+        .tj360-salary-teaser .google-auto-placed,
+        .tj360-share-bar .google-auto-placed,
+        .tj360-alert-card .google-auto-placed,
+        .tj360-similar-roles .google-auto-placed,
+        .site-header .google-auto-placed,
+        #masthead .google-auto-placed,
+        .header-main .google-auto-placed,
+        .header-t .google-auto-placed,
+        .breadcrumb-wrap .google-auto-placed,
+        .entry-header .google-auto-placed,
+        .page-header .google-auto-placed,
+        table .google-auto-placed,
+        .google-auto-placed:empty {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            max-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
+            pointer-events: none !important;
+        }
+
+        /* 2. STRICT GRID INTEGRITY: Only .tj-fact items are permitted within dl.tj-facts */
+        dl.tj-facts > :not(.tj-fact) {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+
+        /* 3. Site Header & Navigation Z-Index Security (Immunity against Top Overlap) */
+        #masthead,
+        .site-header,
+        .header-main,
+        .header-t {
+            position: relative !important;
+            z-index: 999999 !important;
+        }
+
+        /* Category Archive and Taxonomy Page Header Container */
+        .site-content header.page-header,
+        header.page-header {
+            clear: both !important;
+            display: block !important;
+            margin-top: 40px !important;
+            margin-bottom: 26px !important;
+            padding-top: 14px !important;
+            position: relative !important;
+            z-index: 10 !important;
+            text-align: center !important;
+        }
+
+        /* Category Archive Title */
+        .page-title,
+        .site-content header.page-header .page-title {
+            font-family: var(--tj-font-heading) !important;
+            color: var(--tj-heading) !important;
+            font-size: clamp(26px, 4vw, 36px) !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+            letter-spacing: -0.025em !important;
+            clear: both !important;
+            display: block !important;
+            margin-top: 18px !important;
+            margin-bottom: 16px !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* Single Post and Job Listing Entry Header */
+        header.entry-header,
+        .single .site-main article header.entry-header,
+        .single-post header.entry-header,
+        .single-job_listing header.entry-header {
+            clear: both !important;
+            display: block !important;
+            margin-top: 30px !important;
+            margin-bottom: 24px !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* H1 Title on Single Posts and Pages */
+        h1.entry-title,
+        .single-post h1.entry-title,
+        .single-post .entry-header h1,
+        .single-job_listing h1.entry-title {
+            font-family: var(--tj-font-heading) !important;
+            color: var(--tj-heading) !important;
+            font-size: clamp(24px, 3.5vw, 34px) !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+            letter-spacing: -0.025em !important;
+            clear: both !important;
+            display: block !important;
+            margin-top: 14px !important;
+            margin-bottom: 1.25rem !important;
+            position: relative !important;
+            z-index: 10 !important;
+        }
+
+        /* Standardized High-CTR Ad Slot Card (Industry Benchmark) */
+        .tj360-ad-slot {
+            background: #f8fafc !important;
+            border: 1px solid #e2e8f0 !important;
+            border-radius: 12px !important;
+            padding: 16px 14px 12px !important;
+            box-sizing: border-box !important;
+            max-width: 760px !important;
+            width: 100% !important;
+            margin: 28px auto !important;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02) !important;
+            text-align: center !important;
+            clear: both !important;
+        }
+
+        .tj360-ad-slot-leaderboard {
+            margin-top: 18px !important;
+            margin-bottom: 28px !important;
+        }
+
+        .tj360-ad-slot-incontent {
+            margin-top: 32px !important;
+            margin-bottom: 32px !important;
+        }
+
+        .tj360-ad-slot-footer {
+            margin-top: 32px !important;
+            margin-bottom: 24px !important;
+        }
+
+        .tj360-ad-label {
+            display: block !important;
+            font-family: var(--tj-font-stack) !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.1em !important;
+            text-transform: uppercase !important;
+            color: #94a3b8 !important;
+            margin-bottom: 10px !important;
+            line-height: 1 !important;
+            text-align: center !important;
+        }
+
+        /* ============================================================
+           3. INDUSTRY-BENCHMARK EDITORIAL HYPERLINKS & CTA ARCHITECTURE (v7.7.0)
            ============================================================ */
 
-        /* Standard text links: ONLY style links that do NOT have button styles or backgrounds */
-        .entry-content p a:not([style*="background"]):not([class*="btn"]):not([class*="button"]):not([class*="chip"]):not([class*="teaser"]):not([class*="badge"]),
-        .entry-content li a:not([style*="background"]):not([class*="btn"]):not([class*="button"]) {
-            color: var(--tj-accent) !important;
-            font-weight: 500 !important;
+        /* STRICT IN-TEXT HYPERLINKS: All links inside paragraphs and list items MUST be clean text links.
+           Never allow background colors, box padding, or borders on body text links! */
+        .entry-content p a,
+        .entry-content li a,
+        .tj360-job-detail p a,
+        .tj360-job-detail li a,
+        .tj360-pillar-article p a,
+        .tj360-pillar-article li a,
+        .tj360-desc-body p a,
+        .tj360-desc-body li a,
+        .single-post .entry-content p a,
+        .single-post .entry-content li a,
+        .content-conclusion p a,
+        .content-conclusion li a {
+            background: transparent !important;
+            background-color: transparent !important;
+            color: #2563eb !important; /* WCAG AAA Blue 600 */
+            font-weight: 600 !important;
             text-decoration: underline !important;
             text-decoration-color: #93c5fd !important;
             text-underline-offset: 3px !important;
             text-decoration-thickness: 1.5px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+            display: inline !important;
+            line-height: inherit !important;
+            vertical-align: baseline !important;
             transition: color 0.15s ease, text-decoration-color 0.15s ease !important;
         }
-        .entry-content p a:not([style*="background"]):not([class*="btn"]):not([class*="button"]):not([class*="chip"]):not([class*="teaser"]):not([class*="badge"]):hover,
-        .entry-content li a:not([style*="background"]):not([class*="btn"]):not([class*="button"]):hover {
-            color: var(--tj-accent-hover) !important;
-            text-decoration-color: var(--tj-accent-hover) !important;
+        .entry-content p a:hover,
+        .entry-content li a:hover,
+        .tj360-job-detail p a:hover,
+        .tj360-job-detail li a:hover,
+        .tj360-pillar-article p a:hover,
+        .tj360-pillar-article li a:hover,
+        .tj360-desc-body p a:hover,
+        .tj360-desc-body li a:hover,
+        .single-post .entry-content p a:hover,
+        .single-post .entry-content li a:hover,
+        .content-conclusion p a:hover,
+        .content-conclusion li a:hover {
+            color: #1d4ed8 !important; /* Deep Blue 700 */
+            text-decoration-color: #1d4ed8 !important;
+            background: transparent !important;
+            background-color: transparent !important;
         }
 
         /* ============================================================
-           4. UNIVERSAL BUTTON & CTA RESTORATION (100% VISIBLE TEXT)
+           4. DEDICATED ACTION BUTTONS & CTAS (SCOPED, HIGH-CONTRAST)
            ============================================================ */
 
-        /* Protect all button-style links from link-color overwrites */
-        .entry-content a[style*="background"],
-        .entry-content a[class*="btn"],
-        .entry-content a[class*="button"],
+        /* Standalone button classes and tool container items ONLY */
+        .entry-content a.tj360-cta-btn,
+        .entry-content a.tj360-btn,
+        .entry-content a.tj-apply-btn,
+        .entry-content a.tj360-salary-teaser-btn,
+        .entry-content a.tj-human-chip,
         .entry-content .btn,
         .entry-content .button,
-        .tj360-job-detail a[style*="background"],
+        .tj360-tools-box a,
+        .tj-callout-tools a,
         .tj360-human-btn,
         .tj360-sticky-btn,
-        .tj360-salary-teaser-btn,
+        .tj360-alert-btn,
         .tj-btn-share-wa,
-        .tj-btn-share-tg,
-        .tj360-alert-btn {
-            color: #ffffff !important;
-            text-decoration: none !important;
-            font-weight: 700 !important;
-            letter-spacing: -0.01em !important;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.12) !important;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1) !important;
-            transition: all 0.15s ease !important;
+        .tj-btn-share-tg {
             display: inline-flex !important;
             align-items: center !important;
             justify-content: center !important;
+            text-decoration: none !important;
+            font-weight: 700 !important;
+            letter-spacing: -0.01em !important;
+            border-radius: 8px !important;
+            transition: all 0.18s ease !important;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08) !important;
+            cursor: pointer !important;
+            text-shadow: none !important;
         }
-        .entry-content a[style*="background"]:hover,
-        .entry-content a[class*="btn"]:hover,
-        .entry-content a[class*="button"]:hover,
+        .entry-content a.tj360-cta-btn:hover,
+        .entry-content a.tj360-btn:hover,
+        .entry-content a.tj-apply-btn:hover,
+        .entry-content a.tj360-salary-teaser-btn:hover,
+        .entry-content a.tj-human-chip:hover,
         .entry-content .btn:hover,
         .entry-content .button:hover,
-        .tj360-job-detail a[style*="background"]:hover,
+        .tj360-tools-box a:hover,
+        .tj-callout-tools a:hover,
         .tj360-human-btn:hover,
         .tj360-sticky-btn:hover,
-        .tj360-salary-teaser-btn:hover,
         .tj360-alert-btn:hover {
-            color: #ffffff !important;
-            text-decoration: none !important;
             transform: translateY(-1px) !important;
-            box-shadow: 0 6px 16px rgba(0,0,0,0.16) !important;
-            opacity: 0.95 !important;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.14) !important;
+            text-decoration: none !important;
         }
 
-        /* Top Specifications Card: Primary Apply Button */
+        /* Primary Apply Buttons (Specifications Hero & Bottom Apply Card) */
+        .tj360-job-detail .tj-apply-btn,
         .tj360-job-detail a[href*="rubrik"],
         .tj360-job-detail a[href*="greenhouse"],
         .tj360-job-detail a[href*="myworkday"],
         .tj360-job-detail a[href*="lever"],
         .tj360-job-detail a[href*="smartrecruiters"],
-        .tj360-job-detail a[style*="2563eb"],
-        .tj360-job-detail a[style*="linear-gradient"] {
+        .tj360-primary-cta,
+        .single-job_listing .application_button {
             background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
             color: #ffffff !important;
-            text-decoration: none !important;
-            font-weight: 700 !important;
             font-size: 1.05rem !important;
+            font-weight: 700 !important;
             padding: 14px 38px !important;
             border-radius: 10px !important;
             box-shadow: 0 4px 14px rgba(37,99,235,0.35) !important;
+            border: none !important;
+        }
+        .tj360-job-detail .tj-apply-btn:hover,
+        .tj360-primary-cta:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+            color: #ffffff !important;
+            box-shadow: 0 6px 18px rgba(37,99,235,0.45) !important;
         }
 
-        /* Tools Buttons (ATS CV Builder & In-Hand Calculator) */
-        .entry-content a[href*="cv-builder"] {
-            background: #2563eb !important;
+        /* Salary Teaser Callout Banner Button */
+        .tj360-salary-teaser-btn {
+            background: #16a34a !important;
             color: #ffffff !important;
-            text-decoration: none !important;
+            padding: 8px 18px !important;
+            font-size: 13.5px !important;
             font-weight: 700 !important;
-            border-radius: 8px !important;
-            padding: 10px 18px !important;
+            border-radius: 6px !important;
+            border: none !important;
         }
-        .entry-content a[href*="calculator"] {
-            background: #059669 !important;
+        .tj360-salary-teaser-btn:hover {
+            background: #15803d !important;
             color: #ffffff !important;
-            text-decoration: none !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            padding: 10px 18px !important;
         }
 
-        /* Official Employer Portal Apply CTA */
-        .entry-content a[style*="059669"],
-        .entry-content a[style*="16a34a"] {
-            background: #059669 !important;
+        /* 1-Click Social Share Buttons */
+        .tj-btn-share-wa {
+            background: #25d366 !important;
             color: #ffffff !important;
-            text-decoration: none !important;
-            font-weight: 700 !important;
-            border-radius: 10px !important;
-            box-shadow: 0 4px 14px rgba(5,150,105,0.25) !important;
+            padding: 6px 14px !important;
+            font-size: 12.5px !important;
+            border: none !important;
+        }
+        .tj-btn-share-tg {
+            background: #0088cc !important;
+            color: #ffffff !important;
+            padding: 6px 14px !important;
+            font-size: 12.5px !important;
+            border: none !important;
         }
 
         /* Copy Link Button */
         .tj-btn-share-copy {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 6px !important;
             background: #ffffff !important;
-            border: 1px solid #cbd5e1 !important;
-            color: #475569 !important;
-            padding: 6px 12px !important;
+            border: 1.5px solid #cbd5e1 !important;
+            color: #334155 !important;
+            padding: 6px 14px !important;
             border-radius: 6px !important;
             font-weight: 600 !important;
             cursor: pointer !important;
             font-size: 12.5px !important;
             box-shadow: none !important;
             text-shadow: none !important;
+            transition: all 0.15s ease !important;
         }
         .tj-btn-share-copy:hover {
             background: #f8fafc !important;
             color: #0f172a !important;
+            border-color: #94a3b8 !important;
         }
 
         /* ============================================================
@@ -413,6 +860,128 @@ function tj360_human_design_and_schemas_head(): void {
             display: none;
         }
         @media (max-width: 768px) {
+            /* 1. Mobile Body Copy: Crisp 16px with Tighter 1.62 Line-Height (Zero Double-Spacing Fatigue) */
+            .single-post .entry-content,
+            .single-post .entry-content p,
+            .single-job_listing .entry-content,
+            .single-job_listing .entry-content p,
+            .entry-content,
+            .entry-content p,
+            .tj360-job-detail,
+            .tj360-job-detail p,
+            .tj360-rich-job-container,
+            .tj360-rich-job-container p,
+            .tj360-pillar-article,
+            .tj360-pillar-article p,
+            .tj360-job,
+            .tj360-job p,
+            .tj360-desc-body,
+            .tj360-desc-body p,
+            .content-conclusion,
+            .content-conclusion p {
+                font-size: 16px !important;
+                line-height: 1.62 !important;
+                letter-spacing: -0.004em !important;
+                margin-bottom: 1.15rem !important;
+            }
+
+            .single-post .entry-content li,
+            .single-job_listing .entry-content li,
+            .entry-content li,
+            .tj360-job-detail li,
+            .tj360-desc-body li {
+                font-size: 15.5px !important;
+                line-height: 1.6 !important;
+                margin-bottom: 0.5rem !important;
+            }
+
+            /* 2. Mobile Heading Hierarchy (Proportionate Scaling) */
+            h1.entry-title,
+            .single-post h1.entry-title,
+            .single-post .entry-header h1,
+            .single-job_listing h1.entry-title,
+            .page-title {
+                font-size: 25px !important;
+                line-height: 1.3 !important;
+                margin-top: 10px !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .single-post .entry-content h2,
+            .single-job_listing .entry-content h2,
+            .entry-content h2,
+            .tj360-job-detail h2,
+            .tj360-job h2,
+            .tj360-rich-job-container h2,
+            .content-conclusion h2 {
+                font-size: 21.5px !important;
+                line-height: 1.35 !important;
+                margin-top: 1.85rem !important;
+                margin-bottom: 0.75rem !important;
+                padding-bottom: 0.35rem !important;
+            }
+
+            .single-post .entry-content h3,
+            .single-job_listing .entry-content h3,
+            .entry-content h3,
+            .tj360-job-detail h3,
+            .tj360-job h3,
+            .tj360-rich-job-container h3 {
+                font-size: 17.5px !important;
+                line-height: 1.4 !important;
+                margin-top: 1.45rem !important;
+                margin-bottom: 0.55rem !important;
+            }
+
+            /* 3. Mobile Tables (Salary Breakdowns & Tech Stack Matrices: Compact 13px, No Truncation) */
+            .entry-content table,
+            .tj360-pillar-article table {
+                font-size: 13px !important;
+            }
+            .entry-content table th,
+            .entry-content table td,
+            .tj360-pillar-article table th,
+            .tj360-pillar-article table td {
+                padding: 8px 10px !important;
+                line-height: 1.45 !important;
+            }
+
+            /* 4. Mobile Meta & Social Share Touch Targets */
+            .tj360-human-meta {
+                font-size: 12px !important;
+                gap: 6px !important;
+                padding-bottom: 8px !important;
+                margin-bottom: 12px !important;
+            }
+            .tj360-share-bar {
+                gap: 6px !important;
+            }
+            .tj360-share-bar span {
+                font-size: 11.5px !important;
+                width: 100% !important;
+                margin-bottom: 4px !important;
+            }
+            .tj-btn-share-wa,
+            .tj-btn-share-tg,
+            .tj-btn-share-copy {
+                padding: 7px 12px !important;
+                font-size: 12px !important;
+                flex: 1 1 auto !important;
+                text-align: center !important;
+                min-height: 36px !important;
+            }
+
+            /* 5. Mobile Ad Margin Tuning (Compact, Non-Intrusive Spacing) */
+            .google-auto-placed,
+            ins.adsbygoogle,
+            .adsbygoogle,
+            .tj360-ad-slot,
+            .code-block {
+                margin-top: 24px !important;
+                margin-bottom: 28px !important;
+            }
+
+            /* 6. Mobile Bottom-Docked Sticky Apply Bar */
             .tj360-sticky-apply-bar {
                 display: flex;
                 position: fixed;
@@ -449,7 +1018,7 @@ function tj360_human_design_and_schemas_head(): void {
             }
             .tj360-sticky-sub {
                 font-size: 11.5px;
-                color: #64748b;
+                color: #475569;
                 white-space: nowrap;
                 overflow: hidden;
                 text-overflow: ellipsis;
@@ -654,21 +1223,41 @@ function tj360_human_formatter_and_monetizer($content) {
     // 1. ELIMINATE DUPLICATE SCHEMA: Strip any raw upstream JSON-LD inside post body
     $content = preg_replace('/<script type=[\'"]application\/ld\+json[\'"][^>]*>.*?<\/script>/si', '', $content);
 
-    // 2. UNBLOCK GOOGLE ADSENSE AUTO ADS: Remove sweeping google-anno-skip
+    // 2. UNIVERSAL GOOGLE AUTO ADS EXCLUSION TAGGING: Protect all structured metadata, cards and tables
+    // Protect Job Specification grids and individual cells from automated ad intrusion
     $content = str_replace(
-        ['class="tj360-rich-job-container google-anno-skip"', 'class="tj360-pillar-article google-anno-skip"', 'class="tj360-job google-anno-skip"', 'data-google-anno-skip="true"'],
-        ['class="tj360-rich-job-container"', 'class="tj360-pillar-article"', 'class="tj360-job"', ''],
+        array('<dl class="tj-facts"', "<dl class='tj-facts'"),
+        '<dl class="tj-facts google-anno-skip" data-google-anno-skip="true"',
+        $content
+    );
+    $content = str_replace(
+        array('<div class="tj-fact"', "<div class='tj-fact'"),
+        '<div class="tj-fact google-anno-skip" data-google-anno-skip="true"',
+        $content
+    );
+    $content = str_replace(
+        array('<div class="tj360-spec-card"', "<div class='tj360-spec-card'"),
+        '<div class="tj360-spec-card google-anno-skip" data-google-anno-skip="true"',
+        $content
+    );
+    $content = str_replace(
+        array('<div class="tj360-spec-grid"', "<div class='tj360-spec-grid'"),
+        '<div class="tj360-spec-grid google-anno-skip" data-google-anno-skip="true"',
+        $content
+    );
+    $content = str_replace(
+        array('<div class="tj-source"', "<div class='tj-source'"),
+        '<div class="tj-source google-anno-skip" data-google-anno-skip="true"',
+        $content
+    );
+    $content = str_replace(
+        array('<div class="tj-apply"', "<div class='tj-apply'"),
+        '<div class="tj-apply google-anno-skip" data-google-anno-skip="true"',
         $content
     );
 
-    // 3. STRIP ALL EMOJIS & AI TROPES via Direct Byte Replacement
-    $emojis_to_strip = [
-        "\xF0\x9F\x9A\x80", "\xF0\x9F\x9F\xA2", "\xF0\x9F\x93\x8D", "\xF0\x9F\x92\xB0",
-        "\xF0\x9F\x8E\x93", "\xF0\x9F\x93\x9D", "\xF0\x9F\x9B\xA1\xEF\xB8\x8F", "\xF0\x9F\x9B\xA1",
-        "\xE2\x9A\xA1", "\xF0\x9F\x92\xBB", "\xE2\x98\x81\xEF\xB8\x8F", "\xE2\x98\x81",
-        "\xF0\x9F\x94\x8D", "\xF0\x9F\x91\x89", "\xF0\x9F\x93\xCC", "\xF0\x9F\x8F\xA2"
-    ];
-    $content = str_replace($emojis_to_strip, '', $content);
+    // 3. STRIP ALL EMOJIS & PICTOGRAPHS (Universal UTF-8 Regex)
+    $content = preg_replace('/[\x{10000}-\x{10FFFF}\x{2600}-\x{27BF}\x{2300}-\x{23FF}\x{2B50}-\x{2B55}\x{FE0E}\x{FE0F}]/u', '', $content);
 
     // Humanize text labels
     $human_label_replacements = [
@@ -709,27 +1298,31 @@ function tj360_human_formatter_and_monetizer($content) {
     }
     if (!$comp) $comp = 'Verified Employer';
 
+    // Resolve location
+    $loc = get_post_meta($post->ID, '_job_location', true) ?: get_post_meta($post->ID, 'geolocation_city', true);
+    if (!$loc) $loc = 'India / Remote';
+
     // 1. Human Top Metadata Bar (Safe &middot; entity)
-    $human_meta_header = '<div class="tj360-human-meta" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#64748b;">
+    $human_meta_header = '<div class="tj360-human-meta google-anno-skip" data-google-anno-skip="true" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#64748b;">
         <div>
             <span style="color:#059669;font-weight:600;">Verified Opening</span> &middot; Sourced from official employer portal
         </div>
         <div>
-            <a href="' . home_url('/editorial-policy/') . '" style="color:#64748b;text-decoration:none;font-size:12.5px;">Editorial Standards &rarr;</a>
+            <a href="' . home_url('/editorial-policy/') . '" style="color:#475569;text-decoration:none;font-size:12.5px;font-weight:500;">Editorial Standards &rarr;</a>
         </div>
     </div>';
 
     // 2. 1-Click Viral Sharing Bar (WhatsApp, Telegram, Copy Link)
     $share_msg = rawurlencode("Hiring Alert: {$title} at {$comp}\n\nCheck details and apply here: {$url}");
-    $share_bar = '<div class="tj360-share-bar">
-        <span style="color:#64748b;font-weight:600;font-size:12.5px;">Share with Batch &amp; Groups:</span>
+    $share_bar = '<div class="tj360-share-bar google-anno-skip" data-google-anno-skip="true">
+        <span style="color:#475569;font-weight:600;font-size:12.5px;">Share with Batch &amp; Groups:</span>
         <a href="https://api.whatsapp.com/send?text=' . $share_msg . '" target="_blank" rel="noopener" class="tj-btn-share-wa">WhatsApp</a>
         <a href="https://t.me/share/url?url=' . $enc_url . '&text=' . rawurlencode("Hiring: " . $title) . '" target="_blank" rel="noopener" class="tj-btn-share-tg">Telegram</a>
         <button type="button" class="tj-btn-share-copy" onclick="navigator.clipboard.writeText(\'' . esc_js($url) . '\');this.innerText=\'Copied!\';setTimeout(()=>this.innerText=\'Copy Link\',2000);">Copy Link</button>
     </div>';
 
     // 3. Dynamic Take-Home Salary Teaser Callout
-    $salary_teaser = '<div class="tj360-salary-teaser">
+    $salary_teaser = '<div class="tj360-salary-teaser google-anno-skip" data-google-anno-skip="true">
         <div style="font-size:14px;color:#166534;line-height:1.5;">
             <strong>Estimated In-Hand Salary:</strong> Typical take-home pay for this role is <strong>&#8377;65,000 &ndash; &#8377;1,25,000 / mo</strong> under New Tax Regime (FY 26&ndash;27).
         </div>
@@ -737,9 +1330,9 @@ function tj360_human_formatter_and_monetizer($content) {
     </div>';
 
     // 4. Job Alert Capture Widget (Clean DOM with dedicated event handler)
-    $alert_widget = '<div class="tj360-alert-card">
+    $alert_widget = '<div class="tj360-alert-card google-anno-skip" data-google-anno-skip="true">
         <div style="font-size:16px;font-weight:700;color:#0f172a;margin-bottom:4px;">Get Notified for Similar Openings</div>
-        <div style="font-size:13.5px;color:#64748b;margin-bottom:14px;">Join 15,000+ tech engineers getting weekly verified off-campus &amp; lateral hiring alerts.</div>
+        <div style="font-size:13.5px;color:#475569;margin-bottom:14px;">Join 15,000+ tech engineers getting weekly verified off-campus &amp; lateral hiring alerts.</div>
         <form class="tj360-alert-form" id="tj360-sub-form">
             <input type="email" id="tj360-sub-email" placeholder="Enter your email address" class="tj360-alert-input" required />
             <input type="hidden" id="tj360-sub-cat" value="' . esc_attr($comp) . '" />
@@ -752,7 +1345,7 @@ function tj360_human_formatter_and_monetizer($content) {
     </div>';
 
     // 5. Mobile Bottom-Docked Sticky Apply Bar & Interactive Script
-    $sticky_bar = '<div class="tj360-sticky-apply-bar" id="tj360-sticky-apply">
+    $sticky_bar = '<div class="tj360-sticky-apply-bar google-anno-skip" data-google-anno-skip="true" id="tj360-sticky-apply">
         <div class="tj360-sticky-info">
             <div class="tj360-sticky-title">' . esc_html($title) . '</div>
             <div class="tj360-sticky-sub">' . esc_html($comp) . ' &middot; ' . esc_html($loc) . '</div>
@@ -772,7 +1365,51 @@ function tj360_human_formatter_and_monetizer($content) {
                 }
             }, {passive: true});
         }
-        // 2. Candidate Job Alert AJAX Handler
+        // 2. UNIVERSAL AD IMMUNITY SENTINEL: Real-time purge of any Auto Ads in metadata tables or cards
+        function tj360_purge_illegal_ads() {
+            var badSelectors = [
+                "dl.tj-facts .google-auto-placed",
+                "dl.tj-facts > :not(.tj-fact)",
+                ".tj-fact .google-auto-placed",
+                ".tj360-spec-card .google-auto-placed",
+                ".tj360-spec-grid .google-auto-placed",
+                ".job-overview .google-auto-placed",
+                ".job_listing-overview .google-auto-placed",
+                ".single_job_listing .overview .google-auto-placed",
+                ".tj360-salary-teaser .google-auto-placed",
+                ".tj360-share-bar .google-auto-placed",
+                ".tj360-alert-card .google-auto-placed",
+                ".tj-apply .google-auto-placed",
+                "#masthead .google-auto-placed",
+                ".site-header .google-auto-placed",
+                ".header-main .google-auto-placed",
+                ".breadcrumb-wrap .google-auto-placed",
+                ".entry-header .google-auto-placed"
+            ];
+            for (var i = 0; i < badSelectors.length; i++) {
+                var els = document.querySelectorAll(badSelectors[i]);
+                for (var j = 0; j < els.length; j++) {
+                    var el = els[j];
+                    if (el && el.parentNode) {
+                        el.style.display = "none";
+                        el.parentNode.removeChild(el);
+                    }
+                }
+            }
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", tj360_purge_illegal_ads);
+        } else {
+            tj360_purge_illegal_ads();
+        }
+        if (window.MutationObserver) {
+            var obs = new MutationObserver(function() {
+                tj360_purge_illegal_ads();
+            });
+            obs.observe(document.body || document.documentElement, { childList: true, subtree: true });
+        }
+
+        // 3. Candidate Job Alert AJAX Handler
         var form = document.getElementById("tj360-sub-form");
         if (form) {
             form.addEventListener("submit", function(e) {
@@ -799,7 +1436,7 @@ function tj360_human_formatter_and_monetizer($content) {
     </script>';
 
     // Ad Slots
-    $ad_top = '<div class="tj360-ad-slot">
+    $ad_top = '<div class="tj360-ad-slot tj360-ad-slot-leaderboard">
         <span class="tj360-ad-label">Advertisement</span>
         <ins class="adsbygoogle"
              style="display:block"
@@ -809,7 +1446,7 @@ function tj360_human_formatter_and_monetizer($content) {
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>';
 
-    $ad_mid = '<div class="tj360-ad-slot" style="margin:26px auto;">
+    $ad_mid = '<div class="tj360-ad-slot tj360-ad-slot-incontent">
         <span class="tj360-ad-label">Advertisement</span>
         <ins class="adsbygoogle"
              style="display:block"
@@ -819,7 +1456,7 @@ function tj360_human_formatter_and_monetizer($content) {
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>';
 
-    $ad_bottom = '<div class="tj360-ad-slot">
+    $ad_bottom = '<div class="tj360-ad-slot tj360-ad-slot-footer">
         <span class="tj360-ad-label">Advertisement</span>
         <ins class="adsbygoogle"
              style="display:block"
@@ -830,7 +1467,7 @@ function tj360_human_formatter_and_monetizer($content) {
     </div>';
 
     // Human Link Chips
-    $internal_links = '<div class="tj360-similar-roles" style="margin:36px 0 20px;padding:22px 0 10px;border-top:1px solid #e2e8f0;">
+    $internal_links = '<div class="tj360-similar-roles google-anno-skip" data-google-anno-skip="true" style="margin:36px 0 20px;padding:22px 0 10px;border-top:1px solid #e2e8f0;">
         <h4 style="margin:0 0 12px;font-size:13.5px;color:#475569;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">Explore Similar Roles &amp; Tools:</h4>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <a href="' . home_url('/jobs/') . '" class="tj-human-chip">All Tech Jobs</a>
@@ -860,14 +1497,23 @@ function tj360_human_formatter_and_monetizer($content) {
     return $human_meta_header . $share_bar . $ad_top . $body_with_mid_ad . $alert_widget . $ad_bottom . $internal_links . $sticky_bar;
 }
 
-// 7. CLEANUP CALCULATOR & HUB MARKUP POST-WPAUTOP
+// 7. PERMANENT WPAUTOP & WPTEXTURIZE DISABLE FOR CALCULATORS (v7.8.0)
+add_action('template_redirect', 'tj360_disable_wpautop_on_tools');
+function tj360_disable_wpautop_on_tools() {
+    if (is_page(array(20489, 19921, 19881, 169714)) || is_page(array('in-hand-salary-calculator', 'salary-calculator', 'tech-salary-calculator', 'salary-tools'))) {
+        remove_filter('the_content', 'wpautop');
+        remove_filter('the_content', 'wptexturize');
+    }
+}
+
 add_filter('the_content', 'tj360_clean_calculator_markup', 99);
 function tj360_clean_calculator_markup($content) {
-    if (is_page() && (strpos($content, 'tj360-calculator-root') !== false || strpos($content, 'tj360-hub-root') !== false)) {
-        $content = preg_replace('/<p>\s*<\/p>/', '', $content);
-        $content = preg_replace('/<p>\s*(<\/?(?:div|section|table|tr|td|thead|tbody|th|button|ul|li|details|summary|h[1-6]|select|input)[^>]*>)\s*<\/p>/is', '$1', $content);
-        $content = preg_replace('/(<\/?(?:button|span)[^>]*>)\s*<br\s*\/?>/is', '$1', $content);
-        $content = preg_replace('/<br\s*\/?>\s*(<\/?(?:button|span)[^>]*>)/is', '$1', $content);
+    if (is_page(array(20489, 19921, 19881, 169714)) || (is_page() && (strpos($content, 'tj360-calculator-root') !== false || strpos($content, 'tj360-hub-root') !== false))) {
+        $content = str_replace(
+            array('<p></p>', '<p> </p>', '<p>&nbsp;</p>', '<p><br></p>', '<p><br/></p>', '<p><br /></p>', '&#038;&#038;'),
+            array('', '', '', '', '', '', '&&'),
+            $content
+        );
     }
     return $content;
 }
@@ -889,4 +1535,21 @@ function tj360_inject_mid_ad($html, $ad) {
         return $first_half . $ad . $second_half;
     }
     return $html;
+}
+
+// 6. DYNAMIC CONTENT TYPOGRAPHY SANITIZER (Strip legacy 8pt & forced italics from scraped descriptions)
+add_filter('the_content', 'tj360_sanitize_content_typography', 20);
+function tj360_sanitize_content_typography($content) {
+    if (!is_singular(['post', 'job_listing'])) {
+        return $content;
+    }
+    // Strip micro font-size (8pt, 9pt, 10pt)
+    $content = preg_replace('/font-size:\s*[0-9]+(?:\.[0-9]+)?(?:pt|px);?/i', '', $content);
+    // Strip forced italics
+    $content = preg_replace('/font-style:\s*italic;?/i', '', $content);
+    // Strip inline fonts
+    $content = preg_replace('/font-family:\s*[^;"]+;?/i', '', $content);
+    // Clean empty style attributes
+    $content = str_replace(['style=""', 'style=" "', 'style="  "'], '', $content);
+    return $content;
 }

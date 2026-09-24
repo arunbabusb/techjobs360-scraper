@@ -107,16 +107,7 @@ CORE_CATEGORY_MAP = {
 }
 
 def get_or_create_category_ids():
-    cat_map = CORE_CATEGORY_MAP.copy()
-    try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/categories?per_page=100", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=20) as res:
-            existing = json.loads(res.read())
-            for c in existing:
-                cat_map[c['slug']] = c['id']
-    except Exception as e:
-        log(f"Dynamic category fetch note (using pre-mapped IDs): {e}")
-    return cat_map
+    return CORE_CATEGORY_MAP.copy()
 
 def resolve_job_categories(title, company, location, cat_map):
     t = str(title).lower()
@@ -330,12 +321,12 @@ def generate_rich_seo_job_content(job):
     </style>
 
     <!-- Top Specifications Card -->
-    <div class="tj360-spec-card">
+    <div class="tj360-spec-card google-anno-skip" data-google-anno-skip="true">
         <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; border-bottom: 1px solid #f1f5f9; padding-bottom: 12px;">
             <h3 style="margin: 0; font-size: 17px; font-weight: 700; color: #0f172a;">Role Overview &amp; Key Details</h3>
             <span style="background: #f0fdf4; color: #166534; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 6px; border: 1px solid #bbf7d0;">Verified Opening</span>
         </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: 14px;">
+        <div class="tj360-spec-grid google-anno-skip" data-google-anno-skip="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; font-size: 14px;">
             <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Company</span><br /><strong style="color: #0f172a; font-weight: 700; font-size: 15px;">{company}</strong></div>
             <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Location</span><br /><strong style="color: #0f172a; font-weight: 700; font-size: 15px;">{location}</strong></div>
             <div><span style="color: #64748b; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600;">Salary / CTC</span><br /><strong style="color: #059669; font-weight: 700; font-size: 15px;">{salary}</strong></div>
@@ -352,7 +343,7 @@ def generate_rich_seo_job_content(job):
     {ai_content}
 
     <!-- Career Suite Tools Integration -->
-    <div class="tj360-tools-box">
+    <div class="tj360-tools-box google-anno-skip" data-google-anno-skip="true">
         <div style="flex: 1 1 280px;">
             <h4 style="margin: 0 0 4px 0; font-size: 15px; font-weight: 700; color: #0f172a;">Application Tools</h4>
             <p style="margin: 0; font-size: 13.5px; color: #64748b; line-height: 1.5;">Check estimated take-home pay or create a tailored ATS resume for this role.</p>
@@ -364,7 +355,7 @@ def generate_rich_seo_job_content(job):
     </div>
 
     <!-- Official Apply CTA Button -->
-    <div style="text-align: center; margin: 32px 0 16px 0; width: 100%;">
+    <div class="tj-apply google-anno-skip" data-google-anno-skip="true" style="text-align: center; margin: 32px 0 16px 0; width: 100%;">
         <a href="{apply_url}" target="_blank" rel="noopener noreferrer" class="tj360-cta-btn">Apply on Company Website &rarr;</a>
         <div style="font-size: 12.5px; color: #64748b; margin-top: 8px;">Applications are processed directly through the official employer portal.</div>
     </div>
@@ -700,6 +691,7 @@ def fetch_direct_scraped_jobs(limit=30):
     return scraped_jobs
 
 EXISTING_POST_TITLES = set()
+PRELOAD_DONE = False
 
 def is_tech_role(title):
     t_lower = title.lower()
@@ -719,13 +711,14 @@ def is_tech_role(title):
     ])
 
 def preload_existing_titles():
-    global EXISTING_POST_TITLES
-    if EXISTING_POST_TITLES:
+    global EXISTING_POST_TITLES, PRELOAD_DONE
+    if PRELOAD_DONE:
         return
+    PRELOAD_DONE = True
     log("Pre-loading recent published job titles from WordPress for O(1) deduplication...")
     try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=50&_fields=title", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=25) as res:
+        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=30&_fields=title", headers=wp_headers())
+        with urllib.request.urlopen(req, timeout=15) as res:
             posts = json.loads(res.read())
             for p in posts:
                 t = p.get("title", {}).get("rendered", "")
@@ -738,7 +731,7 @@ def preload_existing_titles():
 
 def job_exists(title):
     global EXISTING_POST_TITLES
-    if not EXISTING_POST_TITLES:
+    if not PRELOAD_DONE:
         preload_existing_titles()
     t_clean = html.unescape(title).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
     if t_clean in EXISTING_POST_TITLES:

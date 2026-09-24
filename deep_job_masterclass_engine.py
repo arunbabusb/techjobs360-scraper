@@ -109,8 +109,8 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     <!-- Section 1: Specifications Card -->
     <h2 id="section-specs" style="font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 40px; letter-spacing: -0.02em;">1. Verified Job Specifications & Executive Snapshot</h2>
-    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 14.5px;">
+    <div class="tj360-spec-card google-anno-skip" data-google-anno-skip="true" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 24px; margin: 20px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        <div class="tj360-spec-grid google-anno-skip" data-google-anno-skip="true" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-size: 14.5px;">
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0;">
                 <span style="color: #334155; font-weight: 700; font-size: 13px; font-weight: 600;">Hiring Enterprise:</span><br>
                 <strong style="color: #0f172a; font-size: 16px; font-weight: 700;">{company}</strong>
@@ -268,7 +268,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </p>
 
     <div style="overflow-x: auto; margin: 20px 0;">
-        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
+        <table class="google-anno-skip" data-google-anno-skip="true" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
             <thead>
                 <tr style="background: #1e293b; color: #ffffff;">
                     <th style="padding: 12px 16px;">Component</th>
@@ -317,7 +317,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </div>
 
     <!-- Career Suite Utilities Box -->
-    <div style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 16px; padding: 28px; text-align: center; margin: 36px 0;">
+    <div class="tj360-tools-box google-anno-skip" data-google-anno-skip="true" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 16px; padding: 28px; text-align: center; margin: 36px 0;">
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #1e40af;">Calculate Your Exact In-Hand Salary</h3>
         <p style="margin: 0 0 18px 0; font-size: 15px; color: #1e293b; font-weight: 550;">Simulate customized packages, toggle Old vs New tax regimes, and calculate city-wise deductions in real time.</p>
         <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #2563eb; color: #ffffff; padding: 12px 28px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; display: inline-block; box-shadow: 0 4px 12px rgba(37,99,235,0.25);">Launch Salary Calculator &rarr;</a>
@@ -329,7 +329,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         Submitting an application via cold job board portals gives you a ~3% interview conversion rate. Obtaining an internal employee referral at {company} boosts your interview callback rate to <strong>over 40%</strong>.
     </p>
 
-    <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; margin: 20px 0;">
+    <div class="google-anno-skip" data-google-anno-skip="true" style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 12px; padding: 22px; margin: 20px 0;">
         <h4 style="margin: 0 0 10px 0; font-size: 16px; font-weight: 700; color: #0f172a;">Proven 3-Sentence LinkedIn Cold Referral Script:</h4>
         <div style="background: #f8fafc; border-left: 3px solid #16a34a; padding: 14px 18px; font-style: italic; font-size: 14px; color: #1e293b; font-weight: 550; line-height: 1.6;">
             "Hi [Name], I noticed your inspiring work on the engineering team at {company}. I have 3+ years of experience building high-throughput microservices using {primary_languages}, and recently deployed a project matching the tech stack for Job ID #[Insert ID] ({role_name}). If you're open to reviewing my ATS-formatted resume, I'd be incredibly grateful for an internal referral!"
@@ -339,7 +339,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <!-- Section 8: FAQ & Apply -->
     <h2 id="section-faq" style="font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 44px; letter-spacing: -0.02em;">8. Frequently Asked Questions (FAQ)</h2>
     
-    <div style="display: flex; flex-direction: column; gap: 18px; margin: 20px 0 36px 0;">
+    <div class="google-anno-skip" data-google-anno-skip="true" style="display: flex; flex-direction: column; gap: 18px; margin: 20px 0 36px 0;">
         <div>
             <h4 style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px;">Q1: What is the interview cooling-off / cooldown period at {company}?</h4>
             <p style="font-size: 14.5px; color: #1e293b; font-weight: 550; margin: 0; line-height: 1.6;">
@@ -355,7 +355,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </div>
 
     <!-- Official Apply CTA -->
-    <div style="text-align: center; margin: 40px 0 20px 0; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
+    <div class="tj-apply google-anno-skip" data-google-anno-skip="true" style="text-align: center; margin: 40px 0 20px 0; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);">
         <h3 style="margin: 0 0 10px 0; font-size: 22px; font-weight: 800; color: #0f172a;">Ready to Apply for {title}?</h3>
         <p style="margin: 0 0 20px 0; font-size: 15px; color: #334155; font-weight: 700;">Direct application gateway with zero intermediary fees. Verified official employer link.</p>
         <a href="{apply_url}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block; box-shadow: 0 4px 18px rgba(37,99,235,0.35);">Apply on Official Career Portal &rarr;</a>
