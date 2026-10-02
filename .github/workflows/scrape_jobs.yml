@@ -1,55 +1,17 @@
-name: TechJobs360 — Daily Job Scraper & Publisher
-
-# Previously this ran techjobs360_pipeline.py, whose run_pipeline() only loaded
-# categories and warmed the cache — it never fetched or published a job. It now
-# runs collect_and_publish.py, which actually collects from the ATS sources and
-# publishes.
+name: TechJobs360 — Daily MNC Jobs Scraper
 
 on:
   schedule:
-    # 06:00 IST (00:30 UTC) daily. One run a day is enough: the per-domain caps
-    # in collect_and_publish.py are sized against a 30-run month, and ATS boards
-    # do not turn over fast enough to justify polling three times a day.
+    # Runs at 6:00 AM IST (00:30 UTC), 12:00 PM IST (06:30 UTC), 6:00 PM IST (12:30 UTC)
     - cron: '30 0 * * *'
-  workflow_dispatch:
-    inputs:
-      dry_run:
-        description: 'Collect and report without publishing'
-        type: boolean
-        default: false
-      limit:
-        description: 'Max jobs to publish this run (blank = domain caps decide)'
-        type: string
-        default: ''
-      with_apify:
-        description: 'Also pull MNC jobs from the paid Apify source'
-        type: boolean
-        default: false
-      refresh_boards:
-        description: 'Re-probe ATS boards and refresh the company registry first'
-        type: boolean
-        default: false
-      no_caps:
-        description: 'Ignore per-domain caps (for a first-time backfill, not daily runs)'
-        type: boolean
-        default: false
-      ignore_seen:
-        description: 'Republish jobs already in the ledger (needed once, to move jobs published as posts over to job listings)'
-        type: boolean
-        default: false
-
-# Two runs publishing at once would double-post: each reads published_jobs.json
-# before the other has written it back.
-concurrency:
-  group: techjobs360-publish
-  cancel-in-progress: false
+    - cron: '30 6 * * *'
+    - cron: '30 12 * * *'
+  workflow_dispatch:   # Allow manual trigger from GitHub UI
 
 jobs:
-  collect-and-publish:
+  scrape-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: write   # to commit the refreshed published-jobs ledger
+    timeout-minutes: 15
 
     steps:
       - name: Checkout repository
@@ -60,80 +22,26 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Refresh ATS board registry
-        if: inputs.refresh_boards
-        env:
-          PYTHONIOENCODING: "utf-8"
-        run: python discover_ats_boards.py
+      - name: Install System Fonts (for 1200x675 Hero Cards)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-freefont-ttf
 
-      - name: Collect and publish jobs
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run TechJobs360 MNC Pipeline
         env:
-          TECHJOBS_WP_URL:           ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME:      ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD:  ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
-          TELEGRAM_BOT_TOKEN:        ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID:          ${{ secrets.TELEGRAM_CHAT_ID }}
-          INDEXNOW_KEY:              ${{ secrets.INDEXNOW_KEY }}
-          # Optional. Absent, the paid source is skipped and the free ATS
-          # scraper runs alone — the workflow still succeeds.
-          APIFY_TOKEN:               ${{ secrets.APIFY_TOKEN }}
-          APIFY_MAX_JOBS:            ${{ vars.APIFY_MAX_JOBS || '35' }}
+          TECHJOBS_WP_URL:  ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
+          APIFY_API_KEY:    ${{ secrets.APIFY_API_KEY }}
           PYTHONIOENCODING: "utf-8"
         run: |
-          ARGS=""
-          if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
-          if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
-          if [ "${{ inputs.with_apify }}" = "true" ]; then ARGS="$ARGS --with-apify"; fi
-          if [ "${{ inputs.no_caps }}" = "true" ]; then ARGS="$ARGS --no-caps"; fi
-          if [ "${{ inputs.ignore_seen }}" = "true" ]; then ARGS="$ARGS --ignore-seen"; fi
-          echo "Running: python collect_and_publish.py $ARGS"
-          python collect_and_publish.py $ARGS 2>&1 | tee pipeline.log
-
-      - name: Commit published-jobs ledger
-        if: ${{ !inputs.dry_run }}
-        run: |
-          # published_jobs.json is how the next run knows not to re-post a role
-          # that is still open. Losing it means re-publishing everything.
-          if [ -z "$(git status --porcelain published_jobs.json ats_companies.json)" ]; then
-            echo "No ledger changes to commit."
-            exit 0
-          fi
-
-          git config user.name  "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
-          # Anything else pushing to the branch while this run publishes — a
-          # merged PR, another workflow's commit — used to make this push bounce
-          # and leave the ledger uncommitted, which silently re-opens the
-          # duplicate problem the ledger exists to prevent. Reconcile against
-          # whatever landed and retry. The ledger is a set of apply URLs, so the
-          # two sides do not really conflict: the answer is the union.
-          for attempt in 1 2 3 4 5; do
-            git add published_jobs.json ats_companies.json
-            if git diff --cached --quiet; then
-              echo "Ledger already up to date with the remote."
-              exit 0
-            fi
-            git commit -m "chore: update published-jobs ledger [skip ci]"
-
-            if git push; then
-              echo "Ledger pushed on attempt $attempt."
-              exit 0
-            fi
-
-            echo "Push rejected; reconciling with the remote (attempt $attempt)."
-            git fetch origin "$GITHUB_REF_NAME"
-            ours_ledger="$(mktemp)"
-            ours_boards="$(mktemp)"
-            git show HEAD:published_jobs.json > "$ours_ledger"
-            git show HEAD:ats_companies.json  > "$ours_boards"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-            cp "$ours_boards" ats_companies.json
-            python reconcile_ledger.py "$ours_ledger"
-          done
-
-          echo "::error::Could not push the published-jobs ledger after 5 attempts."
-          exit 1
+          python techjobs360_pipeline.py
 
       - name: Upload run log
         if: always()

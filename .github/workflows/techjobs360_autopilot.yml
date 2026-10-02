@@ -2,15 +2,8 @@ name: TechJobs360 24/7 Autopilot Ingestion, Career Blog & SEO Sentinel
 
 on:
   schedule:
-    # Twice daily, not every two hours.
-    #
-    # The 2-hourly schedule fired 12 publish runs a day. Combined with a
-    # template that made every job page 73-92% textually identical to the last,
-    # that cadence was the single strongest scaled-content-abuse signal the site
-    # emitted: high-volume, machine-generated, near-duplicate pages. ATS boards
-    # do not refresh often enough to justify it either — most runs re-scraped
-    # the same postings and published nothing.
-    - cron: '30 0,12 * * *'
+    # Runs every 2 hours (at minute 0) 24/7/365 for 100 Years
+    - cron: '0 */2 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
 
 jobs:
@@ -40,6 +33,8 @@ jobs:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
@@ -61,7 +56,7 @@ jobs:
 
       - name: Execute 100-Year Google Search Console Sentinel Audit
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
