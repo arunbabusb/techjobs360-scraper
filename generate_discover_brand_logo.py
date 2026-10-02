@@ -305,22 +305,22 @@ def get_fonts():
     
     if font_bold and font_reg:
         return {
-            "lettermark": ImageFont.truetype(font_bold, 160),
-            "company": ImageFont.truetype(font_bold, 68),
+            "lettermark": ImageFont.truetype(font_bold, 96),
+            "company": ImageFont.truetype(font_bold, 44),
             "watermark": ImageFont.truetype(font_reg, 15)
         }
     else:
         try:
             return {
-                "lettermark": ImageFont.load_default(size=120),
-                "company": ImageFont.load_default(size=50),
+                "lettermark": ImageFont.load_default(size=72),
+                "company": ImageFont.load_default(size=36),
                 "watermark": ImageFont.load_default(size=14)
             }
         except TypeError:
             def_font = ImageFont.load_default()
             return {"lettermark": def_font, "company": def_font, "watermark": def_font}
 
-def fetch_official_logo(domain: str, target_size: int = 240) -> Image.Image | None:
+def fetch_official_logo(domain: str, target_size: int = 150) -> Image.Image | None:
     sources = [
         f"https://www.google.com/s2/favicons?domain={domain}&sz=256",
         f"https://unavatar.io/{domain}",
@@ -372,12 +372,23 @@ def generate_discover_brand_card(
         b = int(25 * (1 - t) + 39 * t)
         draw.line([(0, y), (W, y)], fill=(r, g, b, 255))
 
-    # 2. Ambient Radial Glow behind the central emblem (expanded to 420px radius)
+    # Calculate Balanced Center Sizing (Safe margins on all aspect ratios)
+    sq_size = 220
+    text_gap = 22
+    td = ImageDraw.Draw(card)
+    comp_bbox = td.textbbox((0, 0), company_name, font=fonts["company"])
+    comp_h = comp_bbox[3] - comp_bbox[1]
+    
+    total_group_h = sq_size + text_gap + comp_h
+    sq_x = (W - sq_size) // 2
+    sq_y = (H - total_group_h) // 2 - 6 # Perfectly vertically centered!
+
+    # 2. Ambient Radial Glow behind the central emblem
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     glow_draw = ImageDraw.Draw(glow)
-    cx, cy = W // 2, 290
-    for rad in range(420, 0, -15):
-        alpha = int(35 * (1 - rad / 420))
+    cx, cy = W // 2, sq_y + (sq_size // 2)
+    for rad in range(360, 0, -12):
+        alpha = int(40 * (1 - rad / 360))
         glow_draw.ellipse(
             [(cx - rad, cy - rad), (cx + rad, cy + rad)],
             fill=(col1[0], col1[1], col1[2], alpha)
@@ -401,25 +412,20 @@ def generate_discover_brand_card(
     )
     card = Image.alpha_composite(card, border_layer)
 
-    # 4. Hero Central Emblem: Expanded to 340px (Hero Prominence!)
-    sq_size = 340
-    sq_x = (W - sq_size) // 2
-    sq_y = 95
-
-    # Squircle Drop Shadow
+    # 4. Squircle Drop Shadow
     sq_shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sq_shadow_draw = ImageDraw.Draw(sq_shadow)
     sq_shadow_draw.rounded_rectangle(
-        [(sq_x - 6, sq_y + 12), (sq_x + sq_size + 6, sq_y + sq_size + 24)],
-        radius=68,
-        fill=(0, 0, 0, 160)
+        [(sq_x - 4, sq_y + 8), (sq_x + sq_size + 4, sq_y + sq_size + 18)],
+        radius=48,
+        fill=(0, 0, 0, 180)
     )
-    sq_shadow = sq_shadow.filter(ImageFilter.GaussianBlur(20))
+    sq_shadow = sq_shadow.filter(ImageFilter.GaussianBlur(16))
     card = Image.alpha_composite(card, sq_shadow)
 
     official_logo = None
     if preferred_mode in ["logo", "auto"]:
-        official_logo = fetch_official_logo(domain, target_size=240)
+        official_logo = fetch_official_logo(domain, target_size=150)
 
     use_official = (preferred_mode == "logo" and official_logo) or (preferred_mode == "auto" and official_logo is not None)
 
@@ -427,13 +433,13 @@ def generate_discover_brand_card(
     emblem_draw = ImageDraw.Draw(emblem_layer)
 
     if use_official and official_logo:
-        # Crisp White container for official brand logo (Hero Size)
+        # Crisp White container for official brand logo
         emblem_draw.rounded_rectangle(
             [(sq_x, sq_y), (sq_x + sq_size, sq_y + sq_size)],
-            radius=68,
+            radius=48,
             fill=(255, 255, 255, 255),
             outline=(255, 255, 255, 240),
-            width=4
+            width=3
         )
         card = Image.alpha_composite(card, emblem_layer)
         lw, lh = official_logo.size
@@ -441,7 +447,7 @@ def generate_discover_brand_card(
         ly = sq_y + (sq_size - lh) // 2
         card.paste(official_logo, (lx, ly), official_logo)
     else:
-        # Signature Monogram / Lettermark in Brand Color (Hero Size)
+        # Signature Monogram / Lettermark in Brand Color
         squircle_img = Image.new("RGBA", (sq_size, sq_size), (0, 0, 0, 0))
         sq_img_draw = ImageDraw.Draw(squircle_img)
         
@@ -454,46 +460,45 @@ def generate_discover_brand_card(
             
         mask = Image.new("L", (sq_size, sq_size), 0)
         mask_draw = ImageDraw.Draw(mask)
-        mask_draw.rounded_rectangle([(0, 0), (sq_size, sq_size)], radius=68, fill=255)
+        mask_draw.rounded_rectangle([(0, 0), (sq_size, sq_size)], radius=48, fill=255)
         
         # White border around squircle
         emblem_draw.rounded_rectangle(
             [(sq_x - 2, sq_y - 2), (sq_x + sq_size + 2, sq_y + sq_size + 2)],
-            radius=70,
+            radius=50,
             outline=(255, 255, 255, 240),
-            width=4
+            width=3
         )
         card = Image.alpha_composite(card, emblem_layer)
         card.paste(squircle_img, (sq_x, sq_y), mask)
 
-        # Draw Extra-Large Bold Letters (160pt!)
+        # Draw Bold, Perfectly Scaled Letters (96pt)
         text_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         t_draw = ImageDraw.Draw(text_layer)
         bbox = t_draw.textbbox((0, 0), letters, font=fonts["lettermark"])
         tw = bbox[2] - bbox[0]
         th = bbox[3] - bbox[1]
         tx = sq_x + (sq_size - tw) // 2 - bbox[0]
-        ty = sq_y + (sq_size - th) // 2 - bbox[1] - 8
+        ty = sq_y + (sq_size - th) // 2 - bbox[1] - 4
         
-        t_draw.text((tx + 4, ty + 5), letters, font=fonts["lettermark"], fill=(0, 0, 0, 120))
+        t_draw.text((tx + 3, ty + 4), letters, font=fonts["lettermark"], fill=(0, 0, 0, 130))
         t_draw.text((tx, ty), letters, font=fonts["lettermark"], fill=(255, 255, 255, 255))
         card = Image.alpha_composite(card, text_layer)
 
-    # 5. Prominent Company Name (Large 68pt Font!)
+    # 5. Prominent Company Name (Centered right below emblem)
     text_elements = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     td = ImageDraw.Draw(text_elements)
 
-    comp_bbox = td.textbbox((0, 0), company_name, font=fonts["company"])
     cw = comp_bbox[2] - comp_bbox[0]
     cx_pos = (W - cw) // 2 - comp_bbox[0]
-    cy_pos = sq_y + sq_size + 35
+    cy_pos = sq_y + sq_size + text_gap
     td.text((cx_pos, cy_pos), company_name, font=fonts["company"], fill=(255, 255, 255, 255))
 
     # 6. Subtle watermark at very bottom
     wm_text = "techjobs360.com  •  Direct Engineering Careers"
     wm_bbox = td.textbbox((0, 0), wm_text, font=fonts["watermark"])
     wm_w = wm_bbox[2] - wm_bbox[0]
-    td.text(((W - wm_w) // 2, H - 38), wm_text, font=fonts["watermark"], fill=(75, 85, 99, 180))
+    td.text(((W - wm_w) // 2, H - 36), wm_text, font=fonts["watermark"], fill=(75, 85, 99, 160))
 
     card = Image.alpha_composite(card, text_elements)
 
