@@ -420,8 +420,78 @@ def attach_featured_card(post_id, company, title):
             )
             with urllib.request.urlopen(u_req, timeout=25) as u_resp:
                 log(f"  [DISCOVER CARD] Attached 1200x675 Media ID {media_id} to Post {post_id}")
+            return media_id
+        return None
     except Exception as e:
         log(f"  [CARD NOTE] {e}")
+        return None
+
+def publish_wp_job_manager_listing(job, post_url, media_id, content):
+    """Publish the role directly to WP Job Manager (used by JobScout theme homepage & /jobs/)."""
+    try:
+        title = html.unescape(sanitize_job_input(job['title'])).replace('&#8211;', '–').replace('&#038;', '&').strip()
+        company = html.unescape(sanitize_job_input(job.get('company', 'Top Tech MNC'))).strip()
+        location = html.unescape(sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India'))).strip()
+        apply_url = job.get('apply_url') or post_url
+        
+        full_title = f"{title} at {company}" if " at " not in title else title
+        
+        # Taxonomy mapping
+        t_low = (full_title + " " + location).lower()
+        cat_id = 62 # Software Engineering
+        if any(k in t_low for k in ["ai", "machine learning", "data science", "data engineer", "deep learning"]):
+            cat_id = 84
+        elif any(k in t_low for k in ["cloud", "devops", "sre", "infrastructure"]):
+            cat_id = 85
+        elif any(k in t_low for k in ["backend", "java", "golang", "python"]):
+            cat_id = 80
+        elif any(k in t_low for k in ["frontend", "react", "angular", "ui/ux", "web developer"]):
+            cat_id = 83
+        elif any(k in t_low for k in ["full stack", "fullstack"]):
+            cat_id = 87
+        elif any(k in t_low for k in ["qa", "testing", "tester", "quality"]):
+            cat_id = 71
+        elif any(k in t_low for k in ["product manager", "product management"]):
+            cat_id = 809
+            
+        type_id = 2 # Full Time
+        if "remote" in t_low:
+            type_id = 51
+        elif "intern" in t_low:
+            type_id = 6
+        elif any(k in t_low for k in ["fresher", "graduate", "trainee"]):
+            type_id = 784
+            
+        is_remote = 1 if "remote" in t_low else 0
+        
+        jl_payload = {
+            "title": full_title,
+            "content": content,
+            "status": "publish",
+            "featured_media": media_id or 0,
+            "job-categories": [cat_id],
+            "job-types": [type_id],
+            "meta": {
+                "_company_name": company,
+                "_job_location": location,
+                "_application": apply_url,
+                "_remote_position": is_remote,
+                "_filled": 0,
+                "_featured": 0
+            }
+        }
+        
+        req = urllib.request.Request(
+            f"{WP_URL}/?rest_route=/wp/v2/job-listings",
+            data=json.dumps(jl_payload).encode('utf-8'),
+            headers=wp_headers(),
+            method='POST'
+        )
+        with urllib.request.urlopen(req, timeout=30) as res:
+            res_data = json.loads(res.read())
+            log(f"  [JOB LISTING] Published ID {res_data.get('id')} to WP Job Manager (Theme Homepage & /jobs/)")
+    except Exception as e:
+        log(f"  [JOB LISTING NOTE] {e}")
 
 def publish_job_post(job, cat_map):
     title = html.unescape(sanitize_job_input(job['title'])).replace('&#8211;', '–').replace('&#038;', '&').strip()
@@ -463,7 +533,10 @@ def publish_job_post(job, cat_map):
             EXISTING_POST_TITLES.add(title.strip().lower())
             
             # Attach Benchmarked 1200x675 Card
-            attach_featured_card(post_id, company, title)
+            media_id = attach_featured_card(post_id, company, title)
+            
+            # Synchronize to WP Job Manager (Theme Homepage & /jobs/)
+            publish_wp_job_manager_listing(job, post_url, media_id, content)
             
             # Submit to IndexNow & Broadcast
             submit_to_indexnow(post_url)
