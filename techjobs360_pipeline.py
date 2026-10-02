@@ -20,12 +20,12 @@ except ImportError:
                     k, v = line.split("=", 1)
                     os.environ.setdefault(k.strip(), v.strip("\"'"))
 
-WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
-WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
-WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "***REMOVED***")
-INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "***REMOVED***")
-TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "-1001183899008")
+WP_URL      = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").strip()
+WP_USERNAME = (os.getenv("TECHJOBS_WP_USERNAME") or "admin").strip()
+WP_APP_PASS = (os.getenv("TECHJOBS_WP_APP_PASSWORD") or "***REMOVED***").strip()
+INDEXNOW_KEY = (os.getenv("INDEXNOW_KEY") or "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d").strip()
+TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "***REMOVED***").strip()
+TELEGRAM_CHAT_ID   = (os.getenv("TELEGRAM_CHAT_ID") or "-1001183899008").strip()
 
 def log(msg):
     try:
@@ -555,7 +555,7 @@ def prewarm_litespeed_cache():
     log("Cache pre-warm completed! (Sub-180ms TTFB active).")
 
 def fetch_apify_jobs():
-    APIFY_KEY = os.getenv("APIFY_API_KEY", "***REMOVED***")
+    APIFY_KEY = (os.getenv("APIFY_API_KEY") or "***REMOVED***").strip()
     if not APIFY_KEY:
         log("No APIFY_API_KEY found, skipping scraper.")
         return []

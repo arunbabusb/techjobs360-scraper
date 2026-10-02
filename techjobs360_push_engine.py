@@ -50,9 +50,9 @@ def load_env():
     return env
 
 ENV = load_env()
-WEBPUSHR_KEY = ENV.get("WEBPUSHR_KEY", "")
-WEBPUSHR_AUTH_TOKEN = ENV.get("WEBPUSHR_AUTH_TOKEN", "")
-WP_URL = ENV.get("TECHJOBS_WP_URL", "https://www.techjobs360.com").rstrip("/")
+WEBPUSHR_KEY = (os.getenv("WEBPUSHR_KEY") or ENV.get("WEBPUSHR_KEY", "")).strip()
+WEBPUSHR_AUTH_TOKEN = (os.getenv("WEBPUSHR_AUTH_TOKEN") or ENV.get("WEBPUSHR_AUTH_TOKEN", "")).strip()
+WP_URL = (os.getenv("TECHJOBS_WP_URL") or ENV.get("TECHJOBS_WP_URL", "https://www.techjobs360.com")).rstrip("/")
 TECHJOBS_ICON = "https://www.techjobs360.com/wp-content/uploads/2026/08/cropped-techjobs360-logo-1.png"
 
 # Default target destination is homepage

@@ -34,21 +34,21 @@ jobs:
 
       - name: Ingest & Publish Fresh Tech Jobs
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || 'admin' }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || '***REMOVED***' }}
-          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY || '***REMOVED***' }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN || '***REMOVED***' }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID || '-1001183899008' }}
-          WEBPUSHR_KEY: ${{ secrets.WEBPUSHR_KEY || '4a74ddd840b8bbb630ba9779e7e9add8' }}
-          WEBPUSHR_AUTH_TOKEN: ${{ secrets.WEBPUSHR_AUTH_TOKEN || '124305' }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          WEBPUSHR_KEY: ${{ secrets.WEBPUSHR_KEY }}
+          WEBPUSHR_AUTH_TOKEN: ${{ secrets.WEBPUSHR_AUTH_TOKEN }}
         run: |
           python techjobs360_pipeline.py
 
       - name: Check & Broadcast Webpushr Push Notifications
         env:
-          WEBPUSHR_KEY: ${{ secrets.WEBPUSHR_KEY || '4a74ddd840b8bbb630ba9779e7e9add8' }}
-          WEBPUSHR_AUTH_TOKEN: ${{ secrets.WEBPUSHR_AUTH_TOKEN || '124305' }}
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || 'https://www.techjobs360.com' }}
+          WEBPUSHR_KEY: ${{ secrets.WEBPUSHR_KEY }}
+          WEBPUSHR_AUTH_TOKEN: ${{ secrets.WEBPUSHR_AUTH_TOKEN }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
         run: |
           python techjobs360_push_engine.py --check
