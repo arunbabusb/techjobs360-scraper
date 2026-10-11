@@ -47,6 +47,13 @@ jobs:
         run: |
           python techjobs360_pipeline.py
 
+      - name: Ensure /jobs/ page shows the listing
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: python ensure_jobs_page.py
+
       - name: Check & Broadcast Webpushr Push Notifications
         env:
           WEBPUSHR_KEY: ${{ secrets.WEBPUSHR_KEY }}
