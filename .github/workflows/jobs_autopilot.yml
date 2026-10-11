@@ -11,6 +11,8 @@ jobs:
     name: Autonomous Job Ingestion & Broadcasting
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout Repository
@@ -52,3 +54,17 @@ jobs:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
         run: |
           python techjobs360_push_engine.py --check
+
+      - name: Persist push state (prevents re-announcing the same jobs)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add push_state.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update push state [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME"
+          done
+          echo "::error::Could not push push_state.json after 5 attempts."
+          exit 1
