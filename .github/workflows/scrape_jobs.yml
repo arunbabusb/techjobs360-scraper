@@ -45,8 +45,6 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           GEMINI_API_KEY:   ${{ secrets.GEMINI_API_KEY }}
           APIFY_API_KEY:    ${{ secrets.APIFY_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           PYTHONIOENCODING: "utf-8"
         run: |
           python techjobs360_pipeline.py
