@@ -2,6 +2,7 @@ import os
 import sys
 import time
 import urllib.request
+import urllib.error
 import urllib.parse
 import json
 import base64
@@ -529,8 +530,9 @@ def publish_job_post(job, cat_map):
             post_id = res_data.get('id')
             post_url = res_data.get('link')
             log(f"  [OK] Published High-SEO Job: ID {post_id} -> {post_url}")
-            global EXISTING_POST_TITLES
-            EXISTING_POST_TITLES.add(title.strip().lower())
+            EXISTING_POST_TITLES.add(_clean_title(title))
+            if job.get('apply_url'):
+                EXISTING_APPLY_URLS.add(_clean_url(job['apply_url']))
             
             # Attach Benchmarked 1200x675 Card
             media_id = attach_featured_card(post_id, company, title)
@@ -741,11 +743,11 @@ def fetch_direct_scraped_jobs(limit=30):
 
                     jid = j["id"]
                     full_t = f"{j['title']} at {b['name']}"
-                    if job_exists(full_t):
+                    app_url = j.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
+                    if job_exists(full_t, app_url):
                         continue
 
                     content = j.get("content", "")
-                    app_url = j.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
                     
                     scraped_jobs.append({
                         "title": full_t,
@@ -764,7 +766,32 @@ def fetch_direct_scraped_jobs(limit=30):
     return scraped_jobs
 
 EXISTING_POST_TITLES = set()
+EXISTING_APPLY_URLS = set()
 PRELOAD_DONE = False
+
+# How far back the duplicate check looks. Every run publishes up to ~30 jobs and
+# the workflows run many times a day, so the window must cover weeks of output,
+# not one run. (The old check only loaded the last 30 blog posts, so after a
+# single run every earlier job looked new again and was re-published, giving
+# 15+ copies of the same opening.)
+DEDUP_PAGES = int(os.getenv("TJ360_DEDUP_PAGES", "60"))  # x100 items per type
+
+
+def _clean_title(t):
+    return (html.unescape(t or "").strip().lower()
+            .replace('&#8211;', '-').replace('&amp;', '&')
+            .replace('&#8217;', "'").replace('–', '-').replace('’', "'"))
+
+
+def _clean_url(u):
+    """Normalise an apply URL so tracking params and trailing slashes don't hide a dupe."""
+    if not u:
+        return ""
+    try:
+        p = urllib.parse.urlsplit(u.strip())
+        return f"{p.netloc.lower()}{p.path.rstrip('/')}".lower()
+    except Exception:
+        return u.strip().lower()
 
 def is_tech_role(title):
     t_lower = title.lower()
@@ -783,30 +810,59 @@ def is_tech_role(title):
         "sap", "firmware", "embedded", "technical support", "web", "mobile", "android", "ios", "fde"
     ])
 
+def _preload_type(route, with_meta):
+    """Load titles (and apply URLs for job listings) of recent items of one type."""
+    loaded = 0
+    fields = "title,meta" if with_meta else "title"
+    for page in range(1, DEDUP_PAGES + 1):
+        url = (f"{WP_URL}/?rest_route=/wp/v2/{route}&per_page=100&page={page}"
+               f"&status=publish,draft,pending,future&context=edit&_fields={fields}")
+        try:
+            req = urllib.request.Request(url, headers=wp_headers())
+            with urllib.request.urlopen(req, timeout=60) as res:
+                items = json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 400:  # past the last page
+                break
+            raise
+        if not items:
+            break
+        for p in items:
+            title = p.get("title") or {}
+            t = title.get("raw") or title.get("rendered") or ""
+            if t:
+                EXISTING_POST_TITLES.add(_clean_title(t))
+            if with_meta:
+                app = (p.get("meta") or {}).get("_application") or ""
+                if app:
+                    EXISTING_APPLY_URLS.add(_clean_url(app))
+            loaded += 1
+        if len(items) < 100:
+            break
+    return loaded
+
+
 def preload_existing_titles():
-    global EXISTING_POST_TITLES, PRELOAD_DONE
+    global PRELOAD_DONE
     if PRELOAD_DONE:
         return
     PRELOAD_DONE = True
-    log("Pre-loading recent published job titles from WordPress for O(1) deduplication...")
-    try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=30&_fields=title", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=15) as res:
-            posts = json.loads(res.read())
-            for p in posts:
-                t = p.get("title", {}).get("rendered", "")
-                if t:
-                    t_clean = html.unescape(t).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
-                    EXISTING_POST_TITLES.add(t_clean)
-        log(f"Pre-loaded {len(EXISTING_POST_TITLES)} published titles for instant deduplication.")
-    except Exception as e:
-        log(f"Pre-load titles note: {e}")
+    log("Pre-loading existing job titles and apply URLs from WordPress for deduplication...")
+    n_jobs = _preload_type("job-listings", with_meta=True)
+    n_posts = _preload_type("posts", with_meta=False)
+    log(f"Pre-loaded {n_jobs} job listings + {n_posts} posts "
+        f"({len(EXISTING_POST_TITLES)} titles, {len(EXISTING_APPLY_URLS)} apply URLs).")
+    if n_jobs == 0:
+        # Without the existing list every job looks new and the run would flood
+        # the site with duplicates. Stop instead.
+        raise RuntimeError("Could not load existing job listings for deduplication; aborting run.")
 
-def job_exists(title):
-    global EXISTING_POST_TITLES
+def job_exists(title, apply_url=None):
     if not PRELOAD_DONE:
         preload_existing_titles()
-    t_clean = html.unescape(title).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
+    if apply_url and _clean_url(apply_url) in EXISTING_APPLY_URLS:
+        return True
+    t_clean = _clean_title(title)
     if t_clean in EXISTING_POST_TITLES:
         return True
     prefix = t_clean[:28]
@@ -847,7 +903,8 @@ def run_pipeline():
             continue
         
         full_title = f"{title} at {company}" if " at " not in title.lower() else title
-        if job_exists(full_title):
+        raw_apply = (raw.get("url") or raw.get("applyUrl") or raw.get("link") or "").strip()
+        if job_exists(full_title, raw_apply):
             continue
             
         # Extract full, complete description HTML / Text without truncation
@@ -898,7 +955,7 @@ def run_pipeline():
         if direct_published >= 15:
             break
         full_title = job_dict['title']
-        if job_exists(full_title):
+        if job_exists(full_title, job_dict.get('apply_url')):
             continue
         log(f"Processing Direct Scraped job: {full_title}")
         success = publish_job_post(job_dict, cat_map)

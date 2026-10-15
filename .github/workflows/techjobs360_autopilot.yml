@@ -6,6 +6,12 @@ on:
     - cron: '0 */2 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
 
+# Only one job-ingestion run at a time across all ingestion workflows, so two
+# runs can't both decide the same job is new and publish it twice.
+concurrency:
+  group: techjobs360-job-ingestion
+  cancel-in-progress: false
+
 jobs:
   run-autopilot-suite:
     runs-on: ubuntu-latest
