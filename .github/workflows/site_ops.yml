@@ -83,7 +83,7 @@ jobs:
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '347138879' }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '338943781' }}
           PYTHONUNBUFFERED: '1'
         run: python analytics_export.py
 
