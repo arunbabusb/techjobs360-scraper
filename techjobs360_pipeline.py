@@ -823,6 +823,16 @@ def fetch_direct_scraped_jobs(limit=30):
 # most ~60 a day, spread across the day.
 ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "4"))
 
+# Company boards also list non-engineering roles whose titles mention
+# engineering ("Director of Recruiting, Engineering & IT"). Keep them off a
+# tech job board.
+ATS_NON_TECH = (
+    "recruit", "talent", "sales", "marketing", "gtm", "account executive",
+    "account manager", "business development", "finance", "financial",
+    "accounting", "legal", "counsel", "compliance", "payroll", "people partner",
+    "hr ", "human resources", "office manager", "executive assistant",
+)
+
 
 def fetch_ats_registry_jobs():
     try:
@@ -840,6 +850,8 @@ def fetch_ats_registry_jobs():
         company = (j.get("company") or "").strip()
         title = (j.get("title") or "").strip()
         if not title or not company:
+            continue
+        if any(bad in title.lower() for bad in ATS_NON_TECH):
             continue
         full_t = title if " at " in title.lower() else f"{title} at {company}"
         if job_exists(full_t, j.get("apply_url")):
