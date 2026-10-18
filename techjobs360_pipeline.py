@@ -427,6 +427,37 @@ def attach_featured_card(post_id, company, title):
         log(f"  [CARD NOTE] {e}")
         return None
 
+# Core engineering roles (civil, electrical, mechanical, process...) live under
+# the "Core Engineering" job category (id 403) and its discipline children, so
+# /jobs/ keeps software roles and core roles apart. Arun chose on 2026-10-18 to
+# keep these roles in their own section rather than filter them out.
+CORE_ENGINEERING_CATEGORIES = [
+    # (title pattern, job-categories term id)
+    (r"\b(civil|structural|geotechnical|construction (engineer|manager)|site engineer|surveyor|facade)\b", 810),  # Civil & Structural
+    (r"\b(electrical|electricals|substation|power systems?|transmission line|instrumentation)\b", 779),             # Electrical & Electronics
+    (r"\b(chemical|process (design |safety )?engineer|piping|manufacturing|production engineer|plant engineer|"
+     r"maintenance|welding|metallurg\w*|rotating equipment|static equipment|boiler|qa/qc|qc engineer|quality control)\b", 812),  # Process & Manufacturing
+    (r"\b(oil (and|&) gas|refinery|renewable|solar|wind|turbine|hydrogen)\b", 791),                                 # Energy & Renewables
+    (r"\b(mechanical|hvac|mep|tool design|stress engineer|cad engineer|design engineer|automotive|aerospace)\b", 263), # Mechanical Engineering
+    (r"\b(project engineer|planning engineer|commissioning|procurement engineer|estimation engineer|cost engineer|"
+     r"hse|ehs|safety engineer|layout engineer)\b", 403),                                                            # Core Engineering (general)
+]
+_SOFTWARE_TITLE = re.compile(
+    r"\b(software|developer|data|cloud|devops|front ?end|back ?end|full ?stack|sdet|automation test|test automation|"
+    r"qa automation|sap|salesforce|java|python|\.net|react|android|ios|machine learning|ml engineer|cyber|"
+    r"network engineer|firmware|embedded|it support|servicenow|database|sre|kubernetes)\b")
+
+
+def core_engineering_category(title_lower):
+    """Return the core-engineering job category id for a title, or None for software/IT roles."""
+    if _SOFTWARE_TITLE.search(title_lower):
+        return None
+    for pattern, term_id in CORE_ENGINEERING_CATEGORIES:
+        if re.search(pattern, title_lower):
+            return term_id
+    return None
+
+
 def publish_wp_job_manager_listing(job, post_url, media_id, content):
     """Publish the role directly to WP Job Manager (used by JobScout theme homepage & /jobs/)."""
     try:
@@ -437,23 +468,31 @@ def publish_wp_job_manager_listing(job, post_url, media_id, content):
         
         full_title = f"{title} at {company}" if " at " not in title else title
         
-        # Taxonomy mapping
-        t_low = (full_title + " " + location).lower()
-        cat_id = 62 # Software Engineering
-        if any(k in t_low for k in ["ai", "machine learning", "data science", "data engineer", "deep learning"]):
+        # Taxonomy mapping. Match on the title only, with word boundaries:
+        # the old substring test on title + location sent every Chennai job
+        # ("chenn-ai") and every maintenance role ("mainten-ai-nce") to Data
+        # Science & AI, and every quality engineer to QA & Testing.
+        t_low = full_title.lower()
+        has = lambda pattern: re.search(pattern, t_low) is not None
+        cat_id = core_engineering_category(t_low)
+        if cat_id:
+            pass
+        elif has(r"\b(ai|ml|machine learning|data scien\w*|data engineer\w*|deep learning|genai)\b"):
             cat_id = 84
-        elif any(k in t_low for k in ["cloud", "devops", "sre", "infrastructure"]):
+        elif has(r"\b(cloud|devops|sre|site reliability|infrastructure|kubernetes)\b"):
             cat_id = 85
-        elif any(k in t_low for k in ["backend", "java", "golang", "python"]):
-            cat_id = 80
-        elif any(k in t_low for k in ["frontend", "react", "angular", "ui/ux", "web developer"]):
-            cat_id = 83
-        elif any(k in t_low for k in ["full stack", "fullstack"]):
+        elif has(r"\b(full ?stack)\b"):
             cat_id = 87
-        elif any(k in t_low for k in ["qa", "testing", "tester", "quality"]):
+        elif has(r"\b(back ?end|java|golang|python|node(\.js)?)\b"):
+            cat_id = 80
+        elif has(r"\b(front ?end|react|angular|ui/ux|web developer)\b"):
+            cat_id = 83
+        elif has(r"\b(qa|sdet|testing|tester|test automation|quality assurance)\b"):
             cat_id = 71
-        elif any(k in t_low for k in ["product manager", "product management"]):
+        elif has(r"\b(product manager|product management)\b"):
             cat_id = 809
+        else:
+            cat_id = 62  # Software Engineering
             
         type_id = 2 # Full Time
         if "remote" in t_low:
