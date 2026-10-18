@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-10-18T06:48:55+00:00",
+ "checked_at": "2026-10-18T22:10:20+00:00",
  "snippets": [
   {
    "id": 143,
@@ -54,5 +54,23 @@
   "WPJM Google Indexing API Integration [active]",
   "Webpushr Push Notifications [active]"
  ],
- "rank_math_analytics_keys": "unavailable (HTTPError)"
+ "rank_math_analytics_keys": "unavailable (HTTPError)",
+ "live_pages": {
+  "/": {
+   "G-4M5LNT0G0X": [
+    "hortlink' href='https://www.techjobs360.com/' /><style id=\"custom-background-css\">body.custom-background { background-color: #8224e3; }</style> <script id=\"google_gtagjs\" src=\"https://www.googletagmanager.com/gtag/js?id=G-4M5LNT0G0X\" defer data-deferred=\"1\"></script> <script id=\"google_gtagj"
+   ],
+   "ca-pub-8459363476525914": [
+    "nk\">WordPress</a>.</div></div></div></footer></div></div><div class='code-block code-block-1' style='margin: 8px 0; clear: both;'> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"      crossorigin=\"anonymous\"></script> </div> <script type"
+   ]
+  },
+  "/jobs/": {
+   "G-4M5LNT0G0X": [
+    "' href='https://www.techjobs360.com/?p=25279' /><style id=\"custom-background-css\">body.custom-background { background-color: #8224e3; }</style> <script id=\"google_gtagjs\" src=\"https://www.googletagmanager.com/gtag/js?id=G-4M5LNT0G0X\" defer data-deferred=\"1\"></script> <script id=\"google_gtagj"
+   ],
+   "ca-pub-8459363476525914": [
+    "nk\">WordPress</a>.</div></div></div></footer></div></div><div class='code-block code-block-1' style='margin: 8px 0; clear: both;'> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"      crossorigin=\"anonymous\"></script> </div> <script type"
+   ]
+  }
+ }
 }
