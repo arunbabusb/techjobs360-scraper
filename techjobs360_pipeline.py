@@ -833,9 +833,16 @@ def _preload_type(route, with_meta):
             if t:
                 EXISTING_POST_TITLES.add(_clean_title(t))
             if with_meta:
-                app = (p.get("meta") or {}).get("_application") or ""
+                meta = p.get("meta") or {}
+                app = meta.get("_application") or ""
                 if app:
                     EXISTING_APPLY_URLS.add(_clean_url(app))
+                # Job-listing titles are stored without the company, while new
+                # jobs are checked as "<title> at <company>". Add that form too
+                # so the same opening at the same company is still caught.
+                company = (meta.get("_company_name") or "").strip()
+                if t and company and " at " not in t.lower():
+                    EXISTING_POST_TITLES.add(_clean_title(f"{t} at {company}"))
             loaded += 1
         if len(items) < 100:
             break
@@ -862,14 +869,12 @@ def job_exists(title, apply_url=None):
         preload_existing_titles()
     if apply_url and _clean_url(apply_url) in EXISTING_APPLY_URLS:
         return True
-    t_clean = _clean_title(title)
-    if t_clean in EXISTING_POST_TITLES:
-        return True
-    prefix = t_clean[:28]
-    for existing in EXISTING_POST_TITLES:
-        if prefix in existing or (len(existing) >= 20 and existing[:28] in t_clean):
-            return True
-    return False
+    # Exact match only. The old 28-character prefix/substring rule treated
+    # "Senior Mechanical Engineer at Company B" as a copy of any title starting
+    # the same way, so once the full listing history was loaded (2026-10-15)
+    # it rejected ~1 in 3 genuinely new openings. Same opening = same apply URL
+    # or same "<title> at <company>".
+    return _clean_title(title) in EXISTING_POST_TITLES
 
 def run_pipeline():
     log("=" * 70)
