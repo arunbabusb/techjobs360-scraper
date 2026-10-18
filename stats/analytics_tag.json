@@ -1,0 +1,58 @@
+{
+ "checked_at": "2026-10-18T06:48:55+00:00",
+ "snippets": [
+  {
+   "id": 143,
+   "name": "",
+   "active": false,
+   "lines": [
+    "40: // Count page views approximate (via analytics option)"
+   ]
+  },
+  {
+   "id": 166,
+   "name": "",
+   "active": false,
+   "lines": [
+    "10: 'https://www.googletagmanager.com',",
+    "11: 'https://www.google-analytics.com',",
+    "23: 'https://googletagmanager.com',"
+   ]
+  },
+  {
+   "id": 186,
+   "name": "TJ360 Speed Optimisations v5 (defer, HTML min, heartbeat, LCP preload)",
+   "active": false,
+   "lines": [
+    "8: update_option('litespeed.conf.optm-js_defer_exc', '[\"jquery.js\", \"jquery.min.js\", \"jquery.js?ver\", \"gtm.js\", \"analytics.js\", \"adsbygoogle\", "
+   ]
+  },
+  {
+   "id": 192,
+   "name": "TJ360 Ad Revenue Fix",
+   "active": false,
+   "lines": [
+    "3: * Description: Restores AdSense earnings. 1) Excludes AdSense + Google Analytics scripts from Perfmatters \"Delay JavaScript\" so ads load for",
+    "11: // 1. PERFMATTERS: never delay/defer ad + analytics scripts.",
+    "13: // (most search bounces) generate ZERO ad requests. Delayed gtag",
+    "22: 'gtag',",
+    "23: 'googletagmanager.com',"
+   ]
+  }
+ ],
+ "plugins_all": [
+  "Ad Inserter [active]",
+  "Code Snippets [active]",
+  "FS Poster [active]",
+  "LiteSpeed Cache [active]",
+  "Rank Math SEO [active]",
+  "RaraTheme Companion [active]",
+  "Regions for WP Job Manager [active]",
+  "TJ360 Apify Importer [active]",
+  "WP Job Manager [active]",
+  "WPJM Extra Fields [active]",
+  "WPJM Google Indexing API Integration [active]",
+  "Webpushr Push Notifications [active]"
+ ],
+ "rank_math_analytics_keys": "unavailable (HTTPError)"
+}
