@@ -1,0 +1,152 @@
+{
+ "checked_at": "2026-10-18T23:07:51+00:00",
+ "menu_links_to_hash": [
+  {
+   "id": 22281,
+   "title": "Jobs by Role",
+   "url": "#",
+   "menu": "Link Job Board Primary",
+   "parent": 0
+  },
+  {
+   "id": 22282,
+   "title": "Jobs by Location",
+   "url": "#",
+   "menu": "Link Job Board Primary",
+   "parent": 0
+  },
+  {
+   "id": 22284,
+   "title": "Career Tools",
+   "url": "#",
+   "menu": "Link Job Board Primary",
+   "parent": 0
+  }
+ ],
+ "menus": [
+  {
+   "id": 265,
+   "name": "Career Tools",
+   "locations": []
+  },
+  {
+   "id": 11,
+   "name": "Footer -Jobs",
+   "locations": []
+  },
+  {
+   "id": 13,
+   "name": "Footer – Company",
+   "locations": [
+    "secondary"
+   ]
+  },
+  {
+   "id": 12,
+   "name": "Footer – Employers",
+   "locations": []
+  },
+  {
+   "id": 215,
+   "name": "footer-menu-neve-3",
+   "locations": []
+  },
+  {
+   "id": 26,
+   "name": "Jobs",
+   "locations": []
+  },
+  {
+   "id": 76,
+   "name": "Jobs by Location",
+   "locations": []
+  },
+  {
+   "id": 75,
+   "name": "Jobs by Role",
+   "locations": []
+  },
+  {
+   "id": 55,
+   "name": "Link Job Board Primary",
+   "locations": []
+  },
+  {
+   "id": 238,
+   "name": "main",
+   "locations": []
+  },
+  {
+   "id": 282,
+   "name": "Main Menu",
+   "locations": []
+  },
+  {
+   "id": 216,
+   "name": "main-neve-3",
+   "locations": []
+  },
+  {
+   "id": 10,
+   "name": "Pr",
+   "locations": []
+  },
+  {
+   "id": 283,
+   "name": "Primary Menu",
+   "locations": []
+  },
+  {
+   "id": 745,
+   "name": "TechJobs360 Master Primary Menu",
+   "locations": [
+    "primary"
+   ]
+  },
+  {
+   "id": 74,
+   "name": "Tj Jobs By Location",
+   "locations": []
+  },
+  {
+   "id": 73,
+   "name": "Tj Jobs By Role",
+   "locations": []
+  }
+ ],
+ "job_listing_category": {
+  "name": "Job categories",
+  "slug": "job_listing_category",
+  "rest_base": "job-categories",
+  "visibility": {
+   "public": false,
+   "publicly_queryable": false,
+   "show_admin_column": false,
+   "show_in_nav_menus": false,
+   "show_in_quick_edit": true,
+   "show_ui": true
+  },
+  "rewrite": null,
+  "hierarchical": true,
+  "types": [
+   "job_listing"
+  ]
+ },
+ "core_engineering_term": [
+  {
+   "id": 403,
+   "count": 38,
+   "link": "https://www.techjobs360.com/?taxonomy=job_listing_category&term=core-engineering"
+  }
+ ],
+ "core_engineering_link_status": 200,
+ "active_snippets_touching_categories": [
+  {
+   "id": 206,
+   "name": "TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
+   "lines": [
+    "80: // Human UI, Typography & Visual Elements Stylesheet (data-no-optimize to prevent LiteSpeed combine 404)"
+   ]
+  }
+ ]
+}
