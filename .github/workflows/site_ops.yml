@@ -28,6 +28,8 @@ jobs:
       contents: write   # to commit stats/site_stats.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the report commit rebases onto main; a shallow clone can't
 
       - uses: actions/setup-python@v5
         with:
