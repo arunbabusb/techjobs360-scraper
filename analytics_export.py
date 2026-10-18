@@ -6,7 +6,7 @@ The Monday growth review needs traffic numbers, and Search Console, Google
 Analytics and AdSense all live on chessgenius900@gmail.com, which no
 connector reaches. A read-only service account, tj360-reporter in the Google Cloud
 project tj360-stats-10180628 (a Restricted user in Search Console and a Viewer
-on GA4 property 347138879), lets this run in GitHub Actions and commit:
+on GA4 property 338943781 ("techjobs360 - GA4", G-9MJ0ER1DPK, account "arun babu")), lets this run in GitHub Actions and commit:
 
     stats/gsc.json   clicks, impressions, CTR, position: daily for 28 days,
                      top queries and pages, Google for Jobs appearances,
