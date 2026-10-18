@@ -1,0 +1,232 @@
+"""Site health report and small, reversible repairs for techjobs360.com.
+
+WHY THIS EXISTS
+---------------
+The weekly growth review (and anyone checking the site) needs numbers that only
+an authenticated run can see: which plugins and snippets are active, which of
+them print JobPosting markup, how many listings are broken. The cloud review
+cannot reach the site directly, so this runs in GitHub Actions and commits
+stats/site_stats.json for it to read.
+
+TASKS
+-----
+    python site_ops.py report            # write stats/site_stats.json, change nothing
+    python site_ops.py fix-locations     # listings whose location is ':' or empty
+    python site_ops.py parent-core       # put discipline categories under Core Engineering
+    add --dry-run to any repair to see what it would do
+
+fix-locations
+    A batch of 29 listings published on 2 Oct carries ':' as _job_location,
+    which Google rejects (jobLocation is a required JobPosting property). The
+    job body has a spec grid with a Location row; that value is used when it is
+    a real place, otherwise "India" (every source this site ingests is India or
+    India-remote). Only listings whose location is ':' or blank are touched.
+
+parent-core
+    Arun decided on 2026-10-18 to keep core engineering roles in their own
+    section. The site already has discipline categories (Civil & Structural,
+    Electrical & Electronics, Process & Manufacturing, Energy & Renewables) and
+    a "Core Engineering" category (403) that only Mechanical sits under. Giving
+    the four top-level disciplines parent 403 makes /job-category/core-engineering/
+    list every core role without re-tagging a single job. Undo: set parent 0.
+"""
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+from techjobs360_pipeline import WP_URL, log, wp_headers
+
+STATS_PATH = os.getenv("SITE_STATS_PATH", "stats/site_stats.json")
+CORE_PARENT = 403
+CORE_DISCIPLINES = [812, 779, 810, 791]  # Process & Manufacturing, Electrical & Electronics, Civil & Structural, Energy & Renewables
+BAD_LOCATIONS = {"", ":", "-", "n/a", "na"}
+SCHEMA_NEEDLES = ["JobPosting", "ld+json", "wpjm_output_job_listing_structured_data", "wpjm_get_job_listing_structured_data"]
+
+
+def _req(method, path, body=None, timeout=60):
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(f"{WP_URL}/wp-json{path}", data=data, headers=wp_headers(), method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        total = res.headers.get("X-WP-Total")
+        return json.loads(res.read() or b"null"), total
+
+
+def _get_all(path, max_pages=20):
+    out = []
+    sep = "&" if "?" in path else "?"
+    for page in range(1, max_pages + 1):
+        try:
+            items, _ = _req("GET", f"{path}{sep}per_page=100&page={page}")
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                break
+            raise
+        if not items:
+            break
+        out.extend(items)
+        if len(items) < 100:
+            break
+    return out
+
+
+def _fetch_page(url):
+    req = urllib.request.Request(url, headers={"User-Agent": wp_headers()["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=45) as res:
+        return res.read().decode("utf-8", "replace")
+
+
+def _jobposting_blocks(page_html):
+    blocks = []
+    body_at = page_html.find("<body")
+    for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page_html, re.S):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+        for node in nodes if isinstance(nodes, list) else []:
+            if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                blocks.append({
+                    "where": "body" if body_at != -1 and m.start() > body_at else "head",
+                    "keys": sorted(node.keys()),
+                    "description_chars": len(node.get("description") or ""),
+                    "has_validThrough": "validThrough" in node,
+                    "has_identifier": "identifier" in node,
+                    "has_baseSalary": "baseSalary" in node,
+                })
+    return blocks
+
+
+def report(_args):
+    now = datetime.now(timezone.utc)
+    stats = {"generated_at": now.isoformat(timespec="seconds")}
+
+    _, total_jobs = _req("GET", "/wp/v2/job-listings?per_page=1&_fields=id")
+    _, total_posts = _req("GET", "/wp/v2/posts?per_page=1&_fields=id")
+    stats["totals"] = {"job_listings": int(total_jobs or 0), "posts": int(total_posts or 0)}
+
+    since = (now - timedelta(days=15)).strftime("%Y-%m-%dT%H:%M:%S")
+    recent = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,date")
+    per_day = {}
+    for j in recent:
+        per_day[j["date"][:10]] = per_day.get(j["date"][:10], 0) + 1
+    stats["jobs_per_day"] = dict(sorted(per_day.items()))
+
+    listings = _get_all("/wp/v2/job-listings?_fields=id,meta")
+    stats["broken_locations"] = sum(
+        1 for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS)
+
+    cats = _get_all("/wp/v2/job-categories?_fields=id,name,parent,count")
+    stats["core_categories"] = [
+        {"id": c["id"], "name": html.unescape(c["name"]), "parent": c["parent"], "count": c["count"]}
+        for c in cats if c["id"] == CORE_PARENT or c["id"] in CORE_DISCIPLINES]
+
+    try:
+        plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
+        stats["active_plugins"] = sorted(f"{p['name']} {p['version']}" for p in plugins if p.get("status") == "active")
+    except urllib.error.HTTPError as e:
+        stats["active_plugins"] = f"unavailable (HTTP {e.code})"
+
+    try:
+        snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+        found = []
+        for s in snippets:
+            code = s.get("code") or ""
+            hits = []
+            for n, line in enumerate(code.splitlines(), 1):
+                if any(k.lower() in line.lower() for k in SCHEMA_NEEDLES):
+                    hits.append(f"{n}: {line.strip()[:140]}")
+            if hits:
+                found.append({"id": s.get("id"), "name": s.get("name"), "active": bool(s.get("active")), "lines": hits[:12]})
+        stats["snippets_touching_jobposting"] = found
+        stats["active_snippets"] = sorted(f"#{s.get('id')} {s.get('name')}" for s in snippets if s.get("active"))
+    except urllib.error.HTTPError as e:
+        stats["snippets_touching_jobposting"] = f"unavailable (HTTP {e.code})"
+
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=3&_fields=id,link")
+    pages = []
+    for j in newest or []:
+        try:
+            pages.append({"id": j["id"], "jobposting_blocks": _jobposting_blocks(_fetch_page(j["link"]))})
+        except Exception as e:  # report, don't fail the whole run
+            pages.append({"id": j["id"], "error": str(e)[:120]})
+    stats["job_page_schema"] = pages
+
+    for path in ["/", "/jobs/", "/category/mnc-tech-jobs/", "/category/remote-tech-jobs/", "/job-category/core-engineering/", "/sitemap_index.xml"]:
+        try:
+            req = urllib.request.Request(f"{WP_URL}{path}", headers={"User-Agent": wp_headers()["User-Agent"]})
+            with urllib.request.urlopen(req, timeout=45) as res:
+                stats.setdefault("page_status", {})[path] = res.status
+        except urllib.error.HTTPError as e:
+            stats.setdefault("page_status", {})[path] = e.code
+        except Exception as e:
+            stats.setdefault("page_status", {})[path] = f"error: {str(e)[:60]}"
+
+    os.makedirs(os.path.dirname(STATS_PATH), exist_ok=True)
+    with open(STATS_PATH, "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {STATS_PATH}: {stats['totals']}, broken locations {stats['broken_locations']}")
+
+
+def _location_from_content(content_html):
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", content_html or ""))
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    for i, line in enumerate(lines[:-1]):
+        if line.lower().rstrip(":") == "location":
+            cand = lines[i + 1].strip(" :|-")
+            if len(cand) >= 3 and cand.lower() not in BAD_LOCATIONS and not cand.lower().startswith("http"):
+                return cand[:120]
+    m = re.search(r"Location:\s*([^\n<]{3,120})", text)
+    if m and m.group(1).strip(" :|-").lower() not in BAD_LOCATIONS:
+        return m.group(1).strip(" :|-")
+    return None
+
+
+def fix_locations(args):
+    listings = _get_all("/wp/v2/job-listings?_fields=id,meta,content&context=edit")
+    bad = [j for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS]
+    log(f"{len(bad)} listings with a blank or ':' location.")
+    fixed = 0
+    for j in bad:
+        raw = (j.get("content") or {}).get("raw") or (j.get("content") or {}).get("rendered") or ""
+        loc = _location_from_content(raw) or "India"
+        log(f"  #{j['id']}: -> {loc}")
+        if args.dry_run:
+            continue
+        _req("POST", f"/wp/v2/job-listings/{j['id']}", {"meta": {"_job_location": loc}})
+        fixed += 1
+    log(f"{'Would fix' if args.dry_run else 'Fixed'} {len(bad) if args.dry_run else fixed} listings.")
+
+
+def parent_core(args):
+    for term_id in CORE_DISCIPLINES:
+        term, _ = _req("GET", f"/wp/v2/job-categories/{term_id}?_fields=id,name,parent")
+        name = html.unescape(term["name"])
+        if term["parent"] == CORE_PARENT:
+            log(f"  {name} ({term_id}) already under Core Engineering.")
+            continue
+        if term["parent"] not in (0, None):
+            log(f"  {name} ({term_id}) has parent {term['parent']}; leaving it alone.")
+            continue
+        log(f"  {name} ({term_id}): parent 0 -> {CORE_PARENT}{' (dry run)' if args.dry_run else ''}")
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-categories/{term_id}", {"parent": CORE_PARENT})
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("task", choices=["report", "fix-locations", "parent-core"])
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    {"report": report, "fix-locations": fix_locations, "parent-core": parent_core}[args.task](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
