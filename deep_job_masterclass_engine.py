@@ -16,6 +16,15 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         else:
             company = 'Leading Technology Enterprise'
 
+    # Only talk about pay when the employer stated it. "Not disclosed by employer"
+    # (techjobs360_pipeline.NOT_DISCLOSED) or any text without a figure means no.
+    if re.search(r"\d", str(salary or "")):
+        comp_sentence = (f"The compensation band ({salary}) is highly competitive for the {location} technology "
+                         "corridor, providing strong financial upside through annual appraisals, bonuses, and skill acquisition.")
+    else:
+        comp_sentence = ("The employer has not published a salary for this role, so confirm the CTC with the "
+                         "recruiter before you accept an offer.")
+
     # Determine domain & specialization
     t_lower = role_name.lower()
     is_cloud_devops = any(k in t_lower for k in ['devops', 'cloud', 'aws', 'azure', 'sre', 'site reliability', 'platform', 'infrastructure'])
@@ -150,7 +159,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     <div style="background: #f8fafc; border-left: 4px solid #2563eb; border-radius: 0 10px 10px 0; padding: 20px 24px; margin: 24px 0;">
         <h4 style="margin: 0 0 6px 0; font-size: 16px; font-weight: 700; color: #0f172a;">TechJobs360 Career ROI Verdict:</h4>
         <p style="margin: 0; font-size: 14.5px; color: #1e293b; font-weight: 550; line-height: 1.7;">
-            Working as a {role_name} at {company} offers steep learning curves, direct exposure to production-grade distributed architectures, and immense resume pedigree. The compensation band ({salary}) is highly competitive for the {location} technology corridor, providing strong financial upside through annual appraisals, bonuses, and skill acquisition.
+            Working as a {role_name} at {company} offers steep learning curves, direct exposure to production-grade distributed architectures, and immense resume pedigree. {comp_sentence}
         </p>
     </div>
 
