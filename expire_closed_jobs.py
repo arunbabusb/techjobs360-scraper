@@ -253,6 +253,119 @@ def retire_post(post_id, dry_run=False):
         return False
 
 
+# ------------------------------------------------------ WP Job Manager ------
+#
+# The job board itself (/jobs/, homepage) reads WP Job Manager listings, a
+# separate post type from the job posts above, and those carry the JobPosting
+# markup Google for Jobs reads. Until 2026-10-18 nothing retired them: no
+# listing had _job_expires set and this script only read /wp/v2/posts. Snippet
+# 206 stamps validThrough = datePosted + 90 days on every listing page, so a
+# listing still live after that date advertises an expired job, which Google's
+# job posting policy does not allow ("may result in a manual action").
+#
+# So listings get two checks: the same apply-URL probe as posts (with the same
+# two-run confirmation), and an age limit matching the validThrough the page
+# already shows. Both draft the listing, which 404s the page.
+
+LISTING_MAX_AGE_DAYS = int(os.getenv("LISTING_MAX_AGE_DAYS", "90"))
+LISTING_MIN_AGE_DAYS = int(os.getenv("LISTING_MIN_AGE_DAYS", "14"))   # newer ones are rarely closed
+LISTING_PROBES_PER_RUN = int(os.getenv("LISTING_PROBES_PER_RUN", "300"))
+
+
+def fetch_published_listings():
+    """Every published WP Job Manager listing, oldest first."""
+    out, page = [], 1
+    while True:
+        url = (f"{WP_URL}/wp-json/wp/v2/job-listings?status=publish&per_page=100&page={page}"
+               f"&order=asc&orderby=date&_fields=id,link,title,meta,date_gmt")
+        try:
+            req = urllib.request.Request(url, headers=wp_headers())
+            with urllib.request.urlopen(req, timeout=30) as res:
+                batch = json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                break
+            log(f"[ERR] Could not list job listings (HTTP {e.code}).")
+            break
+        except Exception as e:
+            log(f"[ERR] Could not list job listings: {e}")
+            break
+        if not batch:
+            break
+        for p in batch:
+            meta = p.get("meta") if isinstance(p.get("meta"), dict) else {}
+            try:
+                posted = datetime.fromisoformat((p.get("date_gmt") or "").replace("Z", "")).replace(tzinfo=timezone.utc)
+            except ValueError:
+                posted = None
+            out.append({
+                "id": p["id"],
+                "title": (p.get("title") or {}).get("rendered", ""),
+                "link": p.get("link", ""),
+                "apply_url": str(meta.get("_application") or "").strip(),
+                "company": str(meta.get("_company_name") or "(employer not recorded)").strip(),
+                "posted": posted,
+            })
+        if len(batch) < 100:
+            break
+        page += 1
+    return out
+
+
+def retire_listing(listing_id, dry_run=False):
+    """Draft the listing: the page 404s, the [jobs] board and sitemap drop it."""
+    if dry_run:
+        return True
+    try:
+        req = urllib.request.Request(
+            f"{WP_URL}/wp-json/wp/v2/job-listings/{listing_id}",
+            data=json.dumps({"status": "draft", "meta": {"_filled": 1}}).encode("utf-8"),
+            headers=wp_headers(), method="POST")
+        with urllib.request.urlopen(req, timeout=30):
+            return True
+    except Exception as e:
+        log(f"  [ERR] Could not retire listing {listing_id}: {e}")
+        return False
+
+
+def check_listings(state, dry_run=False):
+    """Retire listings past their advertised validThrough or confirmed closed."""
+    listings = fetch_published_listings()
+    now = datetime.now(timezone.utc)
+    log(f"\nChecking {len(listings)} published job listings.")
+    aged = probed = closed_retired = 0
+    tallies = {OPEN: 0, CLOSED: 0, UNKNOWN: 0}
+    for job in listings:
+        label = f"{job['title']} @ {job['company']}"
+        age = (now - job["posted"]).days if job["posted"] else None
+        if age is not None and age >= LISTING_MAX_AGE_DAYS:
+            if retire_listing(job["id"], dry_run):
+                aged += 1
+                log(f"  {'[DRY RUN] would retire' if dry_run else '[RETIRED]'} (past {LISTING_MAX_AGE_DAYS} days) {label}")
+            continue
+        if age is None or age < LISTING_MIN_AGE_DAYS or not job["apply_url"] or probed >= LISTING_PROBES_PER_RUN:
+            continue
+        verdict = probe_apply_url(job["apply_url"])
+        probed += 1
+        tallies[verdict] += 1
+        time.sleep(POLITE_DELAY_SECONDS)
+        key = f"L{job['id']}"
+        if verdict != CLOSED:
+            state.pop(key, None)
+            continue
+        seen = state.get(key, 0) + 1
+        state[key] = seen
+        if seen < CONFIRMATIONS_REQUIRED:
+            log(f"  [CLOSED {seen}/{CONFIRMATIONS_REQUIRED}] {label} — waiting for confirmation.")
+            continue
+        if retire_listing(job["id"], dry_run):
+            closed_retired += 1
+            state.pop(key, None)
+            log(f"  {'[DRY RUN] would retire' if dry_run else '[RETIRED]'} (closed) {label}")
+    log(f"Listings: probed {probed} (open {tallies[OPEN]}, closed {tallies[CLOSED]}, inconclusive {tallies[UNKNOWN]}); "
+        f"retired {aged} past {LISTING_MAX_AGE_DAYS} days and {closed_retired} closed.")
+
+
 # -------------------------------------------------------------------- main --
 
 def main():
@@ -299,11 +412,13 @@ def main():
             prefix = "[DRY RUN] would retire" if args.dry_run else "[RETIRED]"
             log(f"  {prefix} {label} -> {job['link']}")
 
+    log(f"\nPosts: open {tallies[OPEN]}, closed {tallies[CLOSED]}, inconclusive {tallies[UNKNOWN]}. "
+        f"Retired {retired}.")
+
+    check_listings(state, dry_run=args.dry_run)
+
     if not args.dry_run:
         save_state(state)
-
-    log(f"\nOpen {tallies[OPEN]}, closed {tallies[CLOSED]}, inconclusive {tallies[UNKNOWN]}. "
-        f"Retired {retired}.")
     return 0
 
 
