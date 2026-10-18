@@ -16,6 +16,7 @@ TASKS
     python site_ops.py single-jobposting # one JobPosting block per job page
     python site_ops.py fix-salary-claims # remove the invented default salary from job pages
     python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
+    python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -367,15 +368,46 @@ def check_secrets(_args):
         f"missing={[n for n, ok in present.items() if not ok]}")
 
 
+ANALYTICS_NEEDLES = ["gtag", "googletagmanager", "G-9MJ0ER1DPK", "G-2R8EWSYTRV", "google_gtagjs", "analytics"]
+
+
+def find_tag(_args):
+    """Where the site's Google Analytics tag comes from: snippets, plugins and theme settings (names only)."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    out["snippets"] = []
+    for sn in snippets:
+        code = sn.get("code") or ""
+        hits = [f"{n}: {line.strip()[:140]}" for n, line in enumerate(code.splitlines(), 1)
+                if any(k.lower() in line.lower() for k in ANALYTICS_NEEDLES)]
+        if hits:
+            out["snippets"].append({"id": sn.get("id"), "name": sn.get("name"), "active": bool(sn.get("active")), "lines": hits[:15]})
+    try:
+        plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status")
+        out["plugins_all"] = sorted(f"{p['name']} [{p['status']}]" for p in plugins)
+    except urllib.error.HTTPError as e:
+        out["plugins_all"] = f"unavailable (HTTP {e.code})"
+    try:  # Rank Math exposes its settings to admins on this route in recent versions
+        rm, _ = _req("GET", "/rankmath/v1/getSettings")
+        out["rank_math_analytics_keys"] = sorted(k for k in (rm or {}) if "analytic" in k.lower() or "gtag" in k.lower())
+    except Exception as e:
+        out["rank_math_analytics_keys"] = f"unavailable ({type(e).__name__})"
+    path = os.path.join(os.path.dirname(STATS_PATH), "analytics_tag.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {len(out['snippets'])} snippets mention analytics")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
-                                     "check-secrets"])
+                                     "check-secrets", "find-tag"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
-     "check-secrets": check_secrets}[args.task](args)
+     "check-secrets": check_secrets, "find-tag": find_tag}[args.task](args)
 
 
 if __name__ == "__main__":
