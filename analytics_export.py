@@ -4,9 +4,9 @@ WHY THIS EXISTS
 ---------------
 The Monday growth review needs traffic numbers, and Search Console, Google
 Analytics and AdSense all live on chessgenius900@gmail.com, which no
-connector reaches. A read-only service account (secret GOOGLE_SA_JSON, added
-in Search Console as a Restricted user and in GA4 as a Viewer) lets this run
-in GitHub Actions and commit:
+connector reaches. A read-only service account, tj360-reporter in the Google Cloud
+project tj360-stats-10180628 (a Restricted user in Search Console and a Viewer
+on GA4 property 347138879), lets this run in GitHub Actions and commit:
 
     stats/gsc.json   clicks, impressions, CTR, position: daily for 28 days,
                      top queries and pages, Google for Jobs appearances,
@@ -14,7 +14,10 @@ in GitHub Actions and commit:
     stats/ga.json    users, sessions, page views per day, sessions by channel,
                      and AdSense earnings when AdSense is linked to GA4
 
-Read-only. Without the secret it logs "not connected" and writes nothing.
+GitHub signs in keylessly (Workload Identity Federation, limited to
+arunbabusb/techjobs360-scraper) and passes a short-lived token in
+GOOGLE_ACCESS_TOKEN; GOOGLE_SA_JSON is only a fallback. Read-only. Without
+either it logs "not connected" and writes nothing.
 
     python analytics_export.py
 """
@@ -38,6 +41,12 @@ def log(msg):
 
 
 def _token():
+    # Preferred: a short-lived token from GitHub's keyless login to Google
+    # (google-github-actions/auth with Workload Identity Federation). No key
+    # exists anywhere; only this repository can obtain it.
+    token = os.getenv("GOOGLE_ACCESS_TOKEN", "").strip()
+    if token:
+        return token
     raw = os.getenv("GOOGLE_SA_JSON", "").strip()
     if not raw:
         return None
