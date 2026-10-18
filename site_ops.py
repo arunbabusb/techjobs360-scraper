@@ -460,6 +460,51 @@ def diagnose(_args):
     log(f"Wrote {path}")
 
 
+PUBLIC_CATEGORIES_NAME = "TJ360 - public job category pages"
+PUBLIC_CATEGORIES_CODE = r"""
+// Job category archives (e.g. /job-category/core-engineering/) were registered
+// as not public, so every category page returned 404. Arun asked on 2026-10-19
+// for them to work. Undo: deactivate this snippet.
+add_filter( 'register_taxonomy_job_listing_category_args', function ( $args ) {
+    $args['public']             = true;
+    $args['publicly_queryable'] = true;
+    $args['show_in_nav_menus']  = true;
+    $args['rewrite']            = array( 'slug' => 'job-category', 'hierarchical' => true, 'with_front' => false );
+    return $args;
+} );
+add_action( 'init', function () {
+    if ( get_option( 'tj360_public_categories_flushed' ) ) { return; }
+    update_option( 'tj360_public_categories_flushed', gmdate( 'c' ), false );
+    flush_rewrite_rules( false );
+    do_action( 'litespeed_purge_all' );
+}, 99 );
+"""
+
+
+def employer_fixes(args):
+    """Post a Job page featured image (it rendered an empty black box), and public job-category pages."""
+    import article_cards
+    pages = _get_all("/wp/v2/pages?slug=post-a-job&_fields=id,featured_media")
+    if pages and not pages[0].get("featured_media") and not args.dry_run:
+        png = article_cards.render_card("Post a Job — Hire Top Tech Talent", "For Employers")
+        media_id = article_cards.upload(png, "post-a-job-card", "Post a Job — Hire Top Tech Talent", "Post a job on TechJobs360")
+        _req("POST", f"/wp/v2/pages/{pages[0]['id']}", {"featured_media": media_id})
+        log(f"Page #{pages[0]['id']} featured image -> media #{media_id}.")
+    else:
+        log(f"Post a Job page: {pages[:1]} (no change).")
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == PUBLIC_CATEGORIES_NAME), None)
+    if args.dry_run or (existing and existing.get("active")):
+        log(f"Public categories snippet: {'exists' if existing else 'would create'}.")
+        return
+    body = {"name": PUBLIC_CATEGORIES_NAME, "code": PUBLIC_CATEGORIES_CODE, "scope": "global", "active": True,
+            "desc": "Makes job category archive pages public (they returned 404)."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} saved and active.")
+
+
 def draft_off_topic(args):
     """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
 
@@ -483,12 +528,12 @@ def draft_off_topic(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
-                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose"])
+                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
-     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose}[args.task](args)
+     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose, "employer-fixes": employer_fixes}[args.task](args)
 
 
 if __name__ == "__main__":
