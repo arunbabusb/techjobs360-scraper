@@ -25,7 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
-      contents: write   # to commit stats/site_stats.json
+      contents: write   # to commit stats/*.json
+      id-token: write   # keyless login to Google (Workload Identity Federation)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,12 +64,26 @@ jobs:
           # Always refresh the report after a repair, so the result is visible.
           if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ]; then python site_ops.py report; fi
 
+      # Keyless: GitHub's OIDC token is exchanged for a short-lived Google token
+      # for tj360-reporter (read-only). Only this repository is allowed.
+      - name: Sign in to Google (keyless)
+        id: gauth
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' }}
+        continue-on-error: true
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/174735010106/locations/global/workloadIdentityPools/github/providers/techjobs360-scraper
+          service_account: tj360-reporter@tj360-stats-10180628.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
+
       - name: Export Search Console and Analytics
         if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' }}
         continue-on-error: true
         env:
+          GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '347138879' }}
           PYTHONUNBUFFERED: '1'
         run: python analytics_export.py
 
