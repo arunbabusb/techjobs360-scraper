@@ -165,15 +165,15 @@
   },
   {
    "date": "20261018",
-   "activeUsers": 395.0,
-   "sessions": 395.0,
-   "screenPageViews": 616.0
+   "activeUsers": 399.0,
+   "sessions": 399.0,
+   "screenPageViews": 622.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 6250.0
+   "sessions": 6252.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
