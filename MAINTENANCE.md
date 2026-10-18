@@ -13,7 +13,13 @@ branch, not in `main`.
 | `company_logos.yml` | `10 1 * * *` | `company_logos.py` |
 | `article_images.yml` | `40 1 * * *` | `article_cards.py` |
 | `daily_bot.yml` | `0 4 * * *` | `daily_news_bot.py` |
-| `techjobs360_autopilot.yml` | `30 0,12 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
+| `techjobs360_autopilot.yml` | `0 */2 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
+
+Removed 2026-10-18: `jobs_autopilot.yml` ("Autonomous Cloud Scraper & Publisher").
+It ran `techjobs360_pipeline.py` a second time (the Autopilot above already does,
+every two hours) and then called `techjobs360_push_engine.py`, which does not
+exist. It failed all 28 runs between 4 and 18 Oct and never succeeded once.
+Push notifications need their own working step before anything is re-added.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
