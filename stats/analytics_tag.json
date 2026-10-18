@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-10-18T22:10:20+00:00",
+ "checked_at": "2026-10-18T22:28:06+00:00",
  "snippets": [
   {
    "id": 143,
@@ -38,6 +38,15 @@
     "22: 'gtag',",
     "23: 'googletagmanager.com',"
    ]
+  },
+  {
+   "id": 316,
+   "name": "Google Analytics",
+   "active": true,
+   "lines": [
+    "2: <script async src=\"https://www.googletagmanager.com/gtag/js?id=G-9MJ0ER1DPK\"></script>",
+    "3: <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9MJ0ER1DPK')"
+   ]
   }
  ],
  "plugins_all": [
@@ -57,16 +66,16 @@
  "rank_math_analytics_keys": "unavailable (HTTPError)",
  "live_pages": {
   "/": {
-   "G-4M5LNT0G0X": [
-    "hortlink' href='https://www.techjobs360.com/' /><style id=\"custom-background-css\">body.custom-background { background-color: #8224e3; }</style> <script id=\"google_gtagjs\" src=\"https://www.googletagmanager.com/gtag/js?id=G-4M5LNT0G0X\" defer data-deferred=\"1\"></script> <script id=\"google_gtagj"
+   "G-9MJ0ER1DPK": [
+    "ooter {             margin-top: auto !important;             padding-top: 12px !important;             border-top: 1px solid #f1f5f9 !important;         }</style> <script src=\"https://www.googletagmanager.com/gtag/js?id=G-9MJ0ER1DPK\" defer data-deferred=\"1\"></script> <script src=\"data:text/j"
    ],
    "ca-pub-8459363476525914": [
     "nk\">WordPress</a>.</div></div></div></footer></div></div><div class='code-block code-block-1' style='margin: 8px 0; clear: both;'> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"      crossorigin=\"anonymous\"></script> </div> <script type"
    ]
   },
   "/jobs/": {
-   "G-4M5LNT0G0X": [
-    "' href='https://www.techjobs360.com/?p=25279' /><style id=\"custom-background-css\">body.custom-background { background-color: #8224e3; }</style> <script id=\"google_gtagjs\" src=\"https://www.googletagmanager.com/gtag/js?id=G-4M5LNT0G0X\" defer data-deferred=\"1\"></script> <script id=\"google_gtagj"
+   "G-9MJ0ER1DPK": [
+    "ooter {             margin-top: auto !important;             padding-top: 12px !important;             border-top: 1px solid #f1f5f9 !important;         }</style> <script src=\"https://www.googletagmanager.com/gtag/js?id=G-9MJ0ER1DPK\" defer data-deferred=\"1\"></script> <script src=\"data:text/j"
    ],
    "ca-pub-8459363476525914": [
     "nk\">WordPress</a>.</div></div></div></footer></div></div><div class='code-block code-block-1' style='margin: 8px 0; clear: both;'> <script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"      crossorigin=\"anonymous\"></script> </div> <script type"
