@@ -393,6 +393,23 @@ def find_tag(_args):
         out["rank_math_analytics_keys"] = sorted(k for k in (rm or {}) if "analytic" in k.lower() or "gtag" in k.lower())
     except Exception as e:
         out["rank_math_analytics_keys"] = f"unavailable ({type(e).__name__})"
+    # What visitors actually get: every measurement ID in the live HTML, with
+    # the tag around it (its id/src says which plugin printed it).
+    out["live_pages"] = {}
+    for page in ["/", "/jobs/"]:
+        url = f"{WP_URL}{page}?tj360nocache={int(datetime.now(timezone.utc).timestamp())}"
+        try:
+            body = _fetch_page(url)
+        except Exception as e:
+            out["live_pages"][page] = f"error: {type(e).__name__}"
+            continue
+        found = {}
+        for m in re.finditer(r"\b(G-[A-Z0-9]{6,}|GTM-[A-Z0-9]{4,}|UA-\d+-\d+|ca-pub-\d+)\b", body):
+            ctx = body[max(0, m.start() - 220):m.end() + 60].replace("\n", " ")
+            found.setdefault(m.group(1), [])
+            if len(found[m.group(1)]) < 3:
+                found[m.group(1)].append(ctx)
+        out["live_pages"][page] = found
     path = os.path.join(os.path.dirname(STATS_PATH), "analytics_tag.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
