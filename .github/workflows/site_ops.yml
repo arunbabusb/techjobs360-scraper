@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'
@@ -62,7 +62,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
           # Always refresh the report after a repair, so the result is visible.
-          if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ]; then python site_ops.py report; fi
+          if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ] && [ "$TASK" != "diagnose" ]; then python site_ops.py report; fi
 
       # Keyless: GitHub's OIDC token is exchanged for a short-lived Google token
       # for tj360-reporter (read-only). Only this repository is allowed.

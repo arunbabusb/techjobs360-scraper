@@ -417,6 +417,49 @@ def find_tag(_args):
     log(f"Wrote {path}: {len(out['snippets'])} snippets mention analytics")
 
 
+def diagnose(_args):
+    """Read-only: nav menu links that go nowhere, and why job-category pages 404."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        items = _get_all("/wp/v2/menu-items?_fields=id,title,url,menus,parent,status&context=edit")
+        menus = {m["id"]: m.get("name") for m in _get_all("/wp/v2/menus?_fields=id,name,locations")}
+        out["menu_links_to_hash"] = [
+            {"id": i["id"], "title": html.unescape((i.get("title") or {}).get("raw") or (i.get("title") or {}).get("rendered") or ""),
+             "url": i.get("url"), "menu": menus.get(i.get("menus")), "parent": i.get("parent")}
+            for i in items if (i.get("url") or "").strip() in ("#", "", "http://#", "https://#")]
+        out["menus"] = _get_all("/wp/v2/menus?_fields=id,name,locations")
+    except urllib.error.HTTPError as e:
+        out["menu_links_to_hash"] = f"unavailable (HTTP {e.code})"
+    try:
+        tax, _ = _req("GET", "/wp/v2/taxonomies/job_listing_category?context=edit")
+        out["job_listing_category"] = {k: tax.get(k) for k in ("name", "slug", "rest_base", "visibility", "rewrite", "hierarchical", "types")}
+    except urllib.error.HTTPError as e:
+        out["job_listing_category"] = f"unavailable (HTTP {e.code})"
+    try:
+        cat = _get_all("/wp/v2/job-categories?slug=core-engineering&_fields=id,link,count")
+        out["core_engineering_term"] = cat
+        if cat and cat[0].get("link"):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(cat[0]["link"] + "?tj360nocache=1",
+                        headers={"User-Agent": wp_headers()["User-Agent"]}), timeout=45) as r:
+                    out["core_engineering_link_status"] = r.status
+            except urllib.error.HTTPError as e:
+                out["core_engineering_link_status"] = e.code
+    except urllib.error.HTTPError as e:
+        out["core_engineering_term"] = f"unavailable (HTTP {e.code})"
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    needles = ("job_listing_category", "job-category", "is_tax", "register_taxonomy_job_listing_category_args", "404")
+    out["active_snippets_touching_categories"] = [
+        {"id": sn.get("id"), "name": sn.get("name"),
+         "lines": [f"{n}: {l.strip()[:140]}" for n, l in enumerate((sn.get("code") or "").splitlines(), 1)
+                   if any(k in l for k in needles)][:12]}
+        for sn in snippets if sn.get("active") and any(k in (sn.get("code") or "") for k in needles)]
+    path = os.path.join(os.path.dirname(STATS_PATH), "diagnose.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
 def draft_off_topic(args):
     """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
 
@@ -440,12 +483,12 @@ def draft_off_topic(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
-                                     "check-secrets", "find-tag", "draft-off-topic"])
+                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
-     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic}[args.task](args)
+     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose}[args.task](args)
 
 
 if __name__ == "__main__":
