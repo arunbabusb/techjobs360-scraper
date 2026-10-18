@@ -144,18 +144,6 @@ def report(_args):
         1 for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS)
 
     stats["invented_salary_pages"] = {r: _invented_salary_count(r) for r in ("posts", "job-listings")}
-    samples = {}
-    for r in ("posts", "job-listings"):
-        try:
-            items, _ = _req("GET", f"/wp/v2/{r}?search=Market%20Standard%20CTC&per_page=4&_fields=id,content&context=edit")
-        except urllib.error.HTTPError:
-            continue
-        for it in items or []:
-            raw = (it.get("content") or {}).get("raw") or ""
-            i = raw.find("Market Standard CTC")
-            if i >= 0:
-                samples.setdefault(r, []).append(raw[max(0, i - 110):i + 40])
-    stats["invented_salary_samples"] = samples
 
     cats = _get_all("/wp/v2/job-categories?_fields=id,name,parent,count")
     stats["core_categories"] = [
@@ -307,8 +295,13 @@ NOT_DISCLOSED = "Not disclosed by employer"
 
 
 def _invented_salary_count(route):
-    _, total = _req("GET", f"/wp/v2/{route}?per_page=1&_fields=id&search=Market%20Standard%20CTC")
-    return int(total or 0)
+    """Pages whose content still carries the invented default salary (exact text).
+
+    WordPress search matches the three words anywhere on the page, so it is
+    only a pre-filter; the regex decides.
+    """
+    items = _get_all(f"/wp/v2/{route}?search=Market%20Standard%20CTC&_fields=id,content&context=edit")
+    return sum(1 for it in items if INVENTED_SALARY.search((it.get("content") or {}).get("raw") or ""))
 
 
 def fix_salary_claims(args):
