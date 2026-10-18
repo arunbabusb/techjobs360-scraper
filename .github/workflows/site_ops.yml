@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, fix-locations, parent-core, single-jobposting, fix-salary-claims]
+        options: [report, analytics, check-secrets, fix-locations, parent-core, single-jobposting, fix-salary-claims]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'
@@ -47,20 +47,36 @@ jobs:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           PYTHONUNBUFFERED: '1'
         run: |
           TASK="${{ inputs.task || 'report' }}"
+          if [ "$TASK" = "analytics" ]; then exit 0; fi   # handled by the next step
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
           # Always refresh the report after a repair, so the result is visible.
-          if [ "$TASK" != "report" ]; then python site_ops.py report; fi
+          if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ]; then python site_ops.py report; fi
+
+      - name: Export Search Console and Analytics
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' }}
+        continue-on-error: true
+        env:
+          GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          PYTHONUNBUFFERED: '1'
+        run: python analytics_export.py
 
       - name: Commit report
         run: |
           if [ -z "$(git status --porcelain stats/)" ]; then echo "No change"; exit 0; fi
           git config user.name "techjobs360-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add stats/site_stats.json
+          git add stats/*.json
           git commit -m "chore: update site stats [skip ci]"
           git pull --rebase origin main && git push
