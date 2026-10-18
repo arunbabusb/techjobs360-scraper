@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-10-18T21:53:41+00:00",
+ "generated_at": "2026-10-18T22:50:20+00:00",
  "totals": {
-  "job_listings": 974,
-  "posts": 494
+  "job_listings": 978,
+  "posts": 498
  },
  "jobs_per_day": {
   "2026-10-04": 72,
@@ -20,7 +20,7 @@
   "2026-10-16": 9,
   "2026-10-17": 5,
   "2026-10-18": 4,
-  "2026-10-19": 3
+  "2026-10-19": 7
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -175,11 +175,12 @@
  "active_snippets": [
   "#206 TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
   "#312 TJ360 Server-Side Job Enhancer API",
-  "#315 TJ360 - one JobPosting per job page"
+  "#315 TJ360 - one JobPosting per job page",
+  "#316 Google Analytics"
  ],
  "job_page_schema": [
   {
-   "id": 184705,
+   "id": 184724,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -205,7 +206,7 @@
    ]
   },
   {
-   "id": 184702,
+   "id": 184721,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -231,7 +232,7 @@
    ]
   },
   {
-   "id": 184697,
+   "id": 184717,
    "jobposting_blocks": [
     {
      "where": "head",
