@@ -24,7 +24,7 @@ Push notifications need their own working step before anything is re-added.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
-`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`), `fix_apply_urls.yml`,
+`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`), `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 
@@ -110,6 +110,16 @@ new ones; `dedupe_career_guides.py` drafts the existing copies, and snippet
 `technical-support-engineer-1` and `technical-support-engineer-2` as two
 different requisitions. The dedupe script works from an explicit slug list and
 compares titles; do not replace that with a pattern rule.
+
+## JobPosting markup: snippet 206 owns it now
+
+The live snippet 206 (v8.1.0, edited on the site, not from this repo) prints
+the JobPosting block in the head. WP Job Manager core also printed one in the
+body, without jobLocation, so every job page carried two different blocks. The
+Code Snippets entry "TJ360 - one JobPosting per job page" (from
+`site_ops.py single-jobposting`) turns WPJM core's off. **Do not run
+`fix_snippet_206.py` / `deploy_seo_fixes.yml` against the live site without
+diffing first**: it would replace v8.1.0 with this repo's older version.
 
 ## Sitemaps: Rank Math owns them now
 
