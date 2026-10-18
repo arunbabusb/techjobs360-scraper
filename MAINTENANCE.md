@@ -14,7 +14,7 @@ branch, not in `main`.
 | `article_images.yml` | `40 1 * * *` | `article_cards.py` |
 | `daily_bot.yml` | `0 4 * * *` | `daily_news_bot.py` |
 | `techjobs360_autopilot.yml` | `0 */2 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
-| `site_ops.yml` | `15 2 * * 1` | `site_ops.py report` → commits `stats/site_stats.json` for the Monday growth review |
+| `site_ops.yml` | `15 2 * * 1` | `site_ops.py report` and `analytics_export.py` → commit `stats/site_stats.json`, `stats/gsc.json`, `stats/ga.json` for the Monday growth review |
 
 Removed 2026-10-18: `jobs_autopilot.yml` ("Autonomous Cloud Scraper & Publisher").
 It ran `techjobs360_pipeline.py` a second time (the Autopilot above already does,
@@ -24,7 +24,7 @@ Push notifications need their own working step before anything is re-added.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
-`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`), `fix_apply_urls.yml`,
+`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`), `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 
