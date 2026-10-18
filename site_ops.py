@@ -15,6 +15,7 @@ TASKS
     python site_ops.py parent-core       # put discipline categories under Core Engineering
     python site_ops.py single-jobposting # one JobPosting block per job page
     python site_ops.py fix-salary-claims # remove the invented default salary from job pages
+    python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -326,13 +327,55 @@ def fix_salary_claims(args):
         log(f"{route}: {len(items)} matched the search, {'would change' if args.dry_run else 'changed'} {changed}.")
 
 
+SECRET_NAMES = ["TECHJOBS_WP_URL", "TECHJOBS_WP_USERNAME", "TECHJOBS_WP_APP_PASSWORD", "TELEGRAM_BOT_TOKEN",
+                "TELEGRAM_CHAT_ID", "APIFY_API_KEY", "INDEXNOW_KEY", "GEMINI_API_KEY", "GOOGLE_SA_JSON"]
+
+
+def check_secrets(_args):
+    """Report which secrets reach the workflow (never their values) and test the WordPress ones alone.
+
+    Reads the environment directly, NOT techjobs360_pipeline's values, which
+    fall back to credentials written in the code. This is the check that has to
+    pass before those fallbacks are removed.
+    """
+    import base64
+    present = {n: bool(os.getenv(n, "").strip()) for n in SECRET_NAMES}
+    result = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "present": present}
+    url = os.getenv("TECHJOBS_WP_URL", "").strip().rstrip("/")
+    user = os.getenv("TECHJOBS_WP_USERNAME", "").strip()
+    pw = os.getenv("TECHJOBS_WP_APP_PASSWORD", "").strip()
+    if url and user and pw:
+        auth = base64.b64encode(f"{user}:{pw}".encode()).decode()
+        req = urllib.request.Request(f"{url}/wp-json/wp/v2/users/me?context=edit&_fields=roles",
+                                     headers={"Authorization": f"Basic {auth}", "User-Agent": wp_headers()["User-Agent"]})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                roles = json.loads(res.read()).get("roles", [])
+                result["wordpress_auth"] = "ok" if roles else "ok (no roles returned)"
+                result["wordpress_roles"] = roles
+        except urllib.error.HTTPError as e:
+            result["wordpress_auth"] = f"failed (HTTP {e.code})"
+        except Exception as e:
+            result["wordpress_auth"] = f"failed ({type(e).__name__})"
+    else:
+        result["wordpress_auth"] = "not tested: URL, username or app password secret missing"
+    path = os.path.join(os.path.dirname(STATS_PATH), "secrets_check.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1)
+    log(f"Wrote {path}: wordpress_auth={result['wordpress_auth']}, "
+        f"missing={[n for n, ok in present.items() if not ok]}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims"])
+    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
+                                     "check-secrets"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
-     "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims}[args.task](args)
+     "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
+     "check-secrets": check_secrets}[args.task](args)
 
 
 if __name__ == "__main__":
