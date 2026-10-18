@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-18T04:49:21+00:00",
+ "generated_at": "2026-10-18T04:52:27+00:00",
  "totals": {
   "job_listings": 1026,
   "posts": 489
@@ -27,7 +27,7 @@
   {
    "id": 810,
    "name": "Civil & Structural",
-   "parent": 0,
+   "parent": 403,
    "count": 130
   },
   {
@@ -39,19 +39,19 @@
   {
    "id": 779,
    "name": "Electrical & Electronics",
-   "parent": 0,
+   "parent": 403,
    "count": 137
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
-   "parent": 0,
+   "parent": 403,
    "count": 71
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
-   "parent": 0,
+   "parent": 403,
    "count": 313
   }
  ],
@@ -154,11 +154,24 @@
     "14: foreach (array('<script type=\"application/ld+json\">', '<script', '\"employmentType\"', '&#8220;employmentType&#8221;', 'employmentType') as $n",
     "48: foreach (array('<script type=\"application/ld+json\">', '<script', '\"employmentType\"', '&#8220;employmentType&#8221;', 'employmentType') as $n"
    ]
+  },
+  {
+   "id": 315,
+   "name": "TJ360 - one JobPosting per job page",
+   "active": true,
+   "lines": [
+    "2: * One JobPosting block per job page.",
+    "4: * Google: JobPosting markup \"must only be used on pages that contain a single",
+    "10: add_filter( 'wpjm_output_job_listing_structured_data', '__return_false' );",
+    "14: if ( get_option( 'tj360_single_jobposting_purged' ) ) {",
+    "17: update_option( 'tj360_single_jobposting_purged', gmdate( 'c' ), false );"
+   ]
   }
  ],
  "active_snippets": [
   "#206 TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
-  "#312 TJ360 Server-Side Job Enhancer API"
+  "#312 TJ360 Server-Side Job Enhancer API",
+  "#315 TJ360 - one JobPosting per job page"
  ],
  "job_page_schema": [
   {
@@ -183,24 +196,6 @@
      "description_chars": 2000,
      "has_validThrough": true,
      "has_identifier": false,
-     "has_baseSalary": false
-    },
-    {
-     "where": "body",
-     "keys": [
-      "@context",
-      "@type",
-      "datePosted",
-      "description",
-      "directApply",
-      "employmentType",
-      "hiringOrganization",
-      "identifier",
-      "title"
-     ],
-     "description_chars": 26961,
-     "has_validThrough": false,
-     "has_identifier": true,
      "has_baseSalary": false
     }
    ]
@@ -228,24 +223,6 @@
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
-    },
-    {
-     "where": "body",
-     "keys": [
-      "@context",
-      "@type",
-      "datePosted",
-      "description",
-      "directApply",
-      "employmentType",
-      "hiringOrganization",
-      "identifier",
-      "title"
-     ],
-     "description_chars": 26485,
-     "has_validThrough": false,
-     "has_identifier": true,
-     "has_baseSalary": false
     }
    ]
   },
@@ -271,24 +248,6 @@
      "description_chars": 2000,
      "has_validThrough": true,
      "has_identifier": false,
-     "has_baseSalary": false
-    },
-    {
-     "where": "body",
-     "keys": [
-      "@context",
-      "@type",
-      "datePosted",
-      "description",
-      "directApply",
-      "employmentType",
-      "hiringOrganization",
-      "identifier",
-      "title"
-     ],
-     "description_chars": 26674,
-     "has_validThrough": false,
-     "has_identifier": true,
      "has_baseSalary": false
     }
    ]
