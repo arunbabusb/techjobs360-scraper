@@ -14,6 +14,7 @@ TASKS
     python site_ops.py fix-locations     # listings whose location is ':' or empty
     python site_ops.py parent-core       # put discipline categories under Core Engineering
     python site_ops.py single-jobposting # one JobPosting block per job page
+    python site_ops.py fix-salary-claims # remove the invented default salary from job pages
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -41,6 +42,13 @@ single-jobposting
     This adds one small Code Snippets entry that turns off WPJM core's block
     with its documented filter, and purges cached job pages once so the change
     reaches visitors. Undo: deactivate the snippet in Code Snippets.
+
+fix-salary-claims
+    Until 2026-10-18 the pipeline printed "₹8,00,000 – ₹24,00,000 PA (Market
+    Standard CTC)" as the salary of every job whose source gave none, and said
+    that band "is highly competitive". Those figures were invented. This
+    replaces them on existing posts and listings with "Not disclosed by
+    employer" and an honest sentence. Only that exact invented text changes.
 """
 
 import argparse
@@ -134,6 +142,8 @@ def report(_args):
     listings = _get_all("/wp/v2/job-listings?_fields=id,meta")
     stats["broken_locations"] = sum(
         1 for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS)
+
+    stats["invented_salary_pages"] = {r: _invented_salary_count(r) for r in ("posts", "job-listings")}
 
     cats = _get_all("/wp/v2/job-categories?_fields=id,name,parent,count")
     stats["core_categories"] = [
@@ -274,13 +284,50 @@ def single_jobposting(args):
         log("Activated.")
 
 
+INVENTED_SALARY = re.compile(r"₹8,00,000 (?:–|&#8211;|&ndash;|-) ₹24,00,000 PA \(Market Standard CTC\)")
+INVENTED_SENTENCE = re.compile(
+    r"The compensation band \(₹8,00,000 (?:–|&#8211;|&ndash;|-) ₹24,00,000 PA \(Market Standard CTC\)\) is highly "
+    r"competitive for the .{0,120}? technology corridor, providing strong financial upside through annual "
+    r"appraisals, bonuses, and skill acquisition\.", re.S)
+HONEST_SENTENCE = ("The employer has not published a salary for this role, so confirm the CTC with the "
+                   "recruiter before you accept an offer.")
+NOT_DISCLOSED = "Not disclosed by employer"
+
+
+def _invented_salary_count(route):
+    _, total = _req("GET", f"/wp/v2/{route}?per_page=1&_fields=id&search=Market%20Standard%20CTC")
+    return int(total or 0)
+
+
+def fix_salary_claims(args):
+    import time
+    for route in ("posts", "job-listings"):
+        items = _get_all(f"/wp/v2/{route}?search=Market%20Standard%20CTC&_fields=id,content&context=edit")
+        changed = 0
+        for it in items:
+            raw = (it.get("content") or {}).get("raw") or ""
+            new = INVENTED_SENTENCE.sub(HONEST_SENTENCE, raw)
+            new = INVENTED_SALARY.sub(NOT_DISCLOSED, new)
+            if new == raw:
+                continue
+            changed += 1
+            if args.dry_run:
+                continue
+            try:
+                _req("POST", f"/wp/v2/{route}/{it['id']}", {"content": new}, timeout=90)
+            except Exception as e:
+                log(f"  [ERR] {route} #{it['id']}: {e}")
+            time.sleep(0.5)
+        log(f"{route}: {len(items)} matched the search, {'would change' if args.dry_run else 'changed'} {changed}.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting"])
+    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
-     "single-jobposting": single_jobposting}[args.task](args)
+     "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims}[args.task](args)
 
 
 if __name__ == "__main__":
