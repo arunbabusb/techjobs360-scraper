@@ -8,7 +8,7 @@ branch, not in `main`.
 
 | Workflow | Schedule (UTC) | Runs |
 | --- | --- | --- |
-| `scrape_jobs.yml` | `30 0 * * *` | `collect_and_publish.py`, `discover_ats_boards.py` |
+| `scrape_jobs.yml` | `30 0,12 * * *` (+ extra runs) | `techjobs360_pipeline.py` (Apify batch + free employer boards from `ats_companies.json` via `ats_scraper.py`, max `TJ360_ATS_PER_RUN`=4 a run) |
 | `retire_closed_jobs.yml` | `0 3 * * *` | `expire_closed_jobs.py` |
 | `company_logos.yml` | `10 1 * * *` | `company_logos.py` |
 | `article_images.yml` | `40 1 * * *` | `article_cards.py` |
