@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, fix-locations, parent-core, single-jobposting]
+        options: [report, fix-locations, parent-core, single-jobposting, fix-salary-claims]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   site-ops:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     permissions:
       contents: write   # to commit stats/site_stats.json
     steps:

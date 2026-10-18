@@ -246,11 +246,19 @@ def sanitize_job_input(text):
 
 from deep_job_masterclass_engine import generate_3000_word_job_guide
 
+# Shown when the source gives no salary. The pipeline used to print an invented
+# "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)" for every such job, and fixed
+# made-up ranges per company for the direct ATS boards. A salary on a job page
+# must come from the employer: anything else misleads applicants and is the kind
+# of misrepresentation Google's job posting policy excludes.
+NOT_DISCLOSED = "Not disclosed by employer"
+
+
 def generate_rich_seo_job_content(job):
     title = sanitize_job_input(job.get('title', 'Software Engineering Opening'))
     company = sanitize_job_input(job.get('company', 'Top Tech MNC'))
     location = sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India / Remote'))
-    salary = sanitize_job_input(job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'))
+    salary = sanitize_job_input(job.get('salary') or NOT_DISCLOSED)
     apply_url = job.get('apply_url', 'https://www.techjobs360.com/jobs/')
     raw_desc = sanitize_job_input(job.get('description', 'Exciting opportunity for high-caliber engineers.'))
     
@@ -538,7 +546,7 @@ def publish_job_post(job, cat_map):
     title = re.sub(r',([^\s])', r', \1', title)
     company = html.unescape(sanitize_job_input(job.get('company', 'Top Tech MNC'))).strip()
     location = html.unescape(sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India'))).strip()
-    salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA')
+    salary = job.get('salary') or NOT_DISCLOSED
     
     categories = resolve_job_categories(title, company, location, cat_map)
     content = generate_rich_seo_job_content(job)
@@ -734,14 +742,14 @@ def fetch_apify_jobs():
 
 def fetch_direct_scraped_jobs(limit=30):
     boards = [
-        {"id": "databricks", "name": "Databricks", "salary": "₹28,00,000 – ₹65,00,000 PA"},
-        {"id": "rubrik", "name": "Rubrik", "salary": "₹24,00,000 – ₹55,00,000 PA"},
-        {"id": "affirm", "name": "Affirm", "salary": "₹24,00,000 – ₹52,00,000 PA"},
-        {"id": "mongodb", "name": "MongoDB", "salary": "₹20,00,000 – ₹48,00,000 PA"},
-        {"id": "coinbase", "name": "Coinbase", "salary": "₹26,00,000 – ₹60,00,000 PA"},
-        {"id": "cloudflare", "name": "Cloudflare", "salary": "₹25,00,000 – ₹52,00,000 PA"},
-        {"id": "gitlab", "name": "GitLab", "salary": "₹20,00,000 – ₹45,00,000 PA"},
-        {"id": "stripe", "name": "Stripe", "salary": "₹32,00,000 – ₹75,00,000 PA"}
+        {"id": "databricks", "name": "Databricks"},
+        {"id": "rubrik", "name": "Rubrik"},
+        {"id": "affirm", "name": "Affirm"},
+        {"id": "mongodb", "name": "MongoDB"},
+        {"id": "coinbase", "name": "Coinbase"},
+        {"id": "cloudflare", "name": "Cloudflare"},
+        {"id": "gitlab", "name": "GitLab"},
+        {"id": "stripe", "name": "Stripe"}
     ]
     
     scraped_jobs = []
@@ -794,7 +802,6 @@ def fetch_direct_scraped_jobs(limit=30):
                         "location": j.get("location", {}).get("name", "Bengaluru, India"),
                         "description": content,
                         "apply_url": app_url,
-                        "salary": b["salary"]
                     })
                     board_count += 1
                     log(f"  [DIRECT SCRAPE] Found opening ({b['name']}): {full_t}")
@@ -967,7 +974,7 @@ def run_pipeline():
             "https://techjobs360.com/jobs/"
         ).strip()
         
-        salary = raw.get("salary") or raw.get("salaryRange") or "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)"
+        salary = raw.get("salary") or raw.get("salaryRange") or NOT_DISCLOSED
         
         loc_val = raw.get("locations_derived")
         if isinstance(loc_val, list) and len(loc_val) > 0:
