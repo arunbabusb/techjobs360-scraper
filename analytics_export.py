@@ -95,6 +95,8 @@ def export_gsc(token):
     total_impr = sum(r["impressions"] for r in daily)
     out = {
         "site": site, "start": start.isoformat(), "end": end.isoformat(),
+        # siteOwner is needed for the Indexing API; siteRestrictedUser/siteFullUser are not enough.
+        "permissions": {e["siteUrl"]: e.get("permissionLevel") for e in entries},
         "totals": {"clicks": total_clicks, "impressions": total_impr,
                    "ctr": round(total_clicks / total_impr, 4) if total_impr else 0},
         "daily": daily,
