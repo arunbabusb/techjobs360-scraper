@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-18T22:50:20+00:00",
+ "generated_at": "2026-10-18T23:20:46+00:00",
  "totals": {
   "job_listings": 978,
   "posts": 498
@@ -176,7 +176,9 @@
   "#206 TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
   "#312 TJ360 Server-Side Job Enhancer API",
   "#315 TJ360 - one JobPosting per job page",
-  "#316 Google Analytics"
+  "#316 Google Analytics",
+  "#317 Public job categories",
+  "#318 TJ360 - public job category pages"
  ],
  "job_page_schema": [
   {
@@ -263,7 +265,7 @@
   "/jobs/": 200,
   "/category/mnc-tech-jobs/": 200,
   "/category/remote-tech-jobs/": 200,
-  "/job-category/core-engineering/": 404,
+  "/job-category/core-engineering/": 200,
   "/sitemap_index.xml": 200
  }
 }
