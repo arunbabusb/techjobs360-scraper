@@ -17,6 +17,7 @@ TASKS
     python site_ops.py fix-salary-claims # remove the invented default salary from job pages
     python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
     python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
+    python site_ops.py draft-off-topic   # draft non-engineering roles published in the last 3 days
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -63,7 +64,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from techjobs360_pipeline import WP_URL, log, wp_headers
+from techjobs360_pipeline import ATS_NON_TECH as OFF_TOPIC_TERMS, WP_URL, log, wp_headers
 
 STATS_PATH = os.getenv("SITE_STATS_PATH", "stats/site_stats.json")
 CORE_PARENT = 403
@@ -392,6 +393,23 @@ def find_tag(_args):
         out["rank_math_analytics_keys"] = sorted(k for k in (rm or {}) if "analytic" in k.lower() or "gtag" in k.lower())
     except Exception as e:
         out["rank_math_analytics_keys"] = f"unavailable ({type(e).__name__})"
+    # What visitors actually get: every measurement ID in the live HTML, with
+    # the tag around it (its id/src says which plugin printed it).
+    out["live_pages"] = {}
+    for page in ["/", "/jobs/"]:
+        url = f"{WP_URL}{page}?tj360nocache={int(datetime.now(timezone.utc).timestamp())}"
+        try:
+            body = _fetch_page(url)
+        except Exception as e:
+            out["live_pages"][page] = f"error: {type(e).__name__}"
+            continue
+        found = {}
+        for m in re.finditer(r"\b(G-[A-Z0-9]{6,}|GTM-[A-Z0-9]{4,}|UA-\d+-\d+|ca-pub-\d+)\b", body):
+            ctx = body[max(0, m.start() - 220):m.end() + 60].replace("\n", " ")
+            found.setdefault(m.group(1), [])
+            if len(found[m.group(1)]) < 3:
+                found[m.group(1)].append(ctx)
+        out["live_pages"][page] = found
     path = os.path.join(os.path.dirname(STATS_PATH), "analytics_tag.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -399,15 +417,35 @@ def find_tag(_args):
     log(f"Wrote {path}: {len(out['snippets'])} snippets mention analytics")
 
 
+def draft_off_topic(args):
+    """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
+
+    The first live run of the free company-board feed (2026-10-19) published
+    "Director of Recruiting, Engineering & IT" and "Senior GTM Analytics
+    Manager" before the title filter existed. Only recent listings are
+    checked, so older content is never touched. Undo: publish the listing again.
+    """
+    since = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%S")
+    recent = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,title,link")
+    hits = [j for j in recent
+            if any(t in html.unescape((j.get("title") or {}).get("rendered") or "").lower() for t in OFF_TOPIC_TERMS)]
+    log(f"{len(recent)} listings in the last 3 days, {len(hits)} off-topic.")
+    for j in hits:
+        log(f"  #{j['id']}: {html.unescape(j['title']['rendered'])}")
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+    log(f"{'Would draft' if args.dry_run else 'Drafted'} {len(hits)} listings.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
-                                     "check-secrets", "find-tag"])
+                                     "check-secrets", "find-tag", "draft-off-topic"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
-     "check-secrets": check_secrets, "find-tag": find_tag}[args.task](args)
+     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic}[args.task](args)
 
 
 if __name__ == "__main__":

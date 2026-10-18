@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-10-18T21:40:51+00:00",
+ "generated_at": "2026-10-18T21:53:41+00:00",
  "totals": {
-  "job_listings": 976,
+  "job_listings": 974,
   "posts": 494
  },
  "jobs_per_day": {
@@ -20,7 +20,7 @@
   "2026-10-16": 9,
   "2026-10-17": 5,
   "2026-10-18": 4,
-  "2026-10-19": 5
+  "2026-10-19": 3
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -179,59 +179,59 @@
  ],
  "job_page_schema": [
   {
-   "id": 184711,
-   "jobposting_blocks": [
-    {
-     "where": "head",
-     "keys": [
-      "@context",
-      "@type",
-      "applicantLocationRequirements",
-      "datePosted",
-      "description",
-      "directApply",
-      "employmentType",
-      "hiringOrganization",
-      "jobLocation",
-      "title",
-      "url",
-      "validThrough"
-     ],
-     "description_chars": 2000,
-     "has_validThrough": true,
-     "has_identifier": false,
-     "has_baseSalary": false
-    }
-   ]
-  },
-  {
-   "id": 184708,
-   "jobposting_blocks": [
-    {
-     "where": "head",
-     "keys": [
-      "@context",
-      "@type",
-      "applicantLocationRequirements",
-      "datePosted",
-      "description",
-      "directApply",
-      "employmentType",
-      "hiringOrganization",
-      "jobLocation",
-      "title",
-      "url",
-      "validThrough"
-     ],
-     "description_chars": 2000,
-     "has_validThrough": true,
-     "has_identifier": false,
-     "has_baseSalary": false
-    }
-   ]
-  },
-  {
    "id": 184705,
+   "jobposting_blocks": [
+    {
+     "where": "head",
+     "keys": [
+      "@context",
+      "@type",
+      "applicantLocationRequirements",
+      "datePosted",
+      "description",
+      "directApply",
+      "employmentType",
+      "hiringOrganization",
+      "jobLocation",
+      "title",
+      "url",
+      "validThrough"
+     ],
+     "description_chars": 2000,
+     "has_validThrough": true,
+     "has_identifier": false,
+     "has_baseSalary": false
+    }
+   ]
+  },
+  {
+   "id": 184702,
+   "jobposting_blocks": [
+    {
+     "where": "head",
+     "keys": [
+      "@context",
+      "@type",
+      "applicantLocationRequirements",
+      "datePosted",
+      "description",
+      "directApply",
+      "employmentType",
+      "hiringOrganization",
+      "jobLocation",
+      "title",
+      "url",
+      "validThrough"
+     ],
+     "description_chars": 2000,
+     "has_validThrough": true,
+     "has_identifier": false,
+     "has_baseSalary": false
+    }
+   ]
+  },
+  {
+   "id": 184697,
    "jobposting_blocks": [
     {
      "where": "head",
