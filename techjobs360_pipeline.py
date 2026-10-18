@@ -811,6 +811,59 @@ def fetch_direct_scraped_jobs(limit=30):
     log(f"Direct ATS Scraper harvested {len(scraped_jobs)} verified high-tech jobs.")
     return scraped_jobs
 
+# Free employer job boards (Greenhouse, Lever, Ashby, SmartRecruiters, ...)
+# listed in ats_companies.json. ats_scraper.py already filters them to India or
+# remote tech roles and every posting carries the employer's own apply link.
+# Until 2026-10-19 it was never called: the pipeline only read 8 hard-coded
+# Greenhouse boards, 3 jobs each, so intake fell to ~5 new jobs a day once
+# those boards' India roles were all on the site.
+#
+# The per-run cap keeps intake a steady drip rather than a flood: the
+# autopilot runs every 2 hours plus the scraper's own runs, so 4 a run is at
+# most ~60 a day, spread across the day.
+ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "4"))
+
+# Company boards also list non-engineering roles whose titles mention
+# engineering ("Director of Recruiting, Engineering & IT"). Keep them off a
+# tech job board.
+ATS_NON_TECH = (
+    "recruit", "talent", "sales", "marketing", "gtm", "account executive",
+    "account manager", "business development", "finance", "financial",
+    "accounting", "legal", "counsel", "compliance", "payroll", "people partner",
+    "hr ", "human resources", "office manager", "executive assistant",
+)
+
+
+def fetch_ats_registry_jobs():
+    try:
+        import ats_scraper
+    except ImportError as e:
+        log(f"ats_scraper unavailable ({e}); using the built-in boards.")
+        return None
+    try:
+        jobs = ats_scraper.scrape_all()
+    except Exception as e:
+        log(f"Free ATS boards failed ({e}); using the built-in boards.")
+        return None
+    out = []
+    for j in jobs:
+        company = (j.get("company") or "").strip()
+        title = (j.get("title") or "").strip()
+        if not title or not company:
+            continue
+        if any(bad in title.lower() for bad in ATS_NON_TECH):
+            continue
+        full_t = title if " at " in title.lower() else f"{title} at {company}"
+        if job_exists(full_t, j.get("apply_url")):
+            continue
+        job = dict(j)
+        job["title"] = full_t
+        out.append(job)
+    # Newest openings first: a fresh posting is worth more to a job seeker.
+    out.sort(key=lambda j: j.get("posted_date") or "", reverse=True)
+    log(f"Free ATS boards: {len(jobs)} India/remote tech roles, {len(out)} not yet on the site.")
+    return out
+
 EXISTING_POST_TITLES = set()
 EXISTING_APPLY_URLS = set()
 PRELOAD_DONE = False
@@ -999,11 +1052,16 @@ def run_pipeline():
         time.sleep(3)
 
     # 2. BATCH 2: Direct ATS Scraper (Target: 15 verified high-tech MNC jobs)
-    log("\n--- Batch 2: Ingesting up to 15 jobs from Direct ATS Scraper ---")
-    direct_jobs = fetch_direct_scraped_jobs(limit=30)
+    log(f"\n--- Batch 2: Ingesting up to {ATS_PER_RUN} jobs from free employer job boards ---")
+    direct_jobs = fetch_ats_registry_jobs()
+    direct_cap = ATS_PER_RUN
+    if not direct_jobs:
+        log("No new jobs from the free boards; falling back to the built-in Greenhouse boards.")
+        direct_jobs = fetch_direct_scraped_jobs(limit=30)
+        direct_cap = 15
     direct_published = 0
     for job_dict in direct_jobs:
-        if direct_published >= 15:
+        if direct_published >= direct_cap:
             break
         full_title = job_dict['title']
         if job_exists(full_title, job_dict.get('apply_url')):
