@@ -13,6 +13,7 @@ TASKS
     python site_ops.py report            # write stats/site_stats.json, change nothing
     python site_ops.py fix-locations     # listings whose location is ':' or empty
     python site_ops.py parent-core       # put discipline categories under Core Engineering
+    python site_ops.py single-jobposting # one JobPosting block per job page
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -27,8 +28,19 @@ parent-core
     section. The site already has discipline categories (Civil & Structural,
     Electrical & Electronics, Process & Manufacturing, Energy & Renewables) and
     a "Core Engineering" category (403) that only Mechanical sits under. Giving
-    the four top-level disciplines parent 403 makes /job-category/core-engineering/
-    list every core role without re-tagging a single job. Undo: set parent 0.
+    the four top-level disciplines parent 403 groups every core role under
+    Core Engineering in the /jobs/ category filter without re-tagging a single
+    job. Undo: set parent 0.
+
+single-jobposting
+    Every job page printed two different JobPosting blocks: snippet 206's in
+    the head (has jobLocation, validThrough, applicantLocationRequirements)
+    and WP Job Manager core's in the body (no jobLocation, a REQUIRED
+    property, because the listings carry no geolocation data). Google: the
+    markup "must only be used on pages that contain a single job posting".
+    This adds one small Code Snippets entry that turns off WPJM core's block
+    with its documented filter, and purges cached job pages once so the change
+    reaches visitors. Undo: deactivate the snippet in Code Snippets.
 """
 
 import argparse
@@ -220,12 +232,55 @@ def parent_core(args):
             _req("POST", f"/wp/v2/job-categories/{term_id}", {"parent": CORE_PARENT})
 
 
+SINGLE_JOBPOSTING_NAME = "TJ360 - one JobPosting per job page"
+SINGLE_JOBPOSTING_CODE = """/**
+ * One JobPosting block per job page.
+ *
+ * Google: JobPosting markup "must only be used on pages that contain a single
+ * job posting". Snippet 206 prints the complete block (with jobLocation, which
+ * WP Job Manager core omits when a listing has no geolocation data), so WP Job
+ * Manager core's own block is turned off here. Added 2026-10-18 by site_ops.py.
+ * Undo: deactivate this snippet.
+ */
+add_filter( 'wpjm_output_job_listing_structured_data', '__return_false' );
+
+// Purge cached job pages once, so visitors and Google get the single block.
+add_action( 'init', function () {
+    if ( get_option( 'tj360_single_jobposting_purged' ) ) {
+        return;
+    }
+    update_option( 'tj360_single_jobposting_purged', gmdate( 'c' ), false );
+    do_action( 'litespeed_purge_posttype', 'job_listing' );
+}, 99 );
+"""
+
+
+def single_jobposting(args):
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SINGLE_JOBPOSTING_NAME), None)
+    if existing and existing.get("active") and (existing.get("code") or "").strip() == SINGLE_JOBPOSTING_CODE.strip():
+        log(f"Snippet #{existing['id']} already active; nothing to do.")
+        return
+    if args.dry_run:
+        log(f"[DRY RUN] would {'update' if existing else 'create'} and activate '{SINGLE_JOBPOSTING_NAME}'.")
+        return
+    body = {"name": SINGLE_JOBPOSTING_NAME, "code": SINGLE_JOBPOSTING_CODE, "scope": "global", "active": True,
+            "desc": "Turns off WP Job Manager core JobPosting markup so each job page has one block (snippet 206's)."}
+    path = f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets"
+    saved, _ = _req("POST", path, body)
+    log(f"Snippet #{saved.get('id')} saved, active={saved.get('active')}.")
+    if not saved.get("active"):
+        _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log("Activated.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("task", choices=["report", "fix-locations", "parent-core"])
+    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    {"report": report, "fix-locations": fix_locations, "parent-core": parent_core}[args.task](args)
+    {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
+     "single-jobposting": single_jobposting}[args.task](args)
 
 
 if __name__ == "__main__":
