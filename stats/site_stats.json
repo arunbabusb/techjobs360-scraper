@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-18T04:52:27+00:00",
+ "generated_at": "2026-10-18T05:13:22+00:00",
  "totals": {
   "job_listings": 1026,
   "posts": 489
@@ -23,6 +23,10 @@
   "2026-10-18": 4
  },
  "broken_locations": 0,
+ "invented_salary_pages": {
+  "posts": 260,
+  "job-listings": 115
+ },
  "core_categories": [
   {
    "id": 810,
