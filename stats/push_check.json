@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-10-19T06:06:31+00:00",
+ "checked_at": "2026-10-19T06:09:46+00:00",
  "plugin": {
   "plugin": "webpushr-web-push-notifications/push",
   "status": "active",
@@ -311,7 +311,7 @@
    "link": "https://www.techjobs360.com/job/forward-deployed-engineer-professional-services-at-cloudflare/",
    "status": 200,
    "location": null,
-   "utm_status": "error: URLError",
+   "utm_status": 200,
    "utm_location": null
   },
   {
@@ -426,7 +426,7 @@
    200,
    null
   ],
-  "/?p=1&tj360nocache=1792389994": [
+  "/?p=1&tj360nocache=1792390188": [
    404,
    null
   ]
@@ -902,10 +902,251 @@
     "tg_chat": "@techjobs360"
    }
   },
+  "published_at_meta": [
+   {
+    "id": 184770,
+    "date": "2026-10-19 10:36:07",
+    "published_at": "1792386367",
+    "author": 1
+   },
+   {
+    "id": 184767,
+    "date": "2026-10-19 10:35:48",
+    "published_at": "1792386348",
+    "author": 1
+   },
+   {
+    "id": 184764,
+    "date": "2026-10-19 10:35:29",
+    "published_at": "1792386329",
+    "author": 1
+   },
+   {
+    "id": 184761,
+    "date": "2026-10-19 10:34:54",
+    "published_at": "1792386294",
+    "author": 1
+   },
+   {
+    "id": 184756,
+    "date": "2026-10-19 07:27:54",
+    "published_at": "1792375074",
+    "author": 1
+   },
+   {
+    "id": 184753,
+    "date": "2026-10-19 07:27:35",
+    "published_at": "1792375055",
+    "author": 1
+   },
+   {
+    "id": 184750,
+    "date": "2026-10-19 07:27:15",
+    "published_at": "1792375035",
+    "author": 1
+   },
+   {
+    "id": 184747,
+    "date": "2026-10-19 07:26:41",
+    "published_at": "1792375001",
+    "author": 1
+   },
+   {
+    "id": 184742,
+    "date": "2026-10-19 05:22:06",
+    "published_at": "1792367526",
+    "author": 1
+   },
+   {
+    "id": 184739,
+    "date": "2026-10-19 05:21:35",
+    "published_at": "1792367495",
+    "author": 1
+   },
+   {
+    "id": 184735,
+    "date": "2026-10-19 05:21:07",
+    "published_at": "1792367467",
+    "author": 1
+   },
+   {
+    "id": 184731,
+    "date": "2026-10-19 05:20:42",
+    "published_at": "1792367442",
+    "author": 1
+   },
+   {
+    "id": 184724,
+    "date": "2026-10-19 03:30:20",
+    "published_at": "1792360821",
+    "author": 1
+   },
+   {
+    "id": 184721,
+    "date": "2026-10-19 03:29:42",
+    "published_at": "1792360782",
+    "author": 1
+   },
+   {
+    "id": 184717,
+    "date": "2026-10-19 03:28:48",
+    "published_at": "1792360728",
+    "author": 1
+   },
+   {
+    "id": 184714,
+    "date": "2026-10-19 03:28:26",
+    "published_at": "1792360706",
+    "author": 1
+   },
+   {
+    "id": 184705,
+    "date": "2026-10-19 03:08:44",
+    "published_at": "1792359524",
+    "author": 1
+   },
+   {
+    "id": 184702,
+    "date": "2026-10-19 03:08:19",
+    "published_at": "1792359499",
+    "author": 1
+   },
+   {
+    "id": 184697,
+    "date": "2026-10-19 01:14:16",
+    "published_at": "1792352656",
+    "author": 1
+   },
+   {
+    "id": 184578,
+    "date": "2026-10-18 10:08:15",
+    "published_at": "1792298295",
+    "author": 1
+   },
+   {
+    "id": 184575,
+    "date": "2026-10-18 10:07:21",
+    "published_at": "1792298241",
+    "author": 1
+   },
+   {
+    "id": 184572,
+    "date": "2026-10-18 10:07:04",
+    "published_at": "1792298224",
+    "author": 1
+   },
+   {
+    "id": 184567,
+    "date": "2026-10-18 10:01:11",
+    "published_at": "1792297871",
+    "author": 1
+   },
+   {
+    "id": 184547,
+    "date": "2026-10-17 10:01:03",
+    "published_at": "1792211465",
+    "author": 1
+   },
+   {
+    "id": 184546,
+    "date": "2026-10-17 10:01:03",
+    "published_at": "1792211464",
+    "author": 1
+   },
+   {
+    "id": 184544,
+    "date": "2026-10-17 10:01:03",
+    "published_at": "1792211464",
+    "author": 1
+   },
+   {
+    "id": 184543,
+    "date": "2026-10-17 10:01:03",
+    "published_at": "1792211467",
+    "author": 1
+   },
+   {
+    "id": 184549,
+    "date": "2026-10-17 10:01:02",
+    "published_at": "1792211466",
+    "author": 1
+   },
+   {
+    "id": 184527,
+    "date": "2026-10-16 10:01:06",
+    "published_at": "1792125067",
+    "author": 1
+   },
+   {
+    "id": 184526,
+    "date": "2026-10-16 10:01:06",
+    "published_at": "1792125066",
+    "author": 1
+   },
+   {
+    "id": 184530,
+    "date": "2026-10-16 10:01:05",
+    "published_at": "1792125067",
+    "author": 1
+   },
+   {
+    "id": 184529,
+    "date": "2026-10-16 10:01:05",
+    "published_at": "1792125068",
+    "author": 1
+   },
+   {
+    "id": 184521,
+    "date": "2026-10-16 05:27:28",
+    "published_at": "1792108648",
+    "author": 1
+   },
+   {
+    "id": 184516,
+    "date": "2026-10-16 02:06:45",
+    "published_at": "1792096605",
+    "author": 1
+   },
+   {
+    "id": 184513,
+    "date": "2026-10-16 02:06:31",
+    "published_at": "1792096591",
+    "author": 1
+   },
+   {
+    "id": 184510,
+    "date": "2026-10-16 02:06:16",
+    "published_at": "1792096576",
+    "author": 1
+   },
+   {
+    "id": 184507,
+    "date": "2026-10-16 02:05:34",
+    "published_at": "1792096536",
+    "author": 1
+   },
+   {
+    "id": 184502,
+    "date": "2026-10-15 23:22:24",
+    "published_at": "1792086744",
+    "author": 1
+   },
+   {
+    "id": 184499,
+    "date": "2026-10-15 23:22:05",
+    "published_at": "1792086725",
+    "author": 1
+   },
+   {
+    "id": 184496,
+    "date": "2026-10-15 23:21:42",
+    "published_at": "1792086702",
+    "author": 1
+   }
+  ],
   "cron_hooks": {
-   "action_scheduler_run_queue": "2026-10-19T06:07:48+00:00",
-   "tj360_continuous_strip": "2026-10-19T06:07:54+00:00",
-   "wp_privacy_delete_old_export_files": "2026-10-19T06:08:17+00:00",
+   "action_scheduler_run_queue": "2026-10-19T06:10:48+00:00",
+   "tj360_continuous_strip": "2026-10-19T06:10:54+00:00",
    "litespeed_task_ucss": "2026-10-19T06:14:15+00:00",
    "tj360apify_tick": "2026-10-19T06:16:00+00:00",
    "wp_version_check": "2026-10-19T06:16:09+00:00",
@@ -922,6 +1163,7 @@
    "wc_admin_process_orders_milestone": "2026-10-19T06:47:28+00:00",
    "wc_admin_unsnooze_admin_notes": "2026-10-19T06:47:36+00:00",
    "awsm_check_for_expired_jobs": "2026-10-19T07:00:58+00:00",
+   "wp_privacy_delete_old_export_files": "2026-10-19T07:08:17+00:00",
    "wp_privacy_personal_data_cleanup_requests": "2026-10-19T07:20:34+00:00",
    "job_manager_delete_old_previews": "2026-10-19T07:26:30+00:00",
    "job_manager_email_daily_notices": "2026-10-19T07:26:30+00:00",
@@ -986,12 +1228,32 @@
    "delete_fonts_folder": "2026-11-14T08:29:05+00:00"
   }
  },
- "temp_snippet": "#322 deactivated",
+ "temp_snippet": "#323 deactivated",
  "temp_snippets_state": [
   {
    "id": 319,
    "name": "TJ360 - temporary push settings check",
-   "active": false
+   "was_active": false
+  },
+  {
+   "id": 320,
+   "name": "TJ360 - temporary push settings check v2",
+   "was_active": false
+  },
+  {
+   "id": 321,
+   "name": "TJ360 - temporary push settings check v3",
+   "was_active": false
+  },
+  {
+   "id": 322,
+   "name": "TJ360 - temporary push settings check v4",
+   "was_active": false
+  },
+  {
+   "id": 323,
+   "name": "TJ360 - temporary push settings check v5",
+   "was_active": false
   }
  ]
 }
