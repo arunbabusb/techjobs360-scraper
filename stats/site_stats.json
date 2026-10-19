@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-10-19T03:20:28+00:00",
+ "generated_at": "2026-10-19T07:44:29+00:00",
  "totals": {
-  "job_listings": 986,
-  "posts": 506
+  "job_listings": 994,
+  "posts": 514
  },
  "jobs_per_day": {
   "2026-10-04": 72,
@@ -20,7 +20,7 @@
   "2026-10-16": 9,
   "2026-10-17": 5,
   "2026-10-18": 4,
-  "2026-10-19": 15
+  "2026-10-19": 23
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -178,11 +178,12 @@
   "#315 TJ360 - one JobPosting per job page",
   "#316 Google Analytics",
   "#317 Public job categories",
-  "#318 TJ360 - public job category pages"
+  "#318 TJ360 - public job category pages",
+  "#324 TJ360 - daily job alert opens the first job"
  ],
  "job_page_schema": [
   {
-   "id": 184756,
+   "id": 184782,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -208,7 +209,7 @@
    ]
   },
   {
-   "id": 184753,
+   "id": 184779,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -234,7 +235,7 @@
    ]
   },
   {
-   "id": 184750,
+   "id": 184776,
    "jobposting_blocks": [
     {
      "where": "head",
