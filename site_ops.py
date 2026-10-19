@@ -545,7 +545,7 @@ def _status_no_redirect(url):
         return f"error: {type(e).__name__}", None
 
 
-PUSH_CHECK_NAME = "TJ360 - temporary push settings check v3"
+PUSH_CHECK_NAME = "TJ360 - temporary push settings check v4"
 PUSH_CHECK_CODE = r"""/**
  * TEMPORARY, read-only (2026-10-19, site_ops.py push-check). Admins only.
  * Returns the Webpushr settings with keys and tokens masked, Rank Math's 404
@@ -554,7 +554,7 @@ PUSH_CHECK_CODE = r"""/**
  * deactivates this snippet once it has read the result.
  */
 add_action( 'rest_api_init', function () {
-    register_rest_route( 'tj360/v1', '/push-settings-v3', array(
+    register_rest_route( 'tj360/v1', '/push-settings-v4', array(
         'methods'             => 'GET',
         'permission_callback' => function () { return current_user_can( 'manage_options' ); },
         'callback'            => function ( $request ) {
@@ -631,6 +631,36 @@ add_action( 'rest_api_init', function () {
                             $out['code_hits'][] = str_replace( WP_CONTENT_DIR, '', $f->getPathname() ) . ':' . ( $n + 1 ) . ': ' . substr( trim( $line ), 0, 220 );
                         }
                     }
+                }
+            }
+            // The importer plugin sends the job pushes: how it picks the link, and its push settings.
+            $imp = WP_PLUGIN_DIR . '/tj360-apify-importer/tj360-apify-importer.php';
+            if ( is_readable( $imp ) ) {
+                $lines = explode( "\n", (string) file_get_contents( $imp ) );
+                $out['importer_version'] = preg_match( '/Version:\s*([0-9.]+)/', implode( "\n", array_slice( $lines, 0, 20 ) ), $m ) ? $m[1] : null;
+                $out['importer_push_code'] = array();
+                foreach ( array( array( 1040, 1080 ), array( 1870, 1970 ) ) as $r ) {
+                    for ( $i = $r[0]; $i <= $r[1] && $i <= count( $lines ); $i++ ) {
+                        $out['importer_push_code'][] = $i . ': ' . rtrim( $lines[ $i - 1 ] );
+                    }
+                }
+                foreach ( $lines as $i => $l ) {
+                    if ( preg_match( '/push_(on|days|times|url|link|target)|function cfg|function next_slot/', $l ) ) {
+                        $out['importer_push_refs'][] = ( $i + 1 ) . ': ' . substr( trim( $l ), 0, 200 );
+                    }
+                }
+            }
+            $out['importer_options'] = array();
+            foreach ( (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'tj360apify%' OR option_name LIKE 'tj360_apify%' LIMIT 20" ) as $n ) {
+                $v = maybe_unserialize( get_option( $n ) );
+                if ( is_array( $v ) ) {
+                    $keep = array();
+                    foreach ( $v as $k => $x ) {
+                        if ( preg_match( '/push|wpr|tg_|telegram|link|url/i', (string) $k ) ) { $keep[ $k ] = $mask( $k, $x ); }
+                    }
+                    $out['importer_options'][ $n ] = $keep;
+                } else {
+                    $out['importer_options'][ $n ] = is_string( $v ) ? substr( $v, 0, 120 ) : $v;
                 }
             }
             $out['cron_hooks'] = array();
@@ -757,7 +787,7 @@ def _push_check(out):
         if not saved.get("active"):
             _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
         names = ",".join(n for n in option_names if "webpushr" not in n.lower())[:3000]
-        settings, _ = _req("GET", f"/tj360/v1/push-settings-v3?names={urllib.parse.quote(names)}")
+        settings, _ = _req("GET", f"/tj360/v1/push-settings-v4?names={urllib.parse.quote(names)}")
         out["settings"] = settings
     except urllib.error.HTTPError as e:
         out["settings"] = f"unavailable (HTTP {e.code}): {e.read()[:300].decode('utf-8', 'replace')}"
