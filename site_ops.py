@@ -18,6 +18,7 @@ TASKS
     python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
     python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
     python site_ops.py draft-off-topic   # draft non-engineering roles published in the last 3 days
+    python site_ops.py push-check        # read-only: which page Webpushr push notifications open, and why
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -61,6 +62,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -525,15 +527,204 @@ def draft_off_topic(args):
     log(f"{'Would draft' if args.dry_run else 'Drafted'} {len(hits)} listings.")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _status_no_redirect(url):
+    """(status, Location) for one request, without following redirects."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(url, headers={"User-Agent": wp_headers()["User-Agent"]})
+    try:
+        with opener.open(req, timeout=45) as res:
+            return res.status, None
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
+    except Exception as e:
+        return f"error: {type(e).__name__}", None
+
+
+PUSH_CHECK_NAME = "TJ360 - temporary push settings check"
+PUSH_CHECK_CODE = r"""/**
+ * TEMPORARY, read-only (2026-10-19, site_ops.py push-check). Admins only.
+ * Returns the Webpushr settings with keys and tokens masked, Rank Math's 404
+ * fallback and its redirects to /jobs/, and push-related meta on the newest
+ * posts, so we can see where push notifications send people. The same run
+ * deactivates this snippet once it has read the result.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/push-settings', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $request ) {
+            global $wpdb;
+            $mask = function ( $name, $value ) use ( &$mask ) {
+                if ( is_array( $value ) || is_object( $value ) ) {
+                    $out = array();
+                    foreach ( (array) $value as $k => $v ) { $out[ $k ] = $mask( $name . '.' . $k, $v ); }
+                    return $out;
+                }
+                if ( preg_match( '/key|token|secret|auth|pass/i', (string) $name ) && '' !== (string) $value ) {
+                    return '(set, ' . strlen( (string) $value ) . ' chars)';
+                }
+                return is_string( $value ) ? substr( $value, 0, 300 ) : $value;
+            };
+            $out = array( 'options' => array() );
+            $names = array_filter( array_map( 'trim', explode( ',', (string) $request->get_param( 'names' ) ) ) );
+            $like  = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%webpushr%' LIMIT 100" );
+            foreach ( array_unique( array_merge( $names, $like ) ) as $n ) {
+                if ( ! preg_match( '/^[A-Za-z0-9_\-]{1,120}$/', $n ) ) { continue; }
+                $v = get_option( $n, null );
+                if ( null !== $v ) { $out['options'][ $n ] = $mask( $n, maybe_unserialize( $v ) ); }
+            }
+            $rm = get_option( 'rank-math-options-general', array() );
+            $out['rank_math_redirect_settings'] = array();
+            foreach ( (array) $rm as $k => $v ) {
+                if ( false !== stripos( $k, 'redirect' ) ) { $out['rank_math_redirect_settings'][ $k ] = $v; }
+            }
+            $out['rank_math_modules'] = get_option( 'rank_math_modules', null );
+            $t = $wpdb->prefix . 'rank_math_redirections';
+            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t ) {
+                $out['rank_math_redirects_active'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} WHERE status = 'active'" );
+                $out['rank_math_redirects_to_jobs'] = $wpdb->get_results(
+                    "SELECT id, url_to, header_code, hits, LEFT(sources, 300) AS sources FROM {$t} WHERE status = 'active' AND url_to LIKE '%/jobs%' ORDER BY hits DESC LIMIT 15", ARRAY_A );
+            }
+            $out['push_tables'] = array();
+            foreach ( (array) $wpdb->get_col( "SHOW TABLES LIKE '%push%'" ) as $pt ) {
+                $out['push_tables'][ $pt ] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$pt}`" );
+            }
+            $out['recent_meta'] = array();
+            foreach ( array( 'job_listing', 'post' ) as $type ) {
+                $ids = get_posts( array( 'post_type' => $type, 'post_status' => 'any', 'numberposts' => 5, 'fields' => 'ids' ) );
+                foreach ( $ids as $id ) {
+                    $meta = array();
+                    foreach ( (array) get_post_meta( $id ) as $k => $vals ) {
+                        if ( preg_match( '/push|webpushr|notif/i', $k ) ) { $meta[ $k ] = $mask( $k, maybe_unserialize( $vals[0] ) ); }
+                    }
+                    $out['recent_meta'][] = array( 'id' => $id, 'type' => $type, 'status' => get_post_status( $id ),
+                        'permalink' => get_permalink( $id ), 'meta' => $meta );
+                }
+            }
+            $out['active_plugins'] = get_option( 'active_plugins' );
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def _plugin_source_lines(slug, version):
+    """Lines of the installed Webpushr plugin that decide when it pushes and which URL it sends."""
+    import io
+    import zipfile
+    out = {"slug": slug, "version": version}
+    url = f"https://downloads.wordpress.org/plugin/{slug}.{version}.zip"
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "techjobs360-site-ops"}), timeout=60) as r:
+            zf = zipfile.ZipFile(io.BytesIO(r.read()))
+    except Exception as e:
+        out["error"] = f"{url}: {e}"
+        return out, []
+    pat = re.compile(r"target_url|get_permalink|transition_post_status|publish_|rest_after_insert|wp_after_insert_post|"
+                     r"save_post|add_action|add_filter|apply_filters|post_type|api\.webpushr|notification/send|home_url|"
+                     r"site_url|utm_|get_option\(|update_option\(|wp_remote_post|wp_redirect", re.I)
+    lines, option_names = [], set()
+    for name in sorted(zf.namelist()):
+        if not name.endswith(".php"):
+            continue
+        text = zf.read(name).decode("utf-8", "replace")
+        option_names.update(re.findall(r"get_option\(\s*['\"]([A-Za-z0-9_\-]+)['\"]", text))
+        for n, line in enumerate(text.splitlines(), 1):
+            if pat.search(line):
+                lines.append(f"{name}:{n}: {line.strip()[:200]}")
+    out["files"] = [n for n in zf.namelist() if n.endswith(".php")]
+    out["lines"] = lines[:600]
+    out["lines_total"] = len(lines)
+    return out, sorted(option_names)
+
+
+def push_check(_args):
+    """Read-only: where do Webpushr push notifications send people, and why.
+
+    Arun reported on 2026-10-19 that tapping a push opens /jobs/ instead of the
+    job. Collects: the installed plugin's own code for choosing the URL, its
+    settings (keys masked), what the newest job and post URLs return (with and
+    without the UTM tags pushes add), what a missing page does, and every
+    redirect rule in the active snippets. Changes nothing on the site except a
+    temporary admin-only read route, deactivated before the run ends.
+    """
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
+    wp = next((p for p in plugins if "webpushr" in (p.get("plugin") or "").lower() or "webpushr" in (p.get("name") or "").lower()), None)
+    out["plugin"] = wp
+    option_names = []
+    if wp:
+        out["plugin_source"], option_names = _plugin_source_lines(wp["plugin"].split("/")[0], wp.get("version"))
+
+    # The live URLs a push would open.
+    stamp = int(datetime.now(timezone.utc).timestamp())
+    out["urls"] = []
+    for route in ("job-listings", "posts"):
+        items, _ = _req("GET", f"/wp/v2/{route}?per_page=6&_fields=id,link,date,status")
+        for it in items or []:
+            row = {"route": route, "id": it["id"], "date": it.get("date"), "link": it.get("link")}
+            row["status"], row["location"] = _status_no_redirect(it["link"])
+            row["utm_status"], row["utm_location"] = _status_no_redirect(
+                f"{it['link']}?utm_source=webpushr&utm_medium=web_push&tj360nocache={stamp}")
+            out["urls"].append(row)
+    out["missing_page"] = {}
+    for path in ("/job/tj360-push-check-missing/", "/tj360-push-check-missing/", f"/?p=1&tj360nocache={stamp}"):
+        out["missing_page"][path] = _status_no_redirect(f"{WP_URL}{path}")
+
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    needles = ("redirect", "Location:", "/jobs", "webpushr", "push")
+    out["active_snippet_redirects"] = [
+        {"id": sn.get("id"), "name": sn.get("name"),
+         "lines": [f"{n}: {l.strip()[:160]}" for n, l in enumerate((sn.get("code") or "").splitlines(), 1)
+                   if any(k.lower() in l.lower() for k in needles)][:25]}
+        for sn in snippets if sn.get("active") and any(k.lower() in (sn.get("code") or "").lower() for k in needles)]
+
+    # Settings: a temporary admin-only route, read once, then switched off.
+    existing = next((x for x in snippets if (x.get("name") or "") == PUSH_CHECK_NAME), None)
+    body = {"name": PUSH_CHECK_NAME, "code": PUSH_CHECK_CODE, "scope": "global", "active": True,
+            "desc": "Temporary read-only check of Webpushr settings. Safe to delete."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    sid = saved.get("id")
+    try:
+        if not saved.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
+        names = ",".join(n for n in option_names if "webpushr" not in n.lower())[:3000]
+        settings, _ = _req("GET", f"/tj360/v1/push-settings?names={urllib.parse.quote(names)}")
+        out["settings"] = settings
+    except urllib.error.HTTPError as e:
+        out["settings"] = f"unavailable (HTTP {e.code}): {e.read()[:300].decode('utf-8', 'replace')}"
+    except Exception as e:
+        out["settings"] = f"unavailable ({type(e).__name__}: {str(e)[:200]})"
+    finally:
+        try:
+            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
+            out["temp_snippet"] = f"#{sid} deactivated"
+        except Exception as e:
+            out["temp_snippet"] = f"#{sid} STILL ACTIVE, deactivate it: {e}"
+    path = os.path.join(os.path.dirname(STATS_PATH), "push_check.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('temp_snippet')}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
-                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes"])
+                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
+                                     "push-check"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
-     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose, "employer-fixes": employer_fixes}[args.task](args)
+     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
+     "employer-fixes": employer_fixes, "push-check": push_check}[args.task](args)
 
 
 if __name__ == "__main__":
