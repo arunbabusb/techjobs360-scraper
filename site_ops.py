@@ -607,6 +607,36 @@ add_action( 'rest_api_init', function () {
                 }
             }
             $out['active_plugins'] = get_option( 'active_plugins' );
+            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t ) {
+                $out['rank_math_redirect_rows'] = $wpdb->get_results( "SELECT * FROM {$t} LIMIT 20", ARRAY_A );
+            }
+            // Who else talks to Webpushr? Plugin, must-use plugin and theme code on this server.
+            $skip  = array( 'seo-by-rank-math', 'litespeed-cache', 'ad-inserter', 'wp-job-manager', 'code-snippets', 'webpushr-web-push-notifications', 'akismet' );
+            $dirs  = array( WPMU_PLUGIN_DIR, get_stylesheet_directory(), get_template_directory() );
+            foreach ( (array) glob( WP_PLUGIN_DIR . '/*', GLOB_ONLYDIR ) as $d ) {
+                if ( ! in_array( basename( $d ), $skip, true ) ) { $dirs[] = $d; }
+            }
+            $out['scanned_dirs'] = array_map( 'basename', array_unique( $dirs ) );
+            $out['code_hits'] = array();
+            foreach ( array_unique( $dirs ) as $dir ) {
+                if ( ! is_dir( $dir ) ) { continue; }
+                $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
+                foreach ( $it as $f ) {
+                    if ( count( $out['code_hits'] ) >= 150 ) { break 2; }
+                    if ( ! preg_match( '/\.(php|js)$/', $f->getFilename() ) || $f->getSize() > 1500000 ) { continue; }
+                    $text = @file_get_contents( $f->getPathname() );
+                    if ( false === $text || ! preg_match( '/webpushr|job-openings|onesignal|pushengage|send_push/i', $text ) ) { continue; }
+                    foreach ( explode( "\n", $text ) as $n => $line ) {
+                        if ( preg_match( '/webpushr|job-openings|onesignal|pushengage|send_push|target_url/i', $line ) ) {
+                            $out['code_hits'][] = str_replace( WP_CONTENT_DIR, '', $f->getPathname() ) . ':' . ( $n + 1 ) . ': ' . substr( trim( $line ), 0, 220 );
+                        }
+                    }
+                }
+            }
+            $out['cron_hooks'] = array();
+            foreach ( (array) _get_cron_array() as $ts => $hooks ) {
+                foreach ( (array) $hooks as $hook => $x ) { $out['cron_hooks'][ $hook ] = gmdate( 'c', (int) $ts ); }
+            }
             return $out;
         },
     ) );
@@ -646,9 +676,6 @@ def _plugin_source_lines(slug, version):
             if pat.search(line):
                 lines.append(f"{name}:{n}: {line.strip()[:200]}")
     out["files"] = [n for n in zf.namelist() if n.endswith(".php")]
-    # Full text of the non-WooCommerce PHP files, to read how a post's push is built.
-    out["source"] = {n: zf.read(n).decode("utf-8", "replace") for n in out["files"]
-                     if "woo" not in n.lower() and zf.getinfo(n).file_size < 200_000}
     out["lines"] = lines[:600]
     out["lines_total"] = len(lines)
     return out, sorted(option_names)
