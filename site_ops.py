@@ -619,12 +619,19 @@ def _plugin_source_lines(slug, version):
     import io
     import zipfile
     out = {"slug": slug, "version": version}
-    url = f"https://downloads.wordpress.org/plugin/{slug}.{version}.zip"
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "techjobs360-site-ops"}), timeout=60) as r:
-            zf = zipfile.ZipFile(io.BytesIO(r.read()))
-    except Exception as e:
-        out["error"] = f"{url}: {e}"
+    zf, errors = None, []
+    # wordpress.org only keeps zips for tagged releases; the plain zip is the latest (= installed) one.
+    for url in (f"https://downloads.wordpress.org/plugin/{slug}.{version}.zip",
+                f"https://downloads.wordpress.org/plugin/{slug}.zip"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "techjobs360-site-ops"}), timeout=60) as r:
+                zf = zipfile.ZipFile(io.BytesIO(r.read()))
+            out["downloaded"] = url
+            break
+        except Exception as e:
+            errors.append(f"{url}: {e}")
+    out["download_errors"] = errors
+    if zf is None:
         return out, []
     pat = re.compile(r"target_url|get_permalink|transition_post_status|publish_|rest_after_insert|wp_after_insert_post|"
                      r"save_post|add_action|add_filter|apply_filters|post_type|api\.webpushr|notification/send|home_url|"
@@ -639,6 +646,9 @@ def _plugin_source_lines(slug, version):
             if pat.search(line):
                 lines.append(f"{name}:{n}: {line.strip()[:200]}")
     out["files"] = [n for n in zf.namelist() if n.endswith(".php")]
+    # Full text of the non-WooCommerce PHP files, to read how a post's push is built.
+    out["source"] = {n: zf.read(n).decode("utf-8", "replace") for n in out["files"]
+                     if "woo" not in n.lower() and zf.getinfo(n).file_size < 200_000}
     out["lines"] = lines[:600]
     out["lines_total"] = len(lines)
     return out, sorted(option_names)
@@ -674,8 +684,10 @@ def push_check(_args):
                 f"{it['link']}?utm_source=webpushr&utm_medium=web_push&tj360nocache={stamp}")
             out["urls"].append(row)
     out["missing_page"] = {}
-    for path in ("/job/tj360-push-check-missing/", "/tj360-push-check-missing/", f"/?p=1&tj360nocache={stamp}"):
-        out["missing_page"][path] = _status_no_redirect(f"{WP_URL}{path}")
+    host = "https://www.techjobs360.com"  # WP_URL has no www, which 301s before anything else happens
+    for path in ("/job/tj360-push-check-missing/", "/tj360-push-check-missing/", "/job-openings/", "/job-dashboard/",
+                 "/jobs/", f"/?p=1&tj360nocache={stamp}"):
+        out["missing_page"][path] = _status_no_redirect(f"{host}{path}")
 
     snippets, _ = _req("GET", "/code-snippets/v1/snippets")
     needles = ("redirect", "Location:", "/jobs", "webpushr", "push")
