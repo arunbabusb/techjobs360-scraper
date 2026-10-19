@@ -692,6 +692,19 @@ def push_check(_args):
     temporary admin-only read route, deactivated before the run ends.
     """
     out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        _push_check(out)
+    except Exception as e:  # always write what was collected
+        import traceback
+        out["error"] = traceback.format_exc()[-1500:]
+    path = os.path.join(os.path.dirname(STATS_PATH), "push_check.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('temp_snippet')} {out.get('error') or ''}")
+
+
+def _push_check(out):
     plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
     wp = next((p for p in plugins if "webpushr" in (p.get("plugin") or "").lower() or "webpushr" in (p.get("name") or "").lower()), None)
     out["plugin"] = wp
@@ -728,10 +741,19 @@ def push_check(_args):
     existing = next((x for x in snippets if (x.get("name") or "") == PUSH_CHECK_NAME), None)
     body = {"name": PUSH_CHECK_NAME, "code": PUSH_CHECK_CODE, "scope": "global", "active": True,
             "desc": "Temporary read-only check of Webpushr settings. Safe to delete."}
-    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    try:
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    except urllib.error.HTTPError as e:
+        saved = {}
+        out["temp_snippet_error"] = f"HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}"
+    except Exception as e:
+        saved = {}
+        out["temp_snippet_error"] = f"{type(e).__name__}: {str(e)[:300]}"
     sid = saved.get("id")
     out["temp_snippet_code_saved"] = (saved.get("code") or "").strip() == PUSH_CHECK_CODE.strip()
     try:
+        if not sid:
+            raise RuntimeError("temporary snippet was not created")
         if not saved.get("active"):
             _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
         names = ",".join(n for n in option_names if "webpushr" not in n.lower())[:3000]
@@ -742,11 +764,12 @@ def push_check(_args):
     except Exception as e:
         out["settings"] = f"unavailable ({type(e).__name__}: {str(e)[:200]})"
     finally:
-        try:
-            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
-            out["temp_snippet"] = f"#{sid} deactivated"
-        except Exception as e:
-            out["temp_snippet"] = f"#{sid} STILL ACTIVE, deactivate it: {e}"
+        if sid:
+            try:
+                _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
+                out["temp_snippet"] = f"#{sid} deactivated"
+            except Exception as e:
+                out["temp_snippet"] = f"#{sid} STILL ACTIVE, deactivate it: {e}"
     # Confirm every temporary check snippet is really off (an update or a switch-off
     # that does not take effect would leave an old version answering).
     try:
@@ -755,11 +778,6 @@ def push_check(_args):
                                       for x in after if (x.get("name") or "").startswith("TJ360 - temporary push settings check")]
     except Exception as e:
         out["temp_snippets_state"] = f"unavailable ({type(e).__name__})"
-    path = os.path.join(os.path.dirname(STATS_PATH), "push_check.json")
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-    log(f"Wrote {path}: {out.get('temp_snippet')}")
 
 
 def main():
