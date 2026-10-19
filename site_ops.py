@@ -545,7 +545,7 @@ def _status_no_redirect(url):
         return f"error: {type(e).__name__}", None
 
 
-PUSH_CHECK_NAME = "TJ360 - temporary push settings check"
+PUSH_CHECK_NAME = "TJ360 - temporary push settings check v2"
 PUSH_CHECK_CODE = r"""/**
  * TEMPORARY, read-only (2026-10-19, site_ops.py push-check). Admins only.
  * Returns the Webpushr settings with keys and tokens masked, Rank Math's 404
@@ -730,6 +730,7 @@ def push_check(_args):
             "desc": "Temporary read-only check of Webpushr settings. Safe to delete."}
     saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
     sid = saved.get("id")
+    out["temp_snippet_code_saved"] = (saved.get("code") or "").strip() == PUSH_CHECK_CODE.strip()
     try:
         if not saved.get("active"):
             _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
