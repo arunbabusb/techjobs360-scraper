@@ -1,0 +1,326 @@
+{
+ "checked_at": "2026-10-19T05:03:32+00:00",
+ "plugin": {
+  "plugin": "webpushr-web-push-notifications/push",
+  "status": "active",
+  "name": "Webpushr Push Notifications",
+  "version": "4.41.0"
+ },
+ "plugin_source": {
+  "slug": "webpushr-web-push-notifications",
+  "version": "4.41.0",
+  "error": "https://downloads.wordpress.org/plugin/webpushr-web-push-notifications.4.41.0.zip: HTTP Error 404: Not Found"
+ },
+ "urls": [
+  {
+   "route": "job-listings",
+   "id": 184756,
+   "date": "2026-10-19T07:27:54",
+   "link": "https://www.techjobs360.com/job/software-development-engineer-java-distributed-systems-at-zscaler/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "job-listings",
+   "id": 184753,
+   "date": "2026-10-19T07:27:35",
+   "link": "https://www.techjobs360.com/job/senior-staff-software-development-engineer-rust-windows-networking-c-c-at-zscaler/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "job-listings",
+   "id": 184750,
+   "date": "2026-10-19T07:27:15",
+   "link": "https://www.techjobs360.com/job/tech-lead-sr-principal-engineer-l6-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "job-listings",
+   "id": 184747,
+   "date": "2026-10-19T07:26:41",
+   "link": "https://www.techjobs360.com/job/senior-manager-software-engineering-l5-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "job-listings",
+   "id": 184742,
+   "date": "2026-10-19T05:22:06",
+   "link": "https://www.techjobs360.com/job/principal-machine-learning-engineer-l5-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "job-listings",
+   "id": 184739,
+   "date": "2026-10-19T05:21:35",
+   "link": "https://www.techjobs360.com/job/engineering-manager-platform-security-at-discord/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184754,
+   "date": "2026-10-19T07:27:47",
+   "link": "https://www.techjobs360.com/software-development-engineer-java-distributed-systems-at-zscaler/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184751,
+   "date": "2026-10-19T07:27:28",
+   "link": "https://www.techjobs360.com/senior-staff-software-development-engineer-rust-windows-networking-c-c-at-zscaler/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184748,
+   "date": "2026-10-19T07:27:08",
+   "link": "https://www.techjobs360.com/tech-lead-sr-principal-engineer-l6-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184745,
+   "date": "2026-10-19T07:26:18",
+   "link": "https://www.techjobs360.com/senior-manager-software-engineering-l5-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184740,
+   "date": "2026-10-19T05:21:59",
+   "link": "https://www.techjobs360.com/principal-machine-learning-engineer-l5-at-twilio/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  },
+  {
+   "route": "posts",
+   "id": 184736,
+   "date": "2026-10-19T05:21:16",
+   "link": "https://www.techjobs360.com/engineering-manager-platform-security-at-discord/",
+   "status": 200,
+   "location": null,
+   "utm_status": 200,
+   "utm_location": null
+  }
+ ],
+ "missing_page": {
+  "/job/tj360-push-check-missing/": [
+   301,
+   "https://www.techjobs360.com/job/tj360-push-check-missing/"
+  ],
+  "/tj360-push-check-missing/": [
+   301,
+   "https://www.techjobs360.com/tj360-push-check-missing/"
+  ],
+  "/?p=1&tj360nocache=1792386214": [
+   301,
+   "https://www.techjobs360.com/?p=1&tj360nocache=1792386214"
+  ]
+ },
+ "active_snippet_redirects": [
+  {
+   "id": 206,
+   "name": "TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
+   "lines": [
+    "44: add_action('template_redirect', function() {",
+    "1282: 'item' => home_url('/jobs/')",
+    "1535: <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>",
+    "1545: <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>",
+    "1555: <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>",
+    "1562: <a href=\"' . home_url('/jobs/') . '\" class=\"tj-human-chip\">All Tech Jobs</a>",
+    "1590: add_action('template_redirect', 'tj360_disable_wpautop_on_tools');"
+   ]
+  },
+  {
+   "id": 316,
+   "name": "Google Analytics",
+   "lines": [
+    "3: <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9MJ0ER1DPK');</script>"
+   ]
+  }
+ ],
+ "settings": {
+  "options": {
+   "webpushr_auth_token": "(set, 6 chars)",
+   "webpushr_enable_abandoned_cart": "on",
+   "webpushr_enable_woo_new_prod": "on",
+   "webpushr_private_key": "(set, 32 chars)",
+   "webpushr_public_key": "(set, 87 chars)",
+   "webpushr_woo_abandoned_cart_frequency": "once",
+   "webpushr_woo_abandoned_cart_icon": "{product_image}",
+   "webpushr_woo_abandoned_cart_image": "{product_image}",
+   "webpushr_woo_abandoned_cart_interval": "6",
+   "webpushr_woo_abandoned_cart_message": "We saved your cart. Checkout Now.",
+   "webpushr_woo_abandoned_cart_title": "You've left {product_count} item(s) in your cart",
+   "webpushr_woo_abandoned_cart_url": "{checkout_page}",
+   "webpushr_woo_new_prod_message": "{product_name} is now available for sale",
+   "webpushr_woo_new_prod_title": "New Product Alert",
+   "webpushr_woo_price_drop_icon": "{product_image}",
+   "webpushr_woo_price_drop_image": "{product_image}",
+   "webpushr_woo_price_drop_message": "{product_name} price dropped from {old_price} to {new_price}",
+   "webpushr_woo_price_drop_title": "Price Drop Alert for {product_name}",
+   "webpushr_woo_price_drop_url": "{product_url}",
+   "webpushr_woo_prod_icon": "{product_image}",
+   "webpushr_woo_prod_image": "{product_image}",
+   "webpushr_woo_prod_url": "{product_url}",
+   "webpushr_woo_sale_icon": "{product_image}",
+   "webpushr_woo_sale_image": "{product_image}",
+   "webpushr_woo_sale_message": "Get {product_name} for just {sale_price}",
+   "webpushr_woo_sale_title": "{product_name} is now on SALE",
+   "webpushr_woo_sale_url": "{product_url}"
+  },
+  "rank_math_redirect_settings": {
+   "attachment_redirect_urls": "on",
+   "attachment_redirect_default": 1,
+   "redirections_header_code": "301",
+   "redirections_debug": "off",
+   "redirections_fallback": "default",
+   "redirections_post_redirect": "off"
+  },
+  "rank_math_modules": {
+   "0": "sitemap",
+   "2": "role-manager",
+   "3": "404-monitor",
+   "4": "redirections",
+   "5": "local-seo",
+   "6": "seo-analysis",
+   "7": "link-counter",
+   "8": "image-seo",
+   "10": "llms-txt",
+   "11": "content-ai",
+   "12": "instant-indexing",
+   "13": "news-sitemap",
+   "14": "woocommerce",
+   "15": "ai-visibility"
+  },
+  "rank_math_redirects_active": 1,
+  "rank_math_redirects_to_jobs": [
+   {
+    "id": "1",
+    "url_to": "https://techjobs360.com/jobs/",
+    "header_code": "301",
+    "hits": "314",
+    "sources": "a:1:{i:0;a:3:{s:6:\"ignore\";s:0:\"\";s:7:\"pattern\";s:13:\"job-openings/\";s:10:\"comparison\";s:5:\"exact\";}}"
+   }
+  ],
+  "push_tables": [],
+  "recent_meta": [
+   {
+    "id": 184756,
+    "type": "job_listing",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/job/software-development-engineer-java-distributed-systems-at-zscaler/",
+    "meta": []
+   },
+   {
+    "id": 184753,
+    "type": "job_listing",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/job/senior-staff-software-development-engineer-rust-windows-networking-c-c-at-zscaler/",
+    "meta": []
+   },
+   {
+    "id": 184750,
+    "type": "job_listing",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/job/tech-lead-sr-principal-engineer-l6-at-twilio/",
+    "meta": []
+   },
+   {
+    "id": 184747,
+    "type": "job_listing",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/job/senior-manager-software-engineering-l5-at-twilio/",
+    "meta": []
+   },
+   {
+    "id": 184742,
+    "type": "job_listing",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/job/principal-machine-learning-engineer-l5-at-twilio/",
+    "meta": []
+   },
+   {
+    "id": 184759,
+    "type": "post",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/senior-manager-software-development-engineering-backend-java-at-zscaler/",
+    "meta": []
+   },
+   {
+    "id": 184754,
+    "type": "post",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/software-development-engineer-java-distributed-systems-at-zscaler/",
+    "meta": []
+   },
+   {
+    "id": 184751,
+    "type": "post",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/senior-staff-software-development-engineer-rust-windows-networking-c-c-at-zscaler/",
+    "meta": []
+   },
+   {
+    "id": 184748,
+    "type": "post",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/tech-lead-sr-principal-engineer-l6-at-twilio/",
+    "meta": []
+   },
+   {
+    "id": 184745,
+    "type": "post",
+    "status": "publish",
+    "permalink": "https://www.techjobs360.com/senior-manager-software-engineering-l5-at-twilio/",
+    "meta": []
+   }
+  ],
+  "active_plugins": [
+   "ad-inserter/ad-inserter.php",
+   "code-snippets/code-snippets.php",
+   "fs-poster/init.php",
+   "litespeed-cache/litespeed-cache.php",
+   "raratheme-companion/raratheme-companion.php",
+   "seo-by-rank-math/rank-math.php",
+   "seo-by-rank-math/rank-math.php",
+   "tj360-apify-importer/tj360-apify-importer.php",
+   "webpushr-web-push-notifications/push.php",
+   "wp-job-manager-locations/wp-job-manager-locations.php",
+   "wp-job-manager/wp-job-manager.php",
+   "wpjm-extra-fields/wpjm-extra-fields.php",
+   "wpjm-google-indexing-api/wpjm-google-indexing-api.php"
+  ]
+ },
+ "temp_snippet": "#319 deactivated"
+}
