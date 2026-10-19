@@ -19,6 +19,7 @@ TASKS
     python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
     python site_ops.py draft-off-topic   # draft non-engineering roles published in the last 3 days
     python site_ops.py push-check        # read-only: which page Webpushr push notifications open, and why
+    python site_ops.py push-fix          # the daily job alert opens the first job in it, not /jobs/
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -824,17 +825,130 @@ def _push_check(out):
         out["temp_snippets_state"] = f"unavailable ({type(e).__name__})"
 
 
+PUSH_FIX_NAME = "TJ360 - daily job alert opens the first job"
+PUSH_FIX_CODE = r"""/**
+ * Daily job alert: a tap opens the first job named in the alert, not the job list.
+ *
+ * The TJ360 Apify Importer sends one Webpushr alert a day ("N new jobs on
+ * TechJobs360" - "<first job> · <second job> + N more"). Its "Notification
+ * opens" setting was blank, so every tap opened /jobs/. Arun chose on
+ * 2026-10-19: open the first job in the alert, with a "See all new jobs"
+ * button for the list. Only that alert's request to Webpushr is changed.
+ * Added by site_ops.py push-fix. Undo: deactivate this snippet.
+ */
+function tj360_push_first_job_id() {
+    global $wpdb;
+    // Same rows, same order as the importer's alert text: jobs released since the last alert, newest first.
+    $since = (int) get_option( 'tj360apify_last_push', time() - DAY_IN_SECONDS );
+    return (int) $wpdb->get_var( $wpdb->prepare(
+        "SELECT p.ID FROM {$wpdb->posts} p
+         JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_tj360_published_at'
+         WHERE p.post_type = 'job_listing' AND p.post_status = 'publish' AND CAST(m.meta_value AS UNSIGNED) > %d
+         ORDER BY m.meta_value DESC LIMIT 1",
+        $since
+    ) );
+}
+
+add_filter( 'http_request_args', 'tj360_push_open_first_job', 10, 2 );
+function tj360_push_open_first_job( $args, $url ) {
+    if ( false === strpos( (string) $url, 'api.webpushr.com/v1/notification/send/all' ) || empty( $args['body'] ) || ! is_string( $args['body'] ) ) {
+        return $args;
+    }
+    $data = json_decode( $args['body'], true );
+    if ( ! is_array( $data ) || 0 !== strpos( (string) ( isset( $data['name'] ) ? $data['name'] : '' ), 'TJ360 digest' ) || empty( $data['target_url'] ) ) {
+        return $args;
+    }
+    $job = tj360_push_first_job_id();
+    if ( ! $job || 'publish' !== get_post_status( $job ) ) {
+        return $args; // test alert with no new jobs: keep the list
+    }
+    $query = array();
+    parse_str( (string) wp_parse_url( $data['target_url'], PHP_URL_QUERY ), $query );
+    $utm       = array_intersect_key( $query, array_flip( array( 'utm_source', 'utm_medium', 'utm_campaign' ) ) );
+    $permalink = get_permalink( $job );
+    $target    = add_query_arg( $utm, $permalink );
+    if ( strlen( $target ) > 255 ) { // Webpushr's limit
+        $target = $permalink;
+    }
+    if ( strlen( $target ) > 255 ) {
+        $target = add_query_arg( array( 'post_type' => 'job_listing', 'p' => $job ), home_url( '/' ) );
+    }
+    $data['target_url'] = $target;
+    // Button URLs are limited to 100 characters; the importer cut its link mid-way.
+    $data['action_buttons'] = array( array(
+        'title' => 'See all new jobs',
+        'url'   => add_query_arg( array( 'utm_source' => 'push', 'utm_medium' => 'notification', 'utm_campaign' => 'daily-jobs' ), home_url( '/jobs/' ) ),
+    ) );
+    $args['body'] = wp_json_encode( $data );
+    return $args;
+}
+
+// Admins only: what the next alert would open, without sending anything.
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/push-preview', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            $list = add_query_arg( array( 'utm_source' => 'push', 'utm_medium' => 'notification', 'utm_campaign' => 'daily-jobs-' . gmdate( 'Ymd' ) ), home_url( '/jobs/' ) );
+            $args = array( 'body' => wp_json_encode( array( 'title' => 'preview', 'message' => 'preview', 'target_url' => $list,
+                'name' => 'TJ360 digest preview', 'action_buttons' => array( array( 'title' => 'See new jobs', 'url' => substr( $list, 0, 100 ) ) ) ) ) );
+            $out  = tj360_push_open_first_job( $args, 'https://api.webpushr.com/v1/notification/send/all' );
+            $id   = tj360_push_first_job_id();
+            return array( 'first_job_id' => $id, 'first_job_title' => $id ? get_the_title( $id ) : null,
+                'since' => (int) get_option( 'tj360apify_last_push' ),
+                'before' => json_decode( $args['body'], true ), 'after' => json_decode( $out['body'], true ) );
+        },
+    ) );
+} );
+"""
+
+
+def push_fix(args):
+    """Daily job alert opens the first job in it (Arun's choice, 2026-10-19). Undo: deactivate the snippet."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == PUSH_FIX_NAME), None)
+    if args.dry_run:
+        log(f"[DRY RUN] would {'update' if existing else 'create'} and activate '{PUSH_FIX_NAME}'.")
+        return
+    body = {"name": PUSH_FIX_NAME, "code": PUSH_FIX_CODE, "scope": "global", "active": True,
+            "desc": "The daily Webpushr job alert opens the first job in it; a button opens the job list."}
+    try:
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        out["snippet"] = {"id": saved.get("id"), "active": bool(saved.get("active")),
+                          "code_saved": (saved.get("code") or "").strip() == PUSH_FIX_CODE.strip()}
+        preview, _ = _req("GET", "/tj360/v1/push-preview")
+        out["preview"] = preview
+        if preview and preview.get("first_job_id"):
+            target = (preview.get("after") or {}).get("target_url")
+            out["target_status"] = _status_no_redirect(target) if target else None
+            # The short form used when a job's address is too long for Webpushr must lead to the job too.
+            out["fallback_status"] = _status_no_redirect(
+                f"https://www.techjobs360.com/?post_type=job_listing&p={preview['first_job_id']}")
+    except urllib.error.HTTPError as e:
+        out["error"] = f"HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}"
+    except Exception as e:
+        out["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    path = os.path.join(os.path.dirname(STATS_PATH), "push_fix.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('snippet')} {out.get('error') or ''}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check"])
+                                     "push-check", "push-fix"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
-     "employer-fixes": employer_fixes, "push-check": push_check}[args.task](args)
+     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix}[args.task](args)
 
 
 if __name__ == "__main__":
