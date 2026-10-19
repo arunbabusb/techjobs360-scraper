@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-10-18T23:20:46+00:00",
+ "generated_at": "2026-10-19T03:20:28+00:00",
  "totals": {
-  "job_listings": 978,
-  "posts": 498
+  "job_listings": 986,
+  "posts": 506
  },
  "jobs_per_day": {
   "2026-10-04": 72,
@@ -20,7 +20,7 @@
   "2026-10-16": 9,
   "2026-10-17": 5,
   "2026-10-18": 4,
-  "2026-10-19": 7
+  "2026-10-19": 15
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -182,7 +182,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 184724,
+   "id": 184756,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -208,7 +208,7 @@
    ]
   },
   {
-   "id": 184721,
+   "id": 184753,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -234,7 +234,7 @@
    ]
   },
   {
-   "id": 184717,
+   "id": 184750,
    "jobposting_blocks": [
     {
      "where": "head",
