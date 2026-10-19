@@ -22,9 +22,22 @@ every two hours) and then called `techjobs360_push_engine.py`, which does not
 exist. It failed all 28 runs between 4 and 18 Oct and never succeeded once.
 Push notifications need their own working step before anything is re-added.
 
+## Push notifications (no GitHub step needed)
+
+Job alerts are sent by the site itself: the TJ360 Apify Importer plugin sends one
+Webpushr alert a day ("N new jobs on TechJobs360", 10:00 IST, every day, minimum 3
+new jobs) to all subscribers. Its "Notification opens" setting is blank, which
+means /jobs/. Since 2026-10-19, Code Snippets entry "TJ360 - daily job alert opens
+the first job" (#324, `site_ops.py push-fix`) rewrites that alert so a tap opens the
+first job named in it; a "See all new jobs" button opens /jobs/. Undo: deactivate
+the snippet. Preview without sending: `GET /wp-json/tj360/v1/push-preview` (admin).
+The Webpushr plugin's own new-post push is on for posts but skips anything published
+through the REST API, so the pipeline's posts never trigger it.
+`site_ops.py push-check` (read-only) re-collects all of this into `stats/push_check.json`.
+
 ## Manual only (`workflow_dispatch`, no cron)
 
-`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`), `fix_apply_urls.yml`,
+`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`, `push-check`; `push-fix`), `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 
