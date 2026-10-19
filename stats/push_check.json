@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-10-19T05:57:57+00:00",
+ "checked_at": "2026-10-19T06:00:01+00:00",
  "plugin": {
   "plugin": "webpushr-web-push-notifications/push",
   "status": "active",
@@ -426,7 +426,7 @@
    200,
    null
   ],
-  "/?p=1&tj360nocache=1792389479": [
+  "/?p=1&tj360nocache=1792389602": [
    404,
    null
   ]
@@ -453,6 +453,7 @@
    ]
   }
  ],
+ "temp_snippet_code_saved": true,
  "settings": {
   "options": {
    "active_plugins": [
@@ -640,5 +641,5 @@
    "wpjm-google-indexing-api/wpjm-google-indexing-api.php"
   ]
  },
- "temp_snippet": "#319 deactivated"
+ "temp_snippet": "#320 deactivated"
 }
