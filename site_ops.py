@@ -545,7 +545,7 @@ def _status_no_redirect(url):
         return f"error: {type(e).__name__}", None
 
 
-PUSH_CHECK_NAME = "TJ360 - temporary push settings check v4"
+PUSH_CHECK_NAME = "TJ360 - temporary push settings check v5"
 PUSH_CHECK_CODE = r"""/**
  * TEMPORARY, read-only (2026-10-19, site_ops.py push-check). Admins only.
  * Returns the Webpushr settings with keys and tokens masked, Rank Math's 404
@@ -554,7 +554,7 @@ PUSH_CHECK_CODE = r"""/**
  * deactivates this snippet once it has read the result.
  */
 add_action( 'rest_api_init', function () {
-    register_rest_route( 'tj360/v1', '/push-settings-v4', array(
+    register_rest_route( 'tj360/v1', '/push-settings-v5', array(
         'methods'             => 'GET',
         'permission_callback' => function () { return current_user_can( 'manage_options' ); },
         'callback'            => function ( $request ) {
@@ -662,6 +662,13 @@ add_action( 'rest_api_init', function () {
                 } else {
                     $out['importer_options'][ $n ] = is_string( $v ) ? substr( $v, 0, 120 ) : $v;
                 }
+            }
+            // Which new listings the daily alert counts (it only looks at _tj360_published_at).
+            $out['published_at_meta'] = array();
+            foreach ( get_posts( array( 'post_type' => 'job_listing', 'post_status' => 'publish', 'numberposts' => 40, 'fields' => 'ids' ) ) as $id ) {
+                $out['published_at_meta'][] = array( 'id' => $id, 'date' => get_post_field( 'post_date', $id ),
+                    'published_at' => get_post_meta( $id, '_tj360_published_at', true ),
+                    'author' => (int) get_post_field( 'post_author', $id ) );
             }
             $out['cron_hooks'] = array();
             foreach ( (array) _get_cron_array() as $ts => $hooks ) {
@@ -787,7 +794,7 @@ def _push_check(out):
         if not saved.get("active"):
             _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
         names = ",".join(n for n in option_names if "webpushr" not in n.lower())[:3000]
-        settings, _ = _req("GET", f"/tj360/v1/push-settings-v4?names={urllib.parse.quote(names)}")
+        settings, _ = _req("GET", f"/tj360/v1/push-settings-v5?names={urllib.parse.quote(names)}")
         out["settings"] = settings
     except urllib.error.HTTPError as e:
         out["settings"] = f"unavailable (HTTP {e.code}): {e.read()[:300].decode('utf-8', 'replace')}"
@@ -803,9 +810,16 @@ def _push_check(out):
     # Confirm every temporary check snippet is really off (an update or a switch-off
     # that does not take effect would leave an old version answering).
     try:
-        after, _ = _req("GET", "/code-snippets/v1/snippets")
-        out["temp_snippets_state"] = [{"id": x.get("id"), "name": x.get("name"), "active": bool(x.get("active"))}
-                                      for x in after if (x.get("name") or "").startswith("TJ360 - temporary push settings check")]
+        out["temp_snippets_state"] = []
+        for tid in range(319, (sid or 330) + 1):
+            try:
+                x, _ = _req("GET", f"/code-snippets/v1/snippets/{tid}")
+            except urllib.error.HTTPError:
+                continue
+            if (x.get("name") or "").startswith("TJ360 - temporary push settings check"):
+                if x.get("active"):
+                    _req("POST", f"/code-snippets/v1/snippets/{tid}", {"active": False})
+                out["temp_snippets_state"].append({"id": tid, "name": x.get("name"), "was_active": bool(x.get("active"))})
     except Exception as e:
         out["temp_snippets_state"] = f"unavailable ({type(e).__name__})"
 
