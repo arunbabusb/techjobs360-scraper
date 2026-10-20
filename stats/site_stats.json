@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-10-20T07:11:08+00:00",
+ "generated_at": "2026-10-20T07:38:31+00:00",
  "totals": {
   "job_listings": 951,
   "posts": 541
@@ -179,7 +179,9 @@
   "#316 Google Analytics",
   "#317 Public job categories",
   "#318 TJ360 - public job category pages",
-  "#324 TJ360 - daily job alert opens the first job"
+  "#324 TJ360 - daily job alert opens the first job",
+  "#325 TJ360 - job categories in sitemap",
+  "#326 TJ360 - Post Jobs button link"
  ],
  "job_page_schema": [
   {
