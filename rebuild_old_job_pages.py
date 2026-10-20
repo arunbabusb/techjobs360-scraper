@@ -88,6 +88,10 @@ def extract(item):
 
     m = re.search(r"Primary Job Scope Snapshot:</h4>\s*<p[^>]*>(.*?)</p>", content, re.S)
     description = _text(m.group(1)) if m else ""
+    if len(description) >= 780:
+        # The old template cut the employer's text at 800 characters, often
+        # mid-word. Close the excerpt cleanly and point to the full posting.
+        description = description.rsplit(" ", 1)[0].rstrip(" ,;:") + " … (excerpt — the full description is on the employer's posting)"
 
     salary = str(meta.get("_job_salary") or "").strip()
     if not re.search(r"\d", salary):
