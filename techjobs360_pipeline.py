@@ -834,6 +834,22 @@ ATS_NON_TECH = (
 )
 
 
+# Only publish openings the employer posted recently. Jobs re-published here as
+# "Posted today" when the employer opened them 6+ months ago mislead job
+# seekers and give Google for Jobs a wrong datePosted. Undated jobs pass.
+MAX_JOB_AGE_DAYS = int(os.getenv("TJ360_MAX_JOB_AGE_DAYS", "45"))
+
+
+def is_fresh(posted):
+    if not posted:
+        return True
+    try:
+        d = datetime.strptime(str(posted)[:10], "%Y-%m-%d")
+    except ValueError:
+        return True
+    return (datetime.utcnow() - d).days <= MAX_JOB_AGE_DAYS
+
+
 def fetch_ats_registry_jobs():
     try:
         import ats_scraper
@@ -854,6 +870,8 @@ def fetch_ats_registry_jobs():
         if any(bad in title.lower() for bad in ATS_NON_TECH):
             continue
         full_t = title if " at " in title.lower() else f"{title} at {company}"
+        if not is_fresh(j.get("posted_date")):
+            continue
         if job_exists(full_t, j.get("apply_url")):
             continue
         job = dict(j)
@@ -994,6 +1012,8 @@ def run_pipeline():
         if apify_published >= 15:
             break
             
+        if not is_fresh(raw.get("postedAt") or raw.get("date_posted") or raw.get("datePosted")):
+            continue
         title = raw.get("title", "").strip()
         company = (
             raw.get("organization") or 
