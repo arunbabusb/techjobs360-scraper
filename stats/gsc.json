@@ -1,24 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-09-19",
- "end": "2026-10-16",
+ "start": "2026-09-20",
+ "end": "2026-10-17",
  "permissions": {
-  "https://www.techjobs360.com/": "siteOwner",
-  "sc-domain:techjobs360.com": "siteOwner"
+  "sc-domain:techjobs360.com": "siteOwner",
+  "https://www.techjobs360.com/": "siteOwner"
  },
  "totals": {
-  "clicks": 13,
+  "clicks": 12,
   "impressions": 45,
-  "ctr": 0.2889
+  "ctr": 0.2667
  },
  "daily": [
-  {
-   "date": "2026-09-19",
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
   {
    "date": "2026-09-20",
    "clicks": 1,
@@ -207,15 +200,29 @@
    "impressions": 3,
    "ctr": 0.3333,
    "position": 2
+  },
+  {
+   "date": "2026-10-17",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
   }
  ],
  "top_queries": [
   {
    "query": "techjobs360",
-   "clicks": 8,
-   "impressions": 9,
-   "ctr": 0.8889,
+   "clicks": 7,
+   "impressions": 8,
+   "ctr": 0.875,
    "position": 1
+  },
+  {
+   "query": "hourlyrecruit tech labs photos",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
   },
   {
    "query": "site:www.techjobs360.com",
@@ -249,10 +256,10 @@
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 10,
+   "clicks": 9,
    "impressions": 34,
-   "ctr": 0.2941,
-   "position": 7.8
+   "ctr": 0.2647,
+   "position": 8.1
   },
   {
    "page": "https://www.techjobs360.com/technical-support-cbs-mumbai-at-csb-bank-28/",
@@ -319,7 +326,7 @@
    "last_downloaded": "2026-10-18T15:19:33.826Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 3449,
+   "submitted": 3403,
    "indexed": 0
   }
  ]
