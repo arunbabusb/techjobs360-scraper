@@ -676,8 +676,12 @@ def prewarm_litespeed_cache():
             pass
     log("Cache pre-warm completed! (Sub-180ms TTFB active).")
 
+def apify_key():
+    return (os.getenv("APIFY_API_KEY") or "***REMOVED***").strip()
+
+
 def fetch_apify_jobs():
-    APIFY_KEY = (os.getenv("APIFY_API_KEY") or "***REMOVED***").strip()
+    APIFY_KEY = apify_key()
     if not APIFY_KEY:
         log("No APIFY_API_KEY found, skipping scraper.")
         return []
