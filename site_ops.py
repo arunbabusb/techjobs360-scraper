@@ -18,6 +18,7 @@ TASKS
     python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
     python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
     python site_ops.py draft-off-topic   # draft non-engineering roles published in the last 3 days
+    python site_ops.py stale-imports     # draft recent imports whose employer posted them 45+ days ago
     python site_ops.py push-check        # read-only: which page Webpushr push notifications open, and why
     python site_ops.py push-fix          # the daily job alert opens the first job in it, not /jobs/
     add --dry-run to any repair to see what it would do
@@ -508,6 +509,87 @@ def employer_fixes(args):
     log(f"Snippet #{saved.get('id')} saved and active.")
 
 
+STALE_MAX_DAYS = int(os.getenv("TJ360_MAX_JOB_AGE_DAYS", "45"))
+
+
+def _linkedin_id(text):
+    m = re.search(r"linkedin\.com/jobs/view/[^?\s\"']*?(\d{8,})", text or "")
+    return m.group(1) if m else None
+
+
+def stale_imports(args):
+    """Draft listings imported in the last 14 days whose employer posting date is over 45 days old.
+
+    The WordPress "TJ360 Apify Importer" plugin asks LinkedIn for jobs from the
+    last 24 hours, but the actor ignores that for keyword searches, so openings
+    posted months earlier arrive and show as "Posted on <today>". This reads the
+    original postedAt from the recent Apify runs and drafts those listings.
+    Undo: publish the listing again.
+    """
+    from techjobs360_pipeline import apify_key
+    h = {"Authorization": f"Bearer {apify_key()}"}
+
+    def apify(url):
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            return json.loads(r.read())
+
+    posted_by_id, posted_by_title = {}, {}
+    runs = apify("https://api.apify.com/v2/actor-runs?status=SUCCEEDED&desc=true&limit=20")["data"]["items"]
+    for run in runs:
+        items = apify(f"https://api.apify.com/v2/datasets/{run['defaultDatasetId']}/items"
+                      "?clean=true&fields=title,companyName,link,applyUrl,postedAt&limit=1000")
+        for it in items:
+            if not it.get("postedAt"):
+                continue
+            for u in (it.get("link"), it.get("applyUrl")):
+                jid = _linkedin_id(u)
+                if jid:
+                    posted_by_id[jid] = it["postedAt"]
+            key = (html.unescape(it.get("title") or "").strip().lower(), (it.get("companyName") or "").strip().lower())
+            posted_by_title[key] = it["postedAt"]
+
+    # Dates read from the importer's own Apify account (its key isn't in this
+    # repo's secrets yet), keyed by LinkedIn job id.
+    extra = os.path.join(os.path.dirname(STATS_PATH), "linkedin_posted.json")
+    if os.path.exists(extra):
+        for jid, posted in json.load(open(extra, encoding="utf-8")).get("posted", {}).items():
+            posted_by_id.setdefault(jid, posted)
+
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S")
+    listings = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,title,link,meta,content&context=edit")
+    now = datetime.now(timezone.utc)
+    report = {"checked_at": now.isoformat(timespec="seconds"), "max_days": STALE_MAX_DAYS,
+              "apify_runs": len(runs), "apify_dated_jobs": len(posted_by_title), "dated_ids": len(posted_by_id),
+              "listings_checked": len(listings), "matched": 0, "stale": [], "dry_run": bool(args.dry_run)}
+    for j in listings:
+        meta = j.get("meta") or {}
+        title = html.unescape((j.get("title") or {}).get("raw") or (j.get("title") or {}).get("rendered") or "").strip()
+        company = str(meta.get("_company_name") or "").strip().lower()
+        blob = " ".join([str(meta.get("_application") or ""), (j.get("content") or {}).get("raw") or ""])
+        posted = posted_by_id.get(_linkedin_id(blob) or "") or posted_by_title.get((title.lower(), company))
+        if not posted:
+            continue
+        report["matched"] += 1
+        try:
+            age = (now - datetime.strptime(posted[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
+        except ValueError:
+            continue
+        if age <= STALE_MAX_DAYS:
+            continue
+        report["stale"].append({"id": j["id"], "title": title, "company": company, "posted": posted[:10], "age_days": age})
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+    report["apify_actors_seen"] = sorted({r.get("actId") for r in runs})
+    sample = next((j for j in listings if " at " not in html.unescape((j.get("title") or {}).get("rendered") or "").lower()), None)
+    if sample:
+        report["sample_import_meta"] = {k: str(v)[:80] for k, v in (sample.get("meta") or {}).items() if v not in ("", None, [], {})}
+    log(f"Checked {len(listings)} recent listings, matched {report['matched']} to Apify, "
+        f"{'would draft' if args.dry_run else 'drafted'} {len(report['stale'])} older than {STALE_MAX_DAYS} days.")
+    path = os.path.join(os.path.dirname(STATS_PATH), "stale_imports.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
+
+
 def draft_off_topic(args):
     """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
 
@@ -942,13 +1024,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix"])
+                                     "push-check", "push-fix", "stale-imports"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
-     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix}[args.task](args)
+     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports}[args.task](args)
 
 
 if __name__ == "__main__":

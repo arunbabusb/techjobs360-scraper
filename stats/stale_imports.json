@@ -1,0 +1,24 @@
+{
+ "checked_at": "2026-10-20T06:33:56+00:00",
+ "max_days": 45,
+ "apify_runs": 10,
+ "apify_dated_jobs": 0,
+ "dated_ids": 32,
+ "listings_checked": 842,
+ "matched": 0,
+ "stale": [],
+ "dry_run": true,
+ "apify_actors_seen": [
+  "s3dtSTZSZWFtAVLn5"
+ ],
+ "sample_import_meta": {
+  "_job_location": "Vadodara, Gujarat, India",
+  "_application": "https://www.linkedin.com/jobs/view/4449482023/",
+  "_company_name": "Hitachi Energy",
+  "_company_website": "http://www.hitachienergy.com",
+  "_filled": "0",
+  "_featured": "0",
+  "_job_expires": "2026-11-08",
+  "_remote_position": "0"
+ }
+}
