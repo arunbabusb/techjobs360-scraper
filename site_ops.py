@@ -548,11 +548,18 @@ def stale_imports(args):
             key = (html.unescape(it.get("title") or "").strip().lower(), (it.get("companyName") or "").strip().lower())
             posted_by_title[key] = it["postedAt"]
 
-    since = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%S")
+    # Dates read from the importer's own Apify account (its key isn't in this
+    # repo's secrets yet), keyed by LinkedIn job id.
+    extra = os.path.join(os.path.dirname(STATS_PATH), "linkedin_posted.json")
+    if os.path.exists(extra):
+        for jid, posted in json.load(open(extra, encoding="utf-8")).get("posted", {}).items():
+            posted_by_id.setdefault(jid, posted)
+
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S")
     listings = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,title,link,meta,content&context=edit")
     now = datetime.now(timezone.utc)
     report = {"checked_at": now.isoformat(timespec="seconds"), "max_days": STALE_MAX_DAYS,
-              "apify_runs": len(runs), "apify_dated_jobs": len(posted_by_title),
+              "apify_runs": len(runs), "apify_dated_jobs": len(posted_by_title), "dated_ids": len(posted_by_id),
               "listings_checked": len(listings), "matched": 0, "stale": [], "dry_run": bool(args.dry_run)}
     for j in listings:
         meta = j.get("meta") or {}
