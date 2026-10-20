@@ -590,6 +590,54 @@ def stale_imports(args):
         json.dump(report, f, ensure_ascii=False, indent=1)
 
 
+SITE_FIXES = {
+    "TJ360 - job categories in sitemap": r"""
+// Job category pages became public on 2026-10-19 (snippet "TJ360 - public job
+// category pages"); list them in Rank Math's sitemap so Google finds them.
+add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $exclude, $taxonomy ) {
+    return 'job_listing_category' === $taxonomy ? false : $exclude;
+}, 10, 2 );
+""",
+    "TJ360 - Post Jobs button link": r"""
+// The theme's header "Post Jobs" button links to '#'. Point it at the real
+// employer page. Only an <a> whose href is exactly '#' and whose text is
+// "Post Jobs" is changed. Undo: deactivate this snippet.
+add_action( 'template_redirect', function () {
+    if ( is_admin() || wp_doing_ajax() ) { return; }
+    ob_start( function ( $html ) {
+        return preg_replace(
+            '~(<a\b[^>]*\bhref=)(["\'])#\2([^>]*>\s*Post Jobs\s*</a>)~i',
+            '$1$2' . esc_url( home_url( '/post-a-job/' ) ) . '$2$3',
+            $html
+        );
+    } );
+} );
+""",
+}
+
+
+def site_fixes(args):
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    for name, code in SITE_FIXES.items():
+        existing = next((x for x in snippets if (x.get("name") or "") == name), None)
+        if existing and existing.get("active") and (existing.get("code") or "").strip() == code.strip():
+            log(f"'{name}' already active.")
+            continue
+        if args.dry_run:
+            log(f"[DRY RUN] would save '{name}'.")
+            continue
+        body = {"name": name, "code": code, "scope": "global", "active": True, "desc": name}
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log(f"Snippet #{saved.get('id')} '{name}' active.")
+    if not args.dry_run:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"{WP_URL}/wp-json/litespeed/v1/purge_all", headers=wp_headers(), method="POST"), timeout=30)
+        except Exception as e:
+            log(f"Cache purge via REST not available ({type(e).__name__}); pages refresh as the cache expires.")
+
+
 def draft_off_topic(args):
     """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
 
@@ -1024,13 +1072,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
-     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports}[args.task](args)
+     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes}[args.task](args)
 
 
 if __name__ == "__main__":
