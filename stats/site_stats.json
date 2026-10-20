@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-10-19T07:44:29+00:00",
+ "generated_at": "2026-10-20T06:26:50+00:00",
  "totals": {
-  "job_listings": 994,
-  "posts": 514
+  "job_listings": 948,
+  "posts": 538
  },
  "jobs_per_day": {
-  "2026-10-04": 72,
-  "2026-10-05": 71,
+  "2026-10-05": 69,
   "2026-10-06": 51,
   "2026-10-07": 50,
   "2026-10-08": 51,
   "2026-10-09": 51,
   "2026-10-10": 50,
   "2026-10-11": 52,
-  "2026-10-12": 51,
-  "2026-10-13": 19,
+  "2026-10-12": 42,
+  "2026-10-13": 5,
   "2026-10-14": 4,
   "2026-10-15": 17,
   "2026-10-16": 9,
   "2026-10-17": 5,
   "2026-10-18": 4,
-  "2026-10-19": 23
+  "2026-10-19": 31,
+  "2026-10-20": 19
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -32,31 +32,31 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 122
+   "count": 119
   },
   {
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 38
+   "count": 35
   },
   {
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 130
+   "count": 126
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 61
+   "count": 56
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 283
+   "count": 268
   }
  ],
  "active_plugins": [
@@ -183,7 +183,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 184782,
+   "id": 184872,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -209,7 +209,7 @@
    ]
   },
   {
-   "id": 184779,
+   "id": 184868,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -235,7 +235,7 @@
    ]
   },
   {
-   "id": 184776,
+   "id": 184864,
    "jobposting_blocks": [
     {
      "where": "head",
