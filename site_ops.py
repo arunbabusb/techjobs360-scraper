@@ -572,6 +572,10 @@ def stale_imports(args):
         report["stale"].append({"id": j["id"], "title": title, "company": company, "posted": posted[:10], "age_days": age})
         if not args.dry_run:
             _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+    report["apify_actors_seen"] = sorted({r.get("actId") for r in runs})
+    sample = next((j for j in listings if " at " not in html.unescape((j.get("title") or {}).get("rendered") or "").lower()), None)
+    if sample:
+        report["sample_import_meta"] = {k: str(v)[:80] for k, v in (sample.get("meta") or {}).items() if v not in ("", None, [], {})}
     log(f"Checked {len(listings)} recent listings, matched {report['matched']} to Apify, "
         f"{'would draft' if args.dry_run else 'drafted'} {len(report['stale'])} older than {STALE_MAX_DAYS} days.")
     path = os.path.join(os.path.dirname(STATS_PATH), "stale_imports.json")
