@@ -598,6 +598,23 @@ add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $exclude, $taxonomy
     return 'job_listing_category' === $taxonomy ? false : $exclude;
 }, 10, 2 );
 """,
+    "TJ360 - job page meta description": r"""
+// Job pages printed "Apply for <title> at . . View full details and apply on
+// TechJobs360." because the description template reads location fields that
+// are empty. Build it from the listing's own title, company and location.
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+    if ( ! is_singular( 'job_listing' ) ) { return $desc; }
+    $id      = get_queried_object_id();
+    $title   = wp_strip_all_tags( get_the_title( $id ) );
+    $company = trim( (string) get_post_meta( $id, '_company_name', true ) );
+    $loc     = trim( (string) get_post_meta( $id, '_job_location', true ) );
+    $out = 'Apply for ' . $title;
+    if ( $company && false === stripos( $title, $company ) ) { $out .= ' at ' . $company; }
+    if ( $loc ) { $out .= ' in ' . $loc; }
+    $out .= '. Job details, skills and interview tips, with a direct link to apply on the employer\'s site.';
+    return $out;
+}, 99 );
+""",
     "TJ360 - Post Jobs button link": r"""
 // The theme's header "Post Jobs" button links to '#'. Point it at the real
 // employer page. Only an <a> whose href is exactly '#' and whose text is
