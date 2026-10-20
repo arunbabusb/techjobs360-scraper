@@ -1,0 +1,33 @@
+name: Seed ATS registry from VC job boards
+
+on:
+  schedule:
+    - cron: '15 3 * * 1'   # weekly, Monday 08:45 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Discover portfolio-company ATS boards from VC pages
+        run: python vc_board_seeder.py
+      - name: Commit registry changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ats_companies.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: add ATS boards discovered from VC job boards [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME"
+          done
+          exit 1

@@ -215,5 +215,93 @@
     "token": "instacart",
     "_total_jobs": 123,
     "_india_tech_jobs": 1
+  },
+  {
+    "name": "0x",
+    "ats": "ashby",
+    "token": "0x",
+    "_total_jobs": 3,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "Braintrust",
+    "ats": "ashby",
+    "token": "Braintrust",
+    "_total_jobs": 28,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "illumio",
+    "ats": "ashby",
+    "token": "illumio",
+    "_total_jobs": 64,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "polymarket",
+    "ats": "ashby",
+    "token": "polymarket",
+    "_total_jobs": 53,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "6sense",
+    "ats": "greenhouse",
+    "token": "6sense",
+    "_total_jobs": 29,
+    "_india_tech_jobs": 5,
+    "_source": "vc-board"
+  },
+  {
+    "name": "beaconbiosignals",
+    "ats": "greenhouse",
+    "token": "beaconbiosignals",
+    "_total_jobs": 27,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "cresta",
+    "ats": "greenhouse",
+    "token": "cresta",
+    "_total_jobs": 84,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "instawork",
+    "ats": "greenhouse",
+    "token": "instawork",
+    "_total_jobs": 55,
+    "_india_tech_jobs": 9,
+    "_source": "vc-board"
+  },
+  {
+    "name": "rightwayhealthcare",
+    "ats": "greenhouse",
+    "token": "rightwayhealthcare",
+    "_total_jobs": 33,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
+  },
+  {
+    "name": "h1",
+    "ats": "lever",
+    "token": "h1",
+    "_total_jobs": 24,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "includedhealth",
+    "ats": "lever",
+    "token": "includedhealth",
+    "_total_jobs": 52,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
   }
 ]
