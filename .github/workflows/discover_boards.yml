@@ -1,0 +1,44 @@
+name: Discover employer job boards
+
+# Probes candidate company slugs (discover_ats_boards.py) on the free public
+# ATS endpoints and merges the boards that have India/remote tech roles into
+# ats_companies.json, which techjobs360_pipeline.py reads every run.
+
+on:
+  schedule:
+    - cron: '20 2 1 * *'   # monthly, 1st, 07:50 IST
+  workflow_dispatch:
+
+concurrency:
+  group: techjobs360-job-ingestion
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+      - name: Probe boards
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python discover_ats_boards.py
+      - name: Commit registry
+        run: |
+          if [ -z "$(git status --porcelain ats_companies.json)" ]; then echo "No change"; exit 0; fi
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add ats_companies.json
+          git commit -m "chore: refresh employer board registry [skip ci]"
+          git pull --rebase origin main && git push

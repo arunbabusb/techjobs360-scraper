@@ -8,16 +8,36 @@ branch, not in `main`.
 
 | Workflow | Schedule (UTC) | Runs |
 | --- | --- | --- |
-| `scrape_jobs.yml` | `30 0 * * *` | `collect_and_publish.py`, `discover_ats_boards.py` |
+| `scrape_jobs.yml` | `30 0,6,12 * * *` | `techjobs360_pipeline.py` (Apify batch + free employer boards from `ats_companies.json` via `ats_scraper.py`, max `TJ360_ATS_PER_RUN`=4 a run) |
 | `retire_closed_jobs.yml` | `0 3 * * *` | `expire_closed_jobs.py` |
 | `company_logos.yml` | `10 1 * * *` | `company_logos.py` |
 | `article_images.yml` | `40 1 * * *` | `article_cards.py` |
 | `daily_bot.yml` | `0 4 * * *` | `daily_news_bot.py` |
-| `techjobs360_autopilot.yml` | `30 0,12 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
+| `techjobs360_autopilot.yml` | `0 */2 * * *` | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
+| `site_ops.yml` | `15 2 * * 1` | `site_ops.py report` and `analytics_export.py` → commit `stats/site_stats.json`, `stats/gsc.json`, `stats/ga.json` for the Monday growth review |
+
+Removed 2026-10-18: `jobs_autopilot.yml` ("Autonomous Cloud Scraper & Publisher").
+It ran `techjobs360_pipeline.py` a second time (the Autopilot above already does,
+every two hours) and then called `techjobs360_push_engine.py`, which does not
+exist. It failed all 28 runs between 4 and 18 Oct and never succeeded once.
+Push notifications need their own working step before anything is re-added.
+
+## Push notifications (no GitHub step needed)
+
+Job alerts are sent by the site itself: the TJ360 Apify Importer plugin sends one
+Webpushr alert a day ("N new jobs on TechJobs360", 10:00 IST, every day, minimum 3
+new jobs) to all subscribers. Its "Notification opens" setting is blank, which
+means /jobs/. Since 2026-10-19, Code Snippets entry "TJ360 - daily job alert opens
+the first job" (#324, `site_ops.py push-fix`) rewrites that alert so a tap opens the
+first job named in it; a "See all new jobs" button opens /jobs/. Undo: deactivate
+the snippet. Preview without sending: `GET /wp-json/tj360/v1/push-preview` (admin).
+The Webpushr plugin's own new-post push is on for posts but skips anything published
+through the REST API, so the pipeline's posts never trigger it.
+`site_ops.py push-check` (read-only) re-collects all of this into `stats/push_check.json`.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
-`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `fix_apply_urls.yml`,
+`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`, `push-check`; `push-fix`), `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 
@@ -103,6 +123,16 @@ new ones; `dedupe_career_guides.py` drafts the existing copies, and snippet
 `technical-support-engineer-1` and `technical-support-engineer-2` as two
 different requisitions. The dedupe script works from an explicit slug list and
 compares titles; do not replace that with a pattern rule.
+
+## JobPosting markup: snippet 206 owns it now
+
+The live snippet 206 (v8.1.0, edited on the site, not from this repo) prints
+the JobPosting block in the head. WP Job Manager core also printed one in the
+body, without jobLocation, so every job page carried two different blocks. The
+Code Snippets entry "TJ360 - one JobPosting per job page" (from
+`site_ops.py single-jobposting`) turns WPJM core's off. **Do not run
+`fix_snippet_206.py` / `deploy_seo_fixes.yml` against the live site without
+diffing first**: it would replace v8.1.0 with this repo's older version.
 
 ## Sitemaps: Rank Math owns them now
 

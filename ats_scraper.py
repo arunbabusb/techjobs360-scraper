@@ -102,7 +102,9 @@ def _fetch_greenhouse(token):
             # "&lt;div class=&quot;...&quot;&gt;" as visible text.
             "description": html.unescape(j.get("content") or ""),
             "apply_url": j.get("absolute_url", ""),
-            "posted_date": (j.get("updated_at") or j.get("first_published") or "")[:10],
+            # first_published is when the req went live; updated_at changes on any edit
+            # and made months-old openings look new.
+            "posted_date": (j.get("first_published") or j.get("updated_at") or "")[:10],
             "salary": "",
             "skills": [],
         })
