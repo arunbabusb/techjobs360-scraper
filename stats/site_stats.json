@@ -1,18 +1,17 @@
 {
- "generated_at": "2026-10-20T07:41:19+00:00",
+ "generated_at": "2026-10-21T06:28:26+00:00",
  "totals": {
-  "job_listings": 951,
-  "posts": 541
+  "job_listings": 950,
+  "posts": 569
  },
  "jobs_per_day": {
-  "2026-10-05": 69,
   "2026-10-06": 51,
   "2026-10-07": 50,
   "2026-10-08": 51,
   "2026-10-09": 51,
   "2026-10-10": 50,
   "2026-10-11": 52,
-  "2026-10-12": 42,
+  "2026-10-12": 28,
   "2026-10-13": 5,
   "2026-10-14": 4,
   "2026-10-15": 17,
@@ -20,7 +19,8 @@
   "2026-10-17": 5,
   "2026-10-18": 4,
   "2026-10-19": 31,
-  "2026-10-20": 22
+  "2026-10-20": 38,
+  "2026-10-21": 12
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -32,7 +32,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 119
+   "count": 117
   },
   {
    "id": 403,
@@ -44,26 +44,26 @@
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 126
+   "count": 117
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 56
+   "count": 52
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 268
+   "count": 259
   }
  ],
  "active_plugins": [
   "Ad Inserter 2.8.19",
   "Code Snippets 4.0.0",
   "FS Poster 8.0.2",
-  "LiteSpeed Cache 7.9.1",
+  "LiteSpeed Cache 7.9.2",
   "Rank Math SEO 1.0.280",
   "RaraTheme Companion 1.4.4",
   "Regions for WP Job Manager 1.18.4",
@@ -181,11 +181,12 @@
   "#318 TJ360 - public job category pages",
   "#324 TJ360 - daily job alert opens the first job",
   "#325 TJ360 - job categories in sitemap",
-  "#326 TJ360 - Post Jobs button link"
+  "#326 TJ360 - Post Jobs button link",
+  "#327 TJ360 - job page meta description"
  ],
  "job_page_schema": [
   {
-   "id": 184882,
+   "id": 184989,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -211,7 +212,7 @@
    ]
   },
   {
-   "id": 184879,
+   "id": 184986,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -237,7 +238,7 @@
    ]
   },
   {
-   "id": 184875,
+   "id": 184983,
    "jobposting_blocks": [
     {
      "where": "head",

@@ -1,24 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-09-20",
- "end": "2026-10-17",
+ "start": "2026-09-21",
+ "end": "2026-10-18",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
-  "clicks": 12,
-  "impressions": 45,
-  "ctr": 0.2667
+  "clicks": 11,
+  "impressions": 44,
+  "ctr": 0.25
  },
  "daily": [
-  {
-   "date": "2026-09-20",
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
   {
    "date": "2026-09-21",
    "clicks": 1,
@@ -207,14 +200,21 @@
    "impressions": 1,
    "ctr": 0,
    "position": 11
+  },
+  {
+   "date": "2026-10-18",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "top_queries": [
   {
    "query": "techjobs360",
-   "clicks": 7,
-   "impressions": 8,
-   "ctr": 0.875,
+   "clicks": 6,
+   "impressions": 7,
+   "ctr": 0.8571,
    "position": 1
   },
   {
@@ -256,10 +256,10 @@
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 9,
-   "impressions": 34,
-   "ctr": 0.2647,
-   "position": 8.1
+   "clicks": 8,
+   "impressions": 33,
+   "ctr": 0.2424,
+   "position": 8.3
   },
   {
    "page": "https://www.techjobs360.com/technical-support-cbs-mumbai-at-csb-bank-28/",
@@ -323,10 +323,10 @@
  "sitemaps": [
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-10-18T15:19:33.826Z",
+   "last_downloaded": "2026-10-20T21:21:15.296Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 3403,
+   "submitted": 3095,
    "indexed": 0
   }
  ]

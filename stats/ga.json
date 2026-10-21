@@ -2,12 +2,6 @@
  "property": "338943781",
  "daily": [
   {
-   "date": "20260922",
-   "activeUsers": 278.0,
-   "sessions": 281.0,
-   "screenPageViews": 516.0
-  },
-  {
    "date": "20260923",
    "activeUsers": 247.0,
    "sessions": 259.0,
@@ -168,12 +162,18 @@
    "activeUsers": 120.0,
    "sessions": 122.0,
    "screenPageViews": 218.0
+  },
+  {
+   "date": "20261020",
+   "activeUsers": 55.0,
+   "sessions": 56.0,
+   "screenPageViews": 104.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 6157.0
+   "sessions": 5920.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
@@ -181,7 +181,7 @@
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 151.0
+   "sessions": 144.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
@@ -189,15 +189,15 @@
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 40.0
+   "sessions": 39.0
   },
   {
    "sessionDefaultChannelGroup": "AI Assistant",
-   "sessions": 36.0
+   "sessions": 35.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
-   "sessions": 27.0
+   "sessions": 28.0
   }
  ],
  "adsense_daily": [
@@ -205,6 +205,12 @@
    "date": "20261019",
    "totalAdRevenue": 0.010454999999999999,
    "publisherAdImpressions": 9.0,
+   "publisherAdClicks": 0.0
+  },
+  {
+   "date": "20261020",
+   "totalAdRevenue": 0.002572,
+   "publisherAdImpressions": 4.0,
    "publisherAdClicks": 0.0
   }
  ],
