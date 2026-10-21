@@ -23,7 +23,7 @@ on:
 jobs:
   retire:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 75
     permissions:
       contents: write   # to commit the refreshed job-expiry state
     steps:
@@ -51,6 +51,8 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           python expire_closed_jobs.py $ARGS
+          # Imported openings the employer posted 45+ days ago (see site_ops.stale_imports).
+          python site_ops.py stale-imports $(echo "$ARGS" | grep -o -- '--dry-run')
 
       # The confirmation tally must survive between runs, otherwise every run
       # starts from zero and CONFIRMATIONS_REQUIRED can never be reached.

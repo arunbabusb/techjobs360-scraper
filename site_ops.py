@@ -1,0 +1,1102 @@
+"""Site health report and small, reversible repairs for techjobs360.com.
+
+WHY THIS EXISTS
+---------------
+The weekly growth review (and anyone checking the site) needs numbers that only
+an authenticated run can see: which plugins and snippets are active, which of
+them print JobPosting markup, how many listings are broken. The cloud review
+cannot reach the site directly, so this runs in GitHub Actions and commits
+stats/site_stats.json for it to read.
+
+TASKS
+-----
+    python site_ops.py report            # write stats/site_stats.json, change nothing
+    python site_ops.py fix-locations     # listings whose location is ':' or empty
+    python site_ops.py parent-core       # put discipline categories under Core Engineering
+    python site_ops.py single-jobposting # one JobPosting block per job page
+    python site_ops.py fix-salary-claims # remove the invented default salary from job pages
+    python site_ops.py check-secrets     # which GitHub secrets are set, and do the WordPress ones work
+    python site_ops.py find-tag          # which snippet / plugin prints the Google Analytics tag
+    python site_ops.py draft-off-topic   # draft non-engineering roles published in the last 3 days
+    python site_ops.py stale-imports     # draft recent imports whose employer posted them 45+ days ago
+    python site_ops.py push-check        # read-only: which page Webpushr push notifications open, and why
+    python site_ops.py push-fix          # the daily job alert opens the first job in it, not /jobs/
+    add --dry-run to any repair to see what it would do
+
+fix-locations
+    A batch of 29 listings published on 2 Oct carries ':' as _job_location,
+    which Google rejects (jobLocation is a required JobPosting property). The
+    job body has a spec grid with a Location row; that value is used when it is
+    a real place, otherwise "India" (every source this site ingests is India or
+    India-remote). Only listings whose location is ':' or blank are touched.
+
+parent-core
+    Arun decided on 2026-10-18 to keep core engineering roles in their own
+    section. The site already has discipline categories (Civil & Structural,
+    Electrical & Electronics, Process & Manufacturing, Energy & Renewables) and
+    a "Core Engineering" category (403) that only Mechanical sits under. Giving
+    the four top-level disciplines parent 403 groups every core role under
+    Core Engineering in the /jobs/ category filter without re-tagging a single
+    job. Undo: set parent 0.
+
+single-jobposting
+    Every job page printed two different JobPosting blocks: snippet 206's in
+    the head (has jobLocation, validThrough, applicantLocationRequirements)
+    and WP Job Manager core's in the body (no jobLocation, a REQUIRED
+    property, because the listings carry no geolocation data). Google: the
+    markup "must only be used on pages that contain a single job posting".
+    This adds one small Code Snippets entry that turns off WPJM core's block
+    with its documented filter, and purges cached job pages once so the change
+    reaches visitors. Undo: deactivate the snippet in Code Snippets.
+
+fix-salary-claims
+    Until 2026-10-18 the pipeline printed "₹8,00,000 – ₹24,00,000 PA (Market
+    Standard CTC)" as the salary of every job whose source gave none, and said
+    that band "is highly competitive". Those figures were invented. This
+    replaces them on existing posts and listings with "Not disclosed by
+    employer" and an honest sentence. Only that exact invented text changes.
+"""
+
+import argparse
+import html
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+from techjobs360_pipeline import ATS_NON_TECH as OFF_TOPIC_TERMS, WP_URL, log, wp_headers
+
+STATS_PATH = os.getenv("SITE_STATS_PATH", "stats/site_stats.json")
+CORE_PARENT = 403
+CORE_DISCIPLINES = [812, 779, 810, 791]  # Process & Manufacturing, Electrical & Electronics, Civil & Structural, Energy & Renewables
+BAD_LOCATIONS = {"", ":", "-", "n/a", "na"}
+SCHEMA_NEEDLES = ["JobPosting", "ld+json", "wpjm_output_job_listing_structured_data", "wpjm_get_job_listing_structured_data"]
+
+
+def _req(method, path, body=None, timeout=60):
+    data = json.dumps(body).encode("utf-8") if body is not None else None
+    req = urllib.request.Request(f"{WP_URL}/wp-json{path}", data=data, headers=wp_headers(), method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as res:
+        total = res.headers.get("X-WP-Total")
+        return json.loads(res.read() or b"null"), total
+
+
+def _get_all(path, max_pages=20):
+    out = []
+    sep = "&" if "?" in path else "?"
+    for page in range(1, max_pages + 1):
+        try:
+            items, _ = _req("GET", f"{path}{sep}per_page=100&page={page}")
+        except urllib.error.HTTPError as e:
+            if e.code == 400:
+                break
+            raise
+        if not items:
+            break
+        out.extend(items)
+        if len(items) < 100:
+            break
+    return out
+
+
+def _fetch_page(url):
+    req = urllib.request.Request(url, headers={"User-Agent": wp_headers()["User-Agent"]})
+    with urllib.request.urlopen(req, timeout=45) as res:
+        return res.read().decode("utf-8", "replace")
+
+
+def _jobposting_blocks(page_html):
+    blocks = []
+    body_at = page_html.find("<body")
+    for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page_html, re.S):
+        try:
+            data = json.loads(m.group(1))
+        except ValueError:
+            continue
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+        for node in nodes if isinstance(nodes, list) else []:
+            if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                blocks.append({
+                    "where": "body" if body_at != -1 and m.start() > body_at else "head",
+                    "keys": sorted(node.keys()),
+                    "description_chars": len(node.get("description") or ""),
+                    "has_validThrough": "validThrough" in node,
+                    "has_identifier": "identifier" in node,
+                    "has_baseSalary": "baseSalary" in node,
+                })
+    return blocks
+
+
+def report(_args):
+    now = datetime.now(timezone.utc)
+    stats = {"generated_at": now.isoformat(timespec="seconds")}
+
+    _, total_jobs = _req("GET", "/wp/v2/job-listings?per_page=1&_fields=id")
+    _, total_posts = _req("GET", "/wp/v2/posts?per_page=1&_fields=id")
+    stats["totals"] = {"job_listings": int(total_jobs or 0), "posts": int(total_posts or 0)}
+
+    since = (now - timedelta(days=15)).strftime("%Y-%m-%dT%H:%M:%S")
+    recent = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,date")
+    per_day = {}
+    for j in recent:
+        per_day[j["date"][:10]] = per_day.get(j["date"][:10], 0) + 1
+    stats["jobs_per_day"] = dict(sorted(per_day.items()))
+
+    listings = _get_all("/wp/v2/job-listings?_fields=id,meta")
+    stats["broken_locations"] = sum(
+        1 for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS)
+
+    stats["invented_salary_pages"] = {r: _invented_salary_count(r) for r in ("posts", "job-listings")}
+
+    cats = _get_all("/wp/v2/job-categories?_fields=id,name,parent,count")
+    stats["core_categories"] = [
+        {"id": c["id"], "name": html.unescape(c["name"]), "parent": c["parent"], "count": c["count"]}
+        for c in cats if c["id"] == CORE_PARENT or c["id"] in CORE_DISCIPLINES]
+
+    try:
+        plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
+        stats["active_plugins"] = sorted(f"{p['name']} {p['version']}" for p in plugins if p.get("status") == "active")
+    except urllib.error.HTTPError as e:
+        stats["active_plugins"] = f"unavailable (HTTP {e.code})"
+
+    try:
+        snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+        found = []
+        for s in snippets:
+            code = s.get("code") or ""
+            hits = []
+            for n, line in enumerate(code.splitlines(), 1):
+                if any(k.lower() in line.lower() for k in SCHEMA_NEEDLES):
+                    hits.append(f"{n}: {line.strip()[:140]}")
+            if hits:
+                found.append({"id": s.get("id"), "name": s.get("name"), "active": bool(s.get("active")), "lines": hits[:12]})
+        stats["snippets_touching_jobposting"] = found
+        stats["active_snippets"] = sorted(f"#{s.get('id')} {s.get('name')}" for s in snippets if s.get("active"))
+    except urllib.error.HTTPError as e:
+        stats["snippets_touching_jobposting"] = f"unavailable (HTTP {e.code})"
+
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=3&_fields=id,link")
+    pages = []
+    for j in newest or []:
+        try:
+            pages.append({"id": j["id"], "jobposting_blocks": _jobposting_blocks(_fetch_page(j["link"]))})
+        except Exception as e:  # report, don't fail the whole run
+            pages.append({"id": j["id"], "error": str(e)[:120]})
+    stats["job_page_schema"] = pages
+
+    for path in ["/", "/jobs/", "/category/mnc-tech-jobs/", "/category/remote-tech-jobs/", "/job-category/core-engineering/", "/sitemap_index.xml"]:
+        try:
+            req = urllib.request.Request(f"{WP_URL}{path}", headers={"User-Agent": wp_headers()["User-Agent"]})
+            with urllib.request.urlopen(req, timeout=45) as res:
+                stats.setdefault("page_status", {})[path] = res.status
+        except urllib.error.HTTPError as e:
+            stats.setdefault("page_status", {})[path] = e.code
+        except Exception as e:
+            stats.setdefault("page_status", {})[path] = f"error: {str(e)[:60]}"
+
+    os.makedirs(os.path.dirname(STATS_PATH), exist_ok=True)
+    with open(STATS_PATH, "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {STATS_PATH}: {stats['totals']}, broken locations {stats['broken_locations']}")
+
+
+def _location_from_content(content_html):
+    text = html.unescape(re.sub(r"<[^>]+>", "\n", content_html or ""))
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    for i, line in enumerate(lines[:-1]):
+        if line.lower().rstrip(":") == "location":
+            cand = lines[i + 1].strip(" :|-")
+            if len(cand) >= 3 and cand.lower() not in BAD_LOCATIONS and not cand.lower().startswith("http"):
+                return cand[:120]
+    m = re.search(r"Location:\s*([^\n<]{3,120})", text)
+    if m and m.group(1).strip(" :|-").lower() not in BAD_LOCATIONS:
+        return m.group(1).strip(" :|-")
+    return None
+
+
+def fix_locations(args):
+    listings = _get_all("/wp/v2/job-listings?_fields=id,meta,content&context=edit")
+    bad = [j for j in listings if str((j.get("meta") or {}).get("_job_location") or "").strip().lower() in BAD_LOCATIONS]
+    log(f"{len(bad)} listings with a blank or ':' location.")
+    fixed = 0
+    for j in bad:
+        raw = (j.get("content") or {}).get("raw") or (j.get("content") or {}).get("rendered") or ""
+        loc = _location_from_content(raw) or "India"
+        log(f"  #{j['id']}: -> {loc}")
+        if args.dry_run:
+            continue
+        _req("POST", f"/wp/v2/job-listings/{j['id']}", {"meta": {"_job_location": loc}})
+        fixed += 1
+    log(f"{'Would fix' if args.dry_run else 'Fixed'} {len(bad) if args.dry_run else fixed} listings.")
+
+
+def parent_core(args):
+    for term_id in CORE_DISCIPLINES:
+        term, _ = _req("GET", f"/wp/v2/job-categories/{term_id}?_fields=id,name,parent")
+        name = html.unescape(term["name"])
+        if term["parent"] == CORE_PARENT:
+            log(f"  {name} ({term_id}) already under Core Engineering.")
+            continue
+        if term["parent"] not in (0, None):
+            log(f"  {name} ({term_id}) has parent {term['parent']}; leaving it alone.")
+            continue
+        log(f"  {name} ({term_id}): parent 0 -> {CORE_PARENT}{' (dry run)' if args.dry_run else ''}")
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-categories/{term_id}", {"parent": CORE_PARENT})
+
+
+SINGLE_JOBPOSTING_NAME = "TJ360 - one JobPosting per job page"
+SINGLE_JOBPOSTING_CODE = """/**
+ * One JobPosting block per job page.
+ *
+ * Google: JobPosting markup "must only be used on pages that contain a single
+ * job posting". Snippet 206 prints the complete block (with jobLocation, which
+ * WP Job Manager core omits when a listing has no geolocation data), so WP Job
+ * Manager core's own block is turned off here. Added 2026-10-18 by site_ops.py.
+ * Undo: deactivate this snippet.
+ */
+add_filter( 'wpjm_output_job_listing_structured_data', '__return_false' );
+
+// Purge cached job pages once, so visitors and Google get the single block.
+add_action( 'init', function () {
+    if ( get_option( 'tj360_single_jobposting_purged' ) ) {
+        return;
+    }
+    update_option( 'tj360_single_jobposting_purged', gmdate( 'c' ), false );
+    do_action( 'litespeed_purge_posttype', 'job_listing' );
+}, 99 );
+"""
+
+
+def single_jobposting(args):
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SINGLE_JOBPOSTING_NAME), None)
+    if existing and existing.get("active") and (existing.get("code") or "").strip() == SINGLE_JOBPOSTING_CODE.strip():
+        log(f"Snippet #{existing['id']} already active; nothing to do.")
+        return
+    if args.dry_run:
+        log(f"[DRY RUN] would {'update' if existing else 'create'} and activate '{SINGLE_JOBPOSTING_NAME}'.")
+        return
+    body = {"name": SINGLE_JOBPOSTING_NAME, "code": SINGLE_JOBPOSTING_CODE, "scope": "global", "active": True,
+            "desc": "Turns off WP Job Manager core JobPosting markup so each job page has one block (snippet 206's)."}
+    path = f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets"
+    saved, _ = _req("POST", path, body)
+    log(f"Snippet #{saved.get('id')} saved, active={saved.get('active')}.")
+    if not saved.get("active"):
+        _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log("Activated.")
+
+
+INVENTED_SALARY = re.compile(r"₹8,00,000 (?:–|&#8211;|&ndash;|-) ₹24,00,000 PA \(Market Standard CTC\)")
+INVENTED_SENTENCE = re.compile(
+    r"The compensation band \(₹8,00,000 (?:–|&#8211;|&ndash;|-) ₹24,00,000 PA \(Market Standard CTC\)\) is highly "
+    r"competitive for the .{0,120}? technology corridor, providing strong financial upside through annual "
+    r"appraisals, bonuses, and skill acquisition\.", re.S)
+HONEST_SENTENCE = ("The employer has not published a salary for this role, so confirm the CTC with the "
+                   "recruiter before you accept an offer.")
+NOT_DISCLOSED = "Not disclosed by employer"
+
+
+def _invented_salary_count(route):
+    """Pages whose content still carries the invented default salary (exact text).
+
+    WordPress search matches the three words anywhere on the page, so it is
+    only a pre-filter; the regex decides.
+    """
+    items = _get_all(f"/wp/v2/{route}?search=Market%20Standard%20CTC&_fields=id,content&context=edit")
+    return sum(1 for it in items if INVENTED_SALARY.search((it.get("content") or {}).get("raw") or ""))
+
+
+def fix_salary_claims(args):
+    import time
+    for route in ("posts", "job-listings"):
+        items = _get_all(f"/wp/v2/{route}?search=Market%20Standard%20CTC&_fields=id,content&context=edit")
+        changed = 0
+        for it in items:
+            raw = (it.get("content") or {}).get("raw") or ""
+            new = INVENTED_SENTENCE.sub(HONEST_SENTENCE, raw)
+            new = INVENTED_SALARY.sub(NOT_DISCLOSED, new)
+            if new == raw:
+                continue
+            changed += 1
+            if args.dry_run:
+                continue
+            try:
+                _req("POST", f"/wp/v2/{route}/{it['id']}", {"content": new}, timeout=90)
+            except Exception as e:
+                log(f"  [ERR] {route} #{it['id']}: {e}")
+            time.sleep(0.5)
+        log(f"{route}: {len(items)} matched the search, {'would change' if args.dry_run else 'changed'} {changed}.")
+
+
+SECRET_NAMES = ["TECHJOBS_WP_URL", "TECHJOBS_WP_USERNAME", "TECHJOBS_WP_APP_PASSWORD", "TELEGRAM_BOT_TOKEN",
+                "TELEGRAM_CHAT_ID", "APIFY_API_KEY", "INDEXNOW_KEY", "GEMINI_API_KEY", "GOOGLE_SA_JSON"]
+
+
+def check_secrets(_args):
+    """Report which secrets reach the workflow (never their values) and test the WordPress ones alone.
+
+    Reads the environment directly, NOT techjobs360_pipeline's values, which
+    fall back to credentials written in the code. This is the check that has to
+    pass before those fallbacks are removed.
+    """
+    import base64
+    present = {n: bool(os.getenv(n, "").strip()) for n in SECRET_NAMES}
+    result = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "present": present}
+    url = os.getenv("TECHJOBS_WP_URL", "").strip().rstrip("/")
+    user = os.getenv("TECHJOBS_WP_USERNAME", "").strip()
+    pw = os.getenv("TECHJOBS_WP_APP_PASSWORD", "").strip()
+    if url and user and pw:
+        auth = base64.b64encode(f"{user}:{pw}".encode()).decode()
+        req = urllib.request.Request(f"{url}/wp-json/wp/v2/users/me?context=edit&_fields=roles",
+                                     headers={"Authorization": f"Basic {auth}", "User-Agent": wp_headers()["User-Agent"]})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as res:
+                roles = json.loads(res.read()).get("roles", [])
+                result["wordpress_auth"] = "ok" if roles else "ok (no roles returned)"
+                result["wordpress_roles"] = roles
+        except urllib.error.HTTPError as e:
+            result["wordpress_auth"] = f"failed (HTTP {e.code})"
+        except Exception as e:
+            result["wordpress_auth"] = f"failed ({type(e).__name__})"
+    else:
+        result["wordpress_auth"] = "not tested: URL, username or app password secret missing"
+    path = os.path.join(os.path.dirname(STATS_PATH), "secrets_check.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(result, f, indent=1)
+    log(f"Wrote {path}: wordpress_auth={result['wordpress_auth']}, "
+        f"missing={[n for n, ok in present.items() if not ok]}")
+
+
+ANALYTICS_NEEDLES = ["gtag", "googletagmanager", "G-9MJ0ER1DPK", "G-2R8EWSYTRV", "google_gtagjs", "analytics"]
+
+
+def find_tag(_args):
+    """Where the site's Google Analytics tag comes from: snippets, plugins and theme settings (names only)."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    out["snippets"] = []
+    for sn in snippets:
+        code = sn.get("code") or ""
+        hits = [f"{n}: {line.strip()[:140]}" for n, line in enumerate(code.splitlines(), 1)
+                if any(k.lower() in line.lower() for k in ANALYTICS_NEEDLES)]
+        if hits:
+            out["snippets"].append({"id": sn.get("id"), "name": sn.get("name"), "active": bool(sn.get("active")), "lines": hits[:15]})
+    try:
+        plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status")
+        out["plugins_all"] = sorted(f"{p['name']} [{p['status']}]" for p in plugins)
+    except urllib.error.HTTPError as e:
+        out["plugins_all"] = f"unavailable (HTTP {e.code})"
+    try:  # Rank Math exposes its settings to admins on this route in recent versions
+        rm, _ = _req("GET", "/rankmath/v1/getSettings")
+        out["rank_math_analytics_keys"] = sorted(k for k in (rm or {}) if "analytic" in k.lower() or "gtag" in k.lower())
+    except Exception as e:
+        out["rank_math_analytics_keys"] = f"unavailable ({type(e).__name__})"
+    # What visitors actually get: every measurement ID in the live HTML, with
+    # the tag around it (its id/src says which plugin printed it).
+    out["live_pages"] = {}
+    for page in ["/", "/jobs/"]:
+        url = f"{WP_URL}{page}?tj360nocache={int(datetime.now(timezone.utc).timestamp())}"
+        try:
+            body = _fetch_page(url)
+        except Exception as e:
+            out["live_pages"][page] = f"error: {type(e).__name__}"
+            continue
+        found = {}
+        for m in re.finditer(r"\b(G-[A-Z0-9]{6,}|GTM-[A-Z0-9]{4,}|UA-\d+-\d+|ca-pub-\d+)\b", body):
+            ctx = body[max(0, m.start() - 220):m.end() + 60].replace("\n", " ")
+            found.setdefault(m.group(1), [])
+            if len(found[m.group(1)]) < 3:
+                found[m.group(1)].append(ctx)
+        out["live_pages"][page] = found
+    path = os.path.join(os.path.dirname(STATS_PATH), "analytics_tag.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {len(out['snippets'])} snippets mention analytics")
+
+
+def diagnose(_args):
+    """Read-only: nav menu links that go nowhere, and why job-category pages 404."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        items = _get_all("/wp/v2/menu-items?_fields=id,title,url,menus,parent,status&context=edit")
+        menus = {m["id"]: m.get("name") for m in _get_all("/wp/v2/menus?_fields=id,name,locations")}
+        out["menu_links_to_hash"] = [
+            {"id": i["id"], "title": html.unescape((i.get("title") or {}).get("raw") or (i.get("title") or {}).get("rendered") or ""),
+             "url": i.get("url"), "menu": menus.get(i.get("menus")), "parent": i.get("parent")}
+            for i in items if (i.get("url") or "").strip() in ("#", "", "http://#", "https://#")]
+        out["menus"] = _get_all("/wp/v2/menus?_fields=id,name,locations")
+    except urllib.error.HTTPError as e:
+        out["menu_links_to_hash"] = f"unavailable (HTTP {e.code})"
+    try:
+        tax, _ = _req("GET", "/wp/v2/taxonomies/job_listing_category?context=edit")
+        out["job_listing_category"] = {k: tax.get(k) for k in ("name", "slug", "rest_base", "visibility", "rewrite", "hierarchical", "types")}
+    except urllib.error.HTTPError as e:
+        out["job_listing_category"] = f"unavailable (HTTP {e.code})"
+    try:
+        cat = _get_all("/wp/v2/job-categories?slug=core-engineering&_fields=id,link,count")
+        out["core_engineering_term"] = cat
+        if cat and cat[0].get("link"):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(cat[0]["link"] + "?tj360nocache=1",
+                        headers={"User-Agent": wp_headers()["User-Agent"]}), timeout=45) as r:
+                    out["core_engineering_link_status"] = r.status
+            except urllib.error.HTTPError as e:
+                out["core_engineering_link_status"] = e.code
+    except urllib.error.HTTPError as e:
+        out["core_engineering_term"] = f"unavailable (HTTP {e.code})"
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    needles = ("job_listing_category", "job-category", "is_tax", "register_taxonomy_job_listing_category_args", "404")
+    out["active_snippets_touching_categories"] = [
+        {"id": sn.get("id"), "name": sn.get("name"),
+         "lines": [f"{n}: {l.strip()[:140]}" for n, l in enumerate((sn.get("code") or "").splitlines(), 1)
+                   if any(k in l for k in needles)][:12]}
+        for sn in snippets if sn.get("active") and any(k in (sn.get("code") or "") for k in needles)]
+    path = os.path.join(os.path.dirname(STATS_PATH), "diagnose.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
+PUBLIC_CATEGORIES_NAME = "TJ360 - public job category pages"
+PUBLIC_CATEGORIES_CODE = r"""
+// Job category archives (e.g. /job-category/core-engineering/) were registered
+// as not public, so every category page returned 404. Arun asked on 2026-10-19
+// for them to work. Undo: deactivate this snippet.
+add_filter( 'register_taxonomy_job_listing_category_args', function ( $args ) {
+    $args['public']             = true;
+    $args['publicly_queryable'] = true;
+    $args['show_in_nav_menus']  = true;
+    $args['rewrite']            = array( 'slug' => 'job-category', 'hierarchical' => true, 'with_front' => false );
+    return $args;
+} );
+add_action( 'init', function () {
+    if ( get_option( 'tj360_public_categories_flushed' ) ) { return; }
+    update_option( 'tj360_public_categories_flushed', gmdate( 'c' ), false );
+    flush_rewrite_rules( false );
+    do_action( 'litespeed_purge_all' );
+}, 99 );
+"""
+
+
+def employer_fixes(args):
+    """Post a Job page featured image (it rendered an empty black box), and public job-category pages."""
+    import article_cards
+    pages = _get_all("/wp/v2/pages?slug=post-a-job&_fields=id,featured_media")
+    if pages and not pages[0].get("featured_media") and not args.dry_run:
+        png = article_cards.render_card("Post a Job — Hire Top Tech Talent", "For Employers")
+        media_id = article_cards.upload(png, "post-a-job-card", "Post a Job — Hire Top Tech Talent", "Post a job on TechJobs360")
+        _req("POST", f"/wp/v2/pages/{pages[0]['id']}", {"featured_media": media_id})
+        log(f"Page #{pages[0]['id']} featured image -> media #{media_id}.")
+    else:
+        log(f"Post a Job page: {pages[:1]} (no change).")
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == PUBLIC_CATEGORIES_NAME), None)
+    if args.dry_run or (existing and existing.get("active")):
+        log(f"Public categories snippet: {'exists' if existing else 'would create'}.")
+        return
+    body = {"name": PUBLIC_CATEGORIES_NAME, "code": PUBLIC_CATEGORIES_CODE, "scope": "global", "active": True,
+            "desc": "Makes job category archive pages public (they returned 404)."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} saved and active.")
+
+
+STALE_MAX_DAYS = int(os.getenv("TJ360_MAX_JOB_AGE_DAYS", "45"))
+
+
+def _linkedin_id(text):
+    m = re.search(r"linkedin\.com/jobs/view/[^?\s\"']*?(\d{8,})", text or "")
+    return m.group(1) if m else None
+
+
+def stale_imports(args):
+    """Draft listings imported in the last 14 days whose employer posting date is over 45 days old.
+
+    The WordPress "TJ360 Apify Importer" plugin asks LinkedIn for jobs from the
+    last 24 hours, but the actor ignores that for keyword searches, so openings
+    posted months earlier arrive and show as "Posted on <today>". This reads the
+    original postedAt from the recent Apify runs and drafts those listings.
+    Undo: publish the listing again.
+    """
+    from techjobs360_pipeline import apify_key
+    h = {"Authorization": f"Bearer {apify_key()}"}
+
+    def apify(url):
+        with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=60) as r:
+            return json.loads(r.read())
+
+    posted_by_id, posted_by_title = {}, {}
+    runs = apify("https://api.apify.com/v2/actor-runs?status=SUCCEEDED&desc=true&limit=20")["data"]["items"]
+    for run in runs:
+        items = apify(f"https://api.apify.com/v2/datasets/{run['defaultDatasetId']}/items"
+                      "?clean=true&fields=title,companyName,link,applyUrl,postedAt&limit=1000")
+        for it in items:
+            if not it.get("postedAt"):
+                continue
+            for u in (it.get("link"), it.get("applyUrl")):
+                jid = _linkedin_id(u)
+                if jid:
+                    posted_by_id[jid] = it["postedAt"]
+            key = (html.unescape(it.get("title") or "").strip().lower(), (it.get("companyName") or "").strip().lower())
+            posted_by_title[key] = it["postedAt"]
+
+    # Dates read from the importer's own Apify account (its key isn't in this
+    # repo's secrets yet), keyed by LinkedIn job id.
+    extra = os.path.join(os.path.dirname(STATS_PATH), "linkedin_posted.json")
+    if os.path.exists(extra):
+        for jid, posted in json.load(open(extra, encoding="utf-8")).get("posted", {}).items():
+            posted_by_id.setdefault(jid, posted)
+
+    since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S")
+    listings = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,title,link,meta,content&context=edit")
+    now = datetime.now(timezone.utc)
+    report = {"checked_at": now.isoformat(timespec="seconds"), "max_days": STALE_MAX_DAYS,
+              "apify_runs": len(runs), "apify_dated_jobs": len(posted_by_title), "dated_ids": len(posted_by_id),
+              "listings_checked": len(listings), "matched": 0, "stale": [], "dry_run": bool(args.dry_run)}
+    for j in listings:
+        meta = j.get("meta") or {}
+        title = html.unescape((j.get("title") or {}).get("raw") or (j.get("title") or {}).get("rendered") or "").strip()
+        company = str(meta.get("_company_name") or "").strip().lower()
+        blob = " ".join([str(meta.get("_application") or ""), (j.get("content") or {}).get("raw") or ""])
+        posted = posted_by_id.get(_linkedin_id(blob) or "") or posted_by_title.get((title.lower(), company))
+        if not posted:
+            continue
+        report["matched"] += 1
+        try:
+            age = (now - datetime.strptime(posted[:10], "%Y-%m-%d").replace(tzinfo=timezone.utc)).days
+        except ValueError:
+            continue
+        if age <= STALE_MAX_DAYS:
+            continue
+        report["stale"].append({"id": j["id"], "title": title, "company": company, "posted": posted[:10], "age_days": age})
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+    report["apify_actors_seen"] = sorted({r.get("actId") for r in runs})
+    sample = next((j for j in listings if " at " not in html.unescape((j.get("title") or {}).get("rendered") or "").lower()), None)
+    if sample:
+        report["sample_import_meta"] = {k: str(v)[:80] for k, v in (sample.get("meta") or {}).items() if v not in ("", None, [], {})}
+    log(f"Checked {len(listings)} recent listings, matched {report['matched']} to Apify, "
+        f"{'would draft' if args.dry_run else 'drafted'} {len(report['stale'])} older than {STALE_MAX_DAYS} days.")
+    path = os.path.join(os.path.dirname(STATS_PATH), "stale_imports.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(report, f, ensure_ascii=False, indent=1)
+
+
+SITE_FIXES = {
+    "TJ360 - job categories in sitemap": r"""
+// Job category pages became public on 2026-10-19 (snippet "TJ360 - public job
+// category pages"); list them in Rank Math's sitemap so Google finds them.
+add_filter( 'rank_math/sitemap/exclude_taxonomy', function ( $exclude, $taxonomy ) {
+    return 'job_listing_category' === $taxonomy ? false : $exclude;
+}, 10, 2 );
+""",
+    "TJ360 - job page meta description": r"""
+// Job pages printed "Apply for <title> at . . View full details and apply on
+// TechJobs360." because the description template reads location fields that
+// are empty. Build it from the listing's own title, company and location.
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+    if ( ! is_singular( 'job_listing' ) ) { return $desc; }
+    $id      = get_queried_object_id();
+    $title   = wp_strip_all_tags( get_the_title( $id ) );
+    $company = trim( (string) get_post_meta( $id, '_company_name', true ) );
+    $loc     = trim( (string) get_post_meta( $id, '_job_location', true ) );
+    $out = 'Apply for ' . $title;
+    if ( $company && false === stripos( $title, $company ) ) { $out .= ' at ' . $company; }
+    if ( $loc ) { $out .= ' in ' . $loc; }
+    $out .= '. Job details, skills and interview tips, with a direct link to apply on the employer\'s site.';
+    return $out;
+}, 99 );
+""",
+    "TJ360 - Post Jobs button link": r"""
+// The theme's header "Post Jobs" button links to '#'. Point it at the real
+// employer page. Only an <a> whose href is exactly '#' and whose text is
+// "Post Jobs" is changed. Undo: deactivate this snippet.
+add_action( 'template_redirect', function () {
+    if ( is_admin() || wp_doing_ajax() ) { return; }
+    ob_start( function ( $html ) {
+        return preg_replace(
+            '~(<a\b[^>]*\bhref=)(["\'])#\2([^>]*>\s*Post Jobs\s*</a>)~i',
+            '$1$2' . esc_url( home_url( '/post-a-job/' ) ) . '$2$3',
+            $html
+        );
+    } );
+} );
+""",
+}
+
+
+def site_fixes(args):
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    for name, code in SITE_FIXES.items():
+        existing = next((x for x in snippets if (x.get("name") or "") == name), None)
+        if existing and existing.get("active") and (existing.get("code") or "").strip() == code.strip():
+            log(f"'{name}' already active.")
+            continue
+        if args.dry_run:
+            log(f"[DRY RUN] would save '{name}'.")
+            continue
+        body = {"name": name, "code": code, "scope": "global", "active": True, "desc": name}
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log(f"Snippet #{saved.get('id')} '{name}' active.")
+    if not args.dry_run:
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"{WP_URL}/wp-json/litespeed/v1/purge_all", headers=wp_headers(), method="POST"), timeout=30)
+        except Exception as e:
+            log(f"Cache purge via REST not available ({type(e).__name__}); pages refresh as the cache expires.")
+
+
+def draft_off_topic(args):
+    """Draft recruiting/sales/finance roles that reached the board in the last 3 days.
+
+    The first live run of the free company-board feed (2026-10-19) published
+    "Director of Recruiting, Engineering & IT" and "Senior GTM Analytics
+    Manager" before the title filter existed. Only recent listings are
+    checked, so older content is never touched. Undo: publish the listing again.
+    """
+    since = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%S")
+    recent = _get_all(f"/wp/v2/job-listings?after={since}&_fields=id,title,link")
+    hits = [j for j in recent
+            if any(t in html.unescape((j.get("title") or {}).get("rendered") or "").lower() for t in OFF_TOPIC_TERMS)]
+    log(f"{len(recent)} listings in the last 3 days, {len(hits)} off-topic.")
+    for j in hits:
+        log(f"  #{j['id']}: {html.unescape(j['title']['rendered'])}")
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+    log(f"{'Would draft' if args.dry_run else 'Drafted'} {len(hits)} listings.")
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def _status_no_redirect(url):
+    """(status, Location) for one request, without following redirects."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    req = urllib.request.Request(url, headers={"User-Agent": wp_headers()["User-Agent"]})
+    try:
+        with opener.open(req, timeout=45) as res:
+            return res.status, None
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers.get("Location")
+    except Exception as e:
+        return f"error: {type(e).__name__}", None
+
+
+PUSH_CHECK_NAME = "TJ360 - temporary push settings check v5"
+PUSH_CHECK_CODE = r"""/**
+ * TEMPORARY, read-only (2026-10-19, site_ops.py push-check). Admins only.
+ * Returns the Webpushr settings with keys and tokens masked, Rank Math's 404
+ * fallback and its redirects to /jobs/, and push-related meta on the newest
+ * posts, so we can see where push notifications send people. The same run
+ * deactivates this snippet once it has read the result.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/push-settings-v5', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $request ) {
+            global $wpdb;
+            $mask = function ( $name, $value ) use ( &$mask ) {
+                if ( is_array( $value ) || is_object( $value ) ) {
+                    $out = array();
+                    foreach ( (array) $value as $k => $v ) { $out[ $k ] = $mask( $name . '.' . $k, $v ); }
+                    return $out;
+                }
+                if ( preg_match( '/key|token|secret|auth|pass/i', (string) $name ) && '' !== (string) $value ) {
+                    return '(set, ' . strlen( (string) $value ) . ' chars)';
+                }
+                return is_string( $value ) ? substr( $value, 0, 300 ) : $value;
+            };
+            $out = array( 'options' => array() );
+            $names = array_filter( array_map( 'trim', explode( ',', (string) $request->get_param( 'names' ) ) ) );
+            $like  = $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%webpushr%' LIMIT 100" );
+            foreach ( array_unique( array_merge( $names, $like ) ) as $n ) {
+                if ( ! preg_match( '/^[A-Za-z0-9_\-]{1,120}$/', $n ) ) { continue; }
+                $v = get_option( $n, null );
+                if ( null !== $v ) { $out['options'][ $n ] = $mask( $n, maybe_unserialize( $v ) ); }
+            }
+            $rm = get_option( 'rank-math-options-general', array() );
+            $out['rank_math_redirect_settings'] = array();
+            foreach ( (array) $rm as $k => $v ) {
+                if ( false !== stripos( $k, 'redirect' ) ) { $out['rank_math_redirect_settings'][ $k ] = $v; }
+            }
+            $out['rank_math_modules'] = get_option( 'rank_math_modules', null );
+            $t = $wpdb->prefix . 'rank_math_redirections';
+            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t ) {
+                $out['rank_math_redirects_active'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$t} WHERE status = 'active'" );
+                $out['rank_math_redirects_to_jobs'] = $wpdb->get_results(
+                    "SELECT id, url_to, header_code, hits, LEFT(sources, 300) AS sources FROM {$t} WHERE status = 'active' AND url_to LIKE '%/jobs%' ORDER BY hits DESC LIMIT 15", ARRAY_A );
+            }
+            $out['push_tables'] = array();
+            foreach ( (array) $wpdb->get_col( "SHOW TABLES LIKE '%push%'" ) as $pt ) {
+                $out['push_tables'][ $pt ] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM `{$pt}`" );
+            }
+            $out['recent_meta'] = array();
+            foreach ( array( 'job_listing', 'post' ) as $type ) {
+                $ids = get_posts( array( 'post_type' => $type, 'post_status' => 'any', 'numberposts' => 5, 'fields' => 'ids' ) );
+                foreach ( $ids as $id ) {
+                    $meta = array();
+                    foreach ( (array) get_post_meta( $id ) as $k => $vals ) {
+                        if ( preg_match( '/push|webpushr|notif/i', $k ) ) { $meta[ $k ] = $mask( $k, maybe_unserialize( $vals[0] ) ); }
+                    }
+                    $out['recent_meta'][] = array( 'id' => $id, 'type' => $type, 'status' => get_post_status( $id ),
+                        'permalink' => get_permalink( $id ), 'meta' => $meta );
+                }
+            }
+            $out['active_plugins'] = get_option( 'active_plugins' );
+            if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $t ) ) === $t ) {
+                $out['rank_math_redirect_rows'] = $wpdb->get_results( "SELECT * FROM {$t} LIMIT 20", ARRAY_A );
+            }
+            // Who else talks to Webpushr? Plugin, must-use plugin and theme code on this server.
+            $skip  = array( 'seo-by-rank-math', 'litespeed-cache', 'ad-inserter', 'wp-job-manager', 'code-snippets', 'webpushr-web-push-notifications', 'akismet' );
+            $dirs  = array( WPMU_PLUGIN_DIR, get_stylesheet_directory(), get_template_directory() );
+            foreach ( (array) glob( WP_PLUGIN_DIR . '/*', GLOB_ONLYDIR ) as $d ) {
+                if ( ! in_array( basename( $d ), $skip, true ) ) { $dirs[] = $d; }
+            }
+            $out['scanned_dirs'] = array_map( 'basename', array_unique( $dirs ) );
+            $out['code_hits'] = array();
+            foreach ( array_unique( $dirs ) as $dir ) {
+                if ( ! is_dir( $dir ) ) { continue; }
+                $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
+                foreach ( $it as $f ) {
+                    if ( count( $out['code_hits'] ) >= 150 ) { break 2; }
+                    if ( ! preg_match( '/\.(php|js)$/', $f->getFilename() ) || $f->getSize() > 1500000 ) { continue; }
+                    $text = @file_get_contents( $f->getPathname() );
+                    if ( false === $text || ! preg_match( '/webpushr|job-openings|onesignal|pushengage|send_push/i', $text ) ) { continue; }
+                    foreach ( explode( "\n", $text ) as $n => $line ) {
+                        if ( preg_match( '/webpushr|job-openings|onesignal|pushengage|send_push|target_url/i', $line ) ) {
+                            $out['code_hits'][] = str_replace( WP_CONTENT_DIR, '', $f->getPathname() ) . ':' . ( $n + 1 ) . ': ' . substr( trim( $line ), 0, 220 );
+                        }
+                    }
+                }
+            }
+            // The importer plugin sends the job pushes: how it picks the link, and its push settings.
+            $imp = WP_PLUGIN_DIR . '/tj360-apify-importer/tj360-apify-importer.php';
+            if ( is_readable( $imp ) ) {
+                $lines = explode( "\n", (string) file_get_contents( $imp ) );
+                $out['importer_version'] = preg_match( '/Version:\s*([0-9.]+)/', implode( "\n", array_slice( $lines, 0, 20 ) ), $m ) ? $m[1] : null;
+                $out['importer_push_code'] = array();
+                foreach ( array( array( 1040, 1080 ), array( 1870, 1970 ) ) as $r ) {
+                    for ( $i = $r[0]; $i <= $r[1] && $i <= count( $lines ); $i++ ) {
+                        $out['importer_push_code'][] = $i . ': ' . rtrim( $lines[ $i - 1 ] );
+                    }
+                }
+                foreach ( $lines as $i => $l ) {
+                    if ( preg_match( '/push_(on|days|times|url|link|target)|function cfg|function next_slot/', $l ) ) {
+                        $out['importer_push_refs'][] = ( $i + 1 ) . ': ' . substr( trim( $l ), 0, 200 );
+                    }
+                }
+            }
+            $out['importer_options'] = array();
+            foreach ( (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'tj360apify%' OR option_name LIKE 'tj360_apify%' LIMIT 20" ) as $n ) {
+                $v = maybe_unserialize( get_option( $n ) );
+                if ( is_array( $v ) ) {
+                    $keep = array();
+                    foreach ( $v as $k => $x ) {
+                        if ( preg_match( '/push|wpr|tg_|telegram|link|url/i', (string) $k ) ) { $keep[ $k ] = $mask( $k, $x ); }
+                    }
+                    $out['importer_options'][ $n ] = $keep;
+                } else {
+                    $out['importer_options'][ $n ] = is_string( $v ) ? substr( $v, 0, 120 ) : $v;
+                }
+            }
+            // Which new listings the daily alert counts (it only looks at _tj360_published_at).
+            $out['published_at_meta'] = array();
+            foreach ( get_posts( array( 'post_type' => 'job_listing', 'post_status' => 'publish', 'numberposts' => 40, 'fields' => 'ids' ) ) as $id ) {
+                $out['published_at_meta'][] = array( 'id' => $id, 'date' => get_post_field( 'post_date', $id ),
+                    'published_at' => get_post_meta( $id, '_tj360_published_at', true ),
+                    'author' => (int) get_post_field( 'post_author', $id ) );
+            }
+            $out['cron_hooks'] = array();
+            foreach ( (array) _get_cron_array() as $ts => $hooks ) {
+                foreach ( (array) $hooks as $hook => $x ) { $out['cron_hooks'][ $hook ] = gmdate( 'c', (int) $ts ); }
+            }
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def _plugin_source_lines(slug, version):
+    """Lines of the installed Webpushr plugin that decide when it pushes and which URL it sends."""
+    import io
+    import zipfile
+    out = {"slug": slug, "version": version}
+    zf, errors = None, []
+    # wordpress.org only keeps zips for tagged releases; the plain zip is the latest (= installed) one.
+    for url in (f"https://downloads.wordpress.org/plugin/{slug}.{version}.zip",
+                f"https://downloads.wordpress.org/plugin/{slug}.zip"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "techjobs360-site-ops"}), timeout=60) as r:
+                zf = zipfile.ZipFile(io.BytesIO(r.read()))
+            out["downloaded"] = url
+            break
+        except Exception as e:
+            errors.append(f"{url}: {e}")
+    out["download_errors"] = errors
+    if zf is None:
+        return out, []
+    pat = re.compile(r"target_url|get_permalink|transition_post_status|publish_|rest_after_insert|wp_after_insert_post|"
+                     r"save_post|add_action|add_filter|apply_filters|post_type|api\.webpushr|notification/send|home_url|"
+                     r"site_url|utm_|get_option\(|update_option\(|wp_remote_post|wp_redirect", re.I)
+    lines, option_names = [], set()
+    for name in sorted(zf.namelist()):
+        if not name.endswith(".php"):
+            continue
+        text = zf.read(name).decode("utf-8", "replace")
+        option_names.update(re.findall(r"get_option\(\s*['\"]([A-Za-z0-9_\-]+)['\"]", text))
+        for n, line in enumerate(text.splitlines(), 1):
+            if pat.search(line):
+                lines.append(f"{name}:{n}: {line.strip()[:200]}")
+    out["files"] = [n for n in zf.namelist() if n.endswith(".php")]
+    out["lines"] = lines[:600]
+    out["lines_total"] = len(lines)
+    return out, sorted(option_names)
+
+
+def push_check(_args):
+    """Read-only: where do Webpushr push notifications send people, and why.
+
+    Arun reported on 2026-10-19 that tapping a push opens /jobs/ instead of the
+    job. Collects: the installed plugin's own code for choosing the URL, its
+    settings (keys masked), what the newest job and post URLs return (with and
+    without the UTM tags pushes add), what a missing page does, and every
+    redirect rule in the active snippets. Changes nothing on the site except a
+    temporary admin-only read route, deactivated before the run ends.
+    """
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        _push_check(out)
+    except Exception as e:  # always write what was collected
+        import traceback
+        out["error"] = traceback.format_exc()[-1500:]
+    path = os.path.join(os.path.dirname(STATS_PATH), "push_check.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('temp_snippet')} {out.get('error') or ''}")
+
+
+def _push_check(out):
+    plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
+    wp = next((p for p in plugins if "webpushr" in (p.get("plugin") or "").lower() or "webpushr" in (p.get("name") or "").lower()), None)
+    out["plugin"] = wp
+    option_names = []
+    if wp:
+        out["plugin_source"], option_names = _plugin_source_lines(wp["plugin"].split("/")[0], wp.get("version"))
+
+    # The live URLs a push would open.
+    stamp = int(datetime.now(timezone.utc).timestamp())
+    out["urls"] = []
+    for route in ("job-listings", "posts"):
+        items, _ = _req("GET", f"/wp/v2/{route}?per_page=6&_fields=id,link,date,status")
+        for it in items or []:
+            row = {"route": route, "id": it["id"], "date": it.get("date"), "link": it.get("link")}
+            row["status"], row["location"] = _status_no_redirect(it["link"])
+            row["utm_status"], row["utm_location"] = _status_no_redirect(
+                f"{it['link']}?utm_source=webpushr&utm_medium=web_push&tj360nocache={stamp}")
+            out["urls"].append(row)
+    out["missing_page"] = {}
+    host = "https://www.techjobs360.com"  # WP_URL has no www, which 301s before anything else happens
+    for path in ("/job/tj360-push-check-missing/", "/tj360-push-check-missing/", "/job-openings/", "/job-dashboard/",
+                 "/jobs/", f"/?p=1&tj360nocache={stamp}"):
+        out["missing_page"][path] = _status_no_redirect(f"{host}{path}")
+
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    needles = ("redirect", "Location:", "/jobs", "webpushr", "push")
+    out["active_snippet_redirects"] = [
+        {"id": sn.get("id"), "name": sn.get("name"),
+         "lines": [f"{n}: {l.strip()[:160]}" for n, l in enumerate((sn.get("code") or "").splitlines(), 1)
+                   if any(k.lower() in l.lower() for k in needles)][:25]}
+        for sn in snippets if sn.get("active") and any(k.lower() in (sn.get("code") or "").lower() for k in needles)]
+
+    # Settings: a temporary admin-only route, read once, then switched off.
+    existing = next((x for x in snippets if (x.get("name") or "") == PUSH_CHECK_NAME), None)
+    body = {"name": PUSH_CHECK_NAME, "code": PUSH_CHECK_CODE, "scope": "global", "active": True,
+            "desc": "Temporary read-only check of Webpushr settings. Safe to delete."}
+    try:
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    except urllib.error.HTTPError as e:
+        saved = {}
+        out["temp_snippet_error"] = f"HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}"
+    except Exception as e:
+        saved = {}
+        out["temp_snippet_error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    sid = saved.get("id")
+    out["temp_snippet_code_saved"] = (saved.get("code") or "").strip() == PUSH_CHECK_CODE.strip()
+    try:
+        if not sid:
+            raise RuntimeError("temporary snippet was not created")
+        if not saved.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
+        names = ",".join(n for n in option_names if "webpushr" not in n.lower())[:3000]
+        settings, _ = _req("GET", f"/tj360/v1/push-settings-v5?names={urllib.parse.quote(names)}")
+        out["settings"] = settings
+    except urllib.error.HTTPError as e:
+        out["settings"] = f"unavailable (HTTP {e.code}): {e.read()[:300].decode('utf-8', 'replace')}"
+    except Exception as e:
+        out["settings"] = f"unavailable ({type(e).__name__}: {str(e)[:200]})"
+    finally:
+        if sid:
+            try:
+                _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
+                out["temp_snippet"] = f"#{sid} deactivated"
+            except Exception as e:
+                out["temp_snippet"] = f"#{sid} STILL ACTIVE, deactivate it: {e}"
+    # Confirm every temporary check snippet is really off (an update or a switch-off
+    # that does not take effect would leave an old version answering).
+    try:
+        out["temp_snippets_state"] = []
+        for tid in range(319, (sid or 330) + 1):
+            try:
+                x, _ = _req("GET", f"/code-snippets/v1/snippets/{tid}")
+            except urllib.error.HTTPError:
+                continue
+            if (x.get("name") or "").startswith("TJ360 - temporary push settings check"):
+                if x.get("active"):
+                    _req("POST", f"/code-snippets/v1/snippets/{tid}", {"active": False})
+                out["temp_snippets_state"].append({"id": tid, "name": x.get("name"), "was_active": bool(x.get("active"))})
+    except Exception as e:
+        out["temp_snippets_state"] = f"unavailable ({type(e).__name__})"
+
+
+PUSH_FIX_NAME = "TJ360 - daily job alert opens the first job"
+PUSH_FIX_CODE = r"""/**
+ * Daily job alert: a tap opens the first job named in the alert, not the job list.
+ *
+ * The TJ360 Apify Importer sends one Webpushr alert a day ("N new jobs on
+ * TechJobs360" - "<first job> · <second job> + N more"). Its "Notification
+ * opens" setting was blank, so every tap opened /jobs/. Arun chose on
+ * 2026-10-19: open the first job in the alert, with a "See all new jobs"
+ * button for the list. Only that alert's request to Webpushr is changed.
+ * Added by site_ops.py push-fix. Undo: deactivate this snippet.
+ */
+function tj360_push_first_job_id() {
+    global $wpdb;
+    // Same rows, same order as the importer's alert text: jobs released since the last alert, newest first.
+    $since = (int) get_option( 'tj360apify_last_push', time() - DAY_IN_SECONDS );
+    return (int) $wpdb->get_var( $wpdb->prepare(
+        "SELECT p.ID FROM {$wpdb->posts} p
+         JOIN {$wpdb->postmeta} m ON m.post_id = p.ID AND m.meta_key = '_tj360_published_at'
+         WHERE p.post_type = 'job_listing' AND p.post_status = 'publish' AND CAST(m.meta_value AS UNSIGNED) > %d
+         ORDER BY m.meta_value DESC LIMIT 1",
+        $since
+    ) );
+}
+
+add_filter( 'http_request_args', 'tj360_push_open_first_job', 10, 2 );
+function tj360_push_open_first_job( $args, $url ) {
+    if ( false === strpos( (string) $url, 'api.webpushr.com/v1/notification/send/all' ) || empty( $args['body'] ) || ! is_string( $args['body'] ) ) {
+        return $args;
+    }
+    $data = json_decode( $args['body'], true );
+    if ( ! is_array( $data ) || 0 !== strpos( (string) ( isset( $data['name'] ) ? $data['name'] : '' ), 'TJ360 digest' ) || empty( $data['target_url'] ) ) {
+        return $args;
+    }
+    $job = tj360_push_first_job_id();
+    if ( ! $job || 'publish' !== get_post_status( $job ) ) {
+        return $args; // test alert with no new jobs: keep the list
+    }
+    $query = array();
+    parse_str( (string) wp_parse_url( $data['target_url'], PHP_URL_QUERY ), $query );
+    $utm       = array_intersect_key( $query, array_flip( array( 'utm_source', 'utm_medium', 'utm_campaign' ) ) );
+    $permalink = get_permalink( $job );
+    $target    = add_query_arg( $utm, $permalink );
+    if ( strlen( $target ) > 255 ) { // Webpushr's limit
+        $target = $permalink;
+    }
+    if ( strlen( $target ) > 255 ) {
+        $target = add_query_arg( array( 'post_type' => 'job_listing', 'p' => $job ), home_url( '/' ) );
+    }
+    $data['target_url'] = $target;
+    // Button URLs are limited to 100 characters; the importer cut its link mid-way.
+    $data['action_buttons'] = array( array(
+        'title' => 'See all new jobs',
+        'url'   => add_query_arg( array( 'utm_source' => 'push', 'utm_medium' => 'notification', 'utm_campaign' => 'daily-jobs' ), home_url( '/jobs/' ) ),
+    ) );
+    $args['body'] = wp_json_encode( $data );
+    return $args;
+}
+
+// Admins only: what the next alert would open, without sending anything.
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/push-preview', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            $list = add_query_arg( array( 'utm_source' => 'push', 'utm_medium' => 'notification', 'utm_campaign' => 'daily-jobs-' . gmdate( 'Ymd' ) ), home_url( '/jobs/' ) );
+            $args = array( 'body' => wp_json_encode( array( 'title' => 'preview', 'message' => 'preview', 'target_url' => $list,
+                'name' => 'TJ360 digest preview', 'action_buttons' => array( array( 'title' => 'See new jobs', 'url' => substr( $list, 0, 100 ) ) ) ) ) );
+            $out  = tj360_push_open_first_job( $args, 'https://api.webpushr.com/v1/notification/send/all' );
+            $id   = tj360_push_first_job_id();
+            return array( 'first_job_id' => $id, 'first_job_title' => $id ? get_the_title( $id ) : null,
+                'since' => (int) get_option( 'tj360apify_last_push' ),
+                'before' => json_decode( $args['body'], true ), 'after' => json_decode( $out['body'], true ) );
+        },
+    ) );
+} );
+"""
+
+
+def push_fix(args):
+    """Daily job alert opens the first job in it (Arun's choice, 2026-10-19). Undo: deactivate the snippet."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == PUSH_FIX_NAME), None)
+    if args.dry_run:
+        log(f"[DRY RUN] would {'update' if existing else 'create'} and activate '{PUSH_FIX_NAME}'.")
+        return
+    body = {"name": PUSH_FIX_NAME, "code": PUSH_FIX_CODE, "scope": "global", "active": True,
+            "desc": "The daily Webpushr job alert opens the first job in it; a button opens the job list."}
+    try:
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        out["snippet"] = {"id": saved.get("id"), "active": bool(saved.get("active")),
+                          "code_saved": (saved.get("code") or "").strip() == PUSH_FIX_CODE.strip()}
+        preview, _ = _req("GET", "/tj360/v1/push-preview")
+        out["preview"] = preview
+        if preview and preview.get("first_job_id"):
+            target = (preview.get("after") or {}).get("target_url")
+            out["target_status"] = _status_no_redirect(target) if target else None
+            # The short form used when a job's address is too long for Webpushr must lead to the job too.
+            out["fallback_status"] = _status_no_redirect(
+                f"https://www.techjobs360.com/?post_type=job_listing&p={preview['first_job_id']}")
+    except urllib.error.HTTPError as e:
+        out["error"] = f"HTTP {e.code}: {e.read()[:400].decode('utf-8', 'replace')}"
+    except Exception as e:
+        out["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    path = os.path.join(os.path.dirname(STATS_PATH), "push_fix.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('snippet')} {out.get('error') or ''}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
+                                     "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
+                                     "push-check", "push-fix", "stale-imports", "site-fixes"])
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+    {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
+     "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
+     "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
+     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes}[args.task](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

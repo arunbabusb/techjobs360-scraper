@@ -1,0 +1,333 @@
+{
+ "site": "sc-domain:techjobs360.com",
+ "start": "2026-09-21",
+ "end": "2026-10-18",
+ "permissions": {
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
+ },
+ "totals": {
+  "clicks": 11,
+  "impressions": 44,
+  "ctr": 0.25
+ },
+ "daily": [
+  {
+   "date": "2026-09-21",
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 1
+  },
+  {
+   "date": "2026-09-22",
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 1
+  },
+  {
+   "date": "2026-09-23",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-09-24",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-09-25",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-09-26",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 76
+  },
+  {
+   "date": "2026-09-27",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-09-28",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-09-29",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-09-30",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-01",
+   "clicks": 1,
+   "impressions": 1,
+   "ctr": 1,
+   "position": 1
+  },
+  {
+   "date": "2026-10-02",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 73
+  },
+  {
+   "date": "2026-10-03",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-10-04",
+   "clicks": 2,
+   "impressions": 4,
+   "ctr": 0.5,
+   "position": 17.5
+  },
+  {
+   "date": "2026-10-05",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-06",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-10-07",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-08",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "date": "2026-10-09",
+   "clicks": 0,
+   "impressions": 9,
+   "ctr": 0,
+   "position": 1.1
+  },
+  {
+   "date": "2026-10-10",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-11",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "date": "2026-10-12",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 6
+  },
+  {
+   "date": "2026-10-13",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-14",
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 1
+  },
+  {
+   "date": "2026-10-15",
+   "clicks": 4,
+   "impressions": 11,
+   "ctr": 0.3636,
+   "position": 1.7
+  },
+  {
+   "date": "2026-10-16",
+   "clicks": 1,
+   "impressions": 3,
+   "ctr": 0.3333,
+   "position": 2
+  },
+  {
+   "date": "2026-10-17",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "date": "2026-10-18",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  }
+ ],
+ "top_queries": [
+  {
+   "query": "techjobs360",
+   "clicks": 6,
+   "impressions": 7,
+   "ctr": 0.8571,
+   "position": 1
+  },
+  {
+   "query": "hourlyrecruit tech labs photos",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 11
+  },
+  {
+   "query": "site:www.techjobs360.com",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "query": "tech savvy engineers jobs",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "query": "techjobs com",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 74.5
+  },
+  {
+   "query": "whatsapp per group",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 2
+  }
+ ],
+ "top_pages": [
+  {
+   "page": "https://www.techjobs360.com/",
+   "clicks": 8,
+   "impressions": 33,
+   "ctr": 0.2424,
+   "position": 8.3
+  },
+  {
+   "page": "https://www.techjobs360.com/technical-support-cbs-mumbai-at-csb-bank-28/",
+   "clicks": 5,
+   "impressions": 19,
+   "ctr": 0.2632,
+   "position": 1.5
+  },
+  {
+   "page": "http://www.techjobs360.com/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/about-us/",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/contact-us/",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/privacy-policy/",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/terms-and-conditions/",
+   "clicks": 0,
+   "impressions": 10,
+   "ctr": 0,
+   "position": 1
+  }
+ ],
+ "search_appearance": [
+  {
+   "appearance": "JOB_DETAILS",
+   "clicks": 2,
+   "impressions": 3,
+   "ctr": 0.6667,
+   "position": 1
+  },
+  {
+   "appearance": "JOB_LISTING",
+   "clicks": 3,
+   "impressions": 13,
+   "ctr": 0.2308,
+   "position": 1.8
+  }
+ ],
+ "sitemaps": [
+  {
+   "path": "https://www.techjobs360.com/sitemap_index.xml",
+   "last_downloaded": "2026-10-20T21:21:15.296Z",
+   "errors": "0",
+   "warnings": "0",
+   "submitted": 3095,
+   "indexed": 0
+  }
+ ]
+}

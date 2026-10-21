@@ -1,0 +1,275 @@
+{
+ "generated_at": "2026-10-21T06:28:26+00:00",
+ "totals": {
+  "job_listings": 950,
+  "posts": 569
+ },
+ "jobs_per_day": {
+  "2026-10-06": 51,
+  "2026-10-07": 50,
+  "2026-10-08": 51,
+  "2026-10-09": 51,
+  "2026-10-10": 50,
+  "2026-10-11": 52,
+  "2026-10-12": 28,
+  "2026-10-13": 5,
+  "2026-10-14": 4,
+  "2026-10-15": 17,
+  "2026-10-16": 9,
+  "2026-10-17": 5,
+  "2026-10-18": 4,
+  "2026-10-19": 31,
+  "2026-10-20": 38,
+  "2026-10-21": 12
+ },
+ "broken_locations": 0,
+ "invented_salary_pages": {
+  "posts": 0,
+  "job-listings": 0
+ },
+ "core_categories": [
+  {
+   "id": 810,
+   "name": "Civil & Structural",
+   "parent": 403,
+   "count": 117
+  },
+  {
+   "id": 403,
+   "name": "Core Engineering",
+   "parent": 0,
+   "count": 35
+  },
+  {
+   "id": 779,
+   "name": "Electrical & Electronics",
+   "parent": 403,
+   "count": 117
+  },
+  {
+   "id": 791,
+   "name": "Energy & Renewables",
+   "parent": 403,
+   "count": 52
+  },
+  {
+   "id": 812,
+   "name": "Process & Manufacturing",
+   "parent": 403,
+   "count": 259
+  }
+ ],
+ "active_plugins": [
+  "Ad Inserter 2.8.19",
+  "Code Snippets 4.0.0",
+  "FS Poster 8.0.2",
+  "LiteSpeed Cache 7.9.2",
+  "Rank Math SEO 1.0.280",
+  "RaraTheme Companion 1.4.4",
+  "Regions for WP Job Manager 1.18.4",
+  "TJ360 Apify Importer 1.6.2",
+  "WP Job Manager 2.4.8",
+  "WPJM Extra Fields 1.3.0",
+  "WPJM Google Indexing API Integration 2.0.4",
+  "Webpushr Push Notifications 4.41.0"
+ ],
+ "snippets_touching_jobposting": [
+  {
+   "id": 5,
+   "name": "01-jobposting-schema.php",
+   "active": false,
+   "lines": [
+    "3: * TechJobs360 - JobPosting Schema Markup (JSON-LD)",
+    "9: * This generates Google-compliant JobPosting schema for every job listing,",
+    "14: // Automatically add JobPosting schema to single job listing pages",
+    "15: add_action('wp_head', 'techjobs360_jobposting_schema');",
+    "17: function techjobs360_jobposting_schema() {",
+    "76: '@type'       => 'JobPosting',",
+    "173: echo \"\\n\" . '<script type=\"application/ld+json\">' . \"\\n\";",
+    "201: echo \"\\n\" . '<script type=\"application/ld+json\">' . \"\\n\";",
+    "228: echo \"\\n\" . '<script type=\"application/ld+json\">' . \"\\n\";"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "04-seo-meta-tags.php",
+   "active": false,
+   "lines": [
+    "219: echo \"\\n\" . '<script type=\"application/ld+json\">' . \"\\n\";"
+   ]
+  },
+  {
+   "id": 43,
+   "name": "TJ360 SEO - JSON-LD Schema Cleanup",
+   "active": false,
+   "lines": [
+    "3: * Google requires application/ld+json blocks to contain valid JSON."
+   ]
+  },
+  {
+   "id": 120,
+   "name": "",
+   "active": false,
+   "lines": [
+    "2: // Wire salary data into Rank Math JobPosting schema",
+    "11: // Walk through all schema entities and patch JobPosting ones",
+    "13: if ( ! isset( $schema['@type'] ) || $schema['@type'] !== 'JobPosting' ) continue;"
+   ]
+  },
+  {
+   "id": 203,
+   "name": "TJ360 SEO Enhancer",
+   "active": false,
+   "lines": [
+    "3: * Description: Fixes all Google Search Console issues: noindex all job listings + search pages (single Rank Math robots tag), job listings d",
+    "27: // because JobPosting rich results require an indexable page. The JobPosting",
+    "121: // ── JobPosting Schema ────────────────────────────────────────────────────────",
+    "187: '@type'          => 'JobPosting',",
+    "253: echo '<script type=\"application/ld+json\">';",
+    "283: echo '<script type=\"application/ld+json\">';",
+    "304: echo '<script type=\"application/ld+json\">';",
+    "343: echo '<script type=\"application/ld+json\">';",
+    "401: echo '<script type=\"application/ld+json\">';"
+   ]
+  },
+  {
+   "id": 206,
+   "name": "TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
+   "active": true,
+   "lines": [
+    "1239: '@type' => 'JobPosting',",
+    "1300: echo '<script type=\"application/ld+json\">' . json_encode($job_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . \"</script>\\n\";",
+    "1301: echo '<script type=\"application/ld+json\">' . json_encode($breadcrumb_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . \"</script>\\n"
+   ]
+  },
+  {
+   "id": 207,
+   "name": "TechJobs360 One-Time Direct Sync Runner",
+   "active": false,
+   "lines": [
+    "15: WHERE post_content LIKE '%<script type=\"application/ld+json\"%'"
+   ]
+  },
+  {
+   "id": 209,
+   "name": "TechJobs360 Content Sanitizer Runner",
+   "active": false,
+   "lines": [
+    "14: foreach (array('<script type=\"application/ld+json\">', '<script', '\"employmentType\"', '&#8220;employmentType&#8221;', 'employmentType') as $n",
+    "48: foreach (array('<script type=\"application/ld+json\">', '<script', '\"employmentType\"', '&#8220;employmentType&#8221;', 'employmentType') as $n"
+   ]
+  },
+  {
+   "id": 315,
+   "name": "TJ360 - one JobPosting per job page",
+   "active": true,
+   "lines": [
+    "2: * One JobPosting block per job page.",
+    "4: * Google: JobPosting markup \"must only be used on pages that contain a single",
+    "10: add_filter( 'wpjm_output_job_listing_structured_data', '__return_false' );",
+    "14: if ( get_option( 'tj360_single_jobposting_purged' ) ) {",
+    "17: update_option( 'tj360_single_jobposting_purged', gmdate( 'c' ), false );"
+   ]
+  }
+ ],
+ "active_snippets": [
+  "#206 TechJobs360 Elite Growth, Monetization & UX Design System (v8.1.0 - Card Immunity & Thumbnail Alignment Standard)",
+  "#312 TJ360 Server-Side Job Enhancer API",
+  "#315 TJ360 - one JobPosting per job page",
+  "#316 Google Analytics",
+  "#317 Public job categories",
+  "#318 TJ360 - public job category pages",
+  "#324 TJ360 - daily job alert opens the first job",
+  "#325 TJ360 - job categories in sitemap",
+  "#326 TJ360 - Post Jobs button link",
+  "#327 TJ360 - job page meta description"
+ ],
+ "job_page_schema": [
+  {
+   "id": 184989,
+   "jobposting_blocks": [
+    {
+     "where": "head",
+     "keys": [
+      "@context",
+      "@type",
+      "applicantLocationRequirements",
+      "datePosted",
+      "description",
+      "directApply",
+      "employmentType",
+      "hiringOrganization",
+      "jobLocation",
+      "title",
+      "url",
+      "validThrough"
+     ],
+     "description_chars": 2000,
+     "has_validThrough": true,
+     "has_identifier": false,
+     "has_baseSalary": false
+    }
+   ]
+  },
+  {
+   "id": 184986,
+   "jobposting_blocks": [
+    {
+     "where": "head",
+     "keys": [
+      "@context",
+      "@type",
+      "applicantLocationRequirements",
+      "datePosted",
+      "description",
+      "directApply",
+      "employmentType",
+      "hiringOrganization",
+      "jobLocation",
+      "title",
+      "url",
+      "validThrough"
+     ],
+     "description_chars": 2000,
+     "has_validThrough": true,
+     "has_identifier": false,
+     "has_baseSalary": false
+    }
+   ]
+  },
+  {
+   "id": 184983,
+   "jobposting_blocks": [
+    {
+     "where": "head",
+     "keys": [
+      "@context",
+      "@type",
+      "applicantLocationRequirements",
+      "datePosted",
+      "description",
+      "directApply",
+      "employmentType",
+      "hiringOrganization",
+      "jobLocation",
+      "title",
+      "url",
+      "validThrough"
+     ],
+     "description_chars": 2000,
+     "has_validThrough": true,
+     "has_identifier": false,
+     "has_baseSalary": false
+    }
+   ]
+  }
+ ],
+ "page_status": {
+  "/": 200,
+  "/jobs/": 200,
+  "/category/mnc-tech-jobs/": 200,
+  "/category/remote-tech-jobs/": 200,
+  "/job-category/core-engineering/": 200,
+  "/sitemap_index.xml": 200
+ }
+}

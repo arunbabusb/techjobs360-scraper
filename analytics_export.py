@@ -1,0 +1,175 @@
+"""Weekly Search Console + Analytics (+ AdSense via Analytics) export.
+
+WHY THIS EXISTS
+---------------
+The Monday growth review needs traffic numbers, and Search Console, Google
+Analytics and AdSense all live on chessgenius900@gmail.com, which no
+connector reaches. A read-only service account, tj360-reporter in the Google Cloud
+project tj360-stats-10180628 (a Restricted user in Search Console and a Viewer
+on GA4 property 338943781 ("techjobs360 - GA4", G-9MJ0ER1DPK, account "arun babu")), lets this run in GitHub Actions and commit:
+
+    stats/gsc.json   clicks, impressions, CTR, position: daily for 28 days,
+                     top queries and pages, Google for Jobs appearances,
+                     sitemap status
+    stats/ga.json    users, sessions, page views per day, sessions by channel,
+                     and AdSense earnings when AdSense is linked to GA4
+
+GitHub signs in keylessly (Workload Identity Federation, limited to
+arunbabusb/techjobs360-scraper) and passes a short-lived token in
+GOOGLE_ACCESS_TOKEN; GOOGLE_SA_JSON is only a fallback. Read-only. Without
+either it logs "not connected" and writes nothing.
+
+    python analytics_export.py
+"""
+
+import json
+import os
+import sys
+import urllib.parse
+from datetime import date, timedelta
+
+import requests
+
+GSC_PATH = "stats/gsc.json"
+GA_PATH = "stats/ga.json"
+SCOPES = ["https://www.googleapis.com/auth/webmasters.readonly",
+          "https://www.googleapis.com/auth/analytics.readonly"]
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def _token():
+    # Preferred: a short-lived token from GitHub's keyless login to Google
+    # (google-github-actions/auth with Workload Identity Federation). No key
+    # exists anywhere; only this repository can obtain it.
+    token = os.getenv("GOOGLE_ACCESS_TOKEN", "").strip()
+    if token:
+        return token
+    raw = os.getenv("GOOGLE_SA_JSON", "").strip()
+    if not raw:
+        return None
+    from google.oauth2 import service_account
+    import google.auth.transport.requests
+    creds = service_account.Credentials.from_service_account_info(json.loads(raw), scopes=SCOPES)
+    creds.refresh(google.auth.transport.requests.Request())
+    return creds.token
+
+
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
+# ------------------------------------------------------------ Search Console --
+
+def export_gsc(token):
+    h = {"Authorization": f"Bearer {token}"}
+    sites = requests.get("https://www.googleapis.com/webmasters/v3/sites", headers=h, timeout=30).json()
+    entries = [s for s in sites.get("siteEntry", []) if "techjobs360" in s.get("siteUrl", "")]
+    if not entries:
+        log("Search Console: the service account has no techjobs360 property yet (add it as a user).")
+        return
+    # Prefer the domain property, which covers www and non-www.
+    site = sorted(entries, key=lambda s: (not s["siteUrl"].startswith("sc-domain:"), s["siteUrl"]))[0]["siteUrl"]
+    base = f"https://www.googleapis.com/webmasters/v3/sites/{urllib.parse.quote(site, safe='')}"
+    end = date.today() - timedelta(days=3)          # Search Console data lags ~2-3 days
+    start = end - timedelta(days=27)
+
+    def query(dims, limit=1000, **extra):
+        body = {"startDate": start.isoformat(), "endDate": end.isoformat(), "dimensions": dims, "rowLimit": limit}
+        body.update(extra)
+        r = requests.post(f"{base}/searchAnalytics/query", headers=h, json=body, timeout=60)
+        r.raise_for_status()
+        return r.json().get("rows", [])
+
+    def rows(raw, key):
+        return [{key: r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"],
+                 "ctr": round(r["ctr"], 4), "position": round(r["position"], 1)} for r in raw]
+
+    daily = rows(query(["date"]), "date")
+    total_clicks = sum(r["clicks"] for r in daily)
+    total_impr = sum(r["impressions"] for r in daily)
+    out = {
+        "site": site, "start": start.isoformat(), "end": end.isoformat(),
+        # siteOwner is needed for the Indexing API; siteRestrictedUser/siteFullUser are not enough.
+        "permissions": {e["siteUrl"]: e.get("permissionLevel") for e in entries},
+        "totals": {"clicks": total_clicks, "impressions": total_impr,
+                   "ctr": round(total_clicks / total_impr, 4) if total_impr else 0},
+        "daily": daily,
+        "top_queries": rows(query(["query"], 15), "query"),
+        "top_pages": rows(query(["page"], 15), "page"),
+    }
+    try:  # Google for Jobs shows up as JOB_LISTING / JOB_DETAILS search appearances
+        out["search_appearance"] = rows(query(["searchAppearance"], 50), "appearance")
+    except requests.HTTPError as e:
+        out["search_appearance"] = f"unavailable ({e.response.status_code})"
+    try:
+        sm = requests.get(f"{base}/sitemaps", headers=h, timeout=30).json().get("sitemap", [])
+        out["sitemaps"] = [{"path": s.get("path"), "last_downloaded": s.get("lastDownloaded"),
+                            "errors": s.get("errors"), "warnings": s.get("warnings"),
+                            "submitted": sum(int(c.get("submitted", 0)) for c in s.get("contents", [])),
+                            "indexed": sum(int(c.get("indexed", 0)) for c in s.get("contents", []))} for s in sm]
+    except Exception as e:  # report, don't fail the export
+        out["sitemaps"] = f"unavailable ({str(e)[:80]})"
+    _write(GSC_PATH, out)
+    log(f"Search Console {site}: {total_clicks} clicks, {total_impr} impressions, {start}..{end}")
+
+
+# ---------------------------------------------------------------- Analytics --
+
+def export_ga(token):
+    prop = os.getenv("GA4_PROPERTY_ID", "").strip()
+    if not prop:
+        log("Analytics: GA4_PROPERTY_ID variable not set.")
+        return
+    url = f"https://analyticsdata.googleapis.com/v1beta/properties/{prop}:runReport"
+    h = {"Authorization": f"Bearer {token}"}
+    rng = [{"startDate": "28daysAgo", "endDate": "yesterday"}]
+
+    def report(dims, metrics, limit=100):
+        r = requests.post(url, headers=h, timeout=60, json={
+            "dateRanges": rng, "dimensions": [{"name": d} for d in dims],
+            "metrics": [{"name": m} for m in metrics], "limit": limit})
+        r.raise_for_status()
+        data = r.json()
+        names = [d["name"] for d in data.get("dimensionHeaders", [])] + [m["name"] for m in data.get("metricHeaders", [])]
+        return [dict(zip(names, [v["value"] for v in row.get("dimensionValues", [])] +
+                         [float(v["value"]) for v in row.get("metricValues", [])])) for row in data.get("rows", [])]
+
+    out = {"property": prop,
+           "daily": sorted(report(["date"], ["activeUsers", "sessions", "screenPageViews"]), key=lambda r: r["date"]),
+           "channels": report(["sessionDefaultChannelGroup"], ["sessions"], 20)}
+    try:
+        out["adsense_daily"] = sorted(report(["date"], ["totalAdRevenue", "publisherAdImpressions", "publisherAdClicks"]),
+                                      key=lambda r: r["date"])
+        out["adsense_total_revenue"] = round(sum(r["totalAdRevenue"] for r in out["adsense_daily"]), 2)
+    except requests.HTTPError as e:
+        out["adsense_daily"] = f"unavailable ({e.response.status_code}): link AdSense in GA4 Admin > Product links"
+    _write(GA_PATH, out)
+    log(f"Analytics {prop}: {sum(r['sessions'] for r in out['daily']):.0f} sessions in 28 days")
+
+
+def main():
+    token = _token()
+    if not token:
+        log("GOOGLE_SA_JSON not set: Search Console / Analytics not connected yet.")
+        return 0
+    failed = False
+    for name, fn in (("Search Console", export_gsc), ("Analytics", export_ga)):
+        try:
+            fn(token)
+        except requests.HTTPError as e:
+            failed = True
+            log(f"{name}: HTTP {e.response.status_code}: {e.response.text[:300]}")
+        except Exception as e:
+            failed = True
+            log(f"{name}: {e}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

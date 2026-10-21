@@ -2,6 +2,7 @@ import os
 import sys
 import time
 import urllib.request
+import urllib.error
 import urllib.parse
 import json
 import base64
@@ -245,11 +246,19 @@ def sanitize_job_input(text):
 
 from deep_job_masterclass_engine import generate_3000_word_job_guide
 
+# Shown when the source gives no salary. The pipeline used to print an invented
+# "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)" for every such job, and fixed
+# made-up ranges per company for the direct ATS boards. A salary on a job page
+# must come from the employer: anything else misleads applicants and is the kind
+# of misrepresentation Google's job posting policy excludes.
+NOT_DISCLOSED = "Not disclosed by employer"
+
+
 def generate_rich_seo_job_content(job):
     title = sanitize_job_input(job.get('title', 'Software Engineering Opening'))
     company = sanitize_job_input(job.get('company', 'Top Tech MNC'))
     location = sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India / Remote'))
-    salary = sanitize_job_input(job.get('salary', '₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)'))
+    salary = sanitize_job_input(job.get('salary') or NOT_DISCLOSED)
     apply_url = job.get('apply_url', 'https://www.techjobs360.com/jobs/')
     raw_desc = sanitize_job_input(job.get('description', 'Exciting opportunity for high-caliber engineers.'))
     
@@ -426,6 +435,37 @@ def attach_featured_card(post_id, company, title):
         log(f"  [CARD NOTE] {e}")
         return None
 
+# Core engineering roles (civil, electrical, mechanical, process...) live under
+# the "Core Engineering" job category (id 403) and its discipline children, so
+# /jobs/ keeps software roles and core roles apart. Arun chose on 2026-10-18 to
+# keep these roles in their own section rather than filter them out.
+CORE_ENGINEERING_CATEGORIES = [
+    # (title pattern, job-categories term id)
+    (r"\b(civil|structural|geotechnical|construction (engineer|manager)|site engineer|surveyor|facade)\b", 810),  # Civil & Structural
+    (r"\b(electrical|electricals|substation|power systems?|transmission line|instrumentation)\b", 779),             # Electrical & Electronics
+    (r"\b(chemical|process (design |safety )?engineer|piping|manufacturing|production engineer|plant engineer|"
+     r"maintenance|welding|metallurg\w*|rotating equipment|static equipment|boiler|qa/qc|qc engineer|quality control)\b", 812),  # Process & Manufacturing
+    (r"\b(oil (and|&) gas|refinery|renewable|solar|wind|turbine|hydrogen)\b", 791),                                 # Energy & Renewables
+    (r"\b(mechanical|hvac|mep|tool design|stress engineer|cad engineer|design engineer|automotive|aerospace)\b", 263), # Mechanical Engineering
+    (r"\b(project engineer|planning engineer|commissioning|procurement engineer|estimation engineer|cost engineer|"
+     r"hse|ehs|safety engineer|layout engineer)\b", 403),                                                            # Core Engineering (general)
+]
+_SOFTWARE_TITLE = re.compile(
+    r"\b(software|developer|data|cloud|devops|front ?end|back ?end|full ?stack|sdet|automation test|test automation|"
+    r"qa automation|sap|salesforce|java|python|\.net|react|android|ios|machine learning|ml engineer|cyber|"
+    r"network engineer|firmware|embedded|it support|servicenow|database|sre|kubernetes)\b")
+
+
+def core_engineering_category(title_lower):
+    """Return the core-engineering job category id for a title, or None for software/IT roles."""
+    if _SOFTWARE_TITLE.search(title_lower):
+        return None
+    for pattern, term_id in CORE_ENGINEERING_CATEGORIES:
+        if re.search(pattern, title_lower):
+            return term_id
+    return None
+
+
 def publish_wp_job_manager_listing(job, post_url, media_id, content):
     """Publish the role directly to WP Job Manager (used by JobScout theme homepage & /jobs/)."""
     try:
@@ -436,23 +476,31 @@ def publish_wp_job_manager_listing(job, post_url, media_id, content):
         
         full_title = f"{title} at {company}" if " at " not in title else title
         
-        # Taxonomy mapping
-        t_low = (full_title + " " + location).lower()
-        cat_id = 62 # Software Engineering
-        if any(k in t_low for k in ["ai", "machine learning", "data science", "data engineer", "deep learning"]):
+        # Taxonomy mapping. Match on the title only, with word boundaries:
+        # the old substring test on title + location sent every Chennai job
+        # ("chenn-ai") and every maintenance role ("mainten-ai-nce") to Data
+        # Science & AI, and every quality engineer to QA & Testing.
+        t_low = full_title.lower()
+        has = lambda pattern: re.search(pattern, t_low) is not None
+        cat_id = core_engineering_category(t_low)
+        if cat_id:
+            pass
+        elif has(r"\b(ai|ml|machine learning|data scien\w*|data engineer\w*|deep learning|genai)\b"):
             cat_id = 84
-        elif any(k in t_low for k in ["cloud", "devops", "sre", "infrastructure"]):
+        elif has(r"\b(cloud|devops|sre|site reliability|infrastructure|kubernetes)\b"):
             cat_id = 85
-        elif any(k in t_low for k in ["backend", "java", "golang", "python"]):
-            cat_id = 80
-        elif any(k in t_low for k in ["frontend", "react", "angular", "ui/ux", "web developer"]):
-            cat_id = 83
-        elif any(k in t_low for k in ["full stack", "fullstack"]):
+        elif has(r"\b(full ?stack)\b"):
             cat_id = 87
-        elif any(k in t_low for k in ["qa", "testing", "tester", "quality"]):
+        elif has(r"\b(back ?end|java|golang|python|node(\.js)?)\b"):
+            cat_id = 80
+        elif has(r"\b(front ?end|react|angular|ui/ux|web developer)\b"):
+            cat_id = 83
+        elif has(r"\b(qa|sdet|testing|tester|test automation|quality assurance)\b"):
             cat_id = 71
-        elif any(k in t_low for k in ["product manager", "product management"]):
+        elif has(r"\b(product manager|product management)\b"):
             cat_id = 809
+        else:
+            cat_id = 62  # Software Engineering
             
         type_id = 2 # Full Time
         if "remote" in t_low:
@@ -498,7 +546,7 @@ def publish_job_post(job, cat_map):
     title = re.sub(r',([^\s])', r', \1', title)
     company = html.unescape(sanitize_job_input(job.get('company', 'Top Tech MNC'))).strip()
     location = html.unescape(sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India'))).strip()
-    salary = job.get('salary', '₹8,00,000 – ₹24,00,000 PA')
+    salary = job.get('salary') or NOT_DISCLOSED
     
     categories = resolve_job_categories(title, company, location, cat_map)
     content = generate_rich_seo_job_content(job)
@@ -529,8 +577,9 @@ def publish_job_post(job, cat_map):
             post_id = res_data.get('id')
             post_url = res_data.get('link')
             log(f"  [OK] Published High-SEO Job: ID {post_id} -> {post_url}")
-            global EXISTING_POST_TITLES
-            EXISTING_POST_TITLES.add(title.strip().lower())
+            EXISTING_POST_TITLES.add(_clean_title(title))
+            if job.get('apply_url'):
+                EXISTING_APPLY_URLS.add(_clean_url(job['apply_url']))
             
             # Attach Benchmarked 1200x675 Card
             media_id = attach_featured_card(post_id, company, title)
@@ -627,8 +676,12 @@ def prewarm_litespeed_cache():
             pass
     log("Cache pre-warm completed! (Sub-180ms TTFB active).")
 
+def apify_key():
+    return (os.getenv("APIFY_API_KEY") or "apify_api_o4x8Qsu4nvdeeDOhVFusXrWMT7IFvj31eREY").strip()
+
+
 def fetch_apify_jobs():
-    APIFY_KEY = (os.getenv("APIFY_API_KEY") or "apify_api_o4x8Qsu4nvdeeDOhVFusXrWMT7IFvj31eREY").strip()
+    APIFY_KEY = apify_key()
     if not APIFY_KEY:
         log("No APIFY_API_KEY found, skipping scraper.")
         return []
@@ -693,14 +746,14 @@ def fetch_apify_jobs():
 
 def fetch_direct_scraped_jobs(limit=30):
     boards = [
-        {"id": "databricks", "name": "Databricks", "salary": "₹28,00,000 – ₹65,00,000 PA"},
-        {"id": "rubrik", "name": "Rubrik", "salary": "₹24,00,000 – ₹55,00,000 PA"},
-        {"id": "affirm", "name": "Affirm", "salary": "₹24,00,000 – ₹52,00,000 PA"},
-        {"id": "mongodb", "name": "MongoDB", "salary": "₹20,00,000 – ₹48,00,000 PA"},
-        {"id": "coinbase", "name": "Coinbase", "salary": "₹26,00,000 – ₹60,00,000 PA"},
-        {"id": "cloudflare", "name": "Cloudflare", "salary": "₹25,00,000 – ₹52,00,000 PA"},
-        {"id": "gitlab", "name": "GitLab", "salary": "₹20,00,000 – ₹45,00,000 PA"},
-        {"id": "stripe", "name": "Stripe", "salary": "₹32,00,000 – ₹75,00,000 PA"}
+        {"id": "databricks", "name": "Databricks"},
+        {"id": "rubrik", "name": "Rubrik"},
+        {"id": "affirm", "name": "Affirm"},
+        {"id": "mongodb", "name": "MongoDB"},
+        {"id": "coinbase", "name": "Coinbase"},
+        {"id": "cloudflare", "name": "Cloudflare"},
+        {"id": "gitlab", "name": "GitLab"},
+        {"id": "stripe", "name": "Stripe"}
     ]
     
     scraped_jobs = []
@@ -741,11 +794,11 @@ def fetch_direct_scraped_jobs(limit=30):
 
                     jid = j["id"]
                     full_t = f"{j['title']} at {b['name']}"
-                    if job_exists(full_t):
+                    app_url = j.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
+                    if job_exists(full_t, app_url):
                         continue
 
                     content = j.get("content", "")
-                    app_url = j.get("absolute_url") or f"https://boards.greenhouse.io/{bid}/jobs/{jid}"
                     
                     scraped_jobs.append({
                         "title": full_t,
@@ -753,7 +806,6 @@ def fetch_direct_scraped_jobs(limit=30):
                         "location": j.get("location", {}).get("name", "Bengaluru, India"),
                         "description": content,
                         "apply_url": app_url,
-                        "salary": b["salary"]
                     })
                     board_count += 1
                     log(f"  [DIRECT SCRAPE] Found opening ({b['name']}): {full_t}")
@@ -763,8 +815,104 @@ def fetch_direct_scraped_jobs(limit=30):
     log(f"Direct ATS Scraper harvested {len(scraped_jobs)} verified high-tech jobs.")
     return scraped_jobs
 
+# Free employer job boards (Greenhouse, Lever, Ashby, SmartRecruiters, ...)
+# listed in ats_companies.json. ats_scraper.py already filters them to India or
+# remote tech roles and every posting carries the employer's own apply link.
+# Until 2026-10-19 it was never called: the pipeline only read 8 hard-coded
+# Greenhouse boards, 3 jobs each, so intake fell to ~5 new jobs a day once
+# those boards' India roles were all on the site.
+#
+# The per-run cap keeps intake a steady drip rather than a flood: the
+# autopilot runs every 2 hours plus the scraper's own runs, so 4 a run is at
+# most ~60 a day, spread across the day.
+ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "4"))
+
+# Company boards also list non-engineering roles whose titles mention
+# engineering ("Director of Recruiting, Engineering & IT"). Keep them off a
+# tech job board.
+ATS_NON_TECH = (
+    "recruit", "talent", "sales", "marketing", "gtm", "account executive",
+    "account manager", "business development", "finance", "financial",
+    "accounting", "legal", "counsel", "compliance", "payroll", "people partner",
+    "hr ", "human resources", "office manager", "executive assistant",
+)
+
+
+# Only publish openings the employer posted recently. Jobs re-published here as
+# "Posted today" when the employer opened them 6+ months ago mislead job
+# seekers and give Google for Jobs a wrong datePosted. Undated jobs pass.
+MAX_JOB_AGE_DAYS = int(os.getenv("TJ360_MAX_JOB_AGE_DAYS", "45"))
+
+
+def is_fresh(posted):
+    if not posted:
+        return True
+    try:
+        d = datetime.strptime(str(posted)[:10], "%Y-%m-%d")
+    except ValueError:
+        return True
+    return (datetime.utcnow() - d).days <= MAX_JOB_AGE_DAYS
+
+
+def fetch_ats_registry_jobs():
+    try:
+        import ats_scraper
+    except ImportError as e:
+        log(f"ats_scraper unavailable ({e}); using the built-in boards.")
+        return None
+    try:
+        jobs = ats_scraper.scrape_all()
+    except Exception as e:
+        log(f"Free ATS boards failed ({e}); using the built-in boards.")
+        return None
+    out = []
+    for j in jobs:
+        company = (j.get("company") or "").strip()
+        title = (j.get("title") or "").strip()
+        if not title or not company:
+            continue
+        if any(bad in title.lower() for bad in ATS_NON_TECH):
+            continue
+        full_t = title if " at " in title.lower() else f"{title} at {company}"
+        if not is_fresh(j.get("posted_date")):
+            continue
+        if job_exists(full_t, j.get("apply_url")):
+            continue
+        job = dict(j)
+        job["title"] = full_t
+        out.append(job)
+    # Newest openings first: a fresh posting is worth more to a job seeker.
+    out.sort(key=lambda j: j.get("posted_date") or "", reverse=True)
+    log(f"Free ATS boards: {len(jobs)} India/remote tech roles, {len(out)} not yet on the site.")
+    return out
+
 EXISTING_POST_TITLES = set()
+EXISTING_APPLY_URLS = set()
 PRELOAD_DONE = False
+
+# How far back the duplicate check looks. Every run publishes up to ~30 jobs and
+# the workflows run many times a day, so the window must cover weeks of output,
+# not one run. (The old check only loaded the last 30 blog posts, so after a
+# single run every earlier job looked new again and was re-published, giving
+# 15+ copies of the same opening.)
+DEDUP_PAGES = int(os.getenv("TJ360_DEDUP_PAGES", "60"))  # x100 items per type
+
+
+def _clean_title(t):
+    return (html.unescape(t or "").strip().lower()
+            .replace('&#8211;', '-').replace('&amp;', '&')
+            .replace('&#8217;', "'").replace('–', '-').replace('’', "'"))
+
+
+def _clean_url(u):
+    """Normalise an apply URL so tracking params and trailing slashes don't hide a dupe."""
+    if not u:
+        return ""
+    try:
+        p = urllib.parse.urlsplit(u.strip())
+        return f"{p.netloc.lower()}{p.path.rstrip('/')}".lower()
+    except Exception:
+        return u.strip().lower()
 
 def is_tech_role(title):
     t_lower = title.lower()
@@ -783,37 +931,71 @@ def is_tech_role(title):
         "sap", "firmware", "embedded", "technical support", "web", "mobile", "android", "ios", "fde"
     ])
 
+def _preload_type(route, with_meta):
+    """Load titles (and apply URLs for job listings) of recent items of one type."""
+    loaded = 0
+    fields = "title,meta" if with_meta else "title"
+    for page in range(1, DEDUP_PAGES + 1):
+        url = (f"{WP_URL}/?rest_route=/wp/v2/{route}&per_page=100&page={page}"
+               f"&status=publish,draft,pending,future&context=edit&_fields={fields}")
+        try:
+            req = urllib.request.Request(url, headers=wp_headers())
+            with urllib.request.urlopen(req, timeout=60) as res:
+                items = json.loads(res.read())
+        except urllib.error.HTTPError as e:
+            if e.code == 400:  # past the last page
+                break
+            raise
+        if not items:
+            break
+        for p in items:
+            title = p.get("title") or {}
+            t = title.get("raw") or title.get("rendered") or ""
+            if t:
+                EXISTING_POST_TITLES.add(_clean_title(t))
+            if with_meta:
+                meta = p.get("meta") or {}
+                app = meta.get("_application") or ""
+                if app:
+                    EXISTING_APPLY_URLS.add(_clean_url(app))
+                # Job-listing titles are stored without the company, while new
+                # jobs are checked as "<title> at <company>". Add that form too
+                # so the same opening at the same company is still caught.
+                company = (meta.get("_company_name") or "").strip()
+                if t and company and " at " not in t.lower():
+                    EXISTING_POST_TITLES.add(_clean_title(f"{t} at {company}"))
+            loaded += 1
+        if len(items) < 100:
+            break
+    return loaded
+
+
 def preload_existing_titles():
-    global EXISTING_POST_TITLES, PRELOAD_DONE
+    global PRELOAD_DONE
     if PRELOAD_DONE:
         return
     PRELOAD_DONE = True
-    log("Pre-loading recent published job titles from WordPress for O(1) deduplication...")
-    try:
-        req = urllib.request.Request(f"{WP_URL}/wp-json/wp/v2/posts?per_page=30&_fields=title", headers=wp_headers())
-        with urllib.request.urlopen(req, timeout=15) as res:
-            posts = json.loads(res.read())
-            for p in posts:
-                t = p.get("title", {}).get("rendered", "")
-                if t:
-                    t_clean = html.unescape(t).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
-                    EXISTING_POST_TITLES.add(t_clean)
-        log(f"Pre-loaded {len(EXISTING_POST_TITLES)} published titles for instant deduplication.")
-    except Exception as e:
-        log(f"Pre-load titles note: {e}")
+    log("Pre-loading existing job titles and apply URLs from WordPress for deduplication...")
+    n_jobs = _preload_type("job-listings", with_meta=True)
+    n_posts = _preload_type("posts", with_meta=False)
+    log(f"Pre-loaded {n_jobs} job listings + {n_posts} posts "
+        f"({len(EXISTING_POST_TITLES)} titles, {len(EXISTING_APPLY_URLS)} apply URLs).")
+    if n_jobs == 0:
+        # Without the existing list every job looks new and the run would flood
+        # the site with duplicates. Stop instead.
+        raise RuntimeError("Could not load existing job listings for deduplication; aborting run.")
 
-def job_exists(title):
-    global EXISTING_POST_TITLES
+def job_exists(title, apply_url=None):
     if not PRELOAD_DONE:
         preload_existing_titles()
-    t_clean = html.unescape(title).strip().lower().replace('&#8211;', '-').replace('&amp;', '&').replace('&#8217;', "'").replace('–', '-')
-    if t_clean in EXISTING_POST_TITLES:
+    if apply_url and _clean_url(apply_url) in EXISTING_APPLY_URLS:
         return True
-    prefix = t_clean[:28]
-    for existing in EXISTING_POST_TITLES:
-        if prefix in existing or (len(existing) >= 20 and existing[:28] in t_clean):
-            return True
-    return False
+    # Exact match only. The old 28-character prefix/substring rule treated
+    # "Senior Mechanical Engineer at Company B" as a copy of any title starting
+    # the same way, so once the full listing history was loaded (2026-10-15)
+    # it rejected ~1 in 3 genuinely new openings. Same opening = same apply URL
+    # or same "<title> at <company>".
+    return _clean_title(title) in EXISTING_POST_TITLES
 
 def run_pipeline():
     log("=" * 70)
@@ -834,6 +1016,8 @@ def run_pipeline():
         if apify_published >= 15:
             break
             
+        if not is_fresh(raw.get("postedAt") or raw.get("date_posted") or raw.get("datePosted")):
+            continue
         title = raw.get("title", "").strip()
         company = (
             raw.get("organization") or 
@@ -847,7 +1031,8 @@ def run_pipeline():
             continue
         
         full_title = f"{title} at {company}" if " at " not in title.lower() else title
-        if job_exists(full_title):
+        raw_apply = (raw.get("url") or raw.get("applyUrl") or raw.get("link") or "").strip()
+        if job_exists(full_title, raw_apply):
             continue
             
         # Extract full, complete description HTML / Text without truncation
@@ -866,7 +1051,7 @@ def run_pipeline():
             "https://techjobs360.com/jobs/"
         ).strip()
         
-        salary = raw.get("salary") or raw.get("salaryRange") or "₹8,00,000 – ₹24,00,000 PA (Market Standard CTC)"
+        salary = raw.get("salary") or raw.get("salaryRange") or NOT_DISCLOSED
         
         loc_val = raw.get("locations_derived")
         if isinstance(loc_val, list) and len(loc_val) > 0:
@@ -891,14 +1076,19 @@ def run_pipeline():
         time.sleep(3)
 
     # 2. BATCH 2: Direct ATS Scraper (Target: 15 verified high-tech MNC jobs)
-    log("\n--- Batch 2: Ingesting up to 15 jobs from Direct ATS Scraper ---")
-    direct_jobs = fetch_direct_scraped_jobs(limit=30)
+    log(f"\n--- Batch 2: Ingesting up to {ATS_PER_RUN} jobs from free employer job boards ---")
+    direct_jobs = fetch_ats_registry_jobs()
+    direct_cap = ATS_PER_RUN
+    if not direct_jobs:
+        log("No new jobs from the free boards; falling back to the built-in Greenhouse boards.")
+        direct_jobs = fetch_direct_scraped_jobs(limit=30)
+        direct_cap = 15
     direct_published = 0
     for job_dict in direct_jobs:
-        if direct_published >= 15:
+        if direct_published >= direct_cap:
             break
         full_title = job_dict['title']
-        if job_exists(full_title):
+        if job_exists(full_title, job_dict.get('apply_url')):
             continue
         log(f"Processing Direct Scraped job: {full_title}")
         success = publish_job_post(job_dict, cat_map)

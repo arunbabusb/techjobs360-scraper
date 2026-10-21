@@ -42,6 +42,23 @@ CANDIDATES = [
     "instacart", "lyft", "squarespace", "grammarly", "canva", "atlassian",
     "wise", "revolut", "checkout", "gocardless", "thoughtworks", "zscaler",
     "rubrik", "nutanix", "arista", "sumologic", "harness", "postmanlabs",
+    # Added 2026-10-20 (Arun: more reputed employers). More Indian product firms
+    "zepto", "jar", "fampay", "cleartax", "perfios", "yubi", "acko", "paytm",
+    "policybazaar", "inmobi", "glance", "sarvam", "krutrim", "upgrad", "physicswallah",
+    "simpl", "smallcase", "jupitermoney", "navi", "groww-in", "springworks",
+    "keka", "zoho", "druva", "icertis", "sigtuple", "tekion", "uber", "swiggy-in",
+    # Global product and AI companies hiring in India
+    "openai", "anthropic", "scaleai", "vercel", "supabase", "posthog", "miro",
+    "intercom", "okta", "servicenow", "visa", "mastercard", "paypal", "adobe",
+    "salesforce", "workday", "autodesk", "intuit", "linkedin", "booking",
+    "agoda", "expedia", "shopify", "spotify", "zendesk", "hubspot", "segment",
+    "newrelic", "pagerduty", "fivetran", "dbtlabs", "temporal", "cockroachlabs",
+    "samsara", "verkada", "anduril", "toast", "chime", "affirm", "sofi",
+    # Engineering, energy and manufacturing employers (Core Engineering)
+    "boschgroup", "bosch", "siemens", "abb", "schneiderelectric", "honeywell",
+    "hitachienergy", "wabtec", "cummins", "johnsoncontrols", "emerson", "danfoss",
+    "alstom", "thyssenkrupp", "caterpillar", "volvo", "mercedesbenz", "airbus",
+    "rolls-royce", "ge", "geaerospace", "gevernova", "shell", "bp", "tataelectronics",
 ]
 
 # Probed in this order; first hit wins. Ordered by how common each platform is
@@ -104,8 +121,20 @@ def main():
     useful = [e for e in found if e["_india_tech_jobs"] > 0]
     log(f"{len(useful)} boards have at least one relevant role — writing those.")
 
+    # Merge into the existing registry instead of replacing it: a board that
+    # timed out on this probe keeps its entry, so one bad run can't drop it.
+    try:
+        with open(out_path, encoding="utf-8") as f:
+            existing = json.load(f)
+    except (OSError, ValueError):
+        existing = []
+    keys = {(e.get("ats"), e.get("token")) for e in useful}
+    kept = [e for e in existing if (e.get("ats"), e.get("token")) not in keys]
+    merged = sorted(useful + kept, key=lambda e: -e.get("_india_tech_jobs", 0))
+    log(f"Registry: {len(useful)} probed now + {len(kept)} kept from before = {len(merged)}.")
+
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(useful, f, indent=2)
+        json.dump(merged, f, indent=2)
     log(f"Wrote {out_path}")
 
 

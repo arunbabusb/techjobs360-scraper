@@ -1,0 +1,45 @@
+{
+ "checked_at": "2026-10-19T06:49:53+00:00",
+ "snippet": {
+  "id": 324,
+  "active": true,
+  "code_saved": true
+ },
+ "preview": {
+  "first_job_id": 184770,
+  "first_job_title": "Senior Customer Engineer, Majors &#8211; Detroit, MI at Cloudflare",
+  "since": 1792384298,
+  "before": {
+   "title": "preview",
+   "message": "preview",
+   "target_url": "https://www.techjobs360.com/jobs/?utm_source=push&utm_medium=notification&utm_campaign=daily-jobs-20261019",
+   "name": "TJ360 digest preview",
+   "action_buttons": [
+    {
+     "title": "See new jobs",
+     "url": "https://www.techjobs360.com/jobs/?utm_source=push&utm_medium=notification&utm_campaign=daily-jobs-20"
+    }
+   ]
+  },
+  "after": {
+   "title": "preview",
+   "message": "preview",
+   "target_url": "https://www.techjobs360.com/job/senior-customer-engineer-majors-detroit-mi-at-cloudflare/?utm_source=push&utm_medium=notification&utm_campaign=daily-jobs-20261019",
+   "name": "TJ360 digest preview",
+   "action_buttons": [
+    {
+     "title": "See all new jobs",
+     "url": "https://www.techjobs360.com/jobs/?utm_source=push&utm_medium=notification&utm_campaign=daily-jobs"
+    }
+   ]
+  }
+ },
+ "target_status": [
+  200,
+  null
+ ],
+ "fallback_status": [
+  301,
+  "https://www.techjobs360.com/job/senior-customer-engineer-majors-detroit-mi-at-cloudflare/"
+ ]
+}
