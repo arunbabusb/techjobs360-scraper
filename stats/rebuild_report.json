@@ -1,608 +1,458 @@
 {
- "checked_at": "2026-10-21T09:30:53+00:00",
+ "checked_at": "2026-10-22T09:34:05+00:00",
  "applied": true,
  "limit": 100,
- "old_template_found": 310,
+ "old_template_found": 230,
  "rebuilt": [
   {
-   "id": 182321,
-   "route": "job-listings",
+   "id": 175383,
+   "route": "posts",
+   "title": "Senior Sales Engineer at Rubrik",
+   "words": 660
+  },
+  {
+   "id": 175386,
+   "route": "posts",
+   "title": "Senior Software Engineer - CPD (IAM) at Rubrik",
+   "words": 683
+  },
+  {
+   "id": 175389,
+   "route": "posts",
+   "title": "Senior Software Engineer - Enterprise AI at Rubrik",
+   "words": 672
+  },
+  {
+   "id": 175395,
+   "route": "posts",
+   "title": "Senior Sales Compensation Engineer at MongoDB",
+   "words": 667
+  },
+  {
+   "id": 175398,
+   "route": "posts",
+   "title": "Senior Software Engineer at MongoDB",
+   "words": 667
+  },
+  {
+   "id": 175502,
+   "route": "posts",
+   "title": "Intermediate Backend Engineer - Database Change Management at GitLab",
+   "words": 686
+  },
+  {
+   "id": 175508,
+   "route": "posts",
+   "title": "Global People Operations - Systems Administrator at Stripe",
+   "words": 687
+  },
+  {
+   "id": 175759,
+   "route": "posts",
+   "title": "Engineering Manager (Ingestion) at Databricks",
+   "words": 665
+  },
+  {
+   "id": 176605,
+   "route": "posts",
+   "title": "Cyber Resilience Architect, APJ at Rubrik",
+   "words": 662
+  },
+  {
+   "id": 178553,
+   "route": "posts",
+   "title": "Senior Engineering Manager, Atlas Agent Engine at MongoDB",
+   "words": 682
+  },
+  {
+   "id": 178947,
+   "route": "posts",
+   "title": "Senior Engineering Manager at Coinbase",
+   "words": 681
+  },
+  {
+   "id": 180945,
+   "route": "posts",
+   "title": "Forward Deployed Engineer at Databricks",
+   "words": 665
+  },
+  {
+   "id": 180948,
+   "route": "posts",
+   "title": "Manager, Forward Deployed Engineering at Databricks",
+   "words": 681
+  },
+  {
+   "id": 181770,
+   "route": "posts",
+   "title": "Senior Engineering Manager - Dev Platform at Rubrik",
+   "words": 690
+  },
+  {
+   "id": 181977,
+   "route": "posts",
+   "title": "Seller Systems Team Lead (Night Shift) at Stripe",
+   "words": 681
+  },
+  {
+   "id": 182319,
+   "route": "posts",
    "title": "Industrial Trainee at Rubrik",
    "words": 659
   },
   {
-   "id": 172874,
-   "route": "job-listings",
-   "title": "AI Engineer at GitLab",
-   "words": 659
+   "id": 184476,
+   "route": "posts",
+   "title": "Senior AI Evals Engineer at Rubrik",
+   "words": 669
   },
   {
-   "id": 172870,
-   "route": "job-listings",
-   "title": "Director, Engineering, Platform Operations & Productivity at GitLab",
-   "words": 678
+   "id": 184479,
+   "route": "posts",
+   "title": "Software Engineer - Cloud: Azure at Rubrik",
+   "words": 686
   },
   {
-   "id": 175716,
-   "route": "job-listings",
+   "id": 184482,
+   "route": "posts",
+   "title": "Software Engineer- SaaS O365 at Rubrik",
+   "words": 676
+  },
+  {
+   "id": 184485,
+   "route": "posts",
+   "title": "People Systems Engineer at GitLab",
+   "words": 670
+  },
+  {
+   "id": 184488,
+   "route": "posts",
+   "title": "Senior Solutions Architect at GitLab",
+   "words": 666
+  },
+  {
+   "id": 184491,
+   "route": "posts",
+   "title": "Site Reliability Engineer, Cells Infrastructure at GitLab",
+   "words": 673
+  },
+  {
+   "id": 184494,
+   "route": "posts",
+   "title": "Staff Cloud Security Architect at Rubrik",
+   "words": 666
+  },
+  {
+   "id": 184497,
+   "route": "posts",
+   "title": "Staff Data Analyst at GitLab",
+   "words": 664
+  },
+  {
+   "id": 184500,
+   "route": "posts",
+   "title": "Threat Research Engineer at GitLab",
+   "words": 666
+  },
+  {
+   "id": 184505,
+   "route": "posts",
+   "title": "Software Engineer - IAM at Rubrik",
+   "words": 679
+  },
+  {
+   "id": 184508,
+   "route": "posts",
+   "title": "Senior Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)   at GitLab",
+   "words": 693
+  },
+  {
+   "id": 184511,
+   "route": "posts",
+   "title": "Senior Software Engineer, SSCS : Authentication at GitLab",
+   "words": 681
+  },
+  {
+   "id": 184514,
+   "route": "posts",
+   "title": "Senior Support Engineer at GitLab",
+   "words": 666
+  },
+  {
+   "id": 184519,
+   "route": "posts",
+   "title": "Staff Backend Engineer - Database Change Management at GitLab",
+   "words": 686
+  },
+  {
+   "id": 184570,
+   "route": "posts",
+   "title": "Intermediate Backend Engineer - Code Security at GitLab",
+   "words": 681
+  },
+  {
+   "id": 184573,
+   "route": "posts",
+   "title": "Senior Backend Engineer, India at GitLab",
+   "words": 671
+  },
+  {
+   "id": 184576,
+   "route": "posts",
+   "title": "Staff Site Reliability Engineer - Monitoring and Anomaly Detection (Monetization)    at GitLab",
+   "words": 693
+  },
+  {
+   "id": 175714,
+   "route": "posts",
    "title": "MS_EMT2-VM_VSCODE_Developer at Bosch Group",
    "words": 669
   },
   {
-   "id": 175713,
-   "route": "job-listings",
+   "id": 175711,
+   "route": "posts",
    "title": "EMT3_VM_Gen_AI_ML_Senior_Developer at Bosch Group",
    "words": 672
   },
   {
-   "id": 175710,
-   "route": "job-listings",
+   "id": 175708,
+   "route": "posts",
    "title": "Oracle SQL developer at Bosch Group",
    "words": 670
   },
   {
-   "id": 175660,
-   "route": "job-listings",
-   "title": "VM-OS_ALM_DNG_Developer at Bosch Group",
-   "words": 673
+   "id": 172959,
+   "route": "posts",
+   "title": "Software Engineer, GCP & Java (Market Risk Domain), AVP at RBS",
+   "words": 696
   },
   {
-   "id": 175657,
-   "route": "job-listings",
-   "title": "Software Engineer, Senior (Java + React) at MicroStrategy",
-   "words": 674
+   "id": 172956,
+   "route": "posts",
+   "title": "Senior Backend Software Engineer at Atlassian",
+   "words": 685
   },
   {
-   "id": 175653,
-   "route": "job-listings",
-   "title": "AI Architect at Zensar",
-   "words": 651
+   "id": 172953,
+   "route": "posts",
+   "title": "Principal Software Engineer - Full stack/AI at Atlassian",
+   "words": 700
   },
   {
-   "id": 175650,
-   "route": "job-listings",
-   "title": "Lead Systems Operations Engineer at Wells Fargo",
-   "words": 680
+   "id": 172950,
+   "route": "posts",
+   "title": "Machine Learning Engineer II at Atlassian",
+   "words": 681
   },
   {
-   "id": 175646,
-   "route": "job-listings",
-   "title": "Engineer II, Systems Reliability Engineering at Levi Strauss & Co.",
-   "words": 695
-  },
-  {
-   "id": 175643,
-   "route": "job-listings",
-   "title": "Engineer III, Software at Levi Strauss & Co.",
-   "words": 712
-  },
-  {
-   "id": 175640,
-   "route": "job-listings",
-   "title": "Engineer III, Systems Reliability Engineering at Levi Strauss & Co.",
-   "words": 714
-  },
-  {
-   "id": 175637,
-   "route": "job-listings",
-   "title": "Manager, Network Operations at Levi Strauss & Co.",
-   "words": 703
-  },
-  {
-   "id": 175634,
-   "route": "job-listings",
-   "title": "Lead Engineer, Software at Levi Strauss & Co.",
-   "words": 710
-  },
-  {
-   "id": 175631,
-   "route": "job-listings",
-   "title": "Network Operations Analyst I at Levi Strauss & Co.",
-   "words": 710
-  },
-  {
-   "id": 175627,
-   "route": "job-listings",
-   "title": "Experienced I Statistical Programmer at Johnson & Johnson Innovative Medicine",
-   "words": 721
-  },
-  {
-   "id": 175623,
-   "route": "job-listings",
-   "title": "Sr Developer at TransUnion",
-   "words": 650
-  },
-  {
-   "id": 175620,
-   "route": "job-listings",
-   "title": "AI Security Architect - Vice President at State Street",
-   "words": 690
-  },
-  {
-   "id": 175617,
-   "route": "job-listings",
-   "title": "Sailpoint IIQ Engineer - Sr Associate at State Street",
-   "words": 679
-  },
-  {
-   "id": 175613,
-   "route": "job-listings",
-   "title": "Senior Forward Deployed Architect, Generative AI at NVIDIA",
-   "words": 697
-  },
-  {
-   "id": 174767,
-   "route": "job-listings",
-   "title": "Sr. Data Analyst| Mumbai at CSB Bank",
-   "words": 673
-  },
-  {
-   "id": 174764,
-   "route": "job-listings",
-   "title": "Systems Adminstrator - Wintel| Thane at CSB Bank",
-   "words": 672
-  },
-  {
-   "id": 174761,
-   "route": "job-listings",
-   "title": "Digital Banking Sr. Analyst| Mumbai at CSB Bank",
-   "words": 679
-  },
-  {
-   "id": 174758,
-   "route": "job-listings",
-   "title": "Technical Support - CBS| Mumbai at CSB Bank",
-   "words": 671
-  },
-  {
-   "id": 174755,
-   "route": "job-listings",
-   "title": "Testing Functional Consultant| Thrissur at CSB Bank",
-   "words": 629
-  },
-  {
-   "id": 174752,
-   "route": "job-listings",
-   "title": "Application Developer - JAVA| Thiruvananthapuram at CSB Bank",
-   "words": 609
-  },
-  {
-   "id": 174749,
-   "route": "job-listings",
-   "title": "Cloud Architect| Thane at CSB Bank",
-   "words": 662
-  },
-  {
-   "id": 174745,
-   "route": "job-listings",
-   "title": "Embedded Development Engineer at Emerson",
-   "words": 673
-  },
-  {
-   "id": 174741,
-   "route": "job-listings",
-   "title": "Manager - SAP Practices at Vikram Solar",
-   "words": 683
-  },
-  {
-   "id": 172900,
-   "route": "job-listings",
-   "title": "Senior Software Engineer at U.S. Bank",
-   "words": 701
-  },
-  {
-   "id": 172899,
-   "route": "job-listings",
-   "title": "Java Developer at TransUnion",
-   "words": 667
-  },
-  {
-   "id": 172898,
-   "route": "job-listings",
-   "title": "Associate IT Systems Engineer at AAM – American Axle & Manufacturing",
-   "words": 704
-  },
-  {
-   "id": 172897,
-   "route": "job-listings",
-   "title": "Product Manager – Clinical Data Science & GenAI at athenahealth",
-   "words": 686
-  },
-  {
-   "id": 172896,
-   "route": "job-listings",
-   "title": "Senior Analyst-Data Science at American Express",
-   "words": 688
-  },
-  {
-   "id": 172895,
-   "route": "job-listings",
-   "title": "Assistant Manager – Forwarding Master Data Management  – Global Service Centre at DP World",
-   "words": 721
-  },
-  {
-   "id": 172894,
-   "route": "job-listings",
-   "title": "DevOps at Zensar",
-   "words": 638
-  },
-  {
-   "id": 172893,
-   "route": "job-listings",
-   "title": "Senior QA Engineer at QAD, Inc.",
-   "words": 682
-  },
-  {
-   "id": 172892,
-   "route": "job-listings",
-   "title": "Technical Support Specialist at NOV Inc.",
-   "words": 678
-  },
-  {
-   "id": 172891,
-   "route": "job-listings",
-   "title": "Senior Developer(SAP DM Support) – ECF2 at Bosch Group",
-   "words": 679
-  },
-  {
-   "id": 172890,
-   "route": "job-listings",
-   "title": "Senior Statistical Programmer FSP at Cytel",
+   "id": 172946,
+   "route": "posts",
+   "title": "Senior Principle Engineer - Analytics Platform at Atlassian",
    "words": 684
   },
   {
-   "id": 172889,
-   "route": "job-listings",
-   "title": "AI Data Engineer – Senior at Cummins",
-   "words": 673
+   "id": 172942,
+   "route": "posts",
+   "title": "Java Fullstack Angular - Lead at Iris Software",
+   "words": 695
   },
   {
-   "id": 172888,
-   "route": "job-listings",
-   "title": "Senior Lead Software Engineer Java and architect at JPMorgan Chase & Co.",
-   "words": 714
+   "id": 172938,
+   "route": "posts",
+   "title": "Data Governance Associate at DTCC",
+   "words": 683
   },
   {
-   "id": 172887,
-   "route": "job-listings",
+   "id": 172935,
+   "route": "posts",
+   "title": "Appl Developer Consultant at U.S. Bank",
+   "words": 706
+  },
+  {
+   "id": 172843,
+   "route": "posts",
    "title": "Cloud HCM Technical Developer at Ford Motor Company",
    "words": 687
   },
   {
-   "id": 168569,
+   "id": 172841,
    "route": "posts",
-   "title": "Technical Analyst (Home Office / Remote) at Enpal",
-   "words": 574
-  },
-  {
-   "id": 170696,
-   "route": "posts",
-   "title": "Sr. Software Engineer I (Viz) at Planview Incorporated",
-   "words": 676
-  },
-  {
-   "id": 170704,
-   "route": "posts",
-   "title": "Sr. Software Engineer I (AP) at Planview Incorporated",
-   "words": 676
-  },
-  {
-   "id": 170710,
-   "route": "posts",
-   "title": "Sr. DevOps Engineer II (AP) at Planview Incorporated",
-   "words": 673
-  },
-  {
-   "id": 170712,
-   "route": "posts",
-   "title": "Software Engineer II (AP) at Planview Incorporated",
-   "words": 671
-  },
-  {
-   "id": 170714,
-   "route": "posts",
-   "title": "Software Engineer II at Planview Incorporated",
-   "words": 671
-  },
-  {
-   "id": 170718,
-   "route": "posts",
-   "title": "DevOps Engineer II at Planview Incorporated",
-   "words": 668
-  },
-  {
-   "id": 172804,
-   "route": "posts",
-   "title": "AI Engineer - FDE (Forward Deployed Engineer) at Databricks",
-   "words": 674
-  },
-  {
-   "id": 172844,
-   "route": "posts",
-   "title": "AI Engineer, FDE (Forward Deployed Engineer) at Databricks",
-   "words": 679
-  },
-  {
-   "id": 172846,
-   "route": "posts",
-   "title": "Delivery Solutions Architect at Databricks",
-   "words": 678
-  },
-  {
-   "id": 172873,
-   "route": "posts",
-   "title": "Data Science Manager, Risk at Stripe",
-   "words": 673
-  },
-  {
-   "id": 172871,
-   "route": "posts",
-   "title": "Engineering Manager at GitLab",
-   "words": 661
-  },
-  {
-   "id": 172868,
-   "route": "posts",
-   "title": "Director, Engineering, Platform Operations & Productivity at GitLab",
-   "words": 678
-  },
-  {
-   "id": 172866,
-   "route": "posts",
-   "title": "AI Engineer at GitLab",
-   "words": 659
-  },
-  {
-   "id": 172864,
-   "route": "posts",
-   "title": "Senior Manager, Customer Engineering, India at Cloudflare",
-   "words": 682
-  },
-  {
-   "id": 172858,
-   "route": "posts",
-   "title": "Cloud Operations Engineer at MongoDB",
-   "words": 660
-  },
-  {
-   "id": 172856,
-   "route": "posts",
-   "title": "Application Engineer at MongoDB",
-   "words": 667
-  },
-  {
-   "id": 172854,
-   "route": "posts",
-   "title": "Engineering Manager Polaris Platform at Rubrik",
-   "words": 671
-  },
-  {
-   "id": 172848,
-   "route": "posts",
-   "title": "Director of Engineering at Databricks",
-   "words": 675
-  },
-  {
-   "id": 172852,
-   "route": "posts",
-   "title": "Director, Corporate IT — Employee Experience & AI at Rubrik",
-   "words": 693
-  },
-  {
-   "id": 172850,
-   "route": "posts",
-   "title": "Corporate IT Architect at Rubrik",
-   "words": 661
-  },
-  {
-   "id": 172993,
-   "route": "posts",
-   "title": "Director of Engineering (Data Infrastructure) at Databricks",
-   "words": 661
-  },
-  {
-   "id": 172997,
-   "route": "posts",
-   "title": "Engineering Manager - Backend at Databricks",
-   "words": 682
-  },
-  {
-   "id": 173000,
-   "route": "posts",
-   "title": "Principal Engineer  at Rubrik",
-   "words": 657
-  },
-  {
-   "id": 173003,
-   "route": "posts",
-   "title": "Security Engineer - Identity and Access  at Rubrik",
-   "words": 679
-  },
-  {
-   "id": 173008,
-   "route": "posts",
-   "title": "Advisory Solutions Architect at MongoDB",
-   "words": 665
-  },
-  {
-   "id": 173011,
-   "route": "posts",
-   "title": "Senior Administrator - Business Systems at MongoDB",
-   "words": 681
-  },
-  {
-   "id": 173014,
-   "route": "posts",
-   "title": "Senior Engineer - Business Systems (FP&A) at MongoDB",
-   "words": 678
-  },
-  {
-   "id": 173006,
-   "route": "posts",
-   "title": "Senior Engineering Manager - Hypervisor at Rubrik",
-   "words": 693
-  },
-  {
-   "id": 173107,
-   "route": "posts",
-   "title": "Senior Manager, Engineering at MongoDB",
-   "words": 666
-  },
-  {
-   "id": 173122,
-   "route": "posts",
-   "title": "Engineering Manager, Dedicated Integrations Team at GitLab",
-   "words": 676
-  },
-  {
-   "id": 173125,
-   "route": "posts",
-   "title": "Engineering Manager - Git & Gitaly Operations at GitLab",
-   "words": 686
-  },
-  {
-   "id": 173212,
-   "route": "posts",
-   "title": "Engineering Manager - Nonlinear Productivity (Friction Elimination & Solutions) at GitLab",
-   "words": 676
-  },
-  {
-   "id": 173886,
-   "route": "posts",
-   "title": "Senior Technical Lead / Architect at Prodapt",
-   "words": 680
-  },
-  {
-   "id": 175348,
-   "route": "posts",
-   "title": "Engineering Manager, SSCS: Supply Chain at GitLab",
-   "words": 676
-  },
-  {
-   "id": 175380,
-   "route": "posts",
-   "title": "Engineering Manager - Core Experiences  at Databricks",
-   "words": 685
-  },
-  {
-   "id": 175658,
-   "route": "posts",
-   "title": "VM-OS_ALM_DNG_Developer at Bosch Group",
-   "words": 673
-  },
-  {
-   "id": 175654,
-   "route": "posts",
-   "title": "Software Engineer, Senior (Java + React) at MicroStrategy",
-   "words": 674
-  },
-  {
-   "id": 175651,
-   "route": "posts",
-   "title": "AI Architect at Zensar",
-   "words": 651
-  },
-  {
-   "id": 175647,
-   "route": "posts",
-   "title": "Lead Systems Operations Engineer at Wells Fargo",
-   "words": 680
-  },
-  {
-   "id": 175644,
-   "route": "posts",
-   "title": "Engineer II, Systems Reliability Engineering at Levi Strauss & Co.",
-   "words": 695
-  },
-  {
-   "id": 175641,
-   "route": "posts",
-   "title": "Engineer III, Software at Levi Strauss & Co.",
-   "words": 712
-  },
-  {
-   "id": 175638,
-   "route": "posts",
-   "title": "Engineer III, Systems Reliability Engineering at Levi Strauss & Co.",
+   "title": "Senior Lead Software Engineer Java and architect at JPMorgan Chase & Co.",
    "words": 714
   },
   {
-   "id": 175635,
+   "id": 172838,
    "route": "posts",
-   "title": "Manager, Network Operations at Levi Strauss & Co.",
-   "words": 703
-  },
-  {
-   "id": 175632,
-   "route": "posts",
-   "title": "Lead Engineer, Software at Levi Strauss & Co.",
-   "words": 710
-  },
-  {
-   "id": 175628,
-   "route": "posts",
-   "title": "Network Operations Analyst I at Levi Strauss & Co.",
-   "words": 710
-  },
-  {
-   "id": 175624,
-   "route": "posts",
-   "title": "Experienced I Statistical Programmer at Johnson & Johnson Innovative Medicine",
-   "words": 721
-  },
-  {
-   "id": 175621,
-   "route": "posts",
-   "title": "Sr Developer at TransUnion",
-   "words": 650
-  },
-  {
-   "id": 175618,
-   "route": "posts",
-   "title": "AI Security Architect - Vice President at State Street",
-   "words": 690
-  },
-  {
-   "id": 175614,
-   "route": "posts",
-   "title": "Sailpoint IIQ Engineer - Sr Associate at State Street",
-   "words": 679
-  },
-  {
-   "id": 175610,
-   "route": "posts",
-   "title": "Senior Forward Deployed Architect, Generative AI at NVIDIA",
-   "words": 697
-  },
-  {
-   "id": 174765,
-   "route": "posts",
-   "title": "Sr. Data Analyst| Mumbai at CSB Bank",
+   "title": "AI Data Engineer - Senior at Cummins",
    "words": 673
   },
   {
-   "id": 174762,
+   "id": 172834,
    "route": "posts",
-   "title": "Systems Adminstrator - Wintel| Thane at CSB Bank",
-   "words": 672
+   "title": "Senior Statistical Programmer FSP at Cytel",
+   "words": 684
   },
   {
-   "id": 174759,
+   "id": 172830,
    "route": "posts",
-   "title": "Digital Banking Sr. Analyst| Mumbai at CSB Bank",
+   "title": "Senior Developer(SAP DM Support) - ECF2 at Bosch Group",
    "words": 679
   },
   {
-   "id": 174756,
+   "id": 172827,
    "route": "posts",
-   "title": "Technical Support - CBS| Mumbai at CSB Bank",
+   "title": "Technical Support Specialist at NOV Inc.",
+   "words": 678
+  },
+  {
+   "id": 172823,
+   "route": "posts",
+   "title": "Senior QA Engineer at QAD, Inc.",
+   "words": 682
+  },
+  {
+   "id": 172821,
+   "route": "posts",
+   "title": "DevOps at Zensar",
+   "words": 638
+  },
+  {
+   "id": 172820,
+   "route": "posts",
+   "title": "Assistant Manager - Forwarding Master Data Management  - Global Service Centre at DP World",
+   "words": 721
+  },
+  {
+   "id": 172817,
+   "route": "posts",
+   "title": "Senior Analyst-Data Science at American Express",
+   "words": 688
+  },
+  {
+   "id": 172814,
+   "route": "posts",
+   "title": "Product Manager - Clinical Data Science & GenAI at athenahealth",
+   "words": 686
+  },
+  {
+   "id": 172813,
+   "route": "posts",
+   "title": "Associate IT Systems Engineer at AAM - American Axle & Manufacturing",
+   "words": 704
+  },
+  {
+   "id": 172811,
+   "route": "posts",
+   "title": "Java Developer at TransUnion",
+   "words": 667
+  },
+  {
+   "id": 172809,
+   "route": "posts",
+   "title": "Senior Software Engineer at U.S. Bank",
+   "words": 701
+  },
+  {
+   "id": 172806,
+   "route": "posts",
+   "title": "Custom Software Engineer at Accenture",
+   "words": 665
+  },
+  {
+   "id": 170737,
+   "route": "posts",
+   "title": "Senior Data Scientist at Grab",
+   "words": 673
+  },
+  {
+   "id": 170734,
+   "route": "posts",
+   "title": "Project Engineer – Electrical (AGL/Airside) | Trivandrum, Mangalore & Ahmedabad at AECOM",
+   "words": 724
+  },
+  {
+   "id": 170733,
+   "route": "posts",
+   "title": "Sr. Salesforce Engineer at KLDiscovery",
+   "words": 652
+  },
+  {
+   "id": 170730,
+   "route": "posts",
+   "title": "Senior Software Engineer- .Net C# Restful API backend Dev at NECSWS",
+   "words": 709
+  },
+  {
+   "id": 170727,
+   "route": "posts",
+   "title": "Systems Engr I at Honeywell",
+   "words": 663
+  },
+  {
+   "id": 170725,
+   "route": "posts",
+   "title": "Software Engineer III - Java, React, AWS, AI at JPMorgan Chase & Co.",
+   "words": 716
+  },
+  {
+   "id": 170722,
+   "route": "posts",
+   "title": "Associate Staff Engineer Kore.ai Conversational AI Developer at Nagarro",
+   "words": 695
+  },
+  {
+   "id": 170720,
+   "route": "posts",
+   "title": "Senior Cognitive Engineer at EXL",
+   "words": 580
+  },
+  {
+   "id": 170716,
+   "route": "posts",
+   "title": "Associate - Frontend Developer at EXL",
+   "words": 670
+  },
+  {
+   "id": 170693,
+   "route": "posts",
+   "title": "Applications Engineer at Texas Instruments",
+   "words": 688
+  },
+  {
+   "id": 170690,
+   "route": "posts",
+   "title": "Applied R&D Engineer at Nokia",
+   "words": 664
+  },
+  {
+   "id": 170688,
+   "route": "posts",
+   "title": "Data Modeler at EXL",
+   "words": 664
+  },
+  {
+   "id": 170685,
+   "route": "posts",
+   "title": "Trainee, Global IT Technical Support at Konecranes",
+   "words": 689
+  },
+  {
+   "id": 170683,
+   "route": "posts",
+   "title": "Lead Assistant Manager at EXL",
+   "words": 590
+  },
+  {
+   "id": 170680,
+   "route": "posts",
+   "title": "ETL Test Engineer at EXL",
    "words": 671
   },
   {
-   "id": 174753,
+   "id": 170677,
    "route": "posts",
-   "title": "Testing Functional Consultant| Thrissur at CSB Bank",
-   "words": 629
+   "title": "Data Manager (Expert in Programming & developing EDC systems) at Ergomed",
+   "words": 660
   }
  ],
  "skipped_no_apply_link": [
@@ -1350,6 +1200,36 @@
    "id": 19981,
    "route": "posts",
    "title": "Top 10 Tech Jobs in India 2026: Roles, Salaries & How to Get Hired"
+  },
+  {
+   "id": 170615,
+   "route": "posts",
+   "title": "Subject Matter Expert at Orange Business"
+  },
+  {
+   "id": 170612,
+   "route": "posts",
+   "title": "Specialist - SAP-SAP ABAP Modeling at Bristlecone"
+  },
+  {
+   "id": 170609,
+   "route": "posts",
+   "title": "Engineering Executive at Marriott"
+  },
+  {
+   "id": 170607,
+   "route": "posts",
+   "title": "Lead Engineer ICT/ ELV - Data Center - Chennai / Noida / Mumbai / Hyderabad at Ramboll"
+  },
+  {
+   "id": 170604,
+   "route": "posts",
+   "title": "Senior Mechanical & HVAC Engineer – Data Center - Chennai / Noida / Hyderabad at Ramboll"
+  },
+  {
+   "id": 170601,
+   "route": "posts",
+   "title": "MDM-INTUNE at Zensar"
   }
  ]
 }
