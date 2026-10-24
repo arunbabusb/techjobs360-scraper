@@ -1,226 +1,9 @@
 {
- "checked_at": "2026-10-23T09:29:47+00:00",
+ "checked_at": "2026-10-24T09:02:30+00:00",
  "applied": true,
  "limit": 100,
- "old_template_found": 185,
- "rebuilt": [
-  {
-   "id": 174750,
-   "route": "posts",
-   "title": "Application Developer - JAVA| Thiruvananthapuram at CSB Bank",
-   "words": 609
-  },
-  {
-   "id": 174746,
-   "route": "posts",
-   "title": "Cloud Architect| Thane at CSB Bank",
-   "words": 662
-  },
-  {
-   "id": 174742,
-   "route": "posts",
-   "title": "Embedded Development Engineer at Emerson",
-   "words": 673
-  },
-  {
-   "id": 174738,
-   "route": "posts",
-   "title": "Manager - SAP Practices at Vikram Solar",
-   "words": 683
-  },
-  {
-   "id": 174735,
-   "route": "posts",
-   "title": "AI Skilled QA Automation Engineer at Zensar",
-   "words": 676
-  },
-  {
-   "id": 174731,
-   "route": "posts",
-   "title": "MERN Stack Developer at HAMMOQ",
-   "words": 668
-  },
-  {
-   "id": 174728,
-   "route": "posts",
-   "title": "Senior Data Analyst ( Data Governance & Data quality) at EXL",
-   "words": 662
-  },
-  {
-   "id": 174724,
-   "route": "posts",
-   "title": "Software Engineer - SAP EWM Technical at H&M Group",
-   "words": 682
-  },
-  {
-   "id": 174721,
-   "route": "posts",
-   "title": "FinTech- iCloud Architect at Zensar",
-   "words": 650
-  },
-  {
-   "id": 174717,
-   "route": "posts",
-   "title": "Senior AI ML Engineer at SOLVENTUM",
-   "words": 666
-  },
-  {
-   "id": 173882,
-   "route": "posts",
-   "title": "Solutions Architect - Digital Buildings at Facility Performance Consulting Limited",
-   "words": 706
-  },
-  {
-   "id": 173880,
-   "route": "posts",
-   "title": "QA/QC Specialist - Chennai Support at Bechtel Corporation",
-   "words": 685
-  },
-  {
-   "id": 173876,
-   "route": "posts",
-   "title": "Principal Architect at SWIGGY",
-   "words": 664
-  },
-  {
-   "id": 173821,
-   "route": "posts",
-   "title": "Senior Data Scientist – AI, Data Engineering & Intelligent Automation at Bosch Group",
-   "words": 706
-  },
-  {
-   "id": 173818,
-   "route": "posts",
-   "title": "EMT2-VM_EclipsePlugin_Developer at Bosch Group",
-   "words": 665
-  },
-  {
-   "id": 173815,
-   "route": "posts",
-   "title": "ASCET_DotNet_Developer at Bosch Group",
-   "words": 674
-  },
-  {
-   "id": 173812,
-   "route": "posts",
-   "title": "EMT3_VM_Python_Gen_AI_Developer at Bosch Group",
-   "words": 672
-  },
-  {
-   "id": 173809,
-   "route": "posts",
-   "title": "AI / ML and Generative AI research assistant at Bosch Group",
-   "words": 702
-  },
-  {
-   "id": 173806,
-   "route": "posts",
-   "title": "Senior AI developer and Data Visualization exper at Bosch Group",
-   "words": 696
-  },
-  {
-   "id": 173803,
-   "route": "posts",
-   "title": "2026_MS_EMT1_VM_Senior VS Code Extension Developer (TypeScript | DevOps | CI/CD | Kubernetes) at Bosch Group",
-   "words": 685
-  },
-  {
-   "id": 173800,
-   "route": "posts",
-   "title": "Advanced Software Engr at Honeywell Aerospace",
-   "words": 684
-  },
-  {
-   "id": 173796,
-   "route": "posts",
-   "title": "Data Lead at IFS",
-   "words": 672
-  },
-  {
-   "id": 173792,
-   "route": "posts",
-   "title": "Software Engineer at NOV",
-   "words": 665
-  },
-  {
-   "id": 173788,
-   "route": "posts",
-   "title": "Senior Team Manager - IT Testing, Business Support at DHL Global Forwarding Freight Shared Services (India) LLP",
-   "words": 764
-  },
-  {
-   "id": 173784,
-   "route": "posts",
-   "title": "BI - Data Scientist at Cooper Standard",
-   "words": 670
-  },
-  {
-   "id": 173781,
-   "route": "posts",
-   "title": "Data Analyst, Marketing Analytics at Zoom",
-   "words": 665
-  },
-  {
-   "id": 173778,
-   "route": "posts",
-   "title": "Data Engineer, People Analytics at Zoom",
-   "words": 674
-  },
-  {
-   "id": 173774,
-   "route": "posts",
-   "title": "Data Engineer - Marketing at Zoom",
-   "words": 665
-  },
-  {
-   "id": 173361,
-   "route": "posts",
-   "title": "SAP PP Developer at KION Group",
-   "words": 662
-  },
-  {
-   "id": 172986,
-   "route": "posts",
-   "title": "Software Quality Engineer – Automation & AI at KLA",
-   "words": 685
-  },
-  {
-   "id": 172982,
-   "route": "posts",
-   "title": "HVAC Equipment Systems Technician 1 at Johnson Controls",
-   "words": 700
-  },
-  {
-   "id": 172978,
-   "route": "posts",
-   "title": "AIX and Linux Expert at Kyndryl",
-   "words": 678
-  },
-  {
-   "id": 172974,
-   "route": "posts",
-   "title": "AMS Data Platforms Backend (SAP Datasphere and Snowflake) at Signify",
-   "words": 681
-  },
-  {
-   "id": 172970,
-   "route": "posts",
-   "title": "Platform Engineer – Enterprise Golden Paths & Automated Governance at AstraZeneca",
-   "words": 695
-  },
-  {
-   "id": 172967,
-   "route": "posts",
-   "title": "Data Engineering Operations Lead at TransUnion",
-   "words": 680
-  },
-  {
-   "id": 172963,
-   "route": "posts",
-   "title": "Principal Software Engineer, ITC at Nike",
-   "words": 674
-  }
- ],
+ "old_template_found": 155,
+ "rebuilt": [],
  "skipped_no_apply_link": [
   {
    "id": 168303,
@@ -966,6 +749,36 @@
    "id": 19981,
    "route": "posts",
    "title": "Top 10 Tech Jobs in India 2026: Roles, Salaries & How to Get Hired"
+  },
+  {
+   "id": 170615,
+   "route": "posts",
+   "title": "Subject Matter Expert at Orange Business"
+  },
+  {
+   "id": 170612,
+   "route": "posts",
+   "title": "Specialist - SAP-SAP ABAP Modeling at Bristlecone"
+  },
+  {
+   "id": 170609,
+   "route": "posts",
+   "title": "Engineering Executive at Marriott"
+  },
+  {
+   "id": 170607,
+   "route": "posts",
+   "title": "Lead Engineer ICT/ ELV - Data Center - Chennai / Noida / Mumbai / Hyderabad at Ramboll"
+  },
+  {
+   "id": 170604,
+   "route": "posts",
+   "title": "Senior Mechanical & HVAC Engineer – Data Center - Chennai / Noida / Hyderabad at Ramboll"
+  },
+  {
+   "id": 170601,
+   "route": "posts",
+   "title": "MDM-INTUNE at Zensar"
   }
  ]
 }
