@@ -21,6 +21,8 @@ TASKS
     python site_ops.py stale-imports     # draft recent imports whose employer posted them 45+ days ago
     python site_ops.py push-check        # read-only: which page Webpushr push notifications open, and why
     python site_ops.py push-fix          # the daily job alert opens the first job in it, not /jobs/
+    python site_ops.py ads-check         # read-only: does the AdSense code reach visitors (stats/ads_check.json)
+    python site_ops.py new-jobs          # read-only: newest 60 listings for the weekly brand post (stats/new_jobs.json)
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -1085,17 +1087,85 @@ def push_fix(args):
     log(f"Wrote {path}: {out.get('snippet')} {out.get('error') or ''}")
 
 
+AD_PAGES = ["/", "/jobs/", "/category/mnc-tech-jobs/"]
+
+
+def ads_check(_args):
+    """Read-only: does the AdSense code reach visitors? (Analytics shows ~18 ad impressions for ~3,900 page views a week.)
+
+    For the homepage, /jobs/, an archive and the 3 newest job pages it records:
+    the adsbygoogle loader and its client id, how the loader is tagged (a
+    type other than text/javascript means a delay/optimiser holds it back until
+    some event), how many <ins class="adsbygoogle"> slots the HTML carries, and
+    /ads.txt. Changes nothing.
+    """
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "pages": []}
+    urls = [f"{WP_URL}{p}" for p in AD_PAGES]
+    try:
+        newest, _ = _req("GET", "/wp/v2/job-listings?per_page=3&_fields=id,link")
+        urls += [j["link"] for j in newest or []]
+    except Exception as e:
+        out["newest_error"] = str(e)[:120]
+    for url in urls:
+        row = {"url": url}
+        try:
+            page = _fetch_page(url)
+            loaders = re.findall(r"<script\b[^>]*adsbygoogle\.js[^>]*>", page, re.I)
+            row["loader_tags"] = [t[:300] for t in loaders[:3]]
+            row["client_ids"] = sorted(set(re.findall(r"ca-pub-\d+", page)))
+            row["ins_slots"] = len(re.findall(r"<ins\b[^>]*class=[\"'][^\"']*adsbygoogle", page, re.I))
+            row["push_calls"] = len(re.findall(r"adsbygoogle\s*=\s*window\.adsbygoogle", page))
+            row["auto_ads_hint"] = "enable_page_level_ads" in page or "google_ad_client" in page
+            row["ad_inserter_blocks"] = len(re.findall(r"class=[\"'][^\"']*code-block", page))
+            row["bytes"] = len(page)
+        except Exception as e:
+            row["error"] = str(e)[:160]
+        out["pages"].append(row)
+    try:
+        status, _loc = _status_no_redirect(f"{WP_URL}/ads.txt")
+        out["ads_txt_status"] = status
+        if status == 200:
+            out["ads_txt"] = _fetch_page(f"{WP_URL}/ads.txt")[:600]
+    except Exception as e:
+        out["ads_txt_error"] = str(e)[:160]
+    path = os.path.join(os.path.dirname(STATS_PATH), "ads_check.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
+def new_jobs(_args):
+    """Read-only: the newest 60 published listings (title, company, location, categories, link) for the weekly brand post."""
+    items = _get_all("/wp/v2/job-listings?_fields=id,date,link,title,meta,job-categories", max_pages=1)
+    cats = {c["id"]: html.unescape(c["name"]) for c in _get_all("/wp/v2/job-categories?_fields=id,name")}
+    rows = []
+    for j in items[:60]:
+        m = j.get("meta") or {}
+        rows.append({
+            "id": j["id"], "date": j["date"], "link": j["link"],
+            "title": html.unescape((j.get("title") or {}).get("rendered") or ""),
+            "company": m.get("_company_name"), "location": m.get("_job_location"),
+            "remote": m.get("_remote_position"), "expires": m.get("_job_expires"),
+            "categories": [cats.get(c, c) for c in j.get("job-categories") or []],
+        })
+    path = os.path.join(os.path.dirname(STATS_PATH), "new_jobs.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "jobs": rows}, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {len(rows)} listings")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
-     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes}[args.task](args)
+     "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
+     "ads-check": ads_check, "new-jobs": new_jobs}[args.task](args)
 
 
 if __name__ == "__main__":
