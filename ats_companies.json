@@ -450,5 +450,21 @@
     "_total_jobs": 52,
     "_india_tech_jobs": 4,
     "_source": "vc-board"
+  },
+  {
+    "name": "baseten",
+    "ats": "ashby",
+    "token": "baseten",
+    "_total_jobs": 106,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "houserx",
+    "ats": "greenhouse",
+    "token": "houserx",
+    "_total_jobs": 17,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
   }
 ]
