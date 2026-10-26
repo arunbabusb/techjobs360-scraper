@@ -1,52 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-09-21",
- "end": "2026-10-18",
+ "start": "2026-09-26",
+ "end": "2026-10-23",
  "permissions": {
   "https://www.techjobs360.com/": "siteOwner",
   "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
-  "clicks": 11,
-  "impressions": 44,
-  "ctr": 0.25
+  "clicks": 10,
+  "impressions": 46,
+  "ctr": 0.2174
  },
  "daily": [
-  {
-   "date": "2026-09-21",
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
-  {
-   "date": "2026-09-22",
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
-  {
-   "date": "2026-09-23",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
-  {
-   "date": "2026-09-24",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
-  {
-   "date": "2026-09-25",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
   {
    "date": "2026-09-26",
    "clicks": 0,
@@ -207,15 +172,57 @@
    "impressions": 0,
    "ctr": 0,
    "position": 0
+  },
+  {
+   "date": "2026-10-19",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-20",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-21",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 2.5
+  },
+  {
+   "date": "2026-10-22",
+   "clicks": 1,
+   "impressions": 2,
+   "ctr": 0.5,
+   "position": 2
+  },
+  {
+   "date": "2026-10-23",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "top_queries": [
   {
    "query": "techjobs360",
-   "clicks": 6,
-   "impressions": 7,
-   "ctr": 0.8571,
+   "clicks": 5,
+   "impressions": 6,
+   "ctr": 0.8333,
    "position": 1
+  },
+  {
+   "query": "cbs bank careers",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 2.5
   },
   {
    "query": "hourlyrecruit tech labs photos",
@@ -256,17 +263,17 @@
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 8,
+   "clicks": 7,
    "impressions": 33,
-   "ctr": 0.2424,
-   "position": 8.3
+   "ctr": 0.2121,
+   "position": 8.4
   },
   {
    "page": "https://www.techjobs360.com/technical-support-cbs-mumbai-at-csb-bank-28/",
    "clicks": 5,
-   "impressions": 19,
-   "ctr": 0.2632,
-   "position": 1.5
+   "impressions": 22,
+   "ctr": 0.2273,
+   "position": 1.8
   },
   {
    "page": "http://www.techjobs360.com/",
@@ -315,18 +322,18 @@
   {
    "appearance": "JOB_LISTING",
    "clicks": 3,
-   "impressions": 13,
-   "ctr": 0.2308,
-   "position": 1.8
+   "impressions": 16,
+   "ctr": 0.1875,
+   "position": 2.1
   }
  ],
  "sitemaps": [
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-10-20T21:21:15.296Z",
+   "last_downloaded": "2026-10-24T21:20:10.938Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 3095,
+   "submitted": 3143,
    "indexed": 0
   }
  ]
