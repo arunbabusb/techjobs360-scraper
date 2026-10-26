@@ -173,7 +173,7 @@
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 7089.0
+   "sessions": 7093.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
@@ -185,7 +185,7 @@
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 67.0
+   "sessions": 45.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
