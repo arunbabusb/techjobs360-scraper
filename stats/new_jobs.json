@@ -1,0 +1,785 @@
+{
+ "checked_at": "2026-10-26T03:29:38+00:00",
+ "jobs": [
+  {
+   "id": 185650,
+   "date": "2026-10-25T10:37:47",
+   "link": "https://www.techjobs360.com/job/lead-ai-engr-at-honeywell-aerospace/",
+   "title": "Lead AI Engr at Honeywell Aerospace",
+   "company": "Honeywell Aerospace",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Mechanical Engineering"
+   ]
+  },
+  {
+   "id": 185647,
+   "date": "2026-10-25T10:37:32",
+   "link": "https://www.techjobs360.com/job/associate-director-supply-chain-data-analyst-at-tapi/",
+   "title": "Associate Director Supply Chain (Data Analyst) at TAPI",
+   "company": "TAPI",
+   "location": "Noida, Uttar Pradesh, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185643,
+   "date": "2026-10-25T10:37:13",
+   "link": "https://www.techjobs360.com/job/dea-core-cloud-data-engineering-snowflake-developer-at-zensar/",
+   "title": "DE&A – Core – Cloud Data Engineering – Snowflake Developer at Zensar",
+   "company": "Zensar",
+   "location": "Pune, Maharashtra, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 185640,
+   "date": "2026-10-25T10:36:59",
+   "link": "https://www.techjobs360.com/job/dea-core-advanced-visualization-cloud-reporting-azure-analysis-services-at-zensar/",
+   "title": "DE&A – Core – Advanced Visualization & Cloud Reporting – Azure Analysis Services at Zensar",
+   "company": "Zensar",
+   "location": "Pune, Maharashtra, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 185637,
+   "date": "2026-10-25T10:36:42",
+   "link": "https://www.techjobs360.com/job/advanced-embedded-engr-at-honeywell-aerospace/",
+   "title": "Advanced Embedded Engr at Honeywell Aerospace",
+   "company": "Honeywell Aerospace",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185634,
+   "date": "2026-10-25T10:36:23",
+   "link": "https://www.techjobs360.com/job/sr-advanced-embedded-engr-at-honeywell-aerospace/",
+   "title": "Sr Advanced Embedded Engr at Honeywell Aerospace",
+   "company": "Honeywell Aerospace",
+   "location": "India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185631,
+   "date": "2026-10-25T10:35:51",
+   "link": "https://www.techjobs360.com/job/software-engr-ii-at-honeywell/",
+   "title": "Software Engr II at Honeywell",
+   "company": "Honeywell",
+   "location": "Bangalore South, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185628,
+   "date": "2026-10-25T10:35:38",
+   "link": "https://www.techjobs360.com/job/technology-consulting-manager-ai-engineering-at-zs/",
+   "title": "Technology Consulting Manager – AI Engineering at ZS",
+   "company": "ZS",
+   "location": "Gurugram, Haryana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 185624,
+   "date": "2026-10-25T10:35:09",
+   "link": "https://www.techjobs360.com/job/senior-platform-automation-engineer-at-ford-motor-company/",
+   "title": "Senior Platform Automation Engineer at Ford Motor Company",
+   "company": "Ford Motor Company",
+   "location": "India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185613,
+   "date": "2026-10-24T22:33:46",
+   "link": "https://www.techjobs360.com/job/software-engineer-storage-at-supabase/",
+   "title": "Software Engineer – Storage at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185610,
+   "date": "2026-10-24T21:40:32",
+   "link": "https://www.techjobs360.com/job/network-engineer-ii-at-samsara/",
+   "title": "Network Engineer II at Samsara",
+   "company": "Samsara",
+   "location": "Bengaluru - BLR1",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185607,
+   "date": "2026-10-24T21:40:17",
+   "link": "https://www.techjobs360.com/job/manager-engineering-at-6sense/",
+   "title": "Manager, Engineering at 6sense",
+   "company": "6sense",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185604,
+   "date": "2026-10-24T21:40:01",
+   "link": "https://www.techjobs360.com/job/data-api-engineer-at-supabase/",
+   "title": "Data API Engineer at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185599,
+   "date": "2026-10-24T19:13:03",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-backend-at-tekion/",
+   "title": "Staff Software Engineer – Backend at Tekion",
+   "company": "Tekion",
+   "location": "Bangalore HQ",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Backend Development"
+   ]
+  },
+  {
+   "id": 185596,
+   "date": "2026-10-24T19:12:42",
+   "link": "https://www.techjobs360.com/job/workday-extend-developer-at-okta/",
+   "title": "Workday Extend Developer at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185593,
+   "date": "2026-10-24T19:12:16",
+   "link": "https://www.techjobs360.com/job/engineering-manager-billing-at-supabase/",
+   "title": "Engineering Manager, Billing at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185590,
+   "date": "2026-10-24T19:11:53",
+   "link": "https://www.techjobs360.com/job/analytics-lead-upi-product-experience-7-9-yrs-at-paytm/",
+   "title": "Analytics Lead – UPI Product | Experience : 7-9 yrs at Paytm",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185587,
+   "date": "2026-10-24T17:01:11",
+   "link": "https://www.techjobs360.com/job/platform-engineer-edge-networking-at-supabase/",
+   "title": "Platform Engineer, Edge & Networking at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185584,
+   "date": "2026-10-24T17:00:47",
+   "link": "https://www.techjobs360.com/job/algorithm-engineer-at-beaconbiosignals/",
+   "title": "Algorithm Engineer at Beaconbiosignals",
+   "company": "Beaconbiosignals",
+   "location": "Remote",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185580,
+   "date": "2026-10-24T17:00:24",
+   "link": "https://www.techjobs360.com/job/growth-management-analytics-recharges-utilities-i-exp-4-6-years-at-paytm/",
+   "title": "Growth Management & Analytics- Recharges & Utilities I Exp- 4-6 Years at Paytm",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185577,
+   "date": "2026-10-24T17:00:02",
+   "link": "https://www.techjobs360.com/job/analytics-lead-user-growth-i-exp-8-10-years-at-paytm/",
+   "title": "Analytics Lead- User Growth I Exp- 8- 10 Years at Paytm",
+   "company": "Paytm",
+   "location": "Noida, Uttar Pradesh",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185569,
+   "date": "2026-10-24T13:59:51",
+   "link": "https://www.techjobs360.com/job/staff-application-security-engineer-at-samsara/",
+   "title": "Staff Application Security Engineer at Samsara",
+   "company": "Samsara",
+   "location": "Remote - Seattle",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185566,
+   "date": "2026-10-24T13:59:35",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-frontend-at-sarvam/",
+   "title": "Staff Software Engineer – Frontend at Sarvam",
+   "company": "Sarvam",
+   "location": "Bengaluru",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Frontend Development"
+   ]
+  },
+  {
+   "id": 185563,
+   "date": "2026-10-24T13:59:21",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-fullstack-at-okta/",
+   "title": "Senior Software Engineer – Fullstack at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Full Stack Development"
+   ]
+  },
+  {
+   "id": 185560,
+   "date": "2026-10-24T13:58:57",
+   "link": "https://www.techjobs360.com/job/video-platform-engineer-e3-at-instawork/",
+   "title": "Video Platform Engineer – E3 at Instawork",
+   "company": "Instawork",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185557,
+   "date": "2026-10-24T13:58:26",
+   "link": "https://www.techjobs360.com/job/lead-embedded-engr-at-honeywell-aerospace/",
+   "title": "Lead Embedded Engr at Honeywell Aerospace",
+   "company": "Honeywell Aerospace",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185554,
+   "date": "2026-10-24T13:58:12",
+   "link": "https://www.techjobs360.com/job/software-development-intern-at-shure/",
+   "title": "Software Development Intern at Shure",
+   "company": "Shure",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185551,
+   "date": "2026-10-24T13:57:48",
+   "link": "https://www.techjobs360.com/job/software-testing-intern-at-shure/",
+   "title": "Software Testing Intern at Shure",
+   "company": "Shure",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "QA & Testing"
+   ]
+  },
+  {
+   "id": 185548,
+   "date": "2026-10-24T13:57:34",
+   "link": "https://www.techjobs360.com/job/cloud-operations-intern-at-shure/",
+   "title": "Cloud Operations Intern at Shure",
+   "company": "Shure",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 185544,
+   "date": "2026-10-24T13:57:10",
+   "link": "https://www.techjobs360.com/job/salesforce-operations-analyst-at-zensar/",
+   "title": "Salesforce Operations Analyst at Zensar",
+   "company": "Zensar",
+   "location": "Pune, Maharashtra, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185541,
+   "date": "2026-10-24T10:30:02",
+   "link": "https://www.techjobs360.com/job/platform-engineer-e3-at-instawork/",
+   "title": "Platform Engineer – E3 at Instawork",
+   "company": "Instawork",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185538,
+   "date": "2026-10-24T10:29:41",
+   "link": "https://www.techjobs360.com/job/finops-engineer-at-supabase/",
+   "title": "FinOps Engineer at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185535,
+   "date": "2026-10-24T10:29:28",
+   "link": "https://www.techjobs360.com/job/staff-network-engineer-at-okta/",
+   "title": "Staff Network Engineer at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185532,
+   "date": "2026-10-24T10:29:13",
+   "link": "https://www.techjobs360.com/job/qa-lead-at-instawork/",
+   "title": "QA Lead at Instawork",
+   "company": "Instawork",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "QA & Testing"
+   ]
+  },
+  {
+   "id": 185529,
+   "date": "2026-10-24T10:28:42",
+   "link": "https://www.techjobs360.com/job/sap-fico-consultant-at-ford-motor-company/",
+   "title": "SAP Fico Consultant at Ford Motor Company",
+   "company": "Ford Motor Company",
+   "location": "India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185526,
+   "date": "2026-10-24T10:28:20",
+   "link": "https://www.techjobs360.com/job/principal-engineer-data-analytics-engineering-8-years-java-python-kafka-kubernetes-at-western-digital/",
+   "title": "Principal Engineer, Data Analytics Engineering  [ 8+ years ] (Java/Python | Kafka | Kubernetes) at Western Digital",
+   "company": "Western Digital",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 185522,
+   "date": "2026-10-24T10:28:02",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-java-at-chubb/",
+   "title": "Senior Software Engineer – Java at Chubb",
+   "company": "Chubb",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Backend Development"
+   ]
+  },
+  {
+   "id": 185518,
+   "date": "2026-10-24T10:27:46",
+   "link": "https://www.techjobs360.com/job/software-developer-in-test-senior-associate-at-dtcc/",
+   "title": "Software Developer in Test Senior Associate at DTCC",
+   "company": "DTCC",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185515,
+   "date": "2026-10-24T10:27:33",
+   "link": "https://www.techjobs360.com/job/senior-ai-ml-engineer-at-unitedhealth-group/",
+   "title": "Senior AI/ML Engineer at UnitedHealth Group",
+   "company": "UnitedHealth Group",
+   "location": "Noida, Uttar Pradesh, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 185511,
+   "date": "2026-10-24T10:27:14",
+   "link": "https://www.techjobs360.com/job/devops-engineer-kafka-postgresql-at-mirantis/",
+   "title": "DevOps Engineer Kafka & PostgreSQL at Mirantis",
+   "company": "Mirantis",
+   "location": "Delhi, Delhi, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 185507,
+   "date": "2026-10-24T10:26:57",
+   "link": "https://www.techjobs360.com/job/mso-technical-support-engineer-at-viasat-inc/",
+   "title": "MSO Technical Support Engineer at Viasat, Inc.",
+   "company": "Viasat, Inc.",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185503,
+   "date": "2026-10-24T10:26:39",
+   "link": "https://www.techjobs360.com/job/software-portfolio-specialist-at-j-s-held-llc/",
+   "title": "Software Portfolio Specialist at J.S. Held LLC",
+   "company": "J.S. Held LLC",
+   "location": "Delhi, Delhi, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185500,
+   "date": "2026-10-24T10:26:21",
+   "link": "https://www.techjobs360.com/job/systems-designer-at-grantek-systems-integration/",
+   "title": "Systems Designer at Grantek Systems Integration",
+   "company": "Grantek Systems Integration",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185496,
+   "date": "2026-10-24T10:25:56",
+   "link": "https://www.techjobs360.com/job/software-portfolio-specialist-delhi-ncr-hybrid-at-j-s-held-llc/",
+   "title": "Software Portfolio Specialist – Delhi NCR (Hybrid) at J.S. Held LLC",
+   "company": "J.S. Held LLC",
+   "location": "Delhi, Delhi, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185492,
+   "date": "2026-10-24T10:25:38",
+   "link": "https://www.techjobs360.com/job/senior-security-engineer-at-mufg-pension-market-services/",
+   "title": "Senior Security Engineer at MUFG Pension & Market Services",
+   "company": "MUFG Pension & Market Services",
+   "location": "Mulshi Subdistrict, Maharashtra, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185488,
+   "date": "2026-10-24T10:25:13",
+   "link": "https://www.techjobs360.com/job/senior-manager-infrastructure-governance-asset-lifecycle-management-at-zensar/",
+   "title": "Senior Manager – Infrastructure Governance & Asset Lifecycle Management at Zensar",
+   "company": "Zensar",
+   "location": "Hyderabad, Telangana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 185485,
+   "date": "2026-10-24T10:24:57",
+   "link": "https://www.techjobs360.com/job/senior-associate-data-science-analytics-at-carrier/",
+   "title": "Senior Associate- Data Science & Analytics at Carrier",
+   "company": "Carrier",
+   "location": "Gurugram, Haryana, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 185481,
+   "date": "2026-10-24T10:24:39",
+   "link": "https://www.techjobs360.com/job/application-developer-at-accenture/",
+   "title": "Application Developer at Accenture",
+   "company": "Accenture",
+   "location": "Bengaluru, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185478,
+   "date": "2026-10-24T10:24:13",
+   "link": "https://www.techjobs360.com/job/sr-advanced-software-engr-at-honeywell-aerospace/",
+   "title": "Sr Advanced Software Engr at Honeywell Aerospace",
+   "company": "Honeywell Aerospace",
+   "location": "India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185473,
+   "date": "2026-10-24T07:36:25",
+   "link": "https://www.techjobs360.com/job/manager-software-engineering-at-newrelic/",
+   "title": "Manager, Software Engineering at Newrelic",
+   "company": "Newrelic",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185470,
+   "date": "2026-10-24T07:36:10",
+   "link": "https://www.techjobs360.com/job/manager-product-design-application-observability-at-newrelic/",
+   "title": "Manager, Product Design: Application Observability at Newrelic",
+   "company": "Newrelic",
+   "location": "Hyderabad, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185467,
+   "date": "2026-10-24T07:35:56",
+   "link": "https://www.techjobs360.com/job/analytics-engineer-unity-at-rightwayhealthcare/",
+   "title": "Analytics Engineer, Unity at Rightwayhealthcare",
+   "company": "Rightwayhealthcare",
+   "location": "Remote",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185463,
+   "date": "2026-10-24T07:35:35",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-lifecycle-management-at-okta/",
+   "title": "Senior Software Engineer, Lifecycle Management at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185458,
+   "date": "2026-10-24T04:13:17",
+   "link": "https://www.techjobs360.com/job/security-engineer-intern-at-fampay/",
+   "title": "Security Engineer Intern at Fampay",
+   "company": "Fampay",
+   "location": "Bengaluru",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185455,
+   "date": "2026-10-24T04:13:01",
+   "link": "https://www.techjobs360.com/job/database-support-engineer-japanese-speaking-at-supabase/",
+   "title": "Database Support Engineer (Japanese Speaking) at Supabase",
+   "company": "Supabase",
+   "location": "Remote, APAC",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185452,
+   "date": "2026-10-24T04:12:47",
+   "link": "https://www.techjobs360.com/job/product-engineer-at-posthog/",
+   "title": "Product Engineer at Posthog",
+   "company": "Posthog",
+   "location": "Remote",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185449,
+   "date": "2026-10-24T04:12:31",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-macos-at-okta/",
+   "title": "Staff Software Engineer, macOS at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185444,
+   "date": "2026-10-24T01:07:26",
+   "link": "https://www.techjobs360.com/job/principal-ui-software-engineer-at-okta/",
+   "title": "Principal UI Software Engineer at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185441,
+   "date": "2026-10-24T01:07:00",
+   "link": "https://www.techjobs360.com/job/dedicated-support-engineer-toronto-at-openai/",
+   "title": "Dedicated Support Engineer – Toronto at Openai",
+   "company": "Openai",
+   "location": "Ontario - Remote",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 185438,
+   "date": "2026-10-24T01:06:40",
+   "link": "https://www.techjobs360.com/job/staff-engineer-devops-devsecops-at-tekion/",
+   "title": "Staff Engineer, DevOps – DevsecOps at Tekion",
+   "company": "Tekion",
+   "location": "Bangalore HQ",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  }
+ ]
+}
