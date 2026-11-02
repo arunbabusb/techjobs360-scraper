@@ -1,0 +1,91 @@
+{
+ "checked_at": "2026-10-26T03:30:59+00:00",
+ "pages": [
+  {
+   "url": "https://www.techjobs360.com//",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 0,
+   "push_calls": 0,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 255263
+  },
+  {
+   "url": "https://www.techjobs360.com//jobs/",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 0,
+   "push_calls": 0,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 254899
+  },
+  {
+   "url": "https://www.techjobs360.com//category/mnc-tech-jobs/",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 0,
+   "push_calls": 0,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 282573
+  },
+  {
+   "url": "https://www.techjobs360.com/job/lead-ai-engr-at-honeywell-aerospace/",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 3,
+   "push_calls": 3,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 249789
+  },
+  {
+   "url": "https://www.techjobs360.com/job/associate-director-supply-chain-data-analyst-at-tapi/",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 3,
+   "push_calls": 3,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 246514
+  },
+  {
+   "url": "https://www.techjobs360.com/job/dea-core-cloud-data-engineering-snowflake-developer-at-zensar/",
+   "loader_tags": [
+    "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
+   ],
+   "client_ids": [
+    "ca-pub-8459363476525914"
+   ],
+   "ins_slots": 3,
+   "push_calls": 3,
+   "auto_ads_hint": false,
+   "ad_inserter_blocks": 1,
+   "bytes": 248675
+  }
+ ],
+ "ads_txt_status": 200,
+ "ads_txt": "google.com, pub-8459363476525914, DIRECT, f08c47fec0942fa0"
+}
