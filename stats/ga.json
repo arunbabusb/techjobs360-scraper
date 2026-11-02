@@ -2,48 +2,6 @@
  "property": "338943781",
  "daily": [
   {
-   "date": "20260928",
-   "activeUsers": 183.0,
-   "sessions": 185.0,
-   "screenPageViews": 338.0
-  },
-  {
-   "date": "20260929",
-   "activeUsers": 195.0,
-   "sessions": 196.0,
-   "screenPageViews": 364.0
-  },
-  {
-   "date": "20260930",
-   "activeUsers": 221.0,
-   "sessions": 233.0,
-   "screenPageViews": 435.0
-  },
-  {
-   "date": "20261001",
-   "activeUsers": 223.0,
-   "sessions": 226.0,
-   "screenPageViews": 439.0
-  },
-  {
-   "date": "20261002",
-   "activeUsers": 615.0,
-   "sessions": 631.0,
-   "screenPageViews": 1127.0
-  },
-  {
-   "date": "20261003",
-   "activeUsers": 266.0,
-   "sessions": 276.0,
-   "screenPageViews": 472.0
-  },
-  {
-   "date": "20261004",
-   "activeUsers": 402.0,
-   "sessions": 411.0,
-   "screenPageViews": 688.0
-  },
-  {
    "date": "20261005",
    "activeUsers": 357.0,
    "sessions": 359.0,
@@ -168,36 +126,78 @@
    "activeUsers": 207.0,
    "sessions": 207.0,
    "screenPageViews": 360.0
+  },
+  {
+   "date": "20261026",
+   "activeUsers": 290.0,
+   "sessions": 292.0,
+   "screenPageViews": 505.0
+  },
+  {
+   "date": "20261027",
+   "activeUsers": 277.0,
+   "sessions": 278.0,
+   "screenPageViews": 518.0
+  },
+  {
+   "date": "20261028",
+   "activeUsers": 360.0,
+   "sessions": 360.0,
+   "screenPageViews": 672.0
+  },
+  {
+   "date": "20261029",
+   "activeUsers": 230.0,
+   "sessions": 229.0,
+   "screenPageViews": 422.0
+  },
+  {
+   "date": "20261030",
+   "activeUsers": 213.0,
+   "sessions": 213.0,
+   "screenPageViews": 382.0
+  },
+  {
+   "date": "20261031",
+   "activeUsers": 1069.0,
+   "sessions": 1067.0,
+   "screenPageViews": 2028.0
+  },
+  {
+   "date": "20261101",
+   "activeUsers": 994.0,
+   "sessions": 997.0,
+   "screenPageViews": 1921.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 7093.0
+   "sessions": 8726.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 558.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 81.0
+   "sessions": 274.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 45.0
-  },
-  {
-   "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 38.0
+   "sessions": 273.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
-   "sessions": 32.0
+   "sessions": 33.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Organic Social",
+   "sessions": 31.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Organic Search",
+   "sessions": 24.0
   },
   {
    "sessionDefaultChannelGroup": "AI Assistant",
-   "sessions": 23.0
+   "sessions": 16.0
   }
  ],
  "adsense_daily": [
@@ -217,6 +217,12 @@
    "date": "20261023",
    "totalAdRevenue": 0.000394,
    "publisherAdImpressions": 1.0,
+   "publisherAdClicks": 0.0
+  },
+  {
+   "date": "20261030",
+   "totalAdRevenue": 1.4e-05,
+   "publisherAdImpressions": 2.0,
    "publisherAdClicks": 0.0
   }
  ],

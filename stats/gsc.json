@@ -1,66 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-09-26",
- "end": "2026-10-23",
+ "start": "2026-10-03",
+ "end": "2026-10-30",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
-  "clicks": 10,
-  "impressions": 46,
-  "ctr": 0.2174
+  "clicks": 9,
+  "impressions": 58,
+  "ctr": 0.1552
  },
  "daily": [
-  {
-   "date": "2026-09-26",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 76
-  },
-  {
-   "date": "2026-09-27",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
-  {
-   "date": "2026-09-28",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 1
-  },
-  {
-   "date": "2026-09-29",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
-  {
-   "date": "2026-09-30",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
-  {
-   "date": "2026-10-01",
-   "clicks": 1,
-   "impressions": 1,
-   "ctr": 1,
-   "position": 1
-  },
-  {
-   "date": "2026-10-02",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 73
-  },
   {
    "date": "2026-10-03",
    "clicks": 0,
@@ -207,22 +158,78 @@
    "impressions": 0,
    "ctr": 0,
    "position": 0
+  },
+  {
+   "date": "2026-10-24",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 65
+  },
+  {
+   "date": "2026-10-25",
+   "clicks": 0,
+   "impressions": 11,
+   "ctr": 0,
+   "position": 9.5
+  },
+  {
+   "date": "2026-10-26",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 39.5
+  },
+  {
+   "date": "2026-10-27",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-28",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-29",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-10-30",
+   "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 1
   }
  ],
  "top_queries": [
   {
    "query": "techjobs360",
-   "clicks": 5,
-   "impressions": 6,
-   "ctr": 0.8333,
+   "clicks": 4,
+   "impressions": 5,
+   "ctr": 0.8,
    "position": 1
   },
   {
    "query": "cbs bank careers",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 5,
    "ctr": 0,
-   "position": 2.5
+   "position": 2.4
+  },
+  {
+   "query": "csb career portal",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 7
   },
   {
    "query": "hourlyrecruit tech labs photos",
@@ -241,16 +248,16 @@
   {
    "query": "tech savvy engineers jobs",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 3,
    "ctr": 0,
-   "position": 65
+   "position": 75.3
   },
   {
    "query": "techjobs com",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
-   "position": 74.5
+   "position": 65
   },
   {
    "query": "whatsapp per group",
@@ -263,24 +270,17 @@
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 7,
-   "impressions": 33,
-   "ctr": 0.2121,
-   "position": 8.4
+   "clicks": 6,
+   "impressions": 42,
+   "ctr": 0.1429,
+   "position": 8.6
   },
   {
    "page": "https://www.techjobs360.com/technical-support-cbs-mumbai-at-csb-bank-28/",
    "clicks": 5,
-   "impressions": 22,
-   "ctr": 0.2273,
-   "position": 1.8
-  },
-  {
-   "page": "http://www.techjobs360.com/",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 1
+   "impressions": 26,
+   "ctr": 0.1923,
+   "position": 2.1
   },
   {
    "page": "https://www.techjobs360.com/about-us/",
@@ -290,9 +290,37 @@
    "position": 1
   },
   {
+   "page": "https://www.techjobs360.com/category/mnc-tech-jobs/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/category/remote-tech-jobs/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/category/software-engineering/",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 1
+  },
+  {
    "page": "https://www.techjobs360.com/contact-us/",
    "clicks": 0,
    "impressions": 10,
+   "ctr": 0,
+   "position": 1
+  },
+  {
+   "page": "https://www.techjobs360.com/jobs-by-city/",
+   "clicks": 0,
+   "impressions": 1,
    "ctr": 0,
    "position": 1
   },
@@ -322,18 +350,18 @@
   {
    "appearance": "JOB_LISTING",
    "clicks": 3,
-   "impressions": 16,
-   "ctr": 0.1875,
-   "position": 2.1
+   "impressions": 20,
+   "ctr": 0.15,
+   "position": 2.4
   }
  ],
  "sitemaps": [
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-10-24T21:20:10.938Z",
+   "last_downloaded": "2026-11-01T09:49:20.473Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 3143,
+   "submitted": 3014,
    "indexed": 0
   }
  ]
