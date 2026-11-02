@@ -2,8 +2,10 @@ name: TechJobs360 24/7 Autopilot Ingestion, Career Blog & SEO Sentinel
 
 on:
   schedule:
-    # Runs every 2 hours (at minute 0) 24/7/365 for 100 Years
-    - cron: '0 */2 * * *'
+    # Every 2 hours at minute 17. GitHub drops many scheduled runs queued at
+    # minute 0 (busiest time): at '0 */2' only 31 of 84 expected runs started
+    # 26 Oct-1 Nov 2026.
+    - cron: '17 */2 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
 
 # Only one job-ingestion run at a time across all ingestion workflows, so two
