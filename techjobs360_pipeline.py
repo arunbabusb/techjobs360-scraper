@@ -701,13 +701,18 @@ def fetch_apify_jobs():
             for run in runs_data:
                 ds_id = run.get("defaultDatasetId")
                 if ds_id:
-                    items_url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=50"
+                    # Read the whole dataset: the daily LinkedIn run returns ~150 jobs and
+                    # limit=50 only ever saw the first third (mostly yesterday's repeats).
+                    items_url = f"https://api.apify.com/v2/datasets/{ds_id}/items?format=json&clean=true&limit=250"
                     req_items = urllib.request.Request(items_url, headers=headers)
                     try:
                         with urllib.request.urlopen(req_items, timeout=25) as ds_res:
                             items = json.loads(ds_res.read())
                             if items and isinstance(items, list):
                                 for it in items:
+                                    # Other actors run on this account too; skip rows that aren't jobs.
+                                    if not isinstance(it, dict) or not it.get("title") or not (it.get("companyName") or it.get("company") or it.get("organization")):
+                                        continue
                                     ident = (it.get("url") or it.get("applyUrl") or it.get("title") or "")
                                     if ident and ident not in seen_identifiers:
                                         seen_identifiers.add(ident)
@@ -715,7 +720,7 @@ def fetch_apify_jobs():
                                 log(f"Fetched {len(items)} items from Apify Run {run.get('id')} (Dataset: {ds_id}). Cumulative candidates: {len(all_candidates)}")
                     except Exception as e:
                         log(f"Dataset fetch note for {ds_id}: {e}")
-                if len(all_candidates) >= 50:
+                if len(all_candidates) >= 300:
                     break
         if all_candidates:
             return all_candidates
