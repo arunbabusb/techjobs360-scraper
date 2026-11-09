@@ -490,5 +490,29 @@
     "_total_jobs": 3,
     "_india_tech_jobs": 2,
     "_source": "vc-board"
+  },
+  {
+    "name": "meter",
+    "ats": "ashby",
+    "token": "meter",
+    "_total_jobs": 57,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "spruceid",
+    "ats": "ashby",
+    "token": "spruceid",
+    "_total_jobs": 7,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "xero",
+    "ats": "ashby",
+    "token": "xero",
+    "_total_jobs": 104,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
   }
 ]
