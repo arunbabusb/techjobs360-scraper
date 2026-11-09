@@ -1,6 +1,19 @@
 {
- "checked_at": "2026-11-09T03:22:20+00:00",
+ "checked_at": "2026-11-09T03:27:11+00:00",
  "jobs": [
+  {
+   "id": 186942,
+   "date": "2026-11-09T08:55:18",
+   "link": "https://www.techjobs360.com/job/in_rbin_assistant-manager-senior-engineer_mechanical-breakdown_jap-tef3-at-boschgroup/",
+   "title": "IN_RBIN_Assistant Manager/Senior Engineer_Mechanical Breakdown_JaP/TEF3 at Boschgroup",
+   "company": "Boschgroup",
+   "location": "JAIPUR, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
   {
    "id": 186906,
    "date": "2026-11-08T10:04:36",
@@ -794,19 +807,6 @@
    "title": "Senior Backend Engineer, Development Health at GitLab",
    "company": "GitLab",
    "location": "Bangalore, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Backend Development"
-   ]
-  },
-  {
-   "id": 186718,
-   "date": "2026-11-04T12:26:36",
-   "link": "https://www.techjobs360.com/job/sr-staff-software-development-engineer-python-networking-at-zscaler/",
-   "title": "Sr. Staff Software Development Engineer – Python + Networking at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
    "remote": 0,
    "expires": "",
    "categories": [
