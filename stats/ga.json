@@ -173,11 +173,11 @@
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 9426.0
+   "sessions": 9417.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 174.0
+   "sessions": 154.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
@@ -253,7 +253,7 @@
   },
   {
    "date": "20261108",
-   "totalAdRevenue": 0.038693,
+   "totalAdRevenue": 0.038693000000000005,
    "publisherAdImpressions": 13.0,
    "publisherAdClicks": 0.0
   }
