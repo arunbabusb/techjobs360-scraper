@@ -3,8 +3,8 @@
  "start": "2026-10-10",
  "end": "2026-11-06",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
   "clicks": 9,
@@ -319,7 +319,7 @@
    "last_downloaded": "2026-11-07T18:39:22.166Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 3438,
+   "submitted": 3418,
    "indexed": 0
   }
  ]

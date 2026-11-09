@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-09T03:20:02+00:00",
+ "generated_at": "2026-11-09T09:44:35+00:00",
  "totals": {
-  "job_listings": 777,
-  "posts": 1010
+  "job_listings": 785,
+  "posts": 1011
  },
  "jobs_per_day": {
   "2026-10-25": 9,
@@ -19,7 +19,8 @@
   "2026-11-05": 15,
   "2026-11-06": 16,
   "2026-11-07": 8,
-  "2026-11-08": 5
+  "2026-11-08": 5,
+  "2026-11-09": 8
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -43,7 +44,7 @@
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 21
+   "count": 22
   },
   {
    "id": 791,
@@ -55,7 +56,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 37
+   "count": 43
   }
  ],
  "active_plugins": [
@@ -185,7 +186,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 186906,
+   "id": 186921,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -211,7 +212,7 @@
    ]
   },
   {
-   "id": 186909,
+   "id": 186931,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -229,7 +230,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 1921,
+     "description_chars": 2000,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -237,7 +238,7 @@
    ]
   },
   {
-   "id": 186907,
+   "id": 186929,
    "jobposting_blocks": [
     {
      "where": "head",
