@@ -1,17 +1,10 @@
 {
- "generated_at": "2026-11-02T09:25:50+00:00",
+ "generated_at": "2026-11-09T03:20:02+00:00",
  "totals": {
-  "job_listings": 698,
-  "posts": 907
+  "job_listings": 777,
+  "posts": 1010
  },
  "jobs_per_day": {
-  "2026-10-18": 4,
-  "2026-10-19": 31,
-  "2026-10-20": 38,
-  "2026-10-21": 24,
-  "2026-10-22": 32,
-  "2026-10-23": 32,
-  "2026-10-24": 52,
   "2026-10-25": 9,
   "2026-10-26": 31,
   "2026-10-27": 26,
@@ -20,7 +13,13 @@
   "2026-10-30": 29,
   "2026-10-31": 17,
   "2026-11-01": 9,
-  "2026-11-02": 19
+  "2026-11-02": 28,
+  "2026-11-03": 37,
+  "2026-11-04": 71,
+  "2026-11-05": 15,
+  "2026-11-06": 16,
+  "2026-11-07": 8,
+  "2026-11-08": 5
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -32,7 +31,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 20
+   "count": 18
   },
   {
    "id": 403,
@@ -44,31 +43,31 @@
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 15
+   "count": 21
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 6
+   "count": 4
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 21
+   "count": 37
   }
  ],
  "active_plugins": [
   "Ad Inserter 2.8.20",
-  "Code Snippets 4.0.0",
+  "Code Snippets 4.1.0",
   "FS Poster 8.0.2",
-  "LiteSpeed Cache 7.9.2",
+  "LiteSpeed Cache 7.9.3",
   "Rank Math SEO 1.0.280",
   "RaraTheme Companion 1.4.4",
   "Regions for WP Job Manager 1.18.4",
   "TJ360 Apify Importer 1.6.2",
-  "WP Job Manager 2.4.9",
+  "WP Job Manager 2.4.10",
   "WPJM Extra Fields 1.3.0",
   "WPJM Google Indexing API Integration 2.0.4",
   "Webpushr Push Notifications 4.41.0"
@@ -186,7 +185,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 186420,
+   "id": 186906,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -212,7 +211,7 @@
    ]
   },
   {
-   "id": 186417,
+   "id": 186909,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -230,7 +229,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 2000,
+     "description_chars": 1921,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -238,7 +237,7 @@
    ]
   },
   {
-   "id": 186413,
+   "id": 186907,
    "jobposting_blocks": [
     {
      "where": "head",
