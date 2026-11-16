@@ -1,435 +1,26 @@
 {
- "checked_at": "2026-11-09T03:27:11+00:00",
+ "checked_at": "2026-11-16T03:23:38+00:00",
  "jobs": [
   {
-   "id": 186942,
-   "date": "2026-11-09T08:55:18",
-   "link": "https://www.techjobs360.com/job/in_rbin_assistant-manager-senior-engineer_mechanical-breakdown_jap-tef3-at-boschgroup/",
-   "title": "IN_RBIN_Assistant Manager/Senior Engineer_Mechanical Breakdown_JaP/TEF3 at Boschgroup",
-   "company": "Boschgroup",
-   "location": "JAIPUR, in",
+   "id": 187225,
+   "date": "2026-11-16T04:18:18",
+   "link": "https://www.techjobs360.com/job/staff-engineer-machine-learning-at-freshworks/",
+   "title": "Staff Engineer – Machine Learning at Freshworks",
+   "company": "Freshworks",
+   "location": "Bengaluru, in",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Data Science & AI"
    ]
   },
   {
-   "id": 186906,
-   "date": "2026-11-08T10:04:36",
-   "link": "https://www.techjobs360.com/job/project-engineer-ees/",
-   "title": "Project Engineer-EES",
-   "company": "Trane Technologies",
-   "location": "Kolkata, West Bengal, India",
-   "remote": 0,
-   "expires": "2026-11-28",
-   "categories": [
-    "Core Engineering"
-   ]
-  },
-  {
-   "id": 186909,
-   "date": "2026-11-08T10:04:35",
-   "link": "https://www.techjobs360.com/job/engineer-ii-field-service/",
-   "title": "Engineer II- Field Service",
-   "company": "Vertiv",
-   "location": "Ahmedabad, Gujarat, India",
-   "remote": 0,
-   "expires": "2026-11-28",
-   "categories": [
-    "Core Engineering"
-   ]
-  },
-  {
-   "id": 186907,
-   "date": "2026-11-08T10:04:35",
-   "link": "https://www.techjobs360.com/job/compressor-project-engineer/",
-   "title": "Compressor Project Engineer",
-   "company": "Burckhardt Compression (US) Inc.",
-   "location": "Pune/pimpri-chinchwad, India",
-   "remote": 0,
-   "expires": "2026-11-28",
-   "categories": [
-    "Mechanical Design & R&D",
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 186905,
-   "date": "2026-11-08T10:04:35",
-   "link": "https://www.techjobs360.com/job/senior-electrical-engineer-he/",
-   "title": "Senior Electrical Engineer (HE)",
-   "company": "PACCAR",
-   "location": "Pune, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-04",
-   "categories": [
-    "Aerospace & Automotive",
-    "Electrical & Electronics",
-    "Electrical Engineering",
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 186900,
-   "date": "2026-11-08T03:18:32",
-   "link": "https://www.techjobs360.com/job/escalation-engineer-at-zscaler/",
-   "title": "Escalation Engineer at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186876,
-   "date": "2026-11-07T10:04:13",
-   "link": "https://www.techjobs360.com/job/process-chemical-engineer/",
-   "title": "Process Chemical – Engineer",
-   "company": "DDE ULTRA",
-   "location": "Pimpri Chinchwad, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Chemical & Process",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186880,
-   "date": "2026-11-07T10:04:12",
-   "link": "https://www.techjobs360.com/job/civil-engineer-17/",
-   "title": "Civil Engineer",
-   "company": "TrustLine Drivers & Labour",
-   "location": "Pune City, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Civil & Structural",
-    "Civil Engineering",
-    "Fresher & Entry-Level"
-   ]
-  },
-  {
-   "id": 186878,
-   "date": "2026-11-07T10:04:12",
-   "link": "https://www.techjobs360.com/job/electrical-engineer-design/",
-   "title": "Electrical Engineer – Design",
-   "company": "Adani Enterprises Limited",
-   "location": "Ahmedabad, Gujarat, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Electrical & Electronics",
-    "Electrical Engineering",
-    "Power Systems & Utilities"
-   ]
-  },
-  {
-   "id": 186885,
-   "date": "2026-11-07T10:04:11",
-   "link": "https://www.techjobs360.com/job/sr-onshore-engineer/",
-   "title": "Sr. Onshore Engineer",
-   "company": "KBR, Inc.",
-   "location": "Chennai, Tamil Nadu, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Civil & Structural",
-    "Energy & Renewables",
-    "Oil & Gas Engineering",
-    "Structural Engineering"
-   ]
-  },
-  {
-   "id": 186882,
-   "date": "2026-11-07T10:04:11",
-   "link": "https://www.techjobs360.com/job/senior-engineer-mechanical-design-genset/",
-   "title": "Senior Engineer – Mechanical Design – Genset",
-   "company": "Caterpillar Inc.",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Mechanical Design & R&D",
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 186886,
-   "date": "2026-11-07T10:04:10",
-   "link": "https://www.techjobs360.com/job/plant-maintenance-engineer/",
-   "title": "Plant Maintenance Engineer",
-   "company": "FLSmidth",
-   "location": "Arakkonam, Tamil Nadu, India",
-   "remote": 0,
-   "expires": "2026-12-05",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186883,
-   "date": "2026-11-07T10:04:10",
-   "link": "https://www.techjobs360.com/job/senior-engineer-electrical-electronics-maintenance/",
-   "title": "Senior Engineer- Electrical -Electronics Maintenance",
-   "company": "ZF Group",
-   "location": "Pune, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-11-10",
-   "categories": [
-    "Aerospace & Automotive",
-    "Electrical & Electronics",
-    "Electrical Engineering",
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 186871,
-   "date": "2026-11-07T01:08:14",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-kubernetes-platform-at-cloudflare/",
-   "title": "Senior Software Engineer – Kubernetes platform at Cloudflare",
-   "company": "Cloudflare",
-   "location": "Distributed; Hybrid",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 186866,
-   "date": "2026-11-06T20:04:27",
-   "link": "https://www.techjobs360.com/job/embedded_c-developer_ebh-at-boschgroup/",
-   "title": "Embedded_C++ Developer_EBH at Boschgroup",
-   "company": "Boschgroup",
-   "location": "hosur road bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186863,
-   "date": "2026-11-06T20:04:13",
-   "link": "https://www.techjobs360.com/job/mechanical-design-engineer-specialist-design-of-an-industrial-welding-controller-at-boschgroup/",
-   "title": "Mechanical Design Engineer (Specialist) – Design of an Industrial welding controller at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186860,
-   "date": "2026-11-06T20:03:59",
-   "link": "https://www.techjobs360.com/job/staff-software-aiml-engineer-at-servicenow/",
-   "title": "Staff Software AIML Engineer at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186857,
-   "date": "2026-11-06T20:03:35",
-   "link": "https://www.techjobs360.com/job/manager-software-development-engineering-at-zscaler/",
-   "title": "Manager, Software Development Engineering at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186850,
-   "date": "2026-11-06T12:41:10",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-l4-at-twilio-2/",
-   "title": "Staff Software Engineer (L4) at Twilio",
-   "company": "Twilio",
-   "location": "Remote - India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186834,
-   "date": "2026-11-06T10:04:13",
-   "link": "https://www.techjobs360.com/job/senior-civil-engineer-11/",
-   "title": "Senior Civil Engineer",
-   "company": "Shekhar resorts Ltd",
-   "location": "Agra, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Civil & Structural",
-    "Civil Engineering"
-   ]
-  },
-  {
-   "id": 186833,
-   "date": "2026-11-06T10:04:12",
-   "link": "https://www.techjobs360.com/job/civil-engineer-infrastructure/",
-   "title": "Civil Engineer – Infrastructure",
-   "company": "Arup",
-   "location": "Mumbai, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-06",
-   "categories": [
-    "Civil & Structural",
-    "Civil Engineering"
-   ]
-  },
-  {
-   "id": 186832,
-   "date": "2026-11-06T10:04:12",
-   "link": "https://www.techjobs360.com/job/engineer-i-engineer-ii-senior-engineer-civil-structures/",
-   "title": "Engineer I / Engineer II / Senior Engineer- Civil & Structures",
-   "company": "AtkinsRéalis",
-   "location": "Noida, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "2026-12-05",
-   "categories": [
-    "Civil & Structural",
-    "Structural Engineering"
-   ]
-  },
-  {
-   "id": 186844,
-   "date": "2026-11-06T10:04:11",
-   "link": "https://www.techjobs360.com/job/principal-process-engineer-water/",
-   "title": "Principal Process Engineer (Water)",
-   "company": "Burns & McDonnell India",
-   "location": "Mumbai, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-04",
-   "categories": [
-    "Chemical & Process",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186837,
-   "date": "2026-11-06T10:04:11",
-   "link": "https://www.techjobs360.com/job/production-engineering-specialist/",
-   "title": "Production Engineering Specialist",
-   "company": "ABB",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": 0,
-   "expires": "2026-12-05",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186842,
-   "date": "2026-11-06T10:04:10",
-   "link": "https://www.techjobs360.com/job/ppi-engineer/",
-   "title": "PPI Engineer",
-   "company": "Continental Industry",
-   "location": "Sonipat, Haryana, India",
-   "remote": 0,
-   "expires": "2026-12-02",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186838,
-   "date": "2026-11-06T10:04:10",
-   "link": "https://www.techjobs360.com/job/junior-engineer-manufacturing-engineering/",
-   "title": "Junior Engineer, Manufacturing Engineering",
-   "company": "Flex",
-   "location": "Chennai, Tamil Nadu, India",
-   "remote": 0,
-   "expires": "2026-12-03",
-   "categories": [
-    "Fresher & Entry-Level",
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186841,
-   "date": "2026-11-06T10:04:09",
-   "link": "https://www.techjobs360.com/job/junior-engineer-ii-production-assembly/",
-   "title": "Junior Engineer II, Production Assembly",
-   "company": "HARMAN India",
-   "location": "Khed, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-11-27",
-   "categories": [
-    "Fresher & Entry-Level",
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186839,
-   "date": "2026-11-06T10:04:09",
-   "link": "https://www.techjobs360.com/job/npi-engineer/",
-   "title": "NPI Engineer",
-   "company": "Tata Electronics",
-   "location": "Mayang, Assam, India",
-   "remote": 0,
-   "expires": "2026-11-27",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186840,
-   "date": "2026-11-06T10:04:08",
-   "link": "https://www.techjobs360.com/job/engineer-forging-steel-production/",
-   "title": "ENGINEER – FORGING STEEL PRODUCTION",
-   "company": "Sansera Engineering Limited",
-   "location": "Bengaluru, Karnataka, India",
-   "remote": 0,
-   "expires": "2026-11-15",
-   "categories": [
-    "Aerospace & Automotive",
-    "Manufacturing & Production",
-    "Mechanical Engineering",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186836,
-   "date": "2026-11-06T10:04:08",
-   "link": "https://www.techjobs360.com/job/engineer-manufacturing-engineer/",
-   "title": "Engineer, Manufacturing Engineer",
-   "company": "Flex",
-   "location": "Chennai, Tamil Nadu, India",
-   "remote": 0,
-   "expires": "2026-11-21",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186827,
-   "date": "2026-11-05T23:31:44",
-   "link": "https://www.techjobs360.com/job/software-engineer-backend-at-servicenow/",
-   "title": "Software Engineer – Backend at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
+   "id": 187215,
+   "date": "2026-11-15T12:27:38",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-backend-level-4-fast-track-1-day-program-26th-november-gurugram-ind-at-agoda/",
+   "title": "Staff Software Engineer – BackEnd (Level 4): Fast track 1-Day Program (26th November) (Gurugram, IND) at Agoda",
+   "company": "Agoda",
+   "location": "gurugram",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -437,36 +28,10 @@
    ]
   },
   {
-   "id": 186824,
-   "date": "2026-11-05T23:31:22",
-   "link": "https://www.techjobs360.com/job/software-engineer-fullstack-at-servicenow/",
-   "title": "Software Engineer – Fullstack at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Full Stack Development"
-   ]
-  },
-  {
-   "id": 186821,
-   "date": "2026-11-05T20:25:21",
-   "link": "https://www.techjobs360.com/job/senior-java-backend-engineer-at-boschgroup/",
-   "title": "Senior Java backend Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Backend Development"
-   ]
-  },
-  {
-   "id": 186812,
-   "date": "2026-11-05T15:00:01",
-   "link": "https://www.techjobs360.com/job/software-engineer-cpd-winter-intern-at-rubrik/",
-   "title": "Software Engineer (CPD) – Winter Intern at Rubrik",
+   "id": 187196,
+   "date": "2026-11-13T23:14:24",
+   "link": "https://www.techjobs360.com/job/senior-information-security-analyst-customer-trust-at-rubrik/",
+   "title": "Senior Information Security Analyst – Customer Trust at Rubrik",
    "company": "Rubrik",
    "location": "Bangalore",
    "remote": 0,
@@ -476,12 +41,25 @@
    ]
   },
   {
-   "id": 186809,
-   "date": "2026-11-05T14:59:44",
-   "link": "https://www.techjobs360.com/job/database-reliability-engineer-database-engineer-rubrik-security-cloud-platform-at-rubrik/",
-   "title": "Database Reliability Engineer/Database Engineer (Rubrik Security Cloud Platform) at Rubrik",
-   "company": "Rubrik",
-   "location": "Bengaluru",
+   "id": 187193,
+   "date": "2026-11-13T20:22:46",
+   "link": "https://www.techjobs360.com/job/lead-site-reliability-engineer-cloud-platform-engineer-sf-remote-at-skyflow/",
+   "title": "Lead Site Reliability Engineer/Cloud Platform Engineer – SF (Remote) at Skyflow",
+   "company": "Skyflow",
+   "location": "Remote - San Francisco",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 187189,
+   "date": "2026-11-13T20:22:14",
+   "link": "https://www.techjobs360.com/job/opentext-workflow-backend-developer-operations-orchestration-devops-team-at-boschgroup/",
+   "title": "OpenText Workflow Backend Developer – Operations Orchestration (DevOps Team) at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Bengaluru Urban, in",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -489,88 +67,10 @@
    ]
   },
   {
-   "id": 186806,
-   "date": "2026-11-05T12:41:51",
-   "link": "https://www.techjobs360.com/job/in_rbai_senior-engineer-maintenance-shift-leader-charcon-at-boschgroup/",
-   "title": "IN_RBAI_Senior Engineer – Maintenance Shift Leader (Charcon) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186803,
-   "date": "2026-11-05T12:41:37",
-   "link": "https://www.techjobs360.com/job/in_rbai_maintenance-engineer_charcon_mechanical-at-boschgroup/",
-   "title": "IN_RBAI_Maintenance Engineer_Charcon_Mechanical at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186800,
-   "date": "2026-11-05T12:41:13",
-   "link": "https://www.techjobs360.com/job/in_rbai_engineer_fa-testing-inspection-maintenance-at-boschgroup/",
-   "title": "IN_RBAI_Engineer_FA Testing & Inspection Maintenance at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 186795,
-   "date": "2026-11-05T06:24:22",
-   "link": "https://www.techjobs360.com/job/principal-software-engineer-at-servicenow/",
-   "title": "Principal Software Engineer at Servicenow",
-   "company": "Servicenow",
-   "location": "Bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186792,
-   "date": "2026-11-05T01:28:37",
-   "link": "https://www.techjobs360.com/job/engineering-manager-ii-at-toast/",
-   "title": "Engineering Manager II at Toast",
-   "company": "Toast",
-   "location": "Bangalore, india",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186788,
-   "date": "2026-11-05T01:28:11",
-   "link": "https://www.techjobs360.com/job/sr-staff-software-development-engineer-cloud-devops-at-zscaler/",
-   "title": "Sr. Staff Software Development Engineer – Cloud Devops at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 186783,
-   "date": "2026-11-05T01:15:31",
-   "link": "https://www.techjobs360.com/job/sr-software-development-engineer-java-agentic-ai-big-data-at-zscaler/",
-   "title": "Sr. Software Development Engineer – Java/ Agentic AI/ Big Data at Zscaler",
+   "id": 187180,
+   "date": "2026-11-13T15:01:31",
+   "link": "https://www.techjobs360.com/job/software-engineering-architect-machine-learning-at-zscaler/",
+   "title": "Software Engineering Architect, Machine Learning at Zscaler",
    "company": "Zscaler",
    "location": "Bangalore, IND",
    "remote": 0,
@@ -580,12 +80,12 @@
    ]
   },
   {
-   "id": 186780,
-   "date": "2026-11-05T01:15:18",
-   "link": "https://www.techjobs360.com/job/assistant-manager-senior-engineer-sensor-development-ps-sb-enc1-in-at-boschgroup/",
-   "title": "Assistant Manager/Senior Engineer Sensor Development (PS-SB/ENC1-IN) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bengaluru, in",
+   "id": 187177,
+   "date": "2026-11-13T15:01:15",
+   "link": "https://www.techjobs360.com/job/senior-software-development-engineer-at-zscaler/",
+   "title": "Senior Software Development Engineer at Zscaler",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -593,12 +93,12 @@
    ]
   },
   {
-   "id": 186777,
-   "date": "2026-11-05T01:15:05",
-   "link": "https://www.techjobs360.com/job/technical-support-engineer-at-newrelic/",
-   "title": "Technical Support Engineer at Newrelic",
-   "company": "Newrelic",
-   "location": "Bangalore, India",
+   "id": 187174,
+   "date": "2026-11-13T15:00:58",
+   "link": "https://www.techjobs360.com/job/senior-software-test-engineer-i-at-connectwise/",
+   "title": "Senior Software Test Engineer I at Connectwise",
+   "company": "Connectwise",
+   "location": "Pune, IND",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -606,51 +106,12 @@
    ]
   },
   {
-   "id": 186774,
-   "date": "2026-11-05T01:14:39",
-   "link": "https://www.techjobs360.com/job/intermediate-backend-engineer-security-factory-at-gitlab/",
-   "title": "Intermediate Backend Engineer , Security Factory at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Backend Development"
-   ]
-  },
-  {
-   "id": 186771,
-   "date": "2026-11-04T20:21:46",
-   "link": "https://www.techjobs360.com/job/software-engineer-ii-at-sumo-logic/",
-   "title": "Software Engineer II at Sumo Logic",
-   "company": "Sumo Logic",
-   "location": "Noida, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186768,
-   "date": "2026-11-04T20:21:30",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-i-at-sumo-logic/",
-   "title": "Senior Software Engineer I at Sumo Logic",
-   "company": "Sumo Logic",
-   "location": "Noida, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 186765,
-   "date": "2026-11-04T20:21:16",
-   "link": "https://www.techjobs360.com/job/senior-backend-engineer-cloud-cost-capacity-at-gitlab/",
-   "title": "Senior Backend Engineer, Cloud Cost & Capacity at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
+   "id": 187171,
+   "date": "2026-11-13T15:00:40",
+   "link": "https://www.techjobs360.com/job/senior-technical-program-manager-infrastructure-at-rubrik/",
+   "title": "Senior Technical Program Manager – Infrastructure at Rubrik",
+   "company": "Rubrik",
+   "location": "Bangalore",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -658,10 +119,192 @@
    ]
   },
   {
-   "id": 186762,
-   "date": "2026-11-04T20:20:59",
-   "link": "https://www.techjobs360.com/job/senior-developer-relations-twitter-brand-rep-at-supabase/",
-   "title": "Senior Developer Relations, Twitter Brand Rep at Supabase",
+   "id": 187166,
+   "date": "2026-11-13T06:35:20",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
+   "title": "Staff Software Engineer, AI Native Engineering, Integrations at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 187161,
+   "date": "2026-11-12T23:51:24",
+   "link": "https://www.techjobs360.com/job/software-engineer-cloud-native-protection-at-rubrik/",
+   "title": "Software Engineer – Cloud Native Protection at Rubrik",
+   "company": "Rubrik",
+   "location": "Bangalore",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 187158,
+   "date": "2026-11-12T23:50:57",
+   "link": "https://www.techjobs360.com/job/sr-staff-software-development-engineer-networking-go-at-zscaler/",
+   "title": "Sr. Staff Software Development Engineer – Networking + Go at Zscaler",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187155,
+   "date": "2026-11-12T23:50:34",
+   "link": "https://www.techjobs360.com/job/sr-software-development-engineer-backend-dev-c-at-zscaler/",
+   "title": "Sr. Software Development Engineer (Backend Dev – C) at Zscaler",
+   "company": "Zscaler",
+   "location": "Bangalore, IND",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Backend Development"
+   ]
+  },
+  {
+   "id": 187152,
+   "date": "2026-11-12T23:50:00",
+   "link": "https://www.techjobs360.com/job/software-engineer-ui-test-at-rubrik/",
+   "title": "Software Engineer – UI Test at Rubrik",
+   "company": "Rubrik",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187149,
+   "date": "2026-11-12T21:04:59",
+   "link": "https://www.techjobs360.com/job/ui-expert-ai-assisted-developer-at-boschgroup/",
+   "title": "UI Expert & AI-Assisted Developer at Boschgroup",
+   "company": "Boschgroup",
+   "location": "coimbatore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 187146,
+   "date": "2026-11-12T21:04:44",
+   "link": "https://www.techjobs360.com/job/hmi-developer-eps1-at-boschgroup/",
+   "title": "HMI Developer – EPS1 at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187143,
+   "date": "2026-11-12T21:04:22",
+   "link": "https://www.techjobs360.com/job/audio-techstack-automotive-android-and-qnx-developer-at-boschgroup/",
+   "title": "Audio techstack: Automotive Android and QNX developer at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187140,
+   "date": "2026-11-12T21:03:51",
+   "link": "https://www.techjobs360.com/job/technical-support-engineer-assistant-manager-at-boschgroup/",
+   "title": "Technical Support Engineer (Assistant Manager) at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Chennai, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187132,
+   "date": "2026-11-12T15:21:02",
+   "link": "https://www.techjobs360.com/job/2wp-motorcycle-abs-application-sr-engineer-pune-at-boschgroup/",
+   "title": "2WP Motorcycle ABS application – Sr. Engineer -Pune at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Pune, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187129,
+   "date": "2026-11-12T15:20:45",
+   "link": "https://www.techjobs360.com/job/senior-data-engineer-at-sumo-logic/",
+   "title": "Senior Data Engineer at Sumo Logic",
+   "company": "Sumo Logic",
+   "location": "Noida, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 187126,
+   "date": "2026-11-12T15:20:19",
+   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow-2/",
+   "title": "Applications Dev Engineer at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187123,
+   "date": "2026-11-12T15:19:54",
+   "link": "https://www.techjobs360.com/job/design-engineer-at-sarvam/",
+   "title": "Design Engineer at Sarvam",
+   "company": "Sarvam",
+   "location": "Bengaluru",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Mechanical Engineering"
+   ]
+  },
+  {
+   "id": 187120,
+   "date": "2026-11-12T13:03:09",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-full-stack-at-servicenow/",
+   "title": "Staff Software Engineer, Full Stack at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Full Stack Development"
+   ]
+  },
+  {
+   "id": 187117,
+   "date": "2026-11-12T13:02:52",
+   "link": "https://www.techjobs360.com/job/engineering-manager-realtime-at-supabase/",
+   "title": "Engineering Manager – Realtime at Supabase",
    "company": "Supabase",
    "location": "Remote, Global",
    "remote": 0,
@@ -671,12 +314,12 @@
    ]
   },
   {
-   "id": 186757,
-   "date": "2026-11-04T17:39:38",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-ii-at-sumo-logic/",
-   "title": "Senior Software Engineer II at Sumo Logic",
-   "company": "Sumo Logic",
-   "location": "Noida, Uttar Pradesh, India",
+   "id": 187114,
+   "date": "2026-11-12T13:02:38",
+   "link": "https://www.techjobs360.com/job/engineering-manager-pipelines-at-supabase/",
+   "title": "Engineering Manager – Pipelines at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -684,12 +327,25 @@
    ]
   },
   {
-   "id": 186754,
-   "date": "2026-11-04T17:39:23",
-   "link": "https://www.techjobs360.com/job/customer-support-engineer-i-at-mindtickle/",
-   "title": "Customer Support Engineer – I at Mindtickle",
-   "company": "Mindtickle",
-   "location": "Pune, Maharashtra",
+   "id": 187111,
+   "date": "2026-11-12T13:02:13",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-backend-identity-threat-protection-at-okta/",
+   "title": "Staff Software Engineer – Backend, Identity Threat Protection at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Backend Development"
+   ]
+  },
+  {
+   "id": 187106,
+   "date": "2026-11-12T06:11:26",
+   "link": "https://www.techjobs360.com/job/developer-relations-engineer-at-supabase/",
+   "title": "Developer Relations Engineer at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -697,12 +353,90 @@
    ]
   },
   {
-   "id": 186751,
-   "date": "2026-11-04T17:39:07",
-   "link": "https://www.techjobs360.com/job/staff-engineer-cloud-ops-at-druva/",
-   "title": "Staff Engineer, Cloud Ops at Druva",
-   "company": "Druva",
-   "location": "Pune, Maharashtra, India",
+   "id": 187103,
+   "date": "2026-11-12T01:18:40",
+   "link": "https://www.techjobs360.com/job/senior-product-security-engineer-at-connectwise/",
+   "title": "Senior Product Security Engineer at Connectwise",
+   "company": "Connectwise",
+   "location": "Mumbai, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187100,
+   "date": "2026-11-12T01:18:12",
+   "link": "https://www.techjobs360.com/job/in_bosch-rexroth-india_engineer-executive-design-bangalore-at-boschgroup/",
+   "title": "IN_Bosch Rexroth India_Engineer / Executive – Design, Bangalore at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187097,
+   "date": "2026-11-12T01:17:33",
+   "link": "https://www.techjobs360.com/job/test-engineer-specialist-automation-at-wabtec/",
+   "title": "Test Engineer Specialist, Automation at Wabtec",
+   "company": "Wabtec",
+   "location": "Bengaluru, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187094,
+   "date": "2026-11-11T20:14:21",
+   "link": "https://www.techjobs360.com/job/ect2_test-automation-for-mobile-app_cob-at-boschgroup/",
+   "title": "ECT2_Test Automation for Mobile APP_COB at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Coimbatore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187091,
+   "date": "2026-11-11T20:14:02",
+   "link": "https://www.techjobs360.com/job/product-owner-servicenow-development-and-test-automation-atf-at-boschgroup/",
+   "title": "Product Owner – ServiceNow Development and Test Automation (ATF) at Boschgroup",
+   "company": "Boschgroup",
+   "location": "hosur road bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "QA & Testing"
+   ]
+  },
+  {
+   "id": 187088,
+   "date": "2026-11-11T20:13:40",
+   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow/",
+   "title": "Applications Dev Engineer at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187085,
+   "date": "2026-11-11T20:13:14",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-data-infrastructure-at-sarvam/",
+   "title": "Senior Software Engineer – Data Infrastructure at Sarvam",
+   "company": "Sarvam",
+   "location": "Bengaluru",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -710,11 +444,11 @@
    ]
   },
   {
-   "id": 186748,
-   "date": "2026-11-04T17:38:51",
-   "link": "https://www.techjobs360.com/job/software-development-engineer-3-samvaad-at-sarvam/",
-   "title": "Software Development Engineer 3, Samvaad at Sarvam",
-   "company": "Sarvam",
+   "id": 187075,
+   "date": "2026-11-11T14:54:17",
+   "link": "https://www.techjobs360.com/job/data-analyst-at-fampay/",
+   "title": "Data Analyst at Fampay",
+   "company": "Fampay",
    "location": "Bengaluru",
    "remote": 0,
    "expires": "",
@@ -723,38 +457,12 @@
    ]
   },
   {
-   "id": 186745,
-   "date": "2026-11-04T17:38:10",
-   "link": "https://www.techjobs360.com/job/ai-engineering-at-zensar/",
-   "title": "AI Engineering at Zensar",
-   "company": "Zensar",
-   "location": "Hyderabad, Telangana, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 186742,
-   "date": "2026-11-04T17:37:53",
-   "link": "https://www.techjobs360.com/job/dea-aiml-data-science-machine-learning-at-zensar/",
-   "title": "DE&A – AIML – Data Science – Machine Learning at Zensar",
-   "company": "Zensar",
-   "location": "Bangalore South, Karnataka, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 186739,
-   "date": "2026-11-04T17:37:37",
-   "link": "https://www.techjobs360.com/job/database-manager-operationsoraclepostgresql_3468-at-allianz-insurance/",
-   "title": "Database Manager Operations(Oracle&PostgreSQL)_3468 at Allianz Insurance",
-   "company": "Allianz Insurance",
-   "location": "India",
+   "id": 187072,
+   "date": "2026-11-11T14:54:01",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-security-platform-authentication-at-gitlab/",
+   "title": "Staff Software Engineer, Security Platform: Authentication at GitLab",
+   "company": "GitLab",
+   "location": "Bangalore, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -762,25 +470,38 @@
    ]
   },
   {
-   "id": 186735,
-   "date": "2026-11-04T17:37:06",
-   "link": "https://www.techjobs360.com/job/vp-senior-bi-developer-at-jefferies/",
-   "title": "VP-Senior BI Developer at Jefferies",
-   "company": "Jefferies",
-   "location": "Pune, Maharashtra, India",
+   "id": 187069,
+   "date": "2026-11-11T14:53:44",
+   "link": "https://www.techjobs360.com/job/senior-automation-qa-engineer-at-tekion/",
+   "title": "Senior Automation QA Engineer at Tekion",
+   "company": "Tekion",
+   "location": "Chennai Regional Office",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "QA & Testing"
    ]
   },
   {
-   "id": 186727,
-   "date": "2026-11-04T12:27:25",
-   "link": "https://www.techjobs360.com/job/linux-kernel-developer_bsh-at-boschgroup/",
-   "title": "Linux kernel developer_BSH at Boschgroup",
+   "id": 187066,
+   "date": "2026-11-11T14:53:19",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-full-stack-developer-at-okta/",
+   "title": "Senior Software Engineer – Full Stack Developer at Okta",
+   "company": "Okta",
+   "location": "Bengaluru, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Full Stack Development"
+   ]
+  },
+  {
+   "id": 187063,
+   "date": "2026-11-11T12:38:26",
+   "link": "https://www.techjobs360.com/job/ms-ehs-embedded-software-engineer-ccs_2026-at-boschgroup/",
+   "title": "MS/EHS: Embedded Software Engineer [CCS]_2026 at Boschgroup",
    "company": "Boschgroup",
-   "location": "hosur road bangalore, in",
+   "location": "bangalore, in",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -788,29 +509,285 @@
    ]
   },
   {
-   "id": 186724,
-   "date": "2026-11-04T12:27:10",
-   "link": "https://www.techjobs360.com/job/ux-designer-java-developer-at-boschgroup/",
-   "title": "UX Designer/ Java developer at Boschgroup",
+   "id": 187060,
+   "date": "2026-11-11T12:37:52",
+   "link": "https://www.techjobs360.com/job/2027_bgsw_embedded_application_software_developer_integrator_asw_cob_egm1_sgm-at-boschgroup/",
+   "title": "2027_BGSW_Embedded_Application_Software_Developer_Integrator_ASW_COB_EGM1_SGM at Boschgroup",
+   "company": "Boschgroup",
+   "location": "coimbatore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187056,
+   "date": "2026-11-11T12:36:21",
+   "link": "https://www.techjobs360.com/job/2026-02-hw-developer-for-electronic-control-unit-at-boschgroup/",
+   "title": "2026/02: HW Developer for Electronic Control Unit at Boschgroup",
    "company": "Boschgroup",
    "location": "bengaluru, in",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Backend Development"
+    "Software Engineering"
    ]
   },
   {
-   "id": 186721,
-   "date": "2026-11-04T12:26:51",
-   "link": "https://www.techjobs360.com/job/senior-backend-engineer-development-health-at-gitlab/",
-   "title": "Senior Backend Engineer, Development Health at GitLab",
+   "id": 187052,
+   "date": "2026-11-11T12:35:03",
+   "link": "https://www.techjobs360.com/job/senior-ai-platform-engineer-at-zscaler/",
+   "title": "Senior AI Platform Engineer at Zscaler",
+   "company": "Zscaler",
+   "location": "Pune, IND",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 187038,
+   "date": "2026-11-11T10:04:17",
+   "link": "https://www.techjobs360.com/job/civil-engineer-18/",
+   "title": "Civil Engineer",
+   "company": "M/S SUBHASISH SARKAR",
+   "location": "Kolkata, West Bengal, India",
+   "remote": 0,
+   "expires": "2026-12-10",
+   "categories": [
+    "Civil & Structural",
+    "Civil Engineering",
+    "Fresher & Entry-Level"
+   ]
+  },
+  {
+   "id": 187042,
+   "date": "2026-11-11T10:04:16",
+   "link": "https://www.techjobs360.com/job/electrical-and-maintenance-engineer/",
+   "title": "Electrical and Maintenance Engineer",
+   "company": "A1 Career Services",
+   "location": "Lucknow, Uttar Pradesh, India",
+   "remote": 0,
+   "expires": "2026-12-10",
+   "categories": [
+    "Electrical & Electronics",
+    "Electrical Engineering"
+   ]
+  },
+  {
+   "id": 187040,
+   "date": "2026-11-11T10:04:16",
+   "link": "https://www.techjobs360.com/job/senior-civil-engineer-12/",
+   "title": "Senior Civil Engineer",
+   "company": "accura buildcon",
+   "location": "Pune, Maharashtra, India",
+   "remote": 0,
+   "expires": "2026-12-10",
+   "categories": [
+    "Civil & Structural",
+    "Civil Engineering"
+   ]
+  },
+  {
+   "id": 187045,
+   "date": "2026-11-11T10:04:15",
+   "link": "https://www.techjobs360.com/job/sr-maintaianance-engineer-transformers-radiator/",
+   "title": "Sr Maintaianance Engineer (Transformers Radiator)",
+   "company": "Vilas Transcore Limited",
+   "location": "Vadodara, Gujarat, India",
+   "remote": 0,
+   "expires": "2026-12-10",
+   "categories": [
+    "Electrical & Electronics",
+    "Fresher & Entry-Level",
+    "Manufacturing & Production",
+    "Power Systems & Utilities",
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 187044,
+   "date": "2026-11-11T10:04:15",
+   "link": "https://www.techjobs360.com/job/production-engineer-8/",
+   "title": "Production Engineer",
+   "company": "A1 Career Services",
+   "location": "Lucknow, Uttar Pradesh, India",
+   "remote": 0,
+   "expires": "2026-12-10",
+   "categories": [
+    "Manufacturing & Production",
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 187033,
+   "date": "2026-11-11T02:21:09",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-nlp-at-gitlab/",
+   "title": "Staff Software Engineer – NLP at GitLab",
+   "company": "GitLab",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187030,
+   "date": "2026-11-11T02:20:44",
+   "link": "https://www.techjobs360.com/job/staff-backend-engineer-india-at-gitlab/",
+   "title": "Staff Backend Engineer, India at GitLab",
    "company": "GitLab",
    "location": "Bangalore, India",
    "remote": 0,
    "expires": "",
    "categories": [
     "Backend Development"
+   ]
+  },
+  {
+   "id": 187027,
+   "date": "2026-11-11T01:27:29",
+   "link": "https://www.techjobs360.com/job/senior-staff-technical-architect-infrastructure-and-cloud-at-servicenow/",
+   "title": "Senior Staff Technical Architect, Infrastructure and Cloud at Servicenow",
+   "company": "Servicenow",
+   "location": "Bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 187024,
+   "date": "2026-11-11T01:27:08",
+   "link": "https://www.techjobs360.com/job/senior-forward-deployed-engineer-flow-at-servicenow/",
+   "title": "Senior Forward Deployed Engineer – Flow at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187021,
+   "date": "2026-11-11T01:26:34",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-integrations-at-servicenow/",
+   "title": "Staff Software Engineer, Integrations at Servicenow",
+   "company": "Servicenow",
+   "location": "Hyderabad, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187018,
+   "date": "2026-11-11T01:25:58",
+   "link": "https://www.techjobs360.com/job/software-engineer-ai-tooling-at-supabase/",
+   "title": "Software Engineer – AI Tooling at Supabase",
+   "company": "Supabase",
+   "location": "Remote, Global",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 187015,
+   "date": "2026-11-10T20:43:50",
+   "link": "https://www.techjobs360.com/job/senior-azure-devops-engineer_ecf3-at-boschgroup/",
+   "title": "Senior Azure DevOps Engineer_ECF3 at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bengaluru, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 187012,
+   "date": "2026-11-10T20:43:14",
+   "link": "https://www.techjobs360.com/job/lead-solution-engineer-at-freshworks/",
+   "title": "Lead – Solution Engineer at Freshworks",
+   "company": "Freshworks",
+   "location": "Chennai, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187009,
+   "date": "2026-11-10T20:42:53",
+   "link": "https://www.techjobs360.com/job/engineering-manager-security-platform-authentication-at-gitlab/",
+   "title": "Engineering Manager, Security Platform: Authentication at GitLab",
+   "company": "GitLab",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 187001,
+   "date": "2026-11-10T13:09:25",
+   "link": "https://www.techjobs360.com/job/python_fullstack_and_cloud_developer-at-boschgroup/",
+   "title": "Python_Fullstack_And_Cloud_Developer at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bangalore, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 186998,
+   "date": "2026-11-10T13:09:10",
+   "link": "https://www.techjobs360.com/job/devops-mlops-specialist-at-boschgroup/",
+   "title": "DevOps/MLOps Specialist at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bengaluru, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 186995,
+   "date": "2026-11-10T13:08:47",
+   "link": "https://www.techjobs360.com/job/sr-data-engineer-at-boschgroup/",
+   "title": "Sr.Data Engineer at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bengaluru, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Data Science & AI"
+   ]
+  },
+  {
+   "id": 186992,
+   "date": "2026-11-10T13:08:16",
+   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-boschgroup/",
+   "title": "Full stack Engineer at Boschgroup",
+   "company": "Boschgroup",
+   "location": "bengaluru, in",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Full Stack Development"
    ]
   }
  ]
