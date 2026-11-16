@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-16T09:44:30+00:00",
+ "checked_at": "2026-11-16T10:01:04+00:00",
  "pages": [
   {
    "url": "https://www.techjobs360.com//",
@@ -10,6 +10,8 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 0,
+   "ins_tags": [],
+   "ad_slot_ids": [],
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
@@ -24,6 +26,8 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 0,
+   "ins_tags": [],
+   "ad_slot_ids": [],
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
@@ -38,6 +42,8 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 0,
+   "ins_tags": [],
+   "ad_slot_ids": [],
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
@@ -52,6 +58,12 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 3,
+   "ins_tags": [
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">"
+   ],
+   "ad_slot_ids": [],
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
@@ -66,6 +78,12 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 3,
+   "ins_tags": [
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">"
+   ],
+   "ad_slot_ids": [],
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
@@ -80,6 +98,12 @@
     "ca-pub-8459363476525914"
    ],
    "ins_slots": 3,
+   "ins_tags": [
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">",
+    "<ins class=\"adsbygoogle\" style=\"display:block\" data-ad-client=\"ca-pub-8459363476525914\" data-ad-format=\"auto\" data-full-width-responsive=\"true\">"
+   ],
+   "ad_slot_ids": [],
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
