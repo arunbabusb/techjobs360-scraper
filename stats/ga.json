@@ -152,6 +152,12 @@
    "screenPageViews": 9718.0
   },
   {
+   "date": "20261113",
+   "activeUsers": 13345.0,
+   "sessions": 13430.0,
+   "screenPageViews": 17500.0
+  },
+  {
    "date": "20261114",
    "activeUsers": 2835.0,
    "sessions": 2849.0,
@@ -167,31 +173,31 @@
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 21569.0
+   "sessions": 35233.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 542.0
+   "sessions": 757.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 33.0
+   "sessions": 37.0
   },
   {
    "sessionDefaultChannelGroup": "AI Assistant",
-   "sessions": 31.0
+   "sessions": 32.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
-   "sessions": 25.0
+   "sessions": 26.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 13.0
+   "sessions": 14.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 11.0
+   "sessions": 12.0
   }
  ],
  "adsense_daily": [
@@ -280,6 +286,12 @@
    "publisherAdClicks": 0.0
   },
   {
+   "date": "20261113",
+   "totalAdRevenue": 0.017455000000000002,
+   "publisherAdImpressions": 29.0,
+   "publisherAdClicks": 1.0
+  },
+  {
    "date": "20261114",
    "totalAdRevenue": 0.006795,
    "publisherAdImpressions": 26.0,
@@ -292,5 +304,5 @@
    "publisherAdClicks": 0.0
   }
  ],
- "adsense_total_revenue": 0.11
+ "adsense_total_revenue": 0.13
 }
