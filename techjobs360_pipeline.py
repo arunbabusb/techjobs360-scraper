@@ -726,6 +726,8 @@ def fetch_apify_jobs():
             return all_candidates
     except Exception as e:
         log(f"Dynamic run discovery note: {e}")
+        if "401" in str(e):
+            print("::warning::Apify rejected APIFY_API_KEY (401). Update the GitHub secret, then run site_ops apify-sync.")
 
     # 2. Fallback to known active dataset IDs
     fallback_datasets = ["PGcHmqAtJWc79u8b2", "a48OqpJAoeNEcroCJ", "AAjmJn90NXG5PoYaj", "GGRvqDpvXgjeWXzd7"]

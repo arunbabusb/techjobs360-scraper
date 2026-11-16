@@ -23,6 +23,8 @@ TASKS
     python site_ops.py push-fix          # the daily job alert opens the first job in it, not /jobs/
     python site_ops.py ads-check         # read-only: does the AdSense code reach visitors (stats/ads_check.json)
     python site_ops.py new-jobs          # read-only: newest 60 listings for the weekly brand post (stats/new_jobs.json)
+    python site_ops.py apify-status      # read-only: how the Apify importer reads its token, its recent log (stats/apify_status.json)
+    python site_ops.py apify-sync        # copy GitHub secret APIFY_API_KEY into the Apify importer, after Apify accepts it
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -1237,7 +1239,7 @@ def _with_temp_snippet(name, code, desc, fn):
         try:
             _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
         except Exception as e:
-            log(f"::error::Temporary snippet #{sid} is STILL ACTIVE, deactivate it: {e}")
+            print(f"::error::Temporary snippet #{sid} is STILL ACTIVE, deactivate it: {e}")
 
 
 def apify_status(_args):
@@ -1256,19 +1258,105 @@ def apify_status(_args):
     log(f"Wrote {path}: {out.get('temp_snippet')} {out.get('error') or ''}")
 
 
+APIFY_SYNC_NAME = "TJ360 - temporary Apify token sync"
+APIFY_SYNC_CODE = r"""/**
+ * TEMPORARY (site_ops.py apify-sync). Admins only. Copies the Apify token from
+ * the GitHub secret APIFY_API_KEY into the TJ360 Apify Importer's settings, so
+ * the key lives in one place. Never returns the token. The same run
+ * deactivates this snippet once it has answered.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/apify-token', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $request ) {
+            if ( defined( 'TJ360_APIFY_TOKEN' ) && TJ360_APIFY_TOKEN ) {
+                return array( 'changed' => false, 'reason' => 'TJ360_APIFY_TOKEN is defined in wp-config.php and overrides the setting' );
+            }
+            $new = (string) preg_replace( '/[\s\x{200B}-\x{200D}\x{FEFF}\x{00A0}]+/u', '', (string) $request->get_param( 'token' ) );
+            if ( strlen( $new ) < 20 ) {
+                return new WP_Error( 'bad_token', 'token missing or too short', array( 'status' => 400 ) );
+            }
+            $s = get_option( 'tj360apify_settings', array() );
+            if ( ! is_array( $s ) ) {
+                return new WP_Error( 'no_settings', 'importer settings not found', array( 'status' => 500 ) );
+            }
+            $old = isset( $s['token'] ) ? (string) $s['token'] : '';
+            if ( hash_equals( $old, $new ) ) {
+                return array( 'changed' => false, 'reason' => 'already the same token' );
+            }
+            $s['token'] = $new;
+            update_option( 'tj360apify_settings', $s, false );
+            $saved = get_option( 'tj360apify_settings', array() );
+            return array( 'changed' => true, 'saved_ok' => isset( $saved['token'] ) && hash_equals( (string) $saved['token'], $new ),
+                          'old_len' => strlen( $old ), 'new_len' => strlen( $new ) );
+        },
+    ) );
+} );
+"""
+
+
+def apify_sync(args):
+    """Copy the GitHub secret APIFY_API_KEY into the TJ360 Apify Importer, after checking it with Apify.
+
+    The importer stores its own copy of the token (tj360apify_settings['token'])
+    and the GitHub workflows read APIFY_API_KEY. When the token was replaced in
+    Apify around 11 Nov 2026, both copies went stale and new-job intake stopped.
+    With this task the GitHub secret is the only copy anyone updates; the
+    weekly site_ops run (and a manual dispatch) pushes it to the plugin. Does
+    nothing when the secret is empty, rejected by Apify, or already the same.
+    Undo: paste the previous token in the importer's settings page.
+    """
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    token = re.sub(r"\s+", "", os.getenv("APIFY_API_KEY") or "")
+    try:
+        if not token:
+            out["result"] = "skipped: GitHub secret APIFY_API_KEY is empty"
+            print("::warning::APIFY_API_KEY secret is empty; add it in GitHub → Settings → Secrets → Actions.")
+            return
+        try:
+            req = urllib.request.Request("https://api.apify.com/v2/users/me",
+                                         headers={"Authorization": f"Bearer {token}", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                me = json.loads(r.read()).get("data") or {}
+            out["apify_user"] = me.get("username")
+        except urllib.error.HTTPError as e:
+            out["result"] = f"skipped: Apify rejected the secret (HTTP {e.code})"
+            print(f"::error::Apify rejected APIFY_API_KEY (HTTP {e.code}); the importer was not changed.")
+            return
+        if args.dry_run:
+            out["result"] = "dry run: secret is valid, importer not changed"
+            return
+        res, out["temp_snippet"] = _with_temp_snippet(
+            APIFY_SYNC_NAME, APIFY_SYNC_CODE, "Temporary Apify token sync from GitHub. Safe to delete.",
+            lambda: _req("POST", "/tj360/v1/apify-token", {"token": token})[0])
+        out["importer"] = res
+        out["result"] = "updated" if res.get("changed") else f"unchanged: {res.get('reason')}"
+        log(f"Apify importer token: {out['result']}")
+    except Exception as e:
+        import traceback
+        out["error"] = re.sub(r"apify_api_\w+", "apify_api_[hidden]", traceback.format_exc()[-1500:])
+        print("::error::apify-sync failed; see stats/apify_sync.json")
+    finally:
+        path = os.path.join(os.path.dirname(STATS_PATH), "apify_sync.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        log(f"Wrote {path}: {out.get('result') or out.get('error')}")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync}[args.task](args)
 
 
 if __name__ == "__main__":

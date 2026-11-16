@@ -35,6 +35,17 @@ The Webpushr plugin's own new-post push is on for posts but skips anything publi
 through the REST API, so the pipeline's posts never trigger it.
 `site_ops.py push-check` (read-only) re-collects all of this into `stats/push_check.json`.
 
+## Apify token: one copy, in GitHub
+
+The TJ360 Apify Importer plugin keeps its own copy of the Apify token
+(`tj360apify_settings['token']`), and the workflows read the GitHub secret
+`APIFY_API_KEY`. When the token changed in Apify around 11 Nov 2026 both went
+stale and new-job intake stopped (plugin log: "authentication token is not
+valid"). Now only the GitHub secret is updated by hand: `site_ops.py
+apify-sync` checks it with Apify and copies it into the plugin, on every
+Monday run and on a manual dispatch. `apify-status` (read-only) shows the
+plugin's recent log. Neither ever prints the token.
+
 ## Manual only (`workflow_dispatch`, no cron)
 
 `dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`, `push-check`; `push-fix`), `fix_apply_urls.yml`,
