@@ -1111,7 +1111,7 @@ def ads_check(_args):
     for url in urls:
         row = {"url": url}
         try:
-            page = _fetch_page(url)
+            page = _fetch_page(f"{url}{'&' if '?' in url else '?'}tj360nocache={int(datetime.now(timezone.utc).timestamp())}")
             loaders = re.findall(r"<script\b[^>]*adsbygoogle\.js[^>]*>", page, re.I)
             row["loader_tags"] = [t[:300] for t in loaders[:3]]
             row["client_ids"] = sorted(set(re.findall(r"ca-pub-\d+", page)))
@@ -1407,19 +1407,44 @@ def ad_slot(args):
         log(f"Cache purge via REST not available ({type(e).__name__}); pages refresh as the cache expires.")
 
 
+PURGE_NAME = "TJ360 - temporary cache purge"
+PURGE_CODE = r"""/**
+ * TEMPORARY (site_ops.py purge-cache). Admins only. Empties the LiteSpeed page
+ * cache once so a change reaches visitors. The same run deactivates it.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/purge-cache', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            do_action( 'litespeed_purge_all' );
+            return array( 'purged' => true, 'at' => gmdate( 'c' ) );
+        },
+    ) );
+} );
+"""
+
+
+def purge_cache(_args):
+    """Empty the LiteSpeed page cache once (temporary admin-only route, switched off after)."""
+    res, note = _with_temp_snippet(PURGE_NAME, PURGE_CODE, "Temporary cache purge. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/purge-cache", {})[0])
+    log(f"Cache purge: {res} ({note})")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache}[args.task](args)
 
 
 if __name__ == "__main__":

@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync, ad-slot]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync, ad-slot, purge-cache]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'
@@ -62,7 +62,7 @@ jobs:
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
           # Always refresh the report after a repair, so the result is visible.
-          if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ] && [ "$TASK" != "diagnose" ] && [ "$TASK" != "push-check" ] && [ "$TASK" != "push-fix" ] && [ "$TASK" != "ads-check" ] && [ "$TASK" != "new-jobs" ] && [ "$TASK" != "apify-status" ] && [ "$TASK" != "apify-sync" ]; then python site_ops.py report; fi
+          if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ] && [ "$TASK" != "diagnose" ] && [ "$TASK" != "push-check" ] && [ "$TASK" != "push-fix" ] && [ "$TASK" != "ads-check" ] && [ "$TASK" != "new-jobs" ] && [ "$TASK" != "apify-status" ] && [ "$TASK" != "apify-sync" ] && [ "$TASK" != "purge-cache" ]; then python site_ops.py report; fi
           # Weekly: keep the Apify importer on the same token as the GitHub secret.
           if [ "${{ github.event_name }}" = "schedule" ]; then python site_ops.py apify-sync || true; fi
 
