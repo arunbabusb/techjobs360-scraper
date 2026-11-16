@@ -1,0 +1,937 @@
+{
+ "checked_at": "2026-11-16T16:12:25+00:00",
+ "dry_run": true,
+ "listed": 155,
+ "drafted": [
+  {
+   "id": 168303,
+   "route": "posts",
+   "title": "The Core Engineering-L2-Bengaluru-Associate-Software Engineering at Goldman Sachs",
+   "link": "https://www.techjobs360.com/the-core-engineering-l2-bengaluru-associate-software-engineering-at-goldman-sachs/"
+  },
+  {
+   "id": 168577,
+   "route": "posts",
+   "title": "Senior Fullstack Engineer (m/w/d) – E-Commerce at ABRIO GmbH",
+   "link": "https://www.techjobs360.com/senior-fullstack-engineer-m-w-d-e-commerce-at-abrio-gmbh/"
+  },
+  {
+   "id": 168575,
+   "route": "posts",
+   "title": "Technischer Senior Projektmanager (m/w/d) at Vitagroup",
+   "link": "https://www.techjobs360.com/technischer-senior-projektmanager-m-w-d-at-vitagroup/"
+  },
+  {
+   "id": 168573,
+   "route": "posts",
+   "title": "Lead Software Engineer (m/f/d) at Fincite Gmbh",
+   "link": "https://www.techjobs360.com/lead-software-engineer-m-f-d-at-fincite-gmbh/"
+  },
+  {
+   "id": 168571,
+   "route": "posts",
+   "title": "Linux Software Engineer (m/f/d) at Quantum-Systems GmbH",
+   "link": "https://www.techjobs360.com/linux-software-engineer-m-f-d-at-quantum-systems-gmbh/"
+  },
+  {
+   "id": 168566,
+   "route": "posts",
+   "title": "GNC Engineer at The Exploration Company",
+   "link": "https://www.techjobs360.com/gnc-engineer-at-the-exploration-company/"
+  },
+  {
+   "id": 168565,
+   "route": "posts",
+   "title": "MAIT Additive Manufacturing Engineer at The Exploration Company",
+   "link": "https://www.techjobs360.com/mait-additive-manufacturing-engineer-at-the-exploration-company/"
+  },
+  {
+   "id": 168563,
+   "route": "posts",
+   "title": "Manager of Data Science & Analytics, Payments Intelligence at Vinteden",
+   "link": "https://www.techjobs360.com/manager-of-data-science-analytics-payments-intelligence-at-vinteden/"
+  },
+  {
+   "id": 168561,
+   "route": "posts",
+   "title": "Engineering Manager (f/m/d) at Moonfare",
+   "link": "https://www.techjobs360.com/engineering-manager-f-m-d-at-moonfare/"
+  },
+  {
+   "id": 168547,
+   "route": "posts",
+   "title": "(IND) SENIOR, SOFTWARE ENGINEER - Front End at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/ind-senior-software-engineer-front-end-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168542,
+   "route": "posts",
+   "title": "Team Lead - Site Reliability Engineering (all genders) at FactFinder",
+   "link": "https://www.techjobs360.com/team-lead-site-reliability-engineering-all-genders-at-factfinder/"
+  },
+  {
+   "id": 168540,
+   "route": "posts",
+   "title": "IT System Engineer Microsoft Cloud & Infrastructure (m/w/d) at Michael Wessel",
+   "link": "https://www.techjobs360.com/it-system-engineer-microsoft-cloud-infrastructure-m-w-d-at-michael-wessel/"
+  },
+  {
+   "id": 168538,
+   "route": "posts",
+   "title": "Senior Softwareentwickler m/w/d at proalphagroup",
+   "link": "https://www.techjobs360.com/senior-softwareentwickler-m-w-d-at-proalphagroup/"
+  },
+  {
+   "id": 168536,
+   "route": "posts",
+   "title": "Security Engineer (ITSec) (m,f,x) at hellofresh",
+   "link": "https://www.techjobs360.com/security-engineer-itsec-mfx-at-hellofresh/"
+  },
+  {
+   "id": 168535,
+   "route": "posts",
+   "title": "Senior Compiler Developer (Kotlin Compiler - Core) at jetbrains",
+   "link": "https://www.techjobs360.com/senior-compiler-developer-kotlin-compiler-core-at-jetbrains/"
+  },
+  {
+   "id": 168531,
+   "route": "posts",
+   "title": "Werkstudent (m/w/d) in Sustainable Finance (20 Stunden pro Woche) ab Oktober 2026 at Deutsche Gesellschaft für Nachhaltiges Bauen - DGNB e.V.",
+   "link": "https://www.techjobs360.com/werkstudent-m-w-d-in-sustainable-finance-20-stunden-pro-woche-ab-oktober-2026-at-deutsche-gesellschaft-fur-nachhaltiges-bauen-dgnb-e-v/"
+  },
+  {
+   "id": 168529,
+   "route": "posts",
+   "title": "InnoMaster Softwareentwicklung (berufsbegleitendes Masterstudium) - WiSe27 at Innogames",
+   "link": "https://www.techjobs360.com/innomaster-softwareentwicklung-berufsbegleitendes-masterstudium-wise27-at-innogames/"
+  },
+  {
+   "id": 168527,
+   "route": "posts",
+   "title": "Senior Android Engineer - KMP at sumup",
+   "link": "https://www.techjobs360.com/senior-android-engineer-kmp-at-sumup/"
+  },
+  {
+   "id": 168526,
+   "route": "posts",
+   "title": "Senior Backend Engineer - Commercial Systems and Intelligence at sumup",
+   "link": "https://www.techjobs360.com/senior-backend-engineer-commercial-systems-and-intelligence-at-sumup/"
+  },
+  {
+   "id": 168511,
+   "route": "posts",
+   "title": "Senior Enterprise Engineer at LinkedIn",
+   "link": "https://www.techjobs360.com/senior-enterprise-engineer-at-linkedin/"
+  },
+  {
+   "id": 168510,
+   "route": "posts",
+   "title": "Senior Software Engineer, Cloud Platform Services at Microsoft",
+   "link": "https://www.techjobs360.com/senior-software-engineer-cloud-platform-services-at-microsoft/"
+  },
+  {
+   "id": 168509,
+   "route": "posts",
+   "title": "Senior Software Engineer -Senior AI Engineer at Microsoft",
+   "link": "https://www.techjobs360.com/senior-software-engineer-senior-ai-engineer-at-microsoft/"
+  },
+  {
+   "id": 168507,
+   "route": "posts",
+   "title": "Go-to-Market Engineer – AI & Automation (m/f/d) at Autarcenergy",
+   "link": "https://www.techjobs360.com/go-to-market-engineer-ai-automation-m-f-d-at-autarcenergy/"
+  },
+  {
+   "id": 168506,
+   "route": "posts",
+   "title": "Praktikum Software Vertrieb im Bereich Erneuerbare Energien at Autarcenergy",
+   "link": "https://www.techjobs360.com/praktikum-software-vertrieb-im-bereich-erneuerbare-energien-at-autarcenergy/"
+  },
+  {
+   "id": 168504,
+   "route": "posts",
+   "title": "Senior Software Development Engineer in Test - Show Production at Holoplot",
+   "link": "https://www.techjobs360.com/senior-software-development-engineer-in-test-show-production-at-holoplot/"
+  },
+  {
+   "id": 168502,
+   "route": "posts",
+   "title": "Senior Data Engineer (m/f/d) at Dishdigital",
+   "link": "https://www.techjobs360.com/senior-data-engineer-m-f-d-at-dishdigital/"
+  },
+  {
+   "id": 168500,
+   "route": "posts",
+   "title": "Senior Software Engineer at Gridfuse",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-gridfuse/"
+  },
+  {
+   "id": 168499,
+   "route": "posts",
+   "title": "Backend Engineer (m/f/d) at Holidaypirates",
+   "link": "https://www.techjobs360.com/backend-engineer-m-f-d-at-holidaypirates/"
+  },
+  {
+   "id": 168497,
+   "route": "posts",
+   "title": "Applied AI Engineer at CHAPTERS Group AG",
+   "link": "https://www.techjobs360.com/applied-ai-engineer-at-chapters-group-ag/"
+  },
+  {
+   "id": 168495,
+   "route": "posts",
+   "title": "Senior Sales Engineer - Data & AI Security at veeamsoftware",
+   "link": "https://www.techjobs360.com/senior-sales-engineer-data-ai-security-at-veeamsoftware/"
+  },
+  {
+   "id": 168493,
+   "route": "posts",
+   "title": "Associate Director Client Data (Mensch) at wppmedia",
+   "link": "https://www.techjobs360.com/associate-director-client-data-mensch-at-wppmedia/"
+  },
+  {
+   "id": 168486,
+   "route": "posts",
+   "title": "Senior DevOps Engineer at Lemon.io",
+   "link": "https://www.techjobs360.com/senior-devops-engineer-at-lemon-io/"
+  },
+  {
+   "id": 168477,
+   "route": "posts",
+   "title": "Principal Software Engineer at Microsoft India",
+   "link": "https://www.techjobs360.com/principal-software-engineer-at-microsoft-india/"
+  },
+  {
+   "id": 168475,
+   "route": "posts",
+   "title": "Principal Software Engineering at Microsoft",
+   "link": "https://www.techjobs360.com/principal-software-engineering-at-microsoft/"
+  },
+  {
+   "id": 168474,
+   "route": "posts",
+   "title": "DISTINGUISHED, SOFTWARE ENGINEER at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/distinguished-software-engineer-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168471,
+   "route": "posts",
+   "title": "Software Engineer at Microsoft",
+   "link": "https://www.techjobs360.com/software-engineer-at-microsoft/"
+  },
+  {
+   "id": 168469,
+   "route": "posts",
+   "title": "(IND) STAFF, SOFTWARE ENGINEER at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/ind-staff-software-engineer-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168465,
+   "route": "posts",
+   "title": "Software Engineer 2 at Microsoft",
+   "link": "https://www.techjobs360.com/software-engineer-2-at-microsoft/"
+  },
+  {
+   "id": 168464,
+   "route": "posts",
+   "title": "Senior Software Engineer at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168461,
+   "route": "posts",
+   "title": "Staff, Software Engineer at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/staff-software-engineer-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168460,
+   "route": "posts",
+   "title": "Working Student, Data & Analytics (m/f/d) at KNIME AG",
+   "link": "https://www.techjobs360.com/working-student-data-analytics-m-f-d-at-knime-ag/"
+  },
+  {
+   "id": 168459,
+   "route": "posts",
+   "title": "Platform & DevOps Engineer (m/f/d) at Yoummday GmbH",
+   "link": "https://www.techjobs360.com/platform-devops-engineer-m-f-d-at-yoummday-gmbh/"
+  },
+  {
+   "id": 168458,
+   "route": "posts",
+   "title": "Working Student (f/m/d) Strategy & Business Development (AI Taskforce) at Yoummday GmbH",
+   "link": "https://www.techjobs360.com/working-student-f-m-d-strategy-business-development-ai-taskforce-at-yoummday-gmbh/"
+  },
+  {
+   "id": 168456,
+   "route": "posts",
+   "title": "Application Engineer (m/w/d) at PartsToGo GmbH",
+   "link": "https://www.techjobs360.com/application-engineer-m-w-d-at-partstogo-gmbh/"
+  },
+  {
+   "id": 168454,
+   "route": "posts",
+   "title": "Rust Software Engineering Intern at atvari GmbH",
+   "link": "https://www.techjobs360.com/rust-software-engineering-intern-at-atvari-gmbh/"
+  },
+  {
+   "id": 168453,
+   "route": "posts",
+   "title": "DevOps Engineering Intern (Nix, NixOS, Rust) at atvari GmbH",
+   "link": "https://www.techjobs360.com/devops-engineering-intern-nix-nixos-rust-at-atvari-gmbh/"
+  },
+  {
+   "id": 168451,
+   "route": "posts",
+   "title": "Data Engineer - Data Platform & Ontology (m/f/d) at Statista",
+   "link": "https://www.techjobs360.com/data-engineer-data-platform-ontology-m-f-d-at-statista/"
+  },
+  {
+   "id": 168450,
+   "route": "posts",
+   "title": "Senior Sales Engineer - AI Agents (DACH) at nice",
+   "link": "https://www.techjobs360.com/senior-sales-engineer-ai-agents-dach-at-nice/"
+  },
+  {
+   "id": 168448,
+   "route": "posts",
+   "title": "Engineering Manager- Business Performance (x/f/m) at Doctolib",
+   "link": "https://www.techjobs360.com/engineering-manager-business-performance-x-f-m-at-doctolib/"
+  },
+  {
+   "id": 168447,
+   "route": "posts",
+   "title": "Engineering Manager - Mobile (f/m/d) at Awin",
+   "link": "https://www.techjobs360.com/engineering-manager-mobile-f-m-d-at-awin/"
+  },
+  {
+   "id": 168438,
+   "route": "posts",
+   "title": "STAFF, DATA SCIENTIST at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/staff-data-scientist-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 168434,
+   "route": "posts",
+   "title": "Data Scientist, Knowledge Management at eBay",
+   "link": "https://www.techjobs360.com/data-scientist-knowledge-management-at-ebay/"
+  },
+  {
+   "id": 168430,
+   "route": "posts",
+   "title": "Senior Data Scientist at Kraft Heinz",
+   "link": "https://www.techjobs360.com/senior-data-scientist-at-kraft-heinz/"
+  },
+  {
+   "id": 168423,
+   "route": "posts",
+   "title": "Lead Data scientist at Philips",
+   "link": "https://www.techjobs360.com/lead-data-scientist-at-philips/"
+  },
+  {
+   "id": 168419,
+   "route": "posts",
+   "title": "Data Scientist - AI & Automation at eBay",
+   "link": "https://www.techjobs360.com/data-scientist-ai-automation-at-ebay/"
+  },
+  {
+   "id": 168417,
+   "route": "posts",
+   "title": "Working Student (m/w/d) - DevOps Support at Imtf",
+   "link": "https://www.techjobs360.com/working-student-m-w-d-devops-support-at-imtf/"
+  },
+  {
+   "id": 168415,
+   "route": "posts",
+   "title": "Data Scientist (f/m/d) at Pair",
+   "link": "https://www.techjobs360.com/data-scientist-f-m-d-at-pair/"
+  },
+  {
+   "id": 168413,
+   "route": "posts",
+   "title": "Senior Fullstack Engineer (Frontend Fokus) m/w/d at Qplix",
+   "link": "https://www.techjobs360.com/senior-fullstack-engineer-frontend-fokus-m-w-d-at-qplix/"
+  },
+  {
+   "id": 168410,
+   "route": "posts",
+   "title": "AI Automation Engineer – Marketing & Operations Consulting (m/w/d) in Stuttgart, Hamburg oder Berlin – Hybrid at Klickpiloten",
+   "link": "https://www.techjobs360.com/ai-automation-engineer-marketing-operations-consulting-m-w-d-in-stuttgart-hamburg-oder-berlin-hybrid-at-klickpiloten/"
+  },
+  {
+   "id": 168408,
+   "route": "posts",
+   "title": "AI Engineer at LOGEX",
+   "link": "https://www.techjobs360.com/ai-engineer-at-logex/"
+  },
+  {
+   "id": 168407,
+   "route": "posts",
+   "title": "AI Architect at LOGEX",
+   "link": "https://www.techjobs360.com/ai-architect-at-logex/"
+  },
+  {
+   "id": 168403,
+   "route": "posts",
+   "title": "Principal Developer (a) at Eticor GmbH",
+   "link": "https://www.techjobs360.com/principal-developer-a-at-eticor-gmbh/"
+  },
+  {
+   "id": 168401,
+   "route": "posts",
+   "title": "FinOps Data Analyst & Consultant (m/w/d) at Cortex Reply",
+   "link": "https://www.techjobs360.com/finops-data-analyst-consultant-m-w-d-at-cortex-reply/"
+  },
+  {
+   "id": 168380,
+   "route": "posts",
+   "title": "Senior Software Engineer at Sitetracker",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-sitetracker/"
+  },
+  {
+   "id": 168378,
+   "route": "posts",
+   "title": "Senior Salesforce Developer ID84335 at AgileEngine",
+   "link": "https://www.techjobs360.com/senior-salesforce-developer-id84335-at-agileengine/"
+  },
+  {
+   "id": 168376,
+   "route": "posts",
+   "title": "Salesforce Developer at Hitachi Digital",
+   "link": "https://www.techjobs360.com/salesforce-developer-at-hitachi-digital/"
+  },
+  {
+   "id": 168374,
+   "route": "posts",
+   "title": "Software Platform Engineer I at MetLife",
+   "link": "https://www.techjobs360.com/software-platform-engineer-i-at-metlife/"
+  },
+  {
+   "id": 168373,
+   "route": "posts",
+   "title": "Java Fullstack Developer at SAS",
+   "link": "https://www.techjobs360.com/java-fullstack-developer-at-sas/"
+  },
+  {
+   "id": 168370,
+   "route": "posts",
+   "title": "Senior Software Engineer at Pearson",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-pearson/"
+  },
+  {
+   "id": 168368,
+   "route": "posts",
+   "title": "Data Engineer at Platoapp",
+   "link": "https://www.techjobs360.com/data-engineer-at-platoapp/"
+  },
+  {
+   "id": 168367,
+   "route": "posts",
+   "title": "Founding GTM Engineer at Platoapp",
+   "link": "https://www.techjobs360.com/founding-gtm-engineer-at-platoapp/"
+  },
+  {
+   "id": 168365,
+   "route": "posts",
+   "title": "Data Analyst (m/f/d) at Metro Markets Gmbh",
+   "link": "https://www.techjobs360.com/data-analyst-m-f-d-at-metro-markets-gmbh/"
+  },
+  {
+   "id": 168363,
+   "route": "posts",
+   "title": "Technical Lead of Software Autonomy (m/f/d) at Quantum-Systems GmbH",
+   "link": "https://www.techjobs360.com/technical-lead-of-software-autonomy-m-f-d-at-quantum-systems-gmbh/"
+  },
+  {
+   "id": 168362,
+   "route": "posts",
+   "title": "(Senior) Data Analyst (m/f/d) at Quantum-Systems GmbH",
+   "link": "https://www.techjobs360.com/senior-data-analyst-m-f-d-at-quantum-systems-gmbh/"
+  },
+  {
+   "id": 168360,
+   "route": "posts",
+   "title": "Founding AI Engineer @ Embedded AI Efficiency Layer, Berlin at atlantic.vc",
+   "link": "https://www.techjobs360.com/founding-ai-engineer-embedded-ai-efficiency-layer-berlin-at-atlantic-vc/"
+  },
+  {
+   "id": 168359,
+   "route": "posts",
+   "title": "Founding GTM @ Embedded AI Efficiency Layer, Berlin at atlantic.vc",
+   "link": "https://www.techjobs360.com/founding-gtm-embedded-ai-efficiency-layer-berlin-at-atlantic-vc/"
+  },
+  {
+   "id": 168358,
+   "route": "posts",
+   "title": "Founding GTM & Sales Manager - DACH & Nordics (gn) @ AI Digital Defense Venture, Germany at atlantic.vc",
+   "link": "https://www.techjobs360.com/founding-gtm-sales-manager-dach-nordics-gn-ai-digital-defense-venture-germany-at-atlantic-vc/"
+  },
+  {
+   "id": 168357,
+   "route": "posts",
+   "title": "Senior AI Architect & Consultant (m/w/d) at Mayflower",
+   "link": "https://www.techjobs360.com/senior-ai-architect-consultant-m-w-d-at-mayflower/"
+  },
+  {
+   "id": 168355,
+   "route": "posts",
+   "title": "GTM Engineering Working Student at ARC Intelligence GmbH",
+   "link": "https://www.techjobs360.com/gtm-engineering-working-student-at-arc-intelligence-gmbh/"
+  },
+  {
+   "id": 168354,
+   "route": "posts",
+   "title": "Remote Office Assistant at Coalition Technologies",
+   "link": "https://www.techjobs360.com/remote-office-assistant-at-coalition-technologies/"
+  },
+  {
+   "id": 168352,
+   "route": "posts",
+   "title": "Face Deduplication Collection at TELUS Digital",
+   "link": "https://www.techjobs360.com/face-deduplication-collection-at-telus-digital/"
+  },
+  {
+   "id": 168351,
+   "route": "posts",
+   "title": "Tech Lead Full-Stack Rails Engineer at Mitre Media",
+   "link": "https://www.techjobs360.com/tech-lead-full-stack-rails-engineer-at-mitre-media/"
+  },
+  {
+   "id": 168349,
+   "route": "posts",
+   "title": "Head of Marketing & Communications at garden3d",
+   "link": "https://www.techjobs360.com/head-of-marketing-communications-at-garden3d/"
+  },
+  {
+   "id": 168347,
+   "route": "posts",
+   "title": "Senior Independent Software Developer at A.Team",
+   "link": "https://www.techjobs360.com/senior-independent-software-developer-at-a-team/"
+  },
+  {
+   "id": 168346,
+   "route": "posts",
+   "title": "Senior Independent AI Engineer / Architect at A.Team",
+   "link": "https://www.techjobs360.com/senior-independent-ai-engineer-architect-at-a-team/"
+  },
+  {
+   "id": 168344,
+   "route": "posts",
+   "title": "Senior Data Engineer at Lemon.io",
+   "link": "https://www.techjobs360.com/senior-data-engineer-at-lemon-io/"
+  },
+  {
+   "id": 168343,
+   "route": "posts",
+   "title": "Vice President, Technology & Digital Strategy at Shatterproof",
+   "link": "https://www.techjobs360.com/vice-president-technology-digital-strategy-at-shatterproof/"
+  },
+  {
+   "id": 168342,
+   "route": "posts",
+   "title": "Senior Golang Developer at Lemon.io",
+   "link": "https://www.techjobs360.com/senior-golang-developer-at-lemon-io/"
+  },
+  {
+   "id": 168340,
+   "route": "posts",
+   "title": "Content Reviewer - English US at TELUS Digital",
+   "link": "https://www.techjobs360.com/content-reviewer-english-us-at-telus-digital/"
+  },
+  {
+   "id": 168323,
+   "route": "posts",
+   "title": "Lead Engineer, Senior-PPAT at Qualcomm",
+   "link": "https://www.techjobs360.com/lead-engineer-senior-ppat-at-qualcomm/"
+  },
+  {
+   "id": 168321,
+   "route": "posts",
+   "title": "Engineer - Linux Kernel Development at Qualcomm",
+   "link": "https://www.techjobs360.com/engineer-linux-kernel-development-at-qualcomm/"
+  },
+  {
+   "id": 168319,
+   "route": "posts",
+   "title": "Senior Engineer - Linux Kernel Development at Qualcomm",
+   "link": "https://www.techjobs360.com/senior-engineer-linux-kernel-development-at-qualcomm/"
+  },
+  {
+   "id": 168309,
+   "route": "posts",
+   "title": "Software Engineer III at JPMorganChase",
+   "link": "https://www.techjobs360.com/software-engineer-iii-at-jpmorganchase/"
+  },
+  {
+   "id": 168308,
+   "route": "posts",
+   "title": "Lead Software Engineer at JPMorganChase",
+   "link": "https://www.techjobs360.com/lead-software-engineer-at-jpmorganchase/"
+  },
+  {
+   "id": 168306,
+   "route": "posts",
+   "title": "Java Developer at SAS",
+   "link": "https://www.techjobs360.com/java-developer-at-sas/"
+  },
+  {
+   "id": 168302,
+   "route": "posts",
+   "title": "Global Banking & Markets - Eq - GSET Platform - Associate - Bengaluru at Goldman Sachs",
+   "link": "https://www.techjobs360.com/global-banking-markets-eq-gset-platform-associate-bengaluru-at-goldman-sachs/"
+  },
+  {
+   "id": 168301,
+   "route": "posts",
+   "title": "The Core Engineering - Surveillance & Models Eng - Associate - Hyderabad at Goldman Sachs",
+   "link": "https://www.techjobs360.com/the-core-engineering-surveillance-models-eng-associate-hyderabad-at-goldman-sachs/"
+  },
+  {
+   "id": 167914,
+   "route": "posts",
+   "title": "Principal Software Engineer at Microsoft",
+   "link": "https://www.techjobs360.com/principal-software-engineer-at-microsoft/"
+  },
+  {
+   "id": 167897,
+   "route": "posts",
+   "title": "Software Engineer II at Microsoft",
+   "link": "https://www.techjobs360.com/software-engineer-ii-at-microsoft/"
+  },
+  {
+   "id": 167871,
+   "route": "posts",
+   "title": "Software Engineer - II - Windows Systems at Microsoft",
+   "link": "https://www.techjobs360.com/software-engineer-ii-windows-systems-at-microsoft/"
+  },
+  {
+   "id": 167858,
+   "route": "posts",
+   "title": "Senior Software Engineer at Microsoft",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-microsoft/"
+  },
+  {
+   "id": 167690,
+   "route": "posts",
+   "title": "Data Scientist 1 at FedEx",
+   "link": "https://www.techjobs360.com/data-scientist-1-at-fedex/"
+  },
+  {
+   "id": 167642,
+   "route": "posts",
+   "title": "Engineer at Qualcomm",
+   "link": "https://www.techjobs360.com/engineer-at-qualcomm/"
+  },
+  {
+   "id": 167614,
+   "route": "posts",
+   "title": "Senior Backend Engineer (Go) at HCLSoftware",
+   "link": "https://www.techjobs360.com/senior-backend-engineer-go-at-hclsoftware/"
+  },
+  {
+   "id": 167613,
+   "route": "posts",
+   "title": "Sr Engineer- at Qualcomm",
+   "link": "https://www.techjobs360.com/sr-engineer-at-qualcomm/"
+  },
+  {
+   "id": 167611,
+   "route": "posts",
+   "title": "Engineer- ML tools at Qualcomm",
+   "link": "https://www.techjobs360.com/engineer-ml-tools-at-qualcomm/"
+  },
+  {
+   "id": 167607,
+   "route": "posts",
+   "title": "Sr.Engineer -CE at Qualcomm",
+   "link": "https://www.techjobs360.com/sr-engineer-ce-at-qualcomm/"
+  },
+  {
+   "id": 167603,
+   "route": "posts",
+   "title": "Software Engineer at HCLTech",
+   "link": "https://www.techjobs360.com/software-engineer-at-hcltech/"
+  },
+  {
+   "id": 167602,
+   "route": "posts",
+   "title": "AI and DSP Applications Software Engineer at Qualcomm",
+   "link": "https://www.techjobs360.com/ai-and-dsp-applications-software-engineer-at-qualcomm/"
+  },
+  {
+   "id": 167600,
+   "route": "posts",
+   "title": "Engineer- Graphics Development at Qualcomm",
+   "link": "https://www.techjobs360.com/engineer-graphics-development-at-qualcomm/"
+  },
+  {
+   "id": 167598,
+   "route": "posts",
+   "title": "Java Application Developer at HCLTech",
+   "link": "https://www.techjobs360.com/java-application-developer-at-hcltech/"
+  },
+  {
+   "id": 167597,
+   "route": "posts",
+   "title": "Engineer - USB at Qualcomm",
+   "link": "https://www.techjobs360.com/engineer-usb-at-qualcomm/"
+  },
+  {
+   "id": 167579,
+   "route": "posts",
+   "title": "Technical Consultant-AI Integration at IBM",
+   "link": "https://www.techjobs360.com/technical-consultant-ai-integration-at-ibm/"
+  },
+  {
+   "id": 167379,
+   "route": "posts",
+   "title": "Software Specialist Engineer II (Full Stack-Gen AI) at Deloitte",
+   "link": "https://www.techjobs360.com/software-specialist-engineer-ii-full-stack-gen-ai-at-deloitte/"
+  },
+  {
+   "id": 167377,
+   "route": "posts",
+   "title": "FSD(.NET) - Software Engineer II - Hyderabad at Deloitte",
+   "link": "https://www.techjobs360.com/fsd-net-software-engineer-ii-hyderabad-at-deloitte/"
+  },
+  {
+   "id": 167375,
+   "route": "posts",
+   "title": "Applied AI Platform Engineer (Performance Engineer) - SDET Specialist II at Deloitte",
+   "link": "https://www.techjobs360.com/applied-ai-platform-engineer-performance-engineer-sdet-specialist-ii-at-deloitte/"
+  },
+  {
+   "id": 167369,
+   "route": "posts",
+   "title": "Full Stack Java Developer at Citi",
+   "link": "https://www.techjobs360.com/full-stack-java-developer-at-citi/"
+  },
+  {
+   "id": 167365,
+   "route": "posts",
+   "title": "Core Java Application Developer - Assistance Vice President at Citi",
+   "link": "https://www.techjobs360.com/core-java-application-developer-assistance-vice-president-at-citi/"
+  },
+  {
+   "id": 167357,
+   "route": "posts",
+   "title": "Applied AI Engineer - Software Specialist Engineer II at Deloitte",
+   "link": "https://www.techjobs360.com/applied-ai-engineer-software-specialist-engineer-ii-at-deloitte/"
+  },
+  {
+   "id": 167355,
+   "route": "posts",
+   "title": "Coveo Full stack Developer- Assistant Manager- Hyderabad at Deloitte",
+   "link": "https://www.techjobs360.com/coveo-full-stack-developer-assistant-manager-hyderabad-at-deloitte/"
+  },
+  {
+   "id": 167353,
+   "route": "posts",
+   "title": "Full Stack Engineer at Deloitte",
+   "link": "https://www.techjobs360.com/full-stack-engineer-at-deloitte/"
+  },
+  {
+   "id": 167351,
+   "route": "posts",
+   "title": "Software Engineer at Cyient",
+   "link": "https://www.techjobs360.com/software-engineer-at-cyient/"
+  },
+  {
+   "id": 167350,
+   "route": "posts",
+   "title": "Applied AI Platform Engineer II at Deloitte",
+   "link": "https://www.techjobs360.com/applied-ai-platform-engineer-ii-at-deloitte/"
+  },
+  {
+   "id": 167346,
+   "route": "posts",
+   "title": "Java Software Engineer at Deloitte",
+   "link": "https://www.techjobs360.com/java-software-engineer-at-deloitte/"
+  },
+  {
+   "id": 167344,
+   "route": "posts",
+   "title": "Software Engineer -Operations Management- Hyderabad at Deloitte",
+   "link": "https://www.techjobs360.com/software-engineer-operations-management-hyderabad-at-deloitte/"
+  },
+  {
+   "id": 167340,
+   "route": "posts",
+   "title": "SoC Logic Design Engineer at Intel",
+   "link": "https://www.techjobs360.com/soc-logic-design-engineer-at-intel/"
+  },
+  {
+   "id": 167339,
+   "route": "posts",
+   "title": "Senior Development Tools Software Engineer at Intel",
+   "link": "https://www.techjobs360.com/senior-development-tools-software-engineer-at-intel/"
+  },
+  {
+   "id": 167335,
+   "route": "posts",
+   "title": "PDK Engineer at Intel",
+   "link": "https://www.techjobs360.com/pdk-engineer-at-intel/"
+  },
+  {
+   "id": 167333,
+   "route": "posts",
+   "title": "Senior Engineer at Qualcomm",
+   "link": "https://www.techjobs360.com/senior-engineer-at-qualcomm/"
+  },
+  {
+   "id": 167332,
+   "route": "posts",
+   "title": "Static Timing Analysis Engineer at Intel",
+   "link": "https://www.techjobs360.com/static-timing-analysis-engineer-at-intel/"
+  },
+  {
+   "id": 167331,
+   "route": "posts",
+   "title": "Lead Engineer, Senior at Qualcomm",
+   "link": "https://www.techjobs360.com/lead-engineer-senior-at-qualcomm/"
+  },
+  {
+   "id": 167330,
+   "route": "posts",
+   "title": "Mixed Signal Logic Design Engineer at Intel",
+   "link": "https://www.techjobs360.com/mixed-signal-logic-design-engineer-at-intel/"
+  },
+  {
+   "id": 167317,
+   "route": "posts",
+   "title": "Senior Software Engineer II - Confluent at IBM",
+   "link": "https://www.techjobs360.com/senior-software-engineer-ii-confluent-at-ibm/"
+  },
+  {
+   "id": 167316,
+   "route": "posts",
+   "title": "Senior Software Engineer - Confluent at IBM",
+   "link": "https://www.techjobs360.com/senior-software-engineer-confluent-at-ibm/"
+  },
+  {
+   "id": 167315,
+   "route": "posts",
+   "title": "Staff Software Engineer I - Confluent at IBM",
+   "link": "https://www.techjobs360.com/staff-software-engineer-i-confluent-at-ibm/"
+  },
+  {
+   "id": 167314,
+   "route": "posts",
+   "title": "Software Engineer - Confluent at IBM",
+   "link": "https://www.techjobs360.com/software-engineer-confluent-at-ibm/"
+  },
+  {
+   "id": 167313,
+   "route": "posts",
+   "title": "Data Engineer at IBM",
+   "link": "https://www.techjobs360.com/data-engineer-at-ibm/"
+  },
+  {
+   "id": 167310,
+   "route": "posts",
+   "title": "Senior Software Engineer - Confluent Kora at IBM",
+   "link": "https://www.techjobs360.com/senior-software-engineer-confluent-kora-at-ibm/"
+  },
+  {
+   "id": 167308,
+   "route": "posts",
+   "title": "Application Developer-Azure Cloud FullStack at IBM",
+   "link": "https://www.techjobs360.com/application-developer-azure-cloud-fullstack-at-ibm/"
+  },
+  {
+   "id": 167307,
+   "route": "posts",
+   "title": "Application Developer-Cloud FullStack at IBM",
+   "link": "https://www.techjobs360.com/application-developer-cloud-fullstack-at-ibm/"
+  },
+  {
+   "id": 167305,
+   "route": "posts",
+   "title": "Senior Software Engineer - Confluent Kafka at IBM",
+   "link": "https://www.techjobs360.com/senior-software-engineer-confluent-kafka-at-ibm/"
+  },
+  {
+   "id": 167302,
+   "route": "posts",
+   "title": "Senior Software Engineer at Wise",
+   "link": "https://www.techjobs360.com/senior-software-engineer-at-wise/"
+  },
+  {
+   "id": 167301,
+   "route": "posts",
+   "title": "Software Developer (Dot Net) at Charles Schwab India",
+   "link": "https://www.techjobs360.com/software-developer-dot-net-at-charles-schwab-india/"
+  },
+  {
+   "id": 167299,
+   "route": "posts",
+   "title": "Software Developer (Java) at Charles Schwab India",
+   "link": "https://www.techjobs360.com/software-developer-java-at-charles-schwab-india/"
+  },
+  {
+   "id": 167279,
+   "route": "posts",
+   "title": "(IND) Software Engineer III at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/ind-software-engineer-iii-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 167277,
+   "route": "posts",
+   "title": "SOFTWARE ENGINEER III - IOS at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/software-engineer-iii-ios-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 167276,
+   "route": "posts",
+   "title": "SOFTWARE ENGINEER III at Walmart Global Tech India",
+   "link": "https://www.techjobs360.com/software-engineer-iii-at-walmart-global-tech-india/"
+  },
+  {
+   "id": 170615,
+   "route": "posts",
+   "title": "Subject Matter Expert at Orange Business",
+   "link": "https://www.techjobs360.com/subject-matter-expert-at-orange-business/"
+  },
+  {
+   "id": 170612,
+   "route": "posts",
+   "title": "Specialist - SAP-SAP ABAP Modeling at Bristlecone",
+   "link": "https://www.techjobs360.com/specialist-sap-sap-abap-modeling-at-bristlecone/"
+  },
+  {
+   "id": 170609,
+   "route": "posts",
+   "title": "Engineering Executive at Marriott",
+   "link": "https://www.techjobs360.com/engineering-executive-at-marriott/"
+  },
+  {
+   "id": 170607,
+   "route": "posts",
+   "title": "Lead Engineer ICT/ ELV - Data Center - Chennai / Noida / Mumbai / Hyderabad at Ramboll",
+   "link": "https://www.techjobs360.com/lead-engineer-ict-elv-data-center-chennai-noida-mumbai-hyderabad-at-ramboll/"
+  },
+  {
+   "id": 170604,
+   "route": "posts",
+   "title": "Senior Mechanical & HVAC Engineer – Data Center - Chennai / Noida / Hyderabad at Ramboll",
+   "link": "https://www.techjobs360.com/senior-mechanical-hvac-engineer-data-center-chennai-noida-hyderabad-at-ramboll/"
+  },
+  {
+   "id": 170601,
+   "route": "posts",
+   "title": "MDM-INTUNE at Zensar",
+   "link": "https://www.techjobs360.com/mdm-intune-at-zensar/"
+  }
+ ],
+ "kept": [
+  {
+   "id": 168627,
+   "title": "The Math Doesn't Add Up: The Brutal Reality of Surviving on a 3.5 LPA Package in Bangalore",
+   "why": "not a job post"
+  },
+  {
+   "id": 19981,
+   "title": "Top 10 Tech Jobs in India 2026: Roles, Salaries & How to Get Hired",
+   "why": "not a job post"
+  }
+ ]
+}
