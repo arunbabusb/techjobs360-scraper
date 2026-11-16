@@ -1559,19 +1559,66 @@ def draft_no_apply(args):
     log(f"{'Would draft' if args.dry_run else 'Drafted'} {len(out['drafted'])} of {out['listed']}; kept {len(out['kept'])}.")
 
 
+CARDS_NAME = "TJ360 - category job cards"
+
+
+def _category_cards(args, live):
+    """Install the category job-card layout (snippets/category_job_cards.php). Preview = only with ?tj360_preview=1."""
+    code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "category_job_cards.php"), encoding="utf-8").read()
+    flag = "define( 'TJ360_CARDS_LIVE', false );"
+    assert flag in code
+    if live:
+        code = code.replace(flag, "define( 'TJ360_CARDS_LIVE', true );")
+    if args.dry_run:
+        log(f"[DRY RUN] would save '{CARDS_NAME}' ({'LIVE' if live else 'preview only'}), {len(code)} bytes.")
+        return
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == CARDS_NAME), None)
+    body = {"name": CARDS_NAME, "code": code, "scope": "front-end", "active": True,
+            "desc": "Job-card layout for category pages (approved by Arun 16 Nov 2026). Undo: deactivate."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} '{CARDS_NAME}' saved: active={saved.get('active')}, mode={'LIVE' if live else 'preview'}")
+    if not saved.get("active"):
+        print("::error::category cards snippet is not active")
+        raise SystemExit(1)
+    if live:
+        purge_cache(args)
+
+
+def category_cards_preview(args):
+    _category_cards(args, live=False)
+
+
+def category_cards_live(args):
+    _category_cards(args, live=True)
+
+
+def category_cards_off(args):
+    """Undo: switch the category job-card layout off and purge the cache."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == CARDS_NAME), None)
+    if existing and not args.dry_run:
+        _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
+        purge_cache(args)
+    log(f"Category cards: {'switched off' if existing else 'not installed'}.")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
+     "category-cards-live": category_cards_live, "category-cards-off": category_cards_off}[args.task](args)
 
 
 if __name__ == "__main__":
