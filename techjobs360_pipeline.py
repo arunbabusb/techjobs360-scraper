@@ -1096,6 +1096,13 @@ def run_pipeline():
         if job_exists(full_title, job_dict.get('apply_url')):
             continue
         log(f"Processing Direct Scraped job: {full_title}")
+        if not job_dict.get('description') and job_dict.get('_sr_detail'):
+            try:
+                import ats_scraper
+                job_dict['description'] = ats_scraper.fetch_detail_description(job_dict)
+                log(f"  SmartRecruiters body: {len(job_dict['description'])} chars")
+            except Exception as e:
+                log(f"  SmartRecruiters body not fetched: {e}")
         success = publish_job_post(job_dict, cat_map)
         if success:
             direct_published += 1
