@@ -1192,7 +1192,7 @@ add_action( 'rest_api_init', function () {
                     }
                 }
             }
-            foreach ( (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%tj360%' AND option_name NOT LIKE '%transient%' LIMIT 60" ) as $n ) {
+            foreach ( (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'tj360apify%' LIMIT 40" ) as $n ) {
                 $v = maybe_unserialize( get_option( $n ) );
                 if ( is_array( $v ) ) {
                     $keep = array();
@@ -1203,7 +1203,7 @@ add_action( 'rest_api_init', function () {
                 }
                 if ( preg_match( '/log/i', $n ) ) {
                     $raw = is_array( $v ) ? $v : preg_split( '/\r?\n/', (string) $v );
-                    $out['log_tail'][ $n ] = array_map( function ( $x ) use ( $scrub ) { return substr( $scrub( is_scalar( $x ) ? $x : wp_json_encode( $x ) ), 0, 300 ); }, array_slice( (array) $raw, -40 ) );
+                    $out['log_tail'][ $n ] = array_map( function ( $x ) use ( $scrub ) { return substr( $scrub( is_scalar( $x ) ? $x : wp_json_encode( $x ) ), 0, 300 ); }, array_slice( array_values( array_filter( (array) $raw, function ( $x ) { return false === strpos( is_scalar( $x ) ? $x : wp_json_encode( $x ), 'Sitemap ping' ); } ) ), -60 ) );
                     $out['options'][ $n ] = '(log, see log_tail)';
                 }
             }
