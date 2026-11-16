@@ -45,6 +45,7 @@ jobs:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           ARGS=""
@@ -52,7 +53,9 @@ jobs:
           if [ -n "${{ inputs.limit }}" ]; then ARGS="$ARGS --limit ${{ inputs.limit }}"; fi
           python expire_closed_jobs.py $ARGS
           # Imported openings the employer posted 45+ days ago (see site_ops.stale_imports).
-          python site_ops.py stale-imports $(echo "$ARGS" | grep -o -- '--dry-run')
+          # Best effort: an Apify outage must not stop the expiry tally below from being saved.
+          python site_ops.py stale-imports $(echo "$ARGS" | grep -o -- '--dry-run') \
+            || echo "::warning::stale-imports failed; expiry state is still saved."
 
       # The confirmation tally must survive between runs, otherwise every run
       # starts from zero and CONFIRMATIONS_REQUIRED can never be reached.
