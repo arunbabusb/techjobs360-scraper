@@ -1116,6 +1116,9 @@ def ads_check(_args):
             row["loader_tags"] = [t[:300] for t in loaders[:3]]
             row["client_ids"] = sorted(set(re.findall(r"ca-pub-\d+", page)))
             row["ins_slots"] = len(re.findall(r"<ins\b[^>]*class=[\"'][^\"']*adsbygoogle", page, re.I))
+            ins_tags = re.findall(r"<ins\b[^>]*adsbygoogle[^>]*>", page, re.I | re.S)
+            row["ins_tags"] = [re.sub(r"\s+", " ", t)[:300] for t in ins_tags[:5]]
+            row["ad_slot_ids"] = re.findall(r"data-ad-slot=[\"']([^\"']*)[\"']", " ".join(ins_tags))
             row["push_calls"] = len(re.findall(r"adsbygoogle\s*=\s*window\.adsbygoogle", page))
             row["auto_ads_hint"] = "enable_page_level_ads" in page or "google_ad_client" in page
             row["ad_inserter_blocks"] = len(re.findall(r"class=[\"'][^\"']*code-block", page))
