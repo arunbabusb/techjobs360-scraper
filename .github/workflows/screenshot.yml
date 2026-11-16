@@ -1,0 +1,67 @@
+name: Screenshot pages
+
+# Takes desktop and phone screenshots of public pages so a layout change can
+# be checked by eye before and after it goes live. Read-only for the site.
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Site paths, space separated (e.g. /category/remote-tech-jobs/?tj360_preview=1)'
+        type: string
+        default: '/category/remote-tech-jobs/'
+      label:
+        description: 'File name prefix'
+        type: string
+        default: 'shot'
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - name: Shoot
+        env:
+          PATHS: ${{ inputs.paths }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from playwright.sync_api import sync_playwright
+          os.makedirs("stats/screens", exist_ok=True)
+          label = re.sub(r"[^a-z0-9_-]", "", os.environ["LABEL"].lower()) or "shot"
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for n, path in enumerate(os.environ["PATHS"].split()):
+                  if not path.startswith("/"):
+                      continue
+                  url = "https://www.techjobs360.com" + path
+                  for kind, vp in (("desktop", {"width": 1280, "height": 900}), ("mobile", {"width": 390, "height": 844})):
+                      ctx = b.new_context(viewport=vp, device_scale_factor=1,
+                                          user_agent="Mozilla/5.0 (tj360-screenshot; +https://www.techjobs360.com)")
+                      pg = ctx.new_page()
+                      try:
+                          pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+                          pg.wait_for_timeout(4000)
+                          h = min(pg.evaluate("document.documentElement.scrollHeight"), 2600)
+                          pg.screenshot(path=f"stats/screens/{label}-{n}-{kind}.png", clip={"x": 0, "y": 0, "width": vp["width"], "height": h})
+                          print("ok", kind, url, h)
+                      except Exception as e:
+                          print("FAILED", kind, url, e)
+                      ctx.close()
+              b.close()
+          PY
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain stats/screens)" ]; then exit 0; fi
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/screens
+          git commit -m "chore: page screenshots [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
