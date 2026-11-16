@@ -13,7 +13,8 @@ scope https://www.googleapis.com/auth/indexing. Nothing secret is stored.
 State: stats/indexing_state.json keeps which URLs were sent (so each URL is
 sent once per state), and stats/google_indexing.json is the last run's report.
 Quota: the API allows 200 publish requests a day by default; we use at most
-INDEXING_MAX (default 150).
+INDEXING_MAX (default 90) a run, two runs a day. The 45-day window
+also backfills older live listings over the first few days.
 """
 import json
 import os
@@ -27,8 +28,8 @@ from techjobs360_pipeline import WP_URL, wp_headers
 API = "https://indexing.googleapis.com/v3/urlNotifications:publish"
 STATE = "stats/indexing_state.json"
 REPORT = "stats/google_indexing.json"
-MAX = int(os.getenv("INDEXING_MAX", "150"))
-DAYS = int(os.getenv("INDEXING_DAYS", "3"))
+MAX = int(os.getenv("INDEXING_MAX", "90"))
+DAYS = int(os.getenv("INDEXING_DAYS", "45"))
 
 
 def wp(path):
