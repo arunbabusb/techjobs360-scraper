@@ -14,6 +14,7 @@ branch, not in `main`.
 | `article_images.yml` | `40 1 * * *` | `article_cards.py` |
 | `daily_bot.yml` | `0 4 * * *` | `daily_news_bot.py` |
 | `techjobs360_autopilot.yml` | `17 */2 * * *` (off minute 0, where GitHub drops runs) | `techjobs360_pipeline.py`, `techjobs360_blog_engine.py`, `gsc_auto_sentinel.py` |
+| `google_indexing.yml` | `23 6,14 * * *` | `google_indexing.py` (Indexing API: new jobs URL_UPDATED, drafted/expired URL_DELETED; keyless) |
 | `site_ops.yml` | `15 2 * * 1` | `site_ops.py report` and `analytics_export.py` → commit `stats/site_stats.json`, `stats/gsc.json`, `stats/ga.json` for the Monday growth review |
 
 Removed 2026-10-18: `jobs_autopilot.yml` ("Autonomous Cloud Scraper & Publisher").
