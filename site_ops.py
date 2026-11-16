@@ -1365,6 +1365,19 @@ def ad_slot(args):
     sn, _ = _req("GET", "/code-snippets/v1/snippets/206")
     code = sn.get("code") or ""
     if f'data-ad-slot="{AD_SLOT_ID}"' in code:
+        if not sn.get("active"):
+            # A code-only update leaves the snippet switched off; switch it back on.
+            saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"active": True})
+            log(f"Snippet 206 was inactive; reactivated: active={saved.get('active')}")
+            if not saved.get("active"):
+                print("::error::Snippet 206 is still INACTIVE")
+                raise SystemExit(1)
+            try:
+                urllib.request.urlopen(urllib.request.Request(f"{WP_URL}/wp-json/litespeed/v1/purge_all", headers=wp_headers(), method="POST"), timeout=30)
+                log("Page cache purged.")
+            except Exception as e:
+                log(f"Cache purge not available ({type(e).__name__}).")
+            return
         log("Snippet 206 already carries the ad slot; nothing to do.")
         return
     n = code.count(AD_CLIENT_LINE)
@@ -1378,7 +1391,10 @@ def ad_slot(args):
     os.makedirs("backups", exist_ok=True)
     with open("backups/snippet_206_before_ad_slot.php", "w", encoding="utf-8") as f:
         f.write(code)
-    saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"code": new})
+    saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"code": new, "active": True})
+    if not saved.get("active"):
+        saved2, _ = _req("POST", "/code-snippets/v1/snippets/206", {"active": True})
+        saved["active"] = saved2.get("active")
     ok = (saved.get("code") or "") == new and saved.get("active")
     log(f"Snippet 206 saved: code matches={ (saved.get('code') or '') == new }, active={saved.get('active')}")
     if not ok:
