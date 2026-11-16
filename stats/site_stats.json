@@ -1,26 +1,25 @@
 {
- "generated_at": "2026-11-09T09:44:35+00:00",
+ "generated_at": "2026-11-16T03:19:56+00:00",
  "totals": {
-  "job_listings": 785,
-  "posts": 1011
+  "job_listings": 810,
+  "posts": 1078
  },
  "jobs_per_day": {
-  "2026-10-25": 9,
-  "2026-10-26": 31,
-  "2026-10-27": 26,
-  "2026-10-28": 42,
-  "2026-10-29": 34,
-  "2026-10-30": 29,
-  "2026-10-31": 17,
   "2026-11-01": 9,
   "2026-11-02": 28,
   "2026-11-03": 37,
-  "2026-11-04": 71,
+  "2026-11-04": 69,
   "2026-11-05": 15,
-  "2026-11-06": 16,
-  "2026-11-07": 8,
+  "2026-11-06": 15,
+  "2026-11-07": 7,
   "2026-11-08": 5,
-  "2026-11-09": 8
+  "2026-11-09": 9,
+  "2026-11-10": 18,
+  "2026-11-11": 23,
+  "2026-11-12": 20,
+  "2026-11-13": 8,
+  "2026-11-15": 1,
+  "2026-11-16": 1
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -32,7 +31,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 18
+   "count": 13
   },
   {
    "id": 403,
@@ -44,19 +43,19 @@
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 22
+   "count": 18
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 4
+   "count": 3
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 43
+   "count": 39
   }
  ],
  "active_plugins": [
@@ -68,7 +67,7 @@
   "RaraTheme Companion 1.4.4",
   "Regions for WP Job Manager 1.18.4",
   "TJ360 Apify Importer 1.6.2",
-  "WP Job Manager 2.4.10",
+  "WP Job Manager 2.4.11",
   "WPJM Extra Fields 1.3.0",
   "WPJM Google Indexing API Integration 2.0.4",
   "Webpushr Push Notifications 4.41.0"
@@ -186,7 +185,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 186921,
+   "id": 187225,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -212,7 +211,7 @@
    ]
   },
   {
-   "id": 186931,
+   "id": 187215,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -238,7 +237,7 @@
    ]
   },
   {
-   "id": 186929,
+   "id": 187196,
    "jobposting_blocks": [
     {
      "where": "head",
