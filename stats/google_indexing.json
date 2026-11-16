@@ -1,14 +1,8 @@
 {
- "ran_at": "2026-11-16T10:39:16+00:00",
- "updated": 0,
+ "ran_at": "2026-11-16T11:33:22+00:00",
+ "updated": 22,
  "deleted": 0,
- "errors": [
-  {
-   "url": "https://www.techjobs360.com/job/senior-solutions-engineer-at-snowflake/",
-   "code": 403,
-   "error": "{\n  \"error\": {\n    \"code\": 403,\n    \"message\": \"Web Search Indexing API has not been used in project 174735010106 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/indexing.googleapis.com/overview?project=174735010106 then retry. If you enabled this API r"
-  }
- ],
+ "errors": [],
  "skipped_already_sent": 0,
- "result": "errors"
+ "result": "ok"
 }
