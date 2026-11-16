@@ -516,8 +516,36 @@ def scrape_company(entry):
             "experience_level": guess_experience_level(title),
             "source_ats": ats,
             "domain": domain,
+            "_sr_detail": r.get("_sr_detail") or "",
         })
     return jobs, "ok"
+
+
+def fetch_detail_description(job):
+    """Fill an empty description from the ATS detail endpoint (SmartRecruiters).
+
+    The SmartRecruiters list endpoint has no body, so those jobs were published
+    with only "The employer's posting has the full description" -- a thin page
+    for Google for Jobs. Called only for jobs about to be published, so it costs
+    one request per published job. Returns "" on any problem (never raises).
+    """
+    url = job.get("_sr_detail") or ""
+    if job.get("description") or not url:
+        return job.get("description") or ""
+    data = _get_json(url, retries=1)
+    try:
+        sections = ((data or {}).get("jobAd") or {}).get("sections") or {}
+        parts = []
+        for key in ("jobDescription", "qualifications", "additionalInformation"):
+            sec = sections.get(key) or {}
+            text = (sec.get("text") or "").strip()
+            if text:
+                heading = html.escape((sec.get("title") or "").strip())
+                parts.append((f"<h3>{heading}</h3>" if heading else "") + text)
+        return "\n".join(parts)
+    except Exception as e:
+        log(f"    SmartRecruiters detail unreadable for {url}: {e}")
+        return ""
 
 
 def dedupe(jobs):
