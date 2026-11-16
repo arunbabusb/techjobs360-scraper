@@ -143,6 +143,32 @@ def export_ga(token):
     out = {"property": prop,
            "daily": sorted(report(["date"], ["activeUsers", "sessions", "screenPageViews"]), key=lambda r: r["date"]),
            "channels": report(["sessionDefaultChannelGroup"], ["sessions"], 20)}
+    # Last 7 days by where and how visits arrive: tells real readers from bot traffic
+    # (bots: one country/city, one browser, ~0 engagement, 1 page a visit).
+    try:
+        rng7 = [{"startDate": "7daysAgo", "endDate": "yesterday"}]
+
+        def report7(dims, limit=15):
+            r = requests.post(url, headers=h, timeout=60, json={
+                "dateRanges": rng7, "dimensions": [{"name": d} for d in dims],
+                "metrics": [{"name": m} for m in ("sessions", "engagedSessions", "averageSessionDuration", "screenPageViews")],
+                "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}], "limit": limit})
+            r.raise_for_status()
+            data = r.json()
+            names = [d["name"] for d in data.get("dimensionHeaders", [])] + [m["name"] for m in data.get("metricHeaders", [])]
+            return [dict(zip(names, [v["value"] for v in row.get("dimensionValues", [])] +
+                             [round(float(v["value"]), 1) for v in row.get("metricValues", [])])) for row in data.get("rows", [])]
+
+        out["breakdown_7d"] = {
+            "country": report7(["country"]),
+            "city": report7(["country", "city"]),
+            "device": report7(["deviceCategory", "operatingSystem", "browser"]),
+            "source": report7(["sessionSource", "sessionMedium"]),
+            "landing": report7(["landingPagePlusQueryString"], 20),
+            "by_day_country": report7(["date", "country"], 40),
+        }
+    except Exception as e:
+        out["breakdown_7d"] = f"unavailable: {str(e)[:200]}"
     try:
         out["adsense_daily"] = sorted(report(["date"], ["totalAdRevenue", "publisherAdImpressions", "publisherAdClicks"]),
                                       key=lambda r: r["date"])

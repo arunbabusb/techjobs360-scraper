@@ -1432,19 +1432,134 @@ def purge_cache(_args):
     log(f"Cache purge: {res} ({note})")
 
 
+SR_POINTER = re.compile(r"<p>The employer(?:'|&#8217;|’)s posting has the full description\. Open it from the\s*"
+                        r"<a\b[^>]*href=\"([^\"]+)\"[^>]*>apply link</a>\.</p>")
+SR_URL = re.compile(r"https://jobs\.smartrecruiters\.com/([^/?#\"]+)/(\d+)")
+
+
+def sr_backfill(args):
+    """Give live SmartRecruiters job pages the employer's description.
+
+    Until PR #296 (2026-11-16) ServiceNow, Bosch and other SmartRecruiters jobs
+    were published with one line, "The employer's posting has the full
+    description", instead of the description. This finds published posts and
+    job listings that still carry that line with a SmartRecruiters apply link,
+    reads the posting from SmartRecruiters' public API and replaces only that
+    line with the employer's text (same formatter and word cap as new jobs).
+    A posting SmartRecruiters no longer serves is left alone (the retire job
+    handles closed roles). Undo: WordPress keeps the previous revision.
+    """
+    import time
+    import ats_scraper
+    from deep_job_masterclass_engine import _description_html
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
+           "found": 0, "updated": [], "gone": [], "other_ats": 0, "errors": []}
+    cache = {}
+    for route in ("job-listings", "posts"):
+        page = 1
+        while page <= 40:
+            try:
+                items, _ = _req("GET", f"/wp/v2/{route}?status=publish&per_page=50&page={page}&context=edit"
+                                       "&_fields=id,link,content")
+            except urllib.error.HTTPError as e:
+                if e.code == 400:
+                    break
+                raise
+            if not items:
+                break
+            for it in items:
+                raw = (it.get("content") or {}).get("raw") or ""
+                m = SR_POINTER.search(raw)
+                if not m:
+                    continue
+                apply_url = html.unescape(m.group(1))
+                sr = SR_URL.search(apply_url)
+                if not sr:
+                    out["other_ats"] += 1
+                    continue
+                out["found"] += 1
+                detail = f"https://api.smartrecruiters.com/v1/companies/{sr.group(1)}/postings/{sr.group(2)}"
+                if detail not in cache:
+                    cache[detail] = ats_scraper.fetch_detail_description({"_sr_detail": detail, "description": ""})
+                    time.sleep(0.4)
+                body, words = _description_html(cache[detail], apply_url)
+                if words < 40:
+                    out["gone"].append({"id": it["id"], "route": route, "link": it.get("link")})
+                    continue
+                new = raw[:m.start()] + body + raw[m.end():]
+                try:
+                    if not args.dry_run:
+                        _req("POST", f"/wp/v2/{route}/{it['id']}", {"content": new})
+                    out["updated"].append({"id": it["id"], "route": route, "link": it.get("link"), "words": words})
+                except Exception as e:
+                    out["errors"].append({"id": it["id"], "route": route, "error": str(e)[:160]})
+            if len(items) < 50:
+                break
+            page += 1
+    path = os.path.join(os.path.dirname(STATS_PATH), "sr_backfill.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"SmartRecruiters backfill: found {out['found']}, {'would update' if args.dry_run else 'updated'} "
+        f"{len(out['updated'])}, posting gone {len(out['gone'])}, errors {len(out['errors'])}, other ATS {out['other_ats']}.")
+
+
+NOT_JOBS = {168627, 19981}  # editorial articles that share the old template; never draft these
+
+
+def draft_no_apply(args):
+    """Draft the old-template job posts that have no way to apply.
+
+    stats/rebuild_report.json lists published posts on the pre-October template
+    that carry no employer apply link (checked live 16 Nov: no Apply button,
+    generic text, "Verified Opening" claims, many Germany roles). Arun approved
+    unpublishing them on 2026-11-16. Each post is re-read first and is drafted
+    only if it is still published, its title is "<role> at <company>", and it
+    still has no apply link. Two editorial articles in the list are excluded.
+    The list goes to stats/drafted_no_apply.json. Undo: publish the post again.
+    """
+    rep_path = os.path.join(os.path.dirname(STATS_PATH), "rebuild_report.json")
+    todo = json.load(open(rep_path, encoding="utf-8")).get("skipped_no_apply_link") or []
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
+           "listed": len(todo), "drafted": [], "kept": []}
+    for row in todo:
+        pid, route = row.get("id"), row.get("route") or "posts"
+        if pid in NOT_JOBS or " at " not in (row.get("title") or ""):
+            out["kept"].append({"id": pid, "title": row.get("title"), "why": "not a job post"})
+            continue
+        try:
+            it, _ = _req("GET", f"/wp/v2/{route}/{pid}?context=edit&_fields=id,status,link,title,content,meta")
+        except Exception as e:
+            out["kept"].append({"id": pid, "title": row.get("title"), "why": f"unreadable: {str(e)[:80]}"})
+            continue
+        raw = (it.get("content") or {}).get("raw") or ""
+        meta = it.get("meta") if isinstance(it.get("meta"), dict) else {}
+        has_apply = str(meta.get("_application") or "").startswith("http") or re.search(r'href="https?://[^"]+"[^>]*>\s*Apply', raw)
+        if it.get("status") != "publish" or has_apply:
+            out["kept"].append({"id": pid, "title": row.get("title"),
+                                "why": "has an apply link now" if has_apply else f"status {it.get('status')}"})
+            continue
+        if not args.dry_run:
+            _req("POST", f"/wp/v2/{route}/{pid}", {"status": "draft"})
+        out["drafted"].append({"id": pid, "route": route, "title": row.get("title"), "link": it.get("link")})
+    path = os.path.join(os.path.dirname(STATS_PATH), "drafted_no_apply.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"{'Would draft' if args.dry_run else 'Drafted'} {len(out['drafted'])} of {out['listed']}; kept {len(out['kept'])}.")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply}[args.task](args)
 
 
 if __name__ == "__main__":
