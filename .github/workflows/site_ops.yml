@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync, ad-slot]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'
@@ -91,9 +91,9 @@ jobs:
 
       - name: Commit report
         run: |
-          if [ -z "$(git status --porcelain stats/)" ]; then echo "No change"; exit 0; fi
+          if [ -z "$(git status --porcelain stats/ backups/)" ]; then echo "No change"; exit 0; fi
           git config user.name "techjobs360-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add stats/*.json
+          git add stats/*.json; [ -d backups ] && git add backups/ || true
           git commit -m "chore: update site stats [skip ci]"
           git pull --rebase origin main && git push

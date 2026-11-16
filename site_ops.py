@@ -1347,19 +1347,63 @@ def apify_sync(args):
         log(f"Wrote {path}: {out.get('result') or out.get('error')}")
 
 
+AD_SLOT_ID = os.getenv("TJ360_AD_SLOT", "8878282853")  # AdSense display unit "TJ360 Sidebar" (Arun, 2026-11-16)
+AD_CLIENT_LINE = """data-ad-client="' . $pub_id . '\""""
+
+
+def ad_slot(args):
+    """Give the 3 AdSense units on job and post pages a real ad unit ID.
+
+    Snippet 206 (v8.1.0, live only) prints three <ins class="adsbygoogle"> units
+    (top, mid-content, bottom) with data-ad-client but no data-ad-slot, so
+    AdSense has no ad unit to fill them with: ~1 ad impression per 300 page
+    views. This inserts data-ad-slot after each data-ad-client line in snippet
+    206 -- a text insertion, nothing else in the snippet changes -- saves the
+    previous code to backups/snippet_206_before_ad_slot.php, and purges the
+    page cache. Undo: restore that file into snippet 206.
+    """
+    sn, _ = _req("GET", "/code-snippets/v1/snippets/206")
+    code = sn.get("code") or ""
+    if f'data-ad-slot="{AD_SLOT_ID}"' in code:
+        log("Snippet 206 already carries the ad slot; nothing to do.")
+        return
+    n = code.count(AD_CLIENT_LINE)
+    log(f"Snippet 206: {len(code)} bytes, {n} ad units without a slot.")
+    if n != 3:
+        raise SystemExit(f"Expected 3 ad units, found {n}; not changing anything.")
+    new = code.replace(AD_CLIENT_LINE, AD_CLIENT_LINE + f'\n             data-ad-slot="{AD_SLOT_ID}"')
+    if args.dry_run:
+        log(f"[DRY RUN] would add data-ad-slot=\"{AD_SLOT_ID}\" to {n} units.")
+        return
+    os.makedirs("backups", exist_ok=True)
+    with open("backups/snippet_206_before_ad_slot.php", "w", encoding="utf-8") as f:
+        f.write(code)
+    saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"code": new})
+    ok = (saved.get("code") or "") == new and saved.get("active")
+    log(f"Snippet 206 saved: code matches={ (saved.get('code') or '') == new }, active={saved.get('active')}")
+    if not ok:
+        print("::error::Snippet 206 did not save as expected; restore backups/snippet_206_before_ad_slot.php")
+        raise SystemExit(1)
+    try:
+        urllib.request.urlopen(urllib.request.Request(f"{WP_URL}/wp-json/litespeed/v1/purge_all", headers=wp_headers(), method="POST"), timeout=30)
+        log("Page cache purged.")
+    except Exception as e:
+        log(f"Cache purge via REST not available ({type(e).__name__}); pages refresh as the cache expires.")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot}[args.task](args)
 
 
 if __name__ == "__main__":
