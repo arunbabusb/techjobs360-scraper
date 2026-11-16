@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-10-26T03:30:59+00:00",
+ "checked_at": "2026-11-16T09:44:30+00:00",
  "pages": [
   {
    "url": "https://www.techjobs360.com//",
@@ -13,7 +13,7 @@
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 255263
+   "bytes": 255515
   },
   {
    "url": "https://www.techjobs360.com//jobs/",
@@ -27,7 +27,7 @@
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 254899
+   "bytes": 255989
   },
   {
    "url": "https://www.techjobs360.com//category/mnc-tech-jobs/",
@@ -41,10 +41,10 @@
    "push_calls": 0,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 282573
+   "bytes": 283639
   },
   {
-   "url": "https://www.techjobs360.com/job/lead-ai-engr-at-honeywell-aerospace/",
+   "url": "https://www.techjobs360.com/job/senior-solutions-engineer-at-snowflake/",
    "loader_tags": [
     "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
    ],
@@ -55,10 +55,10 @@
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 249789
+   "bytes": 247832
   },
   {
-   "url": "https://www.techjobs360.com/job/associate-director-supply-chain-data-analyst-at-tapi/",
+   "url": "https://www.techjobs360.com/job/controls-design-engineer-at-wabtec/",
    "loader_tags": [
     "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
    ],
@@ -69,10 +69,10 @@
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 246514
+   "bytes": 248635
   },
   {
-   "url": "https://www.techjobs360.com/job/dea-core-cloud-data-engineering-snowflake-developer-at-zensar/",
+   "url": "https://www.techjobs360.com/job/ai-platform-engineer-at-servicenow/",
    "loader_tags": [
     "<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8459363476525914\"\n     crossorigin=\"anonymous\">"
    ],
@@ -83,7 +83,7 @@
    "push_calls": 3,
    "auto_ads_hint": false,
    "ad_inserter_blocks": 1,
-   "bytes": 248675
+   "bytes": 246509
   }
  ],
  "ads_txt_status": 200,
