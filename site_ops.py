@@ -1153,19 +1153,122 @@ def new_jobs(_args):
         json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "jobs": rows}, f, ensure_ascii=False, indent=1)
     log(f"Wrote {path}: {len(rows)} listings")
 
+APIFY_STATUS_NAME = "TJ360 - temporary Apify importer check"
+APIFY_STATUS_CODE = r"""/**
+ * TEMPORARY, read-only (2026-11-16, site_ops.py apify-status). Admins only.
+ * Reports how the TJ360 Apify Importer reads its Apify token (code lines only,
+ * the token itself is never returned: only whether it is set and its length),
+ * its option names, its recent log lines and its cron times. The same run
+ * deactivates this snippet once it has read the result.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/apify-status', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            global $wpdb;
+            $scrub = function ( $s ) {
+                return preg_replace( '/apify_api_[A-Za-z0-9]+/', 'apify_api_[hidden]', (string) $s );
+            };
+            $mask = function ( $k, $v ) use ( $scrub ) {
+                if ( is_array( $v ) || is_object( $v ) ) { return '(array)'; }
+                if ( preg_match( '/key|token|secret|auth|pass/i', (string) $k ) ) {
+                    return '' === (string) $v ? '(empty)' : '(set, ' . strlen( (string) $v ) . ' chars)';
+                }
+                return is_string( $v ) ? substr( $scrub( $v ), 0, 200 ) : $v;
+            };
+            $out = array( 'code' => array(), 'options' => array(), 'constants' => array(), 'log_tail' => array(), 'cron' => array() );
+            $f = WP_PLUGIN_DIR . '/tj360-apify-importer/tj360-apify-importer.php';
+            if ( is_readable( $f ) ) {
+                $lines = file( $f );
+                foreach ( $lines as $i => $l ) {
+                    if ( preg_match( '/function\s+(token|cfg|settings|get_settings|opts|log)\s*\(|define\(|get_option\(|update_option\(|OPT|const\s|api\.apify\.com|Authorization|token=/i', $l ) ) {
+                        $out['code'][] = ( $i + 1 ) . ': ' . substr( rtrim( $scrub( $l ) ), 0, 220 );
+                    }
+                }
+                foreach ( $lines as $i => $l ) {
+                    if ( preg_match( '/function\s+(token|cfg)\s*\(/', $l ) ) {
+                        $out['code_' . ( $i + 1 )] = array_map( function ( $x ) use ( $scrub ) { return rtrim( $scrub( $x ) ); }, array_slice( $lines, $i, 14 ) );
+                    }
+                }
+            }
+            foreach ( (array) $wpdb->get_col( "SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE '%tj360%' AND option_name NOT LIKE '%transient%' LIMIT 60" ) as $n ) {
+                $v = maybe_unserialize( get_option( $n ) );
+                if ( is_array( $v ) ) {
+                    $keep = array();
+                    foreach ( $v as $k => $x ) { $keep[ $k ] = $mask( $k, $x ); }
+                    $out['options'][ $n ] = $keep;
+                } else {
+                    $out['options'][ $n ] = $mask( $n, $v );
+                }
+                if ( preg_match( '/log/i', $n ) ) {
+                    $raw = is_array( $v ) ? $v : preg_split( '/\r?\n/', (string) $v );
+                    $out['log_tail'][ $n ] = array_map( function ( $x ) use ( $scrub ) { return substr( $scrub( is_scalar( $x ) ? $x : wp_json_encode( $x ) ), 0, 300 ); }, array_slice( (array) $raw, -40 ) );
+                    $out['options'][ $n ] = '(log, see log_tail)';
+                }
+            }
+            foreach ( get_defined_constants( true )['user'] ?? array() as $c => $v ) {
+                if ( preg_match( '/^TJ360|APIFY/i', $c ) ) { $out['constants'][ $c ] = $mask( $c, $v ); }
+            }
+            foreach ( (array) _get_cron_array() as $ts => $hooks ) {
+                foreach ( (array) $hooks as $hook => $x ) {
+                    if ( false !== stripos( $hook, 'tj360' ) ) { $out['cron'][ $hook ] = gmdate( 'c', (int) $ts ); }
+                }
+            }
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def _with_temp_snippet(name, code, desc, fn):
+    """Create or update a temporary admin-only snippet, run fn(), then switch the snippet off."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == name), None)
+    body = {"name": name, "code": code, "scope": "global", "active": True, "desc": desc}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    sid = saved.get("id")
+    try:
+        if not saved.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": True})
+        return fn(), f"#{sid} deactivated"
+    finally:
+        try:
+            _req("POST", f"/code-snippets/v1/snippets/{sid}", {"active": False})
+        except Exception as e:
+            log(f"::error::Temporary snippet #{sid} is STILL ACTIVE, deactivate it: {e}")
+
+
+def apify_status(_args):
+    """Read-only: how the TJ360 Apify Importer reads its token, and its recent log (stats/apify_status.json)."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        out["site"], out["temp_snippet"] = _with_temp_snippet(
+            APIFY_STATUS_NAME, APIFY_STATUS_CODE, "Temporary read-only check of the Apify importer. Safe to delete.",
+            lambda: _req("GET", "/tj360/v1/apify-status")[0])
+    except Exception as e:
+        import traceback
+        out["error"] = traceback.format_exc()[-1500:]
+    path = os.path.join(os.path.dirname(STATS_PATH), "apify_status.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: {out.get('temp_snippet')} {out.get('error') or ''}")
+
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs}[args.task](args)
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status}[args.task](args)
 
 
 if __name__ == "__main__":
