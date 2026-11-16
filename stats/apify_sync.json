@@ -1,12 +1,10 @@
 {
- "checked_at": "2026-11-16T09:20:55+00:00",
+ "checked_at": "2026-11-16T09:37:44+00:00",
  "apify_user": "hardworking_chipmunk",
  "temp_snippet": "#329 deactivated",
  "importer": {
-  "changed": true,
-  "saved_ok": true,
-  "old_len": 46,
-  "new_len": 46
+  "changed": false,
+  "reason": "already the same token"
  },
- "result": "updated"
+ "result": "unchanged: already the same token"
 }

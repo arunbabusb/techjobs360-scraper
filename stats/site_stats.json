@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-11-16T03:19:56+00:00",
+ "generated_at": "2026-11-16T09:34:55+00:00",
  "totals": {
-  "job_listings": 810,
-  "posts": 1078
+  "job_listings": 823,
+  "posts": 1091
  },
  "jobs_per_day": {
   "2026-11-01": 9,
@@ -19,7 +19,7 @@
   "2026-11-12": 20,
   "2026-11-13": 8,
   "2026-11-15": 1,
-  "2026-11-16": 1
+  "2026-11-16": 14
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -37,7 +37,7 @@
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 2
+   "count": 4
   },
   {
    "id": 779,
@@ -55,7 +55,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 39
+   "count": 40
   }
  ],
  "active_plugins": [
@@ -185,7 +185,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 187225,
+   "id": 187271,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -211,7 +211,7 @@
    ]
   },
   {
-   "id": 187215,
+   "id": 187268,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -237,7 +237,7 @@
    ]
   },
   {
-   "id": 187196,
+   "id": 187265,
    "jobposting_blocks": [
     {
      "where": "head",
