@@ -1455,16 +1455,28 @@ def sr_backfill(args):
     out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
            "found": 0, "updated": [], "gone": [], "other_ats": 0, "errors": []}
     cache = {}
+    # The free company-board feed (the only source of these pages) started on 19 Oct 2026.
+    since = "2026-10-18T00:00:00"
     for route in ("job-listings", "posts"):
         page = 1
-        while page <= 40:
-            try:
-                items, _ = _req("GET", f"/wp/v2/{route}?status=publish&per_page=50&page={page}&context=edit"
-                                       "&_fields=id,link,content")
-            except urllib.error.HTTPError as e:
-                if e.code == 400:
+        while page <= 80:
+            items = None
+            for attempt in range(3):  # the site is slow on pages of raw content; retry, never crash
+                try:
+                    items, _ = _req("GET", f"/wp/v2/{route}?status=publish&per_page=20&page={page}&context=edit"
+                                           f"&after={since}&_fields=id,link,content", timeout=90)
                     break
-                raise
+                except urllib.error.HTTPError as e:
+                    if e.code == 400:
+                        items = []
+                        break
+                    time.sleep(5)
+                except Exception:
+                    time.sleep(5)
+            if items is None:
+                out["errors"].append({"route": route, "page": page, "error": "page unreadable after 3 tries"})
+                page += 1
+                continue
             if not items:
                 break
             for it in items:
@@ -1493,7 +1505,7 @@ def sr_backfill(args):
                     out["updated"].append({"id": it["id"], "route": route, "link": it.get("link"), "words": words})
                 except Exception as e:
                     out["errors"].append({"id": it["id"], "route": route, "error": str(e)[:160]})
-            if len(items) < 50:
+            if len(items) < 20:
                 break
             page += 1
     path = os.path.join(os.path.dirname(STATS_PATH), "sr_backfill.json")
