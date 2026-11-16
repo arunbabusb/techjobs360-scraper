@@ -677,7 +677,7 @@ def prewarm_litespeed_cache():
     log("Cache pre-warm completed! (Sub-180ms TTFB active).")
 
 def apify_key():
-    return (os.getenv("APIFY_API_KEY") or "apify_api_o4x8Qsu4nvdeeDOhVFusXrWMT7IFvj31eREY").strip()
+    return (os.getenv("APIFY_API_KEY") or "").strip()
 
 
 def fetch_apify_jobs():
