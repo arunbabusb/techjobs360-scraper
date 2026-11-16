@@ -1529,6 +1529,7 @@ def draft_no_apply(args):
     still has no apply link. Two editorial articles in the list are excluded.
     The list goes to stats/drafted_no_apply.json. Undo: publish the post again.
     """
+    import time
     rep_path = os.path.join(os.path.dirname(STATS_PATH), "rebuild_report.json")
     todo = json.load(open(rep_path, encoding="utf-8")).get("skipped_no_apply_link") or []
     out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
@@ -1539,19 +1540,34 @@ def draft_no_apply(args):
             out["kept"].append({"id": pid, "title": row.get("title"), "why": "not a job post"})
             continue
         try:
-            it, _ = _req("GET", f"/wp/v2/{route}/{pid}?context=edit&_fields=id,status,link,title,content,meta")
+            it, _ = _req("GET", f"/wp/v2/{route}/{pid}?context=edit&_fields=id,status,link,title,content,meta", timeout=90)
         except Exception as e:
             out["kept"].append({"id": pid, "title": row.get("title"), "why": f"unreadable: {str(e)[:80]}"})
             continue
         raw = (it.get("content") or {}).get("raw") or ""
         meta = it.get("meta") if isinstance(it.get("meta"), dict) else {}
         has_apply = str(meta.get("_application") or "").startswith("http") or re.search(r'href="https?://[^"]+"[^>]*>\s*Apply', raw)
+        if it.get("status") == "draft" and not has_apply:
+            # Drafted by an earlier run that stopped part-way; keep it in the list.
+            out["drafted"].append({"id": pid, "route": route, "title": row.get("title"), "link": it.get("link")})
+            continue
         if it.get("status") != "publish" or has_apply:
             out["kept"].append({"id": pid, "title": row.get("title"),
                                 "why": "has an apply link now" if has_apply else f"status {it.get('status')}"})
             continue
         if not args.dry_run:
-            _req("POST", f"/wp/v2/{route}/{pid}", {"status": "draft"})
+            done = False
+            for attempt in range(3):  # the site times out under load; a draft is safe to repeat
+                try:
+                    _req("POST", f"/wp/v2/{route}/{pid}", {"status": "draft"}, timeout=90)
+                    done = True
+                    break
+                except Exception:
+                    time.sleep(6)
+            if not done:
+                out["kept"].append({"id": pid, "title": row.get("title"), "why": "site did not answer; try again"})
+                continue
+            time.sleep(1)
         out["drafted"].append({"id": pid, "route": route, "title": row.get("title"), "link": it.get("link")})
     path = os.path.join(os.path.dirname(STATS_PATH), "drafted_no_apply.json")
     with open(path, "w", encoding="utf-8") as f:
