@@ -12,11 +12,12 @@ Brand fixes that need no theme change: tagline, favicon, header logo, banner.
    48px on desktop and 40px on phones. AdSense keyword links are kept out of the
    header: they had turned the tagline into "India's Tech [icon] Career Hub
    [Learn Engineering]" with a Gemini pop-up over the banner on phones.
-4. Homepage banner (--task banner --photo ID). The theme's sample photo (a woman
-   at a laptop, /themes/jobscout/images/banner-image.jpg) is replaced with a free
-   Unsplash photo, cut to the theme's 1920x704 and shaded navy so the white
-   search form stands out. --task banner-preview renders candidates to
-   stats/banner/ to choose from by eye, and touches nothing on the site.
+4. Homepage banner (--task banner). The theme's sample photo (a woman at a
+   laptop, /themes/jobscout/images/banner-image.jpg) is replaced with an original
+   drawing in the logo's navy and lime: a city skyline at night under a network
+   of lit nodes, with calm sky in the middle behind the search form. Drawn here,
+   so there is no licence to track. (Unsplash refused scripted downloads with
+   HTTP 401 on 17 Nov 2026.) --task banner-preview saves it to stats/banner/.
 
 Items 3 and 4 live in one Code Snippet, "TJ360 - header logo and banner": switch
 it off in Snippets and the theme's own header and banner come back unchanged.
@@ -29,10 +30,11 @@ the icon).
 
 import argparse
 import io
+import math
 import os
-import urllib.request
+import random
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 from company_logos import _req
 from techjobs360_pipeline import WP_URL, log
@@ -43,19 +45,8 @@ NAVY, LIME = (22, 33, 84), (132, 204, 22)      # the logo's "TechJobs" and "360"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
 SNIPPET_NAME = "TJ360 - header logo and banner"
-BANNER_SLUG = "techjobs360-banner"
+BANNER_SLUG = "techjobs360-banner-v1"         # bump the version for a new design
 BANNER_W, BANNER_H = 1920, 704                # the theme's custom-header size
-UNSPLASH_DL = "https://unsplash.com/photos/{id}/download?force=true"
-UA = "Mozilla/5.0 (techjobs360 brand_fixes; +https://www.techjobs360.com)"
-# Free photos under the Unsplash License (free for commercial use, no
-# attribution required); photographer kept for the media caption.
-PHOTOS = {
-    "wns5WXFe_9Q": "Mahadev Ittina",       # Bengaluru city, tall buildings
-    "IUpWU_4zttk": "Ankit Oscar Xalxo",    # Bengaluru at night from a rooftop
-    "wycXe2BrKz8": "Kevin Canlas",         # dark desk, laptop and monitor
-    "iOykDIkZLQw": "Unsplash",             # laptop with code on a desk
-    "zE007SNgcdE": "AltumCode",            # laptop showing code
-}
 
 
 def draw_icon():
@@ -76,29 +67,106 @@ def draw_icon():
 
 
 # ---------------------------------------------------------------------------
-# Banner photo
+# Banner
 # ---------------------------------------------------------------------------
 
-def fetch_photo(photo_id):
-    req = urllib.request.Request(UNSPLASH_DL.format(id=photo_id), headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=120) as res:
-        img = Image.open(io.BytesIO(res.read()))
-        img.load()
-    return img.convert("RGB")
+CYAN = (90, 190, 255)
 
 
-def cover(img, w, h, fx=0.5, fy=0.5):
-    """Scale to fill w x h and crop, keeping the point (fx, fy) in view."""
-    scale = max(w / img.width, h / img.height)
-    im = img.resize((max(w, round(img.width * scale)), max(h, round(img.height * scale))), Image.LANCZOS)
-    x, y = int((im.width - w) * fx), int((im.height - h) * fy)
-    return im.crop((x, y, x + w, y + h))
+def _skyline(w, h, s, base_y, min_h, max_h, colour, win_alpha, seed, wmin, wmax):
+    r = random.Random(seed)
+    layer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    x = -20 * s
+    while x < w:
+        bw = r.randint(wmin, wmax) * s
+        bh = r.randint(min_h, max_h) * s
+        mid = 1 - abs((x + bw / 2) - w / 2) / (w / 2)
+        bh = int(bh * (1 - 0.35 * mid ** 2))          # lower in the middle, behind the form
+        top = base_y - bh
+        d.rectangle((x, top, x + bw, h), fill=colour + (255,))
+        if r.random() < 0.3:                          # antenna with a lime light
+            ax = x + bw // 2
+            d.rectangle((ax - 2 * s, top - 40 * s, ax + 2 * s, top), fill=colour + (255,))
+            d.ellipse((ax - 4 * s, top - 46 * s, ax + 4 * s, top - 38 * s), fill=LIME + (230,))
+        if r.random() < 0.25:                         # stepped roof
+            d.rectangle((x + bw * 0.2, top - 26 * s, x + bw * 0.8, top), fill=colour + (255,))
+        for wy in range(int(top + 16 * s), h, 22 * s):
+            for wx in range(int(x + 12 * s), int(x + bw - 14 * s), 20 * s):
+                if r.random() < 0.38:
+                    c = (255, 214, 140) if r.random() < 0.7 else LIME
+                    d.rectangle((wx, wy, wx + 8 * s, wy + 10 * s), fill=c + (win_alpha,))
+        x += bw + r.randint(4, 18) * s
+    return layer
 
 
-def make_banner(img, shade=0.42, fy=0.5):
-    """1920x704, shaded towards the logo navy so the white search form stands out."""
-    b = cover(img, BANNER_W, BANNER_H, 0.5, fy)
-    return Image.blend(b, Image.new("RGB", b.size, NAVY), shade)
+def draw_banner():
+    """1920x704 night skyline under a network of lit nodes, in the logo's colours."""
+    s = 2                                             # draw at 2x, scale down for smooth edges
+    w, h = BANNER_W * s, BANNER_H * s
+    rnd = random.Random(360)
+
+    def lerp(a, b, t):
+        return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+    sky = Image.new("RGB", (1, h))
+    top, mid, bot = (8, 13, 42), (18, 28, 78), (34, 48, 112)
+    for y in range(h):
+        t = y / (h - 1)
+        sky.putpixel((0, y), lerp(top, mid, t / 0.65) if t < 0.65 else lerp(mid, bot, (t - 0.65) / 0.35))
+    img = sky.resize((w, h))
+
+    glow = Image.new("RGB", (w, h), (0, 0, 0))
+    g = ImageDraw.Draw(glow)
+    g.ellipse((-w * 0.15, h * 0.05, w * 0.45, h * 1.2), fill=(20, 60, 120))
+    g.ellipse((w * 0.62, -h * 0.2, w * 1.15, h * 0.9), fill=(34, 46, 120))
+    glow = glow.filter(ImageFilter.GaussianBlur(220 * s))
+    img = ImageChops.add(img, glow.point(lambda v: int(v * 0.55)))
+
+    over = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(over)
+    step = 34 * s
+    for y in range(step // 2, int(h * 0.72), step):   # faint dot grid
+        for x in range(step // 2, w, step):
+            d.ellipse((x - 1.6 * s, y - 1.6 * s, x + 1.6 * s, y + 1.6 * s), fill=(255, 255, 255, 18))
+    nodes = []                                        # network, denser at the sides
+    while len(nodes) < 70:
+        x, y = rnd.random() * w, rnd.random() * h * 0.62 + h * 0.04
+        if rnd.random() < 0.25 + 0.75 * abs(x - w / 2) / (w / 2):
+            nodes.append((x, y))
+    for i, (x1, y1) in enumerate(nodes):
+        for x2, y2 in nodes[i + 1:]:
+            dist = math.hypot(x2 - x1, y2 - y1)
+            if dist < 230 * s:
+                col = LIME if i % 3 == 0 else CYAN
+                d.line((x1, y1, x2, y2), fill=col + (int(70 * (1 - dist / (230 * s))),), width=int(1.4 * s))
+    for i, (x, y) in enumerate(nodes):
+        r = (2.2 + rnd.random() * 2.4) * s
+        col = LIME if i % 3 == 0 else CYAN
+        d.ellipse((x - r * 3, y - r * 3, x + r * 3, y + r * 3), fill=col + (22,))
+        d.ellipse((x - r, y - r, x + r, y + r), fill=col + (200,))
+    img = Image.alpha_composite(img.convert("RGBA"), over)
+
+    img = Image.alpha_composite(img, _skyline(w, h, s, h, 230, 420, (28, 42, 100), 70, 7, 60, 170))
+    haze = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(haze)
+    for i in range(60):
+        y = h - (330 - i * 2) * s
+        hd.line((0, y, w, y), fill=(120, 170, 255, int(26 * (1 - i / 60))), width=2 * s)
+    img = Image.alpha_composite(img, haze.filter(ImageFilter.GaussianBlur(10 * s)))
+    img = Image.alpha_composite(img, _skyline(w, h, s, h, 110, 260, (15, 23, 62), 150, 11, 80, 200))
+    street = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(street).rectangle((0, h - 4 * s, w, h), fill=LIME + (210,))
+    img = Image.alpha_composite(img, street)
+
+    vig = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(vig).ellipse((-w * 0.25, -h * 0.6, w * 1.25, h * 1.5), fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(160 * s)).point(lambda v: int(90 + v * 165 / 255))
+    img = Image.composite(img, Image.new("RGBA", (w, h), (4, 6, 20, 255)), vig)
+    out = img.convert("RGB").resize((BANNER_W, BANNER_H), Image.LANCZOS)
+    buf = io.BytesIO()
+    out.save(buf, format="JPEG", quality=86, optimize=True, progressive=True)
+    return buf.getvalue()
 
 
 def mock_form(im, x, y, w, h, stacked=False):
@@ -110,36 +178,26 @@ def mock_form(im, x, y, w, h, stacked=False):
     else:
         d.rectangle((x, y, x + w - 60, y + h), fill=(255, 255, 255))
         d.rectangle((x + w - 60, y, x + w, y + h), fill=(43, 208, 100))
-        for n in (1, 2):
-            d.line((x + n * (w - 60) // 3, y + 8, x + n * (w - 60) // 3, y + h - 8), fill=(220, 220, 220))
 
 
-def preview(banner):
-    """Desktop (1200x440) and phone (390x660, the theme crops the middle) side by side."""
+def banner_preview():
+    """The banner at desktop (1200x440) and phone (390x660 middle slice) sizes, with
+    the search form drawn in, saved to stats/banner/ to judge by eye."""
+    os.makedirs("stats/banner", exist_ok=True)
+    data = draw_banner()
+    open("stats/banner/banner.jpg", "wb").write(data)
+    banner = Image.open(io.BytesIO(data)).convert("RGB")
     desk = banner.resize((1200, 440), Image.LANCZOS)
     mock_form(desk, 215, 200, 770, 60)
-    s = 660 / BANNER_H
-    tall = banner.resize((round(BANNER_W * s), 660), Image.LANCZOS)
+    k = 660 / BANNER_H
+    tall = banner.resize((round(BANNER_W * k), 660), Image.LANCZOS)
     phone = tall.crop(((tall.width - 390) // 2, 0, (tall.width - 390) // 2 + 390, 660))
     mock_form(phone, 15, 220, 360, 60, stacked=True)
-    out = Image.new("RGB", (1200 + 20 + 390, 660), (255, 255, 255))
+    out = Image.new("RGB", (1610, 660), (255, 255, 255))
     out.paste(desk, (0, 110))
     out.paste(phone, (1220, 0))
-    return out
-
-
-def banner_preview(ids):
-    os.makedirs("stats/banner", exist_ok=True)
-    for pid in ids:
-        try:
-            img = fetch_photo(pid)
-        except Exception as e:
-            log(f"{pid}: not downloaded ({e}).")
-            continue
-        log(f"{pid}: {img.width}x{img.height}")
-        for shade in (0.42,):
-            preview(make_banner(img, shade)).save(f"stats/banner/{pid}.jpg", quality=80)
-    log("Previews in stats/banner/.")
+    out.save("stats/banner/preview.jpg", quality=85)
+    log(f"Banner {len(data) // 1024} KB; preview in stats/banner/.")
 
 
 # ---------------------------------------------------------------------------
@@ -219,29 +277,19 @@ def header_and_banner(args):
     icons = _req("GET", f"/wp/v2/media?slug={ICON_SLUG}&_fields=id") or []
     icon_id = icons[0]["id"] if icons else 0
     if not icon_id:
-        log("No TJ icon in the media library yet; run the default task first.")
-    banner_id = 0
-    found = _req("GET", f"/wp/v2/media?slug={BANNER_SLUG}&_fields=id,caption") or []
-    if found:
-        banner_id = found[0]["id"]
-    if args.task == "banner" or (args.task == "header" and banner_id):
-        if args.task == "banner":
-            pid = args.photo
-            if pid not in PHOTOS:
-                raise SystemExit(f"--photo must be one of {list(PHOTOS)}")
-            img = make_banner(fetch_photo(pid), args.shade)
-            buf = io.BytesIO()
-            img.save(buf, format="JPEG", quality=82, optimize=True, progressive=True)
-            log(f"Banner from {pid}: {len(buf.getvalue()) // 1024} KB.")
-            if args.apply:
-                slug = f"{BANNER_SLUG}-{pid.lower()}"
-                old = _req("GET", f"/wp/v2/media?slug={slug}&_fields=id") or []
-                banner_id = old[0]["id"] if old else upload_png_or_jpg(
-                    buf.getvalue(), slug, "image/jpeg", "TechJobs360 homepage banner", "",
-                    f"Photo by {PHOTOS[pid]} on Unsplash")
-                log(f"Banner media {banner_id}.")
-            else:
-                banner_id = banner_id or 1
+        log("No TJ icon in the media library yet; run the tagline-icon task first.")
+    found = _req("GET", f"/wp/v2/media?slug={BANNER_SLUG}&_fields=id") or []
+    banner_id = found[0]["id"] if found else 0
+    if args.task == "banner" and not banner_id:
+        data = draw_banner()
+        log(f"Banner drawn: {len(data) // 1024} KB.")
+        if args.apply:
+            banner_id = upload_png_or_jpg(data, BANNER_SLUG, "image/jpeg",
+                                          "TechJobs360 homepage banner", "")
+            log(f"Banner uploaded (media {banner_id}).")
+        else:
+            log("[DRY] would upload the banner.")
+            banner_id = 1
     save_snippet(snippet_code(icon_id, banner_id), args.apply)
 
 
@@ -250,12 +298,10 @@ def main():
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--task", default="tagline-icon",
                     choices=["tagline-icon", "header", "banner-preview", "banner"])
-    ap.add_argument("--photo", default="", help="Unsplash photo id for --task banner.")
-    ap.add_argument("--shade", type=float, default=0.42, help="Navy shade over the banner, 0-1.")
     args = ap.parse_args()
 
     if args.task == "banner-preview":
-        banner_preview(args.photo.split() if args.photo else list(PHOTOS))
+        banner_preview()
         return
     if args.task in ("header", "banner"):
         header_and_banner(args)
