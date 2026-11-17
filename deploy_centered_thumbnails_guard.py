@@ -12,7 +12,7 @@ sys.path.append('C:/Users/arun/OneDrive/Documents/Avoltium.in')
 from generate_discover_brand_logo import generate_discover_brand_card, resolve_brand
 
 wp_url = "https://www.techjobs360.com"
-auth = ("admin", "vgPl O24r nMOq dRF7 GhBN i9l4")
+auth = (os.getenv("TECHJOBS_WP_USERNAME", "admin"), os.getenv("TECHJOBS_WP_APP_PASSWORD", ""))
 headers = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36"
 }
