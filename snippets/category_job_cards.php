@@ -23,6 +23,12 @@ function tj360_cards_applies() {
     return TJ360_CARDS_LIVE || isset( $_GET['tj360_preview'] );
 }
 
+// The theme prints its own breadcrumb and "Category: ..." header above the content; ours replaces them.
+add_filter( 'body_class', function ( $classes ) {
+    if ( tj360_cards_applies() ) { $classes[] = 'tj360-cards-page'; }
+    return $classes;
+} );
+
 function tj360_cards_tile_color( $name ) {
     $colors = array( '#1d4ed8', '#0f766e', '#166534', '#b91c1c', '#7c3aed', '#c2410c', '#0e7490', '#4338ca', '#9d174d', '#3f6212' );
     return $colors[ abs( crc32( strtolower( (string) $name ) ) ) % count( $colors ) ];
@@ -62,8 +68,16 @@ function tj360_cards_card( $post ) {
     $tile_name = $is_job ? $company : $title_full;
     $initial   = strtoupper( function_exists( 'mb_substr' ) ? mb_substr( $tile_name, 0, 1 ) : substr( $tile_name, 0, 1 ) );
 
+    $logo = '';
+    if ( 'job_listing' === $post->post_type && function_exists( 'get_the_company_logo' ) ) {
+        $logo = (string) get_the_company_logo( $post, 'thumbnail' );
+    }
     $h  = '<article class="tj360c-card">';
-    $h .= '<div class="tj360c-tile" aria-hidden="true" style="background:' . esc_attr( tj360_cards_tile_color( $tile_name ) ) . '">' . esc_html( $initial ) . '</div>';
+    if ( '' !== $logo ) {
+        $h .= '<div class="tj360c-tile tj360c-tile-logo"><img src="' . esc_url( $logo ) . '" alt="' . esc_attr( $company ) . ' logo" width="56" height="56" loading="lazy"></div>';
+    } else {
+        $h .= '<div class="tj360c-tile" aria-hidden="true" style="background:' . esc_attr( tj360_cards_tile_color( $tile_name ) ) . '">' . esc_html( $initial ) . '</div>';
+    }
     $h .= '<div class="tj360c-body">';
     $h .= '<h2 class="tj360c-title"><a href="' . esc_url( $link ) . '">' . esc_html( $is_job ? $role : $title_full ) . '</a></h2>';
     if ( $is_job ) {
@@ -83,7 +97,10 @@ function tj360_cards_card( $post ) {
 function tj360_cards_styles() {
     return '<style id="tj360-cards-css">
 .tj360c{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#0f172a;max-width:1160px;margin:0 auto;padding:28px 16px 56px;box-sizing:border-box;width:100%;clear:both}
+.tj360-cards-page #content > header.page-header,.tj360-cards-page .breadcrumb-wrap{display:none!important}
 .tj360c *{box-sizing:border-box}
+.tj360c .tj360c-tile-logo{background:#fff!important;border:1px solid #e2e8f0;padding:6px}
+.tj360c .tj360c-tile-logo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:6px;margin:0!important;display:block}
 .tj360c .tj360c-crumb{margin:0 0 12px!important;font-size:13px!important;color:#475569!important}
 .tj360c .tj360c-crumb a{color:#475569!important;text-decoration:none!important}
 .tj360c .tj360c-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin:0 0 8px}
@@ -147,7 +164,7 @@ add_action( 'template_redirect', function () {
 
     get_header();
     echo tj360_cards_styles();
-    echo '<div class="tj360c">';
+    echo '<div class="tj360c google-anno-skip" data-google-anno-skip="true">';
     echo '<p class="tj360c-crumb"><a href="' . esc_url( home_url( '/' ) ) . '">Home</a> &rsaquo; <a href="' . esc_url( home_url( '/jobs/' ) ) . '">' . esc_html( $base ) . '</a> &rsaquo; ' . esc_html( $term->name ) . '</p>';
     echo '<div class="tj360c-head"><h1 class="tj360c-h1">' . esc_html( $term->name ) . '</h1>';
     echo '<span class="tj360c-count">' . esc_html( number_format_i18n( $total ) ) . ( 1 === $total ? ' listing' : ' listings' ) . '</span></div>';
