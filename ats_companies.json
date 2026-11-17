@@ -646,5 +646,17 @@
     "display_name": "Stryker",
     "ats": "workday",
     "token": "stryker.wd1.myworkdayjobs.com/stryker/StrykerCareers"
+  },
+  {
+    "name": "g2i",
+    "display_name": "G2i",
+    "ats": "ashby",
+    "token": "g2i"
+  },
+  {
+    "name": "invisible",
+    "display_name": "Invisible Technologies",
+    "ats": "greenhouse",
+    "token": "invisible"
   }
 ]
