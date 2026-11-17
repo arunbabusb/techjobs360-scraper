@@ -1,8 +1,10 @@
-name: Brand fixes (tagline and site icon)
+name: Brand fixes (tagline, icon, header logo, banner)
 
-# Sets the site tagline to "India's Tech Career Hub" and replaces the cropped
-# favicon with a square TJ icon. Idempotent. A manual run is a dry run unless
-# "apply" is ticked.
+# tagline-icon: tagline "India's Tech Career Hub" and the square TJ favicon.
+# header: the TJ logo next to the site name in the header.
+# banner: the homepage banner photo (photo = an Unsplash id from brand_fixes.py).
+# banner-preview: renders candidate banners to stats/banner/ (site untouched).
+# Idempotent. A manual run is a dry run unless "apply" is ticked.
 
 on:
   workflow_dispatch:
@@ -11,6 +13,19 @@ on:
         description: 'Apply the changes (leave off for a dry run)'
         type: boolean
         default: false
+      task:
+        description: 'What to do'
+        type: choice
+        options: [tagline-icon, header, banner, banner-preview]
+        default: tagline-icon
+      photo:
+        description: 'Unsplash photo id(s) for banner / banner-preview'
+        type: string
+        default: ''
+      shade:
+        description: 'Navy shade over the banner photo (0-1)'
+        type: string
+        default: '0.42'
 
 concurrency:
   group: techjobs360-site-ops
@@ -19,7 +34,9 @@ concurrency:
 jobs:
   brand:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,5 +53,20 @@ jobs:
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
+          TASK: ${{ inputs.task || 'tagline-icon' }}
+          PHOTO: ${{ inputs.photo }}
+          SHADE: ${{ inputs.shade || '0.42' }}
         run: |
-          if [ "${{ inputs.apply }}" = "true" ]; then python brand_fixes.py --apply; else python brand_fixes.py; fi
+          ARGS=(--task "$TASK" --shade "$SHADE")
+          if [ -n "$PHOTO" ]; then ARGS+=(--photo "$PHOTO"); fi
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS+=(--apply); fi
+          python brand_fixes.py "${ARGS[@]}"
+      - name: Save banner previews
+        if: inputs.task == 'banner-preview'
+        run: |
+          if [ -z "$(git status --porcelain stats/banner)" ]; then exit 0; fi
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/banner
+          git commit -m "chore: banner previews [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
