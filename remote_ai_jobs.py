@@ -5,7 +5,7 @@ WHAT IT DOES
 ------------
 1. Reads Mercor's public job list (the same JSON work.mercor.com/explore loads,
    no login) and keeps the active roles open to people in India.
-2. Publishes each new one as a post in "Remote AI Jobs" plus a WP Job Manager
+2. Publishes each new one as a post in "Worldwide Remote Jobs" plus a WP Job Manager
    listing, with the Apply button on Arun's Mercor referral link.
 3. Takes down (drafts) roles Mercor has closed, so no dead listing stays live.
 4. Rebuilds the /remote-ai-work/ page from ai_platforms.json: one card per
@@ -35,8 +35,8 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from company_logos import _req
-from job_listing_publisher import TAX_CATEGORY, _term_id
+from company_logos import _get_all, _req
+from job_listing_publisher import TAX_CATEGORY
 from techjobs360_pipeline import (
     WP_URL,
     attach_featured_card,
@@ -48,7 +48,12 @@ from techjobs360_pipeline import (
 MERCOR_API = "https://aws.api.mercor.com/work/listings-explore-page"
 PLATFORMS_PATH = "ai_platforms.json"
 LEDGER_PATH = "remote_ai_ledger.json"
-CATEGORY_NAME, CATEGORY_SLUG = "Remote AI Jobs", "remote-ai-jobs"
+CATEGORY_NAME, CATEGORY_SLUG = "Worldwide Remote Jobs", "worldwide-remote-jobs"
+OLD_CATEGORY_SLUG = "remote-ai-jobs"   # first name, 17 Nov 2026; renamed in place
+CATEGORY_DESC = ("Remote AI training and expert jobs open worldwide, India included, paid in US "
+                 "dollars: software, data, engineering, finance, medicine, languages and more, "
+                 "from Mercor and similar platforms.")
+CONTENT_VERSION = 2                   # bump to re-render pages already published
 REMOTE_TECH_CATEGORY = 663          # existing "Remote Tech Jobs" post category
 REMOTE_JOB_TYPE = 51                # existing WP Job Manager "Remote" job type
 HUB_SLUG = "remote-ai-work"
@@ -245,13 +250,14 @@ def job_body(j, ethos=None):
     apply_btn = (f'<p style="margin:22px 0"><a href="{html.escape(j["apply_url"])}" target="_blank" '
                  f'rel="sponsored nofollow noopener" style="{BTN}">Apply on Mercor &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
-            f'Remote AI Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
+            f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
     if ethos:
         more += (f' Not the right fit? <a href="{html.escape(ethos["url"])}" target="_blank" '
                  f'rel="sponsored nofollow noopener">Ethos</a> matches professionals to paid AI '
                  'work from one profile (also a referral link).')
     more += "</p>"
     return "\n".join([
+        '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
         disclosure(),
         f"<ul>{rows}</ul>",
         client,
@@ -263,6 +269,7 @@ def job_body(j, ethos=None):
         "decides who is selected, and pay is agreed with Mercor.</p>",
         apply_btn,
         more,
+        "</div>",
     ])
 
 
@@ -303,12 +310,12 @@ def hub_page(platforms, count):
             f'<a href="{html.escape(p["url"])}" target="_blank" rel="sponsored nofollow noopener" '
             f'style="{BTN}">Join {html.escape(p["name"])} &rarr;</a></div>')
     return "\n".join([
-        "<p>Remote contract work for AI labs, paid in US dollars and open to people in India. "
+        "<p>Remote contract work for AI labs, paid in US dollars and open worldwide, India included. "
         "Companies building AI models pay professionals to check, grade and write training data "
         "in their own field: software, data, engineering, finance, medicine, law, languages and more.</p>",
-        f'<p><a href="{WP_URL}/category/{CATEGORY_SLUG}/">See all {count} open Remote AI Jobs &rarr;</a></p>',
+        f'<p><a href="{WP_URL}/category/{CATEGORY_SLUG}/">See all {count} open Worldwide Remote Jobs &rarr;</a></p>',
         (f'<p style="{BOX}"><strong>Referral disclosure:</strong> the Join buttons below and the Apply '
-         "buttons on our Remote AI Jobs are TechJobs360 referral links. If you are hired through one, "
+         "buttons on our Worldwide Remote Jobs are TechJobs360 referral links. If you are hired through one, "
          "TechJobs360 may receive a referral bonus from that platform. You sign up on the platform's own "
          "site, in the same way as signing up there directly.</p>"),
         *cards,
@@ -325,16 +332,66 @@ def hub_page(platforms, count):
 # WordPress
 # ---------------------------------------------------------------------------
 
-def ensure_post_category():
-    found = _req("GET", f"/wp/v2/categories?slug={CATEGORY_SLUG}") or []
+def _ensure_term(route, name, slug):
+    """Term id for slug; renames the first-named term in place, else creates it."""
+    want = {"name": name, "slug": slug, "description": CATEGORY_DESC}
+    found = _req("GET", f"/wp/v2/{route}?slug={slug}") or []
     if found:
-        return found[0]["id"]
-    made = _req("POST", "/wp/v2/categories", {
-        "name": CATEGORY_NAME, "slug": CATEGORY_SLUG,
-        "description": "Remote AI training jobs paid in US dollars and open to people in India: "
-                       "software, data, engineering, finance, medicine, languages and more."})
-    log(f"Created post category '{CATEGORY_SLUG}' ({made['id']}).")
+        t = found[0]
+        if t.get("name") != name or (t.get("description") or "") != CATEGORY_DESC:
+            _req("POST", f"/wp/v2/{route}/{t['id']}", want)
+        return t["id"]
+    old = _req("GET", f"/wp/v2/{route}?slug={OLD_CATEGORY_SLUG}") or []
+    if old:
+        _req("POST", f"/wp/v2/{route}/{old[0]['id']}", want)
+        log(f"Renamed {route} '{OLD_CATEGORY_SLUG}' -> '{slug}' ({old[0]['id']}).")
+        return old[0]["id"]
+    made = _req("POST", f"/wp/v2/{route}", want)
+    log(f"Created {route} '{slug}' ({made['id']}).")
     return made["id"]
+
+
+def ensure_post_category():
+    return _ensure_term("categories", CATEGORY_NAME, CATEGORY_SLUG)
+
+
+def ensure_job_category():
+    return _ensure_term(TAX_CATEGORY, CATEGORY_NAME, CATEGORY_SLUG)
+
+
+def ensure_menu_link(cat_id, apply):
+    """Header menu: put Worldwide Remote Jobs under Remote Jobs, next to Remote Tech Jobs.
+
+    Adds items only; never deletes or reorders anything already in the menu.
+    """
+    items = _get_all("/wp/v2/menu-items?_fields=id,title,parent,menus,object,object_id,type")
+    parent = next((i for i in items if i.get("type") == "taxonomy" and i.get("object") == "category"
+                   and i.get("object_id") == REMOTE_TECH_CATEGORY and not i.get("parent")), None)
+    if not parent:
+        log("Menu: no top-level Remote Jobs item found; leaving the menu alone.")
+        return
+    kids = [i for i in items if i.get("parent") == parent["id"]]
+    want = [("Remote Tech Jobs (India)", REMOTE_TECH_CATEGORY), (CATEGORY_NAME, cat_id)]
+    for order, (title, object_id) in enumerate(want, start=1):
+        if any(k.get("object_id") == object_id for k in kids):
+            continue
+        if not apply:
+            log(f"[DRY] menu: would add '{title}' under Remote Jobs.")
+            continue
+        _req("POST", "/wp/v2/menu-items", {
+            "title": title, "type": "taxonomy", "object": "category", "object_id": object_id,
+            "menus": parent["menus"], "parent": parent["id"], "menu_order": order, "status": "publish"})
+        log(f"Menu: added '{title}' under Remote Jobs.")
+
+
+def refresh(entry, j, ethos):
+    """Re-render a page published with older content (CONTENT_VERSION)."""
+    body = job_body(j, ethos)
+    if entry.get("post"):
+        _req("POST", f"/wp/v2/posts/{entry['post']}", {"content": body + "\n" + job_schema(j)})
+    if entry.get("listing"):
+        _req("POST", f"/wp/v2/job-listings/{entry['listing']}", {"content": body})
+    entry["v"] = CONTENT_VERSION
 
 
 def post_title(j):
@@ -382,7 +439,7 @@ def retire(entry):
 def upsert_hub(platforms, count, apply):
     content = hub_page(platforms, count)
     existing = _req("GET", f"/wp/v2/pages?slug={HUB_SLUG}&status=publish,draft&context=edit&_fields=id") or []
-    body = {"title": "Remote AI Work: Paid AI Training Jobs Open to India",
+    body = {"title": "Remote AI Work: Paid AI Training Jobs Open Worldwide",
             "slug": HUB_SLUG, "content": content, "status": "publish"}
     if not apply:
         log(f"[DRY] would {'update' if existing else 'create'} /{HUB_SLUG}/ with "
@@ -422,13 +479,24 @@ def main():
             else:
                 log(f"  [DRY] retire {ledger[k].get('title')}")
 
+        post_cat = job_cat = None
+        if args.apply:
+            post_cat = ensure_post_category()
+            job_cat = ensure_job_category()
+        by_id = {j["id"]: j for j in jobs}
+        stale = [k for k, v in ledger.items()
+                 if v.get("status") == "live" and v.get("v") != CONTENT_VERSION and k in by_id]
+        if stale:
+            log(f"{len(stale)} published pages use older content; re-rendering.")
+        for k in stale:
+            if args.apply:
+                try:
+                    refresh(ledger[k], by_id[k], ethos)
+                except urllib.error.HTTPError as e:
+                    log(f"  [FAIL] refresh {ledger[k].get('title')}: HTTP {e.code}")
         new = [j for j in jobs if j["id"] not in ledger
                and not job_exists(post_title(j), j["apply_url"])]
         log(f"{len(new)} new roles not on the site yet; publishing up to {args.limit}.")
-        post_cat = job_cat = None
-        if args.apply and new:
-            post_cat = ensure_post_category()
-            job_cat = _term_id(TAX_CATEGORY, CATEGORY_NAME, CATEGORY_SLUG)
         for j in new[:args.limit]:
             if not args.apply:
                 log(f"  [DRY] {j['title'][:60]:60} {j['pay']:28} {j['open_to']}")
@@ -436,7 +504,8 @@ def main():
             try:
                 post_id, listing_id, link = publish(j, post_cat, job_cat, ethos)
                 ledger[j["id"]] = {"title": j["title"], "post": post_id, "listing": listing_id,
-                                   "status": "live", "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+                                   "status": "live", "v": CONTENT_VERSION,
+                                   "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
                 log(f"  published {j['title'][:60]} -> {link}")
             except urllib.error.HTTPError as e:
                 log(f"  [FAIL] {j['title']}: HTTP {e.code} {e.read()[:160]!r}")
@@ -444,6 +513,10 @@ def main():
                 log(f"  [ERR] {j['title']}: {e}")
         if args.apply:
             save_ledger(ledger)
+        try:
+            ensure_menu_link(post_cat or 0, args.apply)
+        except urllib.error.HTTPError as e:
+            log(f"Menu not updated (HTTP {e.code}); the page still works without it.")
 
     live_count = sum(1 for v in ledger.values() if v.get("status") == "live")
     upsert_hub(platforms, live_count or len(jobs), args.apply)

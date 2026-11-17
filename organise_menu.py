@@ -100,7 +100,10 @@ TARGET_MENU = [
         {"title": "QA & Automation Jobs", "cat": "qa-automation-testing"},
         {"title": "Android & Mobile Jobs", "cat": "android-mobile-developer"},
     ]},
-    {"title": "Remote Jobs", "cat": "remote-tech-jobs"},
+    {"title": "Remote Jobs", "cat": "remote-tech-jobs", "children": [
+        {"title": "Remote Tech Jobs (India)", "cat": "remote-tech-jobs"},
+        {"title": "Worldwide Remote Jobs", "cat": "worldwide-remote-jobs"},
+    ]},
     {"title": "MNC Jobs", "cat": "mnc-tech-jobs", "children": [
         {"title": "Amazon Jobs", "cat": "amazon-jobs"},
         {"title": "TCS Jobs", "cat": "tcs-jobs"},

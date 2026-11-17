@@ -33,8 +33,10 @@ jobs:
         env:
           PYTHONIOENCODING: "utf-8"
         run: python ats_scraper.py --probe
+      # The two steps below page through the live site's whole job list, which is
+      # heavy for the shared host; they run only when started by hand.
       - name: Real logos (dry run)
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
@@ -42,7 +44,7 @@ jobs:
           PYTHONIOENCODING: "utf-8"
         run: python real_logos.py --limit 400
       - name: Remote AI jobs (dry run)
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
