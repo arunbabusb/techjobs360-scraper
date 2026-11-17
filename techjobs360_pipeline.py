@@ -23,7 +23,8 @@ except ImportError:
 
 WP_URL      = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").strip()
 WP_USERNAME = (os.getenv("TECHJOBS_WP_USERNAME") or "admin").strip()
-WP_APP_PASS = (os.getenv("TECHJOBS_WP_APP_PASSWORD") or "vgPl O24r nMOq dRF7 GhBN i9l4").strip()
+# No fallback: a password written here is readable by anyone with the repo.
+WP_APP_PASS = (os.getenv("TECHJOBS_WP_APP_PASSWORD") or "").strip()
 INDEXNOW_KEY = (os.getenv("INDEXNOW_KEY") or "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d").strip()
 TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "984894655:AAHMzMqRzZK6nvh02WotbkFortsLwMJ2sM0").strip()
 TELEGRAM_CHAT_ID   = (os.getenv("TELEGRAM_CHAT_ID") or "-1001183899008").strip()
