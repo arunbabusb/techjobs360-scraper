@@ -42,16 +42,24 @@ jobs:
                   if not path.startswith("/"):
                       continue
                   url = "https://www.techjobs360.com" + path
-                  for kind, vp in (("desktop", {"width": 1280, "height": 900}), ("mobile", {"width": 390, "height": 844})):
+                  for kind, vp in (("desktop", {"width": 1280, "height": 2400}), ("mobile", {"width": 390, "height": 2400})):
                       ctx = b.new_context(viewport=vp, device_scale_factor=1,
                                           user_agent="Mozilla/5.0 (tj360-screenshot; +https://www.techjobs360.com)")
                       pg = ctx.new_page()
                       try:
                           pg.goto(url, wait_until="domcontentloaded", timeout=60000)
                           pg.wait_for_timeout(4000)
-                          h = min(pg.evaluate("document.documentElement.scrollHeight"), 2600)
-                          pg.screenshot(path=f"stats/screens/{label}-{n}-{kind}.png", clip={"x": 0, "y": 0, "width": vp["width"], "height": h})
-                          print("ok", kind, url, h)
+                          pg.screenshot(path=f"stats/screens/{label}-{n}-{kind}.png")
+                          print("ok", kind, url)
+                          if kind == "desktop":
+                              # Where our block sits in the theme's markup: ancestors and what comes before it.
+                              print(pg.evaluate("""() => { const d = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).join('.') : '');
+                                const el = document.querySelector('.tj360c'); if (!el) return 'DOM: no .tj360c';
+                                const out = []; let n = el;
+                                while (n && n.tagName !== 'BODY') { let p = n.previousElementSibling; const sib = [];
+                                  while (p) { sib.push(d(p) + ' [' + (p.innerText || '').trim().slice(0, 50).replace(/\\n/g, ' | ') + ']'); p = p.previousElementSibling; }
+                                  out.push('DOM ' + d(n) + '  <<prev: ' + sib.join('  ;;  ')); n = n.parentElement; }
+                                return out.join('\\n'); }"""))
                       except Exception as e:
                           print("FAILED", kind, url, e)
                       ctx.close()
