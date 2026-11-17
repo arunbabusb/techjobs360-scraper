@@ -3,19 +3,29 @@ Remote AI training jobs (Mercor, micro1) and the /remote-ai-work/ hub page.
 
 WHAT IT DOES
 ------------
-1. Reads the public job lists of Mercor (the JSON work.mercor.com/explore loads)
-   and micro1 (the JSON behind Arun's micro1 referral page), no login, and keeps
-   the active roles open to people in India.
+1. Reads the public job list of each platform whose "jobs_feed" is on (Mercor:
+   the JSON work.mercor.com/explore loads, no login) and keeps the active roles
+   open to people in India. micro1's reader is built but off; see below.
 2. Publishes each new one as a post in "Worldwide Remote Jobs" plus a WP Job Manager
    listing, with the Apply button on Arun's referral link for that platform.
-   New roles alternate between the platforms, so neither crowds out the other.
+   With more than one feed, new roles alternate between the platforms.
 3. Takes down (drafts) roles a platform has closed, so no dead listing stays live.
    A platform that could not be read this run is left alone.
 4. Rebuilds the /remote-ai-work/ page from ai_platforms.json: one card per
    platform with its referral link (Mercor, micro1, Ethos, and any added later).
+   Every job page also links the other platforms.
 
-WHICH micro1 ROLES
-------------------
+micro1 JOB LIST: OFF FOR NOW
+----------------------------
+On 17 Nov 2026 micro1's job-list API refused requests from GitHub's servers
+(HTTP 403 from its AWS firewall; it answers ordinary browsers). That is
+micro1's choice, so "jobs_feed" is false for micro1 in ai_platforms.json and
+micro1 appears as a referral card on /remote-ai-work/ and a link on every job
+page. If micro1 later gives access (a partner feed, say), set jobs_feed to true:
+the reader below is tested against micro1's page format.
+
+WHICH micro1 ROLES (when the feed is on)
+----------------------------------------
 micro1 gives no country list, so a role is kept only when its "Location" line
 says remote or worldwide without naming a country, and neither the title nor
 the description limits it to a country ("US-based", "(Canada)", "U.S. military
@@ -68,7 +78,7 @@ OLD_CATEGORY_SLUG = "remote-ai-jobs"   # first name, 17 Nov 2026; renamed in pla
 CATEGORY_DESC = ("Remote AI training and expert jobs open worldwide, India included, paid in US "
                  "dollars: software, data, engineering, finance, medicine, languages and more, "
                  "from Mercor, micro1 and similar platforms.")
-CONTENT_VERSION = 2                   # bump to re-render pages already published
+CONTENT_VERSION = 3                   # bump to re-render pages already published
 REMOTE_TECH_CATEGORY = 663          # existing "Remote Tech Jobs" post category
 REMOTE_JOB_TYPE = 51                # existing WP Job Manager "Remote" job type
 HUB_SLUG = "remote-ai-work"
@@ -283,20 +293,8 @@ def rank(j):
 # micro1
 # ---------------------------------------------------------------------------
 
-MICRO1_HEADERS = {
-    "Accept-Language": "en-US,en;q=0.9",
-    "Origin": "https://refer.micro1.ai",
-    "Referer": "https://refer.micro1.ai/",
-}
-
-
 def _get(url, accept="application/json", timeout=60):
-    headers = {"User-Agent": UA, "Accept": accept}
-    if "micro1.ai" in url:
-        headers.update(MICRO1_HEADERS)
-        if "jobs.micro1.ai" in url:
-            headers.pop("Origin")
-    req = urllib.request.Request(url, headers=headers)
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as res:
             return res.read().decode("utf-8", errors="replace")
@@ -596,7 +594,7 @@ def disclosure(platform="Mercor"):
             "in the same way as applying there directly.</p>")
 
 
-def job_body(j, ethos=None):
+def job_body(j, platforms=None):
     p = j["platform"]
     facts = [("Pay", j["pay"] or f"Shown on {p}"),
              ("Type", "Contract" + (f", {j['commitment']}" if j["commitment"] else "") + ", remote"),
@@ -611,10 +609,13 @@ def job_body(j, ethos=None):
                  f'rel="sponsored nofollow noopener" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
-    if ethos:
-        more += (f' Not the right fit? <a href="{html.escape(ethos["url"])}" target="_blank" '
-                 f'rel="sponsored nofollow noopener">Ethos</a> matches professionals to paid AI '
-                 'work from one profile (also a referral link).')
+    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
+    if others:
+        links = [f'<a href="{html.escape(o["url"])}" target="_blank" rel="sponsored nofollow noopener">'
+                 f'{html.escape(o["name"])}</a>' for o in others]
+        names = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
+        more += (f" Not the right fit? {names} {'also has' if len(links) == 1 else 'also have'} "
+                 f"paid remote AI work for professionals ({'a referral link' if len(links) == 1 else 'referral links'}).")
     more += "</p>"
     return "\n".join([
         '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
@@ -743,9 +744,9 @@ def ensure_menu_link(cat_id, apply):
         log(f"Menu: added '{title}' under Remote Jobs.")
 
 
-def refresh(entry, j, ethos):
+def refresh(entry, j, platforms):
     """Re-render a page published with older content (CONTENT_VERSION)."""
-    body = job_body(j, ethos)
+    body = job_body(j, platforms)
     if entry.get("post"):
         _req("POST", f"/wp/v2/posts/{entry['post']}", {"content": body + "\n" + job_schema(j)})
     if entry.get("listing"):
@@ -768,9 +769,9 @@ def post_title(j):
     return f"{role} at {j['platform']}"
 
 
-def publish(j, post_cat, job_cat, ethos):
+def publish(j, post_cat, job_cat, platforms):
     title = post_title(j)
-    body = job_body(j, ethos)
+    body = job_body(j, platforms)
     cats = [post_cat] + ([REMOTE_TECH_CATEGORY] if j["tech"] else [])
     post = _req("POST", "/wp/v2/posts", {
         "title": title, "content": body + "\n" + job_schema(j), "status": "publish",
@@ -842,7 +843,6 @@ def main():
 
     platforms = load_platforms()
     by_key = {p["key"]: p for p in platforms}
-    ethos = by_key.get("ethos")
     ledger = load_ledger()
 
     # live: ledger keys still open on that platform. Only platforms read this run
@@ -922,7 +922,7 @@ def main():
                     rec, desc = micro1_page(x["job_id"])
                     j = micro1_job(x, rec, clean_html(desc), m1_code)
                 if j is not None:
-                    refresh(ledger[k], j, ethos)
+                    refresh(ledger[k], j, platforms)
             except (urllib.error.URLError, OSError, ValueError) as e:
                 log(f"  [FAIL] refresh {ledger[k].get('title')}: {e}")
 
@@ -942,7 +942,7 @@ def main():
                 log(f"  [DRY] [{j['platform']:6}] {j['title'][:54]:54} {j['pay']:28} {j['open_to']}")
                 continue
             try:
-                post_id, listing_id, link = publish(j, post_cat, job_cat, ethos)
+                post_id, listing_id, link = publish(j, post_cat, job_cat, platforms)
                 ledger[j["id"]] = {"title": j["title"], "src": j["src"], "post": post_id,
                                    "listing": listing_id, "status": "live", "v": CONTENT_VERSION,
                                    "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
