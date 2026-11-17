@@ -1,0 +1,1594 @@
+{
+ "checked_at": "2026-11-17T07:48:08+00:00",
+ "dry_run": false,
+ "found": 264,
+ "updated": [
+  {
+   "id": 187225,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-engineer-machine-learning-at-freshworks/",
+   "words": 568
+  },
+  {
+   "id": 187189,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/opentext-workflow-backend-developer-operations-orchestration-devops-team-at-boschgroup/",
+   "words": 753
+  },
+  {
+   "id": 187166,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 187149,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/ui-expert-ai-assisted-developer-at-boschgroup/",
+   "words": 308
+  },
+  {
+   "id": 187146,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/hmi-developer-eps1-at-boschgroup/",
+   "words": 272
+  },
+  {
+   "id": 187143,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/audio-techstack-automotive-android-and-qnx-developer-at-boschgroup/",
+   "words": 489
+  },
+  {
+   "id": 187140,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/technical-support-engineer-assistant-manager-at-boschgroup/",
+   "words": 273
+  },
+  {
+   "id": 187132,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/2wp-motorcycle-abs-application-sr-engineer-pune-at-boschgroup/",
+   "words": 240
+  },
+  {
+   "id": 187126,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow-2/",
+   "words": 481
+  },
+  {
+   "id": 187120,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-full-stack-at-servicenow/",
+   "words": 478
+  },
+  {
+   "id": 187100,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_bosch-rexroth-india_engineer-executive-design-bangalore-at-boschgroup/",
+   "words": 181
+  },
+  {
+   "id": 187097,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/test-engineer-specialist-automation-at-wabtec/",
+   "words": 849
+  },
+  {
+   "id": 187094,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/ect2_test-automation-for-mobile-app_cob-at-boschgroup/",
+   "words": 310
+  },
+  {
+   "id": 187091,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/product-owner-servicenow-development-and-test-automation-atf-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 187088,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow/",
+   "words": 481
+  },
+  {
+   "id": 187063,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/ms-ehs-embedded-software-engineer-ccs_2026-at-boschgroup/",
+   "words": 74
+  },
+  {
+   "id": 187060,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/2027_bgsw_embedded_application_software_developer_integrator_asw_cob_egm1_sgm-at-boschgroup/",
+   "words": 454
+  },
+  {
+   "id": 187056,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/2026-02-hw-developer-for-electronic-control-unit-at-boschgroup/",
+   "words": 356
+  },
+  {
+   "id": 187027,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-technical-architect-infrastructure-and-cloud-at-servicenow/",
+   "words": 794
+  },
+  {
+   "id": 187024,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-forward-deployed-engineer-flow-at-servicenow/",
+   "words": 793
+  },
+  {
+   "id": 187021,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-integrations-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 187015,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-azure-devops-engineer_ecf3-at-boschgroup/",
+   "words": 324
+  },
+  {
+   "id": 187012,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/lead-solution-engineer-at-freshworks/",
+   "words": 432
+  },
+  {
+   "id": 187001,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/python_fullstack_and_cloud_developer-at-boschgroup/",
+   "words": 402
+  },
+  {
+   "id": 186998,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/devops-mlops-specialist-at-boschgroup/",
+   "words": 504
+  },
+  {
+   "id": 186995,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/sr-data-engineer-at-boschgroup/",
+   "words": 126
+  },
+  {
+   "id": 186992,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-boschgroup/",
+   "words": 498
+  },
+  {
+   "id": 186980,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-data-platform-software-engineer-java-distributed-systems-kafka-at-servicenow/",
+   "words": 696
+  },
+  {
+   "id": 186973,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/azure-infra-consultant-at-boschgroup/",
+   "words": 749
+  },
+  {
+   "id": 186970,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/full-stack-developer-at-boschgroup/",
+   "words": 174
+  },
+  {
+   "id": 186967,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/linux-infrastructure-automation-engineer-ansible-at-boschgroup/",
+   "words": 353
+  },
+  {
+   "id": 186962,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/typhoon-hil-testing-engineer-at-boschgroup/",
+   "words": 454
+  },
+  {
+   "id": 186959,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/automotive-systems-diagnostic-and-troubleshooting-engineer-grade-x-otx-odx-at-boschgroup/",
+   "words": 252
+  },
+  {
+   "id": 186956,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban-at-boschgroup/",
+   "words": 192
+  },
+  {
+   "id": 186945,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-engineer-assistant-manager-product-quality-engineer-chip-power-tools-plant-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 186942,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbin_assistant-manager-senior-engineer_mechanical-breakdown_jap-tef3-at-boschgroup/",
+   "words": 299
+  },
+  {
+   "id": 186866,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/embedded_c-developer_ebh-at-boschgroup/",
+   "words": 160
+  },
+  {
+   "id": 186863,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/mechanical-design-engineer-specialist-design-of-an-industrial-welding-controller-at-boschgroup/",
+   "words": 99
+  },
+  {
+   "id": 186860,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-aiml-engineer-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 186827,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-engineer-backend-at-servicenow/",
+   "words": 483
+  },
+  {
+   "id": 186824,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-engineer-fullstack-at-servicenow/",
+   "words": 565
+  },
+  {
+   "id": 186821,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-java-backend-engineer-at-boschgroup/",
+   "words": 599
+  },
+  {
+   "id": 186806,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbai_senior-engineer-maintenance-shift-leader-charcon-at-boschgroup/",
+   "words": 143
+  },
+  {
+   "id": 186803,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbai_maintenance-engineer_charcon_mechanical-at-boschgroup/",
+   "words": 74
+  },
+  {
+   "id": 186800,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbai_engineer_fa-testing-inspection-maintenance-at-boschgroup/",
+   "words": 359
+  },
+  {
+   "id": 186795,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/principal-software-engineer-at-servicenow/",
+   "words": 603
+  },
+  {
+   "id": 186780,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/assistant-manager-senior-engineer-sensor-development-ps-sb-enc1-in-at-boschgroup/",
+   "words": 163
+  },
+  {
+   "id": 186727,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/linux-kernel-developer_bsh-at-boschgroup/",
+   "words": 179
+  },
+  {
+   "id": 186724,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/ux-designer-java-developer-at-boschgroup/",
+   "words": 57
+  },
+  {
+   "id": 186575,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbai_cost-engineer-electronics_in-at-boschgroup/",
+   "words": 149
+  },
+  {
+   "id": 186572,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/development-lead-net-azure-ms-sql-at-boschgroup/",
+   "words": 849
+  },
+  {
+   "id": 186550,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/lead-engineer-appliance-design-development-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 186547,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/expert-model-based-design-mbd-engineer_ect1-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 186544,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-ios-developer_ect-at-boschgroup/",
+   "words": 229
+  },
+  {
+   "id": 186541,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-android-developer_ect-at-boschgroup/",
+   "words": 271
+  },
+  {
+   "id": 186536,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/deputy-manager_application-engineer_power-tools-at-boschgroup/",
+   "words": 671
+  },
+  {
+   "id": 186533,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/stibo-sr-developer-at-boschgroup/",
+   "words": 418
+  },
+  {
+   "id": 186530,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/full-stack-developer-with-devops-experience-at-boschgroup/",
+   "words": 159
+  },
+  {
+   "id": 186527,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-analytics-engineer-at-wabtec/",
+   "words": 835
+  },
+  {
+   "id": 186462,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/calibration-engineer-vehicle-calibration-at-boschgroup/",
+   "words": 404
+  },
+  {
+   "id": 186453,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-hardware-module-developer-braking-systems-at-boschgroup/",
+   "words": 192
+  },
+  {
+   "id": 186450,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/assoc-software-engineer-at-servicenow/",
+   "words": 479
+  },
+  {
+   "id": 186447,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/assoc-machine-learning-engineer-at-servicenow/",
+   "words": 621
+  },
+  {
+   "id": 186420,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/chapter-area-lead-software-testing-and-test-automation-at-boschgroup/",
+   "words": 765
+  },
+  {
+   "id": 186231,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbin_assistant-manager-senior-engineer_project-management-member-ps-gh-pjm-in-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 186228,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/bgsw_2026_sap_mdg_technofunctional_developer-at-boschgroup/",
+   "words": 108
+  },
+  {
+   "id": 186201,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-emc-validation-engineer-at-boschgroup/",
+   "words": 53
+  },
+  {
+   "id": 186138,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/2026_ms_emt1_vm_senior-vs-code-extension-developer-typescript-devops-ci-cd-kubernetes-at-boschgroup/",
+   "words": 497
+  },
+  {
+   "id": 186130,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/semiconductor-application-engineer-automotive-radar-ultrasonic-sensing-at-boschgroup/",
+   "words": 183
+  },
+  {
+   "id": 186127,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/security-test-engineer-at-boschgroup/",
+   "words": 105
+  },
+  {
+   "id": 186124,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-development-engineer-at-boschgroup/",
+   "words": 376
+  },
+  {
+   "id": 186121,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-engineering-manager-billing-platform-at-freshworks/",
+   "words": 496
+  },
+  {
+   "id": 186099,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-development-engineer-iii-at-swiggy/",
+   "words": 463
+  },
+  {
+   "id": 186074,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/bms-hardware-engineer-at-boschgroup/",
+   "words": 178
+  },
+  {
+   "id": 186071,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbic_senior-engineer_application-engineeractive-safety-new-braking-systems-at-boschgroup/",
+   "words": 474
+  },
+  {
+   "id": 186068,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/automotive-systems-diagnostic-and-troubleshooting-engineer-at-boschgroup/",
+   "words": 249
+  },
+  {
+   "id": 186010,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/lead-engineer-electrical-at-wabtec/",
+   "words": 772
+  },
+  {
+   "id": 186004,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-manager-analytics-at-swiggy/",
+   "words": 640
+  },
+  {
+   "id": 186001,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/engineering-manager-data-platform-at-swiggy/",
+   "words": 787
+  },
+  {
+   "id": 185996,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/cost-engineering-benchmarking-mae-at-boschgroup/",
+   "words": 225
+  },
+  {
+   "id": 185993,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-ai-native-engineer-kubernetes-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185990,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-ai-native-engineer-kubernetes-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185984,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/automotive-senior-hardware-engineer-specialist-at-boschgroup/",
+   "words": 426
+  },
+  {
+   "id": 185981,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/ci-cd-workflow-engineer_ebh-at-boschgroup/",
+   "words": 334
+  },
+  {
+   "id": 185978,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-platform-engineer-kubernetes-go-python-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185967,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-platform-engineer-kubernetes-go-python-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185948,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/2wp-senior-hardware-module-developer-at-boschgroup/",
+   "words": 134
+  },
+  {
+   "id": 185886,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-applications-dev-engineer-at-servicenow/",
+   "words": 482
+  },
+  {
+   "id": 185881,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-mle-kubernetes-operators-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185878,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_rbai_senior-engineer-engineering-change-management-co-ordinator_in-at-boschgroup/",
+   "words": 237
+  },
+  {
+   "id": 185873,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-hardware-design-engineer-for-consumer-electronics-at-boschgroup/",
+   "words": 217
+  },
+  {
+   "id": 185870,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/sr-staff-software-engineer-at-servicenow/",
+   "words": 813
+  },
+  {
+   "id": 185862,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-engineer-mechanical-at-wabtec/",
+   "words": 842
+  },
+  {
+   "id": 185859,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/data-scientist-ii-at-swiggy/",
+   "words": 365
+  },
+  {
+   "id": 185776,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-mle-kubernetes-operators-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185768,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/manufacturing-engineer-at-wabtec/",
+   "words": 367
+  },
+  {
+   "id": 185759,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/in_bosch-rexroth-india_engineer-testing-at-boschgroup/",
+   "words": 244
+  },
+  {
+   "id": 185756,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/hardware-design-engineer-at-boschgroup/",
+   "words": 197
+  },
+  {
+   "id": 185753,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-engineer-at-servicenow/",
+   "words": 845
+  },
+  {
+   "id": 185742,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-full-stack-at-servicenow/",
+   "words": 684
+  },
+  {
+   "id": 185721,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-engineer-assistant-manager-product-engineering-at-boschgroup/",
+   "words": 272
+  },
+  {
+   "id": 185407,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-fullstack-at-servicenow/",
+   "words": 633
+  },
+  {
+   "id": 185401,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-system-engineer-at-wabtec/",
+   "words": 844
+  },
+  {
+   "id": 185398,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-product-security-engineer-psirt-at-servicenow/",
+   "words": 828
+  },
+  {
+   "id": 185351,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/engineering-manager-at-swiggy/",
+   "words": 454
+  },
+  {
+   "id": 185348,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-dev-engineer-iii-at-swiggy/",
+   "words": 629
+  },
+  {
+   "id": 185345,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/sr-software-engineer-at-servicenow/",
+   "words": 686
+  },
+  {
+   "id": 185274,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/associate-software-development-engineer-at-swiggy/",
+   "words": 585
+  },
+  {
+   "id": 185271,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/software-dev-engineer-i-at-swiggy/",
+   "words": 640
+  },
+  {
+   "id": 185257,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/full-stack-with-c-angular-pune-at-boschgroup/",
+   "words": 182
+  },
+  {
+   "id": 185254,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/sr-software-development-engineer-in-test-at-swiggy/",
+   "words": 474
+  },
+  {
+   "id": 185251,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-machine-learning-engineer-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185142,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/engineering-technical-leader-electrical-at-wabtec/",
+   "words": 849
+  },
+  {
+   "id": 185139,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/validation-reliability-engineer-at-boschgroup/",
+   "words": 155
+  },
+  {
+   "id": 185093,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/vulnerability-management-engineer-at-swiggy/",
+   "words": 561
+  },
+  {
+   "id": 185090,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/plc-automation-engineer-ecf2-at-boschgroup/",
+   "words": 181
+  },
+  {
+   "id": 185077,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-controls-software-engineer-mbd-at-boschgroup/",
+   "words": 404
+  },
+  {
+   "id": 185074,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/principal-software-engineer-go-kubernetes-platform-engineering-at-servicenow/",
+   "words": 736
+  },
+  {
+   "id": 185071,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/sr-staff-software-engineer-go-kubernetes-platform-engineering-at-servicenow/",
+   "words": 732
+  },
+  {
+   "id": 185002,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/python-senior-developer-at-boschgroup/",
+   "words": 849
+  },
+  {
+   "id": 184999,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-moveworks-at-servicenow/",
+   "words": 629
+  },
+  {
+   "id": 184940,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-infrastructure-developer-at-servicenow/",
+   "words": 676
+  },
+  {
+   "id": 184937,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-at-servicenow/",
+   "words": 703
+  },
+  {
+   "id": 184918,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/build-artifact_engineer_eps1-at-boschgroup/",
+   "words": 160
+  },
+  {
+   "id": 184915,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/embedded-c-plc-automation-engineer-eps1-at-boschgroup/",
+   "words": 246
+  },
+  {
+   "id": 184912,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/application-engineer-heat-pumps-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 184908,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/senior-staff-machine-learning-engineer-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 184892,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/quality-assurance-engineer-specialist-at-wabtec/",
+   "words": 768
+  },
+  {
+   "id": 184882,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/principal-solution-engineering-at-freshworks/",
+   "words": 554
+  },
+  {
+   "id": 184864,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/principal-engineer-machine-learning-at-freshworks/",
+   "words": 597
+  },
+  {
+   "id": 184850,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/staff-engineer-full-stack-at-freshworks/",
+   "words": 667
+  },
+  {
+   "id": 184847,
+   "route": "job-listings",
+   "link": "https://www.techjobs360.com/job/lead-software-engineer-systems-at-freshworks/",
+   "words": 478
+  },
+  {
+   "id": 187223,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-engineer-machine-learning-at-freshworks/",
+   "words": 568
+  },
+  {
+   "id": 187187,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/opentext-workflow-backend-developer-operations-orchestration-devops-team-at-boschgroup/",
+   "words": 753
+  },
+  {
+   "id": 187164,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 187147,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/ui-expert-ai-assisted-developer-at-boschgroup/",
+   "words": 308
+  },
+  {
+   "id": 187144,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/hmi-developer-eps1-at-boschgroup/",
+   "words": 272
+  },
+  {
+   "id": 187141,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/audio-techstack-automotive-android-and-qnx-developer-at-boschgroup/",
+   "words": 489
+  },
+  {
+   "id": 187138,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/technical-support-engineer-assistant-manager-at-boschgroup/",
+   "words": 273
+  },
+  {
+   "id": 187130,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/2wp-motorcycle-abs-application-sr-engineer-pune-at-boschgroup/",
+   "words": 240
+  },
+  {
+   "id": 187124,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/applications-dev-engineer-at-servicenow-2/",
+   "words": 481
+  },
+  {
+   "id": 187118,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-full-stack-at-servicenow/",
+   "words": 478
+  },
+  {
+   "id": 187098,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_bosch-rexroth-india_engineer-executive-design-bangalore-at-boschgroup/",
+   "words": 181
+  },
+  {
+   "id": 187095,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/test-engineer-specialist-automation-at-wabtec/",
+   "words": 849
+  },
+  {
+   "id": 187092,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/ect2_test-automation-for-mobile-app_cob-at-boschgroup/",
+   "words": 310
+  },
+  {
+   "id": 187089,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/product-owner-servicenow-development-and-test-automation-atf-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 187086,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/applications-dev-engineer-at-servicenow/",
+   "words": 481
+  },
+  {
+   "id": 187061,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/ms-ehs-embedded-software-engineer-ccs_2026-at-boschgroup/",
+   "words": 74
+  },
+  {
+   "id": 187057,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/2027_bgsw_embedded_application_software_developer_integrator_asw_cob_egm1_sgm-at-boschgroup/",
+   "words": 454
+  },
+  {
+   "id": 187053,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/2026-02-hw-developer-for-electronic-control-unit-at-boschgroup/",
+   "words": 356
+  },
+  {
+   "id": 187025,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-technical-architect-infrastructure-and-cloud-at-servicenow/",
+   "words": 794
+  },
+  {
+   "id": 187022,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-forward-deployed-engineer-flow-at-servicenow/",
+   "words": 793
+  },
+  {
+   "id": 187019,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-integrations-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 187013,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-azure-devops-engineer_ecf3-at-boschgroup/",
+   "words": 324
+  },
+  {
+   "id": 187010,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/lead-solution-engineer-at-freshworks/",
+   "words": 432
+  },
+  {
+   "id": 186999,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/python_fullstack_and_cloud_developer-at-boschgroup/",
+   "words": 402
+  },
+  {
+   "id": 186996,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/devops-mlops-specialist-at-boschgroup/",
+   "words": 504
+  },
+  {
+   "id": 186993,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/sr-data-engineer-at-boschgroup/",
+   "words": 126
+  },
+  {
+   "id": 186990,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/full-stack-engineer-at-boschgroup/",
+   "words": 498
+  },
+  {
+   "id": 186978,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-data-platform-software-engineer-java-distributed-systems-kafka-at-servicenow/",
+   "words": 696
+  },
+  {
+   "id": 186971,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/azure-infra-consultant-at-boschgroup/",
+   "words": 749
+  },
+  {
+   "id": 186968,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/full-stack-developer-at-boschgroup/",
+   "words": 174
+  },
+  {
+   "id": 186965,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/linux-infrastructure-automation-engineer-ansible-at-boschgroup/",
+   "words": 353
+  },
+  {
+   "id": 186960,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/typhoon-hil-testing-engineer-at-boschgroup/",
+   "words": 454
+  },
+  {
+   "id": 186957,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/automotive-systems-diagnostic-and-troubleshooting-engineer-grade-x-otx-odx-at-boschgroup/",
+   "words": 252
+  },
+  {
+   "id": 186954,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/automotive-diagnostic-and-troubleshooting-engineer-for-ev-hev-systems-ban-at-boschgroup/",
+   "words": 192
+  },
+  {
+   "id": 186943,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-engineer-assistant-manager-product-quality-engineer-chip-power-tools-plant-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 186940,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbin_assistant-manager-senior-engineer_mechanical-breakdown_jap-tef3-at-boschgroup/",
+   "words": 299
+  },
+  {
+   "id": 186864,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/embedded_c-developer_ebh-at-boschgroup/",
+   "words": 160
+  },
+  {
+   "id": 186861,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/mechanical-design-engineer-specialist-design-of-an-industrial-welding-controller-at-boschgroup/",
+   "words": 99
+  },
+  {
+   "id": 186858,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-aiml-engineer-at-servicenow/",
+   "words": 842
+  },
+  {
+   "id": 186825,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-engineer-backend-at-servicenow/",
+   "words": 483
+  },
+  {
+   "id": 186822,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-engineer-fullstack-at-servicenow/",
+   "words": 565
+  },
+  {
+   "id": 186819,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-java-backend-engineer-at-boschgroup/",
+   "words": 599
+  },
+  {
+   "id": 186804,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbai_senior-engineer-maintenance-shift-leader-charcon-at-boschgroup/",
+   "words": 143
+  },
+  {
+   "id": 186801,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbai_maintenance-engineer_charcon_mechanical-at-boschgroup/",
+   "words": 74
+  },
+  {
+   "id": 186798,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbai_engineer_fa-testing-inspection-maintenance-at-boschgroup/",
+   "words": 359
+  },
+  {
+   "id": 186793,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/principal-software-engineer-at-servicenow/",
+   "words": 603
+  },
+  {
+   "id": 186778,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/assistant-manager-senior-engineer-sensor-development-ps-sb-enc1-in-at-boschgroup/",
+   "words": 163
+  },
+  {
+   "id": 186725,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/linux-kernel-developer_bsh-at-boschgroup/",
+   "words": 179
+  },
+  {
+   "id": 186722,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/ux-designer-java-developer-at-boschgroup/",
+   "words": 57
+  },
+  {
+   "id": 186573,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbai_cost-engineer-electronics_in-at-boschgroup/",
+   "words": 149
+  },
+  {
+   "id": 186570,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/development-lead-net-azure-ms-sql-at-boschgroup/",
+   "words": 849
+  },
+  {
+   "id": 186548,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/lead-engineer-appliance-design-development-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 186545,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/expert-model-based-design-mbd-engineer_ect1-at-boschgroup/",
+   "words": 208
+  },
+  {
+   "id": 186542,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-ios-developer_ect-at-boschgroup/",
+   "words": 229
+  },
+  {
+   "id": 186539,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-android-developer_ect-at-boschgroup/",
+   "words": 271
+  },
+  {
+   "id": 186534,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/deputy-manager_application-engineer_power-tools-at-boschgroup/",
+   "words": 671
+  },
+  {
+   "id": 186531,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/stibo-sr-developer-at-boschgroup/",
+   "words": 418
+  },
+  {
+   "id": 186528,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/full-stack-developer-with-devops-experience-at-boschgroup/",
+   "words": 159
+  },
+  {
+   "id": 186525,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-analytics-engineer-at-wabtec/",
+   "words": 835
+  },
+  {
+   "id": 186460,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/calibration-engineer-vehicle-calibration-at-boschgroup/",
+   "words": 404
+  },
+  {
+   "id": 186451,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-hardware-module-developer-braking-systems-at-boschgroup/",
+   "words": 192
+  },
+  {
+   "id": 186448,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/assoc-software-engineer-at-servicenow/",
+   "words": 479
+  },
+  {
+   "id": 186445,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/assoc-machine-learning-engineer-at-servicenow/",
+   "words": 621
+  },
+  {
+   "id": 186418,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/chapter-area-lead-software-testing-and-test-automation-at-boschgroup/",
+   "words": 765
+  },
+  {
+   "id": 186229,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbin_assistant-manager-senior-engineer_project-management-member-ps-gh-pjm-in-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 186226,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/bgsw_2026_sap_mdg_technofunctional_developer-at-boschgroup/",
+   "words": 108
+  },
+  {
+   "id": 186199,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-emc-validation-engineer-at-boschgroup/",
+   "words": 53
+  },
+  {
+   "id": 186136,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/2026_ms_emt1_vm_senior-vs-code-extension-developer-typescript-devops-ci-cd-kubernetes-at-boschgroup/",
+   "words": 497
+  },
+  {
+   "id": 186128,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/semiconductor-application-engineer-automotive-radar-ultrasonic-sensing-at-boschgroup/",
+   "words": 183
+  },
+  {
+   "id": 186125,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/security-test-engineer-at-boschgroup/",
+   "words": 105
+  },
+  {
+   "id": 186122,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-development-engineer-at-boschgroup/",
+   "words": 376
+  },
+  {
+   "id": 186119,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-engineering-manager-billing-platform-at-freshworks/",
+   "words": 496
+  },
+  {
+   "id": 186097,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-development-engineer-iii-at-swiggy/",
+   "words": 463
+  },
+  {
+   "id": 186072,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/bms-hardware-engineer-at-boschgroup/",
+   "words": 178
+  },
+  {
+   "id": 186069,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbic_senior-engineer_application-engineeractive-safety-new-braking-systems-at-boschgroup/",
+   "words": 474
+  },
+  {
+   "id": 186066,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/automotive-systems-diagnostic-and-troubleshooting-engineer-at-boschgroup/",
+   "words": 249
+  },
+  {
+   "id": 186008,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/lead-engineer-electrical-at-wabtec/",
+   "words": 772
+  },
+  {
+   "id": 186002,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-manager-analytics-at-swiggy/",
+   "words": 640
+  },
+  {
+   "id": 185999,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/engineering-manager-data-platform-at-swiggy/",
+   "words": 787
+  },
+  {
+   "id": 185994,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/cost-engineering-benchmarking-mae-at-boschgroup/",
+   "words": 225
+  },
+  {
+   "id": 185991,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-ai-native-engineer-kubernetes-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185988,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-ai-native-engineer-kubernetes-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185982,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/automotive-senior-hardware-engineer-specialist-at-boschgroup/",
+   "words": 426
+  },
+  {
+   "id": 185979,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/ci-cd-workflow-engineer_ebh-at-boschgroup/",
+   "words": 334
+  },
+  {
+   "id": 185976,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-platform-engineer-kubernetes-go-python-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185965,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-platform-engineer-kubernetes-go-python-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185946,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/2wp-senior-hardware-module-developer-at-boschgroup/",
+   "words": 134
+  },
+  {
+   "id": 185884,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-applications-dev-engineer-at-servicenow/",
+   "words": 482
+  },
+  {
+   "id": 185879,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-mle-kubernetes-operators-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185876,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_rbai_senior-engineer-engineering-change-management-co-ordinator_in-at-boschgroup/",
+   "words": 237
+  },
+  {
+   "id": 185871,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-hardware-design-engineer-for-consumer-electronics-at-boschgroup/",
+   "words": 217
+  },
+  {
+   "id": 185868,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/sr-staff-software-engineer-at-servicenow/",
+   "words": 813
+  },
+  {
+   "id": 185860,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-engineer-mechanical-at-wabtec/",
+   "words": 842
+  },
+  {
+   "id": 185857,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/data-scientist-ii-at-swiggy/",
+   "words": 365
+  },
+  {
+   "id": 185774,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-mle-kubernetes-operators-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 185766,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/manufacturing-engineer-at-wabtec/",
+   "words": 367
+  },
+  {
+   "id": 185757,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/in_bosch-rexroth-india_engineer-testing-at-boschgroup/",
+   "words": 244
+  },
+  {
+   "id": 185754,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/hardware-design-engineer-at-boschgroup/",
+   "words": 197
+  },
+  {
+   "id": 185751,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-engineer-at-servicenow/",
+   "words": 845
+  },
+  {
+   "id": 185740,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-software-engineer-full-stack-at-servicenow/",
+   "words": 684
+  },
+  {
+   "id": 185719,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-engineer-assistant-manager-product-engineering-at-boschgroup/",
+   "words": 272
+  },
+  {
+   "id": 185405,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-fullstack-at-servicenow/",
+   "words": 633
+  },
+  {
+   "id": 185399,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-system-engineer-at-wabtec/",
+   "words": 844
+  },
+  {
+   "id": 185396,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-product-security-engineer-psirt-at-servicenow/",
+   "words": 828
+  },
+  {
+   "id": 185349,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/engineering-manager-at-swiggy/",
+   "words": 454
+  },
+  {
+   "id": 185346,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-dev-engineer-iii-at-swiggy/",
+   "words": 629
+  },
+  {
+   "id": 185343,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/sr-software-engineer-at-servicenow/",
+   "words": 686
+  },
+  {
+   "id": 185272,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/associate-software-development-engineer-at-swiggy/",
+   "words": 585
+  },
+  {
+   "id": 185269,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/software-dev-engineer-i-at-swiggy/",
+   "words": 640
+  },
+  {
+   "id": 185255,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/full-stack-with-c-angular-pune-at-boschgroup/",
+   "words": 182
+  },
+  {
+   "id": 185252,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/sr-software-development-engineer-in-test-at-swiggy/",
+   "words": 474
+  },
+  {
+   "id": 185249,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-machine-learning-engineer-at-servicenow/",
+   "words": 834
+  },
+  {
+   "id": 185140,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/engineering-technical-leader-electrical-at-wabtec/",
+   "words": 849
+  },
+  {
+   "id": 185137,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/validation-reliability-engineer-at-boschgroup/",
+   "words": 155
+  },
+  {
+   "id": 185091,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/vulnerability-management-engineer-at-swiggy/",
+   "words": 561
+  },
+  {
+   "id": 185088,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/plc-automation-engineer-ecf2-at-boschgroup/",
+   "words": 181
+  },
+  {
+   "id": 185075,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-controls-software-engineer-mbd-at-boschgroup/",
+   "words": 404
+  },
+  {
+   "id": 185072,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/principal-software-engineer-go-kubernetes-platform-engineering-at-servicenow/",
+   "words": 736
+  },
+  {
+   "id": 185069,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/sr-staff-software-engineer-go-kubernetes-platform-engineering-at-servicenow/",
+   "words": 732
+  },
+  {
+   "id": 185000,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/python-senior-developer-at-boschgroup/",
+   "words": 849
+  },
+  {
+   "id": 184997,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-moveworks-at-servicenow/",
+   "words": 629
+  },
+  {
+   "id": 184938,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-infrastructure-developer-at-servicenow/",
+   "words": 676
+  },
+  {
+   "id": 184935,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-software-engineer-at-servicenow/",
+   "words": 703
+  },
+  {
+   "id": 184916,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/build-artifact_engineer_eps1-at-boschgroup/",
+   "words": 160
+  },
+  {
+   "id": 184913,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/embedded-c-plc-automation-engineer-eps1-at-boschgroup/",
+   "words": 246
+  },
+  {
+   "id": 184909,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/application-engineer-heat-pumps-at-boschgroup/",
+   "words": 171
+  },
+  {
+   "id": 184905,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/senior-staff-machine-learning-engineer-at-servicenow/",
+   "words": 836
+  },
+  {
+   "id": 184889,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/quality-assurance-engineer-specialist-at-wabtec/",
+   "words": 768
+  },
+  {
+   "id": 184880,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/principal-solution-engineering-at-freshworks/",
+   "words": 554
+  },
+  {
+   "id": 184862,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/principal-engineer-machine-learning-at-freshworks/",
+   "words": 597
+  },
+  {
+   "id": 184848,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/staff-engineer-full-stack-at-freshworks/",
+   "words": 667
+  },
+  {
+   "id": 184844,
+   "route": "posts",
+   "link": "https://www.techjobs360.com/lead-software-engineer-systems-at-freshworks/",
+   "words": 478
+  }
+ ],
+ "gone": [],
+ "other_ats": 0,
+ "errors": []
+}
