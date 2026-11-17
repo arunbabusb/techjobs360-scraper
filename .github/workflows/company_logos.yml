@@ -70,11 +70,29 @@ jobs:
           if [ "${{ inputs.regenerate }}" = "true" ]; then ARGS="$ARGS --regenerate"; fi
           python company_logos.py $ARGS 2>&1 | tee logos.log
 
+      # Real employer logos (square, one per company) for job cards. Separate
+      # from the tiles above: it uploads images only and edits no post.
+      - name: Fetch real employer logos
+        continue-on-error: true
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS=""
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
+            ARGS="--apply"
+          fi
+          python real_logos.py $ARGS 2>&1 | tee real_logos.log
+
       - name: Upload run log
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: logos-log-${{ github.run_id }}
-          path: logos.log
+          path: |
+            logos.log
+            real_logos.log
           retention-days: 14
           if-no-files-found: ignore
