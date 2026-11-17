@@ -514,5 +514,137 @@
     "_total_jobs": 104,
     "_india_tech_jobs": 2,
     "_source": "vc-board"
+  },
+  {
+    "name": "nvidia",
+    "display_name": "NVIDIA",
+    "ats": "workday",
+    "token": "nvidia.wd5.myworkdayjobs.com/nvidia/NVIDIAExternalCareerSite"
+  },
+  {
+    "name": "adobe",
+    "display_name": "Adobe",
+    "ats": "workday",
+    "token": "adobe.wd5.myworkdayjobs.com/adobe/external_experienced"
+  },
+  {
+    "name": "salesforce",
+    "display_name": "Salesforce",
+    "ats": "workday",
+    "token": "salesforce.wd12.myworkdayjobs.com/salesforce/External_Career_Site"
+  },
+  {
+    "name": "intel",
+    "display_name": "Intel",
+    "ats": "workday",
+    "token": "intel.wd1.myworkdayjobs.com/intel/External"
+  },
+  {
+    "name": "paypal",
+    "display_name": "PayPal",
+    "ats": "workday",
+    "token": "paypal.wd1.myworkdayjobs.com/paypal/jobs"
+  },
+  {
+    "name": "mastercard",
+    "display_name": "Mastercard",
+    "ats": "workday",
+    "token": "mastercard.wd1.myworkdayjobs.com/mastercard/CorporateCareers"
+  },
+  {
+    "name": "hp",
+    "display_name": "HP",
+    "ats": "workday",
+    "token": "hp.wd5.myworkdayjobs.com/hp/ExternalCareerSite"
+  },
+  {
+    "name": "target",
+    "display_name": "Target",
+    "ats": "workday",
+    "token": "target.wd5.myworkdayjobs.com/target/targetcareers"
+  },
+  {
+    "name": "micron",
+    "display_name": "Micron",
+    "ats": "workday",
+    "token": "micron.wd1.myworkdayjobs.com/micron/External"
+  },
+  {
+    "name": "analogdevices",
+    "display_name": "Analog Devices",
+    "ats": "workday",
+    "token": "analogdevices.wd1.myworkdayjobs.com/analogdevices/External"
+  },
+  {
+    "name": "telstra",
+    "display_name": "Telstra",
+    "ats": "workday",
+    "token": "telstra.wd3.myworkdayjobs.com/telstra/Telstra_Careers"
+  },
+  {
+    "name": "autodesk",
+    "display_name": "Autodesk",
+    "ats": "workday",
+    "token": "autodesk.wd1.myworkdayjobs.com/autodesk/Ext"
+  },
+  {
+    "name": "workday",
+    "display_name": "Workday",
+    "ats": "workday",
+    "token": "workday.wd5.myworkdayjobs.com/workday/Workday"
+  },
+  {
+    "name": "thomsonreuters",
+    "display_name": "Thomson Reuters",
+    "ats": "workday",
+    "token": "thomsonreuters.wd5.myworkdayjobs.com/thomsonreuters/External_Career_Site"
+  },
+  {
+    "name": "philips",
+    "display_name": "Philips",
+    "ats": "workday",
+    "token": "philips.wd3.myworkdayjobs.com/philips/jobs-and-careers"
+  },
+  {
+    "name": "ciena",
+    "display_name": "Ciena",
+    "ats": "workday",
+    "token": "ciena.wd5.myworkdayjobs.com/ciena/Careers"
+  },
+  {
+    "name": "kla",
+    "display_name": "KLA",
+    "ats": "workday",
+    "token": "kla.wd1.myworkdayjobs.com/kla/Search"
+  },
+  {
+    "name": "appliedmaterials",
+    "display_name": "Applied Materials",
+    "ats": "workday",
+    "token": "amat.wd1.myworkdayjobs.com/amat/External"
+  },
+  {
+    "name": "cadence",
+    "display_name": "Cadence",
+    "ats": "workday",
+    "token": "cadence.wd1.myworkdayjobs.com/cadence/External_Careers"
+  },
+  {
+    "name": "broadcom",
+    "display_name": "Broadcom",
+    "ats": "workday",
+    "token": "broadcom.wd1.myworkdayjobs.com/broadcom/External_Career"
+  },
+  {
+    "name": "medtronic",
+    "display_name": "Medtronic",
+    "ats": "workday",
+    "token": "medtronic.wd1.myworkdayjobs.com/medtronic/MedtronicCareers"
+  },
+  {
+    "name": "stryker",
+    "display_name": "Stryker",
+    "ats": "workday",
+    "token": "stryker.wd1.myworkdayjobs.com/stryker/StrykerCareers"
   }
 ]
