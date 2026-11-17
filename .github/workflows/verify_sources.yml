@@ -14,6 +14,8 @@ on:
       - 'ats_scraper.py'
       - 'ats_companies.json'
       - 'real_logos.py'
+      - 'remote_ai_jobs.py'
+      - 'ai_platforms.json'
       - '.github/workflows/verify_sources.yml'
 
 jobs:
@@ -39,3 +41,11 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
         run: python real_logos.py --limit 400
+      - name: Remote AI jobs (dry run)
+        if: always()
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: python remote_ai_jobs.py --limit 400

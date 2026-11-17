@@ -82,6 +82,8 @@ DOMAINS = {
     "mindtickle": "mindtickle.com", "fampay": "fampay.in", "includedhealth": "includedhealth.com",
     "linkedin": "linkedin.com", "cred": "cred.club", "slice": "sliceit.com",
     "rightwayhealthcare": "rightwayhealthcare.com", "houserx": "houserx.com",
+    # Remote AI work platforms (remote_ai_jobs.py)
+    "mercor": "mercor.com", "ethos": "askethos.com",
     # Workday employers (ats_companies.json)
     "nvidia": "nvidia.com", "adobe": "adobe.com", "salesforce": "salesforce.com",
     "intel": "intel.com", "paypal": "paypal.com",

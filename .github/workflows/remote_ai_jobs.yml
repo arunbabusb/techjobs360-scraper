@@ -1,0 +1,71 @@
+name: Remote AI jobs (Mercor) and the /remote-ai-work/ page
+
+# Publishes Mercor's live roles that are open to India (Apply button on Arun's
+# Mercor referral link, with a referral disclosure on every page), takes down
+# roles Mercor has closed, and rebuilds /remote-ai-work/ from ai_platforms.json.
+# Scheduled runs apply; a manual run is a dry run unless "apply" is ticked.
+
+on:
+  schedule:
+    - cron: '40 2,8,14 * * *'   # 08:10, 14:10, 20:10 IST
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Publish for real (leave off for a dry run)'
+        type: boolean
+        default: false
+      limit:
+        description: 'New roles to publish this run'
+        type: string
+        default: '12'
+      page_only:
+        description: 'Only rebuild the /remote-ai-work/ page'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-job-ingestion
+  cancel-in-progress: false
+
+jobs:
+  remote-ai-jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fonts and Pillow (for the 1200x675 cards)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-freefont-ttf
+          pip install --quiet Pillow
+      - name: Publish Mercor roles and rebuild the hub page
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          ARGS="--limit ${{ inputs.limit || '12' }}"
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
+            ARGS="$ARGS --apply"
+          fi
+          if [ "${{ inputs.page_only }}" = "true" ]; then ARGS="$ARGS --page-only"; fi
+          python remote_ai_jobs.py $ARGS
+      - name: Save the ledger
+        if: always()
+        run: |
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add remote_ai_ledger.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: remote AI jobs ledger [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase origin "$GITHUB_REF_NAME"
+          done
+          exit 1

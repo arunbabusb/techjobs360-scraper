@@ -1,0 +1,19 @@
+[
+  {
+    "key": "mercor",
+    "name": "Mercor",
+    "domain": "mercor.com",
+    "url": "https://work.mercor.com/explore?referralCode=710300f3-db1a-11ee-a4ba-42010a400021",
+    "referral_code": "710300f3-db1a-11ee-a4ba-42010a400021",
+    "jobs_feed": true,
+    "blurb": "Contract work for AI labs, paid in US dollars by the hour or per task: software, data, engineering, finance, medicine, law, languages and more. Each role shows its pay and which countries it is open to."
+  },
+  {
+    "key": "ethos",
+    "name": "Ethos",
+    "domain": "askethos.com",
+    "url": "https://agent.askethos.com/refer/xal113hciloi",
+    "jobs_feed": false,
+    "blurb": "An expert network: you build one profile and Ethos matches you to paid work over time, including AI training projects, expert calls and market research."
+  }
+]
