@@ -1,86 +1,206 @@
 {
+ "list_AAABlzI3p6G_LDaGWuNNEa6l": {
+  "listing": 187763,
+  "post": 187761,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Applied Engineer, Evaluations Role",
+  "v": 3
+ },
  "list_AAABm9Edxc-X1o57aoNE9Ylz": {
   "listing": 187687,
   "post": 187685,
   "published": "2026-11-17",
   "status": "live",
-  "title": "SOC Investigation Specialist Talent Network"
+  "title": "SOC Investigation Specialist Talent Network",
+  "v": 3
  },
  "list_AAABn7sbKWVBevHeOepIpIpu": {
   "listing": 187711,
   "post": 187709,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Software Engineer \u2014 Agentic Search Systems"
+  "title": "Software Engineer \u2014 Agentic Search Systems",
+  "v": 3
  },
  "list_AAABn8s_5pBqtFNJEKBJyrdM": {
   "listing": 187696,
   "post": 187694,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Cybersecurity Research Expert \u2013 Offensive Security & Vulnerability Research"
+  "title": "Cybersecurity Research Expert \u2013 Offensive Security & Vulnerability Research",
+  "v": 3
+ },
+ "list_AAABnHwUEBQJcy230-lMq6-9": {
+  "listing": 187760,
+  "post": 187758,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Full-Stack Engineer Talent Network",
+  "v": 3
+ },
+ "list_AAABnHwex35o5QBU_FhBkZCW": {
+  "listing": 187757,
+  "post": 187755,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Backend Engineer Talent Network",
+  "v": 3
  },
  "list_AAABnHwmotmNJkvkSDZK5Yz0": {
   "listing": 187717,
   "post": 187715,
   "published": "2026-11-17",
   "status": "live",
-  "title": "DevOps / Platform Engineer Talent Network"
+  "title": "DevOps / Platform Engineer Talent Network",
+  "v": 3
  },
  "list_AAABnHwqmLo6wvviVuRHh7T3": {
   "listing": 187714,
   "post": 187712,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Frontend Engineer Talent Network"
+  "title": "Frontend Engineer Talent Network",
+  "v": 3
  },
  "list_AAABnJzIt-SOsdwOeF5Ebarf": {
   "listing": 187699,
   "post": 187697,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Machine Learning Engineer Talent Network"
+  "title": "Machine Learning Engineer Talent Network",
+  "v": 3
+ },
+ "list_AAABn_hJu3e9hgqimAtByK05": {
+  "listing": 187790,
+  "post": 187788,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Agent Engineer",
+  "v": 3
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
   "listing": 187705,
   "post": 187703,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Legacy Codebase Migration Expert"
+  "title": "Legacy Codebase Migration Expert",
+  "v": 3
+ },
+ "list_AAABoJgjQYnM_TpzFYBFarRo": {
+  "listing": 187784,
+  "post": 187782,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Visual Studio Code on macOS - Code",
+  "v": 3
+ },
+ "list_AAABoJgk59Ut_nllXvdLfqET": {
+  "listing": 187781,
+  "post": 187779,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - PyCharm on macOS - Code",
+  "v": 3
+ },
+ "list_AAABoJgk9ki2WVxQqaREbK2c": {
+  "listing": 187778,
+  "post": 187776,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Android Studio on macOS - Code",
+  "v": 3
+ },
+ "list_AAABoJglE3JYEeYxjXNIVqx5": {
+  "listing": 187775,
+  "post": 187773,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - VMware Fusion on macOS - Code",
+  "v": 3
+ },
+ "list_AAABoJgviY0u8KpFgcdNPJ9_": {
+  "listing": 187772,
+  "post": 187770,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Windows 11 Professional Expert - Professionals",
+  "v": 3
+ },
+ "list_AAABoJgvqc1gDoK02dZJpq-m": {
+  "listing": 187769,
+  "post": 187767,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Linux Ubuntu 24.04 Expert - Professionals",
+  "v": 3
  },
  "list_AAABoKOP6g9ZUjU9LdNBCqS7": {
   "listing": 187708,
   "post": 187706,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Software Engineering Expert"
+  "title": "Software Engineering Expert",
+  "v": 3
+ },
+ "list_AAABoN3XEiwdzQPPxfdGkJ7M": {
+  "listing": 187766,
+  "post": 187764,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Software & Firmware Engineering Experts",
+  "v": 3
  },
  "list_AAABoRePE1qiY1-aJqFLRrSi": {
   "listing": 187702,
   "post": 187700,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Infrastructure / Site Reliability Engineer (SRE)"
+  "title": "Infrastructure / Site Reliability Engineer (SRE)",
+  "v": 3
  },
  "list_AAABoVRd9P1zaUo4VyVMfZES": {
   "listing": 187690,
   "post": 187688,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Customer Experience Operations (India)"
+  "title": "Customer Experience Operations (India)",
+  "v": 3
  },
  "list_AAABoWUVTB6QpgVqdb5Nkon1": {
   "listing": 187693,
   "post": 187691,
   "published": "2026-11-17",
   "status": "live",
-  "title": "MLOps Engineer, LLM Performance (Kernels, Profiling, Serving)"
+  "title": "MLOps Engineer, LLM Performance (Kernels, Profiling, Serving)",
+  "v": 3
  },
  "list_AAABoWa5lPEq7jlqhxZNLqEJ": {
   "listing": 187684,
   "post": 187681,
   "published": "2026-11-17",
   "status": "live",
-  "title": "Software Engineer \u2013 Retail Investing Platforms (Paid Expert Interview)"
+  "title": "Software Engineer \u2013 Retail Investing Platforms (Paid Expert Interview)",
+  "v": 3
+ },
+ "list_AAABod-XpCFXW1KhVe9F8pnR": {
+  "listing": 187787,
+  "post": 187785,
+  "published": "2026-11-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Cyber Engineer (3+ Years Experience)",
+  "v": 3
  }
 }
