@@ -238,11 +238,20 @@ add_action( 'wp_head', function () {{
         . '.site-branding .custom-logo{{width:48px;height:48px;max-width:48px;border-radius:10px}}'
         . '@media (max-width:1024px){{.site-branding .custom-logo{{width:40px;height:40px;max-width:40px}}}}'
         . '</style>';
-    // Keep AdSense keyword links (and their pop-ups) out of the header.
-    echo "<script>document.addEventListener('DOMContentLoaded',function(){{"
-        . "document.querySelectorAll('.site-header,.mobile-header,.sticky-header,.site-branding').forEach(function(e){{"
-        . "e.classList.add('google-anno-skip');e.setAttribute('data-google-anno-skip','true');}});}});</script>";
 }}, 99 );
+
+// Keep AdSense keyword links (the "Learn Engineering" pill and its pop-up) out of
+// the header. The marker goes into the HTML itself: added later by script, it
+// lost the race with Google's script on phones.
+add_action( 'template_redirect', function () {{
+    if ( is_admin() || wp_doing_ajax() || is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {{
+        return;
+    }}
+    ob_start( function ( $html ) {{
+        return preg_replace( '/<(div|header)([^>]*?)class="(site-branding|site-header)(?=[\\s"])/',
+            '<$1$2data-google-anno-skip="true" class="google-anno-skip $3', $html );
+    }} );
+}} );
 """
 
 
