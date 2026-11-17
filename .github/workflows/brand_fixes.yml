@@ -2,8 +2,8 @@ name: Brand fixes (tagline, icon, header logo, banner)
 
 # tagline-icon: tagline "India's Tech Career Hub" and the square TJ favicon.
 # header: the TJ logo next to the site name in the header.
-# banner: the homepage banner photo (photo = an Unsplash id from brand_fixes.py).
-# banner-preview: renders candidate banners to stats/banner/ (site untouched).
+# banner: the homepage banner (drawn in brand_fixes.py) plus the header logo.
+# banner-preview: renders the banner to stats/banner/ (site untouched).
 # Idempotent. A manual run is a dry run unless "apply" is ticked.
 
 on:
@@ -18,14 +18,6 @@ on:
         type: choice
         options: [tagline-icon, header, banner, banner-preview]
         default: tagline-icon
-      photo:
-        description: 'Unsplash photo id(s) for banner / banner-preview'
-        type: string
-        default: ''
-      shade:
-        description: 'Navy shade over the banner photo (0-1)'
-        type: string
-        default: '0.42'
 
 concurrency:
   group: techjobs360-site-ops
@@ -54,11 +46,8 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
           TASK: ${{ inputs.task || 'tagline-icon' }}
-          PHOTO: ${{ inputs.photo }}
-          SHADE: ${{ inputs.shade || '0.42' }}
         run: |
-          ARGS=(--task "$TASK" --shade "$SHADE")
-          if [ -n "$PHOTO" ]; then ARGS+=(--photo "$PHOTO"); fi
+          ARGS=(--task "$TASK")
           if [ "${{ inputs.apply }}" = "true" ]; then ARGS+=(--apply); fi
           python brand_fixes.py "${ARGS[@]}"
       - name: Save banner previews
