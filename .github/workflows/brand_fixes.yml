@@ -1,0 +1,40 @@
+name: Brand fixes (tagline and site icon)
+
+# Sets the site tagline to "India's Tech Career Hub" and replaces the cropped
+# favicon with a square TJ icon. Idempotent. A manual run is a dry run unless
+# "apply" is ticked.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Apply the changes (leave off for a dry run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-site-ops
+  cancel-in-progress: false
+
+jobs:
+  brand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fonts and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core
+          pip install --quiet Pillow
+      - name: Brand fixes
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          if [ "${{ inputs.apply }}" = "true" ]; then python brand_fixes.py --apply; else python brand_fixes.py; fi
