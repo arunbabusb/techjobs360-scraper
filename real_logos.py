@@ -14,10 +14,11 @@ WHERE A LOGO COMES FROM (first hit wins)
    LinkedIn logo (media file named logo-<company>.jpg).
 2. The employer's own Ashby board, which publishes a square logo for exactly
    this purpose.
-3. The company website's icon (Google's favicon service, 256px), but only for
-   a domain listed in DOMAINS below or in the Discover brand registry. Domains
-   are never guessed from the name: "boschgroup.com" is not Bosch, and a wrong
-   logo is worse than a letter tile.
+3. The company website's own icon (the largest apple-touch-icon / icon its
+   homepage declares), then Google's copy of it (favicon service), but only
+   for a domain listed in DOMAINS below or in the Discover brand registry.
+   Domains are never guessed from the name: "boschgroup.com" is not Bosch, and
+   a wrong logo is worse than a letter tile.
 4. The employer's Lever or Greenhouse board logo.
 No hit: nothing is uploaded and the card keeps its letter tile.
 
@@ -83,14 +84,14 @@ DOMAINS = {
     "rightwayhealthcare": "rightwayhealthcare.com", "houserx": "houserx.com",
     # Workday employers (ats_companies.json)
     "nvidia": "nvidia.com", "adobe": "adobe.com", "salesforce": "salesforce.com",
-    "intel": "intel.com", "walmartglobaltech": "walmart.com", "paypal": "paypal.com",
-    "mastercard": "mastercard.com", "delltechnologies": "dell.com", "hp": "hp.com",
+    "intel": "intel.com", "paypal": "paypal.com",
+    "mastercard": "mastercard.com", "hp": "hp.com",
     "target": "target.com", "micron": "micron.com", "analogdevices": "analog.com",
-    "nxpsemiconductors": "nxp.com", "telstra": "telstra.com", "autodesk": "autodesk.com",
+    "telstra": "telstra.com", "autodesk": "autodesk.com",
     "workday": "workday.com", "thomsonreuters": "thomsonreuters.com", "philips": "philips.com",
-    "ciena": "ciena.com", "amd": "amd.com", "kla": "kla.com",
-    "appliedmaterials": "appliedmaterials.com", "lamresearch": "lamresearch.com",
-    "cadence": "cadence.com", "broadcom": "broadcom.com", "westerndigital": "westerndigital.com",
+    "ciena": "ciena.com", "kla": "kla.com",
+    "appliedmaterials": "appliedmaterials.com", 
+    "cadence": "cadence.com", "broadcom": "broadcom.com", 
     "medtronic": "medtronic.com", "stryker": "stryker.com",
 }
 
@@ -114,7 +115,7 @@ def _fetch(url, timeout=20):
         return None
 
 
-def square_png(data):
+def square_png(data, min_size=64):
     """Raw image bytes -> 256x256 PNG of the logo centred on white, or None.
 
     Rejects images too small to look sharp, and logos that vanish on white
@@ -125,7 +126,7 @@ def square_png(data):
         im.load()
     except Exception:
         return None
-    if max(im.size) < 64:
+    if max(im.size) < min_size:
         return None
     im = im.convert("RGBA")
     white = Image.new("RGBA", im.size, (255, 255, 255, 255))
@@ -171,6 +172,31 @@ def board_logo(ats, token):
     else:
         m = None
     return m.group(1).replace("&amp;", "&") if m else None
+
+
+_ICON_LINK = re.compile(r"<link\b[^>]*>", re.I)
+
+
+def site_icon_url(domain):
+    """The largest icon the company's own homepage declares (apple-touch-icon etc.)."""
+    for base in (f"https://www.{domain}", f"https://{domain}"):
+        page = _fetch(base + "/", timeout=15)
+        if not page:
+            continue
+        best = None
+        for tag in _ICON_LINK.findall(page.decode("utf-8", errors="replace")[:200000]):
+            rel = (re.search(r'rel=["\']([^"\']+)', tag, re.I) or [None, ""])[1].lower()
+            href = (re.search(r'href=["\']([^"\']+)', tag, re.I) or [None, ""])[1]
+            if "icon" not in rel or not href or href.lower().endswith(".svg") or href.startswith("data:"):
+                continue
+            size = re.search(r'sizes=["\'](\d+)x\d+', tag, re.I)
+            n = int(size.group(1)) if size else (180 if "apple-touch" in rel else 32)
+            if not best or n > best[0]:
+                best = (n, urllib.parse.urljoin(base + "/", href.replace("&amp;", "&")))
+        if best and best[0] >= 120:
+            return best[1]
+        return base + "/apple-touch-icon.png"
+    return None
 
 
 def favicon_url(domain):
@@ -260,14 +286,16 @@ def main():
         if ats == "ashby":
             candidates.append(("ashby board", lambda t=token: ashby_logo(t)))
         if domain_for(k):
-            candidates.append((f"icon of {domain_for(k)}", favicon_url(domain_for(k))))
+            d = domain_for(k)
+            candidates.append((f"site icon of {d}", lambda d=d: site_icon_url(d)))
+            candidates.append((f"google icon of {d}", favicon_url(d), 48))
         if ats in ("lever", "greenhouse"):
             candidates.append((f"{ats} board", lambda a=ats, t=token: board_logo(a, t)))
 
         png, source = None, None
-        for label, url in candidates:
+        for label, url, *minimum in candidates:
             url = url() if callable(url) else url
-            png = square_png(_fetch(url)) if url else None
+            png = square_png(_fetch(url), *minimum) if url else None
             if png:
                 source = label
                 break
