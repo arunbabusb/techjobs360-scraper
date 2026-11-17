@@ -283,10 +283,30 @@ def rank(j):
 # micro1
 # ---------------------------------------------------------------------------
 
+MICRO1_HEADERS = {
+    "Accept-Language": "en-US,en;q=0.9",
+    "Origin": "https://refer.micro1.ai",
+    "Referer": "https://refer.micro1.ai/",
+}
+
+
 def _get(url, accept="application/json", timeout=60):
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
-    with urllib.request.urlopen(req, timeout=timeout) as res:
-        return res.read().decode("utf-8", errors="replace")
+    headers = {"User-Agent": UA, "Accept": accept}
+    if "micro1.ai" in url:
+        headers.update(MICRO1_HEADERS)
+        if "jobs.micro1.ai" in url:
+            headers.pop("Origin")
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            return res.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        # Say who refused (a firewall page and the API answer differently).
+        hint = " ".join(f"{k}={e.headers.get(k)}" for k in ("server", "cf-ray", "x-amzn-waf-action",
+                                                           "x-cache", "via") if e.headers.get(k))
+        snippet = re.sub(r"\s+", " ", e.read()[:300].decode("utf-8", "replace"))
+        raise urllib.error.URLError(f"HTTP {e.code} from {urllib.parse.urlparse(url).netloc} "
+                                    f"[{hint}] {snippet[:200]}") from None
 
 
 def fetch_micro1(code):
