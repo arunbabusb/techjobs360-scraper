@@ -39,7 +39,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime, timedelta
 
 USER_AGENT = "TechJobs360-JobBot/1.0 (+https://www.techjobs360.com)"
 REQUEST_TIMEOUT = 20
@@ -75,6 +75,32 @@ def _get_json(url, retries=2):
         time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
     return None
 
+
+
+def _post_json(url, payload, retries=2):
+    """POST JSON to a public endpoint. Returns parsed JSON or None (never raises)."""
+    body = json.dumps(payload).encode("utf-8")
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, data=body, method="POST", headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/json",
+                "Content-Type": "application/json",
+            })
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as res:
+                return json.loads(res.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404, 403, 410, 422):
+                return None
+            if attempt == retries:
+                log(f"    HTTP {e.code} on {url}")
+                return None
+        except Exception as e:
+            if attempt == retries:
+                log(f"    Fetch failed for {url}: {e}")
+                return None
+        time.sleep(RETRY_DELAY_SECONDS * (attempt + 1))
+    return None
 
 # ---------------------------------------------------------------------------
 # ATS adapters
@@ -256,6 +282,97 @@ def _fetch_recruitee(token):
     return out
 
 
+# Workday career sites (Nvidia, Adobe, Intel, Walmart...) load their job list
+# from a JSON endpoint on the same host, /wday/cxs/<tenant>/<site>/jobs. It needs
+# no key and is what the public careers page itself calls. This is how the big
+# MNCs that never use Greenhouse or Lever are covered for free.
+#
+# Registry token: "<host>/<tenant>/<site>", the three parts of the careers URL
+# https://<host>/<site> and of the endpoint above. Example:
+#   nvidia.wd5.myworkdayjobs.com/nvidia/NVIDIAExternalCareerSite
+WORKDAY_PAGES = 5          # 20 jobs a page, newest first once the India filter is on
+_WD_DAYS = re.compile(r"(\d+)(\+?)\s+days?\s+ago", re.I)
+
+
+def _wd_posted_date(text):
+    """'Posted Today' / 'Posted Yesterday' / 'Posted 3 Days Ago' / '30+' -> ISO date."""
+    t = (text or "").lower()
+    if "today" in t:
+        d = date.today()
+    elif "yesterday" in t:
+        d = date.today() - timedelta(days=1)
+    else:
+        m = _WD_DAYS.search(t)
+        if not m:
+            return ""
+        d = date.today() - timedelta(days=int(m.group(1)) + (1 if m.group(2) else 0))
+    return d.isoformat()
+
+
+def _wd_india_facet(facets):
+    """(facetParameter, id) of the 'India' location value, wherever the tenant keeps it."""
+    for f in facets or []:
+        param = f.get("facetParameter")
+        for v in f.get("values") or []:
+            if v.get("facetParameter"):          # a nested facet group
+                hit = _wd_india_facet([v])
+                if hit:
+                    return hit
+            elif param and v.get("id") and (v.get("descriptor") or "").strip().lower() == "india":
+                return param, v["id"]
+    return None
+
+
+def _fetch_workday(token):
+    try:
+        host, tenant, site = token.split("/")
+    except (AttributeError, ValueError):
+        return None
+    api = f"https://{host}/wday/cxs/{tenant}/{site}"
+    first = _post_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
+    if not first or "jobPostings" not in first:
+        return None
+    india = _wd_india_facet(first.get("facets"))
+    query = {
+        "appliedFacets": {india[0]: [india[1]]} if india else {},
+        "limit": 20, "offset": 0,
+        # Without a country filter the tenant's search text is the next best thing;
+        # the location check downstream drops anything that is not in India.
+        "searchText": "" if india else "India",
+    }
+    out = []
+    for page in range(WORKDAY_PAGES):
+        query["offset"] = page * 20
+        data = _post_json(f"{api}/jobs", query)
+        posts = (data or {}).get("jobPostings") or []
+        for p in posts:
+            path = p.get("externalPath") or ""
+            if not path.startswith("/job/"):
+                continue
+            loc = (p.get("locationsText") or "").strip()
+            # "3 Locations" says nothing; the path carries the primary one,
+            # "/job/India-Bengaluru/...", which reads as "Bengaluru, India".
+            if not loc or re.match(r"^\d+\s+locations?$", loc, re.I):
+                seg = path.split("/")[2] if path.count("/") >= 2 else ""
+                loc = ", ".join(reversed(seg.split("-", 1))) if seg else ""
+            if india and not is_india_or_remote(loc):
+                loc = "India"                    # the India filter already vouched for it
+            out.append({
+                "title": p.get("title", ""),
+                "location": loc,
+                "description": "",               # list has no body; filled at publish time
+                "apply_url": f"https://{host}/{site}{path}",
+                "posted_date": _wd_posted_date(p.get("postedOn")),
+                "salary": "",
+                "skills": [],
+                "_wd_detail": f"{api}{path}",
+            })
+        if len(posts) < 20:
+            break
+        time.sleep(0.5)
+    return out
+
+
 ATS_ADAPTERS = {
     "greenhouse": _fetch_greenhouse,
     "lever": _fetch_lever,
@@ -263,6 +380,7 @@ ATS_ADAPTERS = {
     "workable": _fetch_workable,
     "smartrecruiters": _fetch_smartrecruiters,
     "recruitee": _fetch_recruitee,
+    "workday": _fetch_workday,
 }
 
 
@@ -517,21 +635,29 @@ def scrape_company(entry):
             "source_ats": ats,
             "domain": domain,
             "_sr_detail": r.get("_sr_detail") or "",
+            "_wd_detail": r.get("_wd_detail") or "",
         })
     return jobs, "ok"
 
 
 def fetch_detail_description(job):
-    """Fill an empty description from the ATS detail endpoint (SmartRecruiters).
+    """Fill an empty description from the ATS detail endpoint (SmartRecruiters, Workday).
 
     The SmartRecruiters list endpoint has no body, so those jobs were published
     with only "The employer's posting has the full description" -- a thin page
     for Google for Jobs. Called only for jobs about to be published, so it costs
     one request per published job. Returns "" on any problem (never raises).
     """
+    if job.get("description"):
+        return job["description"]
+    wd = job.get("_wd_detail") or ""
+    if wd:
+        data = _get_json(wd, retries=1)
+        info = (data or {}).get("jobPostingInfo") or {}
+        return (info.get("jobDescription") or "").strip()
     url = job.get("_sr_detail") or ""
-    if job.get("description") or not url:
-        return job.get("description") or ""
+    if not url:
+        return ""
     data = _get_json(url, retries=1)
     try:
         sections = ((data or {}).get("jobAd") or {}).get("sections") or {}
