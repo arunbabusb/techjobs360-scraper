@@ -1,8 +1,9 @@
-name: Remote AI jobs (Mercor) and the /remote-ai-work/ page
+name: Remote AI jobs (Mercor, micro1) and the /remote-ai-work/ page
 
-# Publishes Mercor's live roles that are open to India (Apply button on Arun's
-# Mercor referral link, with a referral disclosure on every page), takes down
-# roles Mercor has closed, and rebuilds /remote-ai-work/ from ai_platforms.json.
+# Publishes Mercor's and micro1's live roles that are open to India (Apply
+# button on Arun's referral link for that platform, with a referral disclosure
+# on every page), takes down roles a platform has closed, and rebuilds
+# /remote-ai-work/ from ai_platforms.json.
 # Scheduled runs apply; a manual run is a dry run unless "apply" is ticked.
 
 on:
@@ -43,7 +44,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-freefont-ttf
           pip install --quiet Pillow
-      - name: Publish Mercor roles and rebuild the hub page
+      - name: Publish Mercor and micro1 roles and rebuild the hub page
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}

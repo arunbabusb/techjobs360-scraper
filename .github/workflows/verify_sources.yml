@@ -33,6 +33,12 @@ jobs:
         env:
           PYTHONIOENCODING: "utf-8"
         run: python ats_scraper.py --probe
+      # Reads Mercor and micro1 only (no WordPress): which roles would be published.
+      - name: Remote AI job sources (read only)
+        if: always()
+        env:
+          PYTHONIOENCODING: "utf-8"
+        run: python remote_ai_jobs.py --sources-only --limit 12
       # The two steps below page through the live site's whole job list, which is
       # heavy for the shared host; they run only when started by hand.
       - name: Real logos (dry run)
