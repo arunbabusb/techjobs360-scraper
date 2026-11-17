@@ -1,28 +1,49 @@
 """
-Remote AI training jobs (Mercor) and the /remote-ai-work/ hub page.
+Remote AI training jobs (Mercor, micro1) and the /remote-ai-work/ hub page.
 
 WHAT IT DOES
 ------------
-1. Reads Mercor's public job list (the same JSON work.mercor.com/explore loads,
-   no login) and keeps the active roles open to people in India.
+1. Reads the public job list of each platform whose "jobs_feed" is on (Mercor:
+   the JSON work.mercor.com/explore loads, no login) and keeps the active roles
+   open to people in India. micro1's reader is built but off; see below.
 2. Publishes each new one as a post in "Worldwide Remote Jobs" plus a WP Job Manager
-   listing, with the Apply button on Arun's Mercor referral link.
-3. Takes down (drafts) roles Mercor has closed, so no dead listing stays live.
+   listing, with the Apply button on Arun's referral link for that platform.
+   With more than one feed, new roles alternate between the platforms.
+3. Takes down (drafts) roles a platform has closed, so no dead listing stays live.
+   A platform that could not be read this run is left alone.
 4. Rebuilds the /remote-ai-work/ page from ai_platforms.json: one card per
-   platform with its referral link (Mercor, Ethos, and any added later).
+   platform with its referral link (Mercor, micro1, Ethos, and any added later).
+   Every job page also links the other platforms.
+
+micro1 JOB LIST: OFF FOR NOW
+----------------------------
+On 17 Nov 2026 micro1's job-list API refused requests from GitHub's servers
+(HTTP 403 from its AWS firewall; it answers ordinary browsers). That is
+micro1's choice, so "jobs_feed" is false for micro1 in ai_platforms.json and
+micro1 appears as a referral card on /remote-ai-work/ and a link on every job
+page. If micro1 later gives access (a partner feed, say), set jobs_feed to true:
+the reader below is tested against micro1's page format.
+
+WHICH micro1 ROLES (when the feed is on)
+----------------------------------------
+micro1 gives no country list, so a role is kept only when its "Location" line
+says remote or worldwide without naming a country, and neither the title nor
+the description limits it to a country ("US-based", "(Canada)", "U.S. military
+veterans", "licensed in the United States" and the like).
 
 DISCLOSURE
 ----------
 Every page says, next to the Apply button, that the link is a referral link and
-TechJobs360 may earn a referral bonus. Mercor's referral terms require referral
-outreach to be accurate and non-misleading, and Google expects paid links to be
-marked, so the links carry rel="sponsored nofollow".
+TechJobs360 may earn a referral bonus. Referral terms require referral outreach
+to be accurate and non-misleading, and Google expects paid links to be marked,
+so the links carry rel="sponsored nofollow".
 
 Dry run by default.
 
     python remote_ai_jobs.py                 # what would be published / retired
     python remote_ai_jobs.py --apply         # do it (default 12 new roles a run)
     python remote_ai_jobs.py --apply --page-only
+    python remote_ai_jobs.py --sources-only  # read the platforms only, no WordPress
 """
 
 import argparse
@@ -34,26 +55,30 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 
 from company_logos import _get_all, _req
 from job_listing_publisher import TAX_CATEGORY
 from techjobs360_pipeline import (
     WP_URL,
     attach_featured_card,
-    job_exists,
     log,
     submit_to_indexnow,
 )
 
 MERCOR_API = "https://aws.api.mercor.com/work/listings-explore-page"
+MICRO1_API = "https://prod-api.micro1.ai/api/v1/job/portal/referral/{code}/jobs?page={page}&limit=100"
+MICRO1_POST = "https://jobs.micro1.ai/post/{id}"
+MICRO1_PREFIX = "m1:"                 # ledger keys; Mercor keys have no prefix
+MICRO1_PAGE_BUDGET = 45               # micro1 job pages read per run, at most
 PLATFORMS_PATH = "ai_platforms.json"
 LEDGER_PATH = "remote_ai_ledger.json"
 CATEGORY_NAME, CATEGORY_SLUG = "Worldwide Remote Jobs", "worldwide-remote-jobs"
 OLD_CATEGORY_SLUG = "remote-ai-jobs"   # first name, 17 Nov 2026; renamed in place
 CATEGORY_DESC = ("Remote AI training and expert jobs open worldwide, India included, paid in US "
                  "dollars: software, data, engineering, finance, medicine, languages and more, "
-                 "from Mercor and similar platforms.")
-CONTENT_VERSION = 2                   # bump to re-render pages already published
+                 "from Mercor, micro1 and similar platforms.")
+CONTENT_VERSION = 3                   # bump to re-render pages already published
 REMOTE_TECH_CATEGORY = 663          # existing "Remote Tech Jobs" post category
 REMOTE_JOB_TYPE = 51                # existing WP Job Manager "Remote" job type
 HUB_SLUG = "remote-ai-work"
@@ -61,10 +86,34 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36")
 
 # Fields that suit a tech audience go first when choosing what to publish.
-DOMAIN_ORDER = ["Software Engineering", "Data Analysis", "Other Engineering",
+DOMAIN_ORDER = ["Software Engineering", "AI and Machine Learning", "Data Analysis",
+                "Cybersecurity", "Other Engineering", "Robotics",
                 "Life, Physical, and Social Science", "Finance", "Business Operations",
-                "Medicine", "Law", "Language and Audio", "Arts & Design"]
-TECH_DOMAINS = {"Software Engineering", "Data Analysis"}
+                "Medicine", "Generalist", "Law", "Language and Audio", "Arts & Design",
+                "Sales and Marketing", "Humanities"]
+TECH_DOMAINS = {"Software Engineering", "Data Analysis", "AI and Machine Learning", "Cybersecurity"}
+
+# micro1's field slugs, shown with the same names Mercor uses where they match.
+MICRO1_DOMAINS = {
+    "software-engineering": "Software Engineering", "ai-machine-learning": "AI and Machine Learning",
+    "data-analysis": "Data Analysis", "cybersecurity": "Cybersecurity",
+    "applied-engineering": "Other Engineering", "robotics": "Robotics",
+    "sciences-research": "Life, Physical, and Social Science", "finance": "Finance",
+    "business-operations": "Business Operations", "medicine": "Medicine",
+    "generalist": "Generalist", "law": "Law", "language-audio": "Language and Audio",
+    "arts-design": "Arts & Design", "sales-marketing": "Sales and Marketing",
+    "humanities": "Humanities",
+}
+
+PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.micro1.ai"}
+APPLY_STEPS = {
+    "Mercor": ("You apply on Mercor's site: create a Mercor profile, upload your CV and complete "
+               "the steps the listing asks for, which usually include a short interview. Mercor "
+               "decides who is selected, and pay is agreed with Mercor."),
+    "micro1": ("You apply on micro1's site: create a micro1 profile, upload your CV and complete "
+               "the steps the listing asks for, which usually include a short interview. micro1 "
+               "decides who is selected, and pay is agreed with micro1."),
+}
 
 
 def load_platforms():
@@ -126,9 +175,21 @@ def is_live(x):
 
 
 def pay_text(x):
-    lo, hi = x.get("rateMin"), x.get("rateMax")
+    return fmt_pay(x.get("rateMin"), x.get("rateMax"), x.get("payRateFrequency"))
+
+
+def _num(v):
+    try:
+        n = float(v)
+    except (TypeError, ValueError):
+        return None
+    return n if n > 0 else None
+
+
+def fmt_pay(lo, hi, frequency):
+    lo, hi = _num(lo), _num(hi)
     unit = {"hourly": "hour", "per-task": "task", "weekly": "week",
-            "monthly": "month", "yearly": "year"}.get(x.get("payRateFrequency") or "", "")
+            "monthly": "month", "yearly": "year"}.get(frequency or "", "")
     if not lo and not hi:
         return ""
     def fmt(n):
@@ -185,6 +246,7 @@ def md_to_html(md, limit=7000):
 
 
 def to_job(x, code):
+    """A Mercor listing in the shape the page builders use."""
     elig = _countries(x.get("eligibleLocation"))
     if elig and len(elig) > 1:
         open_to = f"India and {len(elig) - 1} other countries"
@@ -194,19 +256,25 @@ def to_job(x, code):
         open_to = "Worldwide (India included)"
     commitment = (x.get("commitment") or "").replace("-", " ")
     hours = x.get("hoursPerWeek")
+    domain = x.get("listingDomain") or ""
     return {
         "id": x["listingId"],
+        "ext": x["listingId"],
+        "src": "mercor",
+        "platform": "Mercor",
         "title": re.sub(r"\s+", " ", x["title"]).strip(),
         "pay": pay_text(x),
-        "rate_min": x.get("rateMin"), "rate_max": x.get("rateMax"),
+        "rate_min": _num(x.get("rateMin")), "rate_max": _num(x.get("rateMax")),
         "frequency": x.get("payRateFrequency") or "",
         "commitment": commitment,
         "hours": f"About {hours} hours a week" if hours else "",
+        "openings": "",
         "open_to": open_to,
-        "domain": x.get("listingDomain") or "",
+        "domain": domain,
+        "tech": domain in TECH_DOMAINS,
         "posted": (x.get("postedAt") or x.get("createdAt") or "")[:10],
         "client": x.get("companyName") if x.get("companyBrandVisible") else "",
-        "description": x.get("description") or "",
+        "description_html": md_to_html(x.get("description") or ""),
         "apply_url": apply_url(x["listingId"], code),
         "india_explicit": "IND" in elig,
         "referral_amount": x.get("referralAmount") or 0,
@@ -219,6 +287,294 @@ def rank(j):
             DOMAIN_ORDER.index(d) if d in DOMAIN_ORDER else len(DOMAIN_ORDER),
             -float(j["referral_amount"] or 0),
             "" if not j["posted"] else "".join(chr(255 - ord(c)) for c in j["posted"]))
+
+
+# ---------------------------------------------------------------------------
+# micro1
+# ---------------------------------------------------------------------------
+
+def _get(url, accept="application/json", timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as res:
+            return res.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        # Say who refused (a firewall page and the API answer differently).
+        hint = " ".join(f"{k}={e.headers.get(k)}" for k in ("server", "cf-ray", "x-amzn-waf-action",
+                                                           "x-cache", "via") if e.headers.get(k))
+        snippet = re.sub(r"\s+", " ", e.read()[:300].decode("utf-8", "replace"))
+        raise urllib.error.URLError(f"HTTP {e.code} from {urllib.parse.urlparse(url).netloc} "
+                                    f"[{hint}] {snippet[:200]}") from None
+
+
+def fetch_micro1(code):
+    """Every open role on micro1's referral page (about 350, 100 a page)."""
+    rows, page, total = [], 1, None
+    while page <= 10:
+        data = json.loads(_get(MICRO1_API.format(code=urllib.parse.quote(code), page=page)))
+        batch = data.get("data") or []
+        total = int(data.get("total") or 0)
+        rows.extend(batch)
+        if not batch or len(rows) >= total:
+            break
+        page += 1
+    if total and len(rows) < total * 0.9:
+        raise RuntimeError(f"micro1 list incomplete: {len(rows)} of {total}")
+    return rows
+
+
+# Countries and regions. Case-sensitive, so "US" is a country and "us" is not.
+_GEO = (r"US|USA|U\.S\.A?\.?|United States|American|Canada|Canadian|UK|U\.K\.|United Kingdom|"
+        r"Britain|British|England|Europe|European|EU|EEA|LATAM|Latin America|Brazil|Mexico|Spain|"
+        r"France|Germany|Italy|Japan|Korea|China|Taiwan|Hong Kong|Philippines|Australia|"
+        r"New Zealand|Belgium|Switzerland|Netherlands|Poland|Nigeria|Kenya|South Africa|Singapore|"
+        r"Israel|Turkey|Argentina|Colombia|Chile|Peru|Portugal|Ireland|Sweden|Norway|Denmark|"
+        r"Finland|Vietnam|Indonesia|Thailand|Malaysia|Pakistan|Bangladesh|Egypt|Saudi Arabia|UAE|"
+        r"Dubai|Africa|APAC|EMEA|North America|South America|San Francisco|New York")
+GEO_RE = re.compile(rf"(?<![\w.])(?:{_GEO})(?![\w])")
+GLOBAL_RE = re.compile(r"\b(?:global|globally|worldwide|anywhere|international|india)\b", re.I)
+TITLE_BLOCK_RE = re.compile(r"\b(?:Veterans?|Military)\b", re.I)
+_USX = r"(?:the )?(?:US|U\.S\.A?\.?|USA|United States)"
+BODY_BLOCK_RE = re.compile(
+    rf"(?:(?<![\w.])(?:{_GEO})[- ]based\b"                                   # US-based, EU-based
+    rf"|\b(?i:based|located|resid\w*|living)\s+in\s+(?:the\s+)?(?:{_GEO})(?![\w])"  # based in the US
+    rf"|(?<![\w.])(?:US|U\.S\.|USA)[- ]only\b"                               # US only
+    rf"|\b(?i:only)\s+(?:open\s+to\s+|for\s+)?(?:candidates|applicants|residents|people|"
+    rf"professionals|experts)?\s*(?:in|from)\s+{_USX}\b"
+    rf"|(?<![\w.])(?:US|U\.S\.|USA)\s+(?i:citizens?|citizenship|persons?|residents?|military|"
+    rf"veterans?|armed forces|government|work authori[sz]ation)\b"
+    rf"|\b(?i:citizens?\s+of)\s+{_USX}\b"
+    rf"|\b(?i:authori[sz]ed\s+to\s+work)\s+in\s+{_USX}\b"
+    rf"|\bin\s+the\s+United\s+States\b"
+    rf"|\b(?i:security\s+clearance)\b"
+    rf"|\b(?i:hybrid|on-?site|in-person)\s+(?i:role|position|work|schedule|arrangement|presence)\b)"
+)
+
+
+def micro1_title_ok(title):
+    return not (GEO_RE.search(title) or TITLE_BLOCK_RE.search(title))
+
+
+class _Clean(HTMLParser):
+    """Keeps paragraphs, lists, headings and bold/italic; drops links, styles and scripts."""
+    TAGS = {"p": "p", "div": "p", "br": "br", "strong": "strong", "b": "strong", "em": "em",
+            "i": "em", "ul": "ul", "ol": "ol", "li": "li", "h1": "h3", "h2": "h3", "h3": "h3",
+            "h4": "h3", "h5": "h3", "h6": "h3", "blockquote": "blockquote"}
+    DROP = {"script", "style", "iframe", "noscript", "svg"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.DROP:
+            self.skip += 1
+        elif not self.skip and tag in self.TAGS:
+            t = self.TAGS[tag]
+            self.out.append("<br>" if t == "br" else f"<{t}>")
+
+    def handle_startendtag(self, tag, attrs):
+        if not self.skip and tag == "br":
+            self.out.append("<br>")
+
+    def handle_endtag(self, tag):
+        if tag in self.DROP:
+            self.skip = max(0, self.skip - 1)
+        elif not self.skip and tag in self.TAGS and self.TAGS[tag] != "br":
+            self.out.append(f"</{self.TAGS[tag]}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(html.escape(data, quote=False))
+
+
+def clean_html(raw, limit=9000):
+    p = _Clean()
+    p.feed(raw or "")
+    p.close()
+    s = "".join(p.out)
+    s = re.sub(r"<(p|strong|em|li|h3)>(?:\s|<br>)*</\1>", "", s)
+    s = re.sub(r"(?:<br>\s*){2,}", "<br>", s).strip()
+    if len(s) > limit:
+        # Cut after the last whole block that leaves every list closed.
+        cut = 0
+        for m in re.finditer(r"</p>|</ul>|</ol>|</h3>|</blockquote>", s):
+            if m.end() > limit:
+                break
+            head = s[:m.end()]
+            if head.count("<ul>") == head.count("</ul>") and head.count("<ol>") == head.count("</ol>"):
+                cut = m.end()
+        s = s[:cut] if cut else ""
+    return s
+
+
+def html_text(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
+
+
+_PUSH_RE = re.compile(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)')
+
+
+def micro1_page(job_id):
+    """(record, description HTML) from the job's own page.
+
+    The page is a Next.js server render: the job record and the description
+    travel in the self.__next_f.push(...) chunks, the description as a text row
+    ("1e:T<hex byte length>,<html>") that the record points to as "$1e".
+    """
+    page = _get(MICRO1_POST.format(id=urllib.parse.quote(job_id)), accept="text/html")
+    parts = []
+    for m in _PUSH_RE.finditer(page):
+        try:
+            parts.append(json.loads(m.group(1)))
+        except ValueError:
+            pass
+    stream = "".join(parts)
+    rec = {}
+    m = re.search(r'"data"\s*:\s*(?=\{\s*"client_job_id")', stream)
+    if m:
+        try:
+            rec, _ = json.JSONDecoder().raw_decode(stream, m.end())
+        except ValueError:
+            rec = {}
+    desc = rec.get("job_description") or ""
+    if isinstance(desc, str) and re.fullmatch(r"\$[0-9a-z]+", desc):
+        ref = desc[1:].encode()
+        data = stream.encode("utf-8")
+        k = data.find(b"\n" + ref + b":T")
+        desc = ""
+        if k >= 0:
+            start = k + 1 + len(ref) + 2
+            comma = data.find(b",", start)
+            try:
+                n = int(data[start:comma], 16)
+                desc = data[comma + 1:comma + 1 + n].decode("utf-8", errors="replace")
+            except ValueError:
+                desc = ""
+    return rec, (desc if isinstance(desc, str) else "")
+
+
+def micro1_location(text):
+    m = re.search(r"\bLocation\s*:\s*(.{0,90})", text)
+    if not m:
+        return ""
+    loc = m.group(1)
+    # The line ends where the next "Label:" or sentence starts.
+    loc = re.split(r"\s(?=[A-Z][A-Za-z/&' ]{1,30}:)|(?<=[a-z)])\.\s|\s(?=micro1\b)|"
+                   r"\s(?:Opportunity|Commitment|Employment|Engagement|Compensation|About|Overview|"
+                   r"Role|Duration|Work Arrangement|You’ll|You'll)\b", loc)[0]
+    return loc.strip(" .;,-–—")
+
+
+def micro1_eligible(x, rec, desc_html):
+    """(ok, reason). Open to people in India: remote, no country named or required."""
+    title = re.sub(r"\s+", " ", x.get("job_name") or "").strip()
+    if not micro1_title_ok(title):
+        return False, "title names a country or US service"
+    if str(rec.get("job_status") or "open").lower() != "open":
+        return False, "not open"
+    ltype = str(rec.get("location_type") or x.get("location_type") or "").lower()
+    if ltype and ltype != "remote":
+        return False, f"location type {ltype}"
+    lname = (rec.get("location_name") or "").strip()
+    if lname and (GEO_RE.search(lname) or not (GLOBAL_RE.search(lname) or "remote" in lname.lower())):
+        return False, f"location {lname}"
+    text = html_text(desc_html)
+    if len(text) < 200:
+        return False, "no description"
+    loc = micro1_location(text)
+    if loc:
+        if GEO_RE.search(loc):
+            return False, f"location {loc}"
+        if not (GLOBAL_RE.search(loc) or re.match(r"(?i)(?:fully\s+|100%\s+)?remote\b", loc)):
+            return False, f"location {loc}"
+    hit = BODY_BLOCK_RE.search(text)
+    if hit:
+        return False, f"description: '{hit.group(0)}'"
+    return True, loc or "remote"
+
+
+def micro1_hourly(x):
+    v = x.get("ideal_hourly_rate")
+    if isinstance(v, str):
+        try:
+            v = json.loads(v)
+        except ValueError:
+            v = None
+    if isinstance(v, dict):
+        return _num(v.get("min")), _num(v.get("max"))
+    return None, None
+
+
+def micro1_apply_url(x, code):
+    url = x.get("apply_url") or ""
+    if url.startswith("https://jobs.micro1.ai/") and f"referralCode={code}" in url:
+        return url
+    return (MICRO1_POST.format(id=x["job_id"]) + f"?referralCode={code}"
+            "&utm_source=referral&utm_medium=share&utm_campaign=job_referral")
+
+
+def micro1_rank(x):
+    d = MICRO1_DOMAINS.get(x.get("domain_slug") or "", "")
+    return (DOMAIN_ORDER.index(d) if d in DOMAIN_ORDER else len(DOMAIN_ORDER),
+            -(_num(x.get("referral_reward_amount")) or 0),
+            "".join(chr(255 - ord(c)) for c in (x.get("date_posted") or "")))
+
+
+def micro1_job(x, rec, desc_html, code):
+    lo, hi = micro1_hourly(x)
+    commitment = str(x.get("engagement_type") or rec.get("engagement_type") or "").replace("-", " ")
+    openings = x.get("no_of_openings") or rec.get("no_of_openings") or 0
+    domain = MICRO1_DOMAINS.get(x.get("domain_slug") or "", "")
+    return {
+        "id": MICRO1_PREFIX + x["job_id"],
+        "ext": x["job_id"],
+        "src": "micro1",
+        "platform": "micro1",
+        "title": re.sub(r"\s+", " ", x.get("job_name") or "").strip(),
+        "pay": fmt_pay(lo, hi, "hourly"),
+        "rate_min": lo, "rate_max": hi,
+        "frequency": "hourly" if (lo or hi) else "",
+        "commitment": commitment if commitment in ("full time", "part time") else "",
+        "hours": "",
+        "openings": str(openings) if isinstance(openings, int) and openings > 1 else "",
+        "open_to": "Worldwide (India included)",
+        "domain": domain,
+        "tech": domain in TECH_DOMAINS,
+        "posted": (x.get("date_posted") or rec.get("create_datetime") or "")[:10],
+        "client": "",
+        "description_html": desc_html,
+        "apply_url": micro1_apply_url(x, code),
+        "india_explicit": False,
+        "referral_amount": _num(x.get("referral_reward_amount")) or 0,
+    }
+
+
+def micro1_candidates(rows, ledger, code, want, budget=MICRO1_PAGE_BUDGET):
+    """Up to `want` new, eligible micro1 roles, best first; reads at most `budget` pages."""
+    out, read, skipped = [], 0, {}
+    for x in sorted(rows, key=micro1_rank):
+        if len(out) >= want or read >= budget:
+            break
+        if MICRO1_PREFIX + x["job_id"] in ledger or not micro1_title_ok(x.get("job_name") or ""):
+            continue
+        read += 1
+        try:
+            rec, desc = micro1_page(x["job_id"])
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            skipped["page not read"] = skipped.get("page not read", 0) + 1
+            log(f"  micro1 page not read for {x.get('job_name')}: {e}")
+            continue
+        desc_html = clean_html(desc)
+        ok, why = micro1_eligible(x, rec, desc_html)
+        if not ok:
+            key = why.split(":")[0] if why.startswith("description") else why.split(" ")[0]
+            skipped[key] = skipped.get(key, 0) + 1
+            log(f"  micro1 skip: {x.get('job_name', '')[:55]:55} {why[:70]}")
+            continue
+        out.append(micro1_job(x, rec, desc_html, code))
+    log(f"micro1: read {read} job pages, {len(out)} open to India; skipped {skipped or 'none'}.")
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -238,35 +594,38 @@ def disclosure(platform="Mercor"):
             "in the same way as applying there directly.</p>")
 
 
-def job_body(j, ethos=None):
-    facts = [("Pay", j["pay"] or "Shown on Mercor"),
+def job_body(j, platforms=None):
+    p = j["platform"]
+    facts = [("Pay", j["pay"] or f"Shown on {p}"),
              ("Type", "Contract" + (f", {j['commitment']}" if j["commitment"] else "") + ", remote"),
              ("Open to", j["open_to"]),
              ("Hours", j["hours"]),
+             ("Openings", j.get("openings") or ""),
              ("Field", j["domain"]),
-             ("Posted on Mercor", j["posted"])]
+             (f"Posted on {p}", j["posted"])]
     rows = "".join(f"<li><strong>{html.escape(k)}:</strong> {html.escape(v)}</li>" for k, v in facts if v)
-    client = (f"<p>Mercor runs this role for {html.escape(j['client'])}.</p>" if j["client"] else "")
+    client = (f"<p>{p} runs this role for {html.escape(j['client'])}.</p>" if j["client"] else "")
     apply_btn = (f'<p style="margin:22px 0"><a href="{html.escape(j["apply_url"])}" target="_blank" '
-                 f'rel="sponsored nofollow noopener" style="{BTN}">Apply on Mercor &rarr;</a></p>')
+                 f'rel="sponsored nofollow noopener" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
-    if ethos:
-        more += (f' Not the right fit? <a href="{html.escape(ethos["url"])}" target="_blank" '
-                 f'rel="sponsored nofollow noopener">Ethos</a> matches professionals to paid AI '
-                 'work from one profile (also a referral link).')
+    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
+    if others:
+        links = [f'<a href="{html.escape(o["url"])}" target="_blank" rel="sponsored nofollow noopener">'
+                 f'{html.escape(o["name"])}</a>' for o in others]
+        names = links[0] if len(links) == 1 else ", ".join(links[:-1]) + " and " + links[-1]
+        more += (f" Not the right fit? {names} {'also has' if len(links) == 1 else 'also have'} "
+                 f"paid remote AI work for professionals ({'a referral link' if len(links) == 1 else 'referral links'}).")
     more += "</p>"
     return "\n".join([
         '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
-        disclosure(),
+        disclosure(p),
         f"<ul>{rows}</ul>",
         client,
         "<h2>About the role</h2>",
-        md_to_html(j["description"]) or "<p>The full role description is on the Mercor listing.</p>",
+        j["description_html"] or f"<p>The full role description is on the {p} listing.</p>",
         "<h2>How applying works</h2>",
-        "<p>You apply on Mercor's site: create a Mercor profile, upload your CV and complete "
-        "the steps the listing asks for, which usually include a short interview. Mercor "
-        "decides who is selected, and pay is agreed with Mercor.</p>",
+        f"<p>{APPLY_STEPS.get(p, APPLY_STEPS['Mercor'].replace('Mercor', p))}</p>",
         apply_btn,
         more,
         "</div>",
@@ -279,15 +638,16 @@ def job_schema(j):
         "@context": "https://schema.org",
         "@type": "JobPosting",
         "title": j["title"],
-        "description": md_to_html(j["description"]) or html.escape(j["title"]),
+        "description": j["description_html"] or html.escape(j["title"]),
         "datePosted": posted,
         "validThrough": (datetime.strptime(posted, "%Y-%m-%d") + timedelta(days=45)).strftime("%Y-%m-%dT23:59:59Z"),
         "employmentType": ["CONTRACTOR"] + (["PART_TIME"] if "part" in j["commitment"] else []),
-        "hiringOrganization": {"@type": "Organization", "name": "Mercor", "sameAs": "https://www.mercor.com"},
+        "hiringOrganization": {"@type": "Organization", "name": j["platform"],
+                               "sameAs": PLATFORM_SITES.get(j["platform"], WP_URL)},
         "jobLocationType": "TELECOMMUTE",
         "applicantLocationRequirements": {"@type": "Country", "name": "India"},
         "directApply": False,
-        "identifier": {"@type": "PropertyValue", "name": "Mercor", "value": j["id"]},
+        "identifier": {"@type": "PropertyValue", "name": j["platform"], "value": j["ext"]},
     }
     if j["frequency"] == "hourly" and (j["rate_min"] or j["rate_max"]):
         data["baseSalary"] = {
@@ -384,9 +744,9 @@ def ensure_menu_link(cat_id, apply):
         log(f"Menu: added '{title}' under Remote Jobs.")
 
 
-def refresh(entry, j, ethos):
+def refresh(entry, j, platforms):
     """Re-render a page published with older content (CONTENT_VERSION)."""
-    body = job_body(j, ethos)
+    body = job_body(j, platforms)
     if entry.get("post"):
         _req("POST", f"/wp/v2/posts/{entry['post']}", {"content": body + "\n" + job_schema(j)})
     if entry.get("listing"):
@@ -394,22 +754,31 @@ def refresh(entry, j, ethos):
     entry["v"] = CONTENT_VERSION
 
 
+def on_site(j):
+    """True if a post already links to this listing (one small search)."""
+    q = urllib.parse.quote(j["ext"])
+    try:
+        return bool(_req("GET", f"/wp/v2/posts?search={q}&per_page=1&_fields=id&status=publish,draft&context=edit"))
+    except urllib.error.HTTPError:
+        return False
+
+
 def post_title(j):
     """"<role> (Remote) at Mercor": the category cards read the company after " at "."""
     role = j["title"] if "remote" in j["title"].lower() else f"{j['title']} (Remote)"
-    return f"{role} at Mercor"
+    return f"{role} at {j['platform']}"
 
 
-def publish(j, post_cat, job_cat, ethos):
+def publish(j, post_cat, job_cat, platforms):
     title = post_title(j)
-    body = job_body(j, ethos)
-    cats = [post_cat] + ([REMOTE_TECH_CATEGORY] if j["domain"] in TECH_DOMAINS else [])
+    body = job_body(j, platforms)
+    cats = [post_cat] + ([REMOTE_TECH_CATEGORY] if j["tech"] else [])
     post = _req("POST", "/wp/v2/posts", {
         "title": title, "content": body + "\n" + job_schema(j), "status": "publish",
         "categories": cats,
-        "meta": {"_company_name": "Mercor", "_job_location": "Remote (India eligible)"},
+        "meta": {"_company_name": j["platform"], "_job_location": "Remote (India eligible)"},
     })
-    media_id = attach_featured_card(post["id"], "Mercor", j["title"])
+    media_id = attach_featured_card(post["id"], j["platform"], j["title"])
     listing = _req("POST", "/wp/v2/job-listings", {
         "title": title,
         # WP Job Manager runs this through wp_kses_post, which would print a
@@ -419,7 +788,7 @@ def publish(j, post_cat, job_cat, ethos):
         "featured_media": media_id or 0,
         TAX_CATEGORY: [job_cat] if job_cat else [],
         "job-types": [REMOTE_JOB_TYPE],
-        "meta": {"_company_name": "Mercor", "_job_location": "Remote (India eligible)",
+        "meta": {"_company_name": j["platform"], "_job_location": "Remote (India eligible)",
                  "_application": j["apply_url"], "_remote_position": 1, "_filled": 0},
     })
     submit_to_indexnow(post.get("link"))
@@ -449,64 +818,135 @@ def upsert_hub(platforms, count, apply):
     log(f"Hub page {'updated' if existing else 'created'}: {page.get('link')}")
 
 
+def source_of(key):
+    return "micro1" if key.startswith(MICRO1_PREFIX) else "mercor"
+
+
+def interleave(*lists):
+    """a1, b1, a2, b2, ... so each platform gets its turn."""
+    out = []
+    for n in range(max((len(x) for x in lists), default=0)):
+        out.extend(x[n] for x in lists if n < len(x))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--limit", type=int, default=12, help="New roles to publish this run.")
     ap.add_argument("--page-only", action="store_true", help="Only rebuild the hub page.")
+    ap.add_argument("--sources-only", action="store_true",
+                    help="Read the platforms and show what would be published; no WordPress calls.")
     args = ap.parse_args()
+    if args.sources_only:
+        args.apply = False
 
     platforms = load_platforms()
-    mercor = next(p for p in platforms if p["key"] == "mercor")
-    ethos = next((p for p in platforms if p["key"] == "ethos"), None)
-    code = os.getenv("MERCOR_REFERRAL_CODE") or mercor["referral_code"]
+    by_key = {p["key"]: p for p in platforms}
     ledger = load_ledger()
 
-    raw = fetch_mercor()
-    live = [x for x in raw if is_live(x)]
-    jobs = sorted((to_job(x, code) for x in live if open_to_india(x)), key=rank)
-    live_ids = {j["id"] for j in jobs}
-    log(f"Mercor: {len(raw)} listings, {len(live)} live, {len(jobs)} open to India.")
+    # live: ledger keys still open on that platform. Only platforms read this run
+    # appear here, so a failed read never takes anyone's pages down.
+    live = {}
+    mercor_jobs, micro1_rows, m1_code = [], [], ""
+    mercor = by_key.get("mercor")
+    if mercor and mercor.get("jobs_feed"):
+        code = os.getenv("MERCOR_REFERRAL_CODE") or mercor["referral_code"]
+        try:
+            raw = fetch_mercor()
+            ok = [x for x in raw if is_live(x)]
+            mercor_jobs = sorted((to_job(x, code) for x in ok if open_to_india(x)), key=rank)
+            live["mercor"] = {j["id"] for j in mercor_jobs}
+            log(f"Mercor: {len(raw)} listings, {len(ok)} live, {len(mercor_jobs)} open to India.")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"Mercor not read this run ({e}); its pages are left as they are.")
+    m1 = by_key.get("micro1")
+    if m1 and m1.get("jobs_feed"):
+        m1_code = os.getenv("MICRO1_REFERRAL_CODE") or m1["referral_code"]
+        try:
+            micro1_rows = [x for x in fetch_micro1(m1_code) if x.get("job_id") and x.get("job_name")]
+            live["micro1"] = {MICRO1_PREFIX + x["job_id"] for x in micro1_rows}
+            log(f"micro1: {len(micro1_rows)} open roles.")
+        except (urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
+            log(f"micro1 not read this run ({e}); its pages are left as they are.")
+
+    if args.sources_only:
+        m1_new = micro1_candidates(micro1_rows, ledger, m1_code, args.limit) if micro1_rows else []
+        mc_new = [j for j in mercor_jobs if j["id"] not in ledger]
+        log(f"Would publish up to {args.limit} of: {len(mc_new)} new Mercor, {len(m1_new)}+ new micro1.")
+        for j in interleave(mc_new[:args.limit], m1_new)[:args.limit]:
+            log(f"  [{j['platform']:6}] {j['title'][:56]:56} {j['pay'][:26]:26} {j['domain']}")
+        for j in m1_new[:2]:
+            text = html_text(j["description_html"])
+            log(f"  sample micro1 text ({len(text)} chars): {text[:220]}")
+            log(f"  sample Apply link host: {urllib.parse.urlparse(j['apply_url']).netloc}, "
+                f"has referral code: {'referralCode=' + m1_code in j['apply_url']}")
+        log("[SOURCES ONLY] Nothing read from or written to WordPress.")
+        return
 
     if not args.page_only:
-        gone = [k for k, v in ledger.items() if v.get("status") == "live" and k not in live_ids]
-        log(f"{len(gone)} published roles closed on Mercor; taking them down.")
-        for k in gone:
-            if args.apply:
-                retire(ledger[k])
-                ledger[k]["status"] = "retired"
-                ledger[k]["retired"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-            else:
-                log(f"  [DRY] retire {ledger[k].get('title')}")
+        for src_key, ids in live.items():
+            mine = [k for k, v in ledger.items() if v.get("status") == "live" and source_of(k) == src_key]
+            gone = [k for k in mine if k not in ids]
+            if gone and (not ids or (len(gone) > 5 and len(gone) > len(mine) / 2)):
+                log(f"{src_key}: {len(gone)} of {len(mine)} pages would close at once; "
+                    "looks like a bad read, so none are taken down this run.")
+                continue
+            log(f"{src_key}: {len(gone)} published roles closed; taking them down.")
+            for k in gone:
+                if args.apply:
+                    retire(ledger[k])
+                    ledger[k]["status"] = "retired"
+                    ledger[k]["retired"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+                else:
+                    log(f"  [DRY] retire {ledger[k].get('title')}")
 
         post_cat = job_cat = None
         if args.apply:
             post_cat = ensure_post_category()
             job_cat = ensure_job_category()
-        by_id = {j["id"]: j for j in jobs}
+        by_id = {j["id"]: j for j in mercor_jobs}
         stale = [k for k, v in ledger.items()
-                 if v.get("status") == "live" and v.get("v") != CONTENT_VERSION and k in by_id]
+                 if v.get("status") == "live" and v.get("v") != CONTENT_VERSION
+                 and k in live.get(source_of(k), ())]
         if stale:
             log(f"{len(stale)} published pages use older content; re-rendering.")
-        for k in stale:
-            if args.apply:
-                try:
-                    refresh(ledger[k], by_id[k], ethos)
-                except urllib.error.HTTPError as e:
-                    log(f"  [FAIL] refresh {ledger[k].get('title')}: HTTP {e.code}")
-        new = [j for j in jobs if j["id"] not in ledger
-               and not job_exists(post_title(j), j["apply_url"])]
-        log(f"{len(new)} new roles not on the site yet; publishing up to {args.limit}.")
-        for j in new[:args.limit]:
+        rows_by_id = {MICRO1_PREFIX + x["job_id"]: x for x in micro1_rows}
+        for k in stale[:40]:
             if not args.apply:
-                log(f"  [DRY] {j['title'][:60]:60} {j['pay']:28} {j['open_to']}")
                 continue
             try:
-                post_id, listing_id, link = publish(j, post_cat, job_cat, ethos)
-                ledger[j["id"]] = {"title": j["title"], "post": post_id, "listing": listing_id,
-                                   "status": "live", "v": CONTENT_VERSION,
+                j = by_id.get(k)
+                if j is None and k in rows_by_id:
+                    x = rows_by_id[k]
+                    rec, desc = micro1_page(x["job_id"])
+                    j = micro1_job(x, rec, clean_html(desc), m1_code)
+                if j is not None:
+                    refresh(ledger[k], j, platforms)
+            except (urllib.error.URLError, OSError, ValueError) as e:
+                log(f"  [FAIL] refresh {ledger[k].get('title')}: {e}")
+
+        # The ledger is the record; on_site() is a light per-role safety check.
+        # (The pipeline's job_exists() pages through the whole site's job list,
+        # thousands of rows, which the shared host could not take on 17 Nov.)
+        mc_new = [j for j in mercor_jobs if j["id"] not in ledger][: args.limit]
+        m1_new = (micro1_candidates(micro1_rows, ledger, m1_code, args.limit)
+                  if micro1_rows else [])
+        new = interleave(mc_new, m1_new)[: args.limit * 2]
+        new = [j for j in new if not on_site(j)]
+        log(f"{len(new)} new roles not on the site yet "
+            f"({sum(j['src'] == 'mercor' for j in new)} Mercor, "
+            f"{sum(j['src'] == 'micro1' for j in new)} micro1); publishing up to {args.limit}.")
+        for j in new[:args.limit]:
+            if not args.apply:
+                log(f"  [DRY] [{j['platform']:6}] {j['title'][:54]:54} {j['pay']:28} {j['open_to']}")
+                continue
+            try:
+                post_id, listing_id, link = publish(j, post_cat, job_cat, platforms)
+                ledger[j["id"]] = {"title": j["title"], "src": j["src"], "post": post_id,
+                                   "listing": listing_id, "status": "live", "v": CONTENT_VERSION,
                                    "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
-                log(f"  published {j['title'][:60]} -> {link}")
+                log(f"  published [{j['platform']}] {j['title'][:56]} -> {link}")
             except urllib.error.HTTPError as e:
                 log(f"  [FAIL] {j['title']}: HTTP {e.code} {e.read()[:160]!r}")
             except Exception as e:
@@ -519,7 +959,7 @@ def main():
             log(f"Menu not updated (HTTP {e.code}); the page still works without it.")
 
     live_count = sum(1 for v in ledger.values() if v.get("status") == "live")
-    upsert_hub(platforms, live_count or len(jobs), args.apply)
+    upsert_hub(platforms, live_count or len(mercor_jobs), args.apply)
     if not args.apply:
         log("[DRY RUN] Nothing published. Re-run with --apply.")
 
