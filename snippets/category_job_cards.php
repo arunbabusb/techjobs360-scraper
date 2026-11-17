@@ -29,6 +29,59 @@ add_filter( 'body_class', function ( $classes ) {
     return $classes;
 } );
 
+/*
+ * Real employer logos (real_logos.py). One square image per company, stored in
+ * the media library as tj360-logo-<key>; key = the company name in lowercase,
+ * letters and digits only. A company without one keeps its letter tile.
+ */
+function tj360_logo_key( $name ) {
+    return preg_replace( '/[^a-z0-9]+/', '', strtolower( html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ) ) );
+}
+
+function tj360_logo_map() {
+    static $map = null;
+    if ( null !== $map ) { return $map; }
+    $map = get_transient( 'tj360_logo_map' );
+    if ( ! is_array( $map ) ) {
+        global $wpdb;
+        $rows = $wpdb->get_results( "SELECT ID, post_name FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_name LIKE 'tj360-logo-%'" );
+        $map  = array();
+        foreach ( (array) $rows as $r ) { $map[ substr( $r->post_name, 11 ) ] = (int) $r->ID; }
+        set_transient( 'tj360_logo_map', $map, HOUR_IN_SECONDS );
+    }
+    return $map;
+}
+
+function tj360_real_logo_id( $company ) {
+    $key = tj360_logo_key( $company );
+    $map = tj360_logo_map();
+    return ( '' !== $key && isset( $map[ $key ] ) ) ? $map[ $key ] : 0;
+}
+
+/* A featured image that is the company's own logo (imported from LinkedIn), not a generated card. */
+function tj360_is_real_logo_file( $attachment_id ) {
+    $file = (string) get_post_meta( (int) $attachment_id, '_wp_attached_file', true );
+    return (bool) preg_match( '#(^|/)logo-(?!ph-)[a-z0-9-]+\.(jpe?g|webp)$#i', $file );
+}
+
+/*
+ * Job cards on /jobs/, the homepage and job sidebars print the featured image.
+ * For most listings that is the 1200x675 Discover card, which shrinks to a small
+ * mark on dark navy. In those lists only, show the company's real logo instead.
+ * The job's own page, its og:image, the REST API, feeds and sitemaps keep the
+ * Discover card, because Google Discover needs the 1200px image there.
+ */
+add_filter( 'post_thumbnail_id', function ( $thumbnail_id, $post ) {
+    if ( ! $thumbnail_id || is_admin() || is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { return $thumbnail_id; }
+    if ( get_query_var( 'sitemap' ) || get_query_var( 'xsl' ) ) { return $thumbnail_id; }
+    $post = get_post( $post );
+    if ( ! $post || 'job_listing' !== $post->post_type ) { return $thumbnail_id; }
+    if ( is_singular() && (int) get_queried_object_id() === (int) $post->ID ) { return $thumbnail_id; }
+    if ( tj360_is_real_logo_file( $thumbnail_id ) ) { return $thumbnail_id; }
+    $logo = tj360_real_logo_id( get_post_meta( $post->ID, '_company_name', true ) );
+    return $logo ? $logo : $thumbnail_id;
+}, 10, 2 );
+
 function tj360_cards_tile_color( $name ) {
     $colors = array( '#1d4ed8', '#0f766e', '#166534', '#b91c1c', '#7c3aed', '#c2410c', '#0e7490', '#4338ca', '#9d174d', '#3f6212' );
     return $colors[ abs( crc32( strtolower( (string) $name ) ) ) % count( $colors ) ];
@@ -68,9 +121,16 @@ function tj360_cards_card( $post ) {
     $tile_name = $is_job ? $company : $title_full;
     $initial   = strtoupper( function_exists( 'mb_substr' ) ? mb_substr( $tile_name, 0, 1 ) : substr( $tile_name, 0, 1 ) );
 
-    $logo = '';
-    if ( 'job_listing' === $post->post_type && function_exists( 'get_the_company_logo' ) ) {
-        $logo = (string) get_the_company_logo( $post, 'thumbnail' );
+    // Real logo first; a job listing's own featured image only when it is a real
+    // logo (most are the Discover card, which reads as a dark smudge at 56px).
+    $logo    = '';
+    $logo_id = $is_job ? tj360_real_logo_id( $company ) : 0;
+    if ( ! $logo_id && 'job_listing' === $post->post_type ) {
+        $thumb = (int) get_post_meta( $post->ID, '_thumbnail_id', true );
+        if ( $thumb && tj360_is_real_logo_file( $thumb ) ) { $logo_id = $thumb; }
+    }
+    if ( $logo_id ) {
+        $logo = (string) wp_get_attachment_image_url( $logo_id, 'thumbnail' );
     }
     $h  = '<article class="tj360c-card">';
     if ( '' !== $logo ) {

@@ -1,0 +1,41 @@
+name: Check job sources and logos (dry run)
+
+# Read-only check. Probes every employer board in ats_companies.json (which are
+# live, how many India tech roles each has) and lists which real logos
+# real_logos.py would upload and from where. Publishes and uploads nothing.
+# Runs on Claude's work branches so a change is tested against the real
+# endpoints before it is merged.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths:
+      - 'ats_scraper.py'
+      - 'ats_companies.json'
+      - 'real_logos.py'
+      - '.github/workflows/verify_sources.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow
+        run: pip install --quiet Pillow
+      - name: Probe employer boards
+        env:
+          PYTHONIOENCODING: "utf-8"
+        run: python ats_scraper.py --probe
+      - name: Real logos (dry run)
+        if: always()
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: python real_logos.py --limit 400
