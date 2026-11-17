@@ -52,6 +52,14 @@ function tj360_logo_map() {
     return $map;
 }
 
+// A logo uploaded by real_logos.py shows up at once, not when the hourly cache expires.
+add_action( 'add_attachment', 'tj360_logo_map_flush' );
+add_action( 'edit_attachment', 'tj360_logo_map_flush' );
+function tj360_logo_map_flush( $id ) {
+    $name = (string) get_post_field( 'post_name', $id );
+    if ( 0 === strpos( $name, 'tj360-logo-' ) ) { delete_transient( 'tj360_logo_map' ); }
+}
+
 function tj360_real_logo_id( $company ) {
     $key = tj360_logo_key( $company );
     $map = tj360_logo_map();
@@ -235,10 +243,21 @@ add_action( 'template_redirect', function () {
     $siblings = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 8, 'exclude' => array( $term->term_id ) ) );
     echo '<nav class="tj360c-filters" aria-label="Job categories">';
     echo '<a class="tj360c-filter is-current" aria-current="page" href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
+    // The two remote pages always link to each other: India remote tech jobs and
+    // worldwide remote jobs (Mercor and similar), whatever their post counts.
+    $shown  = 0;
+    $pinned = array();
+    if ( 'category' === $tax && in_array( $term->slug, array( 'remote-tech-jobs', 'worldwide-remote-jobs' ), true ) ) {
+        $other = get_term_by( 'slug', 'remote-tech-jobs' === $term->slug ? 'worldwide-remote-jobs' : 'remote-tech-jobs', 'category' );
+        if ( $other && $other->count > 0 ) {
+            echo '<a class="tj360c-filter" href="' . esc_url( get_term_link( $other ) ) . '">' . esc_html( $other->name ) . '</a>';
+            $pinned[] = $other->term_id;
+            $shown++;
+        }
+    }
     if ( is_array( $siblings ) ) {
-        $shown = 0;
         foreach ( $siblings as $s ) {
-            if ( 'uncategorized' === $s->slug || $shown >= 6 ) { continue; }
+            if ( 'uncategorized' === $s->slug || $shown >= 6 || in_array( $s->term_id, $pinned, true ) ) { continue; }
             $url = get_term_link( $s );
             if ( is_wp_error( $url ) ) { continue; }
             echo '<a class="tj360c-filter" href="' . esc_url( $url ) . '">' . esc_html( $s->name ) . '</a>';
