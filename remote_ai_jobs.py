@@ -40,7 +40,6 @@ from job_listing_publisher import TAX_CATEGORY
 from techjobs360_pipeline import (
     WP_URL,
     attach_featured_card,
-    job_exists,
     log,
     submit_to_indexnow,
 )
@@ -394,6 +393,14 @@ def refresh(entry, j, ethos):
     entry["v"] = CONTENT_VERSION
 
 
+def on_site(j):
+    """True if a post already links to this Mercor listing (one small search)."""
+    try:
+        return bool(_req("GET", f"/wp/v2/posts?search={j['id']}&per_page=1&_fields=id&status=publish,draft&context=edit"))
+    except urllib.error.HTTPError:
+        return False
+
+
 def post_title(j):
     """"<role> (Remote) at Mercor": the category cards read the company after " at "."""
     role = j["title"] if "remote" in j["title"].lower() else f"{j['title']} (Remote)"
@@ -494,8 +501,11 @@ def main():
                     refresh(ledger[k], by_id[k], ethos)
                 except urllib.error.HTTPError as e:
                     log(f"  [FAIL] refresh {ledger[k].get('title')}: HTTP {e.code}")
-        new = [j for j in jobs if j["id"] not in ledger
-               and not job_exists(post_title(j), j["apply_url"])]
+        # The ledger is the record; on_site() is a light per-role safety check.
+        # (The pipeline's job_exists() pages through the whole site's job list,
+        # thousands of rows, which the shared host could not take on 17 Nov.)
+        new = [j for j in jobs if j["id"] not in ledger][: args.limit * 2]
+        new = [j for j in new if not on_site(j)]
         log(f"{len(new)} new roles not on the site yet; publishing up to {args.limit}.")
         for j in new[:args.limit]:
             if not args.apply:
