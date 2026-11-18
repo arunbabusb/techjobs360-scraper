@@ -13,6 +13,10 @@ on:
         description: 'File name prefix'
         type: string
         default: 'shot'
+      inspect:
+        description: 'CSS selectors to describe (comma separated), e.g. .site-branding,#banner-section img'
+        type: string
+        default: ''
 
 jobs:
   shoot:
@@ -30,6 +34,7 @@ jobs:
         env:
           PATHS: ${{ inputs.paths }}
           LABEL: ${{ inputs.label }}
+          INSPECT: ${{ inputs.inspect }}
         run: |
           python - <<'PY'
           import os, re
@@ -51,6 +56,15 @@ jobs:
                           pg.wait_for_timeout(4000)
                           pg.screenshot(path=f"stats/screens/{label}-{n}-{kind}.png")
                           print("ok", kind, url)
+                          for sel in [x.strip() for x in os.environ.get("INSPECT", "").split(",") if x.strip()]:
+                              # Tag, classes, image source, background and size of each match.
+                              print(kind, "INSPECT", sel, pg.evaluate("""(sel) => [...document.querySelectorAll(sel)].slice(0, 4).map(e => {
+                                const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+                                return [e.tagName.toLowerCase(), e.id, (typeof e.className === 'string' ? e.className : ''),
+                                  'src=' + (e.currentSrc || e.getAttribute('src') || ''), 'bg=' + cs.backgroundImage.slice(0, 160),
+                                  'box=' + Math.round(r.x) + ',' + Math.round(r.y) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height),
+                                  'display=' + cs.display, 'html=' + e.outerHTML.slice(0, 400).replace(/\\s+/g, ' ')].join(' | ');
+                              }).join('\\n') || 'no match'""", sel))
                           if kind == "desktop":
                               # Where our block sits in the theme's markup: ancestors and what comes before it.
                               print(pg.evaluate("""() => { const d = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (e.className && typeof e.className === 'string' ? '.' + e.className.trim().split(/\\s+/).join('.') : '');
@@ -72,4 +86,4 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add stats/screens
           git commit -m "chore: page screenshots [skip ci]"
-          for i in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
