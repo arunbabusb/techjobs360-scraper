@@ -16,6 +16,15 @@
   "title": "SOC Investigation Specialist Talent Network",
   "v": 3
  },
+ "list_AAABn6vGkxZngsMTe7xP7rqG": {
+  "listing": 187906,
+  "post": 187904,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Data Scientist Talent Network",
+  "v": 3
+ },
  "list_AAABn7sbKWVBevHeOepIpIpu": {
   "listing": 187711,
   "post": 187709,
@@ -30,6 +39,15 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Cybersecurity Research Expert \u2013 Offensive Security & Vulnerability Research",
+  "v": 3
+ },
+ "list_AAABn9G5kyvGTlH1jQZGvpVY": {
+  "listing": 187915,
+  "post": 187913,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "LLM Research Scientist (Pre-training & Computer Vision & Adversarial Robustness)",
   "v": 3
  },
  "list_AAABnHwUEBQJcy230-lMq6-9": {
@@ -66,12 +84,39 @@
   "title": "Frontend Engineer Talent Network",
   "v": 3
  },
+ "list_AAABnJ0BfkepVYhBI7hH_5wP": {
+  "listing": 187921,
+  "post": 187919,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Mathematician Talent Network",
+  "v": 3
+ },
+ "list_AAABnJyE_If_2vn0hvhMxLnv": {
+  "listing": 187918,
+  "post": 187916,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Business Intelligence Analyst Talent Network",
+  "v": 3
+ },
  "list_AAABnJzIt-SOsdwOeF5Ebarf": {
   "listing": 187699,
   "post": 187697,
   "published": "2026-11-17",
   "status": "live",
   "title": "Machine Learning Engineer Talent Network",
+  "v": 3
+ },
+ "list_AAABnOP9NgGZSJmIf4dF5rx2": {
+  "listing": 187903,
+  "post": 187901,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Customer Success Engineer (India)",
   "v": 3
  },
  "list_AAABn_hJu3e9hgqimAtByK05": {
@@ -81,6 +126,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Agent Engineer",
+  "v": 3
+ },
+ "list_AAABnfiedfZUWZxgc0lLT79a": {
+  "listing": 187900,
+  "post": 187898,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Customer Success Engineer (LatAm)",
   "v": 3
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
@@ -127,6 +181,15 @@
   "title": "Application Users - VMware Fusion on macOS - Code",
   "v": 3
  },
+ "list_AAABoJgvejt9L0cNECdNWbCo": {
+  "listing": 187924,
+  "post": 187922,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Excel on macOS - Professionals",
+  "v": 3
+ },
  "list_AAABoJgviY0u8KpFgcdNPJ9_": {
   "listing": 187772,
   "post": 187770,
@@ -145,12 +208,30 @@
   "title": "Application Users - Linux Ubuntu 24.04 Expert - Professionals",
   "v": 3
  },
+ "list_AAABoKMjIsiYWQM6KQFCtp1w": {
+  "listing": 187912,
+  "post": 187910,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Machine Learning Expert",
+  "v": 3
+ },
  "list_AAABoKOP6g9ZUjU9LdNBCqS7": {
   "listing": 187708,
   "post": 187706,
   "published": "2026-11-17",
   "status": "live",
   "title": "Software Engineering Expert",
+  "v": 3
+ },
+ "list_AAABoKOQ-XTPt9-0CBNIAZJt": {
+  "listing": 187909,
+  "post": 187907,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Data Analysis Expert",
   "v": 3
  },
  "list_AAABoN3XEiwdzQPPxfdGkJ7M": {
@@ -168,6 +249,33 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Infrastructure / Site Reliability Engineer (SRE)",
+  "v": 3
+ },
+ "list_AAABoVBl9Qiee5DoU-hGapwb": {
+  "listing": 187897,
+  "post": 187895,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Software Developers (Must own MacBook)",
+  "v": 3
+ },
+ "list_AAABoVBmAZXakCzG0MFPpbKC": {
+  "listing": 187930,
+  "post": 187928,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Data Analysts & Spreadsheet Specialists (Must own MacBook)",
+  "v": 3
+ },
+ "list_AAABoVBmcJCOy6nGBz9FpJre": {
+  "listing": 187927,
+  "post": 187925,
+  "published": "2026-11-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "STEM Researchers - MSc/PhD (Must own MacBook)",
   "v": 3
  },
  "list_AAABoVRd9P1zaUo4VyVMfZES": {
