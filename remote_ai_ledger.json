@@ -93,6 +93,42 @@
   "title": "Mathematician Talent Network",
   "v": 3
  },
+ "list_AAABnJ0CrCN6LLqupi9Bf6jc": {
+  "listing": 188300,
+  "post": 188298,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Biologist Talent Network",
+  "v": 3
+ },
+ "list_AAABnJ0EyzP13xP26dJJXKpS": {
+  "listing": 188297,
+  "post": 188295,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Chemist Talent Network",
+  "v": 3
+ },
+ "list_AAABnJ0GDeo6y-KRhahHKrzF": {
+  "listing": 188312,
+  "post": 188310,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Financial Analyst Talent Network",
+  "v": 3
+ },
+ "list_AAABnJ0M26ceiz86vu1MT759": {
+  "listing": 188294,
+  "post": 188292,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Physical Scientist Talent Network",
+  "v": 3
+ },
  "list_AAABnJyE_If_2vn0hvhMxLnv": {
   "listing": 187918,
   "post": 187916,
@@ -108,6 +144,15 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Machine Learning Engineer Talent Network",
+  "v": 3
+ },
+ "list_AAABnJzhSEoldeI_qvBLq6pS": {
+  "listing": 188303,
+  "post": 188301,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Physicist Talent Network",
   "v": 3
  },
  "list_AAABnOP9NgGZSJmIf4dF5rx2": {
@@ -188,6 +233,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical Test Automation Engineer",
+  "v": 3
+ },
+ "list_AAABoGvWRUT2estOlP9J4o1I": {
+  "listing": 188279,
+  "post": 188277,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Survey Research & Consumer Insights Expert",
   "v": 3
  },
  "list_AAABoJgYdke25i__9elOAaFG": {
@@ -361,6 +415,15 @@
   "title": "Machine Learning Expert",
   "v": 3
  },
+ "list_AAABoKMjUBDgN45J6XxLf7pG": {
+  "listing": 188285,
+  "post": 188283,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Biology Expert",
+  "v": 3
+ },
  "list_AAABoKMjXpTwPaIwAcJJarhw": {
   "listing": 188154,
   "post": 188152,
@@ -370,6 +433,15 @@
   "title": "Biotechnology Expert",
   "v": 3
  },
+ "list_AAABoKMjbmWSx1ImOhtE4p1n": {
+  "listing": 188282,
+  "post": 188280,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Chemistry Expert",
+  "v": 3
+ },
  "list_AAABoKMjfcock4TYWyRHVqJN": {
   "listing": 188003,
   "post": 188001,
@@ -377,6 +449,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Materials Science Expert",
+  "v": 3
+ },
+ "list_AAABoKMjqUMNbxdYam1EnL82": {
+  "listing": 188288,
+  "post": 188286,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Physics Expert",
+  "v": 3
+ },
+ "list_AAABoKMjug1fFXpwuDdIZ6TO": {
+  "listing": 188306,
+  "post": 188304,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Mathematics Expert",
   "v": 3
  },
  "list_AAABoKOP6g9ZUjU9LdNBCqS7": {
@@ -412,6 +502,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Engineering Expert",
+  "v": 3
+ },
+ "list_AAABoKOQo_tcpjmZ2_xLb7qN": {
+  "listing": 188309,
+  "post": 188307,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Expert",
+  "v": 3
+ },
+ "list_AAABoKOQxMW5nhNVUkFOdLPr": {
+  "listing": 188291,
+  "post": 188289,
+  "published": "2026-11-20",
+  "src": "mercor",
+  "status": "live",
+  "title": "Education & Training Expert",
   "v": 3
  },
  "list_AAABoN2AhG3DPZYg43dGFICd": {
