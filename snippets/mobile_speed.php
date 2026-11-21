@@ -17,6 +17,9 @@
  *    downloading after the page's scripts have run. It now loads straight
  *    away with high priority.
  *
+ *    On job pages the same banner is the title band's background; it is
+ *    preloaded so the browser does not wait for the CSS to find it.
+ *
  * 3. Job pages on phones. The company box ("company" card under the title)
  *    is 40 px wider than the screen, so the whole page could be dragged
  *    sideways and phones zoomed the page out slightly.
@@ -57,6 +60,19 @@ add_filter( 'litespeed_media_lazy_img_excludes', function ( $list ) {
     $list[] = 'techjobs360-banner';
     return $list;
 } );
+
+// Job pages: the title band uses the same banner as a CSS background, and it is
+// the LCP element there too. A CSS background is only found after the styles are
+// parsed (PageSpeed: 1.5 s of "resource load delay"), so tell the browser early.
+add_action( 'wp_head', function () {
+    if ( is_admin() || ! is_singular( 'job_listing' ) ) {
+        return;
+    }
+    $url = get_header_image();
+    if ( $url ) {
+        echo '<link rel="preload" as="image" href="' . esc_url( $url ) . '" fetchpriority="high">' . "\n";
+    }
+}, 1 );
 
 // CSS for 1 and 3.
 add_action( 'wp_head', function () {
