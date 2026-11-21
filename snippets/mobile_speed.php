@@ -21,6 +21,9 @@
  *    is 40 px wider than the screen, so the whole page could be dragged
  *    sideways and phones zoomed the page out slightly.
  *
+ * 4. Ad slots on phones lose their side frame, so full-width ads sit flush
+ *    with the screen edges instead of spilling over a narrower card.
+ *
  * Undo: deactivate this snippet (site_ops.py speed-fixes-off).
  */
 
@@ -66,5 +69,10 @@ add_action( 'wp_head', function () {
         . 'i.fa-angle-down{width:.875em;-webkit-mask-image:url("' . $arrow . '");mask-image:url("' . $arrow . '")}'
         . 'i.fa-map-marker-alt,i.fa-location-dot{width:.75em;-webkit-mask-image:url("' . $pin . '");mask-image:url("' . $pin . '")}'
         . '.single_job_listing .company{box-sizing:border-box!important;max-width:100%!important}'
+        // Ad slots on phones: AdSense runs full-width ads edge to edge, so the slot
+        // drops its side frame. (Snippet 206 frames the slot later in its CSS with
+        // !important, so this needs the extra "html body" to take effect.)
+        . '@media (max-width:640px){html body .tj360-ad-slot{padding-left:0!important;padding-right:0!important;'
+        . 'border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}}'
         . '</style>' . "\n";
 }, 99 );
