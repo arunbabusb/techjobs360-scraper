@@ -5,8 +5,8 @@
  * (LCP 18.8 s). Three causes this snippet removes, without touching the theme
  * or the design:
  *
- * 1. Font Awesome. JobScout loads the whole Font Awesome 6 JavaScript kit
- *    (js/all.min.js: 507 KB download, 1.48 MB of script) on every page. The
+ * 1. Font Awesome. Every page loads the whole Font Awesome 6 JavaScript kit
+ *    (all.min.js: 507 KB download, 1.48 MB of script) on every page. The
  *    site shows two icons from it: the small down-arrow on menu items that
  *    have a sub-menu, and the map pin on homepage job cards. The kit is no
  *    longer printed; the same two icons are drawn with CSS below (Font Awesome
@@ -29,7 +29,10 @@ add_filter( 'script_loader_tag', function ( $tag, $handle, $src ) {
     if ( is_admin() ) {
         return $tag;
     }
-    if ( in_array( $handle, array( 'all', 'v4-shims' ), true ) && false !== strpos( (string) $src, '/themes/jobscout/' ) ) {
+    // The kit is printed by the Rara Theme Companion plugin (public/js/fontawesome/);
+    // the theme ships its own copy under js/. Either one is the same kit.
+    if ( in_array( $handle, array( 'all', 'v4-shims' ), true )
+        && preg_match( '#/(themes/jobscout|plugins/raratheme-companion)/#', (string) $src ) ) {
         return '';
     }
     return $tag;
