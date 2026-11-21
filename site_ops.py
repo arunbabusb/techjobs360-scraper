@@ -25,6 +25,10 @@ TASKS
     python site_ops.py new-jobs          # read-only: newest 60 listings for the weekly brand post (stats/new_jobs.json)
     python site_ops.py apify-status      # read-only: how the Apify importer reads its token, its recent log (stats/apify_status.json)
     python site_ops.py apify-sync        # copy GitHub secret APIFY_API_KEY into the Apify importer, after Apify accepts it
+    python site_ops.py ad-css-fix        # let AdSense size its ad units (4 edits to snippet 206's CSS, backed up first)
+    python site_ops.py ad-css-undo       # put snippet 206 back from backups/snippet_206_before_ad_css_fix.php
+    python site_ops.py speed-fixes       # snippet "TJ360 - mobile speed": no Font Awesome kit, banner not lazy, job page fits phones
+    python site_ops.py speed-fixes-off   # switch that snippet off
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -1621,12 +1625,157 @@ def category_cards_off(args):
     log(f"Category cards: {'switched off' if existing else 'not installed'}.")
 
 
+# ---------------------------------------------------------------------------
+# ad-css-fix: let AdSense size its own ad units (snippet 206's design CSS)
+# ---------------------------------------------------------------------------
+AD_CSS_MARK = "v8.2.0 ad-css-fix"
+AD_CSS_BACKUP = "backups/snippet_206_before_ad_css_fix.php"
+AD_CSS_EDITS = [
+    # Snippet 206 forced display:flex (centred column), margin:auto and max-width:100%
+    # onto every <ins class="adsbygoogle"> and every Auto ads container. Inside the
+    # centred flex box the <ins> measured 0 px wide, so AdSense refused to load it
+    # ("No slot size for availableWidth=0") -- no job-page ad has ever shown -- and on
+    # phones it squeezed full-width ads into the column so their right edge was cut
+    # off. Only our own wrappers keep the centring now.
+    ("main ad rule",
+     re.compile(r"\.google-auto-placed,\s*ins\.adsbygoogle,\s*\.adsbygoogle,\s*"
+                r"(\.tj360-ad-slot,\s*\.tj360-calc-ad-slot,\s*\.code-block\s*\{)"),
+     r"\1"),
+    ("mobile margin rule",
+     re.compile(r"\.google-auto-placed,\s*ins\.adsbygoogle,\s*\.adsbygoogle,\s*(\.tj360-ad-slot,\s*\.code-block\s*\{)"),
+     r"\1"),
+    ("iframe max-width rule",
+     re.compile(r"(?:/\*[^*]*Iframes[^*]*\*/\s*)?div\[id\^=\"aswift_\"\],\s*iframe\[id\^=\"aswift_\"\],\s*"
+                r"div\[id\^=\"google_ads_iframe_\"\],\s*iframe\[id\^=\"google_ads_iframe_\"\]\s*\{[^}]*\}"),
+     "/* " + AD_CSS_MARK + ": AdSense sizes and centres its own iframes. max-width:100% here\n"
+     "           squeezed full-width mobile ads into the text column and cut them off. */"),
+    ("slot width rule",
+     re.compile(r"(\.code-block ins\.adsbygoogle \{\s*margin-top: 0 !important;\s*margin-bottom: 0 !important;\s*\})"),
+     r"\1" + """
+
+        /* """ + AD_CSS_MARK + """: the ad fills the width of its slot, so AdSense can size it.
+           Width and side margins stay with AdSense (no !important), so full-width
+           responsive ads can reach the screen edges on phones. */
+        .tj360-ad-slot > ins.adsbygoogle,
+        .code-block ins.adsbygoogle {
+            align-self: stretch !important;
+            width: 100%;
+        }
+        @media (max-width: 640px) {
+            /* Phones: full-width ads run edge to edge, so the slot drops its side frame. */
+            .tj360-ad-slot {
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: transparent !important;
+            }
+        }"""),
+]
+
+
+def ad_css_fix(args):
+    """Let AdSense size the ad units: four exact edits to snippet 206's CSS.
+
+    Measured 21 Nov 2026 on a 375 px phone: both ad units on every job page
+    logged "adsbygoogle.push() error: No slot size for availableWidth=0" and
+    never loaded, Auto ads' in-page containers collapsed the same way, and the
+    category-page ads that did load were squeezed to the column with their right
+    edge cut off. Each edit must match exactly once or nothing is saved. The
+    previous code is saved to backups/snippet_206_before_ad_css_fix.php (the
+    workflow commits it). Undo: site_ops.py ad-css-undo.
+    """
+    sn, _ = _req("GET", "/code-snippets/v1/snippets/206")
+    code = sn.get("code") or ""
+    if AD_CSS_MARK in code:
+        log("Snippet 206 already has the ad CSS fix; nothing to do.")
+        return
+    new = code
+    for name, pattern, repl in AD_CSS_EDITS:
+        new, n = pattern.subn(repl, new)
+        if n != 1:
+            raise SystemExit(f"{name}: expected 1 match in snippet 206, found {n}; nothing changed.")
+        log(f"  {name}: 1 edit")
+    # The CSS lives inside a single-quoted PHP echo; the new text must not end it.
+    if "'" in "".join(r for _, _, r in AD_CSS_EDITS):
+        raise SystemExit("Replacement text contains a single quote; it would break snippet 206.")
+    log(f"Snippet 206: {len(code)} -> {len(new)} bytes.")
+    if args.dry_run:
+        log("[DRY RUN] nothing saved.")
+        return
+    os.makedirs("backups", exist_ok=True)
+    with open(AD_CSS_BACKUP, "w", encoding="utf-8") as f:
+        f.write(code)
+    saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"code": new, "active": True})
+    if not saved.get("active"):
+        saved2, _ = _req("POST", "/code-snippets/v1/snippets/206", {"active": True})
+        saved["active"] = saved2.get("active")
+    ok = (saved.get("code") or "") == new and saved.get("active")
+    log(f"Snippet 206 saved: code matches={(saved.get('code') or '') == new}, active={saved.get('active')}")
+    if not ok:
+        print(f"::error::Snippet 206 did not save as expected; run ad-css-undo to restore {AD_CSS_BACKUP}")
+        raise SystemExit(1)
+    purge_cache(args)
+
+
+def ad_css_undo(args):
+    """Restore snippet 206 from backups/snippet_206_before_ad_css_fix.php."""
+    if not os.path.exists(AD_CSS_BACKUP):
+        raise SystemExit(f"{AD_CSS_BACKUP} not found; nothing restored.")
+    old = open(AD_CSS_BACKUP, encoding="utf-8").read()
+    if args.dry_run:
+        log(f"[DRY RUN] would restore {len(old)} bytes into snippet 206.")
+        return
+    saved, _ = _req("POST", "/code-snippets/v1/snippets/206", {"code": old, "active": True})
+    log(f"Snippet 206 restored: matches={(saved.get('code') or '') == old}, active={saved.get('active')}")
+    purge_cache(args)
+
+
+# ---------------------------------------------------------------------------
+# speed-fixes: Font Awesome kit, homepage banner, job-page overflow
+# ---------------------------------------------------------------------------
+SPEED_NAME = "TJ360 - mobile speed"
+
+
+def speed_fixes(args):
+    """Install snippets/mobile_speed.php as its own snippet (undo: speed-fixes-off)."""
+    code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "mobile_speed.php"),
+                encoding="utf-8").read()
+    if args.dry_run:
+        log(f"[DRY RUN] would save '{SPEED_NAME}', {len(code)} bytes.")
+        return
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SPEED_NAME), None)
+    body = {"name": SPEED_NAME, "code": code, "scope": "front-end", "active": True,
+            "desc": "Mobile speed: no Font Awesome kit, banner not lazy-loaded, job page fits phones. Undo: deactivate."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} '{SPEED_NAME}' saved: active={saved.get('active')}")
+    if not saved.get("active"):
+        print("::error::mobile speed snippet is not active (Code Snippets deactivates code that errors)")
+        raise SystemExit(1)
+    purge_cache(args)
+
+
+def speed_fixes_off(args):
+    """Undo: switch the mobile speed snippet off and purge the cache."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SPEED_NAME), None)
+    if existing and not args.dry_run:
+        _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
+        purge_cache(args)
+    log(f"Mobile speed snippet: {'switched off' if existing else 'not installed'}.")
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off"])
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -1634,7 +1783,8 @@ def main():
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
-     "category-cards-live": category_cards_live, "category-cards-off": category_cards_off}[args.task](args)
+     "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
+     "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off}[args.task](args)
 
 
 if __name__ == "__main__":
