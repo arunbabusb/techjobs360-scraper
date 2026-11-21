@@ -22,7 +22,9 @@
  *    sideways and phones zoomed the page out slightly.
  *
  * 4. Ad slots on phones lose their side frame, so full-width ads sit flush
- *    with the screen edges instead of spilling over a narrower card.
+ *    with the screen edges instead of spilling over a narrower card. Unfilled
+ *    ad units are hidden, and Auto ads may not drop a unit straight under the
+ *    header, where it shoved the first screen down after it had drawn.
  *
  * Undo: deactivate this snippet (site_ops.py speed-fixes-off).
  */
@@ -74,5 +76,15 @@ add_action( 'wp_head', function () {
         // !important, so this needs the extra "html body" to take effect.)
         . '@media (max-width:640px){html body .tj360-ad-slot{padding-left:0!important;padding-right:0!important;'
         . 'border-left:0!important;border-right:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important}}'
+        // Google's own recipe for unfilled ad units: hide the empty box, so an ad
+        // Google could not fill does not leave a blank gap the height of a screen.
+        . 'ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}'
+        . '.tj360-ad-slot:has(>ins.adsbygoogle[data-ad-status="unfilled"]),'
+        . '.google-auto-placed:has(>ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}'
+        // No Auto ads unit directly under the header. Once ads could load, Google put a
+        // 375 px ad there that arrives after the page has drawn and pushes the whole
+        // first screen down (PageSpeed CLS 0.45 on phones). Same as an "excluded area"
+        // in AdSense; snippet 206 already keeps Auto ads out of the header itself.
+        . '#masthead + .google-auto-placed{display:none!important}'
         . '</style>' . "\n";
 }, 99 );
