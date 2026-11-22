@@ -599,6 +599,20 @@ def stale_imports(args):
 
 
 SITE_FIXES = {
+    # Home page "Latest Articles" listed job titles: every job was also
+    # published as a blog post. Arun, 22 Nov 2026: articles should be career
+    # articles, not jobs. On the front page only, secondary post queries are
+    # limited to Career Guide (245) and its sub-categories. Job listings,
+    # archives, single posts and feeds are unchanged.
+    "TJ360 - home articles: career guides only": r"""
+add_action( 'pre_get_posts', function ( $q ) {
+    if ( is_admin() || $q->is_main_query() || ! is_front_page() ) { return; }
+    $type = $q->get( 'post_type' );
+    if ( $type && 'post' !== $type && array( 'post' ) !== (array) $type ) { return; }
+    $q->set( 'cat', 245 );
+} );
+""",
+
     "TJ360 - job categories in sitemap": r"""
 // Job category pages became public on 2026-10-19 (snippet "TJ360 - public job
 // category pages"); list them in Rank Math's sitemap so Google finds them.

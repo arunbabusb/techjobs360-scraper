@@ -375,6 +375,7 @@ def generate_rich_seo_job_content(job):
     return content
 
 def attach_featured_card(post_id, company, title):
+    """The company's 1200x675 card media ID; attached to post_id when one is given."""
     try:
         from generate_discover_brand_logo import generate_discover_brand_card, resolve_brand
         brand_info = resolve_brand(company)
@@ -421,7 +422,7 @@ def attach_featured_card(post_id, company, title):
             if os.path.exists(local_path):
                 os.remove(local_path)
                 
-        if media_id:
+        if media_id and post_id:
             u_req = urllib.request.Request(
                 f"{WP_URL}/wp-json/wp/v2/posts/{post_id}",
                 data=json.dumps({"featured_media": media_id}).encode('utf-8'),
@@ -430,8 +431,7 @@ def attach_featured_card(post_id, company, title):
             )
             with urllib.request.urlopen(u_req, timeout=25) as u_resp:
                 log(f"  [DISCOVER CARD] Attached 1200x675 Media ID {media_id} to Post {post_id}")
-            return media_id
-        return None
+        return media_id
     except Exception as e:
         log(f"  [CARD NOTE] {e}")
         return None
@@ -539,8 +539,10 @@ def publish_wp_job_manager_listing(job, post_url, media_id, content):
         with urllib.request.urlopen(req, timeout=30) as res:
             res_data = json.loads(res.read())
             log(f"  [JOB LISTING] Published ID {res_data.get('id')} to WP Job Manager (Theme Homepage & /jobs/)")
+            return res_data.get('link')
     except Exception as e:
         log(f"  [JOB LISTING NOTE] {e}")
+    return None
 
 def publish_job_post(job, cat_map):
     title = html.unescape(sanitize_job_input(job['title'])).replace('&#8211;', '–').replace('&#038;', '&').strip()
@@ -549,52 +551,26 @@ def publish_job_post(job, cat_map):
     location = html.unescape(sanitize_job_input(job.get('location', 'Bengaluru, Karnataka, India'))).strip()
     salary = job.get('salary') or NOT_DISCLOSED
     
-    categories = resolve_job_categories(title, company, location, cat_map)
+    if not job.get('apply_url'):
+        log(f"  [SKIP] No apply URL: {title} at {company}")
+        return False
     content = generate_rich_seo_job_content(job)
     
-    payload = {
-        'title': title,
-        'content': content,
-        'status': 'publish',
-        'categories': categories,
-        'meta': {
-            '_company_name': company,
-            '_job_location': location,
-            'fsp_employer': company,
-            'fsp_location': location,
-            'fsp_salary': salary
-        }
-    }
-    
-    try:
-        req = urllib.request.Request(
-            f"{WP_URL}/wp-json/wp/v2/posts",
-            data=json.dumps(payload).encode('utf-8'),
-            headers=wp_headers(),
-            method='POST'
-        )
-        with urllib.request.urlopen(req, timeout=45) as res:
-            res_data = json.loads(res.read())
-            post_id = res_data.get('id')
-            post_url = res_data.get('link')
-            log(f"  [OK] Published High-SEO Job: ID {post_id} -> {post_url}")
-            EXISTING_POST_TITLES.add(_clean_title(title))
-            if job.get('apply_url'):
-                EXISTING_APPLY_URLS.add(_clean_url(job['apply_url']))
-            
-            # Attach Benchmarked 1200x675 Card
-            media_id = attach_featured_card(post_id, company, title)
-            
-            # Synchronize to WP Job Manager (Theme Homepage & /jobs/)
-            publish_wp_job_manager_listing(job, post_url, media_id, content)
-            
-            # Submit to IndexNow & Broadcast
-            submit_to_indexnow(post_url)
-            broadcast_to_telegram(title, company, location, post_url)
-            return True
-    except Exception as e:
-        log(f"  [ERR] Publish failed: {e}")
+    # Jobs go to WP Job Manager only. Until 22 Nov 2026 each job was also
+    # published as a blog post, which filled the home page's "Latest Articles"
+    # with job titles; Arun: "don't make job articles from jobs". Articles are
+    # career guides (career_articles.py); jobs live on /jobs/.
+    media_id = attach_featured_card(None, company, title)
+    listing_url = publish_wp_job_manager_listing(job, None, media_id, content)
+    if not listing_url:
         return False
+    log(f"  [OK] Published job listing -> {listing_url}")
+    EXISTING_POST_TITLES.add(_clean_title(title))
+    EXISTING_APPLY_URLS.add(_clean_url(job['apply_url']))
+    submit_to_indexnow(listing_url)
+    broadcast_to_telegram(title, company, location, listing_url)
+    return True
+
 
 def submit_to_indexnow(url):
     try:

@@ -772,13 +772,9 @@ def post_title(j):
 def publish(j, post_cat, job_cat, platforms):
     title = post_title(j)
     body = job_body(j, platforms)
-    cats = [post_cat] + ([REMOTE_TECH_CATEGORY] if j["tech"] else [])
-    post = _req("POST", "/wp/v2/posts", {
-        "title": title, "content": body + "\n" + job_schema(j), "status": "publish",
-        "categories": cats,
-        "meta": {"_company_name": j["platform"], "_job_location": "Remote (India eligible)"},
-    })
-    media_id = attach_featured_card(post["id"], j["platform"], j["title"])
+    # Listing only: no blog-post copy of the job (Arun, 22 Nov 2026: "don't
+    # make job articles from jobs"). The ledger keeps "post": None.
+    media_id = attach_featured_card(None, j["platform"], j["title"])
     listing = _req("POST", "/wp/v2/job-listings", {
         "title": title,
         # WP Job Manager runs this through wp_kses_post, which would print a
@@ -791,8 +787,8 @@ def publish(j, post_cat, job_cat, platforms):
         "meta": {"_company_name": j["platform"], "_job_location": "Remote (India eligible)",
                  "_application": j["apply_url"], "_remote_position": 1, "_filled": 0},
     })
-    submit_to_indexnow(post.get("link"))
-    return post["id"], listing["id"], post.get("link")
+    submit_to_indexnow(listing.get("link"))
+    return None, listing["id"], listing.get("link")
 
 
 def retire(entry):
