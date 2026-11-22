@@ -1232,13 +1232,12 @@ add_action( 'wp_head', function () {
     # was getting an empty location; long ATS places such as "Sanand - 303A -
     # AT/SSD/MOD, India" are shortened to "Sanand, India"; remote jobs say
     # "Remote"). Home, /jobs/ and job pages here; category cards in
-    # snippets/category_job_cards.php. Preview first: ?newlook=1.
+    # snippets/category_job_cards.php. Live.
     "TJ360 - clearer job cards": r"""
 if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
-    function tj360_cards_plus_on() {
-        if ( isset( $_GET['newlook'] ) ) { return true; }
-        return wp_doing_ajax() || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || isset( $_GET['jm-ajax'] )
-            ? ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'newlook=1' ) ) : false;
+    function tj360_cards_plus_on() {   // live 23 Nov 2026; ?oldlook=1 shows the old cards
+        if ( isset( $_GET['oldlook'] ) ) { return false; }
+        return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
     }
     function tj360_short_location( $loc, $remote = false ) {
         $loc = trim( (string) $loc );
