@@ -718,6 +718,112 @@ add_action( 'wp_footer', function () {
 }, 5 );
 """,
 
+    # Job page redesign (Arun, 22 Nov 2026: "like the Greenhouse job board:
+    # bullets, fonts, neat and clean"; mobile first). Stage 1 is a preview:
+    # only a job URL with ?newlook=1 gets it. Stage 2 drops that condition.
+    # Calm background, one 860 px card, no banner, a top block with logo,
+    # company, one meta line and an Apply button, Greenhouse-style headings,
+    # roomier bullets, and the job text before the ads.
+    "TJ360 - job page new look": r"""
+if ( ! function_exists( 'tj360_newlook_on' ) ) {
+    function tj360_newlook_on() {
+        return is_singular( 'job_listing' ) && isset( $_GET['newlook'] );
+    }
+}
+add_filter( 'body_class', function ( $classes ) {
+    if ( tj360_newlook_on() ) { $classes[] = 'tj360-newlook'; }
+    return $classes;
+} );
+if ( ! function_exists( 'tj360_job_hero' ) ) {
+    function tj360_job_hero() {
+        global $post;
+        $company = function_exists( 'get_the_company_name' ) ? get_the_company_name( $post ) : '';
+        $logo    = function_exists( 'get_the_company_logo' ) ? get_the_company_logo( $post, 'thumbnail' ) : '';
+        $bits    = array();
+        $seen    = array();
+        $add     = function ( $text ) use ( &$bits, &$seen ) {
+            $text = trim( wp_strip_all_tags( (string) $text ) );
+            $key  = strtolower( $text );
+            if ( '' !== $text && ! isset( $seen[ $key ] ) ) { $seen[ $key ] = 1; $bits[] = esc_html( $text ); }
+        };
+        if ( function_exists( 'get_the_job_location' ) ) { $add( get_the_job_location( $post ) ); }
+        if ( function_exists( 'wpjm_get_the_job_types' ) ) {
+            foreach ( (array) wpjm_get_the_job_types( $post ) as $t ) { if ( is_object( $t ) ) { $add( ucfirst( $t->name ) ); } }
+        }
+        $salary = get_post_meta( $post->ID, '_job_salary', true );
+        if ( $salary ) { $add( $salary ); }
+        $add( 'Posted ' . human_time_diff( get_post_time( 'U', true, $post ), time() ) . ' ago' );
+        $href = '#tj-apply';
+        if ( function_exists( 'get_the_job_application_method' ) ) {
+            $m = get_the_job_application_method( $post );
+            if ( $m && ! empty( $m->url ) ) { $href = $m->url; }
+        }
+        $initial = $company ? strtoupper( mb_substr( $company, 0, 2 ) ) : 'TJ';
+        echo '<div class="tj-hero">';
+        echo $logo ? '<img class="tj-hero-logo" src="' . esc_url( $logo ) . '" alt="' . esc_attr( $company ) . ' logo" width="56" height="56">'
+                   : '<span class="tj-hero-logo tj-ini">' . esc_html( $initial ) . '</span>';
+        echo '<div class="tj-hero-txt"><div class="tj-hero-co">' . esc_html( $company ) . '</div>';
+        echo '<div class="tj-hero-meta">' . implode( ' &middot; ', $bits ) . '</div></div>';
+        $ext = ( 0 === strpos( $href, 'http' ) );
+        echo '<a class="tj-apply-top" href="' . esc_url( $href ) . '"' . ( $ext ? ' target="_blank" rel="noopener nofollow"' : '' ) . '>Apply now</a>';
+        echo '</div>';
+    }
+}
+add_action( 'wp', function () {
+    if ( ! tj360_newlook_on() ) { return; }
+    remove_action( 'single_job_listing_start', 'job_listing_meta_display', 20 );
+    remove_action( 'single_job_listing_start', 'job_listing_company_display', 30 );
+    add_action( 'single_job_listing_start', 'tj360_job_hero', 5 );
+    add_action( 'single_job_listing_end', function () { echo '<div id="tj-apply"></div>'; }, 1 );
+    // A heading repeated right under itself ("About the role" / "About the Role") is dropped.
+    add_filter( 'the_job_description', function ( $html ) {
+        return preg_replace( '~(<h2[^>]*>\s*([^<]+?)\s*</h2>)\s*<h3[^>]*>\s*\2\s*</h3>~i', '$1', $html );
+    }, 20 );
+} );
+add_action( 'wp_head', function () {
+    if ( ! tj360_newlook_on() ) { return; }
+    echo '<style id="tj360-newlook">'
+    . 'body.tj360-newlook{background:#f4f6f8!important}'
+    . 'body.tj360-newlook #content>header.entry-header{display:none!important}'
+    . 'body.tj360-newlook .site-main>article{max-width:860px;margin:24px auto 40px;background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:32px 36px;box-shadow:0 1px 3px rgba(15,23,42,.05)}'
+    . 'body.tj360-newlook .entry-header h1.entry-title{font-size:clamp(24px,5.6vw,36px)!important;line-height:1.2!important;font-weight:800!important;color:#0f172a!important;letter-spacing:-.01em;margin:0 0 6px!important}'
+    . 'body.tj360-newlook .entry-header .job-type{display:none!important}'
+    . 'body.tj360-newlook .entry-content{display:flex;flex-direction:column}'
+    . 'body.tj360-newlook .entry-content>*{order:9}'
+    . 'body.tj360-newlook .entry-content>.tj360-human-meta{order:1;font-size:13px;color:#64748b;margin:0 0 4px}'
+    . 'body.tj360-newlook .entry-content>.single_job_listing{order:2}'
+    . 'body.tj360-newlook .entry-content>.tj360-share-bar{order:3;margin-top:24px}'
+    . 'body.tj360-newlook .entry-content>.tj360-alert-card{order:4}'
+    . 'body.tj360-newlook .entry-content>.tj360-ad-slot-leaderboard{order:5}'
+    . 'body.tj360-newlook .entry-content>.tj360-similar-roles{order:6}'
+    . 'body.tj360-newlook .entry-content>.tj360-ad-slot-footer{order:7}'
+    . '.tj-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 20px;margin:0 0 24px;border-bottom:1px solid #eef0f3}'
+    . '.tj-hero-logo{width:56px;height:56px;border-radius:12px;object-fit:contain;border:1px solid #e5e7eb;background:#fff;flex:0 0 56px}'
+    . '.tj-ini{display:flex;align-items:center;justify-content:center;font-weight:800;color:#0f172a;background:#f1f5f9}'
+    . '.tj-hero-txt{flex:1 1 240px;min-width:0}'
+    . '.tj-hero-co{font-weight:700;font-size:17px;color:#0f172a}'
+    . '.tj-hero-meta{font-size:14px;color:#64748b;margin-top:2px;line-height:1.5}'
+    . '.tj-apply-top{display:inline-flex;align-items:center;justify-content:center;background:#16a34a;color:#fff!important;font-weight:700;font-size:16px;padding:12px 24px;border-radius:12px;text-decoration:none!important;white-space:nowrap}'
+    . '.tj-apply-top:hover{background:#15803d}'
+    . 'body.tj360-newlook .job_description{max-width:740px}'
+    . 'body.tj360-newlook .job_description h2,body.tj360-newlook .job_description h3,body.tj360-newlook .job_description h4{font-size:14px!important;line-height:1.4!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800!important;color:#0f172a!important;margin:30px 0 10px!important;padding:0!important;border:0!important}'
+    . 'body.tj360-newlook .job_description p,body.tj360-newlook .job_description li{font-size:17px;line-height:1.7;color:#1f2937}'
+    . 'body.tj360-newlook .job_description ul,body.tj360-newlook .job_description ol{margin:0 0 18px!important;padding-left:22px!important}'
+    . 'body.tj360-newlook .job_description li{margin:7px 0!important;padding-left:2px}'
+    . 'body.tj360-newlook .job_description li::marker{color:#16a34a}'
+    . 'body.tj360-newlook .tj360-ai-job>p:first-child{font-size:14px;line-height:1.55;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px}'
+    . 'body.tj360-newlook .job_application{margin-top:28px}'
+    . 'body.tj360-newlook .job_application .application_button,body.tj360-newlook .job_application a.button{background:#16a34a!important;color:#fff!important;border:0!important;border-radius:12px!important;padding:14px 26px!important;font-weight:700!important;font-size:16px!important;min-width:220px}'
+    . '@media(max-width:640px){'
+    . 'body.tj360-newlook .site-main>article{margin:0 0 24px;border-radius:0;border-left:0;border-right:0;padding:20px 16px}'
+    . '.tj-apply-top{width:100%;padding:15px;font-size:17px}'
+    . 'body.tj360-newlook .job_description p,body.tj360-newlook .job_description li{font-size:16.5px}'
+    . 'body.tj360-newlook .job_application .application_button,body.tj360-newlook .job_application a.button{width:100%}'
+    . '}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
