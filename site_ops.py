@@ -1280,6 +1280,8 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         return isset( $v['minValue'] ) ? $sym . $f( $v['minValue'] ) . "\xE2\x80\x93" . $sym . $f( $v['maxValue'] ) . $u : $sym . $f( $v['value'] ) . $u;
     }
     function tj360_card_extras( $html ) {
+        // The theme adds " (Remote)" after a remote job's place, so "Remote" read "Remote (Remote)".
+        $html = preg_replace( '~\bRemote\s*\(Remote\)~', 'Remote', $html );
         return preg_replace_callback( '~(<article class="post-(\d+) [^"]*job_listing[^"]*"[^>]*>.*?<div class="entry-meta">)~s', function ( $m ) {
             $post = get_post( (int) $m[2] );
             if ( ! $post ) { return $m[1]; }
