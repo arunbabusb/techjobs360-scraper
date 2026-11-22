@@ -373,6 +373,14 @@ def main():
         print(f"Image: {credit}")
     content = STYLE + body + (f'<p class="tj-credit"><small>Cover image: {html.escape(credit)}</small></p>'
                               if credit else "")
+    # Disclosure, as Avoltium does on every article (Arun, 22 Nov 2026).
+    content += ('<div class="tj-note" style="margin-top:24px;padding:14px 16px;border:1px solid #e2e8f0;'
+                'border-radius:10px;background:#f8fafc;font-size:15px"><p style="margin:0"><strong>How this '
+                'guide was made:</strong> drafted with the help of AI tools from an outline set by TechJobs360, '
+                'then checked automatically for length, structure and figures before publishing. It is general '
+                'career information, not legal, tax or financial advice. Spotted a mistake? Email '
+                '<a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a>. See our '
+                '<a href="/editorial-standards/">editorial standards</a>.</p></div>')
     if args.dry_run:
         open("career_preview.html", "w", encoding="utf-8").write(f"<h1>{html.escape(title)}</h1>" + content)
         open("career_cover.jpg", "wb").write(img)
