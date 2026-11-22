@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T22:29:27+00:00",
+ "generated_at": "2026-11-22T22:36:48+00:00",
  "totals": {
   "job_listings": 1154,
   "posts": 1168
@@ -208,7 +208,8 @@
   "#345 TJ360 - clearer job cards",
   "#346 TJ360 - similar jobs cards",
   "#347 TJ360 - get jobs like this box",
-  "#348 TJ360 - phone search icon"
+  "#348 TJ360 - phone search icon",
+  "#349 TJ360 - home articles and tools"
  ],
  "job_page_schema": [
   {
