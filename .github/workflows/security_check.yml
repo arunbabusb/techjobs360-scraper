@@ -28,4 +28,6 @@ jobs:
           # Shape of the Gemini key only (a valid one is 39 characters starting AIza).
           g="$GEMINI_API_KEY"; t=$(printf %s "$g" | tr -d '[:space:]')
           echo "Gemini key: ${#g} characters; starts with AIza: $([ "${t:0:4}" = AIza ] && echo yes || echo no); spaces or line breaks inside: $([ "${#t}" = "${#g}" ] && echo no || echo yes)"
+          p="$PEXELS_API_KEY"; echo "Pexels key: ${#p} characters; looks right: $(printf %s "$p" | grep -qxE '[A-Za-z0-9]{56}' && echo yes || echo no)"
+          x="$PIXABAY_API_KEY"; echo "Pixabay key: ${#x} characters; looks right: $(printf %s "$x" | grep -qxE '[0-9]{5,12}-[0-9a-f]{25}' && echo yes || echo no)"
           true
