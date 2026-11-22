@@ -90,7 +90,7 @@ DOMAINS = {
     "mastercard": "mastercard.com", "hp": "hp.com",
     "target": "target.com", "micron": "micron.com", "analogdevices": "analog.com",
     "telstra": "telstra.com", "autodesk": "autodesk.com",
-    "workday": "workday.com", "thomsonreuters": "thomsonreuters.com", "philips": "philips.com",
+    "workday": "workday.com", "handshakeai": "joinhandshake.com", "handshake": "joinhandshake.com", "thomsonreuters": "thomsonreuters.com", "philips": "philips.com",
     "ciena": "ciena.com", "kla": "kla.com",
     "appliedmaterials": "appliedmaterials.com", 
     "cadence": "cadence.com", "broadcom": "broadcom.com", 

@@ -658,7 +658,7 @@ add_action( 'tj360c_after_filters', function ( $term ) {
         $logo = function_exists( 'tj360_real_logo_id' ) ? tj360_real_logo_id( $p['name'] ) : 0;
         echo '<div class="tj360-plat-card"><div class="tj360-plat-top">';
         echo $logo ? wp_get_attachment_image( $logo, array( 40, 40 ), false, array( 'alt' => $p['name'] . ' logo', 'loading' => 'lazy' ) ) : '';
-        echo '<strong>' . esc_html( $p['name'] ) . '</strong></div><p>' . esc_html( wp_trim_words( $p['blurb'], 24 ) ) . '</p>';
+        echo '<strong>' . esc_html( $p['name'] ) . '</strong></div><p>' . esc_html( wp_trim_words( $p['blurb'], 40 ) ) . '</p>';
         echo '<a class="tj360-plat-btn" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">Join ' . esc_html( $p['name'] ) . '</a></div>';
     }
     echo '</div><p class="tj360-plat-note">Referral links: TechJobs360 may earn a referral bonus if you join through them. It costs you nothing.</p></section>';
