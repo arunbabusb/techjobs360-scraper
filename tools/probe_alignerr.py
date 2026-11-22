@@ -1,18 +1,19 @@
-import json, urllib.request, urllib.error, collections
-for url in ("https://boards-api.greenhouse.io/v1/boards/alignerr/jobs?content=true",
-            "https://boards-api.greenhouse.io/v1/boards/alignerr/jobs"):
+import json, re, urllib.request, urllib.error
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128 Safari/537.36"}
+def get(u):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        d = json.loads(urllib.request.urlopen(req, timeout=60).read())
-        jobs = d.get("jobs", [])
-        print(url, "->", len(jobs), "jobs")
-        locs = collections.Counter((j.get("location") or {}).get("name", "") for j in jobs)
-        print("locations:", locs.most_common(25))
-        for j in jobs[:4]:
-            c = j.get("content", "")
-            print(" -", j["id"], j["title"], "|", (j.get("location") or {}).get("name"), "|", j.get("absolute_url"), "|", [x.get("name") for x in j.get("departments", [])], "|", c[:160].replace("\n", " "))
-        break
+        r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60)
+        return r.status, r.read().decode("utf-8", "replace"), r.geturl()
     except urllib.error.HTTPError as e:
-        print(url, "HTTP", e.code)
+        return e.code, "", u
     except Exception as e:
-        print(url, type(e).__name__, e)
+        return type(e).__name__, "", u
+for u in ("https://job-boards.greenhouse.io/alignerr", "https://www.alignerr.com/jobs", "https://boards.greenhouse.io/alignerr",
+          "https://api.greenhouse.io/v1/boards/alignerr/jobs", "https://boards-api.greenhouse.io/v1/boards/labelbox/jobs"):
+    st, body, final = get(u)
+    links = sorted(set(re.findall(r'href="([^"]*(?:/jobs?/|/job/)[^"]+)"', body)))
+    nd = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', body, re.S)
+    rx = re.findall(r'"(?:boardToken|board_token|urlToken|token)"\s*:\s*"([^"]+)"', body)
+    print(u, "->", st, final, len(body), "bytes;", len(links), "job links; e.g.", links[:4], "; next_data", bool(nd), "; tokens", rx[:5])
+    if "alignerr.com/jobs" in u and body:
+        print("   titles:", re.findall(r'<h[23][^>]*>([^<]{5,80})</h[23]>', body)[:8])
