@@ -1162,6 +1162,71 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Ads plan (Arun, 22 Nov 2026). Same ad unit, better places:
+    #  * job page: the ad after the job moves inside the description, after its
+    #    first section (before the second heading); the bottom ad stays;
+    #  * home page: one ad in "Latest jobs" after the 6th job, one before
+    #    "Latest Articles";
+    #  * category pages: the right-column ad stays in view while scrolling on
+    #    desktop (in-list ads every 8 jobs: snippets/category_job_cards.php).
+    # Never next to an Apply button; every box keeps its "Advertisement" label.
+    # Preview first: ?newlook=1.
+    "TJ360 - ads plan": r"""
+if ( ! function_exists( 'tj360_ads_plan_on' ) ) {
+    function tj360_ads_plan_on() { return isset( $_GET['newlook'] ); }
+    function tj360_ads_plan_box( $extra ) {
+        return '<div class="tj360-ad-slot ' . esc_attr( $extra ) . '"><span class="tj360-ad-label">Advertisement</span>'
+             . '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="8878282853"'
+             . ' data-ad-format="auto" data-full-width-responsive="true"></ins>'
+             . '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
+    }
+    function tj360_ads_plan_job( $html ) {
+        if ( ! preg_match( '~<div class="tj360-ad-slot tj360-ad-slot-leaderboard">.*?</script>\s*</div>~s', $html, $m, PREG_OFFSET_CAPTURE ) ) { return $html; }
+        $ad = $m[0][0];
+        $d  = strpos( $html, '<div class="job_description' );
+        $e  = $d !== false ? strpos( $html, '<div class="job_application', $d ) : false;
+        if ( false === $d ) { return $html; }
+        $desc = substr( $html, $d, ( false !== $e ? $e : $d + 200000 ) - $d );
+        $pos  = null;
+        if ( preg_match_all( '~<h[23][^>]*>~', $desc, $h, PREG_OFFSET_CAPTURE ) && count( $h[0] ) >= 2 ) {
+            $pos = $d + $h[0][1][1];
+        } elseif ( preg_match_all( '~</p>~', $desc, $p, PREG_OFFSET_CAPTURE ) && count( $p[0] ) >= 3 ) {
+            $pos = $d + $p[0][2][1] + 4;
+        }
+        if ( null === $pos ) { return $html; }
+        $box  = str_replace( 'tj360-ad-slot-leaderboard', 'tj360-ad-slot-leaderboard tj360-ad-mid', $ad );
+        $html = substr( $html, 0, $pos ) . $box . substr( $html, $pos );
+        return substr( $html, 0, $m[0][1] ) . substr( $html, $m[0][1] + strlen( $ad ) );
+    }
+    function tj360_ads_plan_home( $html ) {
+        $start = strpos( $html, 'id="job-posting-section"' );
+        if ( false === $start ) { return $html; }
+        $at = $start;
+        for ( $n = 0; $n < 6; $n++ ) {
+            $at = strpos( $html, '</article>', $at );
+            if ( false === $at ) { return $html; }
+            $at += 10;
+        }
+        $html = substr( $html, 0, $at ) . tj360_ads_plan_box( 'tj360-home-ad' ) . substr( $html, $at );
+        return preg_replace( '~(<section[^>]*id="blog-section")~', tj360_ads_plan_box( 'tj360-home-ad tj360-home-ad-2' ) . '$1', $html, 1 );
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( ! tj360_ads_plan_on() ) { return; }
+    if ( is_singular( 'job_listing' ) ) { ob_start( 'tj360_ads_plan_job' ); }
+    elseif ( is_front_page() ) { ob_start( 'tj360_ads_plan_home' ); }
+}, 0 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_ads_plan_on() ) { return; }
+    echo '<style id="tj360-ads-plan">'
+    . '.tj360-ad-mid{margin:26px 0!important}'
+    . '.tj360-home-ad{flex:0 0 100%!important;width:100%!important;background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:10px;margin:0 0 12px!important}'
+    . '.tj360-home-ad-2{max-width:1170px;margin:0 auto 24px!important}'
+    . '@media(min-width:1000px){.tj360c .tj360c-side{align-self:stretch!important}.tj360c .tj360c-ad-side{position:sticky;top:16px}}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
