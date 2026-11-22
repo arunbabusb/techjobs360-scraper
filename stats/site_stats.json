@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-22T17:44:05+00:00",
+ "generated_at": "2026-11-22T17:53:51+00:00",
  "totals": {
-  "job_listings": 1137,
+  "job_listings": 1141,
   "posts": 1168
  },
  "jobs_per_day": {
@@ -18,7 +18,7 @@
   "2026-11-19": 39,
   "2026-11-20": 51,
   "2026-11-21": 57,
-  "2026-11-22": 66
+  "2026-11-22": 70
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -205,24 +205,25 @@
  ],
  "job_page_schema": [
   {
-   "id": 188626,
+   "id": 188630,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
+      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocation",
+      "jobLocationType",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 9610,
+     "description_chars": 8115,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -230,7 +231,7 @@
    ]
   },
   {
-   "id": 188625,
+   "id": 188629,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -247,7 +248,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 8942,
+     "description_chars": 10137,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -255,7 +256,7 @@
    ]
   },
   {
-   "id": 188624,
+   "id": 188628,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -272,7 +273,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 8091,
+     "description_chars": 10582,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
