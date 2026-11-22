@@ -1040,6 +1040,8 @@ add_action( 'wp_head', function () {
     # columns above the copyright bar on every page (popular jobs, remote and
     # cities, free tools and guides, about), so visitors and Google can reach
     # every section from any page. Links are the main menu's own pages.
+    # Colours: charcoal with green headings (Arun's pick, option 4); the
+    # copyright bar and the policy line below take the same darker charcoal.
     # Preview first: any page with ?newlook=1.
     "TJ360 - site footer links": r"""
 if ( ! function_exists( 'tj360_footer_on' ) ) {
@@ -1080,14 +1082,18 @@ add_action( 'template_redirect', function () {
 add_action( 'wp_head', function () {
     if ( ! tj360_footer_on() ) { return; }
     echo '<style id="tj360-foot">'
-    . '.tj360-foot{background:#0f172a;color:#cbd5e1;padding:40px 16px 28px;margin-top:24px}'
+    . '.tj360-foot{background:#1f2937;color:#d1d5db;padding:40px 16px 28px;margin-top:24px}'
     . '.tj360-foot-in{max-width:1170px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}'
     . '.tj360-foot-name{color:#fff;font-weight:800;font-size:20px;margin-bottom:8px}'
-    . '.tj360-foot p{font-size:14px!important;line-height:1.6!important;color:#cbd5e1!important;margin:0 0 10px!important}'
-    . '.tj360-foot-h{color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}'
+    . '.tj360-foot p{font-size:14px!important;line-height:1.6!important;color:#d1d5db!important;margin:0 0 10px!important}'
+    . '.tj360-foot-h{color:#4ade80;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}'
     . '.tj360-foot ul{list-style:none;margin:0;padding:0}.tj360-foot li{margin:0 0 8px;padding:0}'
-    . '.tj360-foot a{color:#e2e8f0!important;text-decoration:none!important;font-size:14px}'
+    . '.tj360-foot a{color:#e5e7eb!important;text-decoration:none!important;font-size:14px}'
+    . '.tj360-foot-brand a{color:#4ade80!important}'
     . '.tj360-foot a:hover{color:#4ade80!important;text-decoration:underline!important}'
+    . '#colophon .footer-b{background:#111827!important;border-top:1px solid #374151}'
+    . '#colophon .footer-b,#colophon .footer-b a{color:#d1d5db!important}'
+    . '.tj360-legal{background:#111827!important;color:#d1d5db!important}.tj360-legal a{color:#d1d5db!important}.tj360-legal a:hover{color:#4ade80!important}'
     . '@media(max-width:900px){.tj360-foot-in{grid-template-columns:1fr 1fr}.tj360-foot-brand{grid-column:1/-1}}'
     . '@media(max-width:420px){.tj360-foot{padding:30px 14px 20px}.tj360-foot-in{gap:20px 14px}.tj360-foot a{font-size:13.5px}}'
     . '</style>';
