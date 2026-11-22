@@ -609,7 +609,8 @@ def job_body(j, platforms=None):
                  f'rel="sponsored nofollow noopener" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
-    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
+    # US-only programmes (Handshake AI) are not suggested on roles open to India.
+    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url") and not o.get("us_only")]
     if others:
         links = [f'<a href="{html.escape(o["url"])}" target="_blank" rel="sponsored nofollow noopener">'
                  f'{html.escape(o["name"])}</a>' for o in others]
@@ -673,7 +674,7 @@ def hub_page(platforms, count):
         "<p>Remote contract work for AI labs, paid in US dollars and open worldwide, India included. "
         "Companies building AI models pay professionals to check, grade and write training data "
         "in their own field: software, data, engineering, finance, medicine, law, languages and more.</p>",
-        f'<p><a href="{WP_URL}/category/{CATEGORY_SLUG}/">See all {count} open Worldwide Remote Jobs &rarr;</a></p>',
+        f'<p><a href="{WP_URL}/job-category/{CATEGORY_SLUG}/">See all {count} open Worldwide Remote Jobs &rarr;</a></p>',
         (f'<p style="{BOX}"><strong>Referral disclosure:</strong> the Join buttons below and the Apply '
          "buttons on our Worldwide Remote Jobs are TechJobs360 referral links. If you are hired through one, "
          "TechJobs360 may receive a referral bonus from that platform. You sign up on the platform's own "

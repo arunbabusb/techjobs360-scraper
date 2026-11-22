@@ -24,5 +24,15 @@
     "url": "https://agent.askethos.com/refer/xal113hciloi",
     "jobs_feed": false,
     "blurb": "An expert network: you build one profile and Ethos matches you to paid work over time, including AI training projects, expert calls and market research."
+  },
+  {
+    "key": "handshake",
+    "name": "Handshake AI",
+    "domain": "joinhandshake.com",
+    "url": "https://joinhandshake.com/move-program/referral?referralCode=BA2FB7&utm_source=referral",
+    "referral_code": "BA2FB7",
+    "jobs_feed": false,
+    "us_only": true,
+    "blurb": "US-based only: the Handshake AI Fellowship offers part-time remote AI work for students and professionals in the US with work authorisation (some F-1 students on CPT or OPT qualify). Paid by the hour; listed projects range from about $17 to $150 an hour."
   }
 ]
