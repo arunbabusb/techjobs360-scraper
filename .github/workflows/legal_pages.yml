@@ -1,0 +1,44 @@
+name: Policies and categories
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: 'Apply (false = previews and plan only)'
+        type: boolean
+        default: false
+
+jobs:
+  legal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: techjobs360
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow
+      - name: Categories
+        run: python tidy_categories.py ${{ inputs.execute && '--execute' || '' }}
+      - name: Policy pages
+        run: python legal_pages.py ${{ inputs.execute && '--execute' || '' }}
+      - name: Redirects for duplicate pages
+        if: ${{ inputs.execute }}
+        run: python site_ops.py site-fixes
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: legal-pages
+          path: |
+            legal_preview/
+            legal_backup.json
+          if-no-files-found: ignore
+          retention-days: 90
