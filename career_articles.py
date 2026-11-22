@@ -6,7 +6,7 @@ how avoltium has articles ... not job articles, because you already have jobs
 in techjobs360.com". Jobs now go to /jobs/ only (techjobs360_pipeline.py);
 this fills the blog with guides a job seeker comes back for: pay and offers,
 interviews, skills roadmaps, CVs and job search, switching careers, AI
-careers, life at work. Written for India's tech job seekers, in plain English.
+careers, life at work. Written for tech job seekers worldwide, in plain English.
 
 Each run: picks the next topic in rotation (one cluster after another, never
 a topic already published), drafts it, checks it (length, structure, no
@@ -46,11 +46,11 @@ MODELS = ["gemini-flash-latest", "gemini-pro-latest", "gemini-3.6-flash", "gemin
 # cluster -> (category name, slug, [(title, search phrase, photo query)])
 TOPICS = {
     "pay": ("Salary & Offers", "salary-offers", [
-        ("How to Negotiate a Tech Job Offer in India Without Losing It", "negotiate job offer india", "job offer handshake"),
+        ("How to Negotiate a Tech Job Offer Without Losing It", "negotiate tech job offer", "job offer handshake"),
         ("CTC vs In-Hand Salary: Reading a Tech Offer Letter Line by Line", "ctc vs in hand salary", "offer letter document"),
-        ("Variable Pay, ESOPs and RSUs Explained for Tech Employees", "esop rsu explained india", "stock options paperwork"),
+        ("Variable Pay, ESOPs and RSUs Explained for Tech Employees", "esop rsu explained", "stock options paperwork"),
         ("How to Ask for a Raise at Your Appraisal: A Practical Script", "how to ask for a raise appraisal", "performance review meeting"),
-        ("Notice Period Buyouts: How They Work and When to Ask", "notice period buyout", "office resignation letter"),
+        ("Notice Periods and Buyouts: How They Work and When to Ask", "notice period buyout", "office resignation letter"),
         ("Switching Jobs for a Hike: When It Pays and When It Doesn't", "job switch salary hike", "career decision laptop"),
     ]),
     "interview": ("Interview Prep", "interview-prep", [
@@ -172,8 +172,11 @@ def pick_topic(posts, force_title=""):
     return None, None
 
 
-PROMPT = """You are a senior tech recruiter and career coach in India writing for TechJobs360.com,
-a job site for software and engineering job seekers in India. Write one article.
+PROMPT = """You are a senior tech recruiter and career coach writing for TechJobs360.com,
+a job site for software and engineering job seekers worldwide. Write one article for a
+global audience: where practice differs by country (pay, notice periods, visas, taxes),
+say so briefly and give examples from several regions (for example the US, UK and Europe,
+India and Asia) instead of assuming one country.
 
 TITLE: {title}
 SEARCH PHRASE: {phrase}
@@ -187,10 +190,10 @@ WRITING STYLE: PLAIN ENGLISH, PRACTICAL, IN DEPTH
 
 HONESTY RULES (strict)
 - Do NOT invent statistics, survey results, percentages, salary numbers or quotes.
-- For pay, say what drives it and how to check current ranges (AmbitionBox, Glassdoor,
-  Naukri, LinkedIn Salary, Levels.fyi, the company's own offer), not made-up figures.
+- For pay, say what drives it and how to check current ranges (Glassdoor, LinkedIn Salary,
+  Levels.fyi, regional sites such as AmbitionBox, the company's own offer), not made-up figures.
 - Laws and taxes: describe them in general terms and tell the reader to check the
-  current rules (Income Tax Department, the employer's HR policy). No specific rates.
+  current rules in their own country (the tax authority, the employer's HR policy). No specific rates.
 - Do not name or rank specific companies as good or bad employers.
 
 STRUCTURE (HTML only, no markdown, no <html>/<body>, no inline styles, no scripts)
