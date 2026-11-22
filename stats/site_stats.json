@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T15:27:04+00:00",
+ "generated_at": "2026-11-22T15:30:55+00:00",
  "totals": {
   "job_listings": 1137,
   "posts": 1168
@@ -174,8 +174,8 @@
    "name": "TJ360 - accurate JobPosting data",
    "active": true,
    "lines": [
-    "97: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
-    "102: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
+    "98: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
+    "103: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
    ]
   }
  ],
