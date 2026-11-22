@@ -599,6 +599,25 @@ def stale_imports(args):
 
 
 SITE_FIXES = {
+    # One page per policy (22 Nov 2026): older duplicates forward to the
+    # current page, so old links and search results still land correctly.
+    "TJ360 - policy page redirects": r"""
+add_action( 'template_redirect', function () {
+    if ( is_admin() || ! is_page() ) { return; }
+    $map = array(
+        'terms-and-conditions' => '/terms-of-service/',
+        'contact-us'           => '/contact/',
+        'contact-2'            => '/contact/',
+        'editorial-guidelines' => '/editorial-policy/',
+    );
+    $slug = get_post_field( 'post_name', get_queried_object_id() );
+    if ( isset( $map[ $slug ] ) ) {
+        wp_safe_redirect( home_url( $map[ $slug ] ), 301 );
+        exit;
+    }
+} );
+""",
+
     # Home page "Latest Articles" listed job titles: every job was also
     # published as a blog post. Arun, 22 Nov 2026: articles should be career
     # articles, not jobs. On the front page only, secondary post queries are
