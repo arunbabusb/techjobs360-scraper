@@ -863,7 +863,7 @@ if ( ! function_exists( 'tj360_jp_on' ) ) {
         $cities = '~\b(bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|new delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|sanand|kochi|coimbatore|hosur|trivandrum|thiruvananthapuram|mysuru|mysore|chandigarh|jaipur|indore|nagpur|vadodara)\b~i';
         $found = array();
         $t = ' ' . strtolower( (string) $text ) . ' ';
-        foreach ( $map as $k => $v ) { if ( false !== strpos( $t, ' ' . $k ) || false !== strpos( $t, ',' . $k ) ) { $found[ $v[0] ] = $v; } }
+        foreach ( $map as $k => $v ) { if ( preg_match( '~\b' . preg_quote( $k, '~' ) . '\b~', $t ) ) { $found[ $v[0] ] = $v; } }
         if ( ! isset( $found['IN'] ) && preg_match( $cities, $t ) ) { $found['IN'] = array( 'IN', 'India' ); }
         return array_values( $found );
     }
@@ -891,7 +891,9 @@ if ( ! function_exists( 'tj360_jp_on' ) ) {
         $raw  = preg_replace( '~<!--.*?-->~s', '', (string) $post->post_content );
         $desc = wp_kses( wpautop( $raw ), array( 'p' => array(), 'br' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(),
             'strong' => array(), 'b' => array(), 'em' => array(), 'h2' => array(), 'h3' => array(), 'h4' => array() ) );
+        $desc = force_balance_tags( $desc );
         $desc = trim( preg_replace( '~\s+~', ' ', preg_replace( '~<p>\s*</p>~', '', $desc ) ) );
+        $desc = preg_replace( '~^(\s*</[a-z0-9]+>)+~i', '', $desc );
         if ( strlen( $desc ) > 200 ) { $s['description'] = function_exists( 'mb_substr' ) ? mb_substr( $desc, 0, 20000 ) : substr( $desc, 0, 20000 ); }
         // Employment type from the job's own type; the AI-work platforms hire contractors.
         $types = wp_get_post_terms( $id, 'job_listing_type', array( 'fields' => 'slugs' ) );
