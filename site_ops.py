@@ -956,6 +956,86 @@ add_action( 'template_redirect', function () {
 }, 1 );
 """,
 
+    # Home page redesign (Arun, 22 Nov 2026, stage 5): same clean look as the
+    # job pages. Calm grey instead of purple, a compact dark-green search hero
+    # instead of the 440 px city picture, quick links under the search, and
+    # compact job cards (logo, title, company, place, type). Preview first:
+    # only the home page with ?newlook=1.
+    "TJ360 - home page new look": r"""
+if ( ! function_exists( 'tj360_home_new_on' ) ) {
+    function tj360_home_new_on() {
+        return is_front_page() && isset( $_GET['newlook'] );
+    }
+}
+add_filter( 'body_class', function ( $c ) { if ( tj360_home_new_on() ) { $c[] = 'tj360-home-new'; } return $c; } );
+add_action( 'template_redirect', function () {
+    if ( ! tj360_home_new_on() ) { return; }
+    ob_start( function ( $html ) {
+        $chips = array(
+            '/category/remote-tech-jobs/' => 'Remote (India)', '/job-category/worldwide-remote-jobs/' => 'Worldwide remote',
+            '/category/software-engineering/' => 'Software', '/category/data-science-ai/' => 'Data &amp; AI',
+            '/category/off-campus-drives-2026/' => 'Freshers', '/in-hand-salary-calculator/' => 'Salary calculator',
+        );
+        $c = '';
+        foreach ( $chips as $u => $t ) { $c .= '<a href="' . esc_url( home_url( $u ) ) . '">' . $t . '</a>'; }
+        $top = '<div class="tj-home-top"><h2 class="tj-home-title">Find your next tech job</h2>'
+             . '<p class="tj-home-sub">New openings from company career pages every day. Apply on the employer&#8217;s own site &#8212; always free for job seekers.</p></div>'
+             . '<nav class="tj-home-chips" aria-label="Popular searches">' . $c . '</nav>';
+        $html = preg_replace( '~<div class="form-wrap">~', $top . '<div class="form-wrap">', $html, 1 );
+        $html = preg_replace( '~(<h2 class="section-title">)\s*Job Posting\s*(</h2>)~', '$1Latest jobs$2', $html, 1 );
+        $more = '<div class="tj-home-more"><a href="' . esc_url( home_url( '/jobs/' ) ) . '">Browse all jobs &rarr;</a></div>';
+        $html = preg_replace( '~(<section[^>]*id="blog-section")~', $more . '$1', $html, 1 );
+        return $html;
+    } );
+}, 2 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_home_new_on() ) { return; }
+    echo '<style id="tj360-home-new">'
+    . 'body.tj360-home-new{background:#f4f6f8!important}'
+    . 'body.tj360-home-new #banner-section{background:linear-gradient(135deg,#0f172a 0%,#123a2a 60%,#14532d 100%)!important}'
+    . 'body.tj360-home-new #wp-custom-header{display:none!important}'
+    . 'body.tj360-home-new #banner-section .item{min-height:0!important;height:auto!important}'
+    . 'body.tj360-home-new #banner-section .banner-caption{position:static!important;transform:none!important;top:auto!important;padding:44px 0 36px!important}'
+    . 'body.tj360-home-new .caption-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:880px;margin:0 auto}'
+    . '.tj-home-title{color:#fff!important;font-size:clamp(26px,5vw,40px)!important;line-height:1.15!important;font-weight:800!important;margin:0 0 10px!important;letter-spacing:-.01em}'
+    . '.tj-home-sub{color:#cbd5e1;font-size:16px;line-height:1.55;margin:0 auto 22px;max-width:620px}'
+    . 'body.tj360-home-new .form-wrap{width:100%}'
+    . 'body.tj360-home-new .search_jobs{border-radius:14px!important;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}'
+    . '.tj-home-chips{order:3;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}'
+    . '.tj-home-chips a{color:#e2e8f0!important;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;text-decoration:none!important;white-space:nowrap}'
+    . '.tj-home-chips a:hover{background:rgba(255,255,255,.18)}'
+    . 'body.tj360-home-new .tj-home-top{order:1}body.tj360-home-new .form-wrap{order:2}'
+    . 'body.tj360-home-new .top-job-section{background:#f4f6f8!important;padding:36px 0 8px!important}'
+    . 'body.tj360-home-new .top-job-section .section-title{font-size:24px!important;margin-bottom:18px!important}'
+    . 'body.tj360-home-new #job-posting-section .job_listings{gap:12px}'
+    . 'body.tj360-home-new #job-posting-section article.job_listing{align-items:center!important;gap:14px;padding:16px 18px!important;border:1px solid #e5e7eb!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;min-height:0!important;height:auto!important;margin:0!important}'
+    . 'body.tj360-home-new #job-posting-section article.job_listing:hover{border-color:#16a34a!important;box-shadow:0 4px 14px rgba(15,23,42,.06)!important}'
+    . 'body.tj360-home-new #job-posting-section figure.company-logo{width:52px!important;height:52px!important;flex:0 0 52px!important;margin:0!important;padding:0!important}'
+    . 'body.tj360-home-new #job-posting-section figure.company-logo img{width:52px!important;height:52px!important;object-fit:contain;border:1px solid #eef0f3;border-radius:10px;background:#fff}'
+    . 'body.tj360-home-new #job-posting-section .job-title-wrap{flex:1;min-width:0;padding:0!important;margin:0!important}'
+    . 'body.tj360-home-new #job-posting-section h2.entry-title{font-size:16.5px!important;line-height:1.35!important;margin:0 0 2px!important;font-weight:700!important}'
+    . 'body.tj360-home-new #job-posting-section h2.entry-title a{color:#0f172a!important}'
+    . 'body.tj360-home-new #job-posting-section .company-name{font-size:14px!important;color:#475569!important;margin:0!important;padding:0!important;border:0!important}'
+    . 'body.tj360-home-new #job-posting-section .company-name::before{content:none!important}'
+    . 'body.tj360-home-new #job-posting-section .entry-meta{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 0!important;padding:0!important;border:0!important;font-size:13px!important;color:#64748b!important}'
+    . 'body.tj360-home-new #job-posting-section .entry-meta li.job-type{font-size:11px!important;padding:2px 9px!important;margin:0!important;line-height:1.6!important}'
+    . '.tj-home-more{text-align:center;padding:10px 0 34px;background:#f4f6f8}'
+    . '.tj-home-more a{display:inline-block;background:#16a34a;color:#fff!important;font-weight:700;padding:12px 26px;border-radius:12px;text-decoration:none!important}'
+    . '@media(max-width:640px){'
+    . 'body.tj360-home-new #banner-section .banner-caption{padding:28px 0 24px!important}'
+    . '.tj-home-sub{font-size:15px;margin-bottom:16px}'
+    . 'body.tj360-home-new .search_jobs{display:flex!important;flex-direction:column;gap:0}'
+    . 'body.tj360-home-new .search_jobs>div{width:100%!important;max-width:none!important;border-bottom:1px solid #e5e7eb}'
+    . 'body.tj360-home-new .search_jobs input,body.tj360-home-new .search_jobs select{height:48px!important;font-size:16px!important}'
+    . '.tj-home-chips{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding-bottom:4px;-webkit-overflow-scrolling:touch}'
+    . 'body.tj360-home-new #job-posting-section article.job_listing{width:100%!important;flex:0 0 100%!important;padding:14px!important}'
+    . 'body.tj360-home-new #job-posting-section figure.company-logo,body.tj360-home-new #job-posting-section figure.company-logo img{width:46px!important;height:46px!important;flex-basis:46px!important}'
+    . 'body.tj360-home-new #job-posting-section h2.entry-title{font-size:16px!important}'
+    . '}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
