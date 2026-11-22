@@ -275,8 +275,8 @@ add_action( 'template_redirect', function () {
             echo tj360_cards_card( get_post() );
             $i++;
             // Ads plan (Arun, 22 Nov 2026): one in-list ad after every 8 jobs
-            // instead of after the 4th and 12th. Preview: ?newlook=1.
-            $ad_at = isset( $_GET['newlook'] ) ? array( 8, 16 ) : array( 4, 12 );
+            // instead of after the 4th and 12th. Live.
+            $ad_at = isset( $_GET['oldlook'] ) ? array( 4, 12 ) : array( 8, 16 );   // live 23 Nov 2026
             if ( in_array( $i, $ad_at, true ) ) { echo tj360_cards_ad( 'tj360c-ad-inlist' ); }
         }
         $pages = paginate_links( array( 'mid_size' => 1, 'prev_text' => 'Previous', 'next_text' => 'Next', 'type' => 'plain' ) );
