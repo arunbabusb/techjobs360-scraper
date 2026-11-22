@@ -653,16 +653,25 @@ def alignerr_candidates(rows, ledger, p, want, budget=ALIGNERR_PAGE_BUDGET):
         tech = bool(re.search(r"(?i)software|coding|code|engineer|develop|data|math|physics|chem|finance|cyber", text))
         top = max([float(n) for n in re.findall(r"\d+(?:\.\d+)?", x.get("pay") or "")] or [0])
         return (0 if tech else 1, -top)
+    # Alignerr posts the same role several times (one per region or language),
+    # all with the same title. One page per title is enough.
+    seen = {(v.get("title") or "").strip().lower() for k, v in ledger.items()
+            if k.startswith(ALIGNERR_PREFIX) and v.get("status") == "live"}
     for jid, summary in sorted(rows.items(), key=score):
         if len(out) >= want or read >= budget:
             break
-        if ALIGNERR_PREFIX + jid in ledger:
+        if ALIGNERR_PREFIX + jid in ledger or (summary.get("title") or "").strip().lower() in seen:
             continue
         read += 1
         try:
-            out.append(alignerr_job(summary, p))
+            j = alignerr_job(summary, p)
         except (urllib.error.URLError, OSError, ValueError) as e:
             log(f"  Alignerr page not read for {jid}: {e}")
+            continue
+        if j["title"].strip().lower() in seen:
+            continue
+        seen.add(j["title"].strip().lower())
+        out.append(j)
     log(f"Alignerr: read {read} role pages, {len(out)} ready to publish.")
     return out
 
@@ -1037,6 +1046,17 @@ def main():
         mc_new = [j for j in mercor_jobs if j["id"] not in ledger][: args.limit]
         m1_new = (micro1_candidates(micro1_rows, ledger, m1_code, args.limit)
                   if micro1_rows else [])
+        dupes, firsts = [], set()
+        for k, v in sorted(ledger.items(), key=lambda kv: kv[1].get("published", "")):
+            if k.startswith(ALIGNERR_PREFIX) and v.get("status") == "live":
+                t = (v.get("title") or "").strip().lower()
+                (dupes.append(k) if t in firsts else firsts.add(t))
+        for k in dupes:
+            log(f"  duplicate Alignerr title, taking down: {ledger[k].get('title')}")
+            if args.apply:
+                retire(ledger[k])
+                ledger[k]["status"] = "retired"
+                ledger[k]["retired"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         al_new = alignerr_candidates(al_rows, ledger, al, args.limit) if al_rows else []
         new = interleave(mc_new, m1_new, al_new)[: args.limit * 3]
         new = [j for j in new if not on_site(j)]
