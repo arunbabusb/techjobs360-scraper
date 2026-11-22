@@ -70,6 +70,10 @@ MERCOR_API = "https://aws.api.mercor.com/work/listings-explore-page"
 MICRO1_API = "https://prod-api.micro1.ai/api/v1/job/portal/referral/{code}/jobs?page={page}&limit=100"
 MICRO1_POST = "https://jobs.micro1.ai/post/{id}"
 MICRO1_PREFIX = "m1:"                 # ledger keys; Mercor keys have no prefix
+ALIGNERR_PREFIX = "al:"
+ALIGNERR_JOBS = "https://www.alignerr.com/jobs"
+ALIGNERR_SITEMAP = "https://www.alignerr.com/sitemap.xml"
+ALIGNERR_PAGE_BUDGET = 40             # Alignerr job pages read per run, at most
 MICRO1_PAGE_BUDGET = 45               # micro1 job pages read per run, at most
 PLATFORMS_PATH = "ai_platforms.json"
 LEDGER_PATH = "remote_ai_ledger.json"
@@ -578,6 +582,85 @@ def micro1_candidates(rows, ledger, code, want, budget=MICRO1_PAGE_BUDGET):
 
 
 # ---------------------------------------------------------------------------
+# Alignerr (added 22 Nov 2026)
+# ---------------------------------------------------------------------------
+# alignerr.com/jobs is a public page (robots.txt allows it) whose __NEXT_DATA__
+# carries the first 60 roles; the sitemap lists every role page. Each role page
+# carries the full description. Arun's referral link has the form
+# app.alignerr.com/signin?referral-code=...&program=...&referralJobId=<role id>,
+# and role ids are the same ids as the public pages, so every Apply button is
+# his referral link for that exact role.
+def _next_data(page_html):
+    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', page_html, re.S)
+    return json.loads(m.group(1)) if m else {}
+
+
+def fetch_alignerr():
+    """{role id: summary} for every open Alignerr role (list page + sitemap)."""
+    rows = {}
+    data = _next_data(_get(ALIGNERR_JOBS, accept="text/html"))
+    for x in (data.get("props", {}).get("pageProps", {}).get("initialJobs") or []):
+        if x.get("id"):
+            rows[x["id"]] = x
+    try:
+        sm = _get(ALIGNERR_SITEMAP, accept="application/xml")
+        for jid in re.findall(r"alignerr\.com/jobs/([0-9a-f-]{36})", sm):
+            rows.setdefault(jid, {"id": jid})
+    except (urllib.error.URLError, OSError) as e:
+        log(f"Alignerr sitemap not read ({e}); using the first {len(rows)} roles only.")
+    if not rows:
+        raise ValueError("Alignerr list empty")
+    return rows
+
+
+def alignerr_referral_url(job_id, p):
+    return ("https://app.alignerr.com/signin?" + urllib.parse.urlencode(
+        {"referral-code": p["referral_code"], "program": p["program"], "referralJobId": job_id}))
+
+
+def alignerr_job(summary, p):
+    jid = summary["id"]
+    page = _next_data(_get(f"{ALIGNERR_JOBS}/{jid}", accept="text/html"))
+    job = (page.get("props", {}).get("pageProps", {}) or {}).get("job") or {}
+    title = re.sub(r"\s+", " ", job.get("name") or summary.get("title") or "").strip()
+    if not title:
+        raise ValueError("no title")
+    long_md = job.get("longDescription") or ""
+    loc = re.search(r"\*\*Location:\*\*\s*([^\n]+)", long_md)
+    pay = summary.get("pay") or (re.search(r"\$\s?\d[\d,.]*\s*[-\u2013]\s*\$?\d[\d,.]*\s*/\s*h(?:ou)?r", long_md) or [""])[0]
+    cat = summary.get("category") or summary.get("originalCategory") or ""
+    tech = bool(re.search(r"\b(software|coding|code|engineer|developer|programm|data scien|machine learning|cyber)", 
+                          f"{title} {cat}", re.I))
+    return {
+        "id": ALIGNERR_PREFIX + jid, "ext": jid, "src": "alignerr", "platform": "Alignerr",
+        "title": title, "pay": pay, "rate_min": None, "rate_max": None, "frequency": "hourly" if pay else "",
+        "commitment": "", "hours": "", "openings": "",
+        "open_to": re.sub(r"\s+", " ", loc.group(1)).strip()[:160] if loc else (summary.get("location") or "Remote"),
+        "domain": cat.title() if cat.isupper() else cat, "tech": tech,
+        "posted": (job.get("createdAt") or "")[:10], "client": "",
+        "description_html": md_to_html(re.sub(r"^# .*\n", "", long_md) or job.get("shortDescription") or ""),
+        "apply_url": alignerr_referral_url(jid, p),
+        "india_explicit": "india" in long_md.lower(), "referral_amount": 0,
+    }
+
+
+def alignerr_candidates(rows, ledger, p, want, budget=ALIGNERR_PAGE_BUDGET):
+    out, read = [], 0
+    for jid, summary in rows.items():
+        if len(out) >= want or read >= budget:
+            break
+        if ALIGNERR_PREFIX + jid in ledger:
+            continue
+        read += 1
+        try:
+            out.append(alignerr_job(summary, p))
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"  Alignerr page not read for {jid}: {e}")
+    log(f"Alignerr: read {read} role pages, {len(out)} ready to publish.")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Page content
 # ---------------------------------------------------------------------------
 
@@ -609,8 +692,7 @@ def job_body(j, platforms=None):
                  f'rel="sponsored nofollow noopener" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
-    # US-only programmes (Handshake AI) are not suggested on roles open to India.
-    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url") and not o.get("us_only")]
+    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
     if others:
         links = [f'<a href="{html.escape(o["url"])}" target="_blank" rel="sponsored nofollow noopener">'
                  f'{html.escape(o["name"])}</a>' for o in others]
@@ -816,6 +898,8 @@ def upsert_hub(platforms, count, apply):
 
 
 def source_of(key):
+    if key.startswith(ALIGNERR_PREFIX):
+        return "alignerr"
     return "micro1" if key.startswith(MICRO1_PREFIX) else "mercor"
 
 
@@ -835,7 +919,20 @@ def main():
     ap.add_argument("--sources-only", action="store_true",
                     help="Read the platforms and show what would be published; no WordPress calls.")
     args = ap.parse_args()
+    al_rows, al = {}, by_key.get("alignerr")
+    if al and al.get("jobs_feed"):
+        try:
+            al_rows = fetch_alignerr()
+            live["alignerr"] = {ALIGNERR_PREFIX + k for k in al_rows}
+            log(f"Alignerr: {len(al_rows)} open roles.")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"Alignerr not read this run ({e}); its pages are left as they are.")
+
     if args.sources_only:
+        if al_rows:
+            for j in alignerr_candidates(al_rows, load_ledger(), al, 3, budget=3):
+                log(f"  [Alignerr] {j['title'][:56]:56} {j['pay'][:20]:20} {j['open_to'][:60]}")
+                log(f"    apply: {j['apply_url']}")
         args.apply = False
 
     platforms = load_platforms()
@@ -852,9 +949,13 @@ def main():
         try:
             raw = fetch_mercor()
             ok = [x for x in raw if is_live(x)]
-            mercor_jobs = sorted((to_job(x, code) for x in ok if open_to_india(x)), key=rank)
+            # Every live role, wherever it is open (Arun, 22 Nov 2026: "don't worry
+            # about USA or other location, just list remote jobs from worldwide").
+            # Each page still says which countries the role is open to.
+            mercor_jobs = sorted((to_job(x, code) for x in ok), key=rank)
             live["mercor"] = {j["id"] for j in mercor_jobs}
-            log(f"Mercor: {len(raw)} listings, {len(ok)} live, {len(mercor_jobs)} open to India.")
+            log(f"Mercor: {len(raw)} listings, {len(ok)} live, "
+                f"{sum(1 for x in ok if open_to_india(x))} of them open to India.")
         except (urllib.error.URLError, OSError, ValueError) as e:
             log(f"Mercor not read this run ({e}); its pages are left as they are.")
     m1 = by_key.get("micro1")
@@ -929,11 +1030,13 @@ def main():
         mc_new = [j for j in mercor_jobs if j["id"] not in ledger][: args.limit]
         m1_new = (micro1_candidates(micro1_rows, ledger, m1_code, args.limit)
                   if micro1_rows else [])
-        new = interleave(mc_new, m1_new)[: args.limit * 2]
+        al_new = alignerr_candidates(al_rows, ledger, al, args.limit) if al_rows else []
+        new = interleave(mc_new, m1_new, al_new)[: args.limit * 3]
         new = [j for j in new if not on_site(j)]
         log(f"{len(new)} new roles not on the site yet "
             f"({sum(j['src'] == 'mercor' for j in new)} Mercor, "
-            f"{sum(j['src'] == 'micro1' for j in new)} micro1); publishing up to {args.limit}.")
+            f"{sum(j['src'] == 'micro1' for j in new)} micro1, "
+            f"{sum(j['src'] == 'alignerr' for j in new)} Alignerr); publishing up to {args.limit}.")
         for j in new[:args.limit]:
             if not args.apply:
                 log(f"  [DRY] [{j['platform']:6}] {j['title'][:54]:54} {j['pay']:28} {j['open_to']}")
