@@ -1226,6 +1226,99 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Clearer job cards (Arun, 23 Nov 2026, design suggestion 5): a green "New"
+    # tag for jobs under 24 hours old, pay when the job states it, "2 h ago"
+    # instead of a date, and a real place instead of "Anywhere" (the theme
+    # was getting an empty location; long ATS places such as "Sanand - 303A -
+    # AT/SSD/MOD, India" are shortened to "Sanand, India"; remote jobs say
+    # "Remote"). Home, /jobs/ and job pages here; category cards in
+    # snippets/category_job_cards.php. Preview first: ?newlook=1.
+    "TJ360 - clearer job cards": r"""
+if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
+    function tj360_cards_plus_on() {
+        if ( isset( $_GET['newlook'] ) ) { return true; }
+        return wp_doing_ajax() || ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || isset( $_GET['jm-ajax'] )
+            ? ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'newlook=1' ) ) : false;
+    }
+    function tj360_short_location( $loc, $remote = false ) {
+        $loc = trim( (string) $loc );
+        if ( ':' === $loc ) { $loc = ''; }
+        if ( $remote || preg_match( '~^\s*remote\b~i', $loc ) ) { return 'Remote'; }
+        if ( '' === $loc ) { return ''; }
+        $country = '';
+        $head    = $loc;
+        if ( false !== strrpos( $loc, ',' ) ) { $country = trim( substr( $loc, strrpos( $loc, ',' ) + 1 ) ); $head = trim( substr( $loc, 0, strrpos( $loc, ',' ) ) ); }
+        $parts = preg_split( '~\s+[-\x{2013}|/]\s+~u', $head );
+        $city  = trim( $parts[0] );
+        if ( $city && $country && 0 !== strcasecmp( $city, $country ) ) { return $city . ', ' . $country; }
+        return $city ? $city : $country;
+    }
+    function tj360_is_new( $post ) { return ( time() - (int) get_post_time( 'U', true, $post ) ) < DAY_IN_SECONDS; }
+    function tj360_age_label( $post ) {
+        $d = time() - (int) get_post_time( 'U', true, $post );
+        if ( $d < HOUR_IN_SECONDS ) { return max( 1, (int) floor( $d / 60 ) ) . ' min ago'; }
+        if ( $d < DAY_IN_SECONDS ) { return (int) floor( $d / HOUR_IN_SECONDS ) . ' h ago'; }
+        if ( $d < 30 * DAY_IN_SECONDS ) { return (int) floor( $d / DAY_IN_SECONDS ) . ' d ago'; }
+        return get_the_date( 'j M Y', $post );
+    }
+    function tj360_pay_label( $post ) {
+        if ( ! function_exists( 'tj360_jp_salary' ) ) { return ''; }
+        $pay = get_post_meta( $post->ID, '_job_salary', true );
+        $s   = tj360_jp_salary( $pay ? $pay : wp_strip_all_tags( substr( (string) $post->post_content, 0, 4000 ) ) );
+        if ( ! $s ) { return ''; }
+        $inr = ( 'INR' === $s['currency'] );
+        $sym = $inr ? "\xE2\x82\xB9" : '$';
+        $f   = function ( $n ) use ( $inr ) {
+            $t = function ( $x ) { return rtrim( rtrim( number_format( $x, 1, '.', '' ), '0' ), '.' ); };
+            if ( $inr && $n >= 100000 ) { return $t( $n / 100000 ) . 'L'; }
+            if ( $n >= 1000 ) { return $t( $n / 1000 ) . 'k'; }
+            return $t( $n );
+        };
+        $v     = $s['value'];
+        $units = array( 'HOUR' => '/hr', 'MONTH' => '/mo', 'YEAR' => '/yr' );
+        $u     = isset( $units[ $v['unitText'] ] ) ? $units[ $v['unitText'] ] : '';
+        return isset( $v['minValue'] ) ? $sym . $f( $v['minValue'] ) . "\xE2\x80\x93" . $sym . $f( $v['maxValue'] ) . $u : $sym . $f( $v['value'] ) . $u;
+    }
+    function tj360_card_extras( $html ) {
+        return preg_replace_callback( '~(<article class="post-(\d+) [^"]*job_listing[^"]*"[^>]*>.*?<div class="entry-meta">)~s', function ( $m ) {
+            $post = get_post( (int) $m[2] );
+            if ( ! $post ) { return $m[1]; }
+            $x = '';
+            if ( tj360_is_new( $post ) ) { $x .= '<span class="tj-new">New</span>'; }
+            $pay = tj360_pay_label( $post );
+            if ( $pay ) { $x .= '<span class="tj-pay">' . esc_html( $pay ) . '</span>'; }
+            $x .= '<span class="tj-ago">' . esc_html( tj360_age_label( $post ) ) . '</span>';
+            return $m[1] . $x;
+        }, $html );
+    }
+}
+add_filter( 'the_job_location', function ( $loc, $post = null ) {
+    if ( ! tj360_cards_plus_on() ) { return $loc; }
+    $post = get_post( $post );
+    if ( ! $post ) { return $loc; }
+    $raw   = get_post_meta( $post->ID, '_job_location', true );
+    $short = tj360_short_location( $raw ? $raw : $loc, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) );
+    return $short ? $short : $loc;
+}, PHP_INT_MAX, 2 );
+add_filter( 'job_manager_get_listings_result', function ( $result ) {
+    if ( tj360_cards_plus_on() && ! empty( $result['html'] ) ) { $result['html'] = tj360_card_extras( $result['html'] ); }
+    return $result;
+}, 20 );
+add_action( 'template_redirect', function () {
+    if ( tj360_cards_plus_on() && ( is_front_page() || is_page( 'jobs' ) ) ) { ob_start( 'tj360_card_extras' ); }
+}, 5 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_cards_plus_on() ) { return; }
+    echo '<style id="tj360-cards-plus">'
+    . '.tj-new{display:inline-block;background:#dcfce7;color:#166534;font-weight:700;font-size:11px;letter-spacing:.03em;border-radius:999px;padding:2px 9px;line-height:1.6}'
+    . '.tj-pay{display:inline-block;color:#0f172a;font-weight:700;font-size:13px}'
+    . '.tj-ago{display:inline-block;color:#64748b;font-size:12.5px}'
+    . '.tj360c .tj360c-chip.tj-new{background:#dcfce7;color:#166534;border-color:#bbf7d0}'
+    . '.tj360c .tj360c-chip.tj-pay{background:#f8fafc;color:#0f172a;font-weight:700}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
