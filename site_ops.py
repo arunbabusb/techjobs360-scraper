@@ -1100,6 +1100,67 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Job list pages (Arun, 22 Nov 2026, design suggestion 4): /jobs/ and the
+    # category pages get the same calm look as the job and home pages. Grey
+    # instead of purple; on /jobs/ no banner picture, a compact search box and
+    # job-type pills, and the home page's compact cards; on category pages the
+    # filter row stays at the top while scrolling (one swipeable row on phones)
+    # and the card buttons are green like the rest of the site.
+    # Preview first: ?newlook=1.
+    "TJ360 - job lists new look": r"""
+if ( ! function_exists( 'tj360_lists_new_on' ) ) {
+    function tj360_lists_new_on() {
+        return ( is_page( 'jobs' ) || is_category() || is_tax( 'job_listing_category' ) ) && isset( $_GET['newlook'] );
+    }
+}
+add_filter( 'body_class', function ( $c ) { if ( tj360_lists_new_on() ) { $c[] = 'tj360-list-new'; } return $c; } );
+add_action( 'wp_head', function () {
+    if ( ! tj360_lists_new_on() ) { return; }
+    $b = 'body.tj360-list-new';
+    echo '<style id="tj360-list-new">'
+    . $b . '{background:#f4f6f8!important}'
+    . $b . '.page .post-thumbnail{display:none!important}'
+    . $b . ' .job_filters{background:#fff!important;border:1px solid #e5e7eb!important;border-radius:14px!important;padding:14px!important;margin:0 0 18px!important;box-shadow:none!important}'
+    . $b . ' .job_filters .search_jobs{display:flex!important;flex-wrap:wrap;gap:10px;padding:0!important;background:none!important}'
+    . $b . ' .job_filters .search_jobs>div{flex:1 1 200px;width:auto!important;margin:0!important;padding:0!important;float:none!important}'
+    . $b . ' .job_filters .search_jobs input[type=text],' . $b . ' .job_filters .search_jobs select{height:46px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;font-size:16px!important;padding:0 12px!important;width:100%!important;background:#fff!important}'
+    . $b . ' .job_filters .search_jobs label{position:absolute!important;left:-9999px!important}'
+    . $b . ' .job_filters .search_submit input,' . $b . ' .job_filters .search_submit button{height:46px!important;border-radius:10px!important;background:#16a34a!important;color:#fff!important;border:0!important;padding:0 22px!important;font-weight:700!important}'
+    . $b . ' .job_filters ul.job_types{display:flex!important;flex-wrap:wrap;gap:8px;margin:12px 0 0!important;padding:0!important;border:0!important;background:none!important}'
+    . $b . ' .job_filters ul.job_types li{list-style:none!important;margin:0!important;padding:0!important;border:0!important;width:auto!important;float:none!important}'
+    . $b . ' .job_filters ul.job_types label{display:inline-flex!important;align-items:center;gap:6px;border:1px solid #e5e7eb;border-radius:999px;padding:6px 12px!important;font-size:13px!important;background:#fff;cursor:pointer}'
+    . $b . ' .job_filters .showing_jobs{font-size:13px!important;color:#64748b!important;background:none!important;border:0!important;padding:10px 0 0!important}'
+    . $b . ' div.job_listings article.job_listing{display:flex!important;flex-direction:row!important;text-align:left!important;align-items:center!important;gap:14px;padding:16px 18px!important;border:1px solid #e5e7eb!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;min-height:0!important;height:auto!important;margin:0 0 12px!important}'
+    . $b . ' div.job_listings article.job_listing:hover{border-color:#16a34a!important}'
+    . $b . ' div.job_listings figure.company-logo{width:52px!important;height:52px!important;flex:0 0 52px!important;margin:0!important;padding:0!important}'
+    . $b . ' div.job_listings figure.company-logo img{width:52px!important;height:52px!important;object-fit:contain;border:1px solid #eef0f3;border-radius:10px;background:#fff}'
+    . $b . ' div.job_listings .job-title-wrap{flex:1;min-width:0;padding:0!important;margin:0!important;text-align:left!important}'
+    . $b . ' div.job_listings h2.entry-title{font-size:16.5px!important;line-height:1.35!important;margin:0 0 2px!important;font-weight:700!important}'
+    . $b . ' div.job_listings h2.entry-title a{color:#0f172a!important}'
+    . $b . ' div.job_listings .company-name{font-size:14px!important;color:#475569!important;margin:0!important;padding:0!important;border:0!important}'
+    . $b . ' div.job_listings .company-name::before{content:none!important}'
+    . $b . ' div.job_listings .entry-meta{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 0!important;padding:0!important;border:0!important;font-size:13px!important;color:#64748b!important}'
+    . $b . ' div.job_listings .entry-meta li.job-type{font-size:11px!important;padding:2px 9px!important;margin:0!important;line-height:1.6!important}'
+    . $b . ' .tj360c .tj360c-filters{position:sticky;top:0;z-index:40;background:#f4f6f8;padding:10px 0!important;margin:0 0 14px!important}'
+    . $b . ' .tj360c .tj360c-filter.is-current{background:#16a34a!important;border-color:#16a34a!important;color:#fff!important}'
+    . $b . ' .tj360c .tj360c-card{border-radius:14px;border-color:#e5e7eb}'
+    . $b . ' .tj360c .tj360c-card:hover{border-color:#16a34a}'
+    . $b . ' .tj360c .tj360c-btn{background:#16a34a!important;border-radius:10px!important}'
+    . $b . ' .tj360c .tj360c-btn:hover{background:#15803d!important}'
+    . '@media(max-width:640px){'
+    . $b . ' .job_filters .search_jobs>div{flex:1 1 100%}'
+    . $b . ' .job_filters ul.job_types{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px!important}'
+    . $b . ' .job_filters ul.job_types label{white-space:nowrap}'
+    . $b . ' div.job_listings article.job_listing{padding:14px!important}'
+    . $b . ' div.job_listings figure.company-logo,' . $b . ' div.job_listings figure.company-logo img{width:46px!important;height:46px!important;flex-basis:46px!important}'
+    . $b . ' .tj360c .tj360c-filters{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}'
+    . $b . ' .tj360c .tj360c-filters::-webkit-scrollbar{display:none}'
+    . $b . ' .tj360c .tj360c-filter{flex:0 0 auto;white-space:nowrap;padding:9px 14px!important}'
+    . '}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
