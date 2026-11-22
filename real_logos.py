@@ -201,6 +201,45 @@ def site_icon_url(domain):
     return None
 
 
+def wikidata_logo_url(company, domain):
+    """The company's logo from Wikidata (P154), only when its official website (P856) is `domain`.
+
+    Added 22 Nov 2026: most employers' homepages refuse a script and Google's
+    icon is 32px for many of them, so 127 of 133 companies kept the dark card.
+    Wikidata's logo is the real artwork; Commons renders it to PNG at any width.
+    The website check keeps the rule above: a logo is never guessed from a name.
+    """
+    q = urllib.parse.urlencode({"action": "wbsearchentities", "search": company, "language": "en",
+                                "type": "item", "limit": 5, "format": "json"})
+    data = _fetch(f"https://www.wikidata.org/w/api.php?{q}")
+    if not data:
+        return None
+    try:
+        ids = [h["id"] for h in json.loads(data).get("search", [])]
+    except Exception:
+        return None
+    if not ids:
+        return None
+    q = urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
+                                "format": "json"})
+    data = _fetch(f"https://www.wikidata.org/w/api.php?{q}")
+    if not data:
+        return None
+    want = domain.lower().removeprefix("www.")
+    for qid in ids:
+        claims = (json.loads(data).get("entities", {}).get(qid) or {}).get("claims", {})
+        sites = [c["mainsnak"].get("datavalue", {}).get("value", "") for c in claims.get("P856", [])]
+        hosts = {urllib.parse.urlparse(u).netloc.lower().removeprefix("www.") for u in sites if u}
+        if want not in hosts:
+            continue
+        logos = [c["mainsnak"].get("datavalue", {}).get("value") for c in claims.get("P154", [])]
+        logos = [f for f in logos if f]
+        if logos:
+            return ("https://commons.wikimedia.org/wiki/Special:FilePath/"
+                    + urllib.parse.quote(logos[0].replace(" ", "_")) + "?width=512")
+    return None
+
+
 def favicon_url(domain):
     return f"https://www.google.com/s2/favicons?domain={urllib.parse.quote(domain)}&sz=256"
 
@@ -290,6 +329,7 @@ def main():
         if domain_for(k):
             d = domain_for(k)
             candidates.append((f"site icon of {d}", lambda d=d: site_icon_url(d)))
+            candidates.append((f"Wikidata logo of {d}", lambda c=company, d=d: wikidata_logo_url(c, d)))
             candidates.append((f"google icon of {d}", favicon_url(d), 48))
         if ats in ("lever", "greenhouse"):
             candidates.append((f"{ats} board", lambda a=ats, t=token: board_logo(a, t)))
