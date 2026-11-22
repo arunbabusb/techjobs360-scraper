@@ -3,6 +3,10 @@ permissions:
   contents: read
 on:
   workflow_dispatch:
+    inputs:
+      script:
+        description: 'Read-only tool to run'
+        default: 'tools/site_inventory.py'
 jobs:
   inventory:
     runs-on: ubuntu-latest
@@ -16,4 +20,4 @@ jobs:
           TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
-        run: python tools/site_inventory.py
+        run: python "${{ inputs.script || 'tools/site_inventory.py' }}"
