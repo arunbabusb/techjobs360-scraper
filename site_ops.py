@@ -972,7 +972,7 @@ add_action( 'template_redirect', function () {
     if ( ! tj360_home_new_on() ) { return; }
     ob_start( function ( $html ) {
         $chips = array(
-            '/category/remote-tech-jobs/' => 'Remote (India)', '/job-category/worldwide-remote-jobs/' => 'Worldwide remote',
+            '/job-category/worldwide-remote-jobs/' => 'Worldwide remote', '/category/remote-tech-jobs/' => 'Remote jobs',
             '/category/software-engineering/' => 'Software', '/category/data-science-ai/' => 'Data &amp; AI',
             '/category/off-campus-drives-2026/' => 'Freshers', '/in-hand-salary-calculator/' => 'Salary calculator',
         );
@@ -1053,7 +1053,7 @@ if ( ! function_exists( 'tj360_footer_on' ) ) {
             'Popular jobs' => array( '/category/software-engineering/' => 'Software Engineering', '/category/data-science-ai/' => 'Data Science &amp; AI',
                 '/category/cloud-devops/' => 'Cloud &amp; DevOps', '/category/full-stack-developer/' => 'Full Stack Developer',
                 '/category/qa-automation-testing/' => 'QA &amp; Automation', '/category/off-campus-drives-2026/' => 'Off-Campus Drives 2026' ),
-            'Remote &amp; cities' => array( '/category/remote-tech-jobs/' => 'Remote Jobs (India)', '/job-category/worldwide-remote-jobs/' => 'Worldwide Remote Jobs',
+            'Remote &amp; cities' => array( '/job-category/worldwide-remote-jobs/' => 'Worldwide Remote Jobs', '/category/remote-tech-jobs/' => 'Remote Jobs',
                 '/category/bangalore-tech-jobs/' => 'Bangalore', '/category/hyderabad-tech-jobs/' => 'Hyderabad',
                 '/category/pune-tech-jobs/' => 'Pune', '/jobs-by-city/' => 'All cities' ),
             'Free tools &amp; guides' => array( '/in-hand-salary-calculator/' => 'In-Hand Salary Calculator', '/tech-salary-calculator/' => 'CTC Hike Calculator',
@@ -1061,7 +1061,7 @@ if ( ! function_exists( 'tj360_footer_on' ) ) {
         );
         $o = '<div class="tj360-foot google-anno-skip"><div class="tj360-foot-in">';
         $o .= '<div class="tj360-foot-col tj360-foot-brand"><div class="tj360-foot-name">TechJobs360</div>'
-            . '<p>India&#8217;s tech career hub: new jobs from company career pages every day, free career guides and salary tools. Always free for job seekers.</p>'
+            . '<p>A worldwide tech career hub: new jobs from company career pages every day, free career guides and salary tools. Always free for job seekers.</p>'
             . '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">About us</a> &middot; <a href="' . esc_url( home_url( '/contact/' ) ) . '">Contact</a> &middot; '
             . '<a href="' . esc_url( home_url( '/editorial-standards/' ) ) . '">Editorial standards</a></p>'
             . '<p><a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a></p></div>';
@@ -1105,12 +1105,12 @@ add_action( 'wp_head', function () {
     # instead of purple; on /jobs/ no banner picture, a compact search box and
     # job-type pills, and the home page's compact cards; on category pages the
     # filter row stays at the top while scrolling (one swipeable row on phones)
-    # and the card buttons are green like the rest of the site.
-    # Preview first: ?newlook=1.
+    # and the card buttons are green like the rest of the site. Live.
     "TJ360 - job lists new look": r"""
 if ( ! function_exists( 'tj360_lists_new_on' ) ) {
     function tj360_lists_new_on() {
-        return ( is_page( 'jobs' ) || is_category() || is_tax( 'job_listing_category' ) ) && isset( $_GET['newlook'] );
+        // Live (Arun, 23 Nov 2026: "go live 4"). ?oldlook=1 shows the old look.
+        return ( is_page( 'jobs' ) || is_category() || is_tax( 'job_listing_category' ) ) && ! isset( $_GET['oldlook'] );
     }
 }
 add_filter( 'body_class', function ( $c ) { if ( tj360_lists_new_on() ) { $c[] = 'tj360-list-new'; } return $c; } );
@@ -1169,11 +1169,10 @@ add_action( 'wp_head', function () {
     #    "Latest Articles";
     #  * category pages: the right-column ad stays in view while scrolling on
     #    desktop (in-list ads every 8 jobs: snippets/category_job_cards.php).
-    # Never next to an Apply button; every box keeps its "Advertisement" label.
-    # Preview first: ?newlook=1.
+    # Never next to an Apply button; every box keeps its "Advertisement" label. Live.
     "TJ360 - ads plan": r"""
 if ( ! function_exists( 'tj360_ads_plan_on' ) ) {
-    function tj360_ads_plan_on() { return isset( $_GET['newlook'] ); }
+    function tj360_ads_plan_on() { return ! isset( $_GET['oldlook'] ); }   // live 23 Nov 2026
     function tj360_ads_plan_box( $extra ) {
         return '<div class="tj360-ad-slot ' . esc_attr( $extra ) . '"><span class="tj360-ad-label">Advertisement</span>'
              . '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-8459363476525914" data-ad-slot="8878282853"'
