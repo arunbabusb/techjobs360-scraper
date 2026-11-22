@@ -1057,7 +1057,7 @@ if ( ! function_exists( 'tj360_footer_on' ) ) {
             'Free tools &amp; guides' => array( '/in-hand-salary-calculator/' => 'In-Hand Salary Calculator', '/tech-salary-calculator/' => 'CTC Hike Calculator',
                 '/cv-builder/' => 'ATS CV Builder', '/category/career-guide/' => 'Career Guides', '/salary-tools/' => 'All salary tools' ),
         );
-        $o = '<div class="tj360-foot"><div class="tj360-foot-in">';
+        $o = '<div class="tj360-foot google-anno-skip"><div class="tj360-foot-in">';
         $o .= '<div class="tj360-foot-col tj360-foot-brand"><div class="tj360-foot-name">TechJobs360</div>'
             . '<p>India&#8217;s tech career hub: new jobs from company career pages every day, free career guides and salary tools. Always free for job seekers.</p>'
             . '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">About us</a> &middot; <a href="' . esc_url( home_url( '/contact/' ) ) . '">Contact</a> &middot; '
@@ -1083,7 +1083,7 @@ add_action( 'wp_head', function () {
     . '.tj360-foot{background:#0f172a;color:#cbd5e1;padding:40px 16px 28px;margin-top:24px}'
     . '.tj360-foot-in{max-width:1170px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}'
     . '.tj360-foot-name{color:#fff;font-weight:800;font-size:20px;margin-bottom:8px}'
-    . '.tj360-foot p{font-size:14px;line-height:1.6;color:#cbd5e1;margin:0 0 10px}'
+    . '.tj360-foot p{font-size:14px!important;line-height:1.6!important;color:#cbd5e1!important;margin:0 0 10px!important}'
     . '.tj360-foot-h{color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}'
     . '.tj360-foot ul{list-style:none;margin:0;padding:0}.tj360-foot li{margin:0 0 8px;padding:0}'
     . '.tj360-foot a{color:#e2e8f0!important;text-decoration:none!important;font-size:14px}'
