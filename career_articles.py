@@ -222,7 +222,8 @@ def gemini(prompt):
             return text, model
         except urllib.error.HTTPError as e:
             msg = e.read()[:300].decode("utf-8", "replace")
-            print(f"  {model}: HTTP {e.code} {re.sub(r'\\s+', ' ', msg)[:200]}")
+            msg = re.sub(r"\s+", " ", msg)[:200]
+            print(f"  {model}: HTTP {e.code} {msg}")
         except Exception as e:
             print(f"  {model}: {type(e).__name__}")
     return "", ""
@@ -334,6 +335,9 @@ def main():
     ap.add_argument("--topic", default="")
     args = ap.parse_args()
 
+    if not GEMINI:
+        print("GEMINI_API_KEY is not set for this repository; nothing can be written.")
+        return 1
     posts = published_titles()
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30))).date().isoformat()
     if not (args.force or args.dry_run or args.topic) and any(p["date"][:10] == today for p in posts):
