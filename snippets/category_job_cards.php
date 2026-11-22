@@ -114,6 +114,9 @@ function tj360_cards_card( $post ) {
     $is_job   = ( 'job_listing' === $post->post_type ) || ( '' !== $company );
     $location = trim( (string) get_post_meta( $post->ID, '_job_location', true ) );
     if ( ':' === $location ) { $location = ''; }
+    // Clearer cards (suggestion 5, 23 Nov 2026): short place, New tag, pay, "2 h ago". Preview: ?newlook=1.
+    $plus = isset( $_GET['newlook'] ) && function_exists( 'tj360_short_location' );
+    if ( $plus ) { $location = tj360_short_location( $location, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) ); }
     $remote   = ( false !== stripos( $location . ' ' . $title_full, 'remote' ) ) || is_category( 'remote-tech-jobs' );
     $link     = get_permalink( $post );
     $date     = get_the_date( 'j M Y', $post );
@@ -149,13 +152,16 @@ function tj360_cards_card( $post ) {
     $h .= '<div class="tj360c-body">';
     $h .= '<h2 class="tj360c-title"><a href="' . esc_url( $link ) . '">' . esc_html( $is_job ? $role : $title_full ) . '</a></h2>';
     if ( $is_job ) {
-        $h .= '<p class="tj360c-meta"><strong>' . esc_html( $company ) . '</strong>' . ( '' !== $location ? ' &middot; ' . esc_html( $location ) : '' ) . '</p>';
+        $show_loc = ( '' !== $location ) && ! ( $plus && 'Remote' === $location );
+        $h .= '<p class="tj360c-meta"><strong>' . esc_html( $company ) . '</strong>' . ( $show_loc ? ' &middot; ' . esc_html( $location ) : '' ) . '</p>';
     }
     $h .= '<div class="tj360c-chips">';
+    if ( $plus && $is_job && tj360_is_new( $post ) ) { $h .= '<span class="tj360c-chip tj-new">New</span>'; }
     if ( $is_job && $remote ) { $h .= '<span class="tj360c-chip tj360c-chip-remote">Remote</span>'; }
+    if ( $plus && $is_job && ( $tj_pay = tj360_pay_label( $post ) ) ) { $h .= '<span class="tj360c-chip tj-pay">' . esc_html( $tj_pay ) . '</span>'; }
     if ( ! $is_job ) { $h .= '<span class="tj360c-chip">Career guide</span>'; }
     if ( '' !== $label ) { $h .= '<span class="tj360c-chip">' . esc_html( $label ) . '</span>'; }
-    $h .= '<span class="tj360c-date">Posted ' . esc_html( $date ) . '</span>';
+    $h .= '<span class="tj360c-date">' . ( $plus ? esc_html( tj360_age_label( $post ) ) : 'Posted ' . esc_html( $date ) ) . '</span>';
     $h .= '</div></div>';
     $h .= '<a class="tj360c-btn" href="' . esc_url( $link ) . '">' . ( $is_job ? 'View and apply' : 'Read guide' ) . '</a>';
     $h .= '</article>';
