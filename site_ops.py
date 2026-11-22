@@ -1320,6 +1320,43 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Get jobs like this (Arun, 23 Nov 2026, design suggestion 8): one clean box
+    # after the similar jobs with the two ways that really deliver jobs - the
+    # Telegram channel and the job's category page. It replaces the old email
+    # card from snippet #206, whose sign-ups were only stored and never mailed,
+    # and whose "15,000+" figure could not be backed up. The stored list is kept.
+    # Live; ?oldlook=1 shows the old card.
+    "TJ360 - get jobs like this box": r"""
+add_action( 'single_job_listing_end', function () {
+    if ( ! is_singular( 'job_listing' ) || isset( $_GET['oldlook'] ) ) { return; }
+    global $post;
+    $terms = wp_get_post_terms( $post->ID, 'job_listing_category' );
+    $link  = home_url( '/jobs/' ); $label = 'Browse all jobs';
+    if ( ! is_wp_error( $terms ) && $terms ) {
+        $u = get_term_link( $terms[0] );
+        if ( ! is_wp_error( $u ) ) { $link = $u; $label = 'More ' . html_entity_decode( $terms[0]->name, ENT_QUOTES, 'UTF-8' ) . ' jobs'; }
+    }
+    echo '<section class="tj-like google-anno-skip" aria-label="Get jobs like this"><div class="tj-like-h">Get jobs like this</div>'
+       . '<p class="tj-like-p">New tech jobs from around the world are added every day. Get them first on our free Telegram channel.</p>'
+       . '<div class="tj-like-btns"><a class="tj-like-tg" href="https://t.me/techjobs360" target="_blank" rel="noopener">Join Telegram channel</a>'
+       . '<a class="tj-like-more" href="' . esc_url( $link ) . '">' . esc_html( $label ) . ' &rarr;</a></div></section>';
+}, 35 );
+add_action( 'wp_head', function () {
+    if ( ! is_singular( 'job_listing' ) || isset( $_GET['oldlook'] ) ) { return; }
+    echo '<style id="tj-like">'
+    . 'body.single-job .tj360-alert-card{display:none!important}'
+    . '.tj-like{margin:22px 0 6px;padding:18px;border-radius:14px;background:#f0fdf4;border:1px solid #bbf7d0}'
+    . '.tj-like-h{font-size:17px;font-weight:800;color:#14532d;margin:0 0 4px}'
+    . '.tj-like-p{font-size:14px!important;color:#334155!important;margin:0 0 14px!important;line-height:1.5}'
+    . '.tj-like-btns{display:flex;flex-wrap:wrap;gap:10px}'
+    . '.tj-like-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;font-size:14.5px;text-decoration:none!important}'
+    . '.tj-like-tg{background:#16a34a;color:#fff!important}.tj-like-tg:hover{background:#15803d}'
+    . '.tj-like-more{background:#fff;color:#14532d!important;border:1px solid #86efac}'
+    . '@media(max-width:480px){.tj-like-btns a{flex:1 1 100%}}'
+    . '</style>';
+}, 99 );
+""",
+
     # Similar jobs (Arun, 23 Nov 2026, design suggestion 3): five small cards
     # with logos at the end of each job page (same job category first, then the
     # newest jobs), replacing the plain "similar roles" text links. Each list is
