@@ -1320,6 +1320,45 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Phone search icon (Arun, 23 Nov 2026, design suggestion 6): a magnifier
+    # beside the menu button on phones and tablets. A tap opens a one-line job
+    # search under the header that goes to /jobs/ with the words filled in.
+    # Shown only where the menu button is shown. Live; ?oldlook=1 hides it.
+    "TJ360 - phone search icon": r"""
+add_action( 'wp_footer', function () {
+    if ( isset( $_GET['oldlook'] ) || is_admin() ) { return; }
+    $action = esc_url( home_url( '/jobs/' ) );
+    ?>
+<style id="tj-ms">
+.tj-ms-btn{display:none;width:40px;height:40px;margin-right:6px;padding:0;border:0;background:transparent;align-items:center;justify-content:center;cursor:pointer;color:#0f172a}
+.tj-ms-on .tj-ms-btn{display:inline-flex}
+.tj-ms-panel{display:none;padding:10px 15px 12px;background:#fff;border-bottom:1px solid #e5e7eb}
+.tj-ms-panel.open{display:block}
+.tj-ms-panel form{display:flex;gap:8px;margin:0}
+.tj-ms-panel input{flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+.tj-ms-panel button{height:44px;padding:0 16px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:700;font-size:15px}
+</style>
+<script>
+(function(){
+  var tb = document.querySelector('#masthead .toggle-btn'), wrap = document.querySelector('#masthead .menu-wrap'), hm = document.querySelector('#masthead .header-main');
+  if (!tb || !wrap || !hm || document.querySelector('.tj-ms-btn')) return;
+  var b = document.createElement('button');
+  b.type = 'button'; b.className = 'tj-ms-btn'; b.setAttribute('aria-label', 'Search jobs'); b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+  wrap.insertBefore(b, wrap.firstChild);
+  var p = document.createElement('div');
+  p.className = 'tj-ms-panel google-anno-skip';
+  p.innerHTML = '<form role="search" action="<?php echo $action; ?>" method="get"><input type="search" name="search_keywords" placeholder="Job title, skill or company" aria-label="Search jobs" enterkeyhint="search"><button type="submit">Search</button></form>';
+  hm.parentNode.insertBefore(p, hm.nextSibling);
+  function sync(){ document.documentElement.classList.toggle('tj-ms-on', getComputedStyle(tb).display !== 'none'); }
+  sync(); window.addEventListener('resize', sync);
+  b.addEventListener('click', function(){ var o = p.classList.toggle('open'); b.setAttribute('aria-expanded', o ? 'true' : 'false'); if (o) { p.querySelector('input').focus(); } });
+})();
+</script>
+    <?php
+}, 50 );
+""",
+
     # Get jobs like this (Arun, 23 Nov 2026, design suggestion 8): one clean box
     # after the similar jobs with the two ways that really deliver jobs - the
     # Telegram channel and the job's category page. It replaces the old email
