@@ -1,4 +1,58 @@
 {
+ "al:0538ab2a-cfba-4ac1-bc06-0070fa323424": {
+  "listing": 188587,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "al:0bff0ca7-848c-4e77-a56c-fbf1a3bd6874": {
+  "listing": 188581,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "al:112540e6-2da4-423f-9cae-e8eabe058c11": {
+  "listing": 188585,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "al:15decdfe-35f8-4519-a271-6c81555984ae": {
+  "listing": 188589,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "al:d8f63140-c532-48a6-8b2a-f6894bc36a86": {
+  "listing": 188579,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Data Acquisition Director",
+  "v": 3
+ },
+ "al:f57b7470-6032-4ed7-ad54-35f92937bc42": {
+  "listing": 188583,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
  "list_AAABlzI3p6G_LDaGWuNNEa6l": {
   "listing": 187763,
   "post": 187761,
@@ -56,7 +110,8 @@
   "listing": 187711,
   "post": 187709,
   "published": "2026-11-17",
-  "status": "live",
+  "retired": "2026-11-22",
+  "status": "retired",
   "title": "Software Engineer \u2014 Agentic Search Systems",
   "v": 3
  },
@@ -183,6 +238,15 @@
   "title": "Management Consultant Talent Network",
   "v": 3
  },
+ "list_AAABnJxZFVfIEAN0_ZNOCrGk": {
+  "listing": 188586,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Software Engineer (AI-Native Platform & Integrations)",
+  "v": 3
+ },
  "list_AAABnJyE_If_2vn0hvhMxLnv": {
   "listing": 187918,
   "post": 187916,
@@ -222,8 +286,9 @@
   "listing": 187903,
   "post": 187901,
   "published": "2026-11-18",
+  "retired": "2026-11-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Success Engineer (India)",
   "v": 3
  },
@@ -249,8 +314,9 @@
   "listing": 187900,
   "post": 187898,
   "published": "2026-11-18",
+  "retired": "2026-11-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Success Engineer (LatAm)",
   "v": 3
  },
@@ -261,6 +327,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Preclinical R&D Expert \u2013 In-house Drug Development",
+  "v": 3
+ },
+ "list_AAABoBt8RxNstvLu_zBCzY6E": {
+  "listing": 188588,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Engineering & Software Domain Expert",
   "v": 3
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
@@ -941,12 +1016,49 @@
   "title": "Fab Safety and Emergency Response Expert (Japanese)",
   "v": 3
  },
+ "list_AAABocIcueulJNT7JWJBlZPV": {
+  "listing": 188584,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Software Engineer (Foundational)",
+  "v": 3
+ },
+ "list_AAABocIgpV2Ws9LcFgtFJ6u9": {
+  "listing": 188580,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Responsible AI / Security Specialist",
+  "v": 3
+ },
+ "list_AAABocIgpgg_Jh7V5E5AiJx-": {
+  "listing": 188582,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "DevOps / Infrastructure Engineer",
+  "v": 3
+ },
+ "list_AAABocIjoyFBFQFxWfBBdZf7": {
+  "listing": 188577,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Embedded Systems / Kernel Engineer",
+  "v": 3
+ },
  "list_AAABocvmQyKqYVaWnhNJlLpY": {
   "listing": 188061,
   "post": 188059,
   "published": "2026-11-19",
+  "retired": "2026-11-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Fab Safety and Emergency Response Expert",
   "v": 3
  },
