@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T14:56:46+00:00",
+ "generated_at": "2026-11-22T15:21:21+00:00",
  "totals": {
   "job_listings": 1137,
   "posts": 1168
@@ -168,6 +168,15 @@
     "14: if ( get_option( 'tj360_single_jobposting_purged' ) ) {",
     "17: update_option( 'tj360_single_jobposting_purged', gmdate( 'c' ), false );"
    ]
+  },
+  {
+   "id": 340,
+   "name": "TJ360 - accurate JobPosting data",
+   "active": true,
+   "lines": [
+    "94: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
+    "99: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
+   ]
   }
  ],
  "active_snippets": [
@@ -189,7 +198,8 @@
   "#336 TJ360 - remote jobs: company filter and platforms",
   "#337 TJ360 - no sideways scroll",
   "#338 TJ360 - slim phone menu, policy links in footer",
-  "#339 TJ360 - job page new look"
+  "#339 TJ360 - job page new look",
+  "#340 TJ360 - accurate JobPosting data"
  ],
  "job_page_schema": [
   {
