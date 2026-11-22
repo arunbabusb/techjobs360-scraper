@@ -888,7 +888,7 @@ if ( ! function_exists( 'tj360_jp_on' ) ) {
         $title   = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
         if ( $company ) { $title = preg_replace( '~\s+at\s+' . preg_quote( $company, '~' ) . '\s*$~i', '', $title ); }
         $s['title'] = trim( $title );
-        $raw  = (string) $post->post_content;
+        $raw  = preg_replace( '~<!--.*?-->~s', '', (string) $post->post_content );
         $desc = wp_kses( wpautop( $raw ), array( 'p' => array(), 'br' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(),
             'strong' => array(), 'b' => array(), 'em' => array(), 'h2' => array(), 'h3' => array(), 'h4' => array() ) );
         $desc = trim( preg_replace( '~\s+~', ' ', preg_replace( '~<p>\s*</p>~', '', $desc ) ) );
@@ -914,14 +914,15 @@ if ( ! function_exists( 'tj360_jp_on' ) ) {
         // Where: remote jobs are TELECOMMUTE with the countries that may apply.
         $loc    = trim( (string) get_post_meta( $id, '_job_location', true ) );
         $remote = preg_match( '~\bremote\b~i', $loc . ' ' . $title ) || in_array( 'remote', $types, true );
-        $where  = tj360_jp_countries( $loc . ' ' . wp_strip_all_tags( substr( $raw, 0, 1500 ) ) );
+        // The location field decides the country; the description only when the field names none.
+        $where  = tj360_jp_countries( $loc );
+        if ( ! $where ) { $where = tj360_jp_countries( wp_strip_all_tags( substr( $raw, 0, 1500 ) ) ); }
         if ( $remote ) {
             $s['jobLocationType'] = 'TELECOMMUTE';
             $req = array();
             foreach ( ( $where ? $where : array( array( 'IN', 'India' ) ) ) as $c ) { $req[] = array( '@type' => 'Country', 'name' => $c[1] ); }
             $s['applicantLocationRequirements'] = 1 === count( $req ) ? $req[0] : $req;
-            $physical = trim( preg_replace( '~\b(remote|global|worldwide|anywhere)\b|[/(),\-]~i', ' ', $loc ) );
-            if ( '' === $physical ) { unset( $s['jobLocation'] ); }
+            unset( $s['jobLocation'] );   // a remote job has no street address
         } else {
             unset( $s['applicantLocationRequirements'], $s['jobLocationType'] );
             if ( $loc ) {
