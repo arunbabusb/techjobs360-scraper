@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-22T18:27:48+00:00",
+ "generated_at": "2026-11-22T21:29:00+00:00",
  "totals": {
-  "job_listings": 1141,
+  "job_listings": 1154,
   "posts": 1168
  },
  "jobs_per_day": {
@@ -18,7 +18,8 @@
   "2026-11-19": 39,
   "2026-11-20": 51,
   "2026-11-21": 57,
-  "2026-11-22": 70
+  "2026-11-22": 70,
+  "2026-11-23": 16
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -30,7 +31,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 24
+   "count": 22
   },
   {
    "id": 403,
@@ -54,7 +55,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 69
+   "count": 70
   }
  ],
  "active_plugins": [
@@ -207,7 +208,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 188630,
+   "id": 188650,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -225,7 +226,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 8115,
+     "description_chars": 4411,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -233,49 +234,52 @@
    ]
   },
   {
-   "id": 188629,
+   "id": 188649,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
+      "applicantLocationRequirements",
+      "baseSalary",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocation",
+      "jobLocationType",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 10137,
+     "description_chars": 2208,
      "has_validThrough": true,
      "has_identifier": false,
-     "has_baseSalary": false
+     "has_baseSalary": true
     }
    ]
   },
   {
-   "id": 188628,
+   "id": 188648,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
+      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocation",
+      "jobLocationType",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 10582,
+     "description_chars": 4515,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
