@@ -719,15 +719,17 @@ add_action( 'wp_footer', function () {
 """,
 
     # Job page redesign (Arun, 22 Nov 2026: "like the Greenhouse job board:
-    # bullets, fonts, neat and clean"; mobile first). Stage 1 is a preview:
-    # only a job URL with ?newlook=1 gets it. Stage 2 drops that condition.
+    # bullets, fonts, neat and clean"; mobile first). Stage 1 was a preview on
+    # ?newlook=1; stage 2 (live) is every job page.
     # Calm background, one 860 px card, no banner, a top block with logo,
     # company, one meta line and an Apply button, Greenhouse-style headings,
     # roomier bullets, and the job text before the ads.
     "TJ360 - job page new look": r"""
 if ( ! function_exists( 'tj360_newlook_on' ) ) {
     function tj360_newlook_on() {
-        return is_singular( 'job_listing' ) && isset( $_GET['newlook'] );
+        // Stage 2 (Arun, 22 Nov 2026: "stage 1 looks good on mobile"): every
+        // job page. ?oldlook=1 shows the previous design for comparison.
+        return is_singular( 'job_listing' ) && ! isset( $_GET['oldlook'] );
     }
 }
 add_filter( 'body_class', function ( $classes ) {
