@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T15:30:55+00:00",
+ "generated_at": "2026-11-22T15:47:32+00:00",
  "totals": {
   "job_listings": 1137,
   "posts": 1168
@@ -199,7 +199,8 @@
   "#337 TJ360 - no sideways scroll",
   "#338 TJ360 - slim phone menu, policy links in footer",
   "#339 TJ360 - job page new look",
-  "#340 TJ360 - accurate JobPosting data"
+  "#340 TJ360 - accurate JobPosting data",
+  "#341 TJ360 - home page new look"
  ],
  "job_page_schema": [
   {
@@ -210,7 +211,6 @@
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
@@ -221,7 +221,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 2000,
+     "description_chars": 9610,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -236,7 +236,6 @@
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
@@ -247,7 +246,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 2000,
+     "description_chars": 8942,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -262,7 +261,6 @@
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
@@ -273,7 +271,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 2000,
+     "description_chars": 8091,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
