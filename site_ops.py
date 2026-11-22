@@ -738,7 +738,16 @@ if ( ! function_exists( 'tj360_job_hero' ) ) {
     function tj360_job_hero() {
         global $post;
         $company = function_exists( 'get_the_company_name' ) ? get_the_company_name( $post ) : '';
-        $logo    = function_exists( 'get_the_company_logo' ) ? get_the_company_logo( $post, 'thumbnail' ) : '';
+        // The company's real logo (tj360-logo-<company>, as on the job cards), not
+        // the dark 1200 px Discover card that is the listing's featured image.
+        $logo = '';
+        if ( function_exists( 'tj360_real_logo_id' ) ) {
+            $rid = tj360_real_logo_id( $company );
+            if ( $rid ) { $logo = wp_get_attachment_image_url( $rid, 'medium' ); }
+        }
+        if ( ! $logo && function_exists( 'tj360_is_real_logo_file' ) && has_post_thumbnail( $post ) && tj360_is_real_logo_file( get_post_thumbnail_id( $post ) ) ) {
+            $logo = get_the_post_thumbnail_url( $post, 'thumbnail' );
+        }
         $bits    = array();
         $seen    = array();
         $add     = function ( $text ) use ( &$bits, &$seen ) {
