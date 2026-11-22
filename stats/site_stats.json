@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T21:29:00+00:00",
+ "generated_at": "2026-11-22T21:40:39+00:00",
  "totals": {
   "job_listings": 1154,
   "posts": 1168
@@ -204,7 +204,8 @@
   "#341 TJ360 - home page new look",
   "#342 TJ360 - site footer links",
   "#343 TJ360 - job lists new look",
-  "#344 TJ360 - ads plan"
+  "#344 TJ360 - ads plan",
+  "#345 TJ360 - clearer job cards"
  ],
  "job_page_schema": [
   {
