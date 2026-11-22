@@ -919,20 +919,7 @@ def main():
     ap.add_argument("--sources-only", action="store_true",
                     help="Read the platforms and show what would be published; no WordPress calls.")
     args = ap.parse_args()
-    al_rows, al = {}, by_key.get("alignerr")
-    if al and al.get("jobs_feed"):
-        try:
-            al_rows = fetch_alignerr()
-            live["alignerr"] = {ALIGNERR_PREFIX + k for k in al_rows}
-            log(f"Alignerr: {len(al_rows)} open roles.")
-        except (urllib.error.URLError, OSError, ValueError) as e:
-            log(f"Alignerr not read this run ({e}); its pages are left as they are.")
-
     if args.sources_only:
-        if al_rows:
-            for j in alignerr_candidates(al_rows, load_ledger(), al, 3, budget=3):
-                log(f"  [Alignerr] {j['title'][:56]:56} {j['pay'][:20]:20} {j['open_to'][:60]}")
-                log(f"    apply: {j['apply_url']}")
         args.apply = False
 
     platforms = load_platforms()
@@ -968,7 +955,20 @@ def main():
         except (urllib.error.URLError, OSError, ValueError, RuntimeError) as e:
             log(f"micro1 not read this run ({e}); its pages are left as they are.")
 
+    al_rows, al = {}, by_key.get("alignerr")
+    if al and al.get("jobs_feed"):
+        try:
+            al_rows = fetch_alignerr()
+            live["alignerr"] = {ALIGNERR_PREFIX + k for k in al_rows}
+            log(f"Alignerr: {len(al_rows)} open roles.")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"Alignerr not read this run ({e}); its pages are left as they are.")
+
     if args.sources_only:
+        if al_rows:
+            for j in alignerr_candidates(al_rows, load_ledger(), al, 3, budget=3):
+                log(f"  [Alignerr] {j['title'][:56]:56} {j['pay'][:20]:20} {j['open_to'][:60]}")
+                log(f"    apply: {j['apply_url']}")
         m1_new = micro1_candidates(micro1_rows, ledger, m1_code, args.limit) if micro1_rows else []
         mc_new = [j for j in mercor_jobs if j["id"] not in ledger]
         log(f"Would publish up to {args.limit} of: {len(mc_new)} new Mercor, {len(m1_new)}+ new micro1.")
