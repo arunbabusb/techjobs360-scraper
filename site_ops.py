@@ -1331,7 +1331,8 @@ if ( ! function_exists( 'tj360_home_articles_html' ) ) {
     function tj360_home_articles_html() {
         $html = get_transient( 'tj360_home_articles' );
         if ( is_string( $html ) && $html ) { return $html; }
-        $cat  = get_category_by_slug( 'career-guide' );
+        $cat  = get_term( 245, 'category' ); // Career Guide, where the daily guides go (career_articles.py)
+        if ( ! $cat || is_wp_error( $cat ) ) { $cat = get_category_by_slug( 'career-guide' ); }
         $args = array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 4, 'no_found_rows' => true,
                        'ignore_sticky_posts' => true, 'meta_query' => array( array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ) ) );
         if ( $cat ) { $args['cat'] = $cat->term_id; }
@@ -1343,7 +1344,7 @@ if ( ! function_exists( 'tj360_home_articles_html' ) ) {
             $words = str_word_count( wp_strip_all_tags( strip_shortcodes( $p->post_content ) ) );
             $mins  = max( 1, (int) round( $words / 220 ) );
             $label = '';
-            foreach ( get_the_category( $p->ID ) as $c ) { if ( 'career-guide' !== $c->slug ) { $label = $c->name; break; } }
+            foreach ( get_the_category( $p->ID ) as $c ) { if ( (int) $c->term_id !== (int) $cat->term_id ) { $label = $c->name; break; } }
             $img   = get_the_post_thumbnail_url( $p->ID, 'medium' );
             $o .= '<a class="tj-art-card" href="' . esc_url( get_permalink( $p ) ) . '">'
                 . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" width="112" height="84" loading="lazy" decoding="async">' : '<span class="tj-art-noimg"></span>' )
