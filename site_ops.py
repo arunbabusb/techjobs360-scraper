@@ -1324,10 +1324,10 @@ add_action( 'wp_head', function () {
     # with logos at the end of each job page (same job category first, then the
     # newest jobs), replacing the plain "similar roles" text links. Each list is
     # kept for 6 hours so the shared server does not query it on every visit.
-    # Preview first: ?newlook=1.
+    # Live (23 Nov 2026); ?oldlook=1 shows the old links.
     "TJ360 - similar jobs cards": r"""
 if ( ! function_exists( 'tj360_similar_on' ) ) {
-    function tj360_similar_on() { return is_singular( 'job_listing' ) && isset( $_GET['newlook'] ); }
+    function tj360_similar_on() { return is_singular( 'job_listing' ) && ! isset( $_GET['oldlook'] ); }
     function tj360_similar_ids( $post ) {
         $key = 'tj360_sim_' . $post->ID;
         $ids = get_transient( $key );
