@@ -691,13 +691,17 @@ add_action( 'wp_head', function () {
     # Phone menu was 15 links long (Arun, 22 Nov 2026: "don't give the policies
     # to the mobile menu, it is over crowded"). The phone menu keeps the job
     # sections plus About, Contact and Post Jobs; the policy pages move to one
-    # small line at the foot of every page, on phone and desktop alike.
+    # small line at the foot of every page, on phone and desktop alike. Stage 3
+    # of the job page redesign: the desktop top bar keeps only About and Contact.
     "TJ360 - slim phone menu, policy links in footer": r"""
 add_action( 'wp_head', function () {
     echo '<style id="tj360-slim-menu">'
        . '.mobile-menu li:has(> a[href*="privacy-policy"]),.mobile-menu li:has(> a[href*="terms-"]),'
        . '.mobile-menu li:has(> a[href*="/disclaimer"]),.mobile-menu li:has(> a[href*="cookie-policy"]),'
        . '.mobile-menu li:has(> a[href*="copyright-policy"]),.mobile-menu li:has(> a[href*="grievance-officer"]){display:none!important}'
+       . '.secondary-nav li:has(> a[href*="privacy-policy"]),.secondary-nav li:has(> a[href*="terms-"]),'
+       . '.secondary-nav li:has(> a[href*="/disclaimer"]),.secondary-nav li:has(> a[href*="cookie-policy"]),'
+       . '.secondary-nav li:has(> a[href*="copyright-policy"]),.secondary-nav li:has(> a[href*="grievance-officer"]){display:none!important}'
        . '.tj360-legal{background:#0f172a;color:#cbd5e1;padding:14px 16px 18px;text-align:center;font-size:13px;line-height:1.9}'
        . '.tj360-legal a{color:#e2e8f0;text-decoration:none;margin:0 8px;white-space:nowrap}'
        . '.tj360-legal a:hover{text-decoration:underline}'
