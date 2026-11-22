@@ -542,12 +542,12 @@ def footer_links(execute):
             ("grievance-officer", "Grievance Officer")]
     for m in menus:
         where = " ".join(m.get("locations") or []) + " " + (m.get("name") or "")
-        if "footer" not in where.lower():
-            continue
+        if "footer" not in where.lower() or "job" in (m.get("name") or "").lower():
+            continue   # policy links belong in the company footer, not the jobs list
         items = wp("GET", "menu-items", params={"menus": m["id"], "per_page": 100, "_fields": "id,url,title"})
         have = " ".join((i.get("url") or "") for i in items)
         for slug, label in want:
-            if f"/{slug}" in have:
+            if f"/{slug}" in have or (slug.startswith("terms") and "/terms-" in have):
                 continue
             print(f"  footer menu '{m.get('name')}': add {label}")
             if execute:
