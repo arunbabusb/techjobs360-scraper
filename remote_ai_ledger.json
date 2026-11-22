@@ -12,8 +12,9 @@
   "listing": 188581,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-11-22",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
@@ -21,8 +22,9 @@
   "listing": 188585,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-11-22",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
@@ -30,9 +32,55 @@
   "listing": 188589,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-11-22",
+  "src": "alignerr",
+  "status": "retired",
+  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "al:24e6621a-6a08-4f09-9365-47aba224f445": {
+  "listing": 188608,
+  "post": null,
+  "published": "2026-11-22",
   "src": "alignerr",
   "status": "live",
-  "title": "Customer Support & Success Expert: AI Workflow Review",
+  "title": "Russian Language AI Evaluator \u2013 Gmail & Google Workspace (NYC)",
+  "v": 3
+ },
+ "al:4234d923-f878-49fa-91c9-7890c4a2d531": {
+  "listing": 188610,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Russian-Speaking Workspace AI Evaluator \u2013 Gmail & Google Workspace",
+  "v": 3
+ },
+ "al:66eb9815-1e16-4a5e-b8d3-0a2f6ecba359": {
+  "listing": 188614,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Portuguese (Portugal) Google Workspace AI Evaluator",
+  "v": 3
+ },
+ "al:8288fca1-a99a-4ff2-8fe3-2ab6f3656b40": {
+  "listing": 188606,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Russian Workspace AI Evaluator \u2013 Gmail & Google Workspace",
+  "v": 3
+ },
+ "al:92f161da-0887-4c52-895f-b43d2bfa79ba": {
+  "listing": 188604,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
   "v": 3
  },
  "al:d8f63140-c532-48a6-8b2a-f6894bc36a86": {
@@ -44,12 +92,22 @@
   "title": "Data Acquisition Director",
   "v": 3
  },
- "al:f57b7470-6032-4ed7-ad54-35f92937bc42": {
-  "listing": 188583,
+ "al:df274557-6ec4-41db-a8dd-4a8971cf654c": {
+  "listing": 188612,
   "post": null,
   "published": "2026-11-22",
   "src": "alignerr",
   "status": "live",
+  "title": "Russian Language Evaluator \u2013 Gmail & Google Workspace AI",
+  "v": 3
+ },
+ "al:f57b7470-6032-4ed7-ad54-35f92937bc42": {
+  "listing": 188583,
+  "post": null,
+  "published": "2026-11-22",
+  "retired": "2026-11-22",
+  "src": "alignerr",
+  "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
@@ -344,6 +402,60 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Legacy Codebase Migration Expert",
+  "v": 3
+ },
+ "list_AAABoDrL07CqmjVBGadLDIZ6": {
+  "listing": 188611,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Trainium (NKI) Kernel Expert",
+  "v": 3
+ },
+ "list_AAABoDrLqkDg31vugrpECa5L": {
+  "listing": 188613,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "GPU Kernel Expert",
+  "v": 3
+ },
+ "list_AAABoEpy3lTX4ecyqy9GZ6_u": {
+  "listing": 188609,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "Kubernetes Task Auditor",
+  "v": 3
+ },
+ "list_AAABoEpz0r9yxMsCwGNKaJl4": {
+  "listing": 188603,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "AI Developer Trace Task Auditor",
+  "v": 3
+ },
+ "list_AAABoEpzcMQTPW8KRotJf4aW": {
+  "listing": 188607,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "AWS Serverless & Infrastructure-as-Code Task Auditor",
+  "v": 3
+ },
+ "list_AAABoEpzuF806Dv0eAZAV5rw": {
+  "listing": 188605,
+  "post": null,
+  "published": "2026-11-22",
+  "src": "mercor",
+  "status": "live",
+  "title": "SWE-Bench Task Auditor",
   "v": 3
  },
  "list_AAABoEwrcU6hfpIC_pZGQ7J5": {
