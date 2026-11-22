@@ -28,3 +28,13 @@ posts = json.loads(get(WP + "/wp-json/wp/v2/posts?per_page=40&_fields=id,title,c
 print("\nLATEST 40 POSTS:")
 for p in posts:
     print(p["id"], p["date"][:10], p["categories"], html.unescape(p["title"]["rendered"])[:80])
+
+print("\nLOGO MEDIA:")
+for key in ("workday", "cadence", "appliedmaterials", "medtronic", "thomsonreuters", "analogdevices", "intel"):
+    rows = json.loads(get(f"{WP}/wp-json/wp/v2/media?slug=tj360-logo-{key}&_fields=id,slug,source_url")[0])
+    print(key, [r["source_url"].rsplit("/", 1)[-1] for r in rows] or "none")
+try:
+    sn = json.loads(get(f"{WP}/wp-json/code-snippets/v1/snippets")[0])
+    print("\nSNIPPETS:", "; ".join(f"#{x['id']} {x['name']} {'ON' if x.get('active') else 'off'}" for x in sn))
+except Exception as e:
+    print("snippets:", e)
