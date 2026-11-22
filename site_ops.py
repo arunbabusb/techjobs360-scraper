@@ -1036,6 +1036,64 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Site footer (Arun, 22 Nov 2026, design suggestion 2): four short link
+    # columns above the copyright bar on every page (popular jobs, remote and
+    # cities, free tools and guides, about), so visitors and Google can reach
+    # every section from any page. Links are the main menu's own pages.
+    # Preview first: any page with ?newlook=1.
+    "TJ360 - site footer links": r"""
+if ( ! function_exists( 'tj360_footer_on' ) ) {
+    function tj360_footer_on() {
+        return ! is_admin() && ! wp_doing_ajax() && ! is_feed() && isset( $_GET['newlook'] );
+    }
+    function tj360_footer_html() {
+        $cols = array(
+            'Popular jobs' => array( '/category/software-engineering/' => 'Software Engineering', '/category/data-science-ai/' => 'Data Science &amp; AI',
+                '/category/cloud-devops/' => 'Cloud &amp; DevOps', '/category/full-stack-developer/' => 'Full Stack Developer',
+                '/category/qa-automation-testing/' => 'QA &amp; Automation', '/category/off-campus-drives-2026/' => 'Off-Campus Drives 2026' ),
+            'Remote &amp; cities' => array( '/category/remote-tech-jobs/' => 'Remote Jobs (India)', '/job-category/worldwide-remote-jobs/' => 'Worldwide Remote Jobs',
+                '/category/bangalore-tech-jobs/' => 'Bangalore', '/category/hyderabad-tech-jobs/' => 'Hyderabad',
+                '/category/pune-tech-jobs/' => 'Pune', '/jobs-by-city/' => 'All cities' ),
+            'Free tools &amp; guides' => array( '/in-hand-salary-calculator/' => 'In-Hand Salary Calculator', '/tech-salary-calculator/' => 'CTC Hike Calculator',
+                '/cv-builder/' => 'ATS CV Builder', '/category/career-guide/' => 'Career Guides', '/salary-tools/' => 'All salary tools' ),
+        );
+        $o = '<div class="tj360-foot"><div class="tj360-foot-in">';
+        $o .= '<div class="tj360-foot-col tj360-foot-brand"><div class="tj360-foot-name">TechJobs360</div>'
+            . '<p>India&#8217;s tech career hub: new jobs from company career pages every day, free career guides and salary tools. Always free for job seekers.</p>'
+            . '<p><a href="' . esc_url( home_url( '/about-us/' ) ) . '">About us</a> &middot; <a href="' . esc_url( home_url( '/contact/' ) ) . '">Contact</a> &middot; '
+            . '<a href="' . esc_url( home_url( '/editorial-standards/' ) ) . '">Editorial standards</a></p>'
+            . '<p><a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a></p></div>';
+        foreach ( $cols as $head => $links ) {
+            $o .= '<div class="tj360-foot-col"><div class="tj360-foot-h">' . $head . '</div><ul>';
+            foreach ( $links as $u => $t ) { $o .= '<li><a href="' . esc_url( home_url( $u ) ) . '">' . $t . '</a></li>'; }
+            $o .= '</ul></div>';
+        }
+        return $o . '</div></div>';
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( ! tj360_footer_on() ) { return; }
+    ob_start( function ( $html ) {
+        return preg_replace( '~<footer id="colophon"~', tj360_footer_html() . '<footer id="colophon"', $html, 1 );
+    } );
+}, 3 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_footer_on() ) { return; }
+    echo '<style id="tj360-foot">'
+    . '.tj360-foot{background:#0f172a;color:#cbd5e1;padding:40px 16px 28px;margin-top:24px}'
+    . '.tj360-foot-in{max-width:1170px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px}'
+    . '.tj360-foot-name{color:#fff;font-weight:800;font-size:20px;margin-bottom:8px}'
+    . '.tj360-foot p{font-size:14px;line-height:1.6;color:#cbd5e1;margin:0 0 10px}'
+    . '.tj360-foot-h{color:#fff;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}'
+    . '.tj360-foot ul{list-style:none;margin:0;padding:0}.tj360-foot li{margin:0 0 8px;padding:0}'
+    . '.tj360-foot a{color:#e2e8f0!important;text-decoration:none!important;font-size:14px}'
+    . '.tj360-foot a:hover{color:#4ade80!important;text-decoration:underline!important}'
+    . '@media(max-width:900px){.tj360-foot-in{grid-template-columns:1fr 1fr}.tj360-foot-brand{grid-column:1/-1}}'
+    . '@media(max-width:420px){.tj360-foot{padding:30px 14px 20px}.tj360-foot-in{gap:20px 14px}.tj360-foot a{font-size:13.5px}}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
