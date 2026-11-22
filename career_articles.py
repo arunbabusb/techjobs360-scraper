@@ -38,7 +38,7 @@ import urllib.request
 WP_URL = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").strip().rstrip("/")
 USER = os.getenv("TECHJOBS_WP_USERNAME", "")
 PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
-GEMINI = os.getenv("GEMINI_API_KEY", "")
+GEMINI = "".join(os.getenv("GEMINI_API_KEY", "").split())   # stray spaces or line breaks from pasting
 CAREER_GUIDE = 245
 UA = "Mozilla/5.0 (compatible; TechJobs360-career-articles/1.0)"
 MODELS = ["gemini-flash-latest", "gemini-pro-latest", "gemini-3.6-flash", "gemini-flash-lite-latest"]
@@ -263,7 +263,7 @@ STYLE = ('<style>.tj-key{background:#f5f3ff;border-left:4px solid #7c3aed;paddin
 
 def photo(query):
     """(bytes, credit) from Pexels or Pixabay, or (None, '')."""
-    key = os.getenv("PEXELS_API_KEY")
+    key = "".join((os.getenv("PEXELS_API_KEY") or "").split())
     if key:
         data = fetch("https://api.pexels.com/v1/search?" + urllib.parse.urlencode(
             {"query": query, "per_page": 5, "orientation": "landscape"}), headers={"Authorization": key})
@@ -271,7 +271,7 @@ def photo(query):
             img = fetch(ph["src"].get("large2x") or ph["src"]["large"])
             if img:
                 return img, f"Photo by {ph.get('photographer', 'Pexels')} on Pexels."
-    key = os.getenv("PIXABAY_API_KEY")
+    key = "".join((os.getenv("PIXABAY_API_KEY") or "").split())
     if key:
         data = fetch("https://pixabay.com/api/?" + urllib.parse.urlencode(
             {"key": key, "q": query, "image_type": "photo", "orientation": "horizontal",
