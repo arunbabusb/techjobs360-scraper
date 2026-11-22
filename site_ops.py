@@ -959,12 +959,12 @@ add_action( 'template_redirect', function () {
     # Home page redesign (Arun, 22 Nov 2026, stage 5): same clean look as the
     # job pages. Calm grey instead of purple, a compact dark-green search hero
     # instead of the 440 px city picture, quick links under the search, and
-    # compact job cards (logo, title, company, place, type). Preview first:
-    # only the home page with ?newlook=1.
+    # compact job cards (logo, title, company, place, type). Live for everyone.
     "TJ360 - home page new look": r"""
 if ( ! function_exists( 'tj360_home_new_on' ) ) {
     function tj360_home_new_on() {
-        return is_front_page() && isset( $_GET['newlook'] );
+        // Live (Arun, 22 Nov 2026: "go live"). ?oldlook=1 shows the previous home page.
+        return is_front_page() && ! isset( $_GET['oldlook'] );
     }
 }
 add_filter( 'body_class', function ( $c ) { if ( tj360_home_new_on() ) { $c[] = 'tj360-home-new'; } return $c; } );
