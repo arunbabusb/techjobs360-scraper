@@ -1320,6 +1320,84 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Home articles + free tools (Arun, 23 Nov 2026, design suggestion 10): the
+    # theme's three tall article blocks (about 1,650 px on a phone) become four
+    # compact photo cards with reading time - the newest career guides - and a
+    # small "Free tools" strip follows. The section keeps id="blog-section" so
+    # the home ad and links placed before it still find it. Cached 30 minutes.
+    # Live; ?oldlook=1 shows the theme's block.
+    "TJ360 - home articles and tools": r"""
+if ( ! function_exists( 'tj360_home_articles_html' ) ) {
+    function tj360_home_articles_html() {
+        $html = get_transient( 'tj360_home_articles' );
+        if ( is_string( $html ) && $html ) { return $html; }
+        $cat  = get_category_by_slug( 'career-guide' );
+        $args = array( 'post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 4, 'no_found_rows' => true,
+                       'ignore_sticky_posts' => true, 'meta_query' => array( array( 'key' => '_thumbnail_id', 'compare' => 'EXISTS' ) ) );
+        if ( $cat ) { $args['cat'] = $cat->term_id; }
+        $q = new WP_Query( $args );
+        if ( ! $q->posts ) { return ''; }
+        $o = '<section id="blog-section" class="article-section tj-art google-anno-skip"><div class="container"><div class="tj-art-top"><h2 class="section-title">Latest career guides</h2>'
+           . '<a class="tj-art-all" href="' . esc_url( $cat ? get_category_link( $cat ) : home_url( '/blog/' ) ) . '">All guides &rarr;</a></div><div class="tj-art-list">';
+        foreach ( $q->posts as $p ) {
+            $words = str_word_count( wp_strip_all_tags( strip_shortcodes( $p->post_content ) ) );
+            $mins  = max( 1, (int) round( $words / 220 ) );
+            $label = '';
+            foreach ( get_the_category( $p->ID ) as $c ) { if ( 'career-guide' !== $c->slug ) { $label = $c->name; break; } }
+            $img   = get_the_post_thumbnail_url( $p->ID, 'medium' );
+            $o .= '<a class="tj-art-card" href="' . esc_url( get_permalink( $p ) ) . '">'
+                . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" width="112" height="84" loading="lazy" decoding="async">' : '<span class="tj-art-noimg"></span>' )
+                . '<span class="tj-art-txt">' . ( $label ? '<span class="tj-art-cat">' . esc_html( $label ) . '</span>' : '' )
+                . '<span class="tj-art-title">' . esc_html( html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) ) . '</span>'
+                . '<span class="tj-art-meta">' . esc_html( $mins . ' min read · ' . get_the_date( 'j M Y', $p ) ) . '</span></span></a>';
+        }
+        $o .= '</div></div></section>';
+        $tools = array(
+            array( '/in-hand-salary-calculator/', '&#128176;', 'Salary calculator', 'See your take-home pay from an offer.' ),
+            array( '/tech-salary-calculator/', '&#128200;', 'Pay hike calculator', 'Work out your new pay from a % hike.' ),
+            array( '/cv-builder/', '&#128196;', 'ATS CV builder', 'Make a clean CV that passes job-site filters.' ),
+        );
+        $o .= '<section class="tj-tools google-anno-skip" aria-label="Free tools"><div class="container"><h2 class="section-title">Free tools</h2><div class="tj-tools-list">';
+        foreach ( $tools as $t ) {
+            $o .= '<a class="tj-tool" href="' . esc_url( home_url( $t[0] ) ) . '"><span class="tj-tool-ic" aria-hidden="true">' . $t[1] . '</span><span><span class="tj-tool-n">' . esc_html( $t[2] ) . '</span><span class="tj-tool-d">' . esc_html( $t[3] ) . '</span></span></a>';
+        }
+        $o .= '</div></div></section>';
+        set_transient( 'tj360_home_articles', $o, 30 * MINUTE_IN_SECONDS );
+        return $o;
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( ! is_front_page() || isset( $_GET['oldlook'] ) || is_admin() || wp_doing_ajax() ) { return; }
+    ob_start( function ( $html ) {
+        $new = tj360_home_articles_html();
+        if ( ! $new ) { return $html; }
+        return preg_replace( '~<section[^>]*id="blog-section"[^>]*>.*?</section>~s', str_replace( '$', '\\$', $new ), $html, 1 );
+    } );
+}, 5 );
+add_action( 'save_post_post', function () { delete_transient( 'tj360_home_articles' ); } );
+add_action( 'wp_head', function () {
+    if ( ! is_front_page() || isset( $_GET['oldlook'] ) ) { return; }
+    echo '<style id="tj-art">'
+    . '.tj-art .tj-art-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px}'
+    . '.tj-art .section-title,.tj-tools .section-title{margin:0!important;font-size:22px!important;text-align:left!important}'
+    . '.tj-art-all{font-weight:700;color:#15803d!important;white-space:nowrap;text-decoration:none!important}'
+    . '.tj-art-list{display:grid;grid-template-columns:1fr;gap:10px}'
+    . '.tj-art-card{display:flex;gap:12px;align-items:flex-start;padding:10px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;text-decoration:none!important}'
+    . '.tj-art-card:hover{border-color:#16a34a}'
+    . '.tj-art-card img,.tj-art-noimg{width:112px;height:84px;flex:0 0 112px;border-radius:8px;object-fit:cover;background:#f1f5f9}'
+    . '.tj-art-txt{display:flex;flex-direction:column;min-width:0;gap:3px}'
+    . '.tj-art-cat{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#15803d}'
+    . '.tj-art-title{font-weight:700;font-size:15.5px;line-height:1.35;color:#0f172a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}'
+    . '.tj-art-meta{font-size:12.5px;color:#64748b}'
+    . '.tj-tools{padding:6px 0 34px}.tj-tools .section-title{margin-bottom:14px!important}'
+    . '.tj-tools-list{display:grid;grid-template-columns:1fr;gap:10px}'
+    . '.tj-tool{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:#f0fdf4;border:1px solid #bbf7d0;text-decoration:none!important}'
+    . '.tj-tool-ic{font-size:24px;line-height:1}.tj-tool-n{display:block;font-weight:800;color:#14532d;font-size:15.5px}.tj-tool-d{display:block;font-size:13px;color:#334155}'
+    . '@media(min-width:760px){.tj-art-list{grid-template-columns:1fr 1fr}.tj-tools-list{grid-template-columns:repeat(3,1fr)}}'
+    . '</style>';
+}, 99 );
+""",
+
     # Phone search icon (Arun, 23 Nov 2026, design suggestion 6): a magnifier
     # beside the menu button on phones and tablets. A tap opens a one-line job
     # search under the header that goes to /jobs/ with the words filled in.
