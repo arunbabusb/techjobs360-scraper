@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-22T10:28:43+00:00",
+ "generated_at": "2026-11-22T14:00:29+00:00",
  "totals": {
-  "job_listings": 1136,
+  "job_listings": 1133,
   "posts": 1168
  },
  "jobs_per_day": {
@@ -187,7 +187,8 @@
   "#334 TJ360 - home articles: career guides only",
   "#335 TJ360 - policy page redirects",
   "#336 TJ360 - remote jobs: company filter and platforms",
-  "#337 TJ360 - no sideways scroll"
+  "#337 TJ360 - no sideways scroll",
+  "#338 TJ360 - slim phone menu, policy links in footer"
  ],
  "job_page_schema": [
   {
