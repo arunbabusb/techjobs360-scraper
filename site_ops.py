@@ -846,11 +846,12 @@ add_action( 'wp_head', function () {
     # logo as the employer's, a 2,000-character text description, remote jobs
     # given a street address, and no pay. This rewrites that block as the page
     # is sent, from the job's own data. #206 itself is not edited; switching
-    # this snippet off restores the old block. Preview first: ?schemafix=1.
+    # this snippet off restores the old block (?oldschema=1 shows it on one page).
     "TJ360 - accurate JobPosting data": r"""
 if ( ! function_exists( 'tj360_jp_on' ) ) {
     function tj360_jp_on() {
-        return is_singular( 'job_listing' ) && isset( $_GET['schemafix'] );
+        // Live on every job page (Google's Rich Results Test passed on the preview, 22 Nov 2026).
+        return is_singular( 'job_listing' ) && ! isset( $_GET['oldschema'] );
     }
     function tj360_jp_countries( $text ) {
         $map = array( 'india' => array( 'IN', 'India' ), 'united states' => array( 'US', 'United States' ), 'usa' => array( 'US', 'United States' ),
