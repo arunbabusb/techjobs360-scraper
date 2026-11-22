@@ -1039,14 +1039,14 @@ add_action( 'wp_head', function () {
     # Site footer (Arun, 22 Nov 2026, design suggestion 2): four short link
     # columns above the copyright bar on every page (popular jobs, remote and
     # cities, free tools and guides, about), so visitors and Google can reach
-    # every section from any page. Links are the main menu's own pages.
+    # every section from any page. Links are the main menu's own pages. Live.
     # Colours: charcoal with green headings (Arun's pick, option 4); the
     # copyright bar and the policy line below take the same darker charcoal.
-    # Preview first: any page with ?newlook=1.
     "TJ360 - site footer links": r"""
 if ( ! function_exists( 'tj360_footer_on' ) ) {
     function tj360_footer_on() {
-        return ! is_admin() && ! wp_doing_ajax() && ! is_feed() && isset( $_GET['newlook'] );
+        // Live on every page (Arun, 22 Nov 2026: "go live"). ?oldlook=1 hides it.
+        return ! is_admin() && ! wp_doing_ajax() && ! is_feed() && ! isset( $_GET['oldlook'] );
     }
     function tj360_footer_html() {
         $cols = array(
