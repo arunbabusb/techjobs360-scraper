@@ -1,0 +1,55 @@
+name: Career article (daily)
+
+permissions:
+  contents: read
+
+on:
+  schedule:
+    - cron: '41 4 * * *'   # 10:11 IST, once a day
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Write a preview only, publish nothing'
+        type: boolean
+        default: true
+      topic:
+        description: 'Exact title from career_articles.TOPICS (blank = next in rotation)'
+        default: ''
+
+concurrency:
+  group: career-articles
+  cancel-in-progress: false
+
+jobs:
+  article:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install --quiet pillow
+      - name: Write and publish
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          ARGS=()
+          [ "${{ inputs.dry_run }}" = "true" ] && ARGS+=(--dry-run)
+          [ -n "$TOPIC" ] && ARGS+=(--topic "$TOPIC")
+          python career_articles.py "${ARGS[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: career-article
+          path: |
+            career_preview.html
+            career_cover.jpg
+          if-no-files-found: ignore
+          retention-days: 14
