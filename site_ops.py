@@ -702,7 +702,7 @@ add_action( 'wp_head', function () {
        . '.secondary-nav li:has(> a[href*="privacy-policy"]),.secondary-nav li:has(> a[href*="terms-"]),'
        . '.secondary-nav li:has(> a[href*="/disclaimer"]),.secondary-nav li:has(> a[href*="cookie-policy"]),'
        . '.secondary-nav li:has(> a[href*="copyright-policy"]),.secondary-nav li:has(> a[href*="grievance-officer"]){display:none!important}'
-       . '.tj360-legal{background:#0f172a;color:#cbd5e1;padding:14px 16px 18px;text-align:center;font-size:13px;line-height:1.9}'
+       . '.tj360-legal{display:flex!important;flex-wrap:wrap!important;justify-content:center;gap:2px 0;background:#0f172a;color:#cbd5e1;padding:14px 16px 18px;text-align:center;font-size:13px;line-height:1.9}'
        . '.tj360-legal a{color:#e2e8f0;text-decoration:none;margin:0 8px;white-space:nowrap}'
        . '.tj360-legal a:hover{text-decoration:underline}'
        . '</style>';
