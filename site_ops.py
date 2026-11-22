@@ -676,6 +676,16 @@ add_action( 'tj360c_after_filters', function ( $term ) {
 
 
 SITE_FIXES = {
+    # Sideways scroll on laptops (Arun, 22 Nov 2026). Three menu links sit
+    # about 100,000 px to the right (a hidden menu parked off-screen), which
+    # made every page 101,074 px wide. Clip horizontal overflow at the page
+    # edge; "clip" (unlike "hidden") keeps sticky headers working.
+    "TJ360 - no sideways scroll": r"""
+add_action( 'wp_head', function () {
+    echo '<style id="tj360-no-x-scroll">html,body{overflow-x:clip;max-width:100%}@supports not (overflow:clip){html,body{overflow-x:hidden}}</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
