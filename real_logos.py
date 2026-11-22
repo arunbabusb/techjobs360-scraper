@@ -209,15 +209,31 @@ def wikidata_logo_url(company, domain):
     Wikidata's logo is the real artwork; Commons renders it to PNG at any width.
     The website check keeps the rule above: a logo is never guessed from a name.
     """
-    q = urllib.parse.urlencode({"action": "wbsearchentities", "search": company, "language": "en",
-                                "type": "item", "limit": 5, "format": "json"})
-    data = _fetch(f"https://www.wikidata.org/w/api.php?{q}")
-    if not data:
-        return None
-    try:
-        ids = [h["id"] for h in json.loads(data).get("search", [])]
-    except Exception:
-        return None
+    ids = []
+    # First by the website itself: items whose official website (P856) is this
+    # domain, in the spellings Wikidata uses. Precise, and finds "Cadence
+    # Design Systems" for cadence.com where a name search for "Cadence" does not.
+    bare = domain.lower().removeprefix("www.")
+    for site in (f"https://www.{bare}/", f"https://www.{bare}", f"https://{bare}/", f"https://{bare}",
+                 f"http://www.{bare}/", f"http://www.{bare}"):
+        q = urllib.parse.urlencode({"action": "query", "list": "search", "format": "json", "srlimit": 3,
+                                    "srsearch": f'haswbstatement:"P856={site}"'})
+        data = _fetch(f"https://www.wikidata.org/w/api.php?{q}")
+        try:
+            ids += [h["title"] for h in json.loads(data or b"{}").get("query", {}).get("search", [])]
+        except Exception:
+            pass
+        if ids:
+            break
+    if not ids:
+        q = urllib.parse.urlencode({"action": "wbsearchentities", "search": company, "language": "en",
+                                    "type": "item", "limit": 10, "format": "json"})
+        data = _fetch(f"https://www.wikidata.org/w/api.php?{q}")
+        try:
+            ids = [h["id"] for h in json.loads(data or b"{}").get("search", [])]
+        except Exception:
+            return None
+    ids = [i for i in dict.fromkeys(ids) if re.fullmatch(r"Q\d+", i)][:10]
     if not ids:
         return None
     q = urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(ids), "props": "claims",
