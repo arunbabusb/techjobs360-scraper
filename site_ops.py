@@ -598,7 +598,88 @@ def stale_imports(args):
         json.dump(report, f, ensure_ascii=False, indent=1)
 
 
+
+def _remote_platforms_snippet():
+    """PHP for the Worldwide Remote Jobs page: company filter, platform strip, one archive."""
+    try:
+        plats = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ai_platforms.json"), encoding="utf-8"))
+    except Exception:
+        plats = []
+    def q(v):
+        return "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
+    rows = ",\n        ".join(
+        f"array( 'name' => {q(p['name'])}, 'url' => {q(p['url'])}, 'blurb' => {q(p.get('blurb', ''))}, "
+        f"'feed' => {'true' if p.get('jobs_feed') else 'false'} )" for p in plats)
+    return r"""
+function tj360_remote_platforms() {
+    return array(
+        """ + rows + r"""
+    );
+}
+function tj360_is_remote_term( $term ) {
+    return $term && isset( $term->slug ) && 'worldwide-remote-jobs' === $term->slug;
+}
+/* Jobs live in WP Job Manager; the old post category forwards to the job category (same jobs, same layout). */
+add_action( 'template_redirect', function () {
+    if ( is_admin() || ! is_category( 'worldwide-remote-jobs' ) ) { return; }
+    $t = get_term_by( 'slug', 'worldwide-remote-jobs', 'job_listing_category' );
+    if ( ! $t ) { return; }
+    $url = get_term_link( $t );
+    if ( is_wp_error( $url ) ) { return; }
+    if ( ! empty( $_GET['company'] ) ) { $url = add_query_arg( 'company', rawurlencode( wp_unslash( $_GET['company'] ) ), $url ); }
+    wp_safe_redirect( $url, 301 );
+    exit;
+}, 5 );
+/* ?company=Mercor shows that company's roles only. */
+add_action( 'pre_get_posts', function ( $q ) {
+    if ( is_admin() || ! $q->is_main_query() || empty( $_GET['company'] ) ) { return; }
+    if ( ! ( $q->is_category() || $q->is_tax( 'job_listing_category' ) ) ) { return; }
+    $mq   = (array) $q->get( 'meta_query' );
+    $mq[] = array( 'key' => '_company_name', 'value' => sanitize_text_field( wp_unslash( $_GET['company'] ) ) );
+    $q->set( 'meta_query', $mq );
+} );
+add_action( 'tj360c_after_filters', function ( $term ) {
+    if ( ! tj360_is_remote_term( $term ) ) { return; }
+    $cur  = isset( $_GET['company'] ) ? sanitize_text_field( wp_unslash( $_GET['company'] ) ) : '';
+    $base = get_term_link( $term );
+    echo '<nav class="tj360c-filters tj360-co" aria-label="Companies"><span class="tj360-co-label">Company</span>';
+    echo '<a class="tj360c-filter' . ( '' === $cur ? ' is-current' : '' ) . '" href="' . esc_url( $base ) . '">All companies</a>';
+    foreach ( tj360_remote_platforms() as $p ) {
+        if ( $p['feed'] ) {
+            echo '<a class="tj360c-filter' . ( $cur === $p['name'] ? ' is-current' : '' ) . '" href="' . esc_url( add_query_arg( 'company', $p['name'], $base ) ) . '">' . esc_html( $p['name'] ) . '</a>';
+        } else {
+            echo '<a class="tj360c-filter" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">' . esc_html( $p['name'] ) . ' &#8599;</a>';
+        }
+    }
+    echo '</nav>';
+    if ( is_paged() || '' !== $cur ) { return; }
+    echo '<section class="tj360-plat"><h2>Platforms hiring remote AI experts</h2><div class="tj360-plat-row">';
+    foreach ( tj360_remote_platforms() as $p ) {
+        $logo = function_exists( 'tj360_real_logo_id' ) ? tj360_real_logo_id( $p['name'] ) : 0;
+        echo '<div class="tj360-plat-card"><div class="tj360-plat-top">';
+        echo $logo ? wp_get_attachment_image( $logo, array( 40, 40 ), false, array( 'alt' => $p['name'] . ' logo', 'loading' => 'lazy' ) ) : '';
+        echo '<strong>' . esc_html( $p['name'] ) . '</strong></div><p>' . esc_html( wp_trim_words( $p['blurb'], 24 ) ) . '</p>';
+        echo '<a class="tj360-plat-btn" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">Join ' . esc_html( $p['name'] ) . '</a></div>';
+    }
+    echo '</div><p class="tj360-plat-note">Referral links: TechJobs360 may earn a referral bonus if you join through them. It costs you nothing.</p></section>';
+    echo '<style>.tj360-co{margin-top:-6px}.tj360-co-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-right:6px;align-self:center}'
+       . '.tj360-plat{margin:18px 0 22px;padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#faf5ff}'
+       . '.tj360-plat h2{font-size:19px!important;margin:0 0 12px!important;color:#0f172a!important}'
+       . '.tj360-plat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}'
+       . '.tj360-plat-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;display:flex;flex-direction:column}'
+       . '.tj360-plat-top{display:flex;align-items:center;gap:10px;margin-bottom:6px}.tj360-plat-top img{width:40px;height:40px;object-fit:contain;border-radius:8px}'
+       . '.tj360-plat-top strong{font-size:16px;color:#0f172a}.tj360-plat-card p{font-size:14px;line-height:1.5;color:#475569;margin:0 0 10px;flex:1}'
+       . '.tj360-plat-btn{display:inline-block;text-align:center;background:#6d28d9;color:#fff!important;border-radius:10px;padding:9px 12px;font-weight:600;text-decoration:none!important}'
+       . '.tj360-plat-note{font-size:12.5px;color:#64748b;margin:10px 0 0}</style>';
+} );
+"""
+
+
 SITE_FIXES = {
+    # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
+    # join cards on his referral links (from ai_platforms.json), one archive.
+    "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
+
     # One page per policy (22 Nov 2026): older duplicates forward to the
     # current page, so old links and search results still land correctly.
     "TJ360 - policy page redirects": r"""

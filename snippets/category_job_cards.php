@@ -265,6 +265,7 @@ add_action( 'template_redirect', function () {
         }
     }
     echo '</nav>';
+    do_action( 'tj360c_after_filters', $term ); // company filters, platform strip (remote pages)
 
     echo '<div class="tj360c-layout"><section class="tj360c-list">';
     if ( have_posts() ) {
