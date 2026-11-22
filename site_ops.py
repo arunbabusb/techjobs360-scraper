@@ -1320,6 +1320,79 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Similar jobs (Arun, 23 Nov 2026, design suggestion 3): five small cards
+    # with logos at the end of each job page (same job category first, then the
+    # newest jobs), replacing the plain "similar roles" text links. Each list is
+    # kept for 6 hours so the shared server does not query it on every visit.
+    # Preview first: ?newlook=1.
+    "TJ360 - similar jobs cards": r"""
+if ( ! function_exists( 'tj360_similar_on' ) ) {
+    function tj360_similar_on() { return is_singular( 'job_listing' ) && isset( $_GET['newlook'] ); }
+    function tj360_similar_ids( $post ) {
+        $key = 'tj360_sim_' . $post->ID;
+        $ids = get_transient( $key );
+        if ( is_array( $ids ) ) { return $ids; }
+        $terms = wp_get_post_terms( $post->ID, 'job_listing_category', array( 'fields' => 'ids' ) );
+        $base  = array( 'post_type' => 'job_listing', 'post_status' => 'publish', 'posts_per_page' => 5, 'fields' => 'ids',
+            'no_found_rows' => true, 'post__not_in' => array( $post->ID ), 'orderby' => 'date', 'order' => 'DESC',
+            'meta_query' => array( 'relation' => 'OR', array( 'key' => '_filled', 'value' => '1', 'compare' => '!=' ), array( 'key' => '_filled', 'compare' => 'NOT EXISTS' ) ) );
+        $ids = array();
+        if ( ! is_wp_error( $terms ) && $terms ) {
+            $ids = get_posts( $base + array( 'tax_query' => array( array( 'taxonomy' => 'job_listing_category', 'field' => 'term_id', 'terms' => $terms ) ) ) );
+        }
+        if ( count( $ids ) < 5 ) {
+            $more = get_posts( array_merge( $base, array( 'posts_per_page' => 5 - count( $ids ), 'post__not_in' => array_merge( array( $post->ID ), $ids ) ) ) );
+            $ids  = array_merge( $ids, $more );
+        }
+        set_transient( $key, $ids, 6 * HOUR_IN_SECONDS );
+        return $ids;
+    }
+    function tj360_similar_html( $post ) {
+        $ids = tj360_similar_ids( $post );
+        if ( ! $ids ) { return ''; }
+        $o = '<section class="tj-sim google-anno-skip" aria-label="Similar jobs"><h2 class="tj-sim-h">Similar jobs</h2><div class="tj-sim-list">';
+        foreach ( $ids as $id ) {
+            $p = get_post( $id );
+            if ( ! $p ) { continue; }
+            $company = trim( (string) get_post_meta( $id, '_company_name', true ) );
+            $title   = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );
+            if ( $company ) { $title = preg_replace( '~\s+at\s+' . preg_quote( $company, '~' ) . '\s*$~i', '', $title ); }
+            $logo = '';
+            if ( function_exists( 'tj360_real_logo_id' ) && $company ) { $rid = tj360_real_logo_id( $company ); if ( $rid ) { $logo = wp_get_attachment_image_url( $rid, 'thumbnail' ); } }
+            $place = function_exists( 'tj360_short_location' ) ? tj360_short_location( get_post_meta( $id, '_job_location', true ), '1' === (string) get_post_meta( $id, '_remote_position', true ) ) : '';
+            $bits  = array_filter( array( $company, $place, function_exists( 'tj360_age_label' ) ? tj360_age_label( $p ) : '' ) );
+            $o .= '<a class="tj-sim-card" href="' . esc_url( get_permalink( $id ) ) . '">';
+            $o .= $logo ? '<img class="tj-sim-logo" src="' . esc_url( $logo ) . '" alt="" width="44" height="44" loading="lazy">'
+                        : '<span class="tj-sim-logo tj-sim-ini">' . esc_html( strtoupper( mb_substr( $company ? $company : $title, 0, 1 ) ) ) . '</span>';
+            $o .= '<span class="tj-sim-txt"><span class="tj-sim-title">' . esc_html( $title ) . '</span><span class="tj-sim-meta">' . esc_html( implode( ' · ', $bits ) ) . '</span></span></a>';
+        }
+        return $o . '</div></section>';
+    }
+}
+add_action( 'single_job_listing_end', function () {
+    if ( ! tj360_similar_on() ) { return; }
+    global $post;
+    echo tj360_similar_html( $post );
+}, 30 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_similar_on() ) { return; }
+    echo '<style id="tj-sim">'
+    . 'body.single-job .tj360-similar-roles{display:none!important}'
+    . '.tj-sim{margin:34px 0 6px;padding-top:22px;border-top:1px solid #eef0f3}'
+    . '.tj-sim-h{font-size:14px!important;text-transform:uppercase;letter-spacing:.06em;font-weight:800!important;color:#0f172a!important;margin:0 0 12px!important}'
+    . '.tj-sim-list{display:grid;grid-template-columns:1fr;gap:10px}'
+    . '.tj-sim-card{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;text-decoration:none!important}'
+    . '.tj-sim-card:hover{border-color:#16a34a}'
+    . '.tj-sim-logo{width:44px;height:44px;flex:0 0 44px;border-radius:10px;border:1px solid #eef0f3;object-fit:contain;background:#fff}'
+    . '.tj-sim-ini{display:flex;align-items:center;justify-content:center;font-weight:800;color:#0f172a;background:#f1f5f9}'
+    . '.tj-sim-txt{display:flex;flex-direction:column;min-width:0}'
+    . '.tj-sim-title{font-weight:700;font-size:15.5px;color:#0f172a;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+    . '.tj-sim-meta{font-size:13px;color:#64748b;margin-top:2px}'
+    . '@media(min-width:760px){.tj-sim-list{grid-template-columns:1fr 1fr}}'
+    . '</style>';
+}, 99 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
