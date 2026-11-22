@@ -1329,7 +1329,7 @@ add_action( 'wp_head', function () {
     "TJ360 - home articles and tools": r"""
 if ( ! function_exists( 'tj360_home_articles_html' ) ) {
     function tj360_home_articles_html() {
-        $html = get_transient( 'tj360_home_articles2' );
+        $html = get_transient( 'tj360_home_articles3' );
         if ( is_string( $html ) && $html ) { return $html; }
         $cat  = get_term( 245, 'category' ); // Career Guide, where the daily guides go (career_articles.py)
         if ( ! $cat || is_wp_error( $cat ) ) { $cat = get_category_by_slug( 'career-guide' ); }
@@ -1350,7 +1350,7 @@ if ( ! function_exists( 'tj360_home_articles_html' ) ) {
                 . ( $img ? '<img src="' . esc_url( $img ) . '" alt="" width="112" height="84" loading="lazy" decoding="async">' : '<span class="tj-art-noimg"></span>' )
                 . '<span class="tj-art-txt">' . ( $label ? '<span class="tj-art-cat">' . esc_html( $label ) . '</span>' : '' )
                 . '<span class="tj-art-title">' . esc_html( html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ) ) . '</span>'
-                . '<span class="tj-art-meta">' . esc_html( $mins . ' min read · ' . get_the_date( 'j M Y', $p ) ) . '</span></span></a>';
+                . '<span class="tj-art-meta">' . esc_html( ( $mins >= 2 ? $mins . ' min read · ' : '' ) . get_the_date( 'j M Y', $p ) ) . '</span></span></a>';
         }
         $o .= '</div></div></section>';
         $tools = array(
@@ -1363,7 +1363,7 @@ if ( ! function_exists( 'tj360_home_articles_html' ) ) {
             $o .= '<a class="tj-tool" href="' . esc_url( home_url( $t[0] ) ) . '"><span class="tj-tool-ic" aria-hidden="true">' . $t[1] . '</span><span><span class="tj-tool-n">' . esc_html( $t[2] ) . '</span><span class="tj-tool-d">' . esc_html( $t[3] ) . '</span></span></a>';
         }
         $o .= '</div></div></section>';
-        set_transient( 'tj360_home_articles2', $o, 30 * MINUTE_IN_SECONDS );
+        set_transient( 'tj360_home_articles3', $o, 30 * MINUTE_IN_SECONDS );
         return $o;
     }
 }
@@ -1375,7 +1375,7 @@ add_action( 'template_redirect', function () {
         return preg_replace( '~<section[^>]*id="blog-section"[^>]*>.*?</section>~s', str_replace( '$', '\\$', $new ), $html, 1 );
     } );
 }, 5 );
-add_action( 'save_post_post', function () { delete_transient( 'tj360_home_articles2' ); } );
+add_action( 'save_post_post', function () { delete_transient( 'tj360_home_articles3' ); } );
 add_action( 'wp_head', function () {
     if ( ! is_front_page() || isset( $_GET['oldlook'] ) ) { return; }
     echo '<style id="tj-art">'
