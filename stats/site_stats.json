@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-22T07:22:51+00:00",
+ "generated_at": "2026-11-22T08:16:52+00:00",
  "totals": {
   "job_listings": 1104,
   "posts": 1172
@@ -185,7 +185,9 @@
   "#331 TJ360 - category job cards",
   "#332 TJ360 - header logo and banner",
   "#333 TJ360 - mobile speed",
-  "#334 TJ360 - home articles: career guides only"
+  "#334 TJ360 - home articles: career guides only",
+  "#335 TJ360 - policy page redirects",
+  "#336 TJ360 - remote jobs: company filter and platforms"
  ],
  "job_page_schema": [
   {
