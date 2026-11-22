@@ -542,8 +542,9 @@ def footer_links(execute):
             ("grievance-officer", "Grievance Officer")]
     for m in menus:
         where = " ".join(m.get("locations") or []) + " " + (m.get("name") or "")
-        if "footer" not in where.lower() or "job" in (m.get("name") or "").lower():
-            continue   # policy links belong in the company footer, not the jobs list
+        name = (m.get("name") or "").lower()
+        if "company" not in name or not m.get("locations"):
+            continue   # policy links belong in the company footer only
         items = wp("GET", "menu-items", params={"menus": m["id"], "per_page": 100, "_fields": "id,url,title"})
         have = " ".join((i.get("url") or "") for i in items)
         for slug, label in want:
@@ -555,10 +556,27 @@ def footer_links(execute):
                                           "menus": m["id"], "status": "publish", "menu_order": 100})
 
 
+def remove_footer_links(menu_names):
+    """Undo: take our policy links out of the named menus."""
+    ours = ("/privacy-policy/", "/terms-of-service/", "/terms-and-conditions/", "/disclaimer/",
+            "/cookie-policy/", "/copyright-policy/", "/grievance-officer/")
+    for m in wp("GET", "menus", params={"per_page": 50}):
+        if (m.get("name") or "") not in menu_names:
+            continue
+        for i in wp("GET", "menu-items", params={"menus": m["id"], "per_page": 100, "_fields": "id,url,menu_order"}):
+            if i.get("menu_order") == 100 and any((i.get("url") or "").endswith(o) for o in ours):
+                wp("DELETE", f"menu-items/{i['id']}", params={"force": "true"})
+                print(f"  removed {i['url']} from '{m['name']}'")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--execute", action="store_true")
+    ap.add_argument("--remove-footer-links", default="", help="comma-separated menu names to undo")
     args = ap.parse_args()
+    if args.remove_footer_links:
+        remove_footer_links([x.strip() for x in args.remove_footer_links.split(",")])
+        return 0
     logo = site_logo()
     print(f"{N}: logo {logo or '(none, using icons)'}")
     os.makedirs("legal_preview", exist_ok=True)
