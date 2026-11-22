@@ -220,8 +220,11 @@ def gemini(prompt):
             text = out["candidates"][0]["content"]["parts"][0]["text"]
             print(f"Draft by {model}.")
             return text, model
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode("utf-8", "replace")
+            print(f"  {model}: HTTP {e.code} {re.sub(r'\\s+', ' ', msg)[:200]}")
         except Exception as e:
-            print(f"  {model}: {type(e).__name__} {getattr(e, 'code', '')}")
+            print(f"  {model}: {type(e).__name__}")
     return "", ""
 
 
