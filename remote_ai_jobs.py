@@ -646,7 +646,14 @@ def alignerr_job(summary, p):
 
 def alignerr_candidates(rows, ledger, p, want, budget=ALIGNERR_PAGE_BUDGET):
     out, read = [], 0
-    for jid, summary in rows.items():
+
+    def score(item):
+        x = item[1]
+        text = f"{x.get('title', '')} {x.get('category', '')} {x.get('originalCategory', '')}"
+        tech = bool(re.search(r"(?i)software|coding|code|engineer|develop|data|math|physics|chem|finance|cyber", text))
+        top = max([float(n) for n in re.findall(r"\d+(?:\.\d+)?", x.get("pay") or "")] or [0])
+        return (0 if tech else 1, -top)
+    for jid, summary in sorted(rows.items(), key=score):
         if len(out) >= want or read >= budget:
             break
         if ALIGNERR_PREFIX + jid in ledger:
