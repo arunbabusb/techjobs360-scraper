@@ -25,4 +25,7 @@ jobs:
           [ -n "$TECHJOBS_WP_APP_PASSWORD" ] && { [ "$(h "$TECHJOBS_WP_APP_PASSWORD")" = "198789d585c234a06cfd93d18406dc033f430e4560e5e21cde6351780e01b2e6" ] && echo "WordPress app password: SAME as the one in old commits - change it" || echo "WordPress app password: different from the old one"; }
           [ -n "$TELEGRAM_BOT_TOKEN" ] && { [ "$(h "$TELEGRAM_BOT_TOKEN")" = "f1fb0d5b98ae885fa6f8850c93c16de5b5be65cba4177b60cc5427fcfd9a84d7" ] && echo "Telegram token: SAME as the one in old commits - change it" || echo "Telegram token: different from the old one"; }
           [ -n "$APIFY_API_KEY" ] && { [ "$(h "$APIFY_API_KEY")" = "1555c71c38da557d1a4ba4d9c5933d88dbf3734ae4b6be8729da79dc12fd46e5" ] && echo "Apify key: SAME as the one in old commits - change it" || echo "Apify key: different from the old one"; }
+          # Shape of the Gemini key only (a valid one is 39 characters starting AIza).
+          g="$GEMINI_API_KEY"; t=$(printf %s "$g" | tr -d '[:space:]')
+          echo "Gemini key: ${#g} characters; starts with AIza: $([ "${t:0:4}" = AIza ] && echo yes || echo no); spaces or line breaks inside: $([ "${#t}" = "${#g}" ] && echo no || echo yes)"
           true
