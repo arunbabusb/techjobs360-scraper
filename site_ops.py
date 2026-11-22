@@ -688,6 +688,36 @@ add_action( 'wp_head', function () {
 }, 99 );
 """,
 
+    # Phone menu was 15 links long (Arun, 22 Nov 2026: "don't give the policies
+    # to the mobile menu, it is over crowded"). The phone menu keeps the job
+    # sections plus About, Contact and Post Jobs; the policy pages move to one
+    # small line at the foot of every page, on phone and desktop alike.
+    "TJ360 - slim phone menu, policy links in footer": r"""
+add_action( 'wp_head', function () {
+    echo '<style id="tj360-slim-menu">'
+       . '.mobile-menu li:has(> a[href*="privacy-policy"]),.mobile-menu li:has(> a[href*="terms-"]),'
+       . '.mobile-menu li:has(> a[href*="/disclaimer"]),.mobile-menu li:has(> a[href*="cookie-policy"]),'
+       . '.mobile-menu li:has(> a[href*="copyright-policy"]),.mobile-menu li:has(> a[href*="grievance-officer"]){display:none!important}'
+       . '.tj360-legal{background:#0f172a;color:#cbd5e1;padding:14px 16px 18px;text-align:center;font-size:13px;line-height:1.9}'
+       . '.tj360-legal a{color:#e2e8f0;text-decoration:none;margin:0 8px;white-space:nowrap}'
+       . '.tj360-legal a:hover{text-decoration:underline}'
+       . '</style>';
+}, 99 );
+add_action( 'wp_footer', function () {
+    $links = array(
+        'about-us' => 'About', 'contact' => 'Contact', 'privacy-policy' => 'Privacy',
+        'terms-of-service' => 'Terms', 'disclaimer' => 'Disclaimer', 'cookie-policy' => 'Cookies',
+        'copyright-policy' => 'Copyright', 'grievance-officer' => 'Grievance Officer',
+        'editorial-standards' => 'Editorial standards',
+    );
+    echo '<nav class="tj360-legal" aria-label="Policies">';
+    foreach ( $links as $slug => $label ) {
+        echo '<a href="' . esc_url( home_url( '/' . $slug . '/' ) ) . '">' . esc_html( $label ) . '</a>';
+    }
+    echo '</nav>';
+}, 5 );
+""",
+
     # Worldwide Remote Jobs (Arun, 22 Nov 2026): company filter (Mercor ...),
     # join cards on his referral links (from ai_platforms.json), one archive.
     "TJ360 - remote jobs: company filter and platforms": _remote_platforms_snippet(),
