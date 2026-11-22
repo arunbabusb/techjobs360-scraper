@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on]
         default: report
       dry_run:
         description: 'Report only, change nothing (repairs)'

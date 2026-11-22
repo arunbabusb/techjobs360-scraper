@@ -2422,6 +2422,61 @@ def purge_cache(_args):
     log(f"Cache purge: {res} ({note})")
 
 
+GUEST_NAME = "TJ360 - temporary LiteSpeed guest mode switch"
+GUEST_CODE = r"""/**
+ * TEMPORARY (site_ops.py guest-mode). Admins only. Reads, or switches, LiteSpeed's
+ * Guest Mode. With it on, a first-time phone visitor gets the page twice (guest
+ * page, then a reload after guest.vary.php). The same run deactivates this snippet.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/lscache-guest', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $req ) {
+            $read = function () {
+                $o = array();
+                foreach ( array( 'guest', 'guest_optm', 'cache-mobile', 'cache_mobile' ) as $k ) {
+                    $v = get_option( 'litespeed.conf.' . $k, null );
+                    if ( null !== $v ) { $o[ $k ] = $v; }
+                }
+                return $o;
+            };
+            $before = $read();
+            $set = $req->get_param( 'set' );
+            $how = 'read only';
+            if ( null !== $set && '' !== $set ) {
+                $val = (bool) intval( $set );
+                if ( class_exists( '\LiteSpeed\Conf' ) && method_exists( '\LiteSpeed\Conf', 'cls' ) ) {
+                    \LiteSpeed\Conf::cls()->update_confs( array( 'guest' => $val ) );
+                    $how = 'LiteSpeed update_confs';
+                } else {
+                    update_option( 'litespeed.conf.guest', $val );
+                    $how = 'update_option';
+                }
+                do_action( 'litespeed_purge_all' );
+            }
+            return array( 'before' => $before, 'after' => $read(), 'how' => $how, 'version' => defined( 'LSCWP_V' ) ? LSCWP_V : '' );
+        },
+    ) );
+} );
+"""
+
+
+def guest_mode(args):
+    """Read LiteSpeed Guest Mode (dry run) or switch it off. Undo: task guest-mode-on."""
+    body = {} if args.dry_run else {"set": 0}
+    res, note = _with_temp_snippet(GUEST_NAME, GUEST_CODE, "Temporary LiteSpeed guest mode switch. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/lscache-guest", body)[0])
+    log(f"Guest mode {'(dry run, read only)' if args.dry_run else 'switched off'}: {res} ({note})")
+
+
+def guest_mode_on(args):
+    """Undo guest-mode: switch LiteSpeed Guest Mode back on."""
+    res, note = _with_temp_snippet(GUEST_NAME, GUEST_CODE, "Temporary LiteSpeed guest mode switch. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/lscache-guest", {"set": 1})[0])
+    log(f"Guest mode switched back on: {res} ({note})")
+
+
 SR_POINTER = re.compile(r"<p>The employer(?:'|&#8217;|’)s posting has the full description\. Open it from the\s*"
                         r"<a\b[^>]*href=\"([^\"]+)\"[^>]*>apply link</a>\.</p>")
 SR_URL = re.compile(r"https://jobs\.smartrecruiters\.com/([^/?#\"]+)/(\d+)")
@@ -2760,7 +2815,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
                                      "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -2768,7 +2823,7 @@ def main():
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
+     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off}[args.task](args)
 
