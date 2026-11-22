@@ -645,10 +645,12 @@ add_action( 'tj360c_after_filters', function ( $term ) {
     echo '<nav class="tj360c-filters tj360-co" aria-label="Companies"><span class="tj360-co-label">Company</span>';
     echo '<a class="tj360c-filter' . ( '' === $cur ? ' is-current' : '' ) . '" href="' . esc_url( $base ) . '">All companies</a>';
     foreach ( tj360_remote_platforms() as $p ) {
+        $lid  = function_exists( 'tj360_real_logo_id' ) ? tj360_real_logo_id( $p['name'] ) : 0;
+        $icon = $lid ? wp_get_attachment_image( $lid, array( 22, 22 ), false, array( 'class' => 'tj360-co-logo', 'alt' => '', 'loading' => 'lazy' ) ) : '';
         if ( $p['feed'] ) {
-            echo '<a class="tj360c-filter' . ( $cur === $p['name'] ? ' is-current' : '' ) . '" href="' . esc_url( add_query_arg( 'company', $p['name'], $base ) ) . '">' . esc_html( $p['name'] ) . '</a>';
+            echo '<a class="tj360c-filter' . ( $cur === $p['name'] ? ' is-current' : '' ) . '" href="' . esc_url( add_query_arg( 'company', $p['name'], $base ) ) . '">' . $icon . esc_html( $p['name'] ) . '</a>';
         } else {
-            echo '<a class="tj360c-filter" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">' . esc_html( $p['name'] ) . ' &#8599;</a>';
+            echo '<a class="tj360c-filter" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">' . $icon . esc_html( $p['name'] ) . ' &#8599;</a>';
         }
     }
     echo '</nav>';
@@ -662,7 +664,7 @@ add_action( 'tj360c_after_filters', function ( $term ) {
         echo '<a class="tj360-plat-btn" href="' . esc_url( $p['url'] ) . '" rel="sponsored nofollow noopener" target="_blank">Join ' . esc_html( $p['name'] ) . '</a></div>';
     }
     echo '</div><p class="tj360-plat-note">Referral links: TechJobs360 may earn a referral bonus if you join through them. It costs you nothing.</p></section>';
-    echo '<style>.tj360-co{margin-top:-6px}.tj360-co-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-right:6px;align-self:center}'
+    echo '<style>.tj360-co{margin-top:-6px}.tj360-co .tj360c-filter{display:inline-flex;align-items:center;gap:8px}.tj360-co-logo{width:22px!important;height:22px!important;object-fit:contain;border-radius:5px;background:#fff}.tj360-co-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-right:6px;align-self:center}'
        . '.tj360-plat{margin:18px 0 22px;padding:18px;border:1px solid #e2e8f0;border-radius:14px;background:#faf5ff}'
        . '.tj360-plat h2{font-size:19px!important;margin:0 0 12px!important;color:#0f172a!important}'
        . '.tj360-plat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}'
