@@ -114,8 +114,8 @@ function tj360_cards_card( $post ) {
     $is_job   = ( 'job_listing' === $post->post_type ) || ( '' !== $company );
     $location = trim( (string) get_post_meta( $post->ID, '_job_location', true ) );
     if ( ':' === $location ) { $location = ''; }
-    // Clearer cards (suggestion 5, 23 Nov 2026): short place, New tag, pay, "2 h ago". Preview: ?newlook=1.
-    $plus = isset( $_GET['newlook'] ) && function_exists( 'tj360_short_location' );
+    // Clearer cards (suggestion 5, 23 Nov 2026): short place, New tag, pay, "2 h ago". Live.
+    $plus = ! isset( $_GET['oldlook'] ) && function_exists( 'tj360_short_location' );   // live
     if ( $plus ) { $location = tj360_short_location( $location, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) ); }
     $remote   = ( false !== stripos( $location . ' ' . $title_full, 'remote' ) ) || is_category( 'remote-tech-jobs' );
     $link     = get_permalink( $post );
