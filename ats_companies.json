@@ -658,5 +658,37 @@
     "display_name": "Invisible Technologies",
     "ats": "greenhouse",
     "token": "invisible"
+  },
+  {
+    "name": "Aspora",
+    "ats": "ashby",
+    "token": "Aspora",
+    "_total_jobs": 13,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "emergentlabsinc",
+    "ats": "greenhouse",
+    "token": "emergentlabsinc",
+    "_total_jobs": 46,
+    "_india_tech_jobs": 13,
+    "_source": "vc-board"
+  },
+  {
+    "name": "ethoslife",
+    "ats": "greenhouse",
+    "token": "ethoslife",
+    "_total_jobs": 73,
+    "_india_tech_jobs": 7,
+    "_source": "vc-board"
+  },
+  {
+    "name": "wavemm1",
+    "ats": "greenhouse",
+    "token": "wavemm1",
+    "_total_jobs": 77,
+    "_india_tech_jobs": 3,
+    "_source": "vc-board"
   }
 ]
