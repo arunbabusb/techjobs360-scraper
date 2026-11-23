@@ -2982,12 +2982,46 @@ def speed_fixes_off(args):
     log(f"Mobile speed snippet: {'switched off' if existing else 'not installed'}.")
 
 
+DELAY_NAME = "TJ360 - load ads and trackers after first scroll or tap"
+
+
+def delay_3p(args):
+    """Install snippets/delay_third_party.php (speed item 26, approved by Arun 23 Nov). Undo: delay-3p-off."""
+    code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "delay_third_party.php"),
+                encoding="utf-8").read()
+    if args.dry_run:
+        log(f"[DRY RUN] would save '{DELAY_NAME}', {len(code)} bytes.")
+        return
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == DELAY_NAME), None)
+    body = {"name": DELAY_NAME, "code": code, "scope": "front-end", "active": True,
+            "desc": "Speed: Google ads, Tag Manager and Webpushr start on the first scroll/tap or after 6 s. Undo: deactivate."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} '{DELAY_NAME}' saved: active={saved.get('active')}")
+    if not saved.get("active"):
+        print("::error::delay snippet is not active (Code Snippets deactivates code that errors)")
+        raise SystemExit(1)
+    purge_cache(args)
+
+
+def delay_3p_off(args):
+    """Undo delay-3p: switch the snippet off and purge the cache."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == DELAY_NAME), None)
+    if existing and not args.dry_run:
+        _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
+        purge_cache(args)
+    log(f"Delay snippet: {'switched off' if existing else 'not installed'}.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -2997,7 +3031,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off}[args.task](args)
 
 
 if __name__ == "__main__":
