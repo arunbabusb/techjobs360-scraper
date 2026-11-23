@@ -39,10 +39,22 @@ add_action( 'template_redirect', function () {
             },
             $html
         );
+        // Webpushr's loader is an inline script that adds cdn.webpushr.com/app.min.js itself.
+        $html = preg_replace_callback(
+            '#<script\b((?:(?!\bsrc=)[^>])*)>((?:(?!</script>).)*?webpushr(?:(?!</script>).)*)</script>#is',
+            function ( $m ) {
+                if ( stripos( $m[1], 'tj360/delay' ) !== false || stripos( $m[1], 'ld+json' ) !== false ) {
+                    return $m[0];
+                }
+                $attrs = preg_replace( '#\stype=(["\'])[^"\']*\1#i', '', $m[1] );
+                return '<script type="tj360/delay"' . $attrs . '>' . $m[2] . '</script>';
+            },
+            $html
+        );
         $loader = '<script>(function(){var d=false;function go(){if(d)return;d=true;'
             . 'document.querySelectorAll(\'script[type="tj360/delay"]\').forEach(function(o){var s=document.createElement("script");'
             . 'for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=="type"&&a.name!=="data-tj360-src")s.setAttribute(a.name,a.value);}'
-            . 's.src=o.getAttribute("data-tj360-src");s.async=true;o.parentNode.replaceChild(s,o);});}'
+            . 'var u=o.getAttribute("data-tj360-src");if(u){s.src=u;s.async=true;}else{s.text=o.text;}o.parentNode.replaceChild(s,o);});}'
             . '["scroll","touchstart","pointerdown","keydown","mousemove","wheel"].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});'
             . ( TJ360_DELAY_MS > 0 ? 'setTimeout(go,' . (int) TJ360_DELAY_MS . ');' : '' ) . '})();</script>';
         return preg_replace( '#</body>#i', $loader . '</body>', $html, 1 );
