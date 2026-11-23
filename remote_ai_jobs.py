@@ -857,7 +857,9 @@ def on_site(j):
     """True if a post already links to this listing (one small search)."""
     q = urllib.parse.quote(j["ext"])
     try:
-        return bool(_req("GET", f"/wp/v2/posts?search={q}&per_page=1&_fields=id&status=publish,draft&context=edit"))
+        # Since 22 Nov only listings are published (no post copy), so search both.
+        return any(_req("GET", f"/wp/v2/{route}?search={q}&per_page=1&_fields=id&status=publish,draft&context=edit")
+                   for route in ("posts", "job-listings"))
     except urllib.error.HTTPError:
         return False
 
@@ -1074,6 +1076,9 @@ def main():
                                    "listing": listing_id, "status": "live", "v": CONTENT_VERSION,
                                    "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
                 log(f"  published [{j['platform']}] {j['title'][:56]} -> {link}")
+                # Save after every publish: a later crash must not leave a live
+                # listing the ledger doesn't know (22 Nov: 12 duplicates).
+                save_ledger(ledger)
             except urllib.error.HTTPError as e:
                 log(f"  [FAIL] {j['title']}: HTTP {e.code} {e.read()[:160]!r}")
             except Exception as e:
