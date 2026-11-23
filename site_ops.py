@@ -2402,6 +2402,69 @@ def apify_days(args):
     log(f"Wrote {path}: scrape_days={res.get('after', res.get('scrape_days'))}")
 
 
+LSCONF_NAME = "TJ360 - temporary LiteSpeed settings"
+LSCONF_CODE = r"""/**
+ * TEMPORARY (site_ops.py ls-conf). Admins only. Reads LiteSpeed Cache's page-cache,
+ * optimisation, media and crawler settings (no keys or passwords), and with set={...}
+ * changes the named ones through LiteSpeed's own update_confs, then purges the cache.
+ * The same run deactivates this snippet.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/ls-conf', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $req ) {
+            global $wpdb;
+            $read = function () use ( $wpdb ) {
+                $rows = $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'litespeed.conf.%'" );
+                $o = array();
+                foreach ( $rows as $r ) {
+                    $k = substr( $r->option_name, 15 );
+                    if ( preg_match( '/key|pswd|password|token|secret|api|hash|_kv$|cdn-cloudflare_(email|zone)/i', $k ) ) { continue; }
+                    if ( ! preg_match( '/^(cache|optm|media|img_optm|crawler|cdn|guest|object|browser|esi|purge)/', $k ) ) { continue; }
+                    $v = maybe_unserialize( $r->option_value );
+                    $o[ $k ] = is_string( $v ) ? substr( $v, 0, 300 ) : $v;
+                }
+                ksort( $o );
+                return $o;
+            };
+            $out = array( 'version' => defined( 'LSCWP_V' ) ? LSCWP_V : '' );
+            $set = $req->get_param( 'set' );
+            if ( is_array( $set ) && $set ) {
+                $before = $read();
+                $out['before'] = array_intersect_key( $before, $set );
+                \LiteSpeed\Conf::cls()->update_confs( $set );
+                do_action( 'litespeed_purge_all' );
+                $after = $read();
+                $out['after'] = array_intersect_key( $after, $set );
+            } else {
+                $out['conf'] = $read();
+            }
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def ls_conf(args):
+    """Read LiteSpeed settings (dry run), or set TJ360_LS_SET (JSON object) and purge. Result: stats/ls_conf.json.
+
+    Speed work approved by Arun 23 Nov 2026 (items 26-28). Undo: run again with the
+    "before" values from the result file.
+    """
+    want = os.getenv("TJ360_LS_SET", "").strip()
+    body = {"set": json.loads(want)} if (want and not args.dry_run) else {}
+    res, snip = _with_temp_snippet(LSCONF_NAME, LSCONF_CODE, "Temporary LiteSpeed settings read/set. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/ls-conf", body, timeout=120)[0])
+    res["temp_snippet"] = snip
+    res["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    path = os.path.join(os.path.dirname(STATS_PATH), "ls_conf.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
 AD_SLOT_ID = os.getenv("TJ360_AD_SLOT", "8878282853")  # AdSense display unit "TJ360 Sidebar" (Arun, 2026-11-16)
 AD_CLIENT_LINE = """data-ad-client="' . $pub_id . '\""""
 
@@ -2924,7 +2987,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -2934,7 +2997,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf}[args.task](args)
 
 
 if __name__ == "__main__":
