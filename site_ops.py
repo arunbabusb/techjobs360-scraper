@@ -2623,6 +2623,49 @@ def draft_no_apply(args):
 CARDS_NAME = "TJ360 - category job cards"
 
 
+
+REMOTE_AI_COMPANIES = {"mercor", "alignerr", "micro1"}
+
+
+def draft_remote_dupes(args):
+    """Draft remote-AI listings that the ledger does not track and that repeat a tracked one.
+
+    On 22 Nov 2026 a remote_ai_jobs.py run published 12 listings and then failed
+    before its ledger was saved; the next run published the same roles again
+    (e.g. devops-infrastructure-engineer-remote-at-mercor and ...-mercor-2). The
+    untracked copies never retire when the role closes. A listing is drafted only
+    if it is published, its company is Mercor/Alignerr/micro1, its id is not in
+    remote_ai_ledger.json, and a tracked live listing has the same title or the
+    same apply link. Result: stats/drafted_remote_dupes.json. Undo: publish again.
+    """
+    ledger = json.load(open("remote_ai_ledger.json", encoding="utf-8"))
+    tracked = {v.get("listing") for v in ledger.values() if v.get("status") == "live" and v.get("listing")}
+    live = _get_all("/wp/v2/job-listings?status=publish&_fields=id,title,link,meta")
+    def norm(j):
+        return html.unescape((j.get("title") or {}).get("rendered") or "").strip().lower()
+    remote = [j for j in live if ((j.get("meta") or {}).get("_company_name") or "").strip().lower() in REMOTE_AI_COMPANIES]
+    keep_titles = {norm(j) for j in remote if j["id"] in tracked}
+    keep_apply = {(j.get("meta") or {}).get("_application") for j in remote if j["id"] in tracked} - {None, ""}
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
+           "remote_live": len(remote), "tracked_live": len(tracked), "drafted": [], "untracked_kept": []}
+    for j in remote:
+        if j["id"] in tracked:
+            continue
+        row = {"id": j["id"], "title": norm(j), "link": j.get("link")}
+        if norm(j) in keep_titles or (j.get("meta") or {}).get("_application") in keep_apply:
+            log(f"  {'would draft' if args.dry_run else 'drafting'} #{j['id']} {row['title']}")
+            if not args.dry_run:
+                _req("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+            out["drafted"].append(row)
+        else:
+            out["untracked_kept"].append(row)
+    path = os.path.join(os.path.dirname(STATS_PATH), "drafted_remote_dupes.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"{len(remote)} remote-AI listings live, {len(out['drafted'])} duplicates "
+        f"{'found' if args.dry_run else 'drafted'}, {len(out['untracked_kept'])} untracked kept.")
+
+
 def _category_cards(args, live):
     """Install the category job-card layout (snippets/category_job_cards.php). Preview = only with ?tj360_preview=1."""
     code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "category_job_cards.php"), encoding="utf-8").read()
@@ -2816,7 +2859,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -2825,7 +2868,8 @@ def main():
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
-     "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off}[args.task](args)
+     "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
+     "draft-remote-dupes": draft_remote_dupes}[args.task](args)
 
 
 if __name__ == "__main__":
