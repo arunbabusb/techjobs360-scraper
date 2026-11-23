@@ -82,7 +82,9 @@ jobs:
               exit 0
             fi
             echo "Push rejected; rebasing onto the remote (attempt $attempt)."
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            # --autostash: other steps can leave files changed (e.g. stats), and a
+            # plain rebase refuses to run then (exit 128, 16 and 22 Nov).
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           done
 
           echo "::error::Could not push the job expiry state after 5 attempts."
