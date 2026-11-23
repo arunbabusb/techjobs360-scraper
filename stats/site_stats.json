@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-11-22T23:09:50+00:00",
+ "generated_at": "2026-11-23T03:21:26+00:00",
  "totals": {
-  "job_listings": 1154,
+  "job_listings": 1158,
   "posts": 1168
  },
  "jobs_per_day": {
-  "2026-11-08": 5,
+  "2026-11-08": 4,
   "2026-11-09": 9,
   "2026-11-10": 18,
   "2026-11-11": 23,
@@ -19,7 +19,7 @@
   "2026-11-20": 51,
   "2026-11-21": 57,
   "2026-11-22": 70,
-  "2026-11-23": 16
+  "2026-11-23": 20
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -37,7 +37,7 @@
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 6
+   "count": 7
   },
   {
    "id": 779,
@@ -55,7 +55,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 70
+   "count": 71
   }
  ],
  "active_plugins": [
@@ -213,25 +213,24 @@
  ],
  "job_page_schema": [
   {
-   "id": 188650,
+   "id": 188655,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 4411,
+     "description_chars": 8282,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -239,52 +238,49 @@
    ]
   },
   {
-   "id": 188649,
+   "id": 188654,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
-      "baseSalary",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 2208,
+     "description_chars": 7235,
      "has_validThrough": true,
      "has_identifier": false,
-     "has_baseSalary": true
+     "has_baseSalary": false
     }
    ]
   },
   {
-   "id": 188648,
+   "id": 188653,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 4515,
+     "description_chars": 5144,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
