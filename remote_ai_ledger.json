@@ -74,6 +74,15 @@
   "title": "Portuguese (Portugal) Workspace AI Evaluator \u2014 Remote Contract",
   "v": 3
  },
+ "al:2b70eaa9-6e45-43c6-a9fb-9909fade7421": {
+  "listing": 188679,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Chicago)",
+  "v": 3
+ },
  "al:4234d923-f878-49fa-91c9-7890c4a2d531": {
   "listing": 188610,
   "post": null,
@@ -119,6 +128,15 @@
   "title": "Portuguese (Portugal) Google Workspace AI Evaluator",
   "v": 3
  },
+ "al:763d64fb-8466-4132-b894-ecdcc97f3a8b": {
+  "listing": 188685,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Miami)",
+  "v": 3
+ },
  "al:8288fca1-a99a-4ff2-8fe3-2ab6f3656b40": {
   "listing": 188606,
   "post": null,
@@ -153,6 +171,24 @@
   "src": "alignerr",
   "status": "live",
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Reviewer",
+  "v": 3
+ },
+ "al:b7877943-3d5d-4baa-9abb-600ede66c92f": {
+  "listing": 188688,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
+  "v": 3
+ },
+ "al:cd2e32c8-8636-4bac-b1a7-c47fe7138258": {
+  "listing": 188682,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (New York)",
   "v": 3
  },
  "al:d6db9586-9bfa-4533-83cc-7c5daa8b8903": {
@@ -208,6 +244,42 @@
   "src": "emp:afterquery",
   "status": "live",
   "title": "Technical Content Writer (Contract)",
+  "v": 3
+ },
+ "emp:prolific:0555c40725c6fe6a": {
+  "listing": 188677,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Applied Science Manager, Marketplace Optimisation",
+  "v": 3
+ },
+ "emp:prolific:4bff637dcbd7ade7": {
+  "listing": 188686,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Lead Product Designer",
+  "v": 3
+ },
+ "emp:prolific:82fdf3f94cae3cdb": {
+  "listing": 188680,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Data Engineer",
+  "v": 3
+ },
+ "emp:prolific:9a3d20d7eb1773ec": {
+  "listing": 188683,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Director of AI Research",
   "v": 3
  },
  "emp:prolific:cfe64b965b449ebd": {
@@ -538,6 +610,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Materials Science Domain Expert",
+  "v": 3
+ },
+ "list_AAABoBt8bMBAKZ7C0OhMPqh8": {
+  "listing": 188684,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Biochemistry & Life Sciences Domain Expert",
+  "v": 3
+ },
+ "list_AAABoBt8iAkrN7-29JFCOYBm": {
+  "listing": 188681,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Pharmaceutical R&D Domain Expert",
   "v": 3
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
@@ -1129,6 +1219,15 @@
   "title": "MLOps Engineer, LLM Performance (Kernels, Profiling, Serving)",
   "v": 3
  },
+ "list_AAABoWVP6g3Jos-M1D1GS6Dh": {
+  "listing": 188687,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Genomics & Cell Biology Specialist",
+  "v": 3
+ },
  "list_AAABoWa5lPEq7jlqhxZNLqEJ": {
   "listing": 187684,
   "post": 187681,
@@ -1342,6 +1441,15 @@
   "src": "mercor",
   "status": "live",
   "title": "DevOps / Infrastructure Engineer",
+  "v": 3
+ },
+ "list_AAABocIgqB7Hmstj7KhMXJn5": {
+  "listing": 188678,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Formal Mathematics Specialist (Lean / Coq / Isabelle)",
   "v": 3
  },
  "list_AAABocIgyHhbiia6DLdEcbJQ": {
