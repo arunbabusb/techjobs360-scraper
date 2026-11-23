@@ -13,13 +13,13 @@ PAGES = sys.argv[1:] or [
 ]
 for url in PAGES:
     for strategy in ("mobile", "desktop"):
-        cmd = ["npx", "-y", "lighthouse@12.2.1", url, "--output=json", "--output-path=stdout", "--quiet",
+        cmd = ["npx", "-y", "lighthouse@12.2.1", url, "--output=json", "--output-path=/tmp/lh.json", "--quiet",
                "--only-categories=performance", "--chrome-flags=--headless=new --no-sandbox"]
         if strategy == "desktop":
             cmd.append("--preset=desktop")
         try:
-            raw = subprocess.run(cmd, capture_output=True, text=True, timeout=240).stdout
-            lh = json.loads(raw)
+            subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+            lh = json.load(open("/tmp/lh.json"))
         except Exception as e:  # noqa: BLE001
             print(f"::notice title=LH {strategy} {url}::failed: {str(e)[:150]}")
             continue
