@@ -2337,6 +2337,71 @@ def apify_sync(args):
         log(f"Wrote {path}: {out.get('result') or out.get('error')}")
 
 
+APIFY_DAYS_NAME = "TJ360 - temporary Apify scrape days"
+APIFY_DAYS_CODE = r"""/**
+ * TEMPORARY (site_ops.py apify-days). Admins only. Reads, and with days= sets,
+ * the TJ360 Apify Importer's scrape days (tj360apify_settings['scrape_days']).
+ * Never returns the token. The same run deactivates this snippet.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/apify-days', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $request ) {
+            $s = get_option( 'tj360apify_settings', array() );
+            if ( ! is_array( $s ) ) {
+                return new WP_Error( 'no_settings', 'importer settings not found', array( 'status' => 500 ) );
+            }
+            $out = array();
+            foreach ( array( 'scrape_days', 'scrape_time', 'scrape_window', 'pub_days', 'pub_times', 'push_days' ) as $k ) {
+                $out[ $k ] = isset( $s[ $k ] ) ? $s[ $k ] : null;
+            }
+            $f = WP_PLUGIN_DIR . '/tj360-apify-importer/tj360-apify-importer.php';
+            if ( is_readable( $f ) ) {
+                $lines = file( $f );
+                $out['due_slots_code'] = array_map( 'rtrim', array_slice( $lines, 841, 20 ) );
+                foreach ( $lines as $i => $l ) {
+                    if ( strpos( $l, "'scrape_days'" ) !== false && count( $out['scrape_days_lines'] ?? array() ) < 6 ) {
+                        $out['scrape_days_lines'][] = ( $i + 1 ) . ': ' . trim( $l );
+                    }
+                }
+            }
+            $days = $request->get_param( 'days' );
+            if ( is_array( $days ) && $days ) {
+                $out['before'] = $s['scrape_days'] ?? null;
+                $s['scrape_days'] = array_values( $days );
+                update_option( 'tj360apify_settings', $s, false );
+                $saved = get_option( 'tj360apify_settings', array() );
+                $out['after'] = $saved['scrape_days'] ?? null;
+            }
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def apify_days(args):
+    """Read the Apify importer's scrape days; with TJ360_APIFY_DAYS set (JSON list) and no --dry-run, set them.
+
+    Arun approved 23 Nov 2026 (item 17): run the paid LinkedIn scrape on
+    Mon/Wed/Fri only, about US$4 a month, inside Apify's free US$5 credit.
+    Result: stats/apify_days.json. Undo: set the previous list (saved there as "before").
+    """
+    want = os.getenv("TJ360_APIFY_DAYS", "").strip()
+    body = {"days": json.loads(want)} if (want and not args.dry_run) else {}
+    res, snip = _with_temp_snippet(APIFY_DAYS_NAME, APIFY_DAYS_CODE,
+                                   "Temporary Apify scrape-days check. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/apify-days", body)[0])
+    res["temp_snippet"] = snip
+    res["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    res["dry_run"] = not body
+    path = os.path.join(os.path.dirname(STATS_PATH), "apify_days.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}: scrape_days={res.get('after', res.get('scrape_days'))}")
+
+
 AD_SLOT_ID = os.getenv("TJ360_AD_SLOT", "8878282853")  # AdSense display unit "TJ360 Sidebar" (Arun, 2026-11-16)
 AD_CLIENT_LINE = """data-ad-client="' . $pub_id . '\""""
 
@@ -2859,7 +2924,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -2869,7 +2934,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days}[args.task](args)
 
 
 if __name__ == "__main__":
