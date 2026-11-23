@@ -47,6 +47,7 @@ Dry run by default.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -109,7 +110,21 @@ MICRO1_DOMAINS = {
     "humanities": "Humanities",
 }
 
-PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.micro1.ai"}
+PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.micro1.ai",
+                  "AfterQuery": "https://www.afterquery.com", "Snorkel AI": "https://snorkel.ai",
+                  "Prolific": "https://www.prolific.com"}
+
+# AI companies hiring remote staff on their own public job boards (Arun, 23 Nov
+# 2026: "Yes to AfterQuery, Snorkel AI and Prolific"). No referral link: Apply goes
+# straight to the employer. Only roles an India-based applicant can take are kept
+# (remote and India, or remote with no other country named; no US-only wording).
+EMPLOYER_PREFIX = "emp:"
+EMPLOYER_BOARDS = [
+    {"key": "afterquery", "name": "AfterQuery", "ats": "ashby", "token": "afterquery"},
+    {"key": "snorkelai", "name": "Snorkel AI", "ats": "greenhouse", "token": "snorkelai"},
+    {"key": "prolific", "name": "Prolific", "ats": "greenhouse", "token": "prolific"},
+]
+EMPLOYER_PER_RUN = 4   # new employer roles a run, at most, shared across the three
 APPLY_STEPS = {
     "Mercor": ("You apply on Mercor's site: create a Mercor profile, upload your CV and complete "
                "the steps the listing asks for, which usually include a short interview. Mercor "
@@ -686,6 +701,49 @@ BTN = ("display:inline-block;background:#166534;color:#ffffff;text-decoration:no
        "font-weight:700;padding:13px 22px;border-radius:8px;font-size:16px")
 
 
+def fetch_employer(board):
+    """Open roles on one employer's public board, via the same readers ats_scraper uses."""
+    import ats_scraper
+    fetch = {"ashby": ats_scraper._fetch_ashby, "greenhouse": ats_scraper._fetch_greenhouse,
+             "lever": ats_scraper._fetch_lever}[board["ats"]]
+    rows = fetch(board["token"])
+    if rows is None:
+        raise ValueError(f"{board['name']} board not read")
+    return rows
+
+
+def employer_job(board, row):
+    """An employer role in the page builders' shape, or None if an India-based applicant can't take it."""
+    import ats_scraper
+    title = re.sub(r"\s+", " ", row.get("title") or "").strip()
+    url = row.get("apply_url") or ""
+    if not title or not url:
+        return None
+    loc = (row.get("location") or "").strip()
+    remote = row.get("work_mode") == "Remote" or "remote" in loc.lower()
+    if not remote:
+        return None
+    check = loc if "remote" in loc.lower() else f"Remote, {loc}".strip(", ")
+    if not ats_scraper.is_india_or_remote(check):
+        return None
+    desc = row.get("description") or ""
+    text = html_text(desc) if "<" in desc else desc
+    if BODY_BLOCK_RE.search(text[:6000]):
+        return None
+    desc_html = clean_html(desc) if "<" in desc else md_to_html(desc)
+    key = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
+    return {
+        "id": f"{EMPLOYER_PREFIX}{board['key']}:{key}", "ext": url, "src": EMPLOYER_PREFIX + board["key"],
+        "platform": board["name"], "employer": True,
+        "title": title, "pay": row.get("salary") or "", "rate_min": None, "rate_max": None, "frequency": "",
+        "commitment": "", "hours": "", "openings": "",
+        "open_to": "India" if "india" in loc.lower() else (loc if loc and loc.lower() != "remote" else "Worldwide (India included)"),
+        "domain": "", "tech": True, "posted": (row.get("posted_date") or "")[:10], "client": "",
+        "description_html": desc_html, "apply_url": url, "india_explicit": "india" in loc.lower(),
+        "referral_amount": 0,
+    }
+
+
 def disclosure(platform="Mercor"):
     return (f'<p style="{BOX}"><strong>Referral disclosure:</strong> the Apply button uses '
             f"TechJobs360's {platform} referral link. If you are hired through it, TechJobs360 "
@@ -695,8 +753,9 @@ def disclosure(platform="Mercor"):
 
 def job_body(j, platforms=None):
     p = j["platform"]
+    emp = bool(j.get("employer"))
     facts = [("Pay", j["pay"] or f"Shown on {p}"),
-             ("Type", "Contract" + (f", {j['commitment']}" if j["commitment"] else "") + ", remote"),
+             ("Type", "Remote" if emp else "Contract" + (f", {j['commitment']}" if j["commitment"] else "") + ", remote"),
              ("Open to", j["open_to"]),
              ("Hours", j["hours"]),
              ("Openings", j.get("openings") or ""),
@@ -704,8 +763,9 @@ def job_body(j, platforms=None):
              (f"Posted on {p}", j["posted"])]
     rows = "".join(f"<li><strong>{html.escape(k)}:</strong> {html.escape(v)}</li>" for k, v in facts if v)
     client = (f"<p>{p} runs this role for {html.escape(j['client'])}.</p>" if j["client"] else "")
+    rel = "nofollow noopener" if emp else "sponsored nofollow noopener"
     apply_btn = (f'<p style="margin:22px 0"><a href="{html.escape(j["apply_url"])}" target="_blank" '
-                 f'rel="sponsored nofollow noopener" style="{BTN}">Apply on {p} &rarr;</a></p>')
+                 f'rel="{rel}" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
     others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
@@ -718,13 +778,15 @@ def job_body(j, platforms=None):
     more += "</p>"
     return "\n".join([
         '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
-        disclosure(p),
+        "" if emp else disclosure(p),
         f"<ul>{rows}</ul>",
         client,
         "<h2>About the role</h2>",
         j["description_html"] or f"<p>The full role description is on the {p} listing.</p>",
         "<h2>How applying works</h2>",
-        f"<p>{APPLY_STEPS.get(p, APPLY_STEPS['Mercor'].replace('Mercor', p))}</p>",
+        (f"<p>You apply directly on {html.escape(p)}'s own careers page. {html.escape(p)} reviews "
+         "applications and decides who is hired; TechJobs360 is not part of the process.</p>")
+        if emp else f"<p>{APPLY_STEPS.get(p, APPLY_STEPS['Mercor'].replace('Mercor', p))}</p>",
         apply_btn,
         more,
         "</div>",
@@ -916,6 +978,8 @@ def upsert_hub(platforms, count, apply):
 
 
 def source_of(key):
+    if key.startswith(EMPLOYER_PREFIX):
+        return EMPLOYER_PREFIX + key.split(":")[1]
     if key.startswith(ALIGNERR_PREFIX):
         return "alignerr"
     return "micro1" if key.startswith(MICRO1_PREFIX) else "mercor"
@@ -982,7 +1046,23 @@ def main():
         except (urllib.error.URLError, OSError, ValueError) as e:
             log(f"Alignerr not read this run ({e}); its pages are left as they are.")
 
+    emp_new_all = []
+    for board in EMPLOYER_BOARDS:
+        src = EMPLOYER_PREFIX + board["key"]
+        try:
+            rows = fetch_employer(board)
+            jobs = [j for j in (employer_job(board, r) for r in rows) if j]
+            live[src] = {j["id"] for j in jobs}
+            emp_new_all.extend(j for j in jobs if j["id"] not in ledger)
+            msg = f"{board['name']}: {len(rows)} open roles, {len(jobs)} remote and open to India."
+            log(msg)
+            print(f"::notice title={board['name']}::{msg}")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"{board['name']} not read this run ({e}); its pages are left as they are.")
+
     if args.sources_only:
+        for j in emp_new_all[:6]:
+            log(f"  [{j['platform']}] {j['title'][:56]:56} {j['open_to'][:40]}")
         if al_rows:
             for j in alignerr_candidates(al_rows, load_ledger(), al, 3, budget=3):
                 log(f"  [Alignerr] {j['title'][:56]:56} {j['pay'][:20]:20} {j['open_to'][:60]}")
@@ -1060,7 +1140,9 @@ def main():
                 ledger[k]["status"] = "retired"
                 ledger[k]["retired"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
         al_new = alignerr_candidates(al_rows, ledger, al, args.limit) if al_rows else []
-        new = interleave(mc_new, m1_new, al_new)[: args.limit * 3]
+        emp_new = interleave(*[[j for j in emp_new_all if j["src"] == EMPLOYER_PREFIX + b["key"]]
+                               for b in EMPLOYER_BOARDS])[:EMPLOYER_PER_RUN]
+        new = interleave(emp_new, mc_new, m1_new, al_new)[: args.limit * 3]
         new = [j for j in new if not on_site(j)]
         log(f"{len(new)} new roles not on the site yet "
             f"({sum(j['src'] == 'mercor' for j in new)} Mercor, "
