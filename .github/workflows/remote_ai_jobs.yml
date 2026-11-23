@@ -67,6 +67,6 @@ jobs:
           git commit -m "chore: remote AI jobs ledger [skip ci]"
           for attempt in 1 2 3 4 5; do
             git push && exit 0
-            git pull --rebase origin "$GITHUB_REF_NAME"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
           done
           exit 1
