@@ -1,286 +1,13 @@
 {
- "checked_at": "2026-11-16T03:23:38+00:00",
+ "checked_at": "2026-11-23T03:23:58+00:00",
  "jobs": [
   {
-   "id": 187225,
-   "date": "2026-11-16T04:18:18",
-   "link": "https://www.techjobs360.com/job/staff-engineer-machine-learning-at-freshworks/",
-   "title": "Staff Engineer – Machine Learning at Freshworks",
-   "company": "Freshworks",
-   "location": "Bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 187215,
-   "date": "2026-11-15T12:27:38",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-backend-level-4-fast-track-1-day-program-26th-november-gurugram-ind-at-agoda/",
-   "title": "Staff Software Engineer – BackEnd (Level 4): Fast track 1-Day Program (26th November) (Gurugram, IND) at Agoda",
-   "company": "Agoda",
-   "location": "gurugram",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Backend Development"
-   ]
-  },
-  {
-   "id": 187196,
-   "date": "2026-11-13T23:14:24",
-   "link": "https://www.techjobs360.com/job/senior-information-security-analyst-customer-trust-at-rubrik/",
-   "title": "Senior Information Security Analyst – Customer Trust at Rubrik",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187193,
-   "date": "2026-11-13T20:22:46",
-   "link": "https://www.techjobs360.com/job/lead-site-reliability-engineer-cloud-platform-engineer-sf-remote-at-skyflow/",
-   "title": "Lead Site Reliability Engineer/Cloud Platform Engineer – SF (Remote) at Skyflow",
-   "company": "Skyflow",
-   "location": "Remote - San Francisco",
-   "remote": 1,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 187189,
-   "date": "2026-11-13T20:22:14",
-   "link": "https://www.techjobs360.com/job/opentext-workflow-backend-developer-operations-orchestration-devops-team-at-boschgroup/",
-   "title": "OpenText Workflow Backend Developer – Operations Orchestration (DevOps Team) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bengaluru Urban, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 187180,
-   "date": "2026-11-13T15:01:31",
-   "link": "https://www.techjobs360.com/job/software-engineering-architect-machine-learning-at-zscaler/",
-   "title": "Software Engineering Architect, Machine Learning at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 187177,
-   "date": "2026-11-13T15:01:15",
-   "link": "https://www.techjobs360.com/job/senior-software-development-engineer-at-zscaler/",
-   "title": "Senior Software Development Engineer at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187174,
-   "date": "2026-11-13T15:00:58",
-   "link": "https://www.techjobs360.com/job/senior-software-test-engineer-i-at-connectwise/",
-   "title": "Senior Software Test Engineer I at Connectwise",
-   "company": "Connectwise",
-   "location": "Pune, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187171,
-   "date": "2026-11-13T15:00:40",
-   "link": "https://www.techjobs360.com/job/senior-technical-program-manager-infrastructure-at-rubrik/",
-   "title": "Senior Technical Program Manager – Infrastructure at Rubrik",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 187166,
-   "date": "2026-11-13T06:35:20",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
-   "title": "Staff Software Engineer, AI Native Engineering, Integrations at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 187161,
-   "date": "2026-11-12T23:51:24",
-   "link": "https://www.techjobs360.com/job/software-engineer-cloud-native-protection-at-rubrik/",
-   "title": "Software Engineer – Cloud Native Protection at Rubrik",
-   "company": "Rubrik",
-   "location": "Bangalore",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 187158,
-   "date": "2026-11-12T23:50:57",
-   "link": "https://www.techjobs360.com/job/sr-staff-software-development-engineer-networking-go-at-zscaler/",
-   "title": "Sr. Staff Software Development Engineer – Networking + Go at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187155,
-   "date": "2026-11-12T23:50:34",
-   "link": "https://www.techjobs360.com/job/sr-software-development-engineer-backend-dev-c-at-zscaler/",
-   "title": "Sr. Software Development Engineer (Backend Dev – C) at Zscaler",
-   "company": "Zscaler",
-   "location": "Bangalore, IND",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Backend Development"
-   ]
-  },
-  {
-   "id": 187152,
-   "date": "2026-11-12T23:50:00",
-   "link": "https://www.techjobs360.com/job/software-engineer-ui-test-at-rubrik/",
-   "title": "Software Engineer – UI Test at Rubrik",
-   "company": "Rubrik",
-   "location": "Bangalore, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187149,
-   "date": "2026-11-12T21:04:59",
-   "link": "https://www.techjobs360.com/job/ui-expert-ai-assisted-developer-at-boschgroup/",
-   "title": "UI Expert & AI-Assisted Developer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "coimbatore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 187146,
-   "date": "2026-11-12T21:04:44",
-   "link": "https://www.techjobs360.com/job/hmi-developer-eps1-at-boschgroup/",
-   "title": "HMI Developer – EPS1 at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187143,
-   "date": "2026-11-12T21:04:22",
-   "link": "https://www.techjobs360.com/job/audio-techstack-automotive-android-and-qnx-developer-at-boschgroup/",
-   "title": "Audio techstack: Automotive Android and QNX developer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187140,
-   "date": "2026-11-12T21:03:51",
-   "link": "https://www.techjobs360.com/job/technical-support-engineer-assistant-manager-at-boschgroup/",
-   "title": "Technical Support Engineer (Assistant Manager) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Chennai, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187132,
-   "date": "2026-11-12T15:21:02",
-   "link": "https://www.techjobs360.com/job/2wp-motorcycle-abs-application-sr-engineer-pune-at-boschgroup/",
-   "title": "2WP Motorcycle ABS application – Sr. Engineer -Pune at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Pune, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187129,
-   "date": "2026-11-12T15:20:45",
-   "link": "https://www.techjobs360.com/job/senior-data-engineer-at-sumo-logic/",
-   "title": "Senior Data Engineer at Sumo Logic",
-   "company": "Sumo Logic",
-   "location": "Noida, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Data Science & AI"
-   ]
-  },
-  {
-   "id": 187126,
-   "date": "2026-11-12T15:20:19",
-   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow-2/",
-   "title": "Applications Dev Engineer at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187123,
-   "date": "2026-11-12T15:19:54",
-   "link": "https://www.techjobs360.com/job/design-engineer-at-sarvam/",
-   "title": "Design Engineer at Sarvam",
-   "company": "Sarvam",
-   "location": "Bengaluru",
+   "id": 188655,
+   "date": "2026-11-23T05:09:52",
+   "link": "https://www.techjobs360.com/job/principal-design-engineer-at-cadence/",
+   "title": "Principal Design Engineer at Cadence",
+   "company": "Cadence",
+   "location": "PUNE 04",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -288,25 +15,12 @@
    ]
   },
   {
-   "id": 187120,
-   "date": "2026-11-12T13:03:09",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-full-stack-at-servicenow/",
-   "title": "Staff Software Engineer, Full Stack at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Full Stack Development"
-   ]
-  },
-  {
-   "id": 187117,
-   "date": "2026-11-12T13:02:52",
-   "link": "https://www.techjobs360.com/job/engineering-manager-realtime-at-supabase/",
-   "title": "Engineering Manager – Realtime at Supabase",
-   "company": "Supabase",
-   "location": "Remote, Global",
+   "id": 188654,
+   "date": "2026-11-23T05:09:36",
+   "link": "https://www.techjobs360.com/job/principal-application-engineer-at-cadence/",
+   "title": "Principal Application Engineer at Cadence",
+   "company": "Cadence",
+   "location": "BANGALORE",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -314,12 +28,207 @@
    ]
   },
   {
-   "id": 187114,
-   "date": "2026-11-12T13:02:38",
-   "link": "https://www.techjobs360.com/job/engineering-manager-pipelines-at-supabase/",
-   "title": "Engineering Manager – Pipelines at Supabase",
-   "company": "Supabase",
-   "location": "Remote, Global",
+   "id": 188653,
+   "date": "2026-11-23T05:09:26",
+   "link": "https://www.techjobs360.com/job/principal-layout-engineer-at-cadence/",
+   "title": "Principal Layout Engineer at Cadence",
+   "company": "Cadence",
+   "location": "HYDERABAD",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Core Engineering"
+   ]
+  },
+  {
+   "id": 188652,
+   "date": "2026-11-23T05:09:06",
+   "link": "https://www.techjobs360.com/job/supplier-engineer-gas-distribution-and-chemical-delivery-at-applied-materials/",
+   "title": "Supplier Engineer (Gas Distribution and Chemical Delivery) at Applied Materials",
+   "company": "Applied Materials",
+   "location": "Bangalore,IND",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 188650,
+   "date": "2026-11-23T02:22:10",
+   "link": "https://www.techjobs360.com/job/german-speaking-google-workspace-ai-reviewer-london-remote-at-alignerr/",
+   "title": "German-Speaking Google Workspace AI Reviewer – London (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188649,
+   "date": "2026-11-23T02:22:03",
+   "link": "https://www.techjobs360.com/job/ml-challenge-task-auditor-remote-at-mercor/",
+   "title": "ML Challenge Task Auditor (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188648,
+   "date": "2026-11-23T02:21:48",
+   "link": "https://www.techjobs360.com/job/french-workspace-evaluator-gmail-google-ai-review-remote-at-alignerr/",
+   "title": "French Workspace Evaluator – Gmail & Google AI Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188647,
+   "date": "2026-11-23T02:21:33",
+   "link": "https://www.techjobs360.com/job/excel-expert-general-remote-at-mercor/",
+   "title": "Excel Expert — General (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188646,
+   "date": "2026-11-23T02:21:26",
+   "link": "https://www.techjobs360.com/job/spanish-workspace-evaluator-gmail-google-ai-reviewer-remote-at-alignerr/",
+   "title": "Spanish Workspace Evaluator – Gmail & Google AI Reviewer (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188645,
+   "date": "2026-11-23T02:21:20",
+   "link": "https://www.techjobs360.com/job/scientific-ml-engineer-remote-at-mercor/",
+   "title": "Scientific / ML Engineer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188644,
+   "date": "2026-11-23T02:21:15",
+   "link": "https://www.techjobs360.com/job/spanish-workspace-evaluator-gmail-google-ai-review-remote-at-alignerr/",
+   "title": "Spanish Workspace Evaluator – Gmail & Google AI Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188643,
+   "date": "2026-11-23T02:21:09",
+   "link": "https://www.techjobs360.com/job/agency-management-system-administrator-technology-lead-paid-research-interview-remote-at-mercor/",
+   "title": "Agency Management System Administrator / Technology Lead – Paid Research Interview (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188642,
+   "date": "2026-11-23T02:20:55",
+   "link": "https://www.techjobs360.com/job/portuguese-portugal-google-workspace-ai-reviewer-remote-at-alignerr/",
+   "title": "Portuguese (Portugal) Google Workspace AI Reviewer (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188641,
+   "date": "2026-11-23T02:20:48",
+   "link": "https://www.techjobs360.com/job/expert-interviewer-remote-at-mercor/",
+   "title": "Expert Interviewer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188640,
+   "date": "2026-11-23T02:20:41",
+   "link": "https://www.techjobs360.com/job/portuguese-portugal-workspace-ai-evaluator-remote-contract-at-alignerr/",
+   "title": "Portuguese (Portugal) Workspace AI Evaluator — Remote Contract at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188639,
+   "date": "2026-11-23T02:20:35",
+   "link": "https://www.techjobs360.com/job/cve-vulnerability-expert-remote-at-mercor/",
+   "title": "CVE Vulnerability Expert (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188638,
+   "date": "2026-11-23T01:28:03",
+   "link": "https://www.techjobs360.com/job/new-product-manufacturing-engineer-senior-at-applied-materials/",
+   "title": "New Product Manufacturing Engineer Senior at Applied Materials",
+   "company": "Applied Materials",
+   "location": "Bangalore,IND",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 188637,
+   "date": "2026-11-23T01:27:41",
+   "link": "https://www.techjobs360.com/job/security-engineer-at-ciena/",
+   "title": "Security Engineer at Ciena",
+   "company": "Ciena",
+   "location": "Pune",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -327,12 +236,25 @@
    ]
   },
   {
-   "id": 187111,
-   "date": "2026-11-12T13:02:13",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-backend-identity-threat-protection-at-okta/",
-   "title": "Staff Software Engineer – Backend, Identity Threat Protection at Okta",
-   "company": "Okta",
-   "location": "Bengaluru, India",
+   "id": 188635,
+   "date": "2026-11-23T01:27:05",
+   "link": "https://www.techjobs360.com/job/it-data-analytics-devsecops-manager-at-philips/",
+   "title": "IT Data & Analytics DevSecOps Manager at Philips",
+   "company": "Philips",
+   "location": "Bangalore",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 188634,
+   "date": "2026-11-23T01:26:47",
+   "link": "https://www.techjobs360.com/job/software-engineer-backend-focused-at-autodesk/",
+   "title": "Software Engineer (Backend Focused) at Autodesk",
+   "company": "Autodesk",
+   "location": "Bengaluru, IND",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -340,12 +262,12 @@
    ]
   },
   {
-   "id": 187106,
-   "date": "2026-11-12T06:11:26",
-   "link": "https://www.techjobs360.com/job/developer-relations-engineer-at-supabase/",
-   "title": "Developer Relations Engineer at Supabase",
-   "company": "Supabase",
-   "location": "Remote, Global",
+   "id": 188630,
+   "date": "2026-11-22T23:22:22",
+   "link": "https://www.techjobs360.com/job/field-service-engineer-mri-at-philips/",
+   "title": "Field service engineer – MRI at Philips",
+   "company": "Philips",
+   "location": "India - Remote Based",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -353,12 +275,12 @@
    ]
   },
   {
-   "id": 187103,
-   "date": "2026-11-12T01:18:40",
-   "link": "https://www.techjobs360.com/job/senior-product-security-engineer-at-connectwise/",
-   "title": "Senior Product Security Engineer at Connectwise",
-   "company": "Connectwise",
-   "location": "Mumbai, India",
+   "id": 188629,
+   "date": "2026-11-22T23:22:05",
+   "link": "https://www.techjobs360.com/job/senior-analytics-engineer-at-thomson-reuters/",
+   "title": "Senior Analytics Engineer at Thomson Reuters",
+   "company": "Thomson Reuters",
+   "location": "Bengaluru-Karnataka, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -366,12 +288,12 @@
    ]
   },
   {
-   "id": 187100,
-   "date": "2026-11-12T01:18:12",
-   "link": "https://www.techjobs360.com/job/in_bosch-rexroth-india_engineer-executive-design-bangalore-at-boschgroup/",
-   "title": "IN_Bosch Rexroth India_Engineer / Executive – Design, Bangalore at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Bangalore, in",
+   "id": 188628,
+   "date": "2026-11-22T23:21:54",
+   "link": "https://www.techjobs360.com/job/network-engineering-senior-engineer-at-telstra/",
+   "title": "Network Engineering – Senior Engineer at Telstra",
+   "company": "Telstra",
+   "location": "Karnataka, Bengaluru",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -379,12 +301,12 @@
    ]
   },
   {
-   "id": 187097,
-   "date": "2026-11-12T01:17:33",
-   "link": "https://www.techjobs360.com/job/test-engineer-specialist-automation-at-wabtec/",
-   "title": "Test Engineer Specialist, Automation at Wabtec",
-   "company": "Wabtec",
-   "location": "Bengaluru, in",
+   "id": 188627,
+   "date": "2026-11-22T23:21:42",
+   "link": "https://www.techjobs360.com/job/staff-engineer-product-engineering-at-analog-devices/",
+   "title": "Staff Engineer, Product Engineering at Analog Devices",
+   "company": "Analog Devices",
+   "location": "India, Gandhinagar",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -392,12 +314,12 @@
    ]
   },
   {
-   "id": 187094,
-   "date": "2026-11-11T20:14:21",
-   "link": "https://www.techjobs360.com/job/ect2_test-automation-for-mobile-app_cob-at-boschgroup/",
-   "title": "ECT2_Test Automation for Mobile APP_COB at Boschgroup",
-   "company": "Boschgroup",
-   "location": "Coimbatore, in",
+   "id": 188626,
+   "date": "2026-11-22T20:24:16",
+   "link": "https://www.techjobs360.com/job/automation-engineer-at-micron/",
+   "title": "Automation Engineer at Micron",
+   "company": "Micron",
+   "location": "Sanand - 303A - AT/SSD/MOD, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -405,25 +327,12 @@
    ]
   },
   {
-   "id": 187091,
-   "date": "2026-11-11T20:14:02",
-   "link": "https://www.techjobs360.com/job/product-owner-servicenow-development-and-test-automation-atf-at-boschgroup/",
-   "title": "Product Owner – ServiceNow Development and Test Automation (ATF) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "hosur road bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "QA & Testing"
-   ]
-  },
-  {
-   "id": 187088,
-   "date": "2026-11-11T20:13:40",
-   "link": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow/",
-   "title": "Applications Dev Engineer at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
+   "id": 188625,
+   "date": "2026-11-22T20:24:03",
+   "link": "https://www.techjobs360.com/job/staff-engineer-architectural-interiors-at-micron/",
+   "title": "Staff Engineer, Architectural & Interiors at Micron",
+   "company": "Micron",
+   "location": "Sanand - 303C - Facilities/Construction, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -431,25 +340,12 @@
    ]
   },
   {
-   "id": 187085,
-   "date": "2026-11-11T20:13:14",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-data-infrastructure-at-sarvam/",
-   "title": "Senior Software Engineer – Data Infrastructure at Sarvam",
-   "company": "Sarvam",
-   "location": "Bengaluru",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Cloud & DevOps"
-   ]
-  },
-  {
-   "id": 187075,
-   "date": "2026-11-11T14:54:17",
-   "link": "https://www.techjobs360.com/job/data-analyst-at-fampay/",
-   "title": "Data Analyst at Fampay",
-   "company": "Fampay",
-   "location": "Bengaluru",
+   "id": 188624,
+   "date": "2026-11-22T20:23:41",
+   "link": "https://www.techjobs360.com/job/engineer-standard-cell-design-at-micron/",
+   "title": "Engineer – Standard Cell Design at Micron",
+   "company": "Micron",
+   "location": "Hyderabad - Phoenix Aquila, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -457,90 +353,12 @@
    ]
   },
   {
-   "id": 187072,
-   "date": "2026-11-11T14:54:01",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-security-platform-authentication-at-gitlab/",
-   "title": "Staff Software Engineer, Security Platform: Authentication at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187069,
-   "date": "2026-11-11T14:53:44",
-   "link": "https://www.techjobs360.com/job/senior-automation-qa-engineer-at-tekion/",
-   "title": "Senior Automation QA Engineer at Tekion",
-   "company": "Tekion",
-   "location": "Chennai Regional Office",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "QA & Testing"
-   ]
-  },
-  {
-   "id": 187066,
-   "date": "2026-11-11T14:53:19",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-full-stack-developer-at-okta/",
-   "title": "Senior Software Engineer – Full Stack Developer at Okta",
-   "company": "Okta",
-   "location": "Bengaluru, India",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Full Stack Development"
-   ]
-  },
-  {
-   "id": 187063,
-   "date": "2026-11-11T12:38:26",
-   "link": "https://www.techjobs360.com/job/ms-ehs-embedded-software-engineer-ccs_2026-at-boschgroup/",
-   "title": "MS/EHS: Embedded Software Engineer [CCS]_2026 at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187060,
-   "date": "2026-11-11T12:37:52",
-   "link": "https://www.techjobs360.com/job/2027_bgsw_embedded_application_software_developer_integrator_asw_cob_egm1_sgm-at-boschgroup/",
-   "title": "2027_BGSW_Embedded_Application_Software_Developer_Integrator_ASW_COB_EGM1_SGM at Boschgroup",
-   "company": "Boschgroup",
-   "location": "coimbatore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187056,
-   "date": "2026-11-11T12:36:21",
-   "link": "https://www.techjobs360.com/job/2026-02-hw-developer-for-electronic-control-unit-at-boschgroup/",
-   "title": "2026/02: HW Developer for Electronic Control Unit at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 187052,
-   "date": "2026-11-11T12:35:03",
-   "link": "https://www.techjobs360.com/job/senior-ai-platform-engineer-at-zscaler/",
-   "title": "Senior AI Platform Engineer at Zscaler",
-   "company": "Zscaler",
-   "location": "Pune, IND",
+   "id": 188623,
+   "date": "2026-11-22T20:23:30",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-ai-training-at-g2i/",
+   "title": "Senior Software Engineer, AI Training at G2i",
+   "company": "G2i",
+   "location": "Remote",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -548,246 +366,419 @@
    ]
   },
   {
-   "id": 187038,
-   "date": "2026-11-11T10:04:17",
-   "link": "https://www.techjobs360.com/job/civil-engineer-18/",
-   "title": "Civil Engineer",
-   "company": "M/S SUBHASISH SARKAR",
-   "location": "Kolkata, West Bengal, India",
-   "remote": 0,
-   "expires": "2026-12-10",
-   "categories": [
-    "Civil & Structural",
-    "Civil Engineering",
-    "Fresher & Entry-Level"
-   ]
-  },
-  {
-   "id": 187042,
-   "date": "2026-11-11T10:04:16",
-   "link": "https://www.techjobs360.com/job/electrical-and-maintenance-engineer/",
-   "title": "Electrical and Maintenance Engineer",
-   "company": "A1 Career Services",
-   "location": "Lucknow, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "2026-12-10",
-   "categories": [
-    "Electrical & Electronics",
-    "Electrical Engineering"
-   ]
-  },
-  {
-   "id": 187040,
-   "date": "2026-11-11T10:04:16",
-   "link": "https://www.techjobs360.com/job/senior-civil-engineer-12/",
-   "title": "Senior Civil Engineer",
-   "company": "accura buildcon",
-   "location": "Pune, Maharashtra, India",
-   "remote": 0,
-   "expires": "2026-12-10",
-   "categories": [
-    "Civil & Structural",
-    "Civil Engineering"
-   ]
-  },
-  {
-   "id": 187045,
-   "date": "2026-11-11T10:04:15",
-   "link": "https://www.techjobs360.com/job/sr-maintaianance-engineer-transformers-radiator/",
-   "title": "Sr Maintaianance Engineer (Transformers Radiator)",
-   "company": "Vilas Transcore Limited",
-   "location": "Vadodara, Gujarat, India",
-   "remote": 0,
-   "expires": "2026-12-10",
-   "categories": [
-    "Electrical & Electronics",
-    "Fresher & Entry-Level",
-    "Manufacturing & Production",
-    "Power Systems & Utilities",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 187044,
-   "date": "2026-11-11T10:04:15",
-   "link": "https://www.techjobs360.com/job/production-engineer-8/",
-   "title": "Production Engineer",
-   "company": "A1 Career Services",
-   "location": "Lucknow, Uttar Pradesh, India",
-   "remote": 0,
-   "expires": "2026-12-10",
-   "categories": [
-    "Manufacturing & Production",
-    "Process & Manufacturing"
-   ]
-  },
-  {
-   "id": 187033,
-   "date": "2026-11-11T02:21:09",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-nlp-at-gitlab/",
-   "title": "Staff Software Engineer – NLP at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
-   "remote": 0,
+   "id": 188614,
+   "date": "2026-11-22T15:52:00",
+   "link": "https://www.techjobs360.com/job/portuguese-portugal-google-workspace-ai-evaluator-remote-at-alignerr/",
+   "title": "Portuguese (Portugal) Google Workspace AI Evaluator (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187030,
-   "date": "2026-11-11T02:20:44",
-   "link": "https://www.techjobs360.com/job/staff-backend-engineer-india-at-gitlab/",
-   "title": "Staff Backend Engineer, India at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
-   "remote": 0,
+   "id": 188613,
+   "date": "2026-11-22T15:51:43",
+   "link": "https://www.techjobs360.com/job/gpu-kernel-expert-remote-at-mercor/",
+   "title": "GPU Kernel Expert (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Backend Development"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187027,
-   "date": "2026-11-11T01:27:29",
-   "link": "https://www.techjobs360.com/job/senior-staff-technical-architect-infrastructure-and-cloud-at-servicenow/",
-   "title": "Senior Staff Technical Architect, Infrastructure and Cloud at Servicenow",
-   "company": "Servicenow",
-   "location": "Bangalore, in",
-   "remote": 0,
+   "id": 188612,
+   "date": "2026-11-22T15:51:23",
+   "link": "https://www.techjobs360.com/job/russian-language-evaluator-gmail-google-workspace-ai-remote-at-alignerr/",
+   "title": "Russian Language Evaluator – Gmail & Google Workspace AI (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Cloud & DevOps"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187024,
-   "date": "2026-11-11T01:27:08",
-   "link": "https://www.techjobs360.com/job/senior-forward-deployed-engineer-flow-at-servicenow/",
-   "title": "Senior Forward Deployed Engineer – Flow at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
+   "id": 188611,
+   "date": "2026-11-22T15:51:17",
+   "link": "https://www.techjobs360.com/job/trainium-nki-kernel-expert-remote-at-mercor/",
+   "title": "Trainium (NKI) Kernel Expert (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187021,
-   "date": "2026-11-11T01:26:34",
-   "link": "https://www.techjobs360.com/job/staff-software-engineer-integrations-at-servicenow/",
-   "title": "Staff Software Engineer, Integrations at Servicenow",
-   "company": "Servicenow",
-   "location": "Hyderabad, in",
-   "remote": 0,
+   "id": 188610,
+   "date": "2026-11-22T15:51:12",
+   "link": "https://www.techjobs360.com/job/russian-speaking-workspace-ai-evaluator-gmail-google-workspace-remote-at-alignerr/",
+   "title": "Russian-Speaking Workspace AI Evaluator – Gmail & Google Workspace (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187018,
-   "date": "2026-11-11T01:25:58",
-   "link": "https://www.techjobs360.com/job/software-engineer-ai-tooling-at-supabase/",
-   "title": "Software Engineer – AI Tooling at Supabase",
-   "company": "Supabase",
-   "location": "Remote, Global",
-   "remote": 0,
+   "id": 188609,
+   "date": "2026-11-22T15:51:08",
+   "link": "https://www.techjobs360.com/job/kubernetes-task-auditor-remote-at-mercor/",
+   "title": "Kubernetes Task Auditor (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Data Science & AI"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187015,
-   "date": "2026-11-10T20:43:50",
-   "link": "https://www.techjobs360.com/job/senior-azure-devops-engineer_ecf3-at-boschgroup/",
-   "title": "Senior Azure DevOps Engineer_ECF3 at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
+   "id": 188608,
+   "date": "2026-11-22T15:51:03",
+   "link": "https://www.techjobs360.com/job/russian-language-ai-evaluator-gmail-google-workspace-nyc-remote-at-alignerr/",
+   "title": "Russian Language AI Evaluator – Gmail & Google Workspace (NYC) (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Cloud & DevOps"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187012,
-   "date": "2026-11-10T20:43:14",
-   "link": "https://www.techjobs360.com/job/lead-solution-engineer-at-freshworks/",
-   "title": "Lead – Solution Engineer at Freshworks",
-   "company": "Freshworks",
-   "location": "Chennai, in",
-   "remote": 0,
+   "id": 188607,
+   "date": "2026-11-22T15:50:58",
+   "link": "https://www.techjobs360.com/job/aws-serverless-infrastructure-as-code-task-auditor-remote-at-mercor/",
+   "title": "AWS Serverless & Infrastructure-as-Code Task Auditor (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187009,
-   "date": "2026-11-10T20:42:53",
-   "link": "https://www.techjobs360.com/job/engineering-manager-security-platform-authentication-at-gitlab/",
-   "title": "Engineering Manager, Security Platform: Authentication at GitLab",
-   "company": "GitLab",
-   "location": "Bangalore, India",
-   "remote": 0,
+   "id": 188606,
+   "date": "2026-11-22T15:50:50",
+   "link": "https://www.techjobs360.com/job/russian-workspace-ai-evaluator-gmail-google-workspace-remote-at-alignerr/",
+   "title": "Russian Workspace AI Evaluator – Gmail & Google Workspace (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 187001,
-   "date": "2026-11-10T13:09:25",
-   "link": "https://www.techjobs360.com/job/python_fullstack_and_cloud_developer-at-boschgroup/",
-   "title": "Python_Fullstack_And_Cloud_Developer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
+   "id": 188605,
+   "date": "2026-11-22T15:50:37",
+   "link": "https://www.techjobs360.com/job/swe-bench-task-auditor-remote-at-mercor/",
+   "title": "SWE-Bench Task Auditor (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 186998,
-   "date": "2026-11-10T13:09:10",
-   "link": "https://www.techjobs360.com/job/devops-mlops-specialist-at-boschgroup/",
-   "title": "DevOps/MLOps Specialist at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
+   "id": 188604,
+   "date": "2026-11-22T15:50:22",
+   "link": "https://www.techjobs360.com/job/russian-speaking-gmail-google-workspace-ai-evaluator-remote-at-alignerr/",
+   "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Cloud & DevOps"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 186995,
-   "date": "2026-11-10T13:08:47",
-   "link": "https://www.techjobs360.com/job/sr-data-engineer-at-boschgroup/",
-   "title": "Sr.Data Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
+   "id": 188603,
+   "date": "2026-11-22T15:50:14",
+   "link": "https://www.techjobs360.com/job/ai-developer-trace-task-auditor-remote-at-mercor/",
+   "title": "AI Developer Trace Task Auditor (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Data Science & AI"
+    "Worldwide Remote Jobs"
    ]
   },
   {
-   "id": 186992,
-   "date": "2026-11-10T13:08:16",
-   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-boschgroup/",
-   "title": "Full stack Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
-   "remote": 0,
+   "id": 188602,
+   "date": "2026-11-22T15:48:30",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-10/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
    "expires": "",
    "categories": [
-    "Full Stack Development"
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188601,
+   "date": "2026-11-22T15:48:24",
+   "link": "https://www.techjobs360.com/job/engineering-software-domain-expert-remote-at-mercor-2/",
+   "title": "Engineering & Software Domain Expert (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188600,
+   "date": "2026-11-22T15:48:19",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-9/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188599,
+   "date": "2026-11-22T15:48:13",
+   "link": "https://www.techjobs360.com/job/software-engineer-ai-native-platform-integrations-remote-at-mercor-2/",
+   "title": "Software Engineer (AI-Native Platform & Integrations) (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188598,
+   "date": "2026-11-22T15:48:07",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-8/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188597,
+   "date": "2026-11-22T15:48:01",
+   "link": "https://www.techjobs360.com/job/software-engineer-foundational-remote-at-mercor-2/",
+   "title": "Software Engineer (Foundational) (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188596,
+   "date": "2026-11-22T15:47:53",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-7/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188595,
+   "date": "2026-11-22T15:47:46",
+   "link": "https://www.techjobs360.com/job/devops-infrastructure-engineer-remote-at-mercor-2/",
+   "title": "DevOps / Infrastructure Engineer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188594,
+   "date": "2026-11-22T15:47:37",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-6/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188593,
+   "date": "2026-11-22T15:47:23",
+   "link": "https://www.techjobs360.com/job/responsible-ai-security-specialist-remote-at-mercor-2/",
+   "title": "Responsible AI / Security Specialist (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188592,
+   "date": "2026-11-22T15:47:14",
+   "link": "https://www.techjobs360.com/job/data-acquisition-director-remote-at-alignerr-2/",
+   "title": "Data Acquisition Director (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188591,
+   "date": "2026-11-22T15:47:07",
+   "link": "https://www.techjobs360.com/job/embedded-systems-kernel-engineer-remote-at-mercor-2/",
+   "title": "Embedded Systems / Kernel Engineer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188588,
+   "date": "2026-11-22T15:45:18",
+   "link": "https://www.techjobs360.com/job/engineering-software-domain-expert-remote-at-mercor/",
+   "title": "Engineering & Software Domain Expert (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188587,
+   "date": "2026-11-22T15:45:14",
+   "link": "https://www.techjobs360.com/job/customer-support-success-expert-ai-workflow-review-remote-at-alignerr-4/",
+   "title": "Customer Support & Success Expert: AI Workflow Review (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188586,
+   "date": "2026-11-22T15:45:05",
+   "link": "https://www.techjobs360.com/job/software-engineer-ai-native-platform-integrations-remote-at-mercor/",
+   "title": "Software Engineer (AI-Native Platform & Integrations) (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188584,
+   "date": "2026-11-22T15:44:40",
+   "link": "https://www.techjobs360.com/job/software-engineer-foundational-remote-at-mercor/",
+   "title": "Software Engineer (Foundational) (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188582,
+   "date": "2026-11-22T15:44:23",
+   "link": "https://www.techjobs360.com/job/devops-infrastructure-engineer-remote-at-mercor/",
+   "title": "DevOps / Infrastructure Engineer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188580,
+   "date": "2026-11-22T15:44:06",
+   "link": "https://www.techjobs360.com/job/responsible-ai-security-specialist-remote-at-mercor/",
+   "title": "Responsible AI / Security Specialist (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188579,
+   "date": "2026-11-22T15:43:47",
+   "link": "https://www.techjobs360.com/job/data-acquisition-director-remote-at-alignerr/",
+   "title": "Data Acquisition Director (Remote) at Alignerr",
+   "company": "Alignerr",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 188577,
+   "date": "2026-11-22T15:43:37",
+   "link": "https://www.techjobs360.com/job/embedded-systems-kernel-engineer-remote-at-mercor/",
+   "title": "Embedded Systems / Kernel Engineer (Remote) at Mercor",
+   "company": "Mercor",
+   "location": "Remote (India eligible)",
+   "remote": 1,
+   "expires": "",
+   "categories": [
+    "Worldwide Remote Jobs"
    ]
   }
  ]
