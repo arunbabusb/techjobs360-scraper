@@ -1,11 +1,10 @@
 {
- "generated_at": "2026-11-23T03:33:13+00:00",
+ "generated_at": "2026-11-23T10:41:52+00:00",
  "totals": {
-  "job_listings": 1146,
+  "job_listings": 1180,
   "posts": 1168
  },
  "jobs_per_day": {
-  "2026-11-08": 4,
   "2026-11-09": 9,
   "2026-11-10": 18,
   "2026-11-11": 23,
@@ -19,7 +18,7 @@
   "2026-11-20": 51,
   "2026-11-21": 57,
   "2026-11-22": 58,
-  "2026-11-23": 20
+  "2026-11-23": 54
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -31,7 +30,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 22
+   "count": 23
   },
   {
    "id": 403,
@@ -55,7 +54,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 71
+   "count": 72
   }
  ],
  "active_plugins": [
@@ -209,11 +208,12 @@
   "#346 TJ360 - similar jobs cards",
   "#347 TJ360 - get jobs like this box",
   "#348 TJ360 - phone search icon",
-  "#349 TJ360 - home articles and tools"
+  "#349 TJ360 - home articles and tools",
+  "#353 TJ360 - load ads and trackers after first scroll or tap"
  ],
  "job_page_schema": [
   {
-   "id": 188655,
+   "id": 188699,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -230,7 +230,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 8282,
+     "description_chars": 9218,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -238,7 +238,7 @@
    ]
   },
   {
-   "id": 188654,
+   "id": 188698,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -255,7 +255,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 7235,
+     "description_chars": 8738,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -263,7 +263,7 @@
    ]
   },
   {
-   "id": 188653,
+   "id": 188697,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -280,7 +280,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 5144,
+     "description_chars": 9817,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
