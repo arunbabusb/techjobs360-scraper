@@ -101,6 +101,15 @@
   "title": "French Workspace Evaluator \u2013 Gmail & Google AI Review",
   "v": 3
  },
+ "al:5f712a08-7577-45e4-8e53-bd0f926a61bd": {
+  "listing": 188668,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "German-Speaking Workspace AI Evaluator \u2013 Zurich",
+  "v": 3
+ },
  "al:66eb9815-1e16-4a5e-b8d3-0a2f6ecba359": {
   "listing": 188614,
   "post": null,
@@ -128,6 +137,15 @@
   "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
   "v": 3
  },
+ "al:9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd": {
+  "listing": 188664,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "German Language AI Evaluator \u2013 Google Workspace (Remote, NYC)",
+  "v": 3
+ },
  "al:b506a15a-6f6c-4268-8a48-3b298fb7f65b": {
   "listing": 188646,
   "post": null,
@@ -135,6 +153,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Reviewer",
+  "v": 3
+ },
+ "al:d6db9586-9bfa-4533-83cc-7c5daa8b8903": {
+  "listing": 188672,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "German Workspace AI Reviewer \u2013 Vienna",
   "v": 3
  },
  "al:d8f63140-c532-48a6-8b2a-f6894bc36a86": {
@@ -155,6 +182,15 @@
   "title": "Russian Language Evaluator \u2013 Gmail & Google Workspace AI",
   "v": 3
  },
+ "al:ee0e4b0a-eab3-4c80-a74a-6e68d11fb982": {
+  "listing": 188675,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
+  "v": 3
+ },
  "al:f57b7470-6032-4ed7-ad54-35f92937bc42": {
   "listing": 188583,
   "post": null,
@@ -163,6 +199,42 @@
   "src": "alignerr",
   "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
+  "v": 3
+ },
+ "emp:afterquery:3ad4bf8c26747a14": {
+  "listing": 188662,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:afterquery",
+  "status": "live",
+  "title": "Technical Content Writer (Contract)",
+  "v": 3
+ },
+ "emp:prolific:cfe64b965b449ebd": {
+  "listing": 188670,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Analytics Engineer",
+  "v": 3
+ },
+ "emp:snorkelai:aad3ef530839787f": {
+  "listing": 188673,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:snorkelai",
+  "status": "live",
+  "title": "Senior Software Engineer",
+  "v": 3
+ },
+ "emp:snorkelai:cc609f4e08db24f9": {
+  "listing": 188666,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:snorkelai",
+  "status": "live",
+  "title": "Senior Manager, Coder Fellows",
   "v": 3
  },
  "list_AAABlzI3p6G_LDaGWuNNEa6l": {
@@ -432,6 +504,15 @@
   "title": "Customer Success Engineer (LatAm)",
   "v": 3
  },
+ "list_AAABoAA0CcB7r_IpsvtENYja": {
+  "listing": 188674,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Network Engineer - Talent Network (Data for Autonomous Systems)",
+  "v": 3
+ },
  "list_AAABoAcnNYJrBQ1cXOBEq52k": {
   "listing": 188151,
   "post": 188149,
@@ -448,6 +529,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Engineering & Software Domain Expert",
+  "v": 3
+ },
+ "list_AAABoBt8Xf0go3Q6ISpDh4AF": {
+  "listing": 188667,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Materials Science Domain Expert",
   "v": 3
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
@@ -951,6 +1041,15 @@
   "title": "Infrastructure / Site Reliability Engineer (SRE)",
   "v": 3
  },
+ "list_AAABoUCyCieEKxAsNFtGkabI": {
+  "listing": 188663,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Electrical Engineer",
+  "v": 3
+ },
  "list_AAABoVBl9Qiee5DoU-hGapwb": {
   "listing": 187897,
   "post": 187895,
@@ -1243,6 +1342,15 @@
   "src": "mercor",
   "status": "live",
   "title": "DevOps / Infrastructure Engineer",
+  "v": 3
+ },
+ "list_AAABocIgyHhbiia6DLdEcbJQ": {
+  "listing": 188671,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Mechanical / CAD Engineer",
   "v": 3
  },
  "list_AAABocIjXAmzfoIQVvRAl5UN": {
