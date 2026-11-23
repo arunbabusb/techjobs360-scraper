@@ -728,7 +728,11 @@ def employer_job(board, row):
     desc_html = clean_html(desc) if "<" in desc else md_to_html(desc)
     key = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
     return {
-        "id": f"{EMPLOYER_PREFIX}{board['key']}:{key}", "ext": url, "src": EMPLOYER_PREFIX + board["key"],
+        "id": f"{EMPLOYER_PREFIX}{board['key']}:{key}",
+        # on_site() searches the site for "ext"; a full URL matches almost every page
+        # (WordPress splits it into words), so use the board's own job id.
+        "ext": ([x for x in urllib.parse.urlparse(url).path.split("/") if x and x not in ("application", "apply")]
+                or [url])[-1], "src": EMPLOYER_PREFIX + board["key"],
         "platform": board["name"], "employer": True,
         "title": title, "pay": row.get("salary") or "", "rate_min": None, "rate_max": None, "frequency": "",
         "commitment": "", "hours": "", "openings": "",
@@ -1050,7 +1054,8 @@ def main():
             jobs = [j for j in (employer_job(board, r) for r in rows) if j]
             live[src] = {j["id"] for j in jobs}
             emp_new_all.extend(j for j in jobs if j["id"] not in ledger)
-            msg = f"{board['name']}: {len(rows)} open roles, {len(jobs)} remote and open to India."
+            msg = (f"{board['name']}: {len(rows)} open roles, {len(jobs)} remote, "
+                   f"{sum(1 for j in jobs if j['id'] not in ledger)} not yet on the site.")
             log(msg)
             print(f"::notice title={board['name']}::{msg}")
         except (urllib.error.URLError, OSError, ValueError) as e:
@@ -1139,7 +1144,10 @@ def main():
         emp_new = interleave(*[[j for j in emp_new_all if j["src"] == EMPLOYER_PREFIX + b["key"]]
                                for b in EMPLOYER_BOARDS])[:EMPLOYER_PER_RUN]
         new = interleave(emp_new, mc_new, m1_new, al_new)[: args.limit * 3]
+        before = len(new)
         new = [j for j in new if not on_site(j)]
+        print(f"::notice title=new roles::{len(new)} of {before} not on the site "
+              f"({sum(1 for j in new if j.get('employer'))} from employer boards)")
         log(f"{len(new)} new roles not on the site yet "
             f"({sum(j['src'] == 'mercor' for j in new)} Mercor, "
             f"{sum(j['src'] == 'micro1' for j in new)} micro1, "
@@ -1154,6 +1162,8 @@ def main():
                                    "listing": listing_id, "status": "live", "v": CONTENT_VERSION,
                                    "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
                 log(f"  published [{j['platform']}] {j['title'][:56]} -> {link}")
+                if j.get("employer"):
+                    print(f"::notice title=published {j['platform']}::{j['title'][:80]} -> {link}")
                 # Save after every publish: a later crash must not leave a live
                 # listing the ledger doesn't know (22 Nov: 12 duplicates).
                 save_ledger(ledger)
