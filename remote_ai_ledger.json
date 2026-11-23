@@ -255,6 +255,15 @@
   "title": "Applied Science Manager, Marketplace Optimisation",
   "v": 3
  },
+ "emp:prolific:27176f3c74158532": {
+  "listing": 188700,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Participant Recruitment Partner/Sourcer",
+  "v": 3
+ },
  "emp:prolific:4bff637dcbd7ade7": {
   "listing": 188686,
   "post": null,
@@ -262,6 +271,15 @@
   "src": "emp:prolific",
   "status": "live",
   "title": "Lead Product Designer",
+  "v": 3
+ },
+ "emp:prolific:6bf52531b43ec464": {
+  "listing": 188702,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Research Consultant",
   "v": 3
  },
  "emp:prolific:82fdf3f94cae3cdb": {
@@ -273,6 +291,15 @@
   "title": "Data Engineer",
   "v": 3
  },
+ "emp:prolific:874a80d40deda362": {
+  "listing": 188704,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Senior Product Designer",
+  "v": 3
+ },
  "emp:prolific:9a3d20d7eb1773ec": {
   "listing": 188683,
   "post": null,
@@ -280,6 +307,15 @@
   "src": "emp:prolific",
   "status": "live",
   "title": "Director of AI Research",
+  "v": 3
+ },
+ "emp:prolific:bcd2d9a97c8d826a": {
+  "listing": 188706,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Senior Product Engineer",
   "v": 3
  },
  "emp:prolific:cfe64b965b449ebd": {
@@ -353,6 +389,15 @@
   "title": "Management Consultant Talent Network",
   "v": 3
  },
+ "list_AAABn6i483EoSNpFPh1PSKFO": {
+  "listing": 188710,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Stanford Youth Study \u2014 US Parents & Kids (Age 9\u201313)",
+  "v": 3
+ },
  "list_AAABn6vGkxZngsMTe7xP7rqG": {
   "listing": 187906,
   "post": 187904,
@@ -377,6 +422,33 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Cybersecurity Research Expert \u2013 Offensive Security & Vulnerability Research",
+  "v": 3
+ },
+ "list_AAABn9FrSs0e5EnJo3xK1Ith": {
+  "listing": 188709,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Biotech Investment Analyst \u2014 Drug Asset & Company Assessment",
+  "v": 3
+ },
+ "list_AAABn9Frhef3j5d5wCJAiYZu": {
+  "listing": 188708,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Epidemiologist \u2014 Patient Population Sizing",
+  "v": 3
+ },
+ "list_AAABn9FrqwkKOQjZxPtAX7FV": {
+  "listing": 188705,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Payer & Market Access Expert \u2014 Gross-to-Net & Formulary Strategy",
   "v": 3
  },
  "list_AAABn9G5kyvGTlH1jQZGvpVY": {
@@ -1123,6 +1195,15 @@
   "title": "Economics Research Expert",
   "v": 3
  },
+ "list_AAABoP3B8SkA4VcfExhLrYa3": {
+  "listing": 188707,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Behavioral Health Expert, AI Safety and Model Evaluation",
+  "v": 3
+ },
  "list_AAABoRePE1qiY1-aJqFLRrSi": {
   "listing": 187702,
   "post": 187700,
@@ -1219,6 +1300,15 @@
   "title": "MLOps Engineer, LLM Performance (Kernels, Profiling, Serving)",
   "v": 3
  },
+ "list_AAABoWVP2LVSRCNBUUlNs4H0": {
+  "listing": 188701,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Drug Discovery Specialist, Pharmacology & ADME/Tox",
+  "v": 3
+ },
  "list_AAABoWVP6g3Jos-M1D1GS6Dh": {
   "listing": 188687,
   "post": null,
@@ -1226,6 +1316,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Genomics & Cell Biology Specialist",
+  "v": 3
+ },
+ "list_AAABoWVPxZB7iQd_P8tD4aTU": {
+  "listing": 188703,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Chemistry Specialist, Synthetic & Analytical Chemistry",
   "v": 3
  },
  "list_AAABoWa5lPEq7jlqhxZNLqEJ": {
@@ -1505,6 +1604,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
+  "v": 3
+ },
+ "list_AAABoeqolT5tlmjFO69CV5TO": {
+  "listing": 188711,
+  "post": null,
+  "published": "2026-11-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Healthcare Payer Landscape & Reimbursement Analyst (RCM)",
   "v": 3
  }
 }
