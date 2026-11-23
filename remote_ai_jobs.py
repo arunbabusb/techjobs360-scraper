@@ -116,8 +116,8 @@ PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.mic
 
 # AI companies hiring remote staff on their own public job boards (Arun, 23 Nov
 # 2026: "Yes to AfterQuery, Snorkel AI and Prolific"). No referral link: Apply goes
-# straight to the employer. Only roles an India-based applicant can take are kept
-# (remote and India, or remote with no other country named; no US-only wording).
+# straight to the employer. Remote roles from any country are kept (US/UK added
+# 23 Nov at Arun's request); hybrid and on-site roles are not.
 EMPLOYER_PREFIX = "emp:"
 EMPLOYER_BOARDS = [
     {"key": "afterquery", "name": "AfterQuery", "ats": "ashby", "token": "afterquery"},
@@ -714,22 +714,17 @@ def fetch_employer(board):
 
 def employer_job(board, row):
     """An employer role in the page builders' shape, or None if an India-based applicant can't take it."""
-    import ats_scraper
     title = re.sub(r"\s+", " ", row.get("title") or "").strip()
     url = row.get("apply_url") or ""
     if not title or not url:
         return None
     loc = (row.get("location") or "").strip()
     remote = row.get("work_mode") == "Remote" or "remote" in loc.lower()
-    if not remote:
+    if not remote or re.search(r"(?i)hybrid|on-?site|in-office", loc):
         return None
-    check = loc if "remote" in loc.lower() else f"Remote, {loc}".strip(", ")
-    if not ats_scraper.is_india_or_remote(check):
-        return None
+    # Any country (Arun, 23 Nov 2026: "Include US/UK roles also"); the page and
+    # the listing's location say where the role is open.
     desc = row.get("description") or ""
-    text = html_text(desc) if "<" in desc else desc
-    if BODY_BLOCK_RE.search(text[:6000]):
-        return None
     desc_html = clean_html(desc) if "<" in desc else md_to_html(desc)
     key = hashlib.sha1(url.encode("utf-8")).hexdigest()[:16]
     return {
@@ -737,7 +732,8 @@ def employer_job(board, row):
         "platform": board["name"], "employer": True,
         "title": title, "pay": row.get("salary") or "", "rate_min": None, "rate_max": None, "frequency": "",
         "commitment": "", "hours": "", "openings": "",
-        "open_to": "India" if "india" in loc.lower() else (loc if loc and loc.lower() != "remote" else "Worldwide (India included)"),
+        "open_to": loc if loc and loc.lower() != "remote" else "Worldwide",
+        "location_meta": f"Remote ({loc})" if loc and "remote" not in loc.lower() else (loc or "Remote"),
         "domain": "", "tech": True, "posted": (row.get("posted_date") or "")[:10], "client": "",
         "description_html": desc_html, "apply_url": url, "india_explicit": "india" in loc.lower(),
         "referral_amount": 0,
@@ -947,7 +943,7 @@ def publish(j, post_cat, job_cat, platforms):
         "featured_media": media_id or 0,
         TAX_CATEGORY: [job_cat] if job_cat else [],
         "job-types": [REMOTE_JOB_TYPE],
-        "meta": {"_company_name": j["platform"], "_job_location": "Remote (India eligible)",
+        "meta": {"_company_name": j["platform"], "_job_location": j.get("location_meta") or "Remote (India eligible)",
                  "_application": j["apply_url"], "_remote_position": 1, "_filled": 0},
     })
     submit_to_indexnow(listing.get("link"))
