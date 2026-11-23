@@ -2995,7 +2995,7 @@ def delay_3p(args):
     snippets, _ = _req("GET", "/code-snippets/v1/snippets")
     existing = next((x for x in snippets if (x.get("name") or "") == DELAY_NAME), None)
     body = {"name": DELAY_NAME, "code": code, "scope": "front-end", "active": True,
-            "desc": "Speed: Google ads, Tag Manager and Webpushr start on the first scroll/tap or after 6 s. Undo: deactivate."}
+            "desc": "Speed: Google ads, Tag Manager and Webpushr start on the first scroll, tap or key press. Undo: deactivate."}
     saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
     if not saved.get("active"):
         saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})

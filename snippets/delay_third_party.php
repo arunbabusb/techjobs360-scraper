@@ -6,14 +6,15 @@
  * (Funding Choices), Google Tag Manager and Webpushr held the main thread for
  * 0.4-0.8 s on every page. Their <script src> tags are rewritten to
  * type="tj360/delay" and started on the visitor's first scroll, tap, key or
- * mouse move, or after TJ360_DELAY_MS, whichever comes first. Inline calls such as
+ * mouse move (TJ360_DELAY_MS > 0 adds a timer fallback; off since a 6 s timer
+ * fired inside Google's phone test and cost /jobs/ and job pages 15-30 points). Inline calls such as
  * (adsbygoogle = window.adsbygoogle || []).push({}) and the gtag() queue only
  * fill arrays, so nothing is lost: the scripts read the queue when they start.
  *
  * Undo: deactivate this snippet (site_ops.py delay-3p-off), then purge the cache.
  */
 if ( ! defined( 'TJ360_DELAY_MS' ) ) {
-    define( 'TJ360_DELAY_MS', 6000 );
+    define( 'TJ360_DELAY_MS', 0 );
 }
 
 add_action( 'template_redirect', function () {
@@ -43,7 +44,7 @@ add_action( 'template_redirect', function () {
             . 'for(var i=0;i<o.attributes.length;i++){var a=o.attributes[i];if(a.name!=="type"&&a.name!=="data-tj360-src")s.setAttribute(a.name,a.value);}'
             . 's.src=o.getAttribute("data-tj360-src");s.async=true;o.parentNode.replaceChild(s,o);});}'
             . '["scroll","touchstart","pointerdown","keydown","mousemove","wheel"].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});'
-            . 'setTimeout(go,' . (int) TJ360_DELAY_MS . ');})();</script>';
+            . ( TJ360_DELAY_MS > 0 ? 'setTimeout(go,' . (int) TJ360_DELAY_MS . ');' : '' ) . '})();</script>';
         return preg_replace( '#</body>#i', $loader . '</body>', $html, 1 );
     } );
 }, 0 );
