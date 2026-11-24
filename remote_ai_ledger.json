@@ -246,6 +246,42 @@
   "title": "Technical Content Writer (Contract)",
   "v": 3
  },
+ "emp:handshake:4d20aa8c6163a2a4": {
+  "listing": 188765,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Enterprise Customer Success Manager",
+  "v": 3
+ },
+ "emp:handshake:5281eade305afbe7": {
+  "listing": 188761,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Strategic Account Executive",
+  "v": 3
+ },
+ "emp:handshake:6d9e530a8a411d89": {
+  "listing": 188759,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Revenue Operations Manager",
+  "v": 3
+ },
+ "emp:handshake:937bb96aa6e6977c": {
+  "listing": 188763,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Member of Technical Staff, Post-Training",
+  "v": 3
+ },
  "emp:prolific:0555c40725c6fe6a": {
   "listing": 188677,
   "post": null,
@@ -774,6 +810,15 @@
   "title": "Pharmaceutical R&D Domain Expert",
   "v": 3
  },
+ "list_AAABoBt9DOoFFFxe6OhHDYhe": {
+  "listing": 188770,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Domain Expert",
+  "v": 3
+ },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
   "listing": 187705,
   "post": 187703,
@@ -906,6 +951,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Excel Expert \u2014 General",
+  "v": 3
+ },
+ "list_AAABoJf8KuWQJj-RjEBPibPw": {
+  "listing": 188769,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Finance",
   "v": 3
  },
  "list_AAABoJgYdke25i__9elOAaFG": {
@@ -1412,8 +1466,9 @@
   "listing": 188487,
   "post": 188485,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Infectious Disease Physician",
   "v": 3
  },
@@ -1421,8 +1476,9 @@
   "listing": 188484,
   "post": 188482,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Nephrologist",
   "v": 3
  },
@@ -1430,8 +1486,9 @@
   "listing": 188481,
   "post": 188479,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Rheumatologist",
   "v": 3
  },
@@ -1439,8 +1496,9 @@
   "listing": 188478,
   "post": 188476,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Obstetrician-Gynecologist (OB/GYN)",
   "v": 3
  },
@@ -1448,8 +1506,9 @@
   "listing": 188475,
   "post": 188473,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Critical Care Physician",
   "v": 3
  },
@@ -1457,8 +1516,9 @@
   "listing": 188472,
   "post": 188470,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "General Surgeon",
   "v": 3
  },
@@ -1466,8 +1526,9 @@
   "listing": 188466,
   "post": 188464,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Dermatologist",
   "v": 3
  },
@@ -1475,8 +1536,9 @@
   "listing": 188463,
   "post": 188461,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Orthopedic Surgeon",
   "v": 3
  },
@@ -1484,8 +1546,9 @@
   "listing": 188460,
   "post": 188458,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Anesthesiologist",
   "v": 3
  },
@@ -1493,8 +1556,9 @@
   "listing": 188457,
   "post": 188455,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Cardiologist",
   "v": 3
  },
@@ -1502,8 +1566,9 @@
   "listing": 188454,
   "post": 188452,
   "published": "2026-11-21",
+  "retired": "2026-11-24",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Radiologist",
   "v": 3
  },
@@ -1695,6 +1760,60 @@
   "src": "mercor",
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
+  "v": 3
+ },
+ "list_AAABoeIksoinQkS__UxOZ7G1": {
+  "listing": 188760,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "AI Evaluation Rubric Reviewer",
+  "v": 3
+ },
+ "list_AAABoeb5OZKJV5XRwMBNPbUW": {
+  "listing": 188768,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Expert (FP&A) \u2013 EMEA",
+  "v": 3
+ },
+ "list_AAABoeb5W6iV0vheSypOfY29": {
+  "listing": 188767,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Expert (FP&A) \u2013 APAC",
+  "v": 3
+ },
+ "list_AAABoeeVJDIM_xNOuG9KNotk": {
+  "listing": 188766,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Wealth Management",
+  "v": 3
+ },
+ "list_AAABoeeVLqg0v2SC7nlDSZh8": {
+  "listing": 188764,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Commercial Banking",
+  "v": 3
+ },
+ "list_AAABoeeVOPd2MZJP3VFDYYiZ": {
+  "listing": 188762,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Asset Management",
   "v": 3
  },
  "list_AAABoeeVQo23tJ87RW1FYagy": {
