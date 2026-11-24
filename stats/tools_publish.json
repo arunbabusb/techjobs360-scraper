@@ -1,0 +1,40 @@
+{
+ "checked_at": "2026-11-24T11:52:35+00:00",
+ "dry_run": true,
+ "pages": {
+  "in-hand-salary-calculator": {
+   "id": 20489,
+   "action": "updated",
+   "old_chars": 107712,
+   "new_chars": 16225
+  },
+  "tech-salary-calculator": {
+   "id": 19881,
+   "action": "updated",
+   "old_chars": 107712,
+   "new_chars": 13911
+  },
+  "remote-income-calculator": {
+   "id": null,
+   "action": "created",
+   "new_chars": 13737
+  },
+  "notice-period-calculator": {
+   "id": null,
+   "action": "created",
+   "new_chars": 8506
+  },
+  "gratuity-calculator": {
+   "id": null,
+   "action": "created",
+   "new_chars": 7174
+  },
+  "salary-tools": {
+   "id": 169714,
+   "action": "updated",
+   "old_chars": 6273,
+   "new_chars": 1311
+  }
+ },
+ "menu_added": []
+}
