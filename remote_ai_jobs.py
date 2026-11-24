@@ -112,7 +112,7 @@ MICRO1_DOMAINS = {
 
 PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.micro1.ai",
                   "AfterQuery": "https://www.afterquery.com", "Snorkel AI": "https://snorkel.ai",
-                  "Prolific": "https://www.prolific.com"}
+                  "Prolific": "https://www.prolific.com", "Handshake": "https://joinhandshake.com"}
 
 # AI companies hiring remote staff on their own public job boards (Arun, 23 Nov
 # 2026: "Yes to AfterQuery, Snorkel AI and Prolific"). No referral link: Apply goes
@@ -123,6 +123,9 @@ EMPLOYER_BOARDS = [
     {"key": "afterquery", "name": "AfterQuery", "ats": "ashby", "token": "afterquery"},
     {"key": "snorkelai", "name": "Snorkel AI", "ats": "greenhouse", "token": "snorkelai"},
     {"key": "prolific", "name": "Prolific", "ats": "greenhouse", "token": "prolific"},
+    # Handshake (Arun, 24 Nov). Its India roles come in through ats_companies.json
+    # like any employer board, so this path takes only the remote roles outside India.
+    {"key": "handshake", "name": "Handshake", "ats": "ashby", "token": "handshake", "india_via_main": True},
 ]
 EMPLOYER_PER_RUN = 4   # new employer roles a run, at most, shared across the three
 APPLY_STEPS = {
@@ -721,6 +724,8 @@ def employer_job(board, row):
     loc = (row.get("location") or "").strip()
     remote = row.get("work_mode") == "Remote" or "remote" in loc.lower()
     if not remote or re.search(r"(?i)hybrid|on-?site|in-office", loc):
+        return None
+    if board.get("india_via_main") and "india" in loc.lower():
         return None
     # Any country (Arun, 23 Nov 2026: "Include US/UK roles also"); the page and
     # the listing's location say where the role is open.
