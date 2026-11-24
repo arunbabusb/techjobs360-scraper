@@ -1,0 +1,69 @@
+<style>{{CSS}}</style>
+<div class="tjc" id="tjc-notice">
+<p class="tjc-lead">Resigning? Find your last working day, and how much it costs to buy out the rest of your notice period if your new employer wants you sooner. Check the exact rules in your offer letter or HR policy: companies differ on whether buyout uses basic or gross pay. Nothing you type leaves your browser.</p>
+<div class="tjc-grid">
+ <div class="tjc-card">
+  <h2>Your notice</h2>
+  <label for="np-date">Date you resign</label>
+  <input id="np-date" type="date">
+  <label for="np-days">Notice period</label>
+  <select id="np-days"><option value="15">15 days</option><option value="30">30 days (1 month)</option><option value="60">60 days (2 months)</option><option value="90" selected>90 days (3 months)</option><option value="custom">Other…</option></select>
+  <div id="np-custombox" hidden><label for="np-custom">Notice period (days)</label><input id="np-custom" type="number" min="1" step="1" value="45"></div>
+  <label for="np-leave">Leave you can set off against notice (days) <small>only if your policy allows</small></label>
+  <input id="np-leave" type="number" min="0" step="1" value="0">
+  <h2 style="margin-top:20px">Buyout</h2>
+  <label for="np-join">Date your new job wants you to start <small>optional</small></label>
+  <input id="np-join" type="date">
+  <div class="tjc-row">
+   <div><label for="np-pay">Monthly pay used for buyout (₹)</label><input id="np-pay" type="number" min="0" step="1000" value="50000"></div>
+   <div><label for="np-basis">That pay is</label><select id="np-basis"><option value="basic" selected>Basic pay</option><option value="gross">Gross pay</option></select></div>
+  </div>
+  <label for="np-div">Day rate</label>
+  <select id="np-div"><option value="30" selected>Monthly pay ÷ 30</option><option value="26">Monthly pay ÷ 26 (working days)</option><option value="31">Monthly pay ÷ days in that month</option></select>
+ </div>
+ <div class="tjc-card" aria-live="polite">
+  <div class="tjc-big"><div class="k">Last working day</div><div class="v" id="np-last">—</div><div class="s" id="np-lastnote">—</div></div>
+  <table>
+   <tr><td>Days to buy out</td><td class="r" id="np-bdays">—</td></tr>
+   <tr><td>Day rate</td><td class="r" id="np-rate">—</td></tr>
+   <tr class="tot"><td>Buyout amount</td><td class="r" id="np-amt">—</td></tr>
+  </table>
+  <div class="tjc-note" id="np-note">Pick the date your new job wants you to start to see the buyout.</div>
+ </div>
+</div>
+<div class="tjc-sec">
+ <h2>Good to know</h2>
+ <details><summary>Who pays the buyout?</summary><p>Usually you pay your current employer (it is deducted from your final settlement), and many new employers reimburse it if you ask. Get the reimbursement written into the offer letter.</p></details>
+ <details><summary>Is the buyout amount taxable?</summary><p>Notice pay you give up is recovered from your salary. Whether it reduces your taxable salary is contested, so ask for it to be shown as a recovery in your Form 16 and check with a tax adviser.</p></details>
+ <details><summary>Can my employer refuse early release?</summary><p>Yes. Buyout and leave set-off are at the employer's discretion unless your contract says otherwise. Ask HR in writing as soon as you resign.</p></details>
+ <details><summary>When will I get my final settlement?</summary><p>Under the new labour codes, wages due must be paid within two working days of the last working day after resignation. In practice full and final settlement often takes longer; ask HR for a date.</p></details>
+</div>
+<p class="tjc-links">More free tools: {{TOOLS_LINKS}}</p>
+</div>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var inr=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+ var fmt=function(d){return d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+ var iso=function(d){return d.toISOString().slice(0,10)};
+ var today=new Date(); today.setHours(12,0,0,0); $('np-date').value=iso(today);
+ function parse(v){if(!v)return null;var p=v.split('-');return new Date(+p[0],+p[1]-1,+p[2],12)}
+ function run(){
+  var sel=$('np-days').value; $('np-custombox').hidden=sel!=='custom';
+  var days=sel==='custom'?(+$('np-custom').value||0):+sel, leave=+$('np-leave').value||0;
+  var start=parse($('np-date').value); if(!start){return}
+  var serve=Math.max(0,days-leave), last=new Date(start); last.setDate(last.getDate()+serve-1);
+  $('np-last').textContent=fmt(last);
+  $('np-lastnote').textContent=serve+' days counted from the day you resign'+(leave?' ('+leave+' days of leave set off)':'')+'. Some companies count from the next day — then it is one day later.';
+  var join=parse($('np-join').value), pay=+$('np-pay').value||0, div=$('np-div').value;
+  if(!join){$('np-bdays').textContent='—';$('np-rate').textContent='—';$('np-amt').textContent='—';$('np-note').textContent='Pick the date your new job wants you to start to see the buyout.';return}
+  var newLast=new Date(join); newLast.setDate(newLast.getDate()-1);
+  var bdays=Math.max(0,Math.round((last-newLast)/86400000));
+  var rate=div==='31'?pay/new Date(newLast.getFullYear(),newLast.getMonth()+1,0).getDate():pay/(+div);
+  $('np-bdays').textContent=bdays+' days'; $('np-rate').textContent=inr(rate)+' / day'; $('np-amt').textContent=inr(rate*bdays);
+  $('np-note').textContent=bdays?('Leaving on '+fmt(newLast)+' instead of '+fmt(last)+'. Buyout based on '+($('np-basis').value==='basic'?'basic':'gross')+' pay.'):'Your notice ends before the new joining date: no buyout needed.';
+ }
+ document.querySelectorAll('#tjc-notice input,#tjc-notice select').forEach(function(e){e.addEventListener('input',run)});
+ run();
+})();
+</script>
