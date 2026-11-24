@@ -1058,7 +1058,11 @@ def main():
             rows = fetch_employer(board)
             jobs = [j for j in (employer_job(board, r) for r in rows) if j]
             live[src] = {j["id"] for j in jobs}
-            emp_new_all.extend(j for j in jobs if j["id"] not in ledger)
+            # Tech roles first; sales/HR/legal roles still come, just later.
+            non_tech = re.compile(r"(?i)recruit|talent|sales|marketing|gtm|account (?:executive|manager)|"
+                                  r"customer success|revenue|finance|counsel|legal|\bhr\b|people|workplace|communications")
+            emp_new_all.extend(sorted((j for j in jobs if j["id"] not in ledger),
+                                      key=lambda j: bool(non_tech.search(j["title"]))))
             msg = (f"{board['name']}: {len(rows)} open roles, {len(jobs)} remote, "
                    f"{sum(1 for j in jobs if j['id'] not in ledger)} not yet on the site.")
             log(msg)
