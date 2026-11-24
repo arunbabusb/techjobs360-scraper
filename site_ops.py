@@ -2394,10 +2394,6 @@ def apify_days(args):
                                    "Temporary Apify scrape-days check. Safe to delete.",
                                    lambda: _req("POST", "/tj360/v1/apify-days", body)[0])
     res["temp_snippet"] = snip
-    conf = res.get("conf") or {}
-    keys = ("img_optm-auto", "img_optm-webp", "media-lqip", "media-vpi", "optm-ccss_per_url", "optm-css_async", "optm-ucss", "cdn-quic")
-    log("QUIC.cloud services: " + ", ".join(f"{k}={conf.get(k)!r}" for k in keys if k in conf))
-    log("QUIC.cloud account: " + json.dumps(res.get("cloud", {}), ensure_ascii=False)[:1500])
     res["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     res["dry_run"] = not body
     path = os.path.join(os.path.dirname(STATS_PATH), "apify_days.json")
@@ -2474,6 +2470,10 @@ def ls_conf(args):
     res, snip = _with_temp_snippet(LSCONF_NAME, LSCONF_CODE, "Temporary LiteSpeed settings read/set. Safe to delete.",
                                    lambda: _req("POST", "/tj360/v1/ls-conf", body, timeout=120)[0])
     res["temp_snippet"] = snip
+    conf = res.get("conf") or {}
+    keys = ("img_optm-auto", "img_optm-webp", "media-lqip", "media-vpi", "optm-ccss_per_url", "optm-css_async", "optm-ucss", "cdn-quic")
+    log("QUIC.cloud services: " + ", ".join(f"{k}={conf.get(k)!r}" for k in keys if k in conf))
+    log("QUIC.cloud account: " + json.dumps(res.get("cloud", {}), ensure_ascii=False)[:1500])
     res["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     path = os.path.join(os.path.dirname(STATS_PATH), "ls_conf.json")
     with open(path, "w", encoding="utf-8") as f:
