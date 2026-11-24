@@ -2752,7 +2752,7 @@ CARDS_NAME = "TJ360 - category job cards"
 
 
 
-REMOTE_AI_COMPANIES = {"mercor", "alignerr", "micro1", "afterquery", "snorkel ai", "prolific"}
+REMOTE_AI_COMPANIES = {"mercor", "alignerr", "micro1", "afterquery", "snorkel ai", "prolific", "handshake"}
 
 
 def draft_remote_dupes(args):
