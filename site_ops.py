@@ -3016,12 +3016,35 @@ def delay_3p_off(args):
     log(f"Delay snippet: {'switched off' if existing else 'not installed'}.")
 
 
+def page_dump(args):
+    """Read-only: save the raw content of pages (TJ360_PAGES, comma-separated slugs) and any snippet
+    whose code mentions one of TJ360_FIND (comma-separated) to stats/pages/. For reviewing tools before a rewrite."""
+    slugs = [x.strip() for x in (os.getenv("TJ360_PAGES") or "in-hand-salary-calculator,tech-salary-calculator,cv-builder,salary-tools").split(",") if x.strip()]
+    finds = [x.strip().lower() for x in (os.getenv("TJ360_FIND") or "calculator,cv-builder,ctc").split(",") if x.strip()]
+    outdir = os.path.join(os.path.dirname(STATS_PATH), "pages")
+    os.makedirs(outdir, exist_ok=True)
+    for slug in slugs:
+        rows, _ = _req("GET", f"/wp/v2/pages?slug={slug}&context=edit&status=publish,draft,private&_fields=id,slug,status,link,title,content,template,meta,modified")
+        with open(os.path.join(outdir, f"{slug}.json"), "w", encoding="utf-8") as f:
+            json.dump(rows, f, ensure_ascii=False, indent=1)
+        log(f"page {slug}: {len(rows)} found" + (f", {len((rows[0].get('content') or {}).get('raw') or '')} chars" if rows else ""))
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    hits = []
+    for x in snippets:
+        code = (x.get("code") or "")
+        if any(f in code.lower() for f in finds):
+            hits.append({"id": x.get("id"), "name": x.get("name"), "active": x.get("active"), "code": code})
+    with open(os.path.join(outdir, "snippets_matching.json"), "w", encoding="utf-8") as f:
+        json.dump(hits, f, ensure_ascii=False, indent=1)
+    log(f"{len(hits)} snippets mention {finds}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3031,7 +3054,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump}[args.task](args)
 
 
 if __name__ == "__main__":
