@@ -2394,6 +2394,10 @@ def apify_days(args):
                                    "Temporary Apify scrape-days check. Safe to delete.",
                                    lambda: _req("POST", "/tj360/v1/apify-days", body)[0])
     res["temp_snippet"] = snip
+    conf = res.get("conf") or {}
+    keys = ("img_optm-auto", "img_optm-webp", "media-lqip", "media-vpi", "optm-ccss_per_url", "optm-css_async", "optm-ucss", "cdn-quic")
+    log("QUIC.cloud services: " + ", ".join(f"{k}={conf.get(k)!r}" for k in keys if k in conf))
+    log("QUIC.cloud account: " + json.dumps(res.get("cloud", {}), ensure_ascii=False)[:1500])
     res["checked_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     res["dry_run"] = not body
     path = os.path.join(os.path.dirname(STATS_PATH), "apify_days.json")
@@ -2439,6 +2443,18 @@ add_action( 'rest_api_init', function () {
                 $out['after'] = array_intersect_key( $after, $set );
             } else {
                 $out['conf'] = $read();
+            }
+            // QUIC.cloud link and service status; credentials are hidden.
+            foreach ( array( 'litespeed.cloud._summary', 'litespeed.img_optm._summary' ) as $opt ) {
+                $v = get_option( $opt, null );
+                if ( is_string( $v ) ) { $j = json_decode( $v, true ); if ( is_array( $j ) ) { $v = $j; } }
+                if ( is_array( $v ) ) {
+                    foreach ( $v as $k => $x ) {
+                        if ( preg_match( '/token|key|secret|pass|hash|sign|pk_|sk_|salt|auth/i', (string) $k ) ) { $v[ $k ] = ( $x === '' || $x === null ) ? '(empty)' : '(set, hidden)'; }
+                        elseif ( 'ips' === $k || 'mini_html' === $k ) { $v[ $k ] = '(' . ( is_array( $x ) ? count( $x ) : 1 ) . ' items)'; }
+                    }
+                }
+                $out['cloud'][ $opt ] = $v;
             }
             return $out;
         },
