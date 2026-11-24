@@ -83,7 +83,7 @@ DOMAINS = {
     "linkedin": "linkedin.com", "cred": "cred.club", "slice": "sliceit.com",
     "rightwayhealthcare": "rightwayhealthcare.com", "houserx": "houserx.com",
     # Remote AI work platforms (remote_ai_jobs.py)
-    "mercor": "mercor.com", "micro1": "micro1.ai", "ethos": "askethos.com", "g2i": "g2i.co",
+    "mercor": "mercor.com", "micro1": "micro1.ai", "ethos": "askethos.com", "begun": "begun.com", "g2i": "g2i.co",
     # Workday employers (ats_companies.json)
     "nvidia": "nvidia.com", "adobe": "adobe.com", "salesforce": "salesforce.com",
     "intel": "intel.com", "paypal": "paypal.com",
