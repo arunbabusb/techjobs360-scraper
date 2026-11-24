@@ -3071,8 +3071,10 @@ def tools_publish(args):
         if rows:
             pid = rows[0]["id"]
             old = (rows[0].get("content") or {}).get("raw") or ""
-            with open(f"backups/pages/{slug}-{day}.html", "w", encoding="utf-8") as f:
-                f.write(old)
+            bpath = f"backups/pages/{slug}-{day}.html"
+            if not os.path.exists(bpath):   # never overwrite the first (pre-change) copy
+                with open(bpath, "w", encoding="utf-8") as f:
+                    f.write(old)
             if not args.dry_run:
                 _req("POST", f"/wp/v2/pages/{pid}", {"content": built[slug]}, timeout=120)
             result["pages"][slug] = {"id": pid, "action": "updated", "old_chars": len(old), "new_chars": len(built[slug])}
