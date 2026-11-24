@@ -264,6 +264,15 @@
   "title": "Participant Recruitment Partner/Sourcer",
   "v": 3
  },
+ "emp:prolific:4adcc4567cffcb07": {
+  "listing": 188737,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Senior Product Marketing Manager, Sales Enablement (AI & Research)",
+  "v": 3
+ },
  "emp:prolific:4bff637dcbd7ade7": {
   "listing": 188686,
   "post": null,
@@ -309,6 +318,15 @@
   "title": "Director of AI Research",
   "v": 3
  },
+ "emp:prolific:a8744b78c443c992": {
+  "listing": 188733,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Senior Product Engineer II",
+  "v": 3
+ },
  "emp:prolific:bcd2d9a97c8d826a": {
   "listing": 188706,
   "post": null,
@@ -325,6 +343,15 @@
   "src": "emp:prolific",
   "status": "live",
   "title": "Analytics Engineer",
+  "v": 3
+ },
+ "emp:prolific:e2e5a601e84f2f53": {
+  "listing": 188735,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Senior Product Marketing Manager, AI (Frontier Labs & Enterprise)",
   "v": 3
  },
  "emp:snorkelai:aad3ef530839787f": {
@@ -416,6 +443,24 @@
   "title": "Software Engineer \u2014 Agentic Search Systems",
   "v": 3
  },
+ "list_AAABn7y1ZuugFnqTDzVOOb7u": {
+  "listing": 188736,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Atomic Layer Deposition (ALD) Experts",
+  "v": 3
+ },
+ "list_AAABn7y1hc_w_rS_H_hIF6Zt": {
+  "listing": 188734,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Inorganic Materials, Semiconductor & Superconductor Experts",
+  "v": 3
+ },
  "list_AAABn8s_5pBqtFNJEKBJyrdM": {
   "listing": 187696,
   "post": 187694,
@@ -458,6 +503,15 @@
   "src": "mercor",
   "status": "live",
   "title": "LLM Research Scientist (Pre-training & Computer Vision & Adversarial Robustness)",
+  "v": 3
+ },
+ "list_AAABn9frMRn_uyjbOmxIjp8i": {
+  "listing": 188738,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Medicare Advantage Brokers Survey \u2013 Agent & Enrollment Insights",
   "v": 3
  },
  "list_AAABnHwUEBQJcy230-lMq6-9": {
@@ -627,6 +681,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Preclinical R&D Expert \u2013 ADC & Bispecifics",
+  "v": 3
+ },
+ "list_AAABn_cmmRN6Ktqn67xMZ56E": {
+  "listing": 188741,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Private Equity & Venture Capital - Finance Domain Expert",
+  "v": 3
+ },
+ "list_AAABn_cnGneX3MsXDwZIK5rB": {
+  "listing": 188740,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Investment Banking & M&A - Finance Domain Expert",
   "v": 3
  },
  "list_AAABn_hJu3e9hgqimAtByK05": {
@@ -1279,7 +1351,8 @@
   "listing": 187690,
   "post": 187688,
   "published": "2026-11-17",
-  "status": "live",
+  "retired": "2026-11-24",
+  "status": "retired",
   "title": "Customer Experience Operations (India)",
   "v": 3
  },
@@ -1434,6 +1507,15 @@
   "title": "Radiologist",
   "v": 3
  },
+ "list_AAABoX8yFU3zRlBRS-lJBaPO": {
+  "listing": 188739,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "(US Only) iPhone Users: Earn Money for Sharing Your Fitness Data",
+  "v": 3
+ },
  "list_AAABoYQqZfrpr7vPO4JFA62D": {
   "listing": 188376,
   "post": 188374,
@@ -1560,6 +1642,15 @@
   "title": "Mechanical / CAD Engineer",
   "v": 3
  },
+ "list_AAABocIjT4I9rt3yNzZPmZpw": {
+  "listing": 188742,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Domain Expert",
+  "v": 3
+ },
  "list_AAABocIjXAmzfoIQVvRAl5UN": {
   "listing": 188645,
   "post": null,
@@ -1604,6 +1695,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
+  "v": 3
+ },
+ "list_AAABoeeVQo23tJ87RW1FYagy": {
+  "listing": 188744,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Investment Banking",
+  "v": 3
+ },
+ "list_AAABoeeVTHt-o7DZROFJ_IM5": {
+  "listing": 188743,
+  "post": null,
+  "published": "2026-11-24",
+  "src": "mercor",
+  "status": "live",
+  "title": "Excel Expert \u2014 Private Equity",
   "v": 3
  },
  "list_AAABoeqolT5tlmjFO69CV5TO": {
