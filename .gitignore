@@ -9,3 +9,6 @@ publish_jobs_test.py
 
 # Apify run-claim record (per-checkout runtime state, not source)
 .apify_pending_run.json
+
+# Built tool pages (tools_pages/build.py output)
+tools_pages/out/
