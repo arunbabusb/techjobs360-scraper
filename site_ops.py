@@ -3039,12 +3039,85 @@ def page_dump(args):
     log(f"{len(hits)} snippets mention {finds}")
 
 
+TOOL_PAGES = {
+    "in-hand-salary-calculator": None,   # existing pages keep their titles
+    "tech-salary-calculator": None,
+    "remote-income-calculator": "Remote Income Calculator: US$ Pay to Rupees After Tax",
+    "notice-period-calculator": "Notice Period and Buyout Calculator",
+    "gratuity-calculator": "Gratuity Calculator (New Labour Codes)",
+    "salary-tools": None,
+}
+TOOL_MENU = [("Salary Hike Calculator", "tech-salary-calculator"), ("Remote Income Calculator", "remote-income-calculator"),
+             ("Notice Period Calculator", "notice-period-calculator"), ("Gratuity Calculator", "gratuity-calculator")]
+
+
+def tools_publish(args):
+    """Publish the salary tools built by tools_pages/build.py (Arun asked 24 Nov 2026).
+
+    Existing pages: content replaced, old content saved to backups/pages/<slug>-<date>.html
+    first (undo: paste it back). New pages are created and published. Missing tool links are
+    added under the "Salary & Tools" menu item. Then the cache is purged.
+    """
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools_pages"))
+    import build as tools_build
+    built = tools_build.build()
+    built["salary-tools"] = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools_pages", "salary-tools.html"),
+                                 encoding="utf-8").read()
+    os.makedirs("backups/pages", exist_ok=True)
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    result = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run), "pages": {}}
+    for slug, title in TOOL_PAGES.items():
+        rows, _ = _req("GET", f"/wp/v2/pages?slug={slug}&context=edit&status=publish,draft&_fields=id,link,status,content")
+        if rows:
+            pid = rows[0]["id"]
+            old = (rows[0].get("content") or {}).get("raw") or ""
+            with open(f"backups/pages/{slug}-{day}.html", "w", encoding="utf-8") as f:
+                f.write(old)
+            if not args.dry_run:
+                _req("POST", f"/wp/v2/pages/{pid}", {"content": built[slug]}, timeout=120)
+            result["pages"][slug] = {"id": pid, "action": "updated", "old_chars": len(old), "new_chars": len(built[slug])}
+        else:
+            if not args.dry_run:
+                page, _ = _req("POST", "/wp/v2/pages", {"title": title, "slug": slug, "content": built[slug], "status": "publish"}, timeout=120)
+                pid = page["id"]
+            else:
+                pid = None
+            result["pages"][slug] = {"id": pid, "action": "created", "new_chars": len(built[slug])}
+        log(f"{slug}: {result['pages'][slug]['action']}{' (dry run)' if args.dry_run else ''}")
+    # Menu: add missing tool links under "Salary & Tools".
+    menus, _ = _req("GET", "/wp/v2/menus")
+    added = []
+    for m in menus or []:
+        items = _get_all(f"/wp/v2/menu-items?menus={m['id']}")
+        parent = next((i for i in items if html.unescape((i.get("title") or {}).get("rendered") or "").strip().lower()
+                       in ("salary & tools", "salary &amp; tools")), None)
+        if not parent:
+            continue
+        kids = [i for i in items if i.get("parent") == parent["id"]]
+        have = {(i.get("url") or "").rstrip("/").split("/")[-1] for i in kids}
+        order = max([i.get("menu_order") or 0 for i in kids] or [0])
+        for label, slug in TOOL_MENU:
+            if slug in have:
+                continue
+            order += 1
+            if not args.dry_run:
+                _req("POST", "/wp/v2/menu-items", {"title": label, "type": "custom", "url": f"{WP_URL.rstrip('/')}/{slug}/",
+                                                    "menus": m["id"], "parent": parent["id"], "menu_order": order, "status": "publish"})
+            added.append(f"{m.get('name')}: {label}")
+    result["menu_added"] = added
+    log(f"Menu items {'to add' if args.dry_run else 'added'}: {added}")
+    with open(os.path.join(os.path.dirname(STATS_PATH), "tools_publish.json"), "w", encoding="utf-8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=1)
+    if not args.dry_run:
+        purge_cache(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3054,7 +3127,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish}[args.task](args)
 
 
 if __name__ == "__main__":

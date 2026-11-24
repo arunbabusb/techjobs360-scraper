@@ -122,6 +122,9 @@ TARGET_MENU = [
         {"title": "In-Hand Salary Calculator", "path": "/in-hand-salary-calculator/"},
         {"title": "CTC Hike Calculator", "path": "/tech-salary-calculator/"},
         {"title": "ATS CV Builder", "path": "/cv-builder/"},
+        {"title": "Remote Income Calculator", "path": "/remote-income-calculator/"},
+        {"title": "Notice Period Calculator", "path": "/notice-period-calculator/"},
+        {"title": "Gratuity Calculator", "path": "/gratuity-calculator/"},
     ]},
     {"title": "Career Guide", "cat": "career-guide"},
 ]

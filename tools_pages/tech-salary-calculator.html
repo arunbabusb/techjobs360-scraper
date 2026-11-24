@@ -1,0 +1,79 @@
+<style>{{CSS}}</style>
+<div class="tjc" id="tjc-hike">
+<p class="tjc-lead">Got a new offer or a raise? A 30% hike on CTC is rarely a 30% rise in what lands in your bank account. Compare your current pay and the new offer as monthly take-home, after PF, professional tax and income tax (FY 2025-26 and FY 2026-27 rules). Nothing you type leaves your browser.</p>
+<div class="tjc-grid">
+ <div class="tjc-card">
+  <h2>Current and new pay</h2>
+  <label for="hk-now">Current annual CTC (₹)</label>
+  <input id="hk-now" type="number" inputmode="numeric" min="0" step="10000" value="800000">
+  <div class="tjc-row">
+   <div><label for="hk-mode">New pay as</label><select id="hk-mode"><option value="pct" selected>Hike %</option><option value="ctc">New CTC (₹)</option></select></div>
+   <div><label for="hk-val" id="hk-val-l">Hike %</label><input id="hk-val" type="number" min="0" step="1" value="30"></div>
+  </div>
+  <div class="tjc-chips" id="hk-chips"><button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30">30%</button><button type="button" data-v="50">50%</button><button type="button" data-v="100">100%</button></div>
+  <label for="hk-var">Variable pay in the new offer (₹ a year)</label>
+  <input id="hk-var" type="number" min="0" step="10000" value="0">
+  <div class="tjc-row">
+   <div><label for="hk-basic">Basic pay</label><select id="hk-basic"><option value="50" selected>50% of fixed</option><option value="40">40%</option><option value="45">45%</option></select></div>
+   <div><label for="hk-city">City</label><select id="hk-city"><option value="1">Metro</option><option value="0" selected>Non-metro</option></select></div>
+  </div>
+  <div class="tjc-row">
+   <div><label for="hk-pf">PF</label><select id="hk-pf"><option value="full" selected>12% of basic</option><option value="cap">₹1,800 / month</option><option value="none">No PF</option></select></div>
+   <div><label for="hk-pt">Professional tax</label><select id="hk-pt"><option value="2500" selected>≈₹2,500 a year</option><option value="2400">≈₹2,400 a year</option><option value="0">None</option></select></div>
+  </div>
+  <label for="hk-regime">Tax regime</label><select id="hk-regime"><option value="new" selected>New regime</option><option value="old">Old regime (standard deduction only)</option></select>
+ </div>
+ <div class="tjc-card" aria-live="polite">
+  <div class="tjc-big"><div class="k">Monthly take-home goes up by</div><div class="v" id="hk-diff">—</div><div class="s" id="hk-pct">—</div></div>
+  <table>
+   <tr><th></th><th class="r">Now</th><th class="r">New</th></tr>
+   <tr><td>CTC</td><td class="r" id="hk-c1">—</td><td class="r" id="hk-c2">—</td></tr>
+   <tr><td>Gross pay / month</td><td class="r" id="hk-g1">—</td><td class="r" id="hk-g2">—</td></tr>
+   <tr><td>Income tax / year</td><td class="r" id="hk-t1">—</td><td class="r" id="hk-t2">—</td></tr>
+   <tr class="tot"><td>Take-home / month</td><td class="r" id="hk-n1">—</td><td class="r" id="hk-n2">—</td></tr>
+  </table>
+  <div class="tjc-note" id="hk-note"></div>
+ </div>
+</div>
+<div class="tjc-sec">
+ <h2>What different hikes are worth to you</h2>
+ <div class="tjc-scroll"><table id="hk-table"><tr><th>Hike on CTC</th><th class="r">New CTC</th><th class="r">Take-home / month</th><th class="r">Rise in take-home</th></tr></table></div>
+ <p>Tax goes up in steps, so the rise in take-home is usually a few points lower than the hike on CTC once your income crosses ₹12 lakh. Variable pay in the new offer is only worth something if it is actually paid, so compare the fixed part too.</p>
+</div>
+<div class="tjc-sec">
+ <h2>Before you accept</h2>
+ <details><summary>Joining bonus and relocation</summary><p>A one-time joining bonus is taxed as salary in the year you receive it and often has to be repaid if you leave within a year. Leave it out of the CTC comparison and treat it separately.</p></details>
+ <details><summary>Notice period buyout</summary><p>If the new employer wants you to join early, check who pays the buyout. Our <a href="/notice-period-calculator/">notice period calculator</a> works out the last working day and the buyout amount.</p></details>
+ <details><summary>Stock (RSUs/ESOPs)</summary><p>Stock is usually part of CTC but vests over years and its value moves. Compare offers on cash pay first.</p></details>
+</div>
+<p class="tjc-links">More free tools: {{TOOLS_LINKS}}</p>
+</div>
+<script>{{ENGINE}}
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var inr=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+ function opts(ctc,variable){var pf=$('hk-pf').value;return {ctc:ctc,variable:variable,basicPct:$('hk-basic').value,metro:$('hk-city').value==='1',pfCapped:pf==='cap',noPF:pf==='none',ptYear:$('hk-pt').value,regime:$('hk-regime').value}}
+ function newCtc(now,pct){return now*(1+pct/100)}
+ function run(){
+  var now=+$('hk-now').value||0, mode=$('hk-mode').value, val=+$('hk-val').value||0;
+  $('hk-val-l').textContent=mode==='pct'?'Hike %':'New CTC (₹)'; $('hk-chips').hidden=mode!=='pct';
+  var nctc=mode==='pct'?newCtc(now,val):val, pct=now?((nctc-now)/now*100):0;
+  var a=tjInHand(opts(now,0)), b=tjInHand(opts(nctc,+$('hk-var').value||0));
+  var d=b.monthlyInHand-a.monthlyInHand;
+  $('hk-diff').textContent=(d>=0?'+':'−')+inr(Math.abs(d))+' / month';
+  $('hk-pct').textContent='A '+pct.toFixed(1)+'% rise in CTC is a '+(a.monthlyInHand?(d/a.monthlyInHand*100).toFixed(1):'0')+'% rise in monthly take-home.';
+  $('hk-c1').textContent=inr(now);$('hk-c2').textContent=inr(nctc);
+  $('hk-g1').textContent=inr(a.gross/12);$('hk-g2').textContent=inr(b.gross/12);
+  $('hk-t1').textContent=inr(a.tax.total);$('hk-t2').textContent=inr(b.tax.total);
+  $('hk-n1').textContent=inr(a.monthlyInHand);$('hk-n2').textContent=inr(b.monthlyInHand);
+  var v=+$('hk-var').value||0;
+  $('hk-note').textContent=v>0?('The new offer’s variable pay ('+inr(v)+' a year) is not in the monthly figure; after tax it adds roughly '+inr(b.annualInHand-b.monthlyInHand*12)+' when paid.'):'Monthly take-home excludes any variable pay or bonus.';
+  var t=$('hk-table'); while(t.rows.length>1)t.deleteRow(1);
+  [10,15,20,30,40,50,75,100].forEach(function(p){var c=newCtc(now,p),x=tjInHand(opts(c,0)),row=t.insertRow();
+   [p+'%',inr(c),inr(x.monthlyInHand),(a.monthlyInHand?((x.monthlyInHand-a.monthlyInHand)/a.monthlyInHand*100).toFixed(1):'0')+'%'].forEach(function(s,i){var c2=row.insertCell();c2.textContent=s;if(i)c2.className='r'})});
+ }
+ document.querySelectorAll('#tjc-hike input,#tjc-hike select').forEach(function(e){e.addEventListener('input',run)});
+ document.querySelectorAll('#hk-chips button').forEach(function(b){b.addEventListener('click',function(){$('hk-mode').value='pct';$('hk-val').value=b.getAttribute('data-v');run()})});
+ run();
+})();
+</script>
