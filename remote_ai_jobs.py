@@ -83,7 +83,7 @@ OLD_CATEGORY_SLUG = "remote-ai-jobs"   # first name, 17 Nov 2026; renamed in pla
 CATEGORY_DESC = ("Remote AI training and expert jobs open worldwide, India included, paid in US "
                  "dollars: software, data, engineering, finance, medicine, languages and more, "
                  "from Mercor, micro1 and similar platforms.")
-CONTENT_VERSION = 3                   # bump to re-render pages already published
+CONTENT_VERSION = 4                   # bump to re-render pages already published
 REMOTE_TECH_CATEGORY = 663          # existing "Remote Tech Jobs" post category
 REMOTE_JOB_TYPE = 51                # existing WP Job Manager "Remote" job type
 HUB_SLUG = "remote-ai-work"
