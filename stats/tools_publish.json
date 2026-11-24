@@ -1,40 +1,268 @@
 {
- "checked_at": "2026-11-24T11:53:43+00:00",
- "dry_run": false,
+ "checked_at": "2026-11-24T11:57:05+00:00",
+ "dry_run": true,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
-   "old_chars": 107712,
+   "old_chars": 16225,
    "new_chars": 16225
   },
   "tech-salary-calculator": {
    "id": 19881,
    "action": "updated",
-   "old_chars": 107712,
+   "old_chars": 13911,
    "new_chars": 13911
   },
   "remote-income-calculator": {
    "id": 188774,
-   "action": "created",
+   "action": "updated",
+   "old_chars": 13737,
    "new_chars": 13737
   },
   "notice-period-calculator": {
    "id": 188775,
-   "action": "created",
+   "action": "updated",
+   "old_chars": 8506,
    "new_chars": 8506
   },
   "gratuity-calculator": {
    "id": 188776,
-   "action": "created",
+   "action": "updated",
+   "old_chars": 7174,
    "new_chars": 7174
   },
   "salary-tools": {
    "id": 169714,
    "action": "updated",
-   "old_chars": 6273,
+   "old_chars": 1311,
    "new_chars": 1311
   }
  },
- "menu_added": []
+ "menu_added": [
+  "TechJobs360 Master Primary Menu: Remote Income Calculator",
+  "TechJobs360 Master Primary Menu: Notice Period Calculator",
+  "TechJobs360 Master Primary Menu: Gratuity Calculator"
+ ],
+ "menus_seen": [
+  {
+   "menu": "Career Tools",
+   "id": 265,
+   "items": 8,
+   "top": [
+    "Free ATS Resume & CV Builder for Tech Jobs | TechJobs360",
+    "Blog",
+    "Resumes",
+    "In-Hand Salary Calculator",
+    "Tech Interview Guide",
+    "Tech Salary Calculator"
+   ]
+  },
+  {
+   "menu": "Footer -Jobs",
+   "id": 11,
+   "items": 6,
+   "top": [
+    "Tech Interview Guide",
+    "Remote Work Guide",
+    "Resume Tips for Tech Professionals",
+    "Free ATS Resume & CV Builder for Tech Jobs | TechJobs360",
+    "Tech Salary Calculator"
+   ]
+  },
+  {
+   "menu": "Footer – Company",
+   "id": 13,
+   "items": 8,
+   "top": [
+    "About Us",
+    "Contact Us",
+    "Privacy Policy",
+    "Terms and Conditions",
+    "Disclaimer",
+    "Cookie Policy",
+    "Copyright & Takedown",
+    "Grievance Officer"
+   ]
+  },
+  {
+   "menu": "Footer – Employers",
+   "id": 12,
+   "items": 3,
+   "top": [
+    "Post a Job — Hire Top Tech Talent",
+    "Employer Login",
+    "Pricing"
+   ]
+  },
+  {
+   "menu": "footer-menu-neve-3",
+   "id": 215,
+   "items": 3,
+   "top": [
+    "Blog",
+    "Patterns",
+    "Typography"
+   ]
+  },
+  {
+   "menu": "Jobs",
+   "id": 26,
+   "items": 13,
+   "top": [
+    "All Jobs"
+   ]
+  },
+  {
+   "menu": "Jobs by Location",
+   "id": 76,
+   "items": 2,
+   "top": [
+    "Remote",
+    "Remote/Global"
+   ]
+  },
+  {
+   "menu": "Jobs by Role",
+   "id": 75,
+   "items": 17,
+   "top": [
+    "AI / ML",
+    "All others",
+    "Backend Development",
+    "Cloud & DevOps",
+    "Data Engineering",
+    "Data Science & AI",
+    "Engineering",
+    "Frontend Development",
+    "Full Stack Development",
+    "Hard Tech & Engineering",
+    "it",
+    "Mobile Development",
+    "Product & Design",
+    "QA & Testing",
+    "Security & Compliance"
+   ]
+  },
+  {
+   "menu": "Link Job Board Primary",
+   "id": 55,
+   "items": 33,
+   "top": [
+    "Home",
+    "Browse Jobs",
+    "Jobs by Role",
+    "Jobs by Location",
+    "Post a Job",
+    "Career Tools"
+   ]
+  },
+  {
+   "menu": "main",
+   "id": 238,
+   "items": 1,
+   "top": [
+    "Blog"
+   ]
+  },
+  {
+   "menu": "Main Menu",
+   "id": 282,
+   "items": 9,
+   "top": [
+    "Blog",
+    "Contact Us",
+    "Core Engineering Jobs in India",
+    "Free ATS Resume & CV Builder for Tech Jobs | TechJobs360",
+    "In-Hand Salary Calculator",
+    "Tech Career Hub — From Freshers to Senior Engineers.",
+    "Remote Tech Jobs Worldwide",
+    "Renewable energy jobs",
+    "Tech Salary Calculator"
+   ]
+  },
+  {
+   "menu": "main-neve-3",
+   "id": 216,
+   "items": 6,
+   "top": [
+    "Home",
+    "Blog",
+    "Patterns",
+    "Typography"
+   ]
+  },
+  {
+   "menu": "Pr",
+   "id": 10,
+   "items": 3,
+   "top": [
+    "All Jobs",
+    "Job Dashboard",
+    "Renewable energy jobs"
+   ]
+  },
+  {
+   "menu": "Primary Menu",
+   "id": 283,
+   "items": 16,
+   "top": [
+    "Home",
+    "Jobs",
+    "Contact TechJobs360",
+    "Home",
+    "Jobs",
+    "Home",
+    "Home",
+    "Jobs",
+    "Contact TechJobs360",
+    "Jobs",
+    "Contact",
+    "Contact TechJobs360"
+   ]
+  },
+  {
+   "menu": "TechJobs360 Master Primary Menu",
+   "id": 745,
+   "items": 31,
+   "top": [
+    "Tech Jobs",
+    "Remote Jobs",
+    "MNC Jobs",
+    "Jobs by City",
+    "Salary & Tools",
+    "Career Guide"
+   ]
+  },
+  {
+   "menu": "Tj Jobs By Location",
+   "id": 74,
+   "items": 6,
+   "top": [
+    "Remote/Global (3765)",
+    "Asia (661)",
+    "Europe (340)",
+    "North America (336)",
+    "Africa (74)",
+    "Oceania (62)"
+   ]
+  },
+  {
+   "menu": "Tj Jobs By Role",
+   "id": 73,
+   "items": 10,
+   "top": [
+    "Software Engineering (4222)",
+    "DevOps & Cloud (317)",
+    "Data Science & Analytics (192)",
+    "Marketing & Growth (179)",
+    "Product & Management (174)",
+    "Data Engineering (141)",
+    "Design & UX (92)",
+    "Mobile Development (35)",
+    "Cybersecurity (27)",
+    "QA & Testing (18)"
+   ]
+  }
+ ]
 }
