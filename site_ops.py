@@ -3085,10 +3085,12 @@ def tools_publish(args):
             result["pages"][slug] = {"id": pid, "action": "created", "new_chars": len(built[slug])}
         log(f"{slug}: {result['pages'][slug]['action']}{' (dry run)' if args.dry_run else ''}")
     # Menu: add missing tool links under "Salary & Tools".
-    menus, _ = _req("GET", "/wp/v2/menus")
-    added = []
+    menus, _ = _req("GET", "/wp/v2/menus?per_page=50")
+    added, seen = [], []
     for m in menus or []:
         items = _get_all(f"/wp/v2/menu-items?menus={m['id']}")
+        seen.append({"menu": m.get("name"), "id": m["id"], "items": len(items),
+                     "top": [html.unescape((i.get("title") or {}).get("rendered") or "") for i in items if not i.get("parent")][:15]})
         parent = next((i for i in items if html.unescape((i.get("title") or {}).get("rendered") or "").strip().lower()
                        in ("salary & tools", "salary &amp; tools")), None)
         if not parent:
@@ -3105,6 +3107,7 @@ def tools_publish(args):
                                                     "menus": m["id"], "parent": parent["id"], "menu_order": order, "status": "publish"})
             added.append(f"{m.get('name')}: {label}")
     result["menu_added"] = added
+    result["menus_seen"] = seen
     log(f"Menu items {'to add' if args.dry_run else 'added'}: {added}")
     with open(os.path.join(os.path.dirname(STATS_PATH), "tools_publish.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=1)
