@@ -4,7 +4,7 @@ name: Tell Google about new and closed jobs
 # imports and again in the evening. Keyless: no Google key is stored.
 on:
   schedule:
-    - cron: '23 6,14 * * *'
+    - cron: '23 14 * * *'
   workflow_dispatch:
 
 concurrency:
