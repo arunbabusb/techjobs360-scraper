@@ -1,0 +1,42 @@
+name: Install free job feeds on the site (runs by itself every 4 hours)
+
+on:
+  workflow_dispatch:
+    inputs:
+      enable:
+        description: "Switch the 4-hourly schedule on after the test run"
+        default: "yes"
+        type: choice
+        options: ["yes", "no"]
+  push:
+    branches: [main]
+    paths:
+      - "server_engine/tj360_free_feeds.php"
+      - "deploy_free_feeds.py"
+
+concurrency:
+  group: deploy-free-feeds
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check PHP syntax
+        run: |
+          pip install --quiet requests
+          python deploy_free_feeds.py --build-only /tmp/built.php
+          php -l /tmp/built.php
+      - name: Install, test and switch on
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: |
+          python deploy_free_feeds.py ${{ github.event.inputs.enable == 'no' && '--no-enable' || '' }}
