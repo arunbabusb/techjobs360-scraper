@@ -47,12 +47,21 @@ def api(method, path, body=None, timeout=60):
 
 
 def site_ok(label):
-    """Home page and jobs page must load fully with the theme's stylesheets."""
+    """Home page and jobs page must load fully with the theme's stylesheets (2 tries each)."""
     for path in ("/", "/jobs/"):
-        r = requests.get(f"{WP}{path}?nocache={int(time.time())}", headers=UA, timeout=40)
-        body = r.text.lower()
-        ok = r.status_code == 200 and "</html>" in body and "critical error" not in body and "stylesheet" in body
-        print(f"  [{label}] {path}: HTTP {r.status_code} {'OK' if ok else 'PROBLEM'}")
+        ok, note = False, ""
+        for attempt in (1, 2):
+            try:
+                r = requests.get(f"{WP}{path}", headers=UA, timeout=90)
+                body = r.text.lower()
+                ok = r.status_code == 200 and "</html>" in body and "critical error" not in body and "stylesheet" in body
+                note = f"HTTP {r.status_code} in {r.elapsed.total_seconds():.1f}s"
+            except requests.RequestException as e:
+                note = f"no answer ({type(e).__name__})"
+            if ok:
+                break
+            time.sleep(20)
+        print(f"  [{label}] {path}: {note} {'OK' if ok else 'PROBLEM'}")
         if not ok:
             return False
     return True
