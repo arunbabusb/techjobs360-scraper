@@ -9,7 +9,7 @@ name: Retire closed job postings
 
 on:
   schedule:
-    - cron: '0 3 * * 1,4'
+    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
