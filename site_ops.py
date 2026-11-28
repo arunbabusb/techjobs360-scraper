@@ -341,8 +341,8 @@ def fix_salary_claims(args):
         log(f"{route}: {len(items)} matched the search, {'would change' if args.dry_run else 'changed'} {changed}.")
 
 
-SECRET_NAMES = ["TECHJOBS_WP_URL", "TECHJOBS_WP_USERNAME", "TECHJOBS_WP_APP_PASSWORD", "TELEGRAM_BOT_TOKEN",
-                "TELEGRAM_CHAT_ID", "APIFY_API_KEY", "INDEXNOW_KEY", "GEMINI_API_KEY", "GOOGLE_SA_JSON"]
+SECRET_NAMES = ["TECHJOBS_WP_URL", "TECHJOBS_WP_USERNAME", "TECHJOBS_WP_APP_PASSWORD", 
+                "APIFY_API_KEY", "INDEXNOW_KEY", "GEMINI_API_KEY", "GOOGLE_SA_JSON"]
 
 
 def check_secrets(_args):
