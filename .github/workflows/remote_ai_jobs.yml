@@ -8,7 +8,7 @@ name: Remote AI jobs (Mercor, micro1) and the /remote-ai-work/ page
 
 on:
   schedule:
-    - cron: '40 2,8,14 * * *'   # 08:10, 14:10, 20:10 IST
+    - cron: '40 8 * * *'   # 08:10, 14:10, 20:10 IST
   workflow_dispatch:
     inputs:
       apply:
