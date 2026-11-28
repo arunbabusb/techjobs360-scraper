@@ -26,8 +26,6 @@ WP_USERNAME = (os.getenv("TECHJOBS_WP_USERNAME") or "admin").strip()
 # No fallback: a password written here is readable by anyone with the repo.
 WP_APP_PASS = (os.getenv("TECHJOBS_WP_APP_PASSWORD") or "").strip()
 INDEXNOW_KEY = (os.getenv("INDEXNOW_KEY") or "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d").strip()
-TELEGRAM_BOT_TOKEN = (os.getenv("TELEGRAM_BOT_TOKEN") or "").strip()  # from GitHub Secrets only
-TELEGRAM_CHAT_ID   = (os.getenv("TELEGRAM_CHAT_ID") or "-1001183899008").strip()
 
 def log(msg):
     try:
@@ -568,7 +566,6 @@ def publish_job_post(job, cat_map):
     EXISTING_POST_TITLES.add(_clean_title(title))
     EXISTING_APPLY_URLS.add(_clean_url(job['apply_url']))
     submit_to_indexnow(listing_url)
-    broadcast_to_telegram(title, company, location, listing_url)
     return True
 
 
@@ -592,37 +589,6 @@ def submit_to_indexnow(url):
     except Exception as e:
         log(f"  [INDEXNOW] Note: {e}")
 
-def broadcast_to_telegram(title, company, location, post_url):
-    if not TELEGRAM_BOT_TOKEN: return
-    caption = (
-        f"🚀 <b>New Verified Tech Hiring Drive:</b>\n"
-        f"<b>{title}</b>\n\n"
-        f"🏢 <b>Company:</b> {company}\n"
-        f"📍 <b>Location:</b> {location}\n"
-        f"💼 <b>Type:</b> Full-Time / Off-Campus\n\n"
-        f"👉 <a href=\"{post_url}\">Read Full Syllabus & Apply on TechJobs360</a>\n\n"
-        f"🔔 <i>Follow @techjobs360 for daily verified off-campus hiring drives & CTC calculators!</i>\n"
-        f"#TechJobs #Hiring #{company.replace(' ', '')} #IndiaJobs"
-    )
-    inline_keyboard = {
-        "inline_keyboard": [
-            [{"text": "🚀 Apply Now", "url": post_url}],
-            [{"text": "✈️ Join Telegram Channel", "url": "https://t.me/techjobs360"}]
-        ]
-    }
-    try:
-        tg_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-        payload = {
-            "chat_id": TELEGRAM_CHAT_ID,
-            "text": caption,
-            "parse_mode": "HTML",
-            "reply_markup": inline_keyboard
-        }
-        req = urllib.request.Request(tg_url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=10) as res:
-            log(f"  [TELEGRAM] Broadcast sent to {TELEGRAM_CHAT_ID} (HTTP {res.status})")
-    except Exception as e:
-        log(f"  [TELEGRAM] Note: {e}")
 
 def prewarm_litespeed_cache():
     critical_urls = [

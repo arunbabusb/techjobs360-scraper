@@ -4,7 +4,7 @@ TechJobs360.com — 100-Year Autonomous Career Blog & SEO Article Engine
 Generates and publishes authoritative, long-form, SEO-optimized tech career guides,
 salary benchmark analyses, ATS resume tutorials, and hiring drive roadmaps.
 Includes Schema.org Article & FAQPage JSON-LD, internal linking, AdSense integration,
-IndexNow search indexing, and Telegram broadcasts.
+and IndexNow search indexing (FS Poster handles Telegram).
 
 Usage:
     python techjobs360_blog_engine.py
@@ -22,8 +22,6 @@ WP_URL      = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com")
 WP_USERNAME = os.getenv("TECHJOBS_WP_USERNAME", "admin")
 WP_APP_PASS = os.getenv("TECHJOBS_WP_APP_PASSWORD", "")
 INDEXNOW_KEY = os.getenv("INDEXNOW_KEY", "")
-TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
-TELEGRAM_CHAT_ID   = os.getenv("TELEGRAM_CHAT_ID", "")
 if not WP_APP_PASS and __name__ == "__main__":
     raise SystemExit("Set TECHJOBS_WP_APP_PASSWORD in your environment — do not hardcode credentials in this file.")
 
@@ -347,7 +345,6 @@ def publish_career_blog(blog):
             else:
                 log(f"  [OK] Published Blog: ID {res_data.get('id')} -> {post_url}")
                 submit_to_indexnow(post_url)
-                broadcast_blog_telegram(title, blog["summary"], post_url)
             return True
     except Exception as e:
         log(f"  [ERR] Blog publish failed: {e}")
@@ -376,36 +373,6 @@ def submit_to_indexnow(url):
     except Exception as e:
         log(f"  [INDEXNOW] Note: {e}")
 
-def broadcast_blog_telegram(title, summary, post_url):
-    if not TELEGRAM_BOT_TOKEN:
-        return
-    caption = (
-        f"📚 <b>New Tech Career Guide:</b>\n"
-        f"<b>{title}</b>\n\n"
-        f"📝 {summary}\n\n"
-        f"👉 <a href=\"{post_url}\">Read Full Article on TechJobs360</a>\n\n"
-        f"🔔 <i>Follow @techjobs360 for career roadmaps & salary benchmarks!</i>\n"
-        f"#TechCareers #ResumeTips #SalaryGuide #TechJobs360"
-    )
-    inline_keyboard = {
-        "inline_keyboard": [
-            [{"text": "📖 Read Full Guide", "url": post_url}],
-            [{"text": "✈️ Join Telegram Community", "url": "https://t.me/techjobs360"}]
-        ]
-    }
-    try:
-        tg_url = f"https://api.telegram.org/bot{TELEGRAM_BOT_TOKEN}/sendMessage"
-        payload = {
-            "chat_id": TELEGRAM_CHAT_ID,
-            "text": caption,
-            "parse_mode": "HTML",
-            "reply_markup": inline_keyboard
-        }
-        req = urllib.request.Request(tg_url, data=json.dumps(payload).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
-        with urllib.request.urlopen(req, timeout=10) as res:
-            log(f"  [TELEGRAM] Broadcast blog sent to {TELEGRAM_CHAT_ID} (HTTP {res.status})")
-    except Exception as e:
-        log(f"  [TELEGRAM] Note: {e}")
 
 def run_blog_engine():
     log("=" * 70)
