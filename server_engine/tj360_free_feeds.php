@@ -22,7 +22,8 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.0.0' );
+define( 'TJ360FF_VERSION', '1.1.0' );
+define( 'TJ360FF_LOGOS_PER_RUN', 12 );
 define( 'TJ360FF_PER_RUN', 25 );
 define( 'TJ360FF_PER_DAY', 300 );
 define( 'TJ360FF_INTERVAL', 4 * HOUR_IN_SECONDS );
@@ -36,13 +37,20 @@ function tj360ff_sources() {
 }
 
 /* If a link points at a Greenhouse, Lever or Ashby board, remember that company. */
-function tj360ff_learn_board( $url ) {
+function tj360ff_board_from_url( $url ) {
 	if ( preg_match( '#^https?://(?:boards|job-boards)\.(?:eu\.)?greenhouse\.io/(?:embed/job_board\?for=)?([a-z0-9_-]+)#i', $url, $m ) ) { $ats = 'greenhouse'; }
 	elseif ( preg_match( '#^https?://jobs\.(?:eu\.)?lever\.co/([a-z0-9_.-]+)#i', $url, $m ) ) { $ats = 'lever'; }
 	elseif ( preg_match( '#^https?://jobs\.ashbyhq\.com/([a-z0-9_.%-]+)#i', $url, $m ) ) { $ats = 'ashby'; }
-	else { return; }
+	else { return null; }
 	$token = strtolower( rawurldecode( $m[1] ) );
-	if ( in_array( $token, array( 'embed', 'jobs', 'api' ), true ) ) { return; }
+	if ( in_array( $token, array( 'embed', 'jobs', 'api' ), true ) ) { return null; }
+	return array( $ats, $token );
+}
+
+function tj360ff_learn_board( $url ) {
+	$b = tj360ff_board_from_url( $url );
+	if ( ! $b ) { return; }
+	list( $ats, $token ) = $b;
 	$learned = get_option( 'tj360ff_learned', array() );
 	if ( ! is_array( $learned ) ) { $learned = array(); }
 	$k = $ats . ':' . $token;
@@ -346,7 +354,7 @@ function tj360ff_fetch_ats() {
 				$out[] = array( 'title' => isset( $j['title'] ) ? $j['title'] : '', 'company' => tj360ff_company_name( $co, isset( $j['company_name'] ) ? $j['company_name'] : '' ),
 					'location' => $loc, 'url' => isset( $j['absolute_url'] ) ? $j['absolute_url'] : '', 'remote' => false !== stripos( $loc, 'remote' ) ? 1 : 0,
 					'html' => isset( $j['content'] ) ? $j['content'] : '', 'ts' => tj360ff_ts( ! empty( $j['first_published'] ) ? $j['first_published'] : ( isset( $j['updated_at'] ) ? $j['updated_at'] : '' ) ),
-					'logo' => '', 'direct' => 1, 'source_name' => 'company careers page', 'source_link' => isset( $j['absolute_url'] ) ? $j['absolute_url'] : '' );
+					'logo' => '', 'direct' => 1, 'board' => array( $co['ats'], $co['token'] ), 'source_name' => 'company careers page', 'source_link' => isset( $j['absolute_url'] ) ? $j['absolute_url'] : '' );
 			}
 		} elseif ( 'lever' === $co['ats'] ) {
 			$d = tj360ff_get_json( 'https://api.lever.co/v0/postings/' . $t . '?mode=json', 30 );
@@ -360,7 +368,7 @@ function tj360ff_fetch_ats() {
 				}
 				$out[] = array( 'title' => $j['text'], 'company' => tj360ff_company_name( $co, '' ), 'location' => $loc,
 					'url' => isset( $j['hostedUrl'] ) ? $j['hostedUrl'] : '', 'remote' => $remote ? 1 : 0, 'html' => $html,
-					'ts' => tj360ff_ts( isset( $j['createdAt'] ) ? $j['createdAt'] : 0 ), 'logo' => '', 'direct' => 1,
+					'ts' => tj360ff_ts( isset( $j['createdAt'] ) ? $j['createdAt'] : 0 ), 'logo' => '', 'direct' => 1, 'board' => array( $co['ats'], $co['token'] ),
 					'source_name' => 'company careers page', 'source_link' => isset( $j['hostedUrl'] ) ? $j['hostedUrl'] : '' );
 			}
 		} elseif ( 'ashby' === $co['ats'] ) {
@@ -370,7 +378,7 @@ function tj360ff_fetch_ats() {
 				$out[] = array( 'title' => isset( $j['title'] ) ? $j['title'] : '', 'company' => tj360ff_company_name( $co, '' ),
 					'location' => isset( $j['location'] ) ? $j['location'] : '', 'url' => ! empty( $j['jobUrl'] ) ? $j['jobUrl'] : ( isset( $j['applyUrl'] ) ? $j['applyUrl'] : '' ),
 					'remote' => ! empty( $j['isRemote'] ) ? 1 : 0, 'html' => isset( $j['descriptionHtml'] ) ? $j['descriptionHtml'] : '',
-					'ts' => tj360ff_ts( isset( $j['publishedAt'] ) ? $j['publishedAt'] : '' ), 'logo' => '', 'direct' => 1,
+					'ts' => tj360ff_ts( isset( $j['publishedAt'] ) ? $j['publishedAt'] : '' ), 'logo' => '', 'direct' => 1, 'board' => array( $co['ats'], $co['token'] ),
 					'source_name' => 'company careers page', 'source_link' => isset( $j['jobUrl'] ) ? $j['jobUrl'] : '' );
 			}
 		}
@@ -404,20 +412,124 @@ function tj360ff_author() {
 	return $u ? (int) $u[0] : 1;
 }
 
-function tj360ff_logo( $post_id, $company, $url ) {
-	if ( ! $url || ! preg_match( '#^https://#i', $url ) ) { return; }
-	$map = get_option( 'tj360ff_logos', array() );
-	$ck  = strtolower( $company );
-	if ( ! empty( $map[ $ck ] ) && get_post( $map[ $ck ] ) ) { set_post_thumbnail( $post_id, $map[ $ck ] ); return; }
-	require_once ABSPATH . 'wp-admin/includes/media.php';
-	require_once ABSPATH . 'wp-admin/includes/file.php';
-	require_once ABSPATH . 'wp-admin/includes/image.php';
-	$att = media_sideload_image( $url, $post_id, $company . ' logo', 'id' );
-	if ( is_wp_error( $att ) || ! $att ) { return; }
-	set_post_thumbnail( $post_id, $att );
-	$map[ $ck ] = (int) $att;
-	if ( count( $map ) > 3000 ) { $map = array_slice( $map, -2500, null, true ); }
-	update_option( 'tj360ff_logos', $map, false );
+/* ---------- logos: same system as real_logos.py and the job-card snippet ----------
+ * One 256x256 PNG per company, logo centred on white, saved in the media
+ * library as tj360-logo-<key> (key = company name, lowercase letters and
+ * digits). Job cards look logos up by that name; featured images are left
+ * for the 1200px Google Discover cards. Never guessed from a company name. */
+
+function tj360ff_logo_key( $company ) {
+	return preg_replace( '/[^a-z0-9]+/', '', strtolower( html_entity_decode( (string) $company, ENT_QUOTES, 'UTF-8' ) ) );
+}
+
+function tj360ff_board_logo_url( $ats, $token ) {
+	static $cache = array();
+	$k = $ats . ':' . $token;
+	if ( isset( $cache[ $k ] ) ) { return $cache[ $k ]; }
+	$t = rawurlencode( $token );
+	$url = 'ashby' === $ats ? 'https://jobs.ashbyhq.com/' . $t : ( 'lever' === $ats ? 'https://jobs.lever.co/' . $t : 'https://boards.greenhouse.io/' . $t );
+	$r = wp_remote_get( $url, array( 'timeout' => 15, 'user-agent' => 'Mozilla/5.0 (compatible; TechJobs360 logo check)' ) );
+	$page = is_wp_error( $r ) ? '' : (string) wp_remote_retrieve_body( $r );
+	$logo = '';
+	if ( 'ashby' === $ats && preg_match( '#"logoSquareImageUrl"\s*:\s*"(https:[^"]+)"#', $page, $m ) ) {
+		$logo = (string) json_decode( '"' . $m[1] . '"' );
+	} elseif ( 'lever' === $ats && preg_match( '#src="(https://lever-client-logos[^"]+)"#', $page, $m ) ) {
+		$logo = html_entity_decode( $m[1], ENT_QUOTES );
+	} elseif ( 'greenhouse' === $ats && preg_match( '#src="(https://[^"]*greenhouse\.io/external_greenhouse_job_boards/logos/[^"]+)"#', $page, $m ) ) {
+		$logo = html_entity_decode( $m[1], ENT_QUOTES );
+	}
+	return $cache[ $k ] = $logo;
+}
+
+/* Raw image -> 256x256 PNG, logo trimmed and centred on white; null if unusable. */
+function tj360ff_square_png( $bytes ) {
+	if ( ! function_exists( 'imagecreatefromstring' ) ) { return null; }
+	$src = @imagecreatefromstring( (string) $bytes );
+	if ( ! $src ) { return null; }
+	$w = imagesx( $src ); $h = imagesy( $src );
+	if ( max( $w, $h ) < 64 ) { imagedestroy( $src ); return null; }
+	if ( max( $w, $h ) > 512 ) { // shrink first so the margin scan stays quick
+		$r = 512 / max( $w, $h ); $nw = max( 1, (int) round( $w * $r ) ); $nh = max( 1, (int) round( $h * $r ) );
+		$tmp = imagecreatetruecolor( $nw, $nh );
+		imagealphablending( $tmp, false ); imagesavealpha( $tmp, true );
+		imagefill( $tmp, 0, 0, imagecolorallocatealpha( $tmp, 0, 0, 0, 127 ) );
+		imagecopyresampled( $tmp, $src, 0, 0, 0, 0, $nw, $nh, $w, $h );
+		imagedestroy( $src ); $src = $tmp; $w = $nw; $h = $nh;
+	}
+	$im = imagecreatetruecolor( $w, $h );
+	imagefill( $im, 0, 0, imagecolorallocate( $im, 255, 255, 255 ) );
+	imagealphablending( $im, true );
+	imagecopy( $im, $src, 0, 0, 0, 0, $w, $h );
+	imagedestroy( $src );
+	$minx = $w; $miny = $h; $maxx = -1; $maxy = -1;
+	for ( $y = 0; $y < $h; $y++ ) {
+		for ( $x = 0; $x < $w; $x++ ) {
+			$c = imagecolorat( $im, $x, $y );
+			if ( 765 - ( ( $c >> 16 ) & 255 ) - ( ( $c >> 8 ) & 255 ) - ( $c & 255 ) > 48 ) {
+				if ( $x < $minx ) { $minx = $x; } if ( $x > $maxx ) { $maxx = $x; }
+				if ( $y < $miny ) { $miny = $y; } if ( $y > $maxy ) { $maxy = $y; }
+			}
+		}
+	}
+	if ( $maxx < 0 ) { imagedestroy( $im ); return null; } // white mark that vanishes on white
+	$cw = $maxx - $minx + 1; $ch = $maxy - $miny + 1;
+	$scale = 256 / ( max( $cw, $ch ) * 1.2 );
+	$dw = max( 1, (int) round( $cw * $scale ) ); $dh = max( 1, (int) round( $ch * $scale ) );
+	$out = imagecreatetruecolor( 256, 256 );
+	imagefill( $out, 0, 0, imagecolorallocate( $out, 255, 255, 255 ) );
+	imagecopyresampled( $out, $im, (int) ( ( 256 - $dw ) / 2 ), (int) ( ( 256 - $dh ) / 2 ), $minx, $miny, $dw, $dh, $cw, $ch );
+	imagedestroy( $im );
+	ob_start(); imagepng( $out, null, 9 ); $png = ob_get_clean();
+	imagedestroy( $out );
+	return $png ? $png : null;
+}
+
+function tj360ff_ensure_logo( $company, $urls ) {
+	static $seen = array(), $made = 0;
+	$key = tj360ff_logo_key( $company );
+	if ( '' === $key || isset( $seen[ $key ] ) ) { return; }
+	$seen[ $key ] = 1;
+	global $wpdb;
+	if ( $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'attachment' AND post_name = %s LIMIT 1", 'tj360-logo-' . $key ) ) ) { return; }
+	$miss = get_option( 'tj360ff_logo_miss', array() );
+	if ( ! is_array( $miss ) ) { $miss = array(); }
+	if ( isset( $miss[ $key ] ) && $miss[ $key ] > time() - 7 * DAY_IN_SECONDS ) { return; }
+	if ( $made >= TJ360FF_LOGOS_PER_RUN ) { return; }
+	foreach ( array_map( 'unserialize', array_unique( array_map( 'serialize', array_filter( (array) $urls ) ) ) ) as $u ) {
+		if ( is_array( $u ) ) { $u = tj360ff_board_logo_url( $u[0], $u[1] ); }
+		if ( ! $u || ! preg_match( '#^https://#i', $u ) ) { continue; }
+		$r = wp_remote_get( $u, array( 'timeout' => 15, 'limit_response_size' => 3 * 1024 * 1024, 'user-agent' => 'Mozilla/5.0 (compatible; TechJobs360 logo check)' ) );
+		if ( is_wp_error( $r ) || 200 !== (int) wp_remote_retrieve_response_code( $r ) ) { continue; }
+		$png = tj360ff_square_png( wp_remote_retrieve_body( $r ) );
+		if ( ! $png ) { continue; }
+		$up = wp_upload_bits( 'tj360-logo-' . $key . '.png', null, $png );
+		if ( ! empty( $up['error'] ) ) { tj360ff_log( 'Logo upload failed for ' . $company . ': ' . $up['error'] ); return; }
+		$att = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => $company . ' logo',
+			'post_name' => 'tj360-logo-' . $key, 'post_status' => 'inherit', 'post_content' => '' ), $up['file'] );
+		if ( is_wp_error( $att ) || ! $att ) { return; }
+		$dir = wp_upload_dir();
+		$rel = ltrim( str_replace( wp_normalize_path( $dir['basedir'] ), '', wp_normalize_path( $up['file'] ) ), '/' );
+		wp_update_attachment_metadata( $att, array( 'width' => 256, 'height' => 256, 'file' => $rel, 'sizes' => array() ) );
+		update_post_meta( $att, '_wp_attachment_image_alt', $company . ' logo' );
+		$made++;
+		return;
+	}
+	$miss[ $key ] = time();
+	if ( count( $miss ) > 3000 ) { $miss = array_slice( $miss, -2500, null, true ); }
+	update_option( 'tj360ff_logo_miss', $miss, false );
+}
+
+/* Tell Bing, Yandex and other IndexNow engines about new job pages. */
+function tj360ff_indexnow( $urls ) {
+	if ( ! $urls ) { return; }
+	$key = (string) get_option( 'rank_math_indexnow_api_key', '' );
+	$rm  = get_option( 'rank-math-options-instant-indexing' );
+	if ( ! $key && is_array( $rm ) && ! empty( $rm['indexnow_api_key'] ) ) { $key = $rm['indexnow_api_key']; }
+	if ( ! $key ) { $key = '45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d'; }
+	$r = wp_remote_post( 'https://api.indexnow.org/indexnow', array( 'timeout' => 15,
+		'headers' => array( 'Content-Type' => 'application/json; charset=utf-8' ),
+		'body' => wp_json_encode( array( 'host' => wp_parse_url( home_url(), PHP_URL_HOST ), 'key' => $key, 'urlList' => array_values( $urls ) ) ) ) );
+	tj360ff_log( 'IndexNow ' . count( $urls ) . ' URLs: ' . ( is_wp_error( $r ) ? $r->get_error_message() : wp_remote_retrieve_response_code( $r ) ) );
 }
 
 function tj360ff_save( $j, $dry ) {
@@ -457,7 +569,13 @@ function tj360ff_save( $j, $dry ) {
 	$type = preg_match( '/\bintern(ship)?\b/i', $title ) ? 'internship' : ( preg_match( '/\b(contract|freelance)\b/i', $title ) ? 'freelance' : 'full-time' );
 	$tt = tj360ff_term( $type, 'job_listing_type' );
 	if ( $tt ) { wp_set_object_terms( $id, array( $tt ), 'job_listing_type' ); }
-	tj360ff_logo( $id, $company, isset( $j['logo'] ) ? $j['logo'] : '' );
+	$board = ! empty( $j['board'] ) ? $j['board'] : tj360ff_board_from_url( $url );
+	$logos = array();
+	if ( $board && 'ashby' === $board[0] ) { $logos[] = $board; }
+	if ( ! empty( $j['logo'] ) ) { $logos[] = $j['logo']; }
+	if ( $board && 'ashby' !== $board[0] ) { $logos[] = $board; }
+	tj360ff_ensure_logo( $company, $logos );
+	$GLOBALS['tj360ff_new_urls'][] = get_permalink( $id );
 	return 'added';
 }
 
@@ -489,6 +607,7 @@ function tj360ff_run( $source = '', $dry = false, $force = false ) {
 		if ( ! is_array( $day ) || ( isset( $day['d'] ) ? $day['d'] : '' ) !== gmdate( 'Ymd' ) ) { $day = array( 'd' => gmdate( 'Ymd' ), 'n' => 0 ); }
 		$res = array( 'source' => $source, 'fetched' => count( $jobs ), 'added' => 0, 'new' => 0, 'direct' => 0, 'skipped' => array(), 'examples' => array() );
 		$checked = 0;
+		$GLOBALS['tj360ff_new_urls'] = array();
 		$defaults = array( 'title' => '', 'company' => '', 'location' => '', 'url' => '', 'remote' => 0, 'html' => '', 'ts' => 0, 'logo' => '', 'source_name' => '', 'source_link' => '' );
 		foreach ( $jobs as $j ) {
 			if ( $res['added'] + $res['new'] >= TJ360FF_PER_RUN || $day['n'] >= TJ360FF_PER_DAY || $checked >= 150 ) { break; }
@@ -505,6 +624,7 @@ function tj360ff_run( $source = '', $dry = false, $force = false ) {
 			}
 		}
 		if ( ! $dry ) {
+			tj360ff_indexnow( array_filter( (array) $GLOBALS['tj360ff_new_urls'] ) );
 			update_option( 'tj360ff_day', $day, false );
 			update_option( 'tj360ff_last', array_merge( array( 'time' => gmdate( 'c' ) ), $res ), false );
 			tj360ff_log( $source . ': fetched ' . $res['fetched'] . ', added ' . $res['added'] );
