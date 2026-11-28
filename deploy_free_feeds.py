@@ -68,6 +68,16 @@ def main():
         print("TECHJOBS_WP_APP_PASSWORD is not set")
         return 1
 
+    if "--if-needed" in sys.argv:
+        want = re.search(r"define\( 'TJ360FF_VERSION', '([^']+)'", open(SRC, encoding="utf-8").read()).group(1)
+        try:
+            st = api("GET", "/tj360ff/v1/status")
+            if st.get("version") == want and st.get("enabled"):
+                print(f"Engine {want} already installed and switched on; nothing to do.")
+                return 0
+        except Exception as e:  # noqa: BLE001  (not installed yet)
+            print(f"Engine not installed yet ({str(e)[:80]}); installing.")
+
     print("1) Site check before install")
     if not site_ok("before"):
         print("Site already has a problem; not installing anything.")

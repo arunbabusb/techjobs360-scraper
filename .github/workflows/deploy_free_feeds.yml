@@ -8,6 +8,10 @@ on:
         default: "yes"
         type: choice
         options: ["yes", "no"]
+  # Daily: installs the engine by itself as soon as Actions minutes are
+  # available again; exits in seconds once it is installed and switched on.
+  schedule:
+    - cron: "35 3 * * *"
   push:
     branches: [main]
     paths:
@@ -39,4 +43,4 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
         run: |
-          python deploy_free_feeds.py ${{ github.event.inputs.enable == 'no' && '--no-enable' || '' }}
+          python deploy_free_feeds.py --if-needed ${{ github.event.inputs.enable == 'no' && '--no-enable' || '' }}
