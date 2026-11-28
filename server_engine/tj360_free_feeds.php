@@ -4,7 +4,7 @@
  *
  * New jobs keep arriving even when GitHub Actions, Apify or Claude are not
  * available: every 4 hours the site's own scheduler (WP-Cron) runs each
- * source in turn, a couple of minutes apart. Company career pages go first
+ * source in turn, 10 minutes apart. Company career pages go first
  * (direct jobs); aggregator jobs use the employer's own apply link when they
  * give one, and the engine then learns that company's board for next time.
  *
@@ -13,7 +13,8 @@
  * Greenhouse, Lever and Ashby (startup and VC-portfolio companies).
  *
  * Safety: off until the deploy workflow has dry-run every source and
- * confirmed the site still loads. Max 25 new jobs per source run, 300 per day.
+ * confirmed the site still loads. Max 10 new jobs and 4 new logos per source
+ * run, 45 seconds of work per run, 300 jobs per day.
  * Descriptions are stripped of inline styles, classes, images and scripts
  * so job pages keep the site's own CSS.
  *
@@ -22,9 +23,10 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.1.0' );
-define( 'TJ360FF_LOGOS_PER_RUN', 12 );
-define( 'TJ360FF_PER_RUN', 25 );
+define( 'TJ360FF_VERSION', '1.2.0' );
+define( 'TJ360FF_TIME_BUDGET', 45 ); // seconds of work per source run, then stop
+define( 'TJ360FF_LOGOS_PER_RUN', 4 );
+define( 'TJ360FF_PER_RUN', 10 );
 define( 'TJ360FF_PER_DAY', 300 );
 define( 'TJ360FF_INTERVAL', 4 * HOUR_IN_SECONDS );
 define( 'TJ360FF_MAX_AGE_DAYS', 30 );
@@ -611,10 +613,11 @@ function tj360ff_run( $source = '', $dry = false, $force = false ) {
 		if ( ! is_array( $day ) || ( isset( $day['d'] ) ? $day['d'] : '' ) !== gmdate( 'Ymd' ) ) { $day = array( 'd' => gmdate( 'Ymd' ), 'n' => 0 ); }
 		$res = array( 'source' => $source, 'fetched' => count( $jobs ), 'added' => 0, 'new' => 0, 'direct' => 0, 'skipped' => array(), 'examples' => array() );
 		$checked = 0;
+		$started = microtime( true );
 		$GLOBALS['tj360ff_new_urls'] = array();
 		$defaults = array( 'title' => '', 'company' => '', 'location' => '', 'url' => '', 'remote' => 0, 'html' => '', 'ts' => 0, 'logo' => '', 'source_name' => '', 'source_link' => '', 'html_url' => '' );
 		foreach ( $jobs as $j ) {
-			if ( $res['added'] + $res['new'] >= TJ360FF_PER_RUN || $day['n'] >= TJ360FF_PER_DAY || $checked >= 150 ) { break; }
+			if ( $res['added'] + $res['new'] >= TJ360FF_PER_RUN || $day['n'] >= TJ360FF_PER_DAY || $checked >= 150 || microtime( true ) - $started > TJ360FF_TIME_BUDGET ) { break; }
 			$j = array_merge( $defaults, (array) $j );
 			$r = tj360ff_save( $j, $dry );
 			if ( 'skip:already-listed' === $r || 'added' === $r || 'new' === $r ) { $checked++; }
@@ -652,7 +655,7 @@ add_filter( 'cron_schedules', function ( $s ) {
 add_action( 'tj360ff_cron', function () {
 	if ( ! get_option( 'tj360ff_enabled' ) ) { return; }
 	foreach ( tj360ff_sources() as $i => $src ) {
-		wp_schedule_single_event( time() + 60 + $i * 120, 'tj360ff_source', array( $src ) );
+		wp_schedule_single_event( time() + 60 + $i * 600, 'tj360ff_source', array( $src ) ); // 10 minutes apart
 	}
 } );
 add_action( 'tj360ff_source', function ( $src ) { tj360ff_run( $src ); } );

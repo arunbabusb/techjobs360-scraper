@@ -125,6 +125,7 @@ def main():
             print(f"  {src:10s} {r}")
             continue
         working += 1 if r.get("fetched") else 0
+        time.sleep(20)  # spread the test runs out so the server stays fast
         print(f"  {src:10s} fetched {r.get('fetched', 0):4d}  new {r.get('new', 0):3d}  direct {r.get('direct', 0):3d}  "
               f"skipped {json.dumps(r.get('skipped', {}))}")
         for ex in r.get("examples", [])[:3]:
