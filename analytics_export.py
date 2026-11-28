@@ -3,7 +3,7 @@
 WHY THIS EXISTS
 ---------------
 The Monday growth review needs traffic numbers, and Search Console, Google
-Analytics and AdSense all live on chessgenius900@gmail.com, which no
+Analytics and AdSense all live on the site's Google account, which no
 connector reaches. A read-only service account, tj360-reporter in the Google Cloud
 project tj360-stats-10180628 (a Restricted user in Search Console and a Viewer
 on GA4 property 338943781 ("techjobs360 - GA4", G-9MJ0ER1DPK, account "arun babu")), lets this run in GitHub Actions and commit:
