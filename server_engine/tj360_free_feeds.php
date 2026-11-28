@@ -28,7 +28,7 @@ define( 'TJ360FF_PER_RUN', 25 );
 define( 'TJ360FF_PER_DAY', 300 );
 define( 'TJ360FF_INTERVAL', 4 * HOUR_IN_SECONDS );
 define( 'TJ360FF_MAX_AGE_DAYS', 30 );
-define( 'TJ360FF_COMPANIES_PER_RUN', 25 );
+define( 'TJ360FF_COMPANIES_PER_RUN', 10 );
 define( 'TJ360FF_COMPANIES_URL', 'https://raw.githubusercontent.com/arunbabusb/techjobs360-scraper/main/ats_companies.json' );
 
 /* Run order each cycle: direct company boards first, then aggregators. */
@@ -348,12 +348,12 @@ function tj360ff_fetch_ats() {
 		$co = $list[ ( $i + $k ) % count( $list ) ];
 		$t  = rawurlencode( $co['token'] );
 		if ( 'greenhouse' === $co['ats'] ) {
-			$d = tj360ff_get_json( 'https://boards-api.greenhouse.io/v1/boards/' . $t . '/jobs?content=true', 30 );
+			$d = tj360ff_get_json( 'https://boards-api.greenhouse.io/v1/boards/' . $t . '/jobs', 30 ); // titles only: light on the server
 			foreach ( (array) ( isset( $d['jobs'] ) ? $d['jobs'] : array() ) as $j ) {
 				$loc = isset( $j['location']['name'] ) ? $j['location']['name'] : '';
 				$out[] = array( 'title' => isset( $j['title'] ) ? $j['title'] : '', 'company' => tj360ff_company_name( $co, isset( $j['company_name'] ) ? $j['company_name'] : '' ),
 					'location' => $loc, 'url' => isset( $j['absolute_url'] ) ? $j['absolute_url'] : '', 'remote' => false !== stripos( $loc, 'remote' ) ? 1 : 0,
-					'html' => isset( $j['content'] ) ? $j['content'] : '', 'ts' => tj360ff_ts( ! empty( $j['first_published'] ) ? $j['first_published'] : ( isset( $j['updated_at'] ) ? $j['updated_at'] : '' ) ),
+					'html' => '', 'html_url' => 'https://boards-api.greenhouse.io/v1/boards/' . $t . '/jobs/' . ( isset( $j['id'] ) ? intval( $j['id'] ) : 0 ), 'ts' => tj360ff_ts( ! empty( $j['first_published'] ) ? $j['first_published'] : ( isset( $j['updated_at'] ) ? $j['updated_at'] : '' ) ),
 					'logo' => '', 'direct' => 1, 'board' => array( $co['ats'], $co['token'] ), 'source_name' => 'company careers page', 'source_link' => isset( $j['absolute_url'] ) ? $j['absolute_url'] : '' );
 			}
 		} elseif ( 'lever' === $co['ats'] ) {
@@ -545,6 +545,10 @@ function tj360ff_save( $j, $dry ) {
 	if ( tj360ff_exists( $key, $url, $nurl, $title, $company ) ) { return 'skip:already-listed'; }
 	if ( $dry ) { return 'new'; }
 
+	if ( '' === trim( (string) $j['html'] ) && ! empty( $j['html_url'] ) ) { // description fetched only for jobs being added
+		$d = tj360ff_get_json( $j['html_url'], 20 );
+		$j['html'] = isset( $d['content'] ) ? $d['content'] : '';
+	}
 	$html  = tj360ff_clean_html( $j['html'] );
 	$html .= '<p>Source: <a rel="nofollow noopener" target="_blank" href="' . esc_url( $j['source_link'] ? $j['source_link'] : $url ) . '">' . esc_html( $j['source_name'] ) . '</a></p>';
 	$id = wp_insert_post( array(
@@ -608,7 +612,7 @@ function tj360ff_run( $source = '', $dry = false, $force = false ) {
 		$res = array( 'source' => $source, 'fetched' => count( $jobs ), 'added' => 0, 'new' => 0, 'direct' => 0, 'skipped' => array(), 'examples' => array() );
 		$checked = 0;
 		$GLOBALS['tj360ff_new_urls'] = array();
-		$defaults = array( 'title' => '', 'company' => '', 'location' => '', 'url' => '', 'remote' => 0, 'html' => '', 'ts' => 0, 'logo' => '', 'source_name' => '', 'source_link' => '' );
+		$defaults = array( 'title' => '', 'company' => '', 'location' => '', 'url' => '', 'remote' => 0, 'html' => '', 'ts' => 0, 'logo' => '', 'source_name' => '', 'source_link' => '', 'html_url' => '' );
 		foreach ( $jobs as $j ) {
 			if ( $res['added'] + $res['new'] >= TJ360FF_PER_RUN || $day['n'] >= TJ360FF_PER_DAY || $checked >= 150 ) { break; }
 			$j = array_merge( $defaults, (array) $j );
