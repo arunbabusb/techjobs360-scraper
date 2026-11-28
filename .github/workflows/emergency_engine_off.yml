@@ -1,0 +1,38 @@
+name: "Emergency: switch off the job engine snippet"
+
+on:
+  workflow_dispatch:
+
+jobs:
+  off:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Switch off TJ360 Free Job Feeds as soon as the site answers
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: |
+          pip install --quiet requests
+          python3 - <<'PY'
+          import os, time, requests
+          wp = os.environ["TECHJOBS_WP_URL"].rstrip("/")
+          auth = (os.environ.get("TECHJOBS_WP_USERNAME") or "admin", os.environ["TECHJOBS_WP_APP_PASSWORD"])
+          for i in range(100):
+              try:
+                  # Fastest first: turn the schedule off through the engine itself.
+                  r = requests.post(f"{wp}/wp-json/tj360ff/v1/enable", auth=auth, json={"on": 0}, timeout=60)
+                  print(time.strftime("%H:%M:%S"), "schedule off:", r.status_code, r.text[:120])
+                  s = requests.get(f"{wp}/wp-json/code-snippets/v1/snippets", auth=auth, timeout=90).json()
+                  sn = next((x for x in s if x.get("name") == "TJ360 Free Job Feeds"), None)
+                  if sn:
+                      r = requests.post(f"{wp}/wp-json/code-snippets/v1/snippets/{sn['id']}", auth=auth, json={"active": False}, timeout=60)
+                      print("snippet off:", r.status_code, r.json().get("active"))
+                  h = requests.get(f"{wp}/", timeout=90)
+                  print("home page:", h.status_code, f"{h.elapsed.total_seconds():.1f}s")
+                  break
+              except Exception as e:
+                  print(time.strftime("%H:%M:%S"), "site not answering yet:", type(e).__name__)
+                  time.sleep(25)
+          PY
