@@ -18,7 +18,7 @@ jobs:
       - name: Fetch page and test every stylesheet
         run: |
           B="https://www.techjobs360.com"
-          for P in "/" "/jobs/" "${{ inputs.path }}" "/job-category/worldwide-remote-jobs/"; do
+          for P in "${{ inputs.path }}" /job-category/worldwide-remote-jobs/page/3/ /job-category/worldwide-remote-jobs/page/5/ /job-category/software-engineering/page/2/ /job-category/data-science-ai/page/2/ "/jobs/page/2/" "/jobs/page/3/"; do
             echo "=== $P"
             curl -sL -D h.txt -o p.html -w "page HTTP %{http_code} %{time_total}s size %{size_download}\n" --max-time 90 -A "Mozilla/5.0" "$B$P"
             grep -iE "^(cache-control|x-litespeed|x-lscache|content-type|server|age):" h.txt | sed 's/^/  hdr: /'
