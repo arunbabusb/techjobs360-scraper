@@ -5,7 +5,7 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: [install, install-ui, upgrade-draft-and-publish, dry-run, write-now, show-log, mode-draft, mode-publish, mode-off]
+        options: [install, install-ui, upgrade-draft-and-publish, upgrade-draft, dry-run, write-now, show-log, mode-draft, mode-publish, mode-off]
         default: install
 jobs:
   go:
@@ -29,6 +29,7 @@ jobs:
             install) python deploy_career_engine.py --install ;;
             install-ui) python deploy_career_engine.py --install-ui ;;
             upgrade-draft-and-publish) python deploy_career_engine.py --upgrade 189198 --publish ;;
+            upgrade-draft) python deploy_career_engine.py --upgrade 189198 ;;
             dry-run) python deploy_career_engine.py --dry ;;
             write-now) python deploy_career_engine.py --now ;;
             show-log) python deploy_career_engine.py --log ;;
