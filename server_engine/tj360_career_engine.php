@@ -195,12 +195,13 @@ function tj360ca_run( $dry = false, $force = false ) {
 	$unused = '<style>.tj-key{background:#f5f3ff;border-left:4px solid #7c3aed;padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}.tj-key ul{margin:8px 0 0}.entry-content table{width:100%;border-collapse:collapse;margin:18px 0}.entry-content th,.entry-content td{border:1px solid #e2e8f0;padding:10px;text-align:left}.entry-content thead th{background:#f1f5f9}</style>';
 	$note = '<div class="tj-note" style="margin-top:24px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:15px"><p style="margin:0"><strong>How this guide was made:</strong> drafted with the help of AI tools from an outline set by TechJobs360, then checked automatically for length, structure and figures before publishing. It is general career information, not legal, tax or financial advice. Spotted a mistake? Email <a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a>. See our <a href="/editorial-standards/">editorial standards</a>.</p></div>';
 	kses_remove_filters();
-	$id = wp_insert_post( array( 'post_title' => $title, 'post_content' => $style . $body . $note, 'post_status' => ( 'publish' === $mode ? 'publish' : 'draft' ),
+	$id = wp_insert_post( array( 'post_title' => $title, 'post_content' => $style . $body . $note, 'post_status' => ( 'publish' === $mode && ( ! empty( $keys['pexels'] ) || ! empty( $keys['pixabay'] ) ) ? 'publish' : 'draft' ),
 		'post_type' => 'post', 'post_category' => array_filter( array( TJ360CA_CAREER_CAT, tj360ca_cat( $c['name'], $c['slug'] ) ) ),
 		'post_excerpt' => wp_trim_words( wp_strip_all_tags( explode( '</p>', $body )[0] ), 45 ) ), true );
 	kses_init_filters();
 	if ( is_wp_error( $id ) ) { tj360ca_log( 'SAVE FAILED: ' . $id->get_error_message() ); return $res + array( 'msg' => 'save failed' ); }
 	set_transient( 'tj360ca_today', 1, 20 * HOUR_IN_SECONDS );
+	$mode = get_post_status( $id );
 	$pics = tj360ca_add_images( $id, $tp[2] ?? $title, $title );
 	tj360ca_log( "SAVED $mode #$id '$title' by $used ($words words); pictures: $pics" );
 	return array( 'ok' => true, 'id' => $id, 'mode' => $mode, 'title' => $title, 'model' => $used, 'words' => $words, 'pictures' => $pics );
