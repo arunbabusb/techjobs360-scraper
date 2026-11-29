@@ -35,10 +35,11 @@ function tj360ca_call( $provider, $key, $prompt ) {
 				'headers' => $h + array( 'x-goog-api-key' => $key ),
 				'body' => wp_json_encode( array( 'contents' => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
 					'generationConfig' => array( 'temperature' => 0.6, 'maxOutputTokens' => 8192 ) ) ) ) );
-			if ( is_wp_error( $r ) ) { continue; }
+			if ( is_wp_error( $r ) ) { $GLOBALS['tj360ca_err'][] = "$m: " . $r->get_error_message(); continue; }
 			$d = json_decode( wp_remote_retrieve_body( $r ), true );
 			$t = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
 			if ( $t ) { return array( $t, "gemini:$m" ); }
+			$GLOBALS['tj360ca_err'][] = "$m: HTTP " . wp_remote_retrieve_response_code( $r ) . ' ' . substr( preg_replace( '/\s+/', ' ', (string) ( $d['error']['message'] ?? '' ) ), 0, 120 );
 		}
 		return array( '', '' );
 	}
@@ -48,10 +49,11 @@ function tj360ca_call( $provider, $key, $prompt ) {
 		$r = wp_remote_post( $url, array( 'timeout' => 150, 'headers' => $h + array( 'Authorization' => 'Bearer ' . $key ),
 			'body' => wp_json_encode( array( 'model' => $m, 'temperature' => 0.6, 'max_tokens' => 7000,
 				'messages' => array( array( 'role' => 'user', 'content' => $prompt ) ) ) ) ) );
-		if ( is_wp_error( $r ) ) { continue; }
+		if ( is_wp_error( $r ) ) { $GLOBALS['tj360ca_err'][] = "$m: " . $r->get_error_message(); continue; }
 		$d = json_decode( wp_remote_retrieve_body( $r ), true );
 		$t = $d['choices'][0]['message']['content'] ?? '';
 		if ( $t ) { return array( $t, "$provider:$m" ); }
+		$GLOBALS['tj360ca_err'][] = "$m: HTTP " . wp_remote_retrieve_response_code( $r ) . ' ' . substr( preg_replace( '/\s+/', ' ', (string) ( $d['error']['message'] ?? '' ) ), 0, 120 );
 	}
 	return array( '', '' );
 }
@@ -102,12 +104,13 @@ function tj360ca_run( $dry = false, $force = false ) {
 	$nt = tj360ca_next_topic();
 	if ( ! $nt ) { delete_transient( 'tj360ca_lock' ); return array( 'ok' => false, 'msg' => 'no topics left' ); }
 	list( $c, $tp ) = $nt; $title = $tp[0];
-	$body = ''; $used = ''; $words = 0; $problems = array( 'no AI key saved' ); $tried = array();
+	$body = ''; $used = ''; $words = 0; $problems = array( 'no AI key saved' ); $tried = array( 'keys saved for: ' . ( implode( ', ', array_keys( array_filter( $keys ) ) ) ?: 'none' ) );
 	foreach ( array( 'gemini', 'openrouter', 'groq' ) as $p ) {
 		if ( empty( $keys[ $p ] ) ) { continue; }
 		for ( $a = 0; $a < 2; $a++ ) {
+			$GLOBALS['tj360ca_err'] = array();
 			list( $t, $m ) = tj360ca_call( $p, $keys[ $p ], tj360ca_prompt( $title, $tp[1] ) );
-			if ( ! $t ) { $tried[] = "$p: no answer"; break; }
+			if ( ! $t ) { $tried[] = "$p: no answer - " . implode( ' ; ', (array) $GLOBALS['tj360ca_err'] ); break; }
 			$body = tj360ca_clean( $t ); list( $words, $problems ) = tj360ca_check( $body ); $used = $m;
 			$tried[] = "$m: $words words " . ( $problems ? implode( ', ', $problems ) : 'ok' );
 			if ( ! $problems ) { break 2; }
