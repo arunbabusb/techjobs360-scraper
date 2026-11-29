@@ -1,0 +1,31 @@
+name: Diagnose page styling
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        description: 'Page path to test'
+        default: '/job-category/worldwide-remote-jobs/page/2/'
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fetch page and test every stylesheet
+        run: |
+          B="${{ secrets.TECHJOBS_WP_URL }}"
+          for P in "/" "/jobs/" "${{ inputs.path }}" "/job-category/worldwide-remote-jobs/"; do
+            echo "=== $P"
+            curl -s -D h.txt -o p.html -w "page HTTP %{http_code} %{time_total}s size %{size_download}\n" --max-time 90 -A "Mozilla/5.0" "$B$P"
+            grep -iE "^(cache-control|x-litespeed|x-lscache|content-type|server|age):" h.txt | sed 's/^/  hdr: /'
+            echo "  stylesheets in html: $(grep -oE '<link[^>]+stylesheet[^>]*>' p.html | wc -l), inline <style>: $(grep -c '<style' p.html)"
+            grep -oE '<link[^>]+rel=.stylesheet.[^>]*href=.[^"'"'"' ]+' p.html | grep -oE 'href=.[^"'"'"' ]+' | sed -E "s/href=.//" | sort -u | head -25 > css.txt
+            while read -r U; do
+              case "$U" in //*) U="https:$U";; /*) U="$B$U";; esac
+              curl -s -o c.out -w "  css %{http_code} %{size_download}b %{time_total}s  " --max-time 60 -A "Mozilla/5.0" "$U"; echo "$U" | cut -c1-110
+            done < css.txt
+          done
