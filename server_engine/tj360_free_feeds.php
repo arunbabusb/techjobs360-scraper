@@ -23,7 +23,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.2.0' );
+define( 'TJ360FF_VERSION', '1.3.0' );
 define( 'TJ360FF_TIME_BUDGET', 45 ); // seconds of work per source run, then stop
 define( 'TJ360FF_LOGOS_PER_RUN', 4 );
 define( 'TJ360FF_PER_RUN', 10 );
@@ -49,15 +49,19 @@ function tj360ff_board_from_url( $url ) {
 	return array( $ats, $token );
 }
 
-function tj360ff_learn_board( $url ) {
+function tj360ff_learn_board( $url, $company = '' ) {
 	$b = tj360ff_board_from_url( $url );
 	if ( ! $b ) { return; }
 	list( $ats, $token ) = $b;
 	$learned = get_option( 'tj360ff_learned', array() );
 	if ( ! is_array( $learned ) ) { $learned = array(); }
 	$k = $ats . ':' . $token;
-	if ( isset( $learned[ $k ] ) ) { return; }
-	$learned[ $k ] = array( 'ats' => $ats, 'token' => $token, 'name' => $token );
+	$company = tj360ff_text( $company, 80 );
+	if ( isset( $learned[ $k ] ) ) {
+		if ( $company && $learned[ $k ]['name'] === $token ) { $learned[ $k ]['name'] = $company; update_option( 'tj360ff_learned', $learned, false ); }
+		return;
+	}
+	$learned[ $k ] = array( 'ats' => $ats, 'token' => $token, 'name' => $company ? $company : $token );
 	if ( count( $learned ) > 600 ) { $learned = array_slice( $learned, -600, null, true ); }
 	update_option( 'tj360ff_learned', $learned, false );
 }
@@ -278,7 +282,7 @@ function tj360ff_parse_hn_comment( $text ) {
 			if ( preg_match( '#greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|/careers|/jobs|apply#i', $h ) ) { $apply = $h; break; }
 		}
 	}
-	return array( 'company' => $parts[0], 'title' => $role, 'location' => $loc ? $loc : 'See listing',
+	return array( 'company' => $parts[0], 'title' => $role, 'location' => $loc,
 		'remote' => false !== stripos( $first, 'remote' ) ? 1 : 0, 'apply' => $apply );
 }
 
@@ -553,12 +557,14 @@ function tj360ff_save( $j, $dry ) {
 	}
 	$html  = tj360ff_clean_html( $j['html'] );
 	$html .= '<p>Source: <a rel="nofollow noopener" target="_blank" href="' . esc_url( $j['source_link'] ? $j['source_link'] : $url ) . '">' . esc_html( $j['source_name'] ) . '</a></p>';
+	$posted = ( $j['ts'] && $j['ts'] < time() && $j['ts'] > time() - TJ360FF_MAX_AGE_DAYS * DAY_IN_SECONDS ) ? $j['ts'] : time();
 	$id = wp_insert_post( array(
+		'post_date_gmt' => gmdate( 'Y-m-d H:i:s', $posted ), 'post_date' => get_date_from_gmt( gmdate( 'Y-m-d H:i:s', $posted ) ),
 		'post_type' => 'job_listing', 'post_status' => 'publish', 'post_title' => $title,
 		'post_content' => $html, 'post_author' => tj360ff_author(),
 	), true );
 	if ( is_wp_error( $id ) ) { return 'error:' . $id->get_error_message(); }
-	$loc = tj360ff_text( $j['location'] ? $j['location'] : ( $j['remote'] ? 'Remote' : 'See listing' ), 100 );
+	$loc = tj360ff_text( $j['location'] ? $j['location'] : ( $j['remote'] ? 'Remote' : 'Location not stated' ), 100 );
 	update_post_meta( $id, '_company_name', $company );
 	update_post_meta( $id, '_job_location', $loc );
 	update_post_meta( $id, '_application', $url );
@@ -604,7 +610,7 @@ function tj360ff_run( $source = '', $dry = false, $force = false ) {
 		}
 		if ( ! in_array( $source, $all, true ) ) { return array( 'status' => 'unknown source' ); }
 		$jobs = (array) call_user_func( 'tj360ff_fetch_' . $source );
-		foreach ( $jobs as $j ) { if ( ! empty( $j['url'] ) ) { tj360ff_learn_board( $j['url'] ); } }
+		foreach ( $jobs as $j ) { if ( ! empty( $j['url'] ) ) { tj360ff_learn_board( $j['url'], isset( $j['company'] ) ? $j['company'] : '' ); } }
 		usort( $jobs, function ( $a, $b ) {
 			$d = ( empty( $b['direct'] ) ? 0 : 1 ) - ( empty( $a['direct'] ) ? 0 : 1 );
 			return $d ? $d : ( ( isset( $b['ts'] ) ? $b['ts'] : 0 ) - ( isset( $a['ts'] ) ? $a['ts'] : 0 ) );
