@@ -17,10 +17,10 @@ jobs:
     steps:
       - name: Fetch page and test every stylesheet
         run: |
-          B="${{ secrets.TECHJOBS_WP_URL }}"
+          B="https://www.techjobs360.com"
           for P in "/" "/jobs/" "${{ inputs.path }}" "/job-category/worldwide-remote-jobs/"; do
             echo "=== $P"
-            curl -s -D h.txt -o p.html -w "page HTTP %{http_code} %{time_total}s size %{size_download}\n" --max-time 90 -A "Mozilla/5.0" "$B$P"
+            curl -sL -D h.txt -o p.html -w "page HTTP %{http_code} %{time_total}s size %{size_download}\n" --max-time 90 -A "Mozilla/5.0" "$B$P"
             grep -iE "^(cache-control|x-litespeed|x-lscache|content-type|server|age):" h.txt | sed 's/^/  hdr: /'
             echo "  stylesheets in html: $(grep -oE '<link[^>]+stylesheet[^>]*>' p.html | wc -l), inline <style>: $(grep -c '<style' p.html)"
             grep -oE '<link[^>]+rel=.stylesheet.[^>]*href=.[^"'"'"' ]+' p.html | grep -oE 'href=.[^"'"'"' ]+' | sed -E "s/href=.//" | sort -u | head -25 > css.txt
