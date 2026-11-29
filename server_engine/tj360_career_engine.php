@@ -96,6 +96,57 @@ function tj360ca_check( $b ) {
 	return array( $words, $p );
 }
 
+
+/* ---- Pictures: free Pexels / Pixabay photos, saved to the media library, credited ---- */
+function tj360ca_photos( $keys, $q, $n ) {
+	$out = array();
+	if ( ! empty( $keys['pexels'] ) ) {
+		$r = wp_remote_get( 'https://api.pexels.com/v1/search?orientation=landscape&per_page=' . (int) $n . '&query=' . rawurlencode( $q ), array( 'timeout' => 30, 'headers' => array( 'Authorization' => $keys['pexels'] ) ) );
+		if ( ! is_wp_error( $r ) ) { foreach ( (array) ( json_decode( wp_remote_retrieve_body( $r ), true )['photos'] ?? array() ) as $ph ) {
+			$out[] = array( 'id' => 'px' . $ph['id'], 'url' => $ph['src']['large'] ?? '', 'credit' => 'Photo by ' . ( $ph['photographer'] ?? 'Pexels' ) . ' on Pexels', 'alt' => $ph['alt'] ?? $q ); } }
+	}
+	if ( count( $out ) < $n && ! empty( $keys['pixabay'] ) ) {
+		$r = wp_remote_get( 'https://pixabay.com/api/?image_type=photo&orientation=horizontal&safesearch=true&min_width=1000&per_page=' . max( 3, (int) $n ) . '&key=' . rawurlencode( $keys['pixabay'] ) . '&q=' . rawurlencode( $q ), array( 'timeout' => 30 ) );
+		if ( ! is_wp_error( $r ) ) { foreach ( (array) ( json_decode( wp_remote_retrieve_body( $r ), true )['hits'] ?? array() ) as $h ) {
+			$out[] = array( 'id' => 'pb' . $h['id'], 'url' => $h['largeImageURL'] ?? $h['webformatURL'], 'credit' => 'Image by ' . ( $h['user'] ?? 'Pixabay' ) . ' from Pixabay', 'alt' => $q ); } }
+	}
+	return $out;
+}
+
+function tj360ca_attach( $post_id, $ph, $alt ) {
+	if ( empty( $ph['url'] ) ) { return 0; }
+	require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
+	$tmp = download_url( $ph['url'], 40 ); if ( is_wp_error( $tmp ) ) { return 0; }
+	$aid = media_handle_sideload( array( 'name' => sanitize_file_name( sanitize_title( $alt ) . '-' . $ph['id'] . '.jpg' ), 'tmp_name' => $tmp ), $post_id, $alt );
+	if ( is_wp_error( $aid ) ) { @unlink( $tmp ); return 0; }
+	update_post_meta( $aid, '_wp_attachment_image_alt', $alt );
+	return (int) $aid;
+}
+
+/* Cover plus up to 5 related pictures after the first sections. Safe to run on a post that has none. */
+function tj360ca_add_images( $post_id, $photoq, $title ) {
+	$keys = get_option( 'ai_engine_keys', array() ); if ( empty( $keys['pexels'] ) && empty( $keys['pixabay'] ) ) { return 'no photo key saved'; }
+	$content = get_post_field( 'post_content', $post_id ); if ( false !== strpos( $content, 'tj-fig' ) ) { return 'already has pictures'; }
+	$pool = tj360ca_photos( $keys, $photoq, 8 );
+	$seen = array(); foreach ( $pool as $p ) { $seen[ $p['id'] ] = $p; } $pool = array_values( $seen );
+	if ( count( $pool ) < 3 ) { foreach ( tj360ca_photos( $keys, wp_trim_words( $title, 3, '' ), 6 ) as $p ) { $seen[ $p['id'] ] = $p; } $pool = array_values( $seen ); }
+	if ( ! $pool ) { return 'no photos found'; }
+	$figs = array(); $cover = 0;
+	foreach ( array_slice( $pool, 0, 6 ) as $i => $ph ) {
+		$aid = tj360ca_attach( $post_id, $ph, $title . ' - illustration ' . ( $i + 1 ) ); if ( ! $aid ) { continue; }
+		if ( ! $cover ) { $cover = $aid; set_post_thumbnail( $post_id, $aid ); continue; }
+		$figs[] = '<figure class="tj-fig"><img src="' . esc_url( wp_get_attachment_image_url( $aid, 'large' ) ) . '" alt="' . esc_attr( $title . ' - illustration ' . ( $i + 1 ) ) . '" loading="lazy"><figcaption>' . esc_html( $ph['credit'] ) . '</figcaption></figure>';
+	}
+	if ( $figs ) {
+		preg_match_all( '/<h2\b/i', $content, $m, PREG_OFFSET_CAPTURE ); $offs = array_slice( array_column( $m[0], 1 ), 0, count( $figs ) + 0 );
+		$ins = array();
+		foreach ( $offs as $k => $o ) { $e = stripos( $content, '</p>', $o ); if ( false !== $e && isset( $figs[ $k ] ) ) { $ins[ $e + 4 ] = $figs[ $k ]; } }
+		krsort( $ins ); foreach ( $ins as $pos => $f ) { $content = substr( $content, 0, $pos ) . $f . substr( $content, $pos ); }
+		kses_remove_filters(); wp_update_post( array( 'ID' => $post_id, 'post_content' => $content ) ); kses_init_filters();
+	}
+	return 'cover ' . ( $cover ? 'yes' : 'no' ) . ', ' . count( $figs ) . ' pictures in text';
+}
+
 function tj360ca_next_topic() {
 	global $wpdb; $topics = tj360ca_topics(); if ( ! $topics ) { return null; }
 	$done = array_map( 'strtolower', $wpdb->get_col( "SELECT post_title FROM {$wpdb->posts} WHERE post_type='post' AND post_status IN ('publish','draft','pending','future','private')" ) );
@@ -140,15 +191,19 @@ function tj360ca_run( $dry = false, $force = false ) {
 	$res = array( 'ok' => false, 'title' => $title, 'model' => $used, 'words' => $words, 'problems' => $problems, 'tried' => $tried );
 	if ( $problems ) { tj360ca_log( "NOT SAVED '$title': " . implode( ' | ', $tried ) ); return $res; }
 	if ( $dry ) { $res['ok'] = true; $res['msg'] = 'dry run ok, nothing saved'; return $res; }
-	$style = '<style>.tj-key{background:#f5f3ff;border-left:4px solid #7c3aed;padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}.tj-key ul{margin:8px 0 0}.entry-content table{width:100%;border-collapse:collapse;margin:18px 0}.entry-content th,.entry-content td{border:1px solid #e2e8f0;padding:10px;text-align:left}.entry-content thead th{background:#f1f5f9}</style>';
+	$style = '';
+	$unused = '<style>.tj-key{background:#f5f3ff;border-left:4px solid #7c3aed;padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}.tj-key ul{margin:8px 0 0}.entry-content table{width:100%;border-collapse:collapse;margin:18px 0}.entry-content th,.entry-content td{border:1px solid #e2e8f0;padding:10px;text-align:left}.entry-content thead th{background:#f1f5f9}</style>';
 	$note = '<div class="tj-note" style="margin-top:24px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:15px"><p style="margin:0"><strong>How this guide was made:</strong> drafted with the help of AI tools from an outline set by TechJobs360, then checked automatically for length, structure and figures before publishing. It is general career information, not legal, tax or financial advice. Spotted a mistake? Email <a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a>. See our <a href="/editorial-standards/">editorial standards</a>.</p></div>';
+	kses_remove_filters();
 	$id = wp_insert_post( array( 'post_title' => $title, 'post_content' => $style . $body . $note, 'post_status' => ( 'publish' === $mode ? 'publish' : 'draft' ),
 		'post_type' => 'post', 'post_category' => array_filter( array( TJ360CA_CAREER_CAT, tj360ca_cat( $c['name'], $c['slug'] ) ) ),
 		'post_excerpt' => wp_trim_words( wp_strip_all_tags( explode( '</p>', $body )[0] ), 45 ) ), true );
+	kses_init_filters();
 	if ( is_wp_error( $id ) ) { tj360ca_log( 'SAVE FAILED: ' . $id->get_error_message() ); return $res + array( 'msg' => 'save failed' ); }
 	set_transient( 'tj360ca_today', 1, 20 * HOUR_IN_SECONDS );
-	tj360ca_log( "SAVED $mode #$id '$title' by $used ($words words)" );
-	return array( 'ok' => true, 'id' => $id, 'mode' => $mode, 'title' => $title, 'model' => $used, 'words' => $words );
+	$pics = tj360ca_add_images( $id, $tp[2] ?? $title, $title );
+	tj360ca_log( "SAVED $mode #$id '$title' by $used ($words words); pictures: $pics" );
+	return array( 'ok' => true, 'id' => $id, 'mode' => $mode, 'title' => $title, 'model' => $used, 'words' => $words, 'pictures' => $pics );
 }
 
 add_action( 'tj360ca_daily', function () { tj360ca_run( false, false ); } );
@@ -161,6 +216,15 @@ add_action( 'rest_api_init', function () {
 			$a = $req->get_param( 'action' );
 			if ( 'mode' === $a ) { $m = $req->get_param( 'mode' ); if ( in_array( $m, array( 'draft', 'publish', 'off' ), true ) ) { update_option( 'tj360ca_mode', $m ); } return array( 'mode' => get_option( 'tj360ca_mode', 'draft' ) ); }
 			if ( 'log' === $a ) { return array( 'mode' => get_option( 'tj360ca_mode', 'draft' ), 'log' => get_option( 'tj360ca_log', array() ) ); }
+			if ( 'upgrade' === $a ) {
+				$id = (int) $req->get_param( 'id' ); $post = get_post( $id ); if ( ! $post ) { return array( 'ok' => false, 'msg' => 'no such post' ); }
+				$c = preg_replace( '#<style>.*?</style>#is', '', $post->post_content ); $c = preg_replace( '/\.tj-key\{.*?thead th\{[^}]*\}/s', '', $c );
+				kses_remove_filters(); wp_update_post( array( 'ID' => $id, 'post_content' => trim( $c ) ) ); kses_init_filters();
+				$q = $req->get_param( 'photoq' ) ?: $post->post_title;
+				$pics = tj360ca_add_images( $id, $q, $post->post_title );
+				if ( $req->get_param( 'publish' ) ) { wp_update_post( array( 'ID' => $id, 'post_status' => 'publish' ) ); }
+				return array( 'ok' => true, 'id' => $id, 'pictures' => $pics, 'status' => get_post_status( $id ), 'link' => get_permalink( $id ) );
+			}
 			return tj360ca_run( 'dry' === $a, 'now' === $a );
 		} ) );
 } );
