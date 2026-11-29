@@ -1,0 +1,47 @@
+name: Site watchdog (switch the job engine off if the site stops answering)
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: site-watchdog
+  cancel-in-progress: true
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check the home page 3 times; engine off only if all 3 fail
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, base64, json
+          wp = os.environ["TECHJOBS_WP_URL"].rstrip("/")
+          ok = 0
+          for i in range(3):
+              t = time.time()
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(wp + "/", headers={"User-Agent": "TechJobs360-watchdog"}), timeout=45) as r:
+                      good = r.status == 200 and time.time() - t < 20
+              except Exception as e:
+                  good = False
+              print(f"check {i+1}: {'OK' if good else 'SLOW/DOWN'} in {time.time()-t:.1f}s")
+              ok += good
+              if good:
+                  break
+              time.sleep(60)
+          if not ok:
+              auth = base64.b64encode(f"{os.environ.get('TECHJOBS_WP_USERNAME') or 'admin'}:{os.environ['TECHJOBS_WP_APP_PASSWORD']}".encode()).decode()
+              req = urllib.request.Request(wp + "/wp-json/tj360ff/v1/enable", data=json.dumps({"on": 0}).encode(), method="POST",
+                                           headers={"Authorization": "Basic " + auth, "Content-Type": "application/json"})
+              try:
+                  print("site down 3 times -> job engine schedule OFF:", urllib.request.urlopen(req, timeout=90).read()[:120])
+              except Exception as e:
+                  print("could not reach the site to switch the engine off:", e)
+          PY
