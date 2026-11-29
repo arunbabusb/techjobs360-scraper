@@ -1,0 +1,144 @@
+<?php
+/**
+ * TJ360 Career Article Engine - runs inside WordPress on TechJobs360's own server.
+ *
+ * One career guide a day, written by the free AI services whose keys Arun saved
+ * under Tools > AI Keys (Gemini first, then OpenRouter, then Groq). The AI
+ * services do the writing, so no Claude or GitHub minutes are used.
+ * Mode (option tj360ca_mode): 'draft' (default, saves as a draft for review),
+ * 'publish' (goes live), 'off'. Checks length, sections, a table, and no invented
+ * percentages; a draft that fails is not saved. Topics rotate and never repeat.
+ * Installed by deploy_career_engine.py. Topic list placeholder: __TJ360CA_TOPICS__
+ */
+if ( ! defined( 'ABSPATH' ) ) { return; }
+if ( ! defined( 'TJ360CA_VERSION' ) ) {
+define( 'TJ360CA_VERSION', '1.0.0' );
+define( 'TJ360CA_CAREER_CAT', 245 );
+
+function tj360ca_topics() { return json_decode( '__TJ360CA_TOPICS__', true ); }
+
+function tj360ca_log( $m ) {
+	$l = get_option( 'tj360ca_log', array() ); if ( ! is_array( $l ) ) { $l = array(); }
+	array_unshift( $l, gmdate( 'Y-m-d H:i' ) . ' UTC  ' . $m );
+	update_option( 'tj360ca_log', array_slice( $l, 0, 30 ), false );
+}
+
+function tj360ca_prompt( $title, $phrase ) {
+	return "You are a senior tech recruiter and career coach writing for TechJobs360.com, a job site for software and engineering job seekers worldwide. Write one article for a global audience: where practice differs by country (pay, notice periods, visas, taxes), say so briefly and give examples from several regions (for example the US, UK and Europe, India and Asia) instead of assuming one country.\n\nTITLE: $title\nSEARCH PHRASE: $phrase\n\nWRITING STYLE: PLAIN ENGLISH, PRACTICAL, IN DEPTH\n- Write for a working engineer or a final-year student. Sentences of 12-20 words. Paragraphs of 2-4 sentences. Use \"you\". Explain jargon the first time.\n- Concrete and practical: steps, scripts the reader can say, checklists, worked examples.\n- No filler (\"in today's fast-paced world\", \"delve\", \"unlock\", \"game-changer\").\n- 1,500-2,000 words.\n\nHONESTY RULES (strict)\n- Do NOT invent statistics, survey results, percentages, salary numbers or quotes.\n- For pay, say what drives it and how to check current ranges (Glassdoor, LinkedIn Salary, Levels.fyi, regional sites such as AmbitionBox, the offer itself), not made-up figures.\n- Laws and taxes: describe in general terms and tell the reader to check the current rules in their own country. No specific rates.\n- Do not name or rank specific companies as good or bad employers.\n\nSTRUCTURE (HTML only, no markdown, no <html>/<body>, no inline styles, no scripts)\n1. <p> opening paragraph (3-4 sentences) stating who this is for and what they get.\n2. <div class=\"tj-key\"><strong>Key points</strong><ul>4-5 <li></ul></div>\n3. 5-7 <h2> sections with <h3> where useful, lists, and at least one <table> (a checklist, comparison or plan) with <thead>.\n4. <h2>Common mistakes</h2> with a <ul>.\n5. <h2>FAQ</h2> with 4 <h3> questions, each answered in a <p>.\n6. A final <p> pointing the reader to browse current openings on TechJobs360 at <a href=\"/jobs/\">/jobs/</a>.\n\nReturn only the article body HTML.";
+}
+
+function tj360ca_call( $provider, $key, $prompt ) {
+	$h = array( 'Content-Type' => 'application/json' );
+	if ( 'gemini' === $provider ) {
+		foreach ( array( 'gemini-flash-latest', 'gemini-pro-latest', 'gemini-flash-lite-latest' ) as $m ) {
+			$r = wp_remote_post( "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent", array( 'timeout' => 150,
+				'headers' => $h + array( 'x-goog-api-key' => $key ),
+				'body' => wp_json_encode( array( 'contents' => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
+					'generationConfig' => array( 'temperature' => 0.6, 'maxOutputTokens' => 8192 ) ) ) ) );
+			if ( is_wp_error( $r ) ) { continue; }
+			$d = json_decode( wp_remote_retrieve_body( $r ), true );
+			$t = $d['candidates'][0]['content']['parts'][0]['text'] ?? '';
+			if ( $t ) { return array( $t, "gemini:$m" ); }
+		}
+		return array( '', '' );
+	}
+	$url = 'openrouter' === $provider ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
+	$models = 'openrouter' === $provider ? array( 'openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free' ) : array( 'llama-3.3-70b-versatile' );
+	foreach ( $models as $m ) {
+		$r = wp_remote_post( $url, array( 'timeout' => 150, 'headers' => $h + array( 'Authorization' => 'Bearer ' . $key ),
+			'body' => wp_json_encode( array( 'model' => $m, 'temperature' => 0.6, 'max_tokens' => 7000,
+				'messages' => array( array( 'role' => 'user', 'content' => $prompt ) ) ) ) ) );
+		if ( is_wp_error( $r ) ) { continue; }
+		$d = json_decode( wp_remote_retrieve_body( $r ), true );
+		$t = $d['choices'][0]['message']['content'] ?? '';
+		if ( $t ) { return array( $t, "$provider:$m" ); }
+	}
+	return array( '', '' );
+}
+
+function tj360ca_clean( $t ) {
+	$t = preg_replace( '/^```(?:html)?\s*|\s*```$/', '', trim( $t ) );
+	$t = preg_replace( '#<(script|style|iframe)\b.*?</\1>#is', '', $t );
+	$t = preg_replace( '/\sstyle="[^"]*"/', '', $t );
+	$t = preg_replace( '#</?(html|body|head)[^>]*>#i', '', $t );
+	return trim( $t );
+}
+
+function tj360ca_check( $b ) {
+	$txt = wp_strip_all_tags( $b ); $words = str_word_count( $txt ); $p = array();
+	if ( $words < 1200 ) { $p[] = "only $words words"; }
+	if ( substr_count( $b, '<h2' ) < 5 ) { $p[] = 'fewer than 5 sections'; }
+	if ( false === strpos( $b, '<table' ) ) { $p[] = 'no table'; }
+	if ( preg_match_all( '/\b\d{1,3}(?:\.\d+)?\s?%/', $txt ) > 3 ) { $p[] = 'many percentages (possible invented statistics)'; }
+	if ( preg_match( '/as an ai|language model/i', $b ) ) { $p[] = 'mentions being an AI'; }
+	return array( $words, $p );
+}
+
+function tj360ca_next_topic() {
+	global $wpdb; $topics = tj360ca_topics(); if ( ! $topics ) { return null; }
+	$done = array_map( 'strtolower', $wpdb->get_col( "SELECT post_title FROM {$wpdb->posts} WHERE post_type='post' AND post_status IN ('publish','draft','pending','future','private')" ) );
+	$max = 0; foreach ( $topics as $c ) { $max = max( $max, count( $c['items'] ) ); }
+	for ( $i = 0; $i < $max; $i++ ) { foreach ( $topics as $c ) {
+		if ( isset( $c['items'][ $i ] ) && ! in_array( strtolower( $c['items'][ $i ][0] ), $done, true ) ) { return array( $c, $c['items'][ $i ] ); }
+	} }
+	return null;
+}
+
+function tj360ca_cat( $name, $slug ) {
+	$t = get_term_by( 'slug', $slug, 'category' ); if ( $t ) { return (int) $t->term_id; }
+	$n = wp_insert_term( $name, 'category', array( 'slug' => $slug, 'parent' => TJ360CA_CAREER_CAT ) );
+	return is_wp_error( $n ) ? 0 : (int) $n['term_id'];
+}
+
+/* $dry: generate and check only, save nothing. Returns a status array. */
+function tj360ca_run( $dry = false, $force = false ) {
+	@set_time_limit( 300 );
+	$mode = get_option( 'tj360ca_mode', 'draft' );
+	if ( 'off' === $mode && ! $dry ) { return array( 'ok' => false, 'msg' => 'engine is off' ); }
+	if ( ! $dry && ! $force && get_transient( 'tj360ca_today' ) ) { return array( 'ok' => false, 'msg' => 'already ran today' ); }
+	if ( get_transient( 'tj360ca_lock' ) ) { return array( 'ok' => false, 'msg' => 'another run in progress' ); }
+	set_transient( 'tj360ca_lock', 1, 600 );
+	$keys = get_option( 'ai_engine_keys', array() ); if ( ! is_array( $keys ) ) { $keys = array(); }
+	$nt = tj360ca_next_topic();
+	if ( ! $nt ) { delete_transient( 'tj360ca_lock' ); return array( 'ok' => false, 'msg' => 'no topics left' ); }
+	list( $c, $tp ) = $nt; $title = $tp[0];
+	$body = ''; $used = ''; $words = 0; $problems = array( 'no AI key saved' ); $tried = array();
+	foreach ( array( 'gemini', 'openrouter', 'groq' ) as $p ) {
+		if ( empty( $keys[ $p ] ) ) { continue; }
+		for ( $a = 0; $a < 2; $a++ ) {
+			list( $t, $m ) = tj360ca_call( $p, $keys[ $p ], tj360ca_prompt( $title, $tp[1] ) );
+			if ( ! $t ) { $tried[] = "$p: no answer"; break; }
+			$body = tj360ca_clean( $t ); list( $words, $problems ) = tj360ca_check( $body ); $used = $m;
+			$tried[] = "$m: $words words " . ( $problems ? implode( ', ', $problems ) : 'ok' );
+			if ( ! $problems ) { break 2; }
+		}
+	}
+	delete_transient( 'tj360ca_lock' );
+	$res = array( 'ok' => false, 'title' => $title, 'model' => $used, 'words' => $words, 'problems' => $problems, 'tried' => $tried );
+	if ( $problems ) { tj360ca_log( "NOT SAVED '$title': " . implode( ' | ', $tried ) ); return $res; }
+	if ( $dry ) { $res['ok'] = true; $res['msg'] = 'dry run ok, nothing saved'; return $res; }
+	$style = '<style>.tj-key{background:#f5f3ff;border-left:4px solid #7c3aed;padding:14px 18px;border-radius:0 8px 8px 0;margin:20px 0}.tj-key ul{margin:8px 0 0}.entry-content table{width:100%;border-collapse:collapse;margin:18px 0}.entry-content th,.entry-content td{border:1px solid #e2e8f0;padding:10px;text-align:left}.entry-content thead th{background:#f1f5f9}</style>';
+	$note = '<div class="tj-note" style="margin-top:24px;padding:14px 16px;border:1px solid #e2e8f0;border-radius:10px;background:#f8fafc;font-size:15px"><p style="margin:0"><strong>How this guide was made:</strong> drafted with the help of AI tools from an outline set by TechJobs360, then checked automatically for length, structure and figures before publishing. It is general career information, not legal, tax or financial advice. Spotted a mistake? Email <a href="mailto:hello@techjobs360.com">hello@techjobs360.com</a>. See our <a href="/editorial-standards/">editorial standards</a>.</p></div>';
+	$id = wp_insert_post( array( 'post_title' => $title, 'post_content' => $style . $body . $note, 'post_status' => ( 'publish' === $mode ? 'publish' : 'draft' ),
+		'post_type' => 'post', 'post_category' => array_filter( array( TJ360CA_CAREER_CAT, tj360ca_cat( $c['name'], $c['slug'] ) ) ),
+		'post_excerpt' => wp_trim_words( wp_strip_all_tags( explode( '</p>', $body )[0] ), 45 ) ), true );
+	if ( is_wp_error( $id ) ) { tj360ca_log( 'SAVE FAILED: ' . $id->get_error_message() ); return $res + array( 'msg' => 'save failed' ); }
+	set_transient( 'tj360ca_today', 1, 20 * HOUR_IN_SECONDS );
+	tj360ca_log( "SAVED $mode #$id '$title' by $used ($words words)" );
+	return array( 'ok' => true, 'id' => $id, 'mode' => $mode, 'title' => $title, 'model' => $used, 'words' => $words );
+}
+
+add_action( 'tj360ca_daily', function () { tj360ca_run( false, false ); } );
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'tj360ca_daily' ) ) { wp_schedule_event( time() + 600, 'daily', 'tj360ca_daily' ); }
+} );
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'tj360/v1', '/career', array( 'methods' => 'POST', 'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback' => function ( $req ) {
+			$a = $req->get_param( 'action' );
+			if ( 'mode' === $a ) { $m = $req->get_param( 'mode' ); if ( in_array( $m, array( 'draft', 'publish', 'off' ), true ) ) { update_option( 'tj360ca_mode', $m ); } return array( 'mode' => get_option( 'tj360ca_mode', 'draft' ) ); }
+			if ( 'log' === $a ) { return array( 'mode' => get_option( 'tj360ca_mode', 'draft' ), 'log' => get_option( 'tj360ca_log', array() ) ); }
+			return tj360ca_run( 'dry' === $a, 'now' === $a );
+		} ) );
+} );
+}

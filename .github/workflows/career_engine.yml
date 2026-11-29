@@ -1,0 +1,36 @@
+name: Career engine (server-side)
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [install, dry-run, write-now, show-log, mode-draft, mode-publish, mode-off]
+        default: install
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet requests
+      - name: PHP syntax
+        run: python deploy_career_engine.py --build-only /tmp/b.php && php -l /tmp/b.php
+      - name: Run
+        run: |
+          case "${{ inputs.action }}" in
+            install) python deploy_career_engine.py --install ;;
+            dry-run) python deploy_career_engine.py --dry ;;
+            write-now) python deploy_career_engine.py --now ;;
+            show-log) python deploy_career_engine.py --log ;;
+            mode-draft) python deploy_career_engine.py --mode draft ;;
+            mode-publish) python deploy_career_engine.py --mode publish ;;
+            mode-off) python deploy_career_engine.py --mode off ;;
+          esac
