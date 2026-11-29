@@ -27,6 +27,27 @@ function tj360ca_prompt( $title, $phrase ) {
 	return "You are a senior tech recruiter and career coach writing for TechJobs360.com, a job site for software and engineering job seekers worldwide. Write one article for a global audience: where practice differs by country (pay, notice periods, visas, taxes), say so briefly and give examples from several regions (for example the US, UK and Europe, India and Asia) instead of assuming one country.\n\nTITLE: $title\nSEARCH PHRASE: $phrase\n\nWRITING STYLE: PLAIN ENGLISH, PRACTICAL, IN DEPTH\n- Write for a working engineer or a final-year student. Sentences of 12-20 words. Paragraphs of 2-4 sentences. Use \"you\". Explain jargon the first time.\n- Concrete and practical: steps, scripts the reader can say, checklists, worked examples.\n- No filler (\"in today's fast-paced world\", \"delve\", \"unlock\", \"game-changer\").\n- 1,500-2,000 words.\n\nHONESTY RULES (strict)\n- Do NOT invent statistics, survey results, percentages, salary numbers or quotes.\n- For pay, say what drives it and how to check current ranges (Glassdoor, LinkedIn Salary, Levels.fyi, regional sites such as AmbitionBox, the offer itself), not made-up figures.\n- Laws and taxes: describe in general terms and tell the reader to check the current rules in their own country. No specific rates.\n- Do not name or rank specific companies as good or bad employers.\n\nSTRUCTURE (HTML only, no markdown, no <html>/<body>, no inline styles, no scripts)\n1. <p> opening paragraph (3-4 sentences) stating who this is for and what they get.\n2. <div class=\"tj-key\"><strong>Key points</strong><ul>4-5 <li></ul></div>\n3. 5-7 <h2> sections with <h3> where useful, lists, and at least one <table> (a checklist, comparison or plan) with <thead>.\n4. <h2>Common mistakes</h2> with a <ul>.\n5. <h2>FAQ</h2> with 4 <h3> questions, each answered in a <p>.\n6. A final <p> pointing the reader to browse current openings on TechJobs360 at <a href=\"/jobs/\">/jobs/</a>.\n\nReturn only the article body HTML.";
 }
 
+
+/* Ask the provider which models this key can use now (names change often). Up to 4, best first. */
+function tj360ca_models( $provider, $key ) {
+	$url = 'openrouter' === $provider ? 'https://openrouter.ai/api/v1/models' : 'https://api.groq.com/openai/v1/models';
+	$r = wp_remote_get( $url, array( 'timeout' => 30, 'headers' => array( 'Authorization' => 'Bearer ' . $key ) ) );
+	if ( is_wp_error( $r ) ) { return array(); }
+	$d = json_decode( wp_remote_retrieve_body( $r ), true ); $rows = $d['data'] ?? array(); $out = array();
+	if ( 'openrouter' === $provider ) {
+		$free = array_filter( $rows, function ( $x ) { return isset( $x['pricing'] ) && 0 == (float) ( $x['pricing']['prompt'] ?? 1 ) && 0 == (float) ( $x['pricing']['completion'] ?? 1 )
+			&& ( $x['context_length'] ?? 0 ) >= 32000 && false === stripos( $x['id'], 'image' ); } );
+		usort( $free, function ( $a, $b ) { return ( preg_match( '/llama|gpt-oss|gemma|qwen|deepseek|mistral/i', $b['id'] ) ?: 0 ) <=> ( preg_match( '/llama|gpt-oss|gemma|qwen|deepseek|mistral/i', $a['id'] ) ?: 0 ); } );
+		foreach ( $free as $x ) { $out[] = $x['id']; }
+	} else {
+		$ids = array();
+		foreach ( $rows as $x ) { $id = $x['id'] ?? ''; if ( $id && ! preg_match( '/whisper|guard|tts|playai|orpheus|embed/i', $id ) ) { $ids[] = $id; } }
+		usort( $ids, function ( $a, $b ) { $f = function ( $i ) { return preg_match( '/70b|120b|gpt-oss|versatile/i', $i ) ? 1 : 0; }; return $f( $b ) <=> $f( $a ); } );
+		$out = $ids;
+	}
+	return array_slice( $out, 0, 4 );
+}
+
 function tj360ca_call( $provider, $key, $prompt ) {
 	$h = array( 'Content-Type' => 'application/json' );
 	if ( 'gemini' === $provider ) {
@@ -44,16 +65,15 @@ function tj360ca_call( $provider, $key, $prompt ) {
 		return array( '', '' );
 	}
 	$url = 'openrouter' === $provider ? 'https://openrouter.ai/api/v1/chat/completions' : 'https://api.groq.com/openai/v1/chat/completions';
-	$models = 'openrouter' === $provider ? array( 'openrouter/free', 'meta-llama/llama-3.3-70b-instruct:free' ) : array( 'llama-3.3-70b-versatile' );
-	foreach ( $models as $m ) {
+	foreach ( tj360ca_models( $provider, $key ) as $m ) {
 		$r = wp_remote_post( $url, array( 'timeout' => 150, 'headers' => $h + array( 'Authorization' => 'Bearer ' . $key ),
 			'body' => wp_json_encode( array( 'model' => $m, 'temperature' => 0.6, 'max_tokens' => 7000,
 				'messages' => array( array( 'role' => 'user', 'content' => $prompt ) ) ) ) ) );
 		if ( is_wp_error( $r ) ) { $GLOBALS['tj360ca_err'][] = "$m: " . $r->get_error_message(); continue; }
-		$d = json_decode( wp_remote_retrieve_body( $r ), true );
+		$raw = wp_remote_retrieve_body( $r ); $d = json_decode( $raw, true );
 		$t = $d['choices'][0]['message']['content'] ?? '';
 		if ( $t ) { return array( $t, "$provider:$m" ); }
-		$GLOBALS['tj360ca_err'][] = "$m: HTTP " . wp_remote_retrieve_response_code( $r ) . ' ' . substr( preg_replace( '/\s+/', ' ', (string) ( $d['error']['message'] ?? '' ) ), 0, 120 );
+		$GLOBALS['tj360ca_err'][] = "$m: HTTP " . wp_remote_retrieve_response_code( $r ) . ' ' . substr( preg_replace( '/\s+/', ' ', (string) ( $d['error']['message'] ?? $raw ) ), 0, 120 );
 	}
 	return array( '', '' );
 }
