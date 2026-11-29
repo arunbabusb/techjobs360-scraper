@@ -255,6 +255,15 @@
   "title": "AI Red Teamer, Cybersecurity (Remote)",
   "v": 3
  },
+ "emp:handshake:45d6424c6c507f06": {
+  "listing": 189225,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Enterprise Implementation Manager",
+  "v": 4
+ },
  "emp:handshake:4d20aa8c6163a2a4": {
   "listing": 188765,
   "post": null,
@@ -272,6 +281,24 @@
   "status": "live",
   "title": "Strategic Account Executive",
   "v": 3
+ },
+ "emp:handshake:618973f63ff99218": {
+  "listing": 189219,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "AI Red Teamer (Remote)",
+  "v": 4
+ },
+ "emp:handshake:646d62f3b84bcbec": {
+  "listing": 189223,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Software Engineer",
+  "v": 4
  },
  "emp:handshake:6d9e530a8a411d89": {
   "listing": 188759,
@@ -318,6 +345,15 @@
   "title": "Strategic Insights Manager",
   "v": 3
  },
+ "emp:handshake:e312e3531b57b449": {
+  "listing": 189221,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Staff Product Designer, Handshake AI",
+  "v": 4
+ },
  "emp:prolific:0555c40725c6fe6a": {
   "listing": 188677,
   "post": null,
@@ -358,8 +394,9 @@
   "listing": 188702,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-11-29",
   "src": "emp:prolific",
-  "status": "live",
+  "status": "retired",
   "title": "Research Consultant",
   "v": 3
  },
@@ -1388,8 +1425,9 @@
   "listing": 188792,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Securities, Commodities, and Financial Services Sales Agents",
   "v": 3
  },
@@ -1432,8 +1470,9 @@
   "listing": 187897,
   "post": 187895,
   "published": "2026-11-18",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Software Developers (Must own MacBook)",
   "v": 3
  },
@@ -1441,8 +1480,9 @@
   "listing": 187930,
   "post": 187928,
   "published": "2026-11-18",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Data Analysts & Spreadsheet Specialists (Must own MacBook)",
   "v": 3
  },
@@ -1450,8 +1490,9 @@
   "listing": 188124,
   "post": 188122,
   "published": "2026-11-19",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Mechanical & CAD Engineers (Must own MacBook)",
   "v": 3
  },
@@ -1459,8 +1500,9 @@
   "listing": 188088,
   "post": 188086,
   "published": "2026-11-19",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Civil Engineers & Architects (Must own MacBook)",
   "v": 3
  },
@@ -1468,8 +1510,9 @@
   "listing": 188085,
   "post": 188083,
   "published": "2026-11-19",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Industrial & Manufacturing Engineers (Must own MacBook)",
   "v": 3
  },
@@ -1477,8 +1520,9 @@
   "listing": 187927,
   "post": 187925,
   "published": "2026-11-18",
+  "retired": "2026-11-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "STEM Researchers - MSc/PhD (Must own MacBook)",
   "v": 3
  },
@@ -1870,6 +1914,15 @@
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
   "v": 3
  },
+ "list_AAABodU_MnCKJjLcP6BGGIxU": {
+  "listing": 189230,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Australian English Linguistic Expert",
+  "v": 4
+ },
  "list_AAABoeIksoinQkS__UxOZ7G1": {
   "listing": 188760,
   "post": null,
@@ -1950,5 +2003,68 @@
   "status": "live",
   "title": "Healthcare Payer Landscape & Reimbursement Analyst (RCM)",
   "v": 3
+ },
+ "list_AAABofcbjkdYncRWCDxIdJNr": {
+  "listing": 189227,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Quantum Computing (Algorithms, Error Correction, Circuits & Control) (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjnbKOW0Z6fBLnYxd": {
+  "listing": 189226,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Materials Science, Chemistry & Physics Simulation (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjoSEjWGfDGRHbLrd": {
+  "listing": 189224,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjzd6DwS3GRRA0bcA": {
+  "listing": 189222,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Cybersecurity & Reverse Engineering (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbkDgiIuoxe1ZAyZq4": {
+  "listing": 189220,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Astrophysics, High-Energy Physics & Plasma / Fluids (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABoh_5Qv09iivLH2lAzYaF": {
+  "listing": 189228,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Rubrics Expert - Technology & Software",
+  "v": 4
+ },
+ "list_AAABohqcDWwaXV8VM_tDTpZR": {
+  "listing": 189229,
+  "post": null,
+  "published": "2026-11-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Data Science Experts",
+  "v": 4
  }
 }
