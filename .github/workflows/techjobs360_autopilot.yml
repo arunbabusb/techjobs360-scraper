@@ -38,24 +38,22 @@ jobs:
 
       - name: Execute Autonomous Job Ingestion Pipeline
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME || secrets.WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          WP_APP_PASS: ${{ secrets.WP_APP_PASS || secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
           python techjobs360_pipeline.py
 
-      # The old career-blog step (techjobs360_blog_engine.py) was removed 30 Nov
-      # (approved by Arun): it re-saved the same fixed articles and failed since
-      # 29 Nov. Career articles now come from the server-side Career Article
-      # Engine (snippet #357).
-
       - name: Execute 100-Year Google Search Console Sentinel Audit
         env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL || secrets.WP_URL || 'https://www.techjobs360.com' }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
           PYTHONUNBUFFERED: '1'
         run: |
