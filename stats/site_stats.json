@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-30T18:30:13+00:00",
+ "generated_at": "2026-11-30T18:35:39+00:00",
  "totals": {
-  "job_listings": 1698,
+  "job_listings": 1695,
   "posts": 1156
  },
  "jobs_per_day": {
@@ -30,7 +30,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 28
+   "count": 27
   },
   {
    "id": 403,
@@ -54,7 +54,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 67
+   "count": 65
   }
  ],
  "active_plugins": [
