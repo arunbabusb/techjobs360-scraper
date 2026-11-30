@@ -1991,6 +1991,36 @@ add_action( 'template_redirect', function () {
     if ( is_front_page() && ! is_admin() && ! isset( $_GET['oldlook'] ) ) { ob_start( 'tj360_home_cap' ); }
 }, 4 );
 """,
+
+    # Worldwide category intros (Arun, 1 Dec 2026, audit). Runs once; the old
+    # texts are kept in the option tj360_cat_intro_backup.
+    "TJ360 - worldwide category intros": r"""
+// One-time update (Arun, 1 Dec 2026, audit): general topic categories said
+// "India" / "tier-1 Indian MNCs" although the site is a worldwide job board.
+// City and company pages (Bengaluru, Hyderabad, "Amazon jobs in India") keep
+// their India text on purpose. Old texts are saved in the option
+// tj360_cat_intro_backup before anything changes; runs once.
+add_action( 'init', function () {
+    if ( get_option( 'tj360_cat_intro_v1' ) ) { return; }
+    $new = array(
+        'software-engineering'    => 'Software engineering jobs worldwide: backend, frontend, full-stack and mobile roles at product companies and global tech employers, taken from their own career pages.',
+        'cloud-devops'            => 'Cloud, DevOps and SRE jobs worldwide: cloud architects, platform and site reliability engineers, and Kubernetes, AWS, Azure and Google Cloud infrastructure roles.',
+        'data-science-ai'         => 'AI, machine learning, data science and data engineering jobs worldwide, from ML engineering and research to analytics roles at tech employers.',
+        'product-tech-operations' => 'Product management, technical operations, customer success and engineering leadership roles at tech companies worldwide.',
+        'remote-tech-jobs'        => 'Remote software, cloud, data and product jobs. Each listing names the countries the employer hires from, so check it before you apply.',
+        'career-guide'            => 'Career guides for tech job seekers worldwide: pay and offers, interviews, skills, CVs, switching careers and AI careers.',
+    );
+    $backup = array();
+    foreach ( $new as $slug => $text ) {
+        $t = get_term_by( 'slug', $slug, 'category' );
+        if ( ! $t ) { continue; }
+        $backup[ $slug ] = $t->description;
+        wp_update_term( $t->term_id, 'category', array( 'description' => $text ) );
+    }
+    update_option( 'tj360_cat_intro_backup', $backup, false );
+    update_option( 'tj360_cat_intro_v1', gmdate( 'c' ), false );
+}, 30 );
+""",
 }
 
 
