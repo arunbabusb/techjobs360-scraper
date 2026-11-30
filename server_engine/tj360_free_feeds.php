@@ -23,11 +23,12 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.4.0' );
+define( 'TJ360FF_VERSION', '1.5.0' );
 define( 'TJ360FF_TIME_BUDGET', 45 ); // seconds of work per source run, then stop
 define( 'TJ360FF_LOGOS_PER_RUN', 4 );
 define( 'TJ360FF_PER_RUN', 10 );
 define( 'TJ360FF_PER_DAY', 300 );
+define( 'TJ360FF_WORLD_PER_DAY', 60 ); // jobs outside India per day, so India jobs are not buried on the home page
 define( 'TJ360FF_INTERVAL', 4 * HOUR_IN_SECONDS );
 define( 'TJ360FF_MAX_AGE_DAYS', 30 );
 define( 'TJ360FF_COMPANIES_PER_RUN', 10 );
@@ -568,6 +569,10 @@ function tj360ff_save( $j, $dry ) {
 	$key  = md5( strtolower( $title . '|' . $company ) );
 	$nurl = tj360ff_norm_url( $url );
 	if ( tj360ff_exists( $key, $url, $nurl, $title, $company ) ) { return 'skip:already-listed'; }
+	$india = tj360ff_is_india( $j['location'] );
+	$wd = get_option( 'tj360ff_world_day', array() );
+	if ( ! is_array( $wd ) || ( isset( $wd['d'] ) ? $wd['d'] : '' ) !== gmdate( 'Ymd' ) ) { $wd = array( 'd' => gmdate( 'Ymd' ), 'n' => 0 ); }
+	if ( ! $india && $wd['n'] >= TJ360FF_WORLD_PER_DAY ) { return 'skip:worldwide-daily-cap'; }
 	if ( $dry ) { return 'new'; }
 
 	if ( '' === trim( (string) $j['html'] ) && ! empty( $j['html_url'] ) ) { // description fetched only for jobs being added
@@ -607,6 +612,7 @@ function tj360ff_save( $j, $dry ) {
 	if ( ! empty( $j['logo'] ) ) { $logos[] = $j['logo']; }
 	if ( $board && 'ashby' !== $board[0] ) { $logos[] = $board; }
 	tj360ff_ensure_logo( $company, $logos );
+	if ( ! $india ) { $wd['n']++; update_option( 'tj360ff_world_day', $wd, false ); }
 	$GLOBALS['tj360ff_new_urls'][] = get_permalink( $id );
 	return 'added';
 }
