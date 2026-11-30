@@ -1734,6 +1734,15 @@ add_action( 'wp_head', function () {
     // Less empty space above the main box.
     . $b . '.tj360-list-new #content{margin-top:16px!important}'
     . $b . '.tj360-newlook .site-main>article{margin-top:12px!important}'
+    . $b . '.tj360-newlook #content>.container,' . $b . '.tj360-list-new #content>.container{padding-top:12px!important;margin-top:0!important}'
+    // Laptops (1200-1439 px): the menu wrapped "Career Guide" onto a second row.
+    . '@media(min-width:1200px) and (max-width:1439px){'
+    . $b . ' #masthead .header-main .container{display:flex!important;align-items:center!important}'
+    . $b . ' #masthead .site-branding{width:auto!important;max-width:none!important;flex:0 0 auto!important}'
+    . $b . ' #masthead .menu-wrap{width:auto!important;max-width:none!important;flex:1 1 auto!important}'
+    . $b . ' #masthead .menu-wrap nav li{margin-left:0!important;margin-right:0!important}'
+    . $b . ' #masthead .menu-wrap nav li a{padding-left:11px!important;padding-right:11px!important;font-size:15.5px!important}'
+    . '}'
     . '</style>';
 }, 101 );
 """,
@@ -1817,26 +1826,30 @@ add_action( 'init', function () {
     add_filter( 'the_job_location', function ( $loc ) {
         return ( tj360_clear_on() && tj360_clear_front() ) ? tj360_clear_location( $loc ) : $loc;
     }, PHP_INT_MAX );
-    add_filter( 'the_content', function ( $html ) {
-        if ( ! tj360_clear_on() || ! is_singular( 'job_listing' ) ) { return $html; }
-        $p = get_post();
-        if ( ! $p ) { return $html; }
-        // The same internal code repeated in the page text ("is hiring a IN_RBAI_Senior ...").
-        if ( preg_match( '~^([A-Z]{2}_[A-Z0-9]{2,8}_)~', (string) $p->post_title, $code ) ) {
-            $html = str_replace( $code[1], '', $html );
-        }
-        $loc = (string) get_post_meta( $p->ID, '_job_location', true );
-        $nice = tj360_clear_location( $loc );
-        if ( $loc && $nice !== $loc ) { $html = str_replace( $loc, $nice, $html ); }
-        return $html;
-    }, 30 );
 }, 20 );
 add_filter( 'job_manager_get_listings_result', function ( $result ) {
     if ( tj360_clear_on() && ! empty( $result['html'] ) ) { $result['html'] = tj360_clear_names( $result['html'] ); }
     return $result;
 }, 30 );
 add_action( 'template_redirect', function () {
-    if ( tj360_clear_on() && ! is_admin() && ! is_feed() ) { ob_start( 'tj360_clear_names' ); }
+    if ( ! tj360_clear_on() || is_admin() || is_feed() ) { return; }
+    // On a job page the code and the short place also sit in the job text and the
+    // "Job details" box, which the theme prints without the usual content filter.
+    $code = '';
+    $loc  = '';
+    if ( is_singular( 'job_listing' ) ) {
+        $p = get_queried_object();
+        if ( $p && preg_match( '~^([A-Z]{2}_[A-Z0-9]{2,8}_)~', (string) $p->post_title, $m ) ) { $code = $m[1]; }
+        $loc = $p ? (string) get_post_meta( $p->ID, '_job_location', true ) : '';
+    }
+    ob_start( function ( $html ) use ( $code, $loc ) {
+        if ( '' !== $code ) { $html = str_replace( $code, '', $html ); }
+        if ( '' !== $loc ) {
+            $nice = tj360_clear_location( $loc );
+            if ( $nice !== $loc ) { $html = preg_replace( '~\b' . preg_quote( $loc, '~' ) . '\b~', $nice, $html ); }
+        }
+        return tj360_clear_names( $html );
+    } );
 }, 3 );
 add_action( 'wp_head', function () {
     if ( is_admin() || ! tj360_clear_on() ) { return; }
@@ -1860,7 +1873,12 @@ add_action( 'wp_head', function () {
     . $in( '.tj-ago' ) . '{font-size:14px!important;color:#64748b!important}'
     . $in( '.tj-pay' ) . '{font-size:14.5px!important}'
     . $in( '.company-address' ) . ',' . $in( '.company-address a' ) . '{font-size:14px!important;color:#475569!important;text-decoration:none!important}'
-    . $in( 'li.job-type' ) . '{font-size:12.5px!important;font-weight:700!important;padding:3px 11px!important;line-height:1.5!important}'
+    . $in( 'li.job-type' ) . '{font-size:12.5px!important;font-weight:700!important;padding:3px 11px!important;line-height:1.5!important;border:1px solid #bbf7d0!important;background:#f0fdf4!important;color:#15803d!important;border-radius:999px!important}'
+    . $in( 'figure.company-logo' ) . '{align-self:flex-start!important;margin-top:2px!important}'
+    // Home: two equal columns that fill the row (the ad row spans both).
+    . '@media(min-width:768px){' . $b . ' #job-posting-section .job_listings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}'
+    . $b . ' #job-posting-section article.job_listing{width:auto!important;max-width:none!important;flex:none!important;margin:0!important}}'
+    . $b . ' #job-posting-section .tj360-home-ad{grid-column:1/-1}'
     . $b . ' .job_listings h2.entry-title{border-bottom:0!important;padding-bottom:0!important}'
     // Category pages (their own card design).
     . $b . ' .tj360c .tj360c-list img{width:56px!important;height:56px!important;object-fit:contain}'
@@ -1884,6 +1902,8 @@ add_action( 'wp_head', function () {
     . $b . ' .job_filters .select2-container{width:100%!important}'
     . $b . ' .job_filters .select2-selection--multiple,' . $b . ' .job_filters .select2-selection--single{min-height:46px!important;height:auto!important;border:1px solid #e5e7eb!important;border-radius:10px!important;display:flex!important;align-items:center}'
     . $b . ' .job_filters .select2-search__field{margin:0!important;height:30px!important}'
+    . $b . ' .job_filters .chosen-container{width:100%!important}'
+    . $b . ' .job_filters .chosen-container-multi .chosen-choices{min-height:46px!important;height:46px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;padding:6px 10px!important;background:#fff!important;box-shadow:none!important;display:flex!important;align-items:center;overflow:hidden}'
     // Side bar: the "Company & Legal" menu was shown twice.
     . $b . ' #nav_menu-4{display:none!important}'
     . '@media(max-width:640px){'
