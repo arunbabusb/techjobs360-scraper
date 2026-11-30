@@ -2149,6 +2149,30 @@ def ads_check(_args):
     log(f"Wrote {path}")
 
 
+def cat_check(_args):
+    """Read-only: first jobs on a category page, fetched uncached, plus the newest published Software Engineering jobs by date."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    for path in ("/category/software-engineering/", "/jobs/"):
+        row = {}
+        try:
+            page = _fetch_page(f"{WP_URL}{path}?tj360nocache={int(datetime.now(timezone.utc).timestamp())}")
+            row["titles"] = [html.unescape(t).strip() for t in re.findall(r"<h[23][^>]*class=[\"'][^\"']*entry-title[^\"']*[\"'][^>]*>\s*<a[^>]*>(.*?)</a>", page, re.S)][:12]
+            row["ago"] = re.findall(r"(\d+\s*(?:min|h|d)\s*ago)", page)[:12]
+            row["ordering_hint"] = re.findall(r"orderby=[a-z_]+|order=[a-z]+", page)[:4]
+        except Exception as e:
+            row["error"] = str(e)[:200]
+        out[path] = row
+    try:
+        newest, _ = _req("GET", "/wp/v2/job-listings?per_page=8&orderby=date&order=desc&job-categories=" + str(next((c["id"] for c in _get_all("/wp/v2/job-categories?_fields=id,slug") if c["slug"] == "software-engineering"), 0)) + "&_fields=id,date,title,meta")
+        out["newest_software_engineering"] = [{"date": j["date"], "title": html.unescape(j["title"]["rendered"])[:60], "loc": (j.get("meta") or {}).get("_job_location"), "expires": (j.get("meta") or {}).get("_job_expires")} for j in newest]
+    except Exception as e:
+        out["newest_error"] = str(e)[:200]
+    path = os.path.join(os.path.dirname(STATS_PATH), "cat_check.json")
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Wrote {path}")
+
+
 def new_jobs(_args):
     """Read-only: the newest 60 published listings (title, company, location, categories, link) for the weekly brand post."""
     items = _get_all("/wp/v2/job-listings?_fields=id,date,link,title,meta,job-categories", max_pages=1)
@@ -3141,7 +3165,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
-                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
+                                     "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
                                      "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -3149,7 +3173,7 @@ def main():
      "single-jobposting": single_jobposting, "fix-salary-claims": fix_salary_claims,
      "check-secrets": check_secrets, "find-tag": find_tag, "draft-off-topic": draft_off_topic, "diagnose": diagnose,
      "employer-fixes": employer_fixes, "push-check": push_check, "push-fix": push_fix, "stale-imports": stale_imports, "site-fixes": site_fixes,
-     "ads-check": ads_check, "new-jobs": new_jobs, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
+     "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
      "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish}[args.task](args)
