@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-11-30T08:49:58+00:00",
+ "generated_at": "2026-11-30T11:30:10+00:00",
  "totals": {
-  "job_listings": 1681,
+  "job_listings": 1685,
   "posts": 1155
  },
  "jobs_per_day": {
@@ -19,7 +19,7 @@
   "2026-11-26": 14,
   "2026-11-27": 15,
   "2026-11-29": 273,
-  "2026-11-30": 79
+  "2026-11-30": 83
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -221,25 +221,24 @@
  ],
  "job_page_schema": [
   {
-   "id": 189626,
+   "id": 189647,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 4749,
+     "description_chars": 5743,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -247,25 +246,24 @@
    ]
   },
   {
-   "id": 189628,
+   "id": 189646,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 4015,
+     "description_chars": 6605,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -273,25 +271,24 @@
    ]
   },
   {
-   "id": 189629,
+   "id": 189645,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 2535,
+     "description_chars": 9840,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
