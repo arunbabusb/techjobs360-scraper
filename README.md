@@ -71,8 +71,6 @@ Go to **Settings → Secrets and variables → Actions → New repository secret
 | `TECHJOBS_WP_URL` | `https://yoursite.com` |
 | `TECHJOBS_WP_USERNAME` | WordPress username (not email) |
 | `TECHJOBS_WP_APP_PASSWORD` | WordPress App Password |
-| `TELEGRAM_BOT_TOKEN` | (Optional) Telegram bot token for alerts |
-| `TELEGRAM_CHAT_ID` | (Optional) Telegram chat ID for alerts |
 | `INDEXNOW_KEY` | (Optional) IndexNow key for search indexing |
 | `APIFY_TOKEN` | (Optional) Apify API token for paid source |
 
@@ -232,12 +230,6 @@ Publishes jobs to WordPress:
 
 ### Logs
 Workflow logs appear in **Actions** → workflow run → **Collect and publish jobs** step
-
-### Alerts (Optional)
-If `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set:
-- Receives alerts on publish completion
-- Shows job counts per domain
-- Notifies of errors
 
 ### Search Indexing (Optional)
 If `INDEXNOW_KEY` is set:
