@@ -1704,8 +1704,8 @@ add_filter( 'posts_where', function ( $where, $q ) {
     "TJ360 - full width layout": r"""
 if ( ! function_exists( 'tj360_wide_on' ) ) {
     function tj360_wide_on() {
-        // Stage 1 (preview): only on ?newlook=1. Live: every page; ?oldlook=1 shows the boxed page.
-        return isset( $_GET['newlook'] );
+        // Live (Arun, 1 Dec 2026: "get all the fixes in stage wise"). ?oldlook=1 shows the boxed page.
+        return ! isset( $_GET['oldlook'] );
     }
 }
 add_filter( 'body_class', function ( $c ) { if ( tj360_wide_on() ) { $c[] = 'tj360-wide'; } return $c; } );
@@ -1756,10 +1756,9 @@ add_action( 'wp_head', function () {
     "TJ360 - clearer text and logos": r"""
 if ( ! function_exists( 'tj360_clear_on' ) ) {
     function tj360_clear_on() {
-        // Stage 1 (preview): only on ?newlook=1 (and the job lists that page loads).
-        // Live: every page; ?oldlook=1 shows the previous look.
-        if ( isset( $_GET['newlook'] ) ) { return true; }
-        return wp_doing_ajax() && isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'newlook=1' );
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the previous look (and the job lists that page loads).
+        if ( isset( $_GET['oldlook'] ) ) { return false; }
+        return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
     }
     function tj360_clear_front() {
         return ( ! is_admin() || wp_doing_ajax() ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
@@ -1931,8 +1930,8 @@ add_action( 'wp_head', function () {
     "TJ360 - tidy ad boxes": r"""
 if ( ! function_exists( 'tj360_adtidy_on' ) ) {
     function tj360_adtidy_on() {
-        // Stage 1 (preview): only on ?newlook=1. Live: every page; ?oldlook=1 shows the old ad boxes.
-        return isset( $_GET['newlook'] );
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the old ad boxes.
+        return ! isset( $_GET['oldlook'] );
     }
     // Google's ad intents (the "Browse Careers" / "Hire Engineers" chips) were landing
     // inside the search band and between job cards. google-anno-skip is Google's own
@@ -1964,6 +1963,63 @@ add_action( 'wp_head', function () {
     . '@media(max-width:640px){' . $b . ' .tj360-ad-slot{border-radius:0!important;border-left:0!important;border-right:0!important}}'
     . '</style>';
 }, 101 );
+""",
+
+    # Home page (Arun, 1 Dec 2026, audit action 4): at most two "Latest jobs"
+    # cards per company; the rest stay on /jobs/ and Worldwide Remote Jobs.
+    # Live; ?oldlook=1 shows every card.
+    "TJ360 - home: two jobs per company": r"""
+if ( ! function_exists( 'tj360_home_cap' ) ) {
+    // Home "Latest jobs": at most two cards per company, so one platform's many
+    // listings (12 of the first 20 were Mercor or Handshake) don't fill the page.
+    function tj360_home_cap( $html ) {
+        $start = strpos( $html, 'id="job-posting-section"' );
+        $end   = false === $start ? false : strpos( $html, '</section>', $start );
+        if ( false === $end ) { return $html; }
+        $seen = array();
+        $sec  = preg_replace_callback( '~<article class="post-\d+ [^"]*\bjob_listing\b[^"]*"[^>]*>.*?</article>~s', function ( $m ) use ( &$seen ) {
+            if ( ! preg_match( '~<div class="company-name">\s*(.*?)\s*</div>~s', $m[0], $c ) ) { return $m[0]; }
+            $co = strtolower( trim( wp_strip_all_tags( $c[1] ) ) );
+            if ( '' === $co ) { return $m[0]; }
+            $seen[ $co ] = isset( $seen[ $co ] ) ? $seen[ $co ] + 1 : 1;
+            return $seen[ $co ] > 2 ? '' : $m[0];
+        }, substr( $html, $start, $end - $start ) );
+        return null === $sec ? $html : substr( $html, 0, $start ) . $sec . substr( $html, $end );
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( is_front_page() && ! is_admin() && ! isset( $_GET['oldlook'] ) ) { ob_start( 'tj360_home_cap' ); }
+}, 4 );
+""",
+
+    # Worldwide category intros (Arun, 1 Dec 2026, audit). Runs once; the old
+    # texts are kept in the option tj360_cat_intro_backup.
+    "TJ360 - worldwide category intros": r"""
+// One-time update (Arun, 1 Dec 2026, audit): general topic categories said
+// "India" / "tier-1 Indian MNCs" although the site is a worldwide job board.
+// City and company pages (Bengaluru, Hyderabad, "Amazon jobs in India") keep
+// their India text on purpose. Old texts are saved in the option
+// tj360_cat_intro_backup before anything changes; runs once.
+add_action( 'init', function () {
+    if ( get_option( 'tj360_cat_intro_v1' ) ) { return; }
+    $new = array(
+        'software-engineering'    => 'Software engineering jobs worldwide: backend, frontend, full-stack and mobile roles at product companies and global tech employers, taken from their own career pages.',
+        'cloud-devops'            => 'Cloud, DevOps and SRE jobs worldwide: cloud architects, platform and site reliability engineers, and Kubernetes, AWS, Azure and Google Cloud infrastructure roles.',
+        'data-science-ai'         => 'AI, machine learning, data science and data engineering jobs worldwide, from ML engineering and research to analytics roles at tech employers.',
+        'product-tech-operations' => 'Product management, technical operations, customer success and engineering leadership roles at tech companies worldwide.',
+        'remote-tech-jobs'        => 'Remote software, cloud, data and product jobs. Each listing names the countries the employer hires from, so check it before you apply.',
+        'career-guide'            => 'Career guides for tech job seekers worldwide: pay and offers, interviews, skills, CVs, switching careers and AI careers.',
+    );
+    $backup = array();
+    foreach ( $new as $slug => $text ) {
+        $t = get_term_by( 'slug', $slug, 'category' );
+        if ( ! $t ) { continue; }
+        $backup[ $slug ] = $t->description;
+        wp_update_term( $t->term_id, 'category', array( 'description' => $text ) );
+    }
+    update_option( 'tj360_cat_intro_backup', $backup, false );
+    update_option( 'tj360_cat_intro_v1', gmdate( 'c' ), false );
+}, 30 );
 """,
 }
 
