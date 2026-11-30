@@ -2188,6 +2188,17 @@ def cat_check(_args):
                                  "title": html.unescape(j["title"]["rendered"])[:50], "featured": m.get("_featured"), "filled": m.get("_filled"),
                                  "cats": j.get("job-categories"), "regions": j.get("job-regions"), "keys": sorted(k for k, v in m.items() if v not in ("", None, [], 0, "0"))[:25]})
         out["compare"] = cmp_rows
+        try:
+            core, _ = _req("GET", "/wp/v2/categories?per_page=100&_fields=id,slug,count")
+            out["core_categories"] = core
+            se = next((c for c in core if c["slug"] == "software-engineering"), None)
+            if se:
+                cj, _ = _req("GET", f"/wp/v2/job-listings?per_page=5&categories={se['id']}&orderby=date&order=desc&_fields=id,date,title,categories")
+                out["core_se_newest_jobs"] = [{"id": j["id"], "date": j["date"], "title": html.unescape(j["title"]["rendered"])[:50], "categories": j.get("categories")} for j in cj or []]
+            sample, _ = _req("GET", "/wp/v2/job-listings?per_page=4&orderby=date&order=desc&_fields=id,date,title,categories,job-categories")
+            out["newest_jobs_core_cats"] = [{"id": j["id"], "date": j["date"], "title": html.unescape(j["title"]["rendered"])[:50], "categories": j.get("categories"), "job_cats": j.get("job-categories")} for j in sample or []]
+        except Exception as e:
+            out["core_error"] = str(e)[:300]
     except Exception as e:
         out["compare_error"] = str(e)[:300]
     path = os.path.join(os.path.dirname(STATS_PATH), "cat_check.json")
