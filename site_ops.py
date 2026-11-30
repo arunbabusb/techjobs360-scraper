@@ -1704,8 +1704,8 @@ add_filter( 'posts_where', function ( $where, $q ) {
     "TJ360 - full width layout": r"""
 if ( ! function_exists( 'tj360_wide_on' ) ) {
     function tj360_wide_on() {
-        // Stage 1 (preview): only on ?newlook=1. Live: every page; ?oldlook=1 shows the boxed page.
-        return isset( $_GET['newlook'] );
+        // Live (Arun, 1 Dec 2026: "get all the fixes in stage wise"). ?oldlook=1 shows the boxed page.
+        return ! isset( $_GET['oldlook'] );
     }
 }
 add_filter( 'body_class', function ( $c ) { if ( tj360_wide_on() ) { $c[] = 'tj360-wide'; } return $c; } );
