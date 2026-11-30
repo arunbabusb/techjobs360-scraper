@@ -1756,10 +1756,9 @@ add_action( 'wp_head', function () {
     "TJ360 - clearer text and logos": r"""
 if ( ! function_exists( 'tj360_clear_on' ) ) {
     function tj360_clear_on() {
-        // Stage 1 (preview): only on ?newlook=1 (and the job lists that page loads).
-        // Live: every page; ?oldlook=1 shows the previous look.
-        if ( isset( $_GET['newlook'] ) ) { return true; }
-        return wp_doing_ajax() && isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'newlook=1' );
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the previous look (and the job lists that page loads).
+        if ( isset( $_GET['oldlook'] ) ) { return false; }
+        return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
     }
     function tj360_clear_front() {
         return ( ! is_admin() || wp_doing_ajax() ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
