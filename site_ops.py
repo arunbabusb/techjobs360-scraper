@@ -1876,7 +1876,7 @@ add_action( 'wp_head', function () {
     . $in( 'li.job-type' ) . '{font-size:12.5px!important;font-weight:700!important;padding:3px 11px!important;line-height:1.5!important;border:1px solid #bbf7d0!important;background:#f0fdf4!important;color:#15803d!important;border-radius:999px!important}'
     . $in( 'figure.company-logo' ) . '{align-self:flex-start!important;margin-top:2px!important}'
     // Home: two equal columns that fill the row (the ad row spans both).
-    . '@media(min-width:768px){' . $b . ' #job-posting-section .job_listings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}'
+    . '@media(min-width:768px){' . $b . ' #job-posting-section .job_listings:has(>article.job_listing){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}'
     . $b . ' #job-posting-section article.job_listing{width:auto!important;max-width:none!important;flex:none!important;margin:0!important}}'
     . $b . ' #job-posting-section .tj360-home-ad{grid-column:1/-1}'
     . $b . ' .job_listings h2.entry-title{border-bottom:0!important;padding-bottom:0!important}'
