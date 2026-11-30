@@ -1930,8 +1930,8 @@ add_action( 'wp_head', function () {
     "TJ360 - tidy ad boxes": r"""
 if ( ! function_exists( 'tj360_adtidy_on' ) ) {
     function tj360_adtidy_on() {
-        // Stage 1 (preview): only on ?newlook=1. Live: every page; ?oldlook=1 shows the old ad boxes.
-        return isset( $_GET['newlook'] );
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the old ad boxes.
+        return ! isset( $_GET['oldlook'] );
     }
     // Google's ad intents (the "Browse Careers" / "Hire Engineers" chips) were landing
     // inside the search band and between job cards. google-anno-skip is Google's own
