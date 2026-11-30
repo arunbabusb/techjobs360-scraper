@@ -1624,6 +1624,26 @@ add_action( 'template_redirect', function () {
     } );
 } );
 """,
+
+    # Item 33 (Arun, 30 Nov 2026: "approved 33"). CSS only, nothing else:
+    # (1) ad boxes Google could not fill (data-ad-status="unfilled", set only
+    # after Google tried, so ad sizing is untouched) are hidden instead of
+    # leaving an empty "Advertisement" bar; (2) a calm grey behind the page
+    # edges; (3) slightly larger job tags and place/time text on the home page.
+    # Undo: deactivate this snippet.
+    "TJ360 - look and ad polish": r"""
+add_action( 'wp_head', function () {
+    if ( is_admin() ) { return; }
+    echo '<style id="tj360-polish">'
+    . 'html{background:#f1f4f7}'
+    . 'ins.adsbygoogle[data-ad-status="unfilled"]{display:none!important}'
+    . '.tj360-ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]){display:none!important}'
+    . 'body.tj360-home-new #job-posting-section .entry-meta{font-size:14px!important;gap:12px!important}'
+    . 'body.tj360-home-new #job-posting-section .entry-meta li.job-type{font-size:12px!important;padding:3px 11px!important}'
+    . 'body.tj360-home-new #job-posting-section .company-name{font-size:14.5px!important}'
+    . '</style>';
+}, 100 );
+""",
 }
 
 
