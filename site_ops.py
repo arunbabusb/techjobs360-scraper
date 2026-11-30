@@ -2178,6 +2178,18 @@ def cat_check(_args):
                 out["snippet_query_lines"][f"#{sn.get('id')} {nm}"] = lines[:25]
     except Exception as e:
         out["snippet_error"] = str(e)[:200]
+    try:
+        cmp_rows = []
+        for q in ("Lab Engineer", "Senior Engineering Manager AdTech", "Principal Product Engineer"):
+            rows, _ = _req("GET", "/wp/v2/job-listings?per_page=3&search=" + urllib.parse.quote(q) + "&_fields=id,date,modified,menu_order,sticky,title,meta,job-categories,job-regions,job-types,status")
+            for j in rows or []:
+                m = j.get("meta") or {}
+                cmp_rows.append({"id": j["id"], "date": j["date"], "modified": j.get("modified"), "menu_order": j.get("menu_order"), "status": j.get("status"),
+                                 "title": html.unescape(j["title"]["rendered"])[:50], "featured": m.get("_featured"), "filled": m.get("_filled"),
+                                 "cats": j.get("job-categories"), "regions": j.get("job-regions"), "keys": sorted(k for k, v in m.items() if v not in ("", None, [], 0, "0"))[:25]})
+        out["compare"] = cmp_rows
+    except Exception as e:
+        out["compare_error"] = str(e)[:300]
     path = os.path.join(os.path.dirname(STATS_PATH), "cat_check.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
