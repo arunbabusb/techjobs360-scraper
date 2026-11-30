@@ -1802,6 +1802,13 @@ if ( ! function_exists( 'tj360_clear_on' ) ) {
         foreach ( $names as $from => $to ) {
             if ( false !== strpos( $html, $from ) ) { $html = preg_replace( '~\b' . $from . '\b~', $to, $html ); }
         }
+        // Category cards print the place themselves ("Bosch · coimbatore, in"). Only on
+        // job pages and job lists, and only for common country codes.
+        if ( is_front_page() || is_page( 'jobs' ) || is_category() || is_tax( 'job_listing_category' ) || is_singular( 'job_listing' ) || wp_doing_ajax() ) {
+            $html = preg_replace_callback( '~(\s*)([^<>\x{00B7},\s][^<>\x{00B7},]{1,39}),\s(in|us|gb|uk|de|sg|ae|nl|ie|fr|pl|es|ca|au)(?=\s*<)~u', function ( $m ) {
+                return $m[1] . tj360_clear_location( trim( $m[2] ) . ', ' . $m[3] );
+            }, $html );
+        }
         // Old side-bar text from the clean-energy days.
         return str_replace(
             'connecting professionals with opportunities in technology, clean energy, and renewable careers',
@@ -1883,6 +1890,7 @@ add_action( 'wp_head', function () {
     // Category pages (their own card design).
     . $b . ' .tj360c .tj360c-list img{width:56px!important;height:56px!important;object-fit:contain}'
     . $b . ' .tj360c .tj360c-chip,' . $b . ' .tj360c .tj360c-date{font-size:13px!important}'
+    . $b . ' .tj360c [class*="side"] a:not([class*="btn"]){color:#15803d!important}'
     // Job page: larger company line and small print, green instead of blue.
     . $b . ' .tj-hero-logo{width:64px!important;height:64px!important;flex-basis:64px!important;padding:5px}'
     . $b . ' .tj-hero-co{font-size:19px!important}'
