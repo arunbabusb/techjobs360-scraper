@@ -1,6 +1,19 @@
 {
- "checked_at": "2026-11-30T03:24:11+00:00",
+ "checked_at": "2026-11-30T03:52:29+00:00",
  "jobs": [
+  {
+   "id": 189485,
+   "date": "2026-11-30T08:26:36",
+   "link": "https://www.techjobs360.com/job/tech-cooperative-internship-2027-software-engineer-in-back-end-intern-6-months/",
+   "title": "[Tech Cooperative Internship 2027] Software Engineer in Back End intern (6 months)",
+   "company": "Agoda",
+   "location": "Singapore",
+   "remote": 0,
+   "expires": "2026-12-30",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
   {
    "id": 189473,
    "date": "2026-11-30T05:55:09",
@@ -219,7 +232,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -232,7 +245,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -245,7 +258,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -258,7 +271,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -271,7 +284,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -284,7 +297,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -297,7 +310,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Data Science & AI"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -310,7 +323,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -388,7 +401,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -401,7 +414,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -414,7 +427,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -427,7 +440,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -440,7 +453,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -453,7 +466,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -466,7 +479,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Data Science & AI"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -479,7 +492,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -492,7 +505,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -505,7 +518,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -544,7 +557,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Cloud & DevOps"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -557,7 +570,7 @@
    "remote": 1,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -622,7 +635,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -635,7 +648,7 @@
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -643,12 +656,12 @@
    "date": "2026-11-29T21:25:40",
    "link": "https://www.techjobs360.com/job/senior-software-engineer-python-golang-kubernetes/",
    "title": "Senior Software Engineer – Python/Golang – Kubernetes",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Cloud & DevOps"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -656,12 +669,12 @@
    "date": "2026-11-29T21:25:40",
    "link": "https://www.techjobs360.com/job/senior-software-engineer-python-mongodb/",
    "title": "Senior Software Engineer – Python/MongoDB",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -669,12 +682,12 @@
    "date": "2026-11-29T21:25:40",
    "link": "https://www.techjobs360.com/job/senior-staff-principal-engineer/",
    "title": "Senior/Staff/Principal Engineer",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -682,12 +695,12 @@
    "date": "2026-11-29T21:25:40",
    "link": "https://www.techjobs360.com/job/senior-web-engineer/",
    "title": "Senior Web Engineer",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -695,12 +708,12 @@
    "date": "2026-11-29T21:25:39",
    "link": "https://www.techjobs360.com/job/senior-software-engineer-backend-2/",
    "title": "Senior Software Engineer (Backend)",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -708,12 +721,12 @@
    "date": "2026-11-29T21:25:39",
    "link": "https://www.techjobs360.com/job/senior-software-engineer-digital-workplace/",
    "title": "Senior Software Engineer – Digital Workplace",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -721,12 +734,12 @@
    "date": "2026-11-29T21:25:39",
    "link": "https://www.techjobs360.com/job/senior-software-engineer-maas/",
    "title": "Senior Software Engineer – MAAS",
-   "company": "Canonical_Managed_Posts",
+   "company": "Canonical",
    "location": "Berlin",
    "remote": 0,
    "expires": "2026-12-29",
    "categories": [
-    "Software Engineering"
+    "Worldwide Remote Jobs"
    ]
   },
   {
@@ -762,19 +775,6 @@
    "title": "Lead Engineer-Embedded Software Security at Wabtec",
    "company": "Wabtec",
    "location": "Bengaluru, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Software Engineering"
-   ]
-  },
-  {
-   "id": 189314,
-   "date": "2026-11-29T21:21:20",
-   "link": "https://www.techjobs360.com/job/personalized-support-engineer-2-at-twilio/",
-   "title": "Personalized Support Engineer 2 at Twilio",
-   "company": "Twilio",
-   "location": "Remote - India",
    "remote": 0,
    "expires": "",
    "categories": [
