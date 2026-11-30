@@ -1,20 +1,20 @@
 {
- "checked_at": "2026-11-30T08:42:46+00:00",
+ "checked_at": "2026-11-30T08:49:39+00:00",
  "/category/software-engineering/": {
   "titles": [],
   "ago": [
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago",
-   "8 d ago"
+   "8 h ago",
+   "8 h ago",
+   "11 h ago",
+   "11 h ago",
+   "15 h ago",
+   "15 h ago",
+   "15 h ago",
+   "15 h ago",
+   "16 h ago",
+   "16 h ago",
+   "1 d ago",
+   "1 d ago"
   ],
   "ordering_hint": []
  },
@@ -80,7 +80,19 @@
   "#331 TJ360 - category job cards": [
    "249: $siblings = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 8, 'exclude' => array( $term->term_id ) ) );"
   ],
-  "#343 TJ360 - job lists new look": []
+  "#343 TJ360 - job lists new look": [],
+  "#360 TJ360 - category pages include new jobs": [
+   "18: add_action( 'pre_get_posts', function ( $q ) {",
+   "23: $q->set( 'tj360_catjobs', $term->slug );",
+   "24: $q->set( 'tj360_cat_tt', (int) $term->term_taxonomy_id );",
+   "25: $q->set( 'category_name', '' );",
+   "26: $q->set( 'cat', '' );",
+   "27: $q->set( 'post_type', array( 'post', 'job_listing' ) );",
+   "29: add_filter( 'posts_where', function ( $where, $q ) {",
+   "36: if ( $r['loc'] ) { $or[] = $wpdb->prepare( \"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_job_location' AND pm.meta",
+   "37: if ( $r['co'] )  { $or[] = $wpdb->prepare( \"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_company_name' AND pm.meta",
+   "38: if ( $r['remote'] ) { $or[] = \"EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_remote_position' AND pm.meta_value = '"
+  ]
  },
  "compare": [
   {
