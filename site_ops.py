@@ -2167,6 +2167,17 @@ def cat_check(_args):
         out["newest_software_engineering"] = [{"date": j["date"], "title": html.unescape(j["title"]["rendered"])[:60], "loc": (j.get("meta") or {}).get("_job_location"), "expires": (j.get("meta") or {}).get("_job_expires")} for j in newest]
     except Exception as e:
         out["newest_error"] = str(e)[:200]
+    try:
+        sns, _ = _req("GET", "/code-snippets/v1/snippets")
+        out["snippet_query_lines"] = {}
+        for sn in sns:
+            nm = sn.get("name") or ""
+            if sn.get("active") and re.search(r"categor|job lists|job list|archive", nm, re.I):
+                lines = [f"{i+1}: {l.strip()[:170]}" for i, l in enumerate((sn.get("code") or "").splitlines())
+                         if re.search(r"pre_get_posts|orderby|meta_query|meta_key|\$q->set|posts_clauses|posts_orderby|posts_where|menu_order|_featured", l)]
+                out["snippet_query_lines"][f"#{sn.get('id')} {nm}"] = lines[:25]
+    except Exception as e:
+        out["snippet_error"] = str(e)[:200]
     path = os.path.join(os.path.dirname(STATS_PATH), "cat_check.json")
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
