@@ -1,0 +1,76 @@
+{
+ "checked_at": "2026-11-30T08:32:22+00:00",
+ "/category/software-engineering/": {
+  "titles": [],
+  "ago": [
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago",
+   "8 d ago"
+  ],
+  "ordering_hint": []
+ },
+ "/jobs/": {
+  "titles": [],
+  "ago": [],
+  "ordering_hint": []
+ },
+ "newest_software_engineering": [
+  {
+   "date": "2026-11-30T05:55:09",
+   "title": "Senior Engineering Manager – AdTech at Target",
+   "loc": "Bangalore,India",
+   "expires": ""
+  },
+  {
+   "date": "2026-11-30T05:54:41",
+   "title": "Principal Software Engineer at Mastercard",
+   "loc": "Pune, India",
+   "expires": ""
+  },
+  {
+   "date": "2026-11-30T02:33:40",
+   "title": "IPE Staff Engineer (4)",
+   "loc": "Remote (India)",
+   "expires": "2026-12-29"
+  },
+  {
+   "date": "2026-11-30T02:20:01",
+   "title": "Manager, Quality Engineering at Connectwise",
+   "loc": "Mumbai, IND",
+   "expires": ""
+  },
+  {
+   "date": "2026-11-29T22:36:32",
+   "title": "Senior WordPress Developer",
+   "loc": "Remote (India)",
+   "expires": "2026-12-29"
+  },
+  {
+   "date": "2026-11-29T22:36:31",
+   "title": "Sr.Java Developer",
+   "loc": "Remote (India)",
+   "expires": "2026-12-29"
+  },
+  {
+   "date": "2026-11-29T22:31:38",
+   "title": "Embedded SW Developer at Boschgroup",
+   "loc": "bangalore, in",
+   "expires": ""
+  },
+  {
+   "date": "2026-11-29T22:31:19",
+   "title": "Senior Developer –  Flutter at Boschgroup",
+   "loc": "coimbatore, in",
+   "expires": ""
+  }
+ ]
+}
