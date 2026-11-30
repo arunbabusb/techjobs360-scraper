@@ -1,12 +1,11 @@
-name: TechJobs360 24/7 Autopilot Ingestion, Career Blog & SEO Sentinel
+name: TechJobs360 24/7 Autopilot Ingestion & SEO Sentinel
 
 on:
   schedule:
-    # Twice a day at minute 17 (03:17, 15:17 UTC) to stay inside the 3,000 free
-    # Actions minutes; every 2 hours used them up on 24 Nov. Was: every 2 hours. GitHub drops many scheduled runs queued at
-    # minute 0 (busiest time): at '0 */2' only 31 of 84 expected runs started
-    # 26 Oct-1 Nov 2026.
-    - cron: '17 3,15 * * *'
+    # Every 2 hours at minute 17 (the repo is public since 30 Nov, so Actions
+    # minutes are free). GitHub drops many scheduled runs queued at minute 0
+    # (busiest time): at '0 */2' only 31 of 84 expected runs started 26 Oct-1 Nov 2026.
+    - cron: '17 */2 * * *'
   workflow_dispatch: # Allows manual trigger anytime from GitHub Actions tab
 
 # Only one job-ingestion run at a time across all ingestion workflows, so two
@@ -49,15 +48,10 @@ jobs:
         run: |
           python techjobs360_pipeline.py
 
-      - name: Execute Autonomous Career Blog & SEO Engine
-        env:
-          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
-          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
-          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
-          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-          PYTHONUNBUFFERED: '1'
-        run: |
-          python techjobs360_blog_engine.py
+      # The old career-blog step (techjobs360_blog_engine.py) was removed 30 Nov
+      # (approved by Arun): it re-saved the same fixed articles and failed since
+      # 29 Nov. Career articles now come from the server-side Career Article
+      # Engine (snippet #357).
 
       - name: Execute 100-Year Google Search Console Sentinel Audit
         env:

@@ -23,7 +23,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.3.0' );
+define( 'TJ360FF_VERSION', '1.4.0' );
 define( 'TJ360FF_TIME_BUDGET', 45 ); // seconds of work per source run, then stop
 define( 'TJ360FF_LOGOS_PER_RUN', 4 );
 define( 'TJ360FF_PER_RUN', 10 );
@@ -340,8 +340,27 @@ function tj360ff_companies() {
 }
 
 function tj360ff_company_name( $co, $fallback ) {
-	if ( $fallback ) { return $fallback; }
+	// Some boards give an internal name ("Canonical_Managed_Posts"); use the board's own name then.
+	if ( $fallback && ! preg_match( '/^[A-Za-z0-9]+(_[A-Za-z0-9]+)+$/', $fallback ) ) { return $fallback; }
 	return ucwords( str_replace( array( '-', '_' ), ' ', $co['name'] ) );
+}
+
+/* Tidy a company name that came through as an internal id ("Canonical_Managed_Posts" -> "Canonical"). */
+function tj360ff_clean_company( $s ) {
+	$s = (string) $s;
+	if ( ! preg_match( '/^[A-Za-z0-9]+(_[A-Za-z0-9]+)+$/', $s ) ) { return $s; }
+	$s = preg_replace( '/_(managed_posts|managed|posts|careers|jobs)$/i', '', $s );
+	return ucwords( str_replace( '_', ' ', $s ) );
+}
+
+/* Jobs in India (or open to India) stay in their tech category; everything else,
+   on-site abroad or remote for another country, goes to Worldwide Remote Jobs
+   with its real location shown (Arun, 30 Nov 2026). */
+function tj360ff_is_india( $loc ) {
+	return (bool) preg_match( '/\\bindia\\b|\bind\b|bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|kochi|cochin|coimbatore|jaipur|trivandrum|thiruvananthapuram|indore|chandigarh|mysore|mysuru|nagpur|vadodara|bhubaneswar|visakhapatnam/i', (string) $loc );
+}
+function tj360ff_worldwide_term() {
+	return tj360ff_term( 'worldwide-remote-jobs', 'job_listing_category' );
 }
 
 function tj360ff_fetch_ats() {
@@ -540,7 +559,7 @@ function tj360ff_indexnow( $urls ) {
 
 function tj360ff_save( $j, $dry ) {
 	$title   = tj360ff_text( $j['title'], 140 );
-	$company = tj360ff_text( $j['company'], 80 );
+	$company = tj360ff_text( tj360ff_clean_company( $j['company'] ), 80 );
 	$url     = trim( (string) $j['url'] );
 	if ( '' === $title || '' === $company || ! preg_match( '#^https?://#i', $url ) ) { return 'skip:missing'; }
 	if ( $j['ts'] && $j['ts'] < time() - TJ360FF_MAX_AGE_DAYS * DAY_IN_SECONDS ) { return 'skip:old'; }
@@ -575,7 +594,8 @@ function tj360ff_save( $j, $dry ) {
 	update_post_meta( $id, '_tj360_key', $key );
 	update_post_meta( $id, '_tj360_src_url', $nurl );
 	update_post_meta( $id, '_tj360_source', $j['source_name'] );
-	$c = tj360ff_term( $cat, 'job_listing_category' );
+	$c = tj360ff_is_india( $loc ) ? tj360ff_term( $cat, 'job_listing_category' ) : tj360ff_worldwide_term();
+	if ( ! $c ) { $c = tj360ff_term( $cat, 'job_listing_category' ); }
 	if ( ! $c ) { $c = tj360ff_term( 'software-engineering', 'job_listing_category' ); }
 	if ( $c ) { wp_set_object_terms( $id, array( $c ), 'job_listing_category' ); }
 	$type = preg_match( '/\bintern(ship)?\b/i', $title ) ? 'internship' : ( preg_match( '/\b(contract|freelance)\b/i', $title ) ? 'freelance' : 'full-time' );
@@ -690,6 +710,31 @@ add_action( 'rest_api_init', function () {
 	} ) );
 	register_rest_route( 'tj360ff/v1', '/run', array( 'methods' => 'POST', 'permission_callback' => $admin, 'callback' => function ( $req ) {
 		return tj360ff_run( sanitize_key( (string) $req->get_param( 'source' ) ), (bool) $req->get_param( 'dry' ), true );
+	} ) );
+	/* One-off tidy of jobs this engine already published: non-India jobs to
+	   Worldwide Remote Jobs (location kept), internal company ids cleaned. */
+	register_rest_route( 'tj360ff/v1', '/recat', array( 'methods' => 'POST', 'permission_callback' => $admin, 'callback' => function ( $req ) {
+		$dry = (bool) $req->get_param( 'dry' );
+		$ww  = tj360ff_worldwide_term();
+		if ( ! $ww ) { return array( 'status' => 'no worldwide-remote-jobs category' ); }
+		$ids = get_posts( array( 'post_type' => 'job_listing', 'post_status' => 'publish', 'numberposts' => 3000, 'fields' => 'ids',
+			'meta_query' => array( array( 'key' => '_tj360_source', 'compare' => 'EXISTS' ) ) ) );
+		$res = array( 'dry' => $dry, 'checked' => 0, 'moved' => 0, 'india_kept' => 0, 'already_worldwide' => 0, 'company_fixed' => 0, 'examples' => array() );
+		foreach ( $ids as $id ) {
+			$res['checked']++;
+			$co = (string) get_post_meta( $id, '_company_name', true );
+			$fixed = tj360ff_clean_company( $co );
+			if ( $fixed !== $co ) { $res['company_fixed']++; if ( ! $dry ) { update_post_meta( $id, '_company_name', $fixed ); } }
+			$loc = (string) get_post_meta( $id, '_job_location', true );
+			if ( tj360ff_is_india( $loc ) ) { $res['india_kept']++; continue; }
+			$terms = wp_get_object_terms( $id, 'job_listing_category', array( 'fields' => 'ids' ) );
+			if ( ! is_wp_error( $terms ) && array( (int) $ww ) === array_map( 'intval', (array) $terms ) ) { $res['already_worldwide']++; continue; }
+			$res['moved']++;
+			if ( count( $res['examples'] ) < 8 ) { $res['examples'][] = tj360ff_text( get_the_title( $id ), 60 ) . ' | ' . $loc; }
+			if ( ! $dry ) { wp_set_object_terms( $id, array( (int) $ww ), 'job_listing_category' ); clean_post_cache( $id ); }
+		}
+		if ( ! $dry && ( $res['moved'] || $res['company_fixed'] ) ) { do_action( 'litespeed_purge_all' ); }
+		return $res;
 	} ) );
 	register_rest_route( 'tj360ff/v1', '/enable', array( 'methods' => 'POST', 'permission_callback' => $admin, 'callback' => function ( $req ) {
 		$on = (bool) $req->get_param( 'on' );
