@@ -111,6 +111,16 @@ def main():
         print("Site problem after install -> snippet switched OFF again. Nothing else changed.")
         return 1
 
+    print("3b) Move non-India jobs to Worldwide Remote Jobs, clean company ids")
+    try:
+        print("  dry:", json.dumps(api("POST", "/tj360ff/v1/recat", {"dry": 1}, timeout=240))[:1200])
+        print("  done:", json.dumps(api("POST", "/tj360ff/v1/recat", {"dry": 0}, timeout=240))[:600])
+    except Exception as e:  # noqa: BLE001
+        print(f"  recat ERROR {e}")
+    if not site_ok("after-recat"):
+        print("Site problem after the tidy; check by hand.")
+        return 1
+
     print("4) Test run of every source (nothing is published)")
     status = api("GET", "/tj360ff/v1/status")
     print(f"  engine {status.get('version')} enabled={status.get('enabled')} wp_cron_disabled={status.get('wp_cron_disabled')}")
