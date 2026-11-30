@@ -62,5 +62,5 @@ Every post generated or scraped by `techjobs360_pipeline.py` MUST adhere to the 
    - Every job must be mapped to at least 1 Role category (`software-engineering`, `cloud-devops`, etc.) and 1 Location / Batch category (`bangalore-tech-jobs`, `remote-tech-jobs`, `off-campus-drives-2026`).
 2. **Instant Search Engine Indexing**:
    - Ping **IndexNow API** immediately upon publishing any post or page update.
-3. **Telegram Real-Time Broadcast**:
-   - Push verified drive summaries to `@techjobs360` Telegram channel.
+3. **Social broadcast**:
+   - Posts to the Telegram channel and other networks are sent by the FS Poster plugin on the site (no bot token in this repo).
