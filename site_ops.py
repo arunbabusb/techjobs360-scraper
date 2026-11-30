@@ -1964,6 +1964,33 @@ add_action( 'wp_head', function () {
     . '</style>';
 }, 101 );
 """,
+
+    # Home page (Arun, 1 Dec 2026, audit action 4): at most two "Latest jobs"
+    # cards per company; the rest stay on /jobs/ and Worldwide Remote Jobs.
+    # Live; ?oldlook=1 shows every card.
+    "TJ360 - home: two jobs per company": r"""
+if ( ! function_exists( 'tj360_home_cap' ) ) {
+    // Home "Latest jobs": at most two cards per company, so one platform's many
+    // listings (12 of the first 20 were Mercor or Handshake) don't fill the page.
+    function tj360_home_cap( $html ) {
+        $start = strpos( $html, 'id="job-posting-section"' );
+        $end   = false === $start ? false : strpos( $html, '</section>', $start );
+        if ( false === $end ) { return $html; }
+        $seen = array();
+        $sec  = preg_replace_callback( '~<article class="post-\d+ [^"]*\bjob_listing\b[^"]*"[^>]*>.*?</article>~s', function ( $m ) use ( &$seen ) {
+            if ( ! preg_match( '~<div class="company-name">\s*(.*?)\s*</div>~s', $m[0], $c ) ) { return $m[0]; }
+            $co = strtolower( trim( wp_strip_all_tags( $c[1] ) ) );
+            if ( '' === $co ) { return $m[0]; }
+            $seen[ $co ] = isset( $seen[ $co ] ) ? $seen[ $co ] + 1 : 1;
+            return $seen[ $co ] > 2 ? '' : $m[0];
+        }, substr( $html, $start, $end - $start ) );
+        return null === $sec ? $html : substr( $html, 0, $start ) . $sec . substr( $html, $end );
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( is_front_page() && ! is_admin() && ! isset( $_GET['oldlook'] ) ) { ob_start( 'tj360_home_cap' ); }
+}, 4 );
+""",
 }
 
 
