@@ -246,6 +246,15 @@
   "title": "Technical Content Writer (Contract)",
   "v": 3
  },
+ "emp:handshake:18a7badda90f0012": {
+  "listing": 189653,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Manager, GTM Systems",
+  "v": 4
+ },
  "emp:handshake:2180d05f9b554f4c": {
   "listing": 188786,
   "post": null,
@@ -343,6 +352,15 @@
   "src": "emp:handshake",
   "status": "live",
   "title": "Manager, Scaled Customer Success",
+  "v": 4
+ },
+ "emp:handshake:c5cb1ae24a26ad99": {
+  "listing": 189655,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Enterprise Account Manager",
   "v": 4
  },
  "emp:handshake:d4f0ec515f99f8e6": {
@@ -1850,6 +1868,15 @@
   "title": "Loan Underwriter / Loan Officer \u2014 Paid Research Survey (US)",
   "v": 3
  },
+ "list_AAABoaeNrWp59rmBuyZIepKI": {
+  "listing": 189661,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Lifestyle & Travel Concierge Expert",
+  "v": 4
+ },
  "list_AAABocH7WsSchpN0-_lM7qeZ": {
   "listing": 188064,
   "post": 188062,
@@ -1895,6 +1922,15 @@
   "title": "Formal Mathematics Specialist (Lean / Coq / Isabelle)",
   "v": 3
  },
+ "list_AAABocIgrD0zkDkxtaJDdIMD": {
+  "listing": 189658,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Customer Service / E-commerce Specialist",
+  "v": 4
+ },
  "list_AAABocIgyHhbiia6DLdEcbJQ": {
   "listing": 188671,
   "post": null,
@@ -1922,6 +1958,15 @@
   "title": "Scientific / ML Engineer",
   "v": 3
  },
+ "list_AAABocIjm4tjTaTdpe9Cjpj6": {
+  "listing": 189657,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Business Operations / Knowledge Work Specialist",
+  "v": 4
+ },
  "list_AAABocIjoyFBFQFxWfBBdZf7": {
   "listing": 188577,
   "post": null,
@@ -1939,6 +1984,24 @@
   "status": "live",
   "title": "Individual Tax Professional (CPA / EA)",
   "v": 3
+ },
+ "list_AAABocYnLzYgfj-BoRdL-rIt": {
+  "listing": 189651,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Enterprise Marketing Domain Expert",
+  "v": 4
+ },
+ "list_AAABocYnVCQtatrGQj5G4767": {
+  "listing": 189656,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Customer Support & Success Domain Expert",
+  "v": 4
  },
  "list_AAABocs4xIYqLBlbNtRKf6Mm": {
   "listing": 188789,
@@ -1968,6 +2031,15 @@
   "title": "Cyber Engineer (3+ Years Experience)",
   "v": 3
  },
+ "list_AAABod-cr6QtycCt_RVO8K85": {
+  "listing": 189659,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Agency Software Survey \u2013 10 Minutes, Paid",
+  "v": 4
+ },
  "list_AAABod-dMPPOOMe1VJBKc7YT": {
   "listing": 188643,
   "post": null,
@@ -1976,6 +2048,15 @@
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
   "v": 3
+ },
+ "list_AAABod-ddE8TIdVeFnNC-5qt": {
+  "listing": 189662,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Distribution Market Expert \u2013 Paid Research Interview",
+  "v": 4
  },
  "list_AAABodU_MnCKJjLcP6BGGIxU": {
   "listing": 189230,
@@ -2021,6 +2102,24 @@
   "status": "live",
   "title": "Finance Expert (FP&A) \u2013 APAC",
   "v": 3
+ },
+ "list_AAABoeb5gi0161znu3hD_64v": {
+  "listing": 189654,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Marketing Expert \u2013 EMEA",
+  "v": 4
+ },
+ "list_AAABoeb5ocGOoiT0eb1Pcr5I": {
+  "listing": 189652,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "Marketing Expert \u2013 APAC",
+  "v": 4
  },
  "list_AAABoeeVJDIM_xNOuG9KNotk": {
   "listing": 188766,
@@ -2173,6 +2272,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Chemical Engineering Experts",
+  "v": 4
+ },
+ "list_AAABohql8UZlhtNdgRhBuI4Z": {
+  "listing": 189660,
+  "post": null,
+  "published": "2026-11-30",
+  "src": "mercor",
+  "status": "live",
+  "title": "HR & Staffing Experts",
   "v": 4
  }
 }
