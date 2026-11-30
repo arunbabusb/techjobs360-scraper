@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T18:08:52+00:00",
+ "generated_at": "2026-11-30T18:11:36+00:00",
  "totals": {
   "job_listings": 1698,
   "posts": 1156
@@ -216,7 +216,10 @@
   "#357 TJ360 Career Article Engine",
   "#358 TJ360 Article Interactivity",
   "#359 TJ360 - look and ad polish",
-  "#360 TJ360 - category pages include new jobs"
+  "#360 TJ360 - category pages include new jobs",
+  "#361 TJ360 - full width layout",
+  "#362 TJ360 - clearer text and logos",
+  "#363 TJ360 - tidy ad boxes"
  ],
  "job_page_schema": [
   {
