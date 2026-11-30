@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-11-30T08:32:22+00:00",
+ "checked_at": "2026-11-30T08:35:39+00:00",
  "/category/software-engineering/": {
   "titles": [],
   "ago": [
@@ -72,5 +72,14 @@
    "loc": "coimbatore, in",
    "expires": ""
   }
- ]
+ ],
+ "snippet_query_lines": {
+  "#317 Public job categories": [],
+  "#318 TJ360 - public job category pages": [],
+  "#325 TJ360 - job categories in sitemap": [],
+  "#331 TJ360 - category job cards": [
+   "249: $siblings = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 8, 'exclude' => array( $term->term_id ) ) );"
+  ],
+  "#343 TJ360 - job lists new look": []
+ }
 }
