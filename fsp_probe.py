@@ -19,12 +19,7 @@ CODE = r"""add_action('rest_api_init', function () {
     $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
     $o['fsp_tables'] = $wpdb->get_col("SHOW TABLES LIKE '%fsp%'");
     foreach ($o['fsp_tables'] as $t) { if (preg_match('/(account|node|channel|schedule|log)/', $t)) { $o['cnt_'.$t] = $wpdb->get_var("SELECT COUNT(*) FROM `$t`"); } }
-        $o['channels'] = $wpdb->get_results("SELECT c.id, c.channel_type, s.social_network FROM {$P}fsp_channels c LEFT JOIN {$P}fsp_channel_sessions s ON s.id=c.channel_session_id WHERE c.is_deleted=0", ARRAY_A);
-    $o['tags'] = array(); $dir = WP_PLUGIN_DIR.'/fs-poster'; if (is_dir($dir)) { $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS)); $n=0; foreach ($it as $f) { if (++$n>6000) break; if (substr((string)$f,-4)!=='.php') continue; $c = @file_get_contents((string)$f); if ($c && preg_match_all('/custom_field[a-z_]*|\{cf[: ]|\{terms|\{post_url|\{content_short|\{excerpt/', $c, $m)) { foreach ($m[0] as $t) $o['tags'][$t] = 1; } } $o['tags'] = array_keys($o['tags']); }
-    $o['jobmeta'] = $wpdb->get_col("SELECT DISTINCT meta_key FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_job\\_%' OR meta_key LIKE '\\_company%' OR meta_key LIKE 'fsp\\_%' LIMIT 40");
-    foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 1500); }
-    $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
-    return $o;
+        $o['cols']=$wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_schedules"); $o['last']=$wpdb->get_results("SELECT id,post_id,channel_id,status,LEFT(error_msg,200) AS err,LEFT(remote_post_id,40) AS rid,send_time,created_at FROM {$P}fsp_schedules WHERE channel_id IN (16,7,13,15) ORDER BY id DESC LIMIT 8", ARRAY_A); $o['dberr']=$wpdb->last_error; return $o;
   }));
 });
 """
