@@ -13,16 +13,13 @@ CODE = r"""add_action('rest_api_init', function () {
     global $wpdb; $o = array();
     $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'fsp%telegram%' OR option_name LIKE 'fsp%twitter%' OR option_name LIKE 'fsp%share%' OR option_name LIKE 'fsp%hashtag%' LIMIT 80");
     foreach ($rows as $r) { $n = $r->option_name; $v = $r->option_value; if (preg_match('/token|secret|password|key|auth|cookie/i', $n)) { $v = '[masked]'; } $o['opt:' . $n] = substr($v, 0, 1500); }
-    $t = $wpdb->get_col("SHOW TABLES LIKE '%fsp%'"); $o['tables'] = $t;
-    foreach ($t as $tb) {
-      $cols = $wpdb->get_col("SHOW COLUMNS FROM `$tb`"); $o['cols:' . $tb] = $cols;
-      $o['count:' . $tb] = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$tb`");
-      if (preg_match('/channel|account/', $tb) && !preg_match('/status|sessions|schedule/', $tb)) {
-        $rs = $wpdb->get_results("SELECT * FROM `$tb` LIMIT 12", ARRAY_A);
-        foreach ($rs as &$r) { foreach ($r as $k => $v) { if (preg_match('/token|secret|password|cookie|auth|proxy|options|data|access/i', $k)) { $r[$k] = '[masked]'; } else { $r[$k] = substr((string) $v, 0, 300); } } }
-        $o['rows:' . $tb] = $rs;
-      }
-    }
+    $P = $wpdb->prefix;
+    $o['templates'] = $wpdb->get_results("SELECT id,title,provider,ai_model,type,prompt,fallback_text,config FROM {$P}fsp_ai_templates", ARRAY_A);
+    $o['recent_logs'] = $wpdb->get_results("SELECT id,provider,ai_model,template_id,status,LEFT(response,500) AS response,LEFT(raw_response,300) AS raw,created_at FROM {$P}fsp_ai_logs ORDER BY id DESC LIMIT 6", ARRAY_A);
+    $o['log_status_counts'] = $wpdb->get_results("SELECT status, COUNT(*) c FROM {$P}fsp_ai_logs WHERE created_at > DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY status", ARRAY_A);
+    $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
+    $o['channels'] = $wpdb->get_results("SELECT id,social_network,name,channel_type,status,custom_settings FROM {$P}fsp_channels", ARRAY_A);
+    foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 900); }
     $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
     return $o;
   }));
