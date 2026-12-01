@@ -11,7 +11,7 @@ CODE = r"""add_action('rest_api_init', function () {
   register_rest_route('tj360/v1', '/fsp-probe', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
   'callback' => function () {
     global $wpdb; $o = array();
-    $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'fsp\\_telegram%' OR option_name LIKE 'fsp\\_twitter%' OR option_name LIKE 'fsp\\_x\\_%' OR option_name LIKE 'fsp\\_share%' OR option_name LIKE 'fsp\\_hashtag%' OR option_name LIKE 'fsp\\_custom%' OR option_name LIKE 'fsp\\_post\\_%' LIMIT 80");
+    $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'fsp%telegram%' OR option_name LIKE 'fsp%twitter%' OR option_name LIKE 'fsp%share%' OR option_name LIKE 'fsp%hashtag%' LIMIT 80");
     foreach ($rows as $r) { $n = $r->option_name; $v = $r->option_value; if (preg_match('/token|secret|password|key|auth|cookie/i', $n)) { $v = '[masked]'; } $o['opt:' . $n] = substr($v, 0, 1500); }
     $t = $wpdb->get_col("SHOW TABLES LIKE '%fs\\_post%'"); $o['tables'] = $t;
     foreach ($t as $tb) {
@@ -34,7 +34,8 @@ try:
     ex = next((x for x in (api("GET", "/code-snippets/v1/snippets") or []) if x.get("name") == NAME), None)
     body = {"name": NAME, "code": CODE, "scope": "global", "active": True}
     s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body)
-    time.sleep(4)
+    print("snippet", s.get("id"), "active", s.get("active"), "err", str(s.get("code_error") or "")[:300])
+    time.sleep(8)
     print(json.dumps(api("GET", "/tj360/v1/fsp-probe"), indent=1)[:6000])
 finally:
     if s:
