@@ -61,6 +61,35 @@ CANDIDATES = [
     "rolls-royce", "ge", "geaerospace", "gevernova", "shell", "bp", "tataelectronics",
 ]
 
+# Added 2026-12-01: core engineering employers (mechanical, manufacturing, process,
+# civil, electrical, energy, hydrogen, automotive, aerospace). A slug is a guess; the probe decides.
+CORE_CANDIDATES = [
+    "kirloskar", "kirloskarbrothers", "kbl", "grundfos", "sulzer", "flowserve", "ksb", "xylem", "pentair", "weir",
+    "spiraxsarco", "ingersollrand", "gardnerdenver", "atlascopco", "sandvik", "kennametal", "timken", "skf", "schaeffler",
+    "nord", "sew-eurodrive", "rockwellautomation", "yokogawa", "endress", "endresshauser", "mitsubishielectric", "fanuc",
+    "kuka", "festo", "parker", "eaton", "hubbell", "legrand", "havells", "polycab", "kei", "vguard", "crompton",
+    "tatamotors", "mahindra", "ashokleyland", "tvsmotor", "bajajauto", "heromotocorp", "royalenfield", "eicher", "maruti",
+    "toyota", "toyotakirloskar", "hyundai", "kia", "honda", "nissan", "renault", "stellantis", "ford", "gm", "tesla",
+    "rivian", "lucidmotors", "magna", "aptiv", "forvia", "valeo", "continental", "zf", "denso", "marelli", "borgwarner",
+    "lear", "adient", "visteon", "garrett", "cumminsindia", "mtu", "perkins", "jcb", "komatsu", "hitachiconstruction",
+    "deere", "johndeere", "agco", "cnh", "claas", "kubota", "terex", "manitowoc", "liebherr", "doosan", "hyundaiconstruction",
+    "larsentoubro", "lntecc", "tecnicasreunidas", "technip", "technipenergies", "worley", "fluor", "bechtel", "kbr", "jacobs",
+    "aecom", "atkinsrealis", "wsp", "arcadis", "ramboll", "stantec", "tetratech", "jacobsengineering", "mottmacdonald", "aramco",
+    "slb", "halliburton", "bakerhughes", "nov", "weatherford", "tenaris", "cameron", "chart", "chartindustries", "linde",
+    "airliquide", "airproducts", "nel", "nelhydrogen", "plugpower", "bloomenergy", "ballard", "cummins-accelera", "itm-power",
+    "sunfire", "thyssenkruppnucera", "vestas", "siemensgamesa", "suzlon", "gamesa", "nordex", "enercon", "senvion",
+    "firstsolar", "waaree", "adani", "adanigreen", "renew", "greenko", "ntpc", "tatapower", "ayana", "sembcorp", "vikramsolar",
+    "gevernova", "ge-vernova", "geVernova", "baxter", "pall", "danaher", "thermofisher", "emersonindia", "ametek", "roper",
+    "spirax", "idexcorp", "graco", "nordson", "dover", "crane", "curtisswright", "moog", "parkerhannifin", "woodward",
+    "collinsaerospace", "raytheon", "rtx", "pratt", "pratt-whitney", "safran", "thales", "leonardo", "lockheedmartin",
+    "boeing", "northropgrumman", "gea", "gealerospace", "hal", "bel", "tataadvancedsystems", "skyroot", "agnikul",
+    "pierer", "ola", "olaelectric", "ather", "simpleenergy", "ultraviolette", "exponent", "log9", "euler",
+    "godrej", "godrejenterprises", "voltas", "bluestar", "daikin", "carrier", "trane", "lennox", "whirlpool", "lg", "samsung",
+    "panasonic", "dyson", "haier", "bsh", "electrolux", "hettich", "bosch-india", "boschindia", "rbei", "ghabbour",
+    "3m", "honeywelltechnologies", "ppg", "akzonobel", "basf", "dow", "dupont", "sabic", "ecolab", "veolia", "suez",
+    "evoqua", "wateronline", "ionexchange", "doshion", "thermax", "isgec", "bhel", "cgpower", "lmw", "elgi", "kaeser",
+]
+
 # Probed in this order; first hit wins. Ordered by how common each platform is
 # among the candidate set, so most companies resolve on the first request.
 PROBE_ORDER = ["greenhouse", "lever", "ashby", "workable", "smartrecruiters", "recruitee"]
@@ -88,16 +117,19 @@ def probe_company(slug):
     return None
 
 
+ALL = list(dict.fromkeys(CANDIDATES + CORE_CANDIDATES))
+
+
 def main():
     out_path = "ats_companies.json"
     if "--out" in sys.argv:
         out_path = sys.argv[sys.argv.index("--out") + 1]
 
-    log(f"Probing {len(CANDIDATES)} candidate slugs across {len(PROBE_ORDER)} ATS platforms...\n")
+    log(f"Probing {len(ALL)} candidate slugs across {len(PROBE_ORDER)} ATS platforms...\n")
 
     found = []
     with ThreadPoolExecutor(max_workers=12) as pool:
-        futures = {pool.submit(probe_company, s): s for s in CANDIDATES}
+        futures = {pool.submit(probe_company, s): s for s in ALL}
         for fut in as_completed(futures):
             slug = futures[fut]
             try:
@@ -113,7 +145,7 @@ def main():
     found.sort(key=lambda e: -e["_india_tech_jobs"])
 
     total_tech = sum(e["_india_tech_jobs"] for e in found)
-    log(f"\n{len(found)} live boards out of {len(CANDIDATES)} probed.")
+    log(f"\n{len(found)} live boards out of {len(ALL)} probed.")
     log(f"{total_tech} India/remote tech roles available right now.")
 
     # Keep only boards that currently yield something relevant; a live board with
