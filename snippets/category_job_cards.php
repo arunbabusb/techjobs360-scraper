@@ -187,7 +187,10 @@ function tj360_cards_styles() {
 .tj360c .tj360c-layout{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
 .tj360c .tj360c-list{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:14px}
 .tj360c .tj360c-side{flex:1 1 280px;max-width:340px;min-width:0;display:flex;flex-direction:column;gap:16px}
-.tj360c .tj360c-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0!important;width:auto!important;float:none!important}
+.tj360c .tj360c-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px 20px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:0!important;width:auto!important;float:none!important;position:relative;transition:box-shadow .15s,border-color .15s}
+.tj360c .tj360c-card:hover{border-color:#cbd5e1;box-shadow:0 4px 14px rgba(15,23,42,.08)}
+.tj360c .tj360c-title a::after{content:"";position:absolute;inset:0;z-index:1}
+.tj360c .tj360c-btn{position:relative;z-index:2}
 .tj360c .tj360c-tile{width:56px;height:56px;flex:0 0 56px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:#fff}
 .tj360c .tj360c-body{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:6px}
 .tj360c h2.tj360c-title{margin:0!important;padding:0!important;font-size:18px!important;font-weight:600!important;line-height:1.3!important;text-align:left!important;border:0!important}
