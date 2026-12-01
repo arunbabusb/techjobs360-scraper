@@ -15,12 +15,11 @@ CODE = r"""add_action('rest_api_init', function () {
     foreach ($rows as $r) { $n = $r->option_name; $v = $r->option_value; if (preg_match('/token|secret|password|key|auth|cookie/i', $n)) { $v = '[masked]'; } $o['opt:' . $n] = substr($v, 0, 1500); }
     $P = $wpdb->prefix;
     $o['templates'] = $wpdb->get_results("SELECT id,title,provider,ai_model,type,prompt,fallback_text,config FROM {$P}fsp_ai_templates", ARRAY_A);
-    $o['recent_logs'] = $wpdb->get_results("SELECT id,provider,ai_model,template_id,status,LEFT(response,500) AS response,LEFT(raw_response,300) AS raw,created_at FROM {$P}fsp_ai_logs ORDER BY id DESC LIMIT 6", ARRAY_A);
     $o['log_status_counts'] = $wpdb->get_results("SELECT status, COUNT(*) c FROM {$P}fsp_ai_logs WHERE created_at > DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY status", ARRAY_A);
     $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
     $o['fsp_tables'] = $wpdb->get_col("SHOW TABLES LIKE '%fsp%'");
     foreach ($o['fsp_tables'] as $t) { if (preg_match('/(account|node|channel|schedule|log)/', $t)) { $o['cnt_'.$t] = $wpdb->get_var("SELECT COUNT(*) FROM `$t`"); } }
-        $o['channels'] = $wpdb->get_results("SELECT id,name,channel_type,status,auto_share,is_deleted,LEFT(custom_settings,700) AS cs FROM {$P}fsp_channels", ARRAY_A);
+        $o['channels'] = $wpdb->get_results("SELECT id,name,channel_type,status,auto_share,is_deleted,LEFT(custom_settings,420) AS cs FROM {$P}fsp_channels WHERE is_deleted=0", ARRAY_A);
     foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 1500); }
     $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
     return $o;
