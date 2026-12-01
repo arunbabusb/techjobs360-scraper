@@ -13,11 +13,14 @@ CODE = r"""add_action('rest_api_init', function () {
     global $wpdb; $o = array();
     $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'fsp%telegram%' OR option_name LIKE 'fsp%twitter%' OR option_name LIKE 'fsp%share%' OR option_name LIKE 'fsp%hashtag%' LIMIT 80");
     foreach ($rows as $r) { $n = $r->option_name; $v = $r->option_value; if (preg_match('/token|secret|password|key|auth|cookie/i', $n)) { $v = '[masked]'; } $o['opt:' . $n] = substr($v, 0, 1500); }
-    $t = $wpdb->get_col("SHOW TABLES LIKE '%fs\\_post%'"); $o['tables'] = $t;
+    $t = $wpdb->get_col("SHOW TABLES LIKE '%fsp%'"); $o['tables'] = $t;
     foreach ($t as $tb) {
-      if (preg_match('/accounts$|settings$|channels$|account_status$|options$/', $tb)) {
-        $cols = $wpdb->get_col("SHOW COLUMNS FROM `$tb`"); $o['cols:' . $tb] = $cols;
-        $n = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$tb`"); $o['count:' . $tb] = $n;
+      $cols = $wpdb->get_col("SHOW COLUMNS FROM `$tb`"); $o['cols:' . $tb] = $cols;
+      $o['count:' . $tb] = (int) $wpdb->get_var("SELECT COUNT(*) FROM `$tb`");
+      if (preg_match('/channel|account/', $tb) && !preg_match('/status|sessions|schedule/', $tb)) {
+        $rs = $wpdb->get_results("SELECT * FROM `$tb` LIMIT 12", ARRAY_A);
+        foreach ($rs as &$r) { foreach ($r as $k => $v) { if (preg_match('/token|secret|password|cookie|auth|proxy|options|data|access/i', $k)) { $r[$k] = '[masked]'; } else { $r[$k] = substr((string) $v, 0, 300); } } }
+        $o['rows:' . $tb] = $rs;
       }
     }
     $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
