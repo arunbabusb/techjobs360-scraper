@@ -93,6 +93,15 @@ def main():
         print("Site problem after install: snippet switched OFF again."); return 1
     h = requests.get(WP + "/", headers=UA, timeout=90).text
     print("strip on home:", "tj-from-avoltium" in h, "| article links:", h.count("avoltium.in/") )
+    try:
+        d = requests.get("https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_fields=link,title", headers=UA, timeout=30)
+        print("avoltium REST:", d.status_code, len(d.json()) if d.ok else d.text[:100])
+    except Exception as e:
+        print("avoltium REST error", type(e).__name__)
+    hr = requests.get(WP + "/?tjfa=" + str(int(time.time())), headers=UA, timeout=90)
+    print("fresh home has strip:", "tj-from-avoltium" in hr.text, "| cache:", hr.headers.get("x-litespeed-cache"), hr.headers.get("cf-cache-status"))
+    fp = requests.get(WP + "/wp-json/wp/v2/settings", auth=AUTH, headers=UA, timeout=60)
+    print("front page setting:", fp.json().get("show_on_front") if fp.ok else fp.status_code, fp.json().get("page_on_front") if fp.ok else "")
     return 0
 
 
