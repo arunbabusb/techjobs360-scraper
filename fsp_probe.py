@@ -20,9 +20,7 @@ CODE = r"""add_action('rest_api_init', function () {
     $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
     $o['fsp_tables'] = $wpdb->get_col("SHOW TABLES LIKE '%fsp%'");
     foreach ($o['fsp_tables'] as $t) { if (preg_match('/(account|node|channel|schedule|log)/', $t)) { $o['cnt_'.$t] = $wpdb->get_var("SELECT COUNT(*) FROM `$t`"); } }
-    $o['tg_hits'] = array();
-    foreach (array('fsp_accounts','fsp_account_nodes','fsp_channel_sessions') as $tn) { $t = $P.$tn; if (in_array($t, $o['fsp_tables'], true)) { $o['tg_hits'][$tn] = $wpdb->get_results("SELECT * FROM `$t` WHERE 1 LIMIT 5", ARRAY_A); } }
-    $o['channels'] = $wpdb->get_results("SELECT id,name,channel_type,status,auto_share,is_deleted,custom_settings FROM {$P}fsp_channels", ARRAY_A);
+        $o['channels'] = $wpdb->get_results("SELECT id,name,channel_type,status,auto_share,is_deleted,LEFT(custom_settings,700) AS cs FROM {$P}fsp_channels", ARRAY_A);
     foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 1500); }
     $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
     return $o;
