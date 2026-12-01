@@ -1,0 +1,22 @@
+name: Add From Avoltium strip to home
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Install (false = preview)"
+        type: boolean
+        default: true
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet requests
+      - run: python deploy_from_avoltium.py ${{ inputs.execute && '--execute' || '' }}
