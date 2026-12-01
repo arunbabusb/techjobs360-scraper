@@ -10,7 +10,13 @@ WP = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").rstrip("/")
 AUTH = (os.getenv("TECHJOBS_WP_USERNAME") or "admin", os.getenv("TECHJOBS_WP_APP_PASSWORD") or "")
 UA = {"User-Agent": "TechJobs360-deploy/1.0"}
 NAME = "TJ360 From Avoltium strip"
-CODE = r"""function tj_from_avoltium_items() {
+CODE = r"""add_action('init', function () {
+    if (get_option('tj_fa_purged_v2')) { return; }
+    update_option('tj_fa_purged_v2', 1, false);
+    do_action('litespeed_purge_all');
+    if (function_exists('wp_cache_clear_cache')) { wp_cache_clear_cache(); }
+}, 99);
+function tj_from_avoltium_items() {
     $c = get_transient('tj_from_av_v1');
     if (is_array($c)) { return $c; }
     $items = array();
@@ -99,6 +105,9 @@ def main():
         print("avoltium REST:", d.status_code, len(d.json()) if d.ok else d.text[:100])
     except Exception as e:
         print("avoltium REST error", type(e).__name__)
+    time.sleep(8)
+    pl = requests.get(WP + "/", headers=UA, timeout=90)
+    print("plain home has strip:", "tj-from-avoltium" in pl.text, "| cache:", pl.headers.get("x-litespeed-cache"), pl.headers.get("cf-cache-status"), pl.headers.get("age"))
     hr = requests.get(WP + "/?tjfa=" + str(int(time.time())), headers=UA, timeout=90)
     print("fresh home has strip:", "tj-from-avoltium" in hr.text, "| cache:", hr.headers.get("x-litespeed-cache"), hr.headers.get("cf-cache-status"))
     fp = requests.get(WP + "/wp-json/wp/v2/settings", auth=AUTH, headers=UA, timeout=60)
