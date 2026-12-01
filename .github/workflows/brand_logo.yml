@@ -1,4 +1,4 @@
-name: "Export brand logo (Telegram and LinkedIn sizes)"
+name: Export brand logo for Telegram and LinkedIn
 on:
   workflow_dispatch:
 jobs:
