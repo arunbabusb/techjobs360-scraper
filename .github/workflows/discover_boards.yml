@@ -34,6 +34,10 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
         run: python discover_ats_boards.py
+      - name: Probe Workday core-engineering boards
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: python discover_workday.py
       - name: Commit registry
         run: |
           if [ -z "$(git status --porcelain ats_companies.json)" ]; then echo "No change"; exit 0; fi
