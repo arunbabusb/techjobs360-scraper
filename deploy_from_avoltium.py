@@ -103,6 +103,8 @@ def main():
     try:
         d = requests.get("https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_fields=link,title", headers=UA, timeout=30)
         print("avoltium REST:", d.status_code, len(d.json()) if d.ok else d.text[:100])
+        d2 = requests.get("https://www.avoltium.in/wp-json/wp/v2/posts?per_page=8&_fields=id,date,title,featured_media", headers=UA, timeout=30).json()
+        for x in d2: print("  post", x["id"], x["date"][:10], "image id:", x["featured_media"], "|", x["title"]["rendered"][:60])
     except Exception as e:
         print("avoltium REST error", type(e).__name__)
     time.sleep(8)
