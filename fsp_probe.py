@@ -18,8 +18,8 @@ CODE = r"""add_action('rest_api_init', function () {
     $o['recent_logs'] = $wpdb->get_results("SELECT id,provider,ai_model,template_id,status,LEFT(response,500) AS response,LEFT(raw_response,300) AS raw,created_at FROM {$P}fsp_ai_logs ORDER BY id DESC LIMIT 6", ARRAY_A);
     $o['log_status_counts'] = $wpdb->get_results("SELECT status, COUNT(*) c FROM {$P}fsp_ai_logs WHERE created_at > DATE_SUB(NOW(), INTERVAL 7 DAY) GROUP BY status", ARRAY_A);
     $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
-    $o['channels'] = $wpdb->get_results("SELECT id,social_network,name,channel_type,status,custom_settings FROM {$P}fsp_channels", ARRAY_A);
-    foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 900); }
+    $o['channels'] = $wpdb->get_results("SELECT id,name,channel_type,status,auto_share,is_deleted,custom_settings FROM {$P}fsp_channels", ARRAY_A);
+    foreach ($o['channels'] as &$c) { $c['custom_settings'] = substr((string) $c['custom_settings'], 0, 1500); }
     $pl = get_option('active_plugins'); $o['fs_plugins'] = array_values(array_filter($pl, function ($p) { return stripos($p, 'fs-poster') !== false || stripos($p, 'fsposter') !== false; }));
     return $o;
   }));
