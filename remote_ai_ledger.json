@@ -246,6 +246,15 @@
   "title": "Technical Content Writer (Contract)",
   "v": 3
  },
+ "emp:handshake:0297367d7022eb46": {
+  "listing": 189791,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Director, Product Marketing",
+  "v": 4
+ },
  "emp:handshake:18a7badda90f0012": {
   "listing": 189653,
   "post": null,
@@ -326,6 +335,15 @@
   "status": "live",
   "title": "Revenue Operations Manager",
   "v": 3
+ },
+ "emp:handshake:90b17355f3de5fdb": {
+  "listing": 189789,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Staff Product Designer, Autonomous Recruiting",
+  "v": 4
  },
  "emp:handshake:937bb96aa6e6977c": {
   "listing": 188763,
@@ -449,8 +467,9 @@
   "listing": 188704,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-01",
   "src": "emp:prolific",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Product Designer",
   "v": 3
  },
@@ -649,6 +668,15 @@
   "status": "live",
   "title": "Payer & Market Access Expert \u2014 Gross-to-Net & Formulary Strategy",
   "v": 3
+ },
+ "list_AAABn9FsCZc6Mg0uj9hOSohQ": {
+  "listing": 189794,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Disease-Area Clinician \u2014 Trial Endpoints & Prescribing",
+  "v": 4
  },
  "list_AAABn9G5kyvGTlH1jQZGvpVY": {
   "listing": 187915,
@@ -919,6 +947,15 @@
   "title": "Preclinical R&D Expert \u2013 In-house Drug Development",
   "v": 3
  },
+ "list_AAABoBt85EtAs4-vl_FE0r4e": {
+  "listing": 189793,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinical Medicine Domain Expert",
+  "v": 4
+ },
  "list_AAABoBt89Pf5xMUItbxMCqGe": {
   "listing": 188785,
   "post": null,
@@ -1097,6 +1134,15 @@
   "status": "live",
   "title": "Electrical Test Automation Engineer",
   "v": 3
+ },
+ "list_AAABoGQSiGKJ1DuAHBZB_p5e": {
+  "listing": 189798,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Multilingual Inpatient Hospitalist (MD) \u2014 Clinical Documentation & AI Evaluation",
+  "v": 4
  },
  "list_AAABoGvWRUT2estOlP9J4o1I": {
   "listing": 188279,
@@ -1520,6 +1566,15 @@
   "title": "Infrastructure / Site Reliability Engineer (SRE)",
   "v": 3
  },
+ "list_AAABoSaogGy2NBr71LpJgrqO": {
+  "listing": 189797,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Primary Care Physician (MD) - Clinical Documentation & AI Evaluation",
+  "v": 4
+ },
  "list_AAABoTaaCqWbv9-5L3ZCnrvq": {
   "listing": 189449,
   "post": null,
@@ -1527,6 +1582,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Program Lead",
+  "v": 4
+ },
+ "list_AAABoTw2X50MatW_D09FdpXK": {
+  "listing": 189796,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Pediatric Emergency / Urgent Care Physician (MD)",
   "v": 4
  },
  "list_AAABoUCyCieEKxAsNFtGkabI": {
@@ -1666,6 +1730,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Retail Trader",
+  "v": 4
+ },
+ "list_AAABoWtwGWHBJHEIwBFOP4OG": {
+  "listing": 189795,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Endocrinologist",
   "v": 4
  },
  "list_AAABoWtwJGwIgnnW9BdOwaZX": {
@@ -1958,6 +2031,15 @@
   "title": "Scientific / ML Engineer",
   "v": 3
  },
+ "list_AAABocIjhdfSM-NMTbdByLg8": {
+  "listing": 189792,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinical / Health Domain Expert",
+  "v": 4
+ },
  "list_AAABocIjm4tjTaTdpe9Cjpj6": {
   "listing": 189657,
   "post": null,
@@ -2031,6 +2113,15 @@
   "title": "Cyber Engineer (3+ Years Experience)",
   "v": 3
  },
+ "list_AAABod-cG2BzHQBcUBVBZ73W": {
+  "listing": 189790,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Agency Operations & Finance Leader \u2013 Paid Research Interview",
+  "v": 4
+ },
  "list_AAABod-cr6QtycCt_RVO8K85": {
   "listing": 189659,
   "post": null,
@@ -2038,6 +2129,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Insurance Agency Software Survey \u2013 10 Minutes, Paid",
+  "v": 4
+ },
+ "list_AAABod-dElqtLbA4E_dJTov0": {
+  "listing": 189788,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Independent Insurance Agency Owner / Principal \u2013 Paid Research Interview",
   "v": 4
  },
  "list_AAABod-dMPPOOMe1VJBKc7YT": {
@@ -2048,6 +2148,15 @@
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
   "v": 3
+ },
+ "list_AAABod-dVhq8uhqw5KVE3ZQJ": {
+  "listing": 189787,
+  "post": null,
+  "published": "2026-12-01",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Agency Group / PE Integration & Systems Lead \u2013 Paid Research Interview",
+  "v": 4
  },
  "list_AAABod-ddE8TIdVeFnNC-5qt": {
   "listing": 189662,
