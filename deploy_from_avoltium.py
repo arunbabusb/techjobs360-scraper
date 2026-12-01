@@ -30,11 +30,11 @@ CODE = r"""function tj_from_avoltium_items() {
     set_transient('tj_from_av_v1', $items, $items ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
     return $items;
 }
-add_filter('the_content', function ($c) {
-    if (!is_front_page() || !in_the_loop() || !is_main_query()) { return $c; }
+add_action('wp_footer', function () {
+    if (!is_front_page()) { return; }
     $items = tj_from_avoltium_items();
-    if (!$items) { return $c; }
-    $h = '<section class="tj-from-avoltium" style="margin:32px auto;max-width:1100px;padding:0 16px;box-sizing:border-box">'
+    if (!$items) { return; }
+    $h = '<section id="tj-from-avoltium" class="tj-from-avoltium" style="display:none;margin:32px auto;max-width:1100px;padding:0 16px;box-sizing:border-box">'
        . '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:12px">'
        . '<h2 style="margin:0;font-size:22px">From Avoltium: learn engineering &amp; AI</h2>'
        . '<a href="https://www.avoltium.in/" target="_blank" rel="noopener" style="font-size:15px">All articles &rarr;</a></div>'
@@ -44,8 +44,9 @@ add_filter('the_content', function ($c) {
         if ($it['i']) { $h .= '<img src="' . esc_url($it['i']) . '" alt="" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover">'; }
         $h .= '<span style="display:block;padding:12px 14px;font-weight:600;line-height:1.35">' . esc_html($it['t']) . '</span></a>';
     }
-    return $c . $h . '</div></section>';
-}, 30);
+    echo $h . '</div></section>';
+    echo '<script>(function(){try{var s=document.getElementById("tj-from-avoltium");if(!s)return;var f=document.querySelector("footer, #colophon, .site-footer");if(f&&f.parentNode){f.parentNode.insertBefore(s,f);}s.style.display="block";}catch(e){}})();</script>';
+}, 5);
 """
 
 
