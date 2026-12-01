@@ -9,6 +9,7 @@ runs the engine straight away so they get filled.
 Usage: python category_health.py        (needs TECHJOBS_WP_URL / USERNAME / APP_PASSWORD)
 """
 import base64
+import html
 import json
 import os
 import urllib.parse
@@ -40,8 +41,11 @@ def main():
     since = (now - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%S")
     rows, stale_domains = [], set()
     for c in cats:
+        c["name"] = html.unescape(c["name"])
+        known = c["id"] in CORE_IDS or c["slug"] in SOFTWARE_DOMAINS
         if not c.get("count"):
-            status, newest, age, recent = "empty", None, None, 0
+            # Old, never-used categories are not a problem; only the ones the engine feeds are.
+            status, newest, age, recent = ("empty" if known else "unused"), None, None, 0
         else:
             try:
                 latest, _ = get(f"/wp/v2/job-listings?job-categories={c['id']}&per_page=1&orderby=date&order=desc&_fields=date_gmt")
@@ -61,6 +65,7 @@ def main():
                 stale_domains.add("core-engineering")
             elif c["slug"] in SOFTWARE_DOMAINS:
                 stale_domains.add(c["slug"])
+    rows = [r for r in rows if r["status"] != "unused"]
     rows.sort(key=lambda r: (r["status"] == "fresh", -(r.get("age_days") or 0)))
     report = {"checked": now.isoformat(timespec="seconds"), "stale_after_days": STALE_DAYS,
               "stale_domains": sorted(stale_domains), "categories": rows}
