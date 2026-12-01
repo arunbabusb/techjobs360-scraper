@@ -776,6 +776,9 @@ def fetch_direct_scraped_jobs(limit=30):
 # autopilot runs every 2 hours plus the scraper's own runs, so 4 a run is at
 # most ~60 a day, spread across the day.
 ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "4"))
+# Core engineering (mechanical, manufacturing, process, civil, electrical...) has
+# its own quota so software roles can never crowd it out.
+CORE_PER_RUN = int(os.getenv("TJ360_CORE_PER_RUN", "12"))
 
 # Company boards also list non-engineering roles whose titles mention
 # engineering ("Director of Recruiting, Engineering & IT"). Keep them off a
@@ -977,7 +980,12 @@ def run_pipeline():
             ""
         ).strip()
         if not title or not company: continue
-        if not is_tech_role(title):
+        try:
+            import ats_scraper as _ats
+            _core = _ats.is_core_title(title)
+        except Exception:
+            _core = False
+        if not _core and not is_tech_role(title):
             continue
         
         full_title = f"{title} at {company}" if " at " not in title.lower() else title
@@ -1034,8 +1042,14 @@ def run_pipeline():
         direct_jobs = fetch_direct_scraped_jobs(limit=30)
         direct_cap = 15
     direct_published = 0
+    core_published = 0
     for job_dict in direct_jobs:
-        if direct_published >= direct_cap:
+        is_core = job_dict.get('domain') == 'core-engineering'
+        if is_core and core_published >= CORE_PER_RUN:
+            continue
+        if not is_core and direct_published >= direct_cap:
+            continue
+        if core_published >= CORE_PER_RUN and direct_published >= direct_cap:
             break
         full_title = job_dict['title']
         if job_exists(full_title, job_dict.get('apply_url')):
@@ -1050,7 +1064,10 @@ def run_pipeline():
                 log(f"  ATS detail body not fetched: {e}")
         success = publish_job_post(job_dict, cat_map)
         if success:
-            direct_published += 1
+            if is_core:
+                core_published += 1
+            else:
+                direct_published += 1
             total_published += 1
         time.sleep(3)
             
@@ -1063,7 +1080,7 @@ def run_pipeline():
     prewarm_litespeed_cache()
     
     log("\n" + "=" * 70)
-    log(f"✅ Ingestion Pipeline Finished. Total Published: {total_published} (Apify: {apify_published}, Direct: {direct_published})")
+    log(f"✅ Ingestion Pipeline Finished. Total Published: {total_published} (Apify: {apify_published}, Direct: {direct_published}, Core engineering: {core_published})")
     log("=" * 70)
 
 if __name__ == "__main__":

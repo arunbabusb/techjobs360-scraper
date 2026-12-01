@@ -549,11 +549,36 @@ def is_india_or_remote(location):
     return False
 
 
+# Core engineering (mechanical, manufacturing, process, civil, electrical...) is a
+# first-class lane on TechJobs360 (job category "Core Engineering" and its
+# disciplines). Until 2026-12-01 these titles were dropped here because they are
+# not software, so the site got almost no new core roles.
+CORE_TITLE_RE = re.compile(
+    r"\b(engineer\s*[-–—]\s*(process|mechanical|manufacturing|civil|electrical|piping)|mechanical|manufacturing|production engineer|process engineer|process design|piping|hvac|mep|"
+    r"civil|structural|electrical|instrumentation|chemical engineer|mechatronics|maintenance engineer|"
+    r"plant engineer|reliability engineer|quality engineer|qa/qc|qc engineer|welding|metallurg\w*|"
+    r"rotating equipment|static equipment|boiler|commissioning engineer|project engineer|planning engineer|"
+    r"design engineer|tool design|cad engineer|stress engineer|hse|ehs|safety engineer|"
+    r"hydrogen|electrolyser|electrolyzer|turbine|substation|power systems?|automotive|aerospace|"
+    r"supply chain engineer|industrial engineer|npd|new product development|nvh|powertrain)\b")
+SOFTWARE_TITLE_RE = re.compile(
+    r"\b(software|developer|data|cloud|devops|front ?end|back ?end|full ?stack|sdet|sap|salesforce|java|python|"
+    r"react|android|ios|machine learning|ml|cyber|network|firmware|embedded|sre|kubernetes|database|it support|"
+    r"servicenow|\.net|qa automation|test automation|automation test)\b")
+
+
+def is_core_title(title):
+    t = _norm(title)
+    return bool(CORE_TITLE_RE.search(t)) and not SOFTWARE_TITLE_RE.search(t)
+
+
 def classify_domain(title):
     """Return a WordPress category slug for the job, or None if it isn't tech."""
     t = " " + _norm(title) + " "
     if any(tok in t for tok in EXCLUDE_TITLE_TOKENS):
         return None
+    if is_core_title(title):
+        return "core-engineering"
     for slug, tokens in DOMAIN_RULES:
         if any(tok in t for tok in tokens):
             return slug
