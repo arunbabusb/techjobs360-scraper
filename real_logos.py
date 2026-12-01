@@ -97,6 +97,24 @@ DOMAINS = {
     "medtronic": "medtronic.com", "stryker": "stryker.com",
 }
 
+# Core-engineering employers (Dec 2026). Domains are the companies' own sites.
+DOMAINS.update({
+    "caterpillar": "caterpillar.com", "kbr": "kbr.com", "generalmotors": "gm.com", "gm": "gm.com",
+    "gevernova": "gevernova.com", "bakerhughes": "bakerhughes.com", "wsp": "wsp.com", "slb": "slb.com",
+    "burnsmcdonnell": "burnsmcd.com", "blackveatch": "bv.com", "philips": "philips.com",
+    "cummins": "cummins.com", "johnsoncontrols": "johnsoncontrols.com", "honeywell": "honeywell.com",
+    "carrier": "carrier.com", "danaher": "danaher.com", "thermofisher": "thermofisher.com",
+    "aptiv": "aptiv.com", "magna": "magna.com", "dover": "dover.com", "rockwellautomation": "rockwellautomation.com",
+    "3m": "3m.com", "schneiderelectric": "se.com", "parker": "parker.com", "parkerhannifin": "parker.com",
+    "ford": "ford.com", "tesla": "tesla.com", "volvogroup": "volvogroup.com", "volvo": "volvogroup.com",
+    "linde": "linde.com", "emerson": "emerson.com", "eaton": "eaton.com", "deere": "deere.com",
+    "johndeere": "deere.com", "jacobs": "jacobs.com", "aecom": "aecom.com", "fluor": "fluor.com",
+    "worley": "worley.com", "arcadis": "arcadis.com", "teconnectivity": "te.com", "marutee": "marutee.com",
+    "applieddmaterials": "appliedmaterials.com", "mahindra": "mahindra.com", "tatamotors": "tatamotors.com",
+    "ashokleyland": "ashokleyland.com", "kirloskar": "kirloskar.com", "grundfos": "grundfos.com",
+    "xylem": "xylem.com", "weir": "global.weir", "sulzer": "sulzer.com", "flowserve": "flowserve.com",
+})
+
 # A job listing whose featured image is one of these is showing the company's
 # real logo (imported from LinkedIn). logo-ph-* are placeholders, discover-hero-*
 # are the generated Discover cards, and logo-<key>.png are company_logos.py tiles.
