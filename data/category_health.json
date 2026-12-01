@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-01T12:46:17+00:00",
+ "checked": "2026-12-01T15:04:12+00:00",
  "stale_after_days": 4,
  "stale_domains": [],
  "categories": [
   {
    "id": 798,
    "slug": "electronics-hardware",
-   "name": "Electronics &amp; Hardware",
+   "name": "Electronics & Hardware",
    "total": 2,
    "newest": "2026-11-09T04:34:57",
    "age_days": 22,
@@ -16,7 +16,7 @@
   {
    "id": 787,
    "slug": "power-systems-utilities",
-   "name": "Power Systems &amp; Utilities",
+   "name": "Power Systems & Utilities",
    "total": 2,
    "newest": "2026-11-11T04:34:15",
    "age_days": 20,
@@ -30,7 +30,7 @@
    "total": 8,
    "newest": "2026-11-17T08:17:59",
    "age_days": 14,
-   "added_14d": 1,
+   "added_14d": 0,
    "status": "stale"
   },
   {
@@ -44,9 +44,19 @@
    "status": "stale"
   },
   {
+   "id": 71,
+   "slug": "qa-testing",
+   "name": "QA & Testing",
+   "total": 34,
+   "newest": "2026-11-20T12:55:54",
+   "age_days": 11,
+   "added_14d": 6,
+   "status": "stale"
+  },
+  {
    "id": 796,
    "slug": "aerospace-automotive",
-   "name": "Aerospace &amp; Automotive",
+   "name": "Aerospace & Automotive",
    "total": 9,
    "newest": "2026-11-21T04:34:16",
    "age_days": 10,
@@ -56,7 +66,7 @@
   {
    "id": 781,
    "slug": "clean-energy-renewables",
-   "name": "Clean Energy &amp; Renewables",
+   "name": "Clean Energy & Renewables",
    "total": 1,
    "newest": "2026-11-21T04:34:14",
    "age_days": 10,
@@ -66,7 +76,7 @@
   {
    "id": 801,
    "slug": "hvac-building-services",
-   "name": "HVAC &amp; Building Services",
+   "name": "HVAC & Building Services",
    "total": 1,
    "newest": "2026-11-21T04:34:15",
    "age_days": 10,
@@ -74,19 +84,9 @@
    "status": "stale"
   },
   {
-   "id": 71,
-   "slug": "qa-testing",
-   "name": "QA &amp; Testing",
-   "total": 34,
-   "newest": "2026-11-20T12:55:54",
-   "age_days": 10,
-   "added_14d": 6,
-   "status": "stale"
-  },
-  {
    "id": 792,
    "slug": "oil-gas-engineering",
-   "name": "Oil &amp; Gas Engineering",
+   "name": "Oil & Gas Engineering",
    "total": 6,
    "newest": "2026-11-25T04:37:07",
    "age_days": 6,
@@ -124,256 +124,6 @@
    "status": "stale"
   },
   {
-   "id": 753,
-   "slug": "accenture-jobs",
-   "name": "Accenture Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 82,
-   "slug": "ai-ml",
-   "name": "AI / ML",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 752,
-   "slug": "amazon-jobs",
-   "name": "Amazon Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 764,
-   "slug": "bangalore-tech-jobs",
-   "name": "Bangalore Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 816,
-   "slug": "business-functions",
-   "name": "Business Functions",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 755,
-   "slug": "capgemini-jobs",
-   "name": "Capgemini Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 770,
-   "slug": "career-guide",
-   "name": "Career Guide",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 756,
-   "slug": "cisco-jobs",
-   "name": "Cisco Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 24,
-   "slug": "clean-energy",
-   "name": "Clean Energy & Core Engineering",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 25,
-   "slug": "clean-energy-core",
-   "name": "Clean Energy & Core Engineering",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 253,
-   "slug": "cloud",
-   "name": "Cloud",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 807,
-   "slug": "cloud-devops-2",
-   "name": "Cloud &amp; DevOps",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 402,
-   "slug": "cloud-security",
-   "name": "Cloud &amp; Security",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 749,
-   "slug": "cognizant-jobs",
-   "name": "Cognizant Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 34,
-   "slug": "customer-support",
-   "name": "Customer Support",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 68,
-   "slug": "cybersecurity",
-   "name": "Cybersecurity",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 388,
-   "slug": "data-ai",
-   "name": "Data &amp; AI",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 66,
-   "slug": "data-engineering",
-   "name": "Data Engineering",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 30,
-   "slug": "data-science",
-   "name": "Data Science",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 65,
-   "slug": "data-science-analytics",
-   "name": "Data Science &amp; Analytics",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 767,
-   "slug": "delhi-ncr-tech-jobs",
-   "name": "Delhi NCR Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 64,
-   "slug": "design-ux",
-   "name": "Design & UX",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 31,
-   "slug": "devops",
-   "name": "DevOps",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 67,
-   "slug": "devops-cloud",
-   "name": "DevOps & Cloud",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 387,
-   "slug": "devops-sre",
-   "name": "DevOps &amp; SRE",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
    "id": 397,
    "slug": "engineering-management",
    "name": "Engineering Management",
@@ -382,46 +132,6 @@
    "age_days": null,
    "added_14d": 0,
    "status": "stale"
-  },
-  {
-   "id": 818,
-   "slug": "finance-hr",
-   "name": "Finance &amp; HR",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 805,
-   "slug": "general-software-engineering",
-   "name": "General Software Engineering",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 751,
-   "slug": "google-jobs",
-   "name": "Google Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 783,
-   "slug": "govt-psu",
-   "name": "Government &amp; PSU Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
   },
   {
    "id": 37,
@@ -434,259 +144,9 @@
    "status": "stale"
   },
   {
-   "id": 750,
-   "slug": "harman-jobs",
-   "name": "Harman Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 765,
-   "slug": "hyderabad-tech-jobs",
-   "name": "Hyderabad Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 748,
-   "slug": "infosys-jobs",
-   "name": "Infosys Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 23,
-   "slug": "it-software",
-   "name": "IT & Software",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 806,
-   "slug": "machine-learning-genai",
-   "name": "Machine Learning &amp; GenAI",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 405,
-   "slug": "management",
-   "name": "Management",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 63,
-   "slug": "marketing-growth",
-   "name": "Marketing & Growth",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 758,
-   "slug": "mnc-tech-jobs",
-   "name": "MNC Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 70,
-   "slug": "mobile-development",
-   "name": "Mobile Development",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 45,
-   "slug": "north-america",
-   "name": "North America",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 769,
-   "slug": "off-campus-drives-2026",
-   "name": "Off-Campus Drives 2026",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 757,
-   "slug": "oracle-jobs",
-   "name": "Oracle Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 86,
-   "slug": "product-design",
-   "name": "Product & Design",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 69,
-   "slug": "product-management",
-   "name": "Product & Management",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 808,
-   "slug": "product-design-2",
-   "name": "Product &amp; Design",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 391,
-   "slug": "project-management",
-   "name": "Project Management",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 766,
-   "slug": "pune-tech-jobs",
-   "name": "Pune Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 768,
-   "slug": "remote-tech-jobs",
-   "name": "Remote Tech Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 817,
-   "slug": "sales-marketing",
-   "name": "Sales &amp; Marketing",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 79,
-   "slug": "security-compliance",
-   "name": "Security & Compliance",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 399,
-   "slug": "systems-networking",
-   "name": "Systems &amp; Networking",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 747,
-   "slug": "tcs-jobs",
-   "name": "TCS Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 398,
-   "slug": "ui-ux-design",
-   "name": "UI/UX Design",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 754,
-   "slug": "wipro-jobs",
-   "name": "Wipro Jobs",
-   "total": 0,
-   "newest": null,
-   "age_days": null,
-   "added_14d": 0,
-   "status": "empty"
-  },
-  {
-   "id": 403,
-   "slug": "core-engineering",
-   "name": "Core Engineering",
-   "total": 9,
-   "newest": "2026-11-29T07:34:34",
-   "age_days": 2,
-   "added_14d": 5,
-   "status": "fresh"
-  },
-  {
    "id": 813,
    "slug": "chemical-process-process-manufacturing",
-   "name": "Chemical &amp; Process",
+   "name": "Chemical & Process",
    "total": 27,
    "newest": "2026-11-30T06:31:37",
    "age_days": 1,
@@ -696,7 +156,7 @@
   {
    "id": 392,
    "slug": "fresher",
-   "name": "Fresher &amp; Entry-Level",
+   "name": "Fresher & Entry-Level",
    "total": 17,
    "newest": "2026-11-30T06:31:35",
    "age_days": 1,
@@ -706,7 +166,7 @@
   {
    "id": 814,
    "slug": "manufacturing-production",
-   "name": "Manufacturing &amp; Production",
+   "name": "Manufacturing & Production",
    "total": 30,
    "newest": "2026-11-30T06:31:36",
    "age_days": 1,
@@ -716,7 +176,7 @@
   {
    "id": 789,
    "slug": "mechanical-design-rd",
-   "name": "Mechanical Design &amp; R&amp;D",
+   "name": "Mechanical Design & R&D",
    "total": 12,
    "newest": "2026-11-30T06:31:37",
    "age_days": 1,
@@ -737,56 +197,66 @@
    "id": 80,
    "slug": "backend-development",
    "name": "Backend Development",
-   "total": 63,
-   "newest": "2026-12-01T12:41:30",
+   "total": 64,
+   "newest": "2026-12-01T14:59:45",
    "age_days": 0,
-   "added_14d": 15,
+   "added_14d": 16,
    "status": "fresh"
   },
   {
    "id": 810,
    "slug": "civil-structural-2",
-   "name": "Civil &amp; Structural",
-   "total": 35,
-   "newest": "2026-12-01T12:38:34",
+   "name": "Civil & Structural",
+   "total": 42,
+   "newest": "2026-12-01T14:54:32",
    "age_days": 0,
-   "added_14d": 24,
+   "added_14d": 31,
    "status": "fresh"
   },
   {
    "id": 85,
    "slug": "cloud-devops",
    "name": "Cloud & DevOps",
-   "total": 90,
-   "newest": "2026-11-30T15:27:14",
+   "total": 91,
+   "newest": "2026-12-01T12:52:32",
    "age_days": 0,
-   "added_14d": 17,
+   "added_14d": 18,
+   "status": "fresh"
+  },
+  {
+   "id": 403,
+   "slug": "core-engineering",
+   "name": "Core Engineering",
+   "total": 13,
+   "newest": "2026-12-01T15:02:59",
+   "age_days": 0,
+   "added_14d": 9,
    "status": "fresh"
   },
   {
    "id": 84,
    "slug": "data-science-ai",
    "name": "Data Science & AI",
-   "total": 143,
-   "newest": "2026-12-01T12:42:25",
+   "total": 148,
+   "newest": "2026-12-01T14:59:36",
    "age_days": 0,
-   "added_14d": 39,
+   "added_14d": 42,
    "status": "fresh"
   },
   {
    "id": 779,
    "slug": "electrical-electronics",
-   "name": "Electrical &amp; Electronics",
-   "total": 34,
-   "newest": "2026-12-01T12:44:31",
+   "name": "Electrical & Electronics",
+   "total": 42,
+   "newest": "2026-12-01T15:02:04",
    "age_days": 0,
-   "added_14d": 21,
+   "added_14d": 29,
    "status": "fresh"
   },
   {
    "id": 791,
    "slug": "energy-renewables",
-   "name": "Energy &amp; Renewables",
+   "name": "Energy & Renewables",
    "total": 8,
    "newest": "2026-12-01T12:25:29",
    "age_days": 0,
@@ -797,40 +267,40 @@
    "id": 87,
    "slug": "full-stack-development",
    "name": "Full Stack Development",
-   "total": 33,
-   "newest": "2026-12-01T12:42:34",
+   "total": 35,
+   "newest": "2026-12-01T14:58:53",
    "age_days": 0,
-   "added_14d": 5,
+   "added_14d": 6,
    "status": "fresh"
   },
   {
    "id": 263,
    "slug": "mechanical-engineering",
    "name": "Mechanical Engineering",
-   "total": 74,
-   "newest": "2026-12-01T12:45:23",
+   "total": 94,
+   "newest": "2026-12-01T15:03:18",
    "age_days": 0,
-   "added_14d": 52,
+   "added_14d": 72,
    "status": "fresh"
   },
   {
    "id": 812,
    "slug": "process-manufacturing",
-   "name": "Process &amp; Manufacturing",
-   "total": 79,
-   "newest": "2026-12-01T12:45:05",
+   "name": "Process & Manufacturing",
+   "total": 96,
+   "newest": "2026-12-01T15:02:50",
    "age_days": 0,
-   "added_14d": 52,
+   "added_14d": 69,
    "status": "fresh"
   },
   {
    "id": 62,
    "slug": "software-engineering",
    "name": "Software Engineering",
-   "total": 578,
-   "newest": "2026-12-01T12:45:15",
+   "total": 598,
+   "newest": "2026-12-01T15:01:47",
    "age_days": 0,
-   "added_14d": 160,
+   "added_14d": 177,
    "status": "fresh"
   },
   {
