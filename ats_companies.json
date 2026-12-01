@@ -317,13 +317,6 @@
     "_india_tech_jobs": 2
   },
   {
-    "name": "entropik",
-    "ats": "smartrecruiters",
-    "token": "entropik",
-    "_total_jobs": 3,
-    "_india_tech_jobs": 2
-  },
-  {
     "name": "atlan",
     "ats": "ashby",
     "token": "atlan",
@@ -349,6 +342,13 @@
     "ats": "greenhouse",
     "token": "squarespace",
     "_total_jobs": 20,
+    "_india_tech_jobs": 2
+  },
+  {
+    "name": "entropik",
+    "ats": "smartrecruiters",
+    "token": "entropik",
+    "_total_jobs": 3,
     "_india_tech_jobs": 2
   },
   {
@@ -709,5 +709,149 @@
     "name": "handshake",
     "ats": "ashby",
     "token": "handshake"
+  },
+  {
+    "name": "gevernova",
+    "display_name": "GE Vernova",
+    "ats": "workday",
+    "token": "gevernova.wd5.myworkdayjobs.com/gevernova/vernova_externalsite",
+    "_total_jobs": 59,
+    "_india_tech_jobs": 28
+  },
+  {
+    "name": "bakerhughes",
+    "display_name": "Baker Hughes",
+    "ats": "workday",
+    "token": "bakerhughes.wd5.myworkdayjobs.com/bakerhughes/BakerHughes",
+    "_total_jobs": 42,
+    "_india_tech_jobs": 24
+  },
+  {
+    "name": "jci",
+    "display_name": "Johnson Controls",
+    "ats": "workday",
+    "token": "jci.wd5.myworkdayjobs.com/jci/JCI",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 45
+  },
+  {
+    "name": "caterpillar",
+    "display_name": "Caterpillar",
+    "ats": "workday",
+    "token": "cat.wd5.myworkdayjobs.com/cat/CaterpillarCareers",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 37
+  },
+  {
+    "name": "thermofisher",
+    "display_name": "Thermo Fisher Scientific",
+    "ats": "workday",
+    "token": "thermofisher.wd5.myworkdayjobs.com/thermofisher/ThermoFisherCareers",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 36
+  },
+  {
+    "name": "danaher",
+    "display_name": "Danaher",
+    "ats": "workday",
+    "token": "danaher.wd1.myworkdayjobs.com/danaher/DanaherJobs",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 36
+  },
+  {
+    "name": "carrier",
+    "display_name": "Carrier",
+    "ats": "workday",
+    "token": "carrier.wd5.myworkdayjobs.com/carrier/jobs",
+    "_total_jobs": 43,
+    "_india_tech_jobs": 19
+  },
+  {
+    "name": "gm",
+    "display_name": "General Motors",
+    "ats": "workday",
+    "token": "generalmotors.wd5.myworkdayjobs.com/generalmotors/Careers_GM",
+    "_total_jobs": 2,
+    "_india_tech_jobs": 2
+  },
+  {
+    "name": "aptiv",
+    "display_name": "Aptiv",
+    "ats": "workday",
+    "token": "aptiv.wd5.myworkdayjobs.com/aptiv/APTIV_CAREERS",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 71
+  },
+  {
+    "name": "magna",
+    "display_name": "Magna",
+    "ats": "workday",
+    "token": "magna.wd3.myworkdayjobs.com/magna/Magna",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 56
+  },
+  {
+    "name": "dover",
+    "display_name": "Dover",
+    "ats": "workday",
+    "token": "dover.wd103.myworkdayjobs.com/dover/Dover",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 9
+  },
+  {
+    "name": "rockwell",
+    "display_name": "Rockwell Automation",
+    "ats": "workday",
+    "token": "rockwellautomation.wd1.myworkdayjobs.com/rockwellautomation/External_Rockwell_Automation",
+    "_total_jobs": 69,
+    "_india_tech_jobs": 16
+  },
+  {
+    "name": "airproducts",
+    "display_name": "Air Products",
+    "ats": "workday",
+    "token": "airproducts.wd5.myworkdayjobs.com/airproducts/AP0001",
+    "_total_jobs": 1,
+    "_india_tech_jobs": 1
+  },
+  {
+    "name": "kbr",
+    "display_name": "KBR",
+    "ats": "workday",
+    "token": "kbr.wd5.myworkdayjobs.com/kbr/KBR_Careers",
+    "_total_jobs": 98,
+    "_india_tech_jobs": 42
+  },
+  {
+    "name": "boeing",
+    "display_name": "Boeing",
+    "ats": "workday",
+    "token": "boeing.wd1.myworkdayjobs.com/boeing/EXTERNAL_CAREERS",
+    "_total_jobs": 5,
+    "_india_tech_jobs": 3
+  },
+  {
+    "name": "ecolab",
+    "display_name": "Ecolab",
+    "ats": "workday",
+    "token": "ecolab.wd1.myworkdayjobs.com/ecolab/Ecolab_External",
+    "_total_jobs": 25,
+    "_india_tech_jobs": 2
+  },
+  {
+    "name": "woodward",
+    "display_name": "Woodward",
+    "ats": "workday",
+    "token": "woodward.wd5.myworkdayjobs.com/woodward/Woodward",
+    "_total_jobs": 2,
+    "_india_tech_jobs": 2
+  },
+  {
+    "name": "3m",
+    "display_name": "3M",
+    "ats": "workday",
+    "token": "3m.wd1.myworkdayjobs.com/3m/Search",
+    "_total_jobs": 100,
+    "_india_tech_jobs": 21
   }
 ]
