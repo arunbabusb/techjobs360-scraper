@@ -1,0 +1,63 @@
+name: "Category health check and fill (every 2 days)"
+
+on:
+  schedule:
+    - cron: "10 3 */2 * *"
+  workflow_dispatch:
+
+concurrency:
+  group: techjobs360-job-ingestion
+  cancel-in-progress: false
+
+jobs:
+  health:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system fonts and dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-dejavu-core fonts-freefont-ttf
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Check every job category (read-only)
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: python category_health.py | tee "$GITHUB_STEP_SUMMARY"
+      - name: Fill stale categories now (engine puts them first, bigger quota)
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APIFY_API_KEY: ${{ secrets.APIFY_API_KEY }}
+          TJ360_ATS_PER_RUN: "10"
+          TJ360_CORE_PER_RUN: "20"
+          PYTHONIOENCODING: "utf-8"
+        run: python techjobs360_pipeline.py
+      - name: Re-check after filling (read-only)
+        continue-on-error: true
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: |
+          cp data/category_health.json /tmp/before.json
+          python category_health.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the report
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/category_health.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: category health report [skip ci]"
+          for a in 1 2 3 4 5; do git push && exit 0; git pull --rebase origin "$GITHUB_REF_NAME"; sleep 3; done

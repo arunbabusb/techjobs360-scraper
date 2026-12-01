@@ -835,7 +835,16 @@ def fetch_ats_registry_jobs():
         job["title"] = full_t
         out.append(job)
     # Newest openings first: a fresh posting is worth more to a job seeker.
+    # Categories that category_health.py found stale (nothing new for days) go first.
+    stale = set()
+    try:
+        stale = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "category_health.json"))).get("stale_domains", []))
+    except Exception:
+        pass
     out.sort(key=lambda j: j.get("posted_date") or "", reverse=True)
+    out.sort(key=lambda j: j.get("domain") not in stale)
+    if stale:
+        log(f"Stale categories given priority this run: {', '.join(sorted(stale))}")
     log(f"Free ATS boards: {len(jobs)} India/remote tech roles, {len(out)} not yet on the site.")
     return out
 

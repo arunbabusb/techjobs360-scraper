@@ -1,0 +1,76 @@
+"""Category freshness check for TechJobs360 (read-only on the site).
+
+For every job category it finds the newest published listing and how many were
+added in the last 14 days. A category whose newest job is older than STALE_DAYS
+is "stale". The result is written to data/category_health.json; the job engine
+reads it and gives stale categories priority on its next run, and the workflow
+runs the engine straight away so they get filled.
+
+Usage: python category_health.py        (needs TECHJOBS_WP_URL / USERNAME / APP_PASSWORD)
+"""
+import base64
+import json
+import os
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+WP = (os.getenv("TECHJOBS_WP_URL") or "https://techjobs360.com").rstrip("/")
+USER = os.getenv("TECHJOBS_WP_USERNAME") or "admin"
+PWD = os.getenv("TECHJOBS_WP_APP_PASSWORD") or ""
+STALE_DAYS = int(os.getenv("TJ360_STALE_DAYS", "4"))
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "category_health.json")
+# Core Engineering parent + its disciplines (see techjobs360_pipeline.CORE_ENGINEERING_CATEGORIES)
+CORE_IDS = {403, 810, 779, 812, 791, 263}
+SOFTWARE_DOMAINS = {"data-science-ai", "cloud-devops", "qa-automation-testing", "android-mobile-developer",
+                    "frontend-developer", "backend-developer", "full-stack-developer", "software-engineering"}
+
+
+def get(path):
+    h = {"User-Agent": "TechJobs360-category-health/1.0",
+         "Authorization": "Basic " + base64.b64encode(f"{USER}:{PWD}".encode()).decode()}
+    req = urllib.request.Request(f"{WP}/wp-json{path}", headers=h)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read()), r.headers.get("X-WP-Total")
+
+
+def main():
+    now = datetime.now(timezone.utc)
+    cats, _ = get("/wp/v2/job-categories?per_page=100&_fields=id,name,slug,parent,count")
+    since = (now - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%S")
+    rows, stale_domains = [], set()
+    for c in cats:
+        if not c.get("count"):
+            status, newest, age, recent = "empty", None, None, 0
+        else:
+            try:
+                latest, _ = get(f"/wp/v2/job-listings?job-categories={c['id']}&per_page=1&orderby=date&order=desc&_fields=date_gmt")
+                newest = latest[0]["date_gmt"] if latest else None
+                _, recent = get(f"/wp/v2/job-listings?job-categories={c['id']}&after={since}&per_page=1&_fields=id")
+            except Exception as e:  # one category failing must not stop the report
+                rows.append({"id": c["id"], "slug": c["slug"], "name": c["name"], "status": f"error: {e}"})
+                continue
+            recent = int(recent or 0)
+            d = datetime.fromisoformat(newest).replace(tzinfo=timezone.utc) if newest else None
+            age = (now - d).days if d else None
+            status = "stale" if age is None or age >= STALE_DAYS else "fresh"
+        rows.append({"id": c["id"], "slug": c["slug"], "name": c["name"], "total": c["count"],
+                     "newest": newest, "age_days": age, "added_14d": recent, "status": status})
+        if status in ("stale", "empty"):
+            if c["id"] in CORE_IDS:
+                stale_domains.add("core-engineering")
+            elif c["slug"] in SOFTWARE_DOMAINS:
+                stale_domains.add(c["slug"])
+    rows.sort(key=lambda r: (r["status"] == "fresh", -(r.get("age_days") or 0)))
+    report = {"checked": now.isoformat(timespec="seconds"), "stale_after_days": STALE_DAYS,
+              "stale_domains": sorted(stale_domains), "categories": rows}
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    json.dump(report, open(OUT, "w"), indent=1)
+    print(f"{'category':38} {'total':>6} {'newest(d)':>9} {'14d':>5}  status")
+    for r in rows:
+        print(f"{r['name'][:38]:38} {r.get('total', ''):>6} {str(r.get('age_days', '')):>9} {r.get('added_14d', ''):>5}  {r['status']}")
+    print("\nStale domains the engine will prioritise:", ", ".join(sorted(stale_domains)) or "none")
+
+
+if __name__ == "__main__":
+    main()
