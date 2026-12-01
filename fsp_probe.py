@@ -34,6 +34,8 @@ try:
     ex = next((x for x in (api("GET", "/code-snippets/v1/snippets") or []) if x.get("name") == NAME), None)
     body = {"name": NAME, "code": CODE, "scope": "global", "active": True}
     s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body)
+    if not s.get("active"):
+        s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True})
     print("snippet", s.get("id"), "active", s.get("active"), "err", str(s.get("code_error") or "")[:300])
     time.sleep(8)
     print(json.dumps(api("GET", "/tj360/v1/fsp-probe"), indent=1)[:6000])
