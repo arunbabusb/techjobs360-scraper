@@ -13,6 +13,7 @@ def get(url):
         return r.read()
 
 
+os.makedirs("brand", exist_ok=True)
 s = json.loads(get(f"{WP}/wp-json/wp/v2/settings"))
 srcs = {}
 for key in ("site_logo", "site_icon"):
@@ -20,6 +21,10 @@ for key in ("site_logo", "site_icon"):
     if mid:
         m = json.loads(get(f"{WP}/wp-json/wp/v2/media/{mid}"))
         srcs[key] = m["source_url"]
+for m in json.loads(get(f"{WP}/wp-json/wp/v2/media?search=logo&per_page=8&_fields=id,source_url,media_details")):
+    u = m["source_url"]
+    if u.lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        srcs[f"media{m['id']}"] = u
 print("sources:", srcs)
 for key, url in srcs.items():
     raw = get(url)
