@@ -11,29 +11,36 @@ AUTH = (os.getenv("TECHJOBS_WP_USERNAME") or "admin", os.getenv("TECHJOBS_WP_APP
 UA = {"User-Agent": "TechJobs360-deploy/1.0"}
 NAME = "TJ360 From Avoltium strip"
 CODE = r"""add_action('init', function () {
-    if (get_option('tj_fa_purged_v2')) { return; }
-    update_option('tj_fa_purged_v2', 1, false);
+    if (get_option('tj_fa_purged_v3')) { return; }
+    update_option('tj_fa_purged_v3', 1, false);
     do_action('litespeed_purge_all');
     if (function_exists('wp_cache_clear_cache')) { wp_cache_clear_cache(); }
 }, 99);
 function tj_from_avoltium_items() {
-    $c = get_transient('tj_from_av_v1');
+    $c = get_transient('tj_from_av_v2');
     if (is_array($c)) { return $c; }
     $items = array();
-    $r = wp_remote_get('https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_embed=wp:featuredmedia&_fields=link,title,_embedded', array('timeout' => 8));
+    $r = wp_remote_get('https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_fields=link,title,featured_media', array('timeout' => 8));
     if (!is_wp_error($r) && 200 === wp_remote_retrieve_response_code($r)) {
         $d = json_decode(wp_remote_retrieve_body($r), true);
         if (is_array($d)) {
             foreach ($d as $p) {
                 if (empty($p['link']) || empty($p['title']['rendered'])) { continue; }
                 $img = '';
-                if (!empty($p['_embedded']['wp:featuredmedia'][0]['media_details']['sizes']['medium']['source_url'])) { $img = $p['_embedded']['wp:featuredmedia'][0]['media_details']['sizes']['medium']['source_url']; }
-                elseif (!empty($p['_embedded']['wp:featuredmedia'][0]['source_url'])) { $img = $p['_embedded']['wp:featuredmedia'][0]['source_url']; }
+                if (!empty($p['featured_media'])) {
+                    $m = wp_remote_get('https://www.avoltium.in/wp-json/wp/v2/media/' . (int) $p['featured_media'] . '?_fields=source_url,media_details', array('timeout' => 8));
+                    if (!is_wp_error($m) && 200 === wp_remote_retrieve_response_code($m)) {
+                        $md = json_decode(wp_remote_retrieve_body($m), true);
+                        if (!empty($md['media_details']['sizes']['medium_large']['source_url'])) { $img = $md['media_details']['sizes']['medium_large']['source_url']; }
+                        elseif (!empty($md['media_details']['sizes']['medium']['source_url'])) { $img = $md['media_details']['sizes']['medium']['source_url']; }
+                        elseif (!empty($md['source_url'])) { $img = $md['source_url']; }
+                    }
+                }
                 $items[] = array('t' => wp_strip_all_tags(html_entity_decode($p['title']['rendered'])), 'u' => $p['link'], 'i' => $img);
             }
         }
     }
-    set_transient('tj_from_av_v1', $items, $items ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
+    set_transient('tj_from_av_v2', $items, $items ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
     return $items;
 }
 add_action('wp_footer', function () {
@@ -99,7 +106,7 @@ def main():
         api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False})
         print("Site problem after install: snippet switched OFF again."); return 1
     h = requests.get(WP + "/", headers=UA, timeout=90).text
-    print("strip on home:", "tj-from-avoltium" in h, "| article links:", h.count("avoltium.in/") )
+    print("strip on home:", "tj-from-avoltium" in h, "| pictures in strip:", h.count("avoltium.in/wp-content"))
     try:
         d = requests.get("https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_fields=link,title", headers=UA, timeout=30)
         print("avoltium REST:", d.status_code, len(d.json()) if d.ok else d.text[:100])
