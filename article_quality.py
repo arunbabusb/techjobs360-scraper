@@ -341,7 +341,10 @@ def shots():
             pg.wait_for_timeout(6000)
             info = pg.evaluate("""() => { const c = document.querySelector('.entry-content'); if (!c) return null;
               const ps = [...c.querySelectorAll('p')].map(p => p.innerText.split(/\\s+/).length);
-              const ads = [...c.querySelectorAll('.tj360-ad-slot')].map(a => { let n = a.previousElementSibling; while (n && !/^H[23]$/.test(n.tagName)) n = n.previousElementSibling; return n ? n.innerText.slice(0, 40) : '(top)'; });
+              const h2 = c.querySelector('h2');
+              const ads = [...c.querySelectorAll('.tj360-ad-slot')].map(a => { const pr = a.previousElementSibling;
+                const before = h2 ? !!(a.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_FOLLOWING) : false;
+                return (a.className.match(/tj360a-ad-[a-z0-9]+/) || ['?'])[0] + ' parent=' + a.parentElement.className.slice(0, 30) + ' prev=' + (pr ? pr.tagName + ':' + (pr.innerText || '').slice(0, 30) : 'none') + (before ? ' BEFORE-FIRST-H2' : ''); });
               return {paragraphs: ps.length, longest_words: Math.max(...ps), ads_after_sections: ads,
                       verified: document.body.innerText.includes('Verified Opening'), sticky: !!document.querySelector('#tj360-sticky-apply')}; }""")
             print(kind, "GUIDE", guide, json.dumps(info))

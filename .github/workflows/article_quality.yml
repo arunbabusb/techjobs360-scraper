@@ -44,6 +44,11 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
         run: python article_quality.py "${{ inputs.task }}"
+      - name: Keep the pictures on branch article-shots
+        if: inputs.task == 'shots'
+        run: |
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan article-shots && git rm -rq --cached . && git add stats/shots && git commit -qm "article quality pictures [skip ci]" && git push -qf origin HEAD:article-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:
