@@ -4,7 +4,7 @@ name: Job quality (rulebook, categories, logos)
 # engineering jobs. 'report' changes nothing.
 
 permissions:
-  contents: read
+  contents: write
 
 on:
   workflow_dispatch:
@@ -12,7 +12,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, install-logos, install-gate, fix]
+        options: [report, install-logos, install-gate, fix, shots]
         default: report
       apply:
         description: 'fix only: make the changes (off = dry run)'
@@ -33,6 +33,9 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q requests pillow
+      - name: Browser for pictures
+        if: inputs.task == 'shots'
+        run: pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium >/dev/null
       - name: Run
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
@@ -40,6 +43,11 @@ jobs:
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
         run: python job_quality.py "${{ inputs.task }}" ${{ inputs.apply && '--apply' || '' }}
+      - name: Keep the pictures on branch article-shots
+        if: inputs.task == 'shots'
+        run: |
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git checkout -q --orphan article-shots && git rm -rq --cached . && git add stats/shots && git commit -qm "job card pictures [skip ci]" && git push -qf origin HEAD:article-shots
       - uses: actions/upload-artifact@v4
         if: always()
         with:

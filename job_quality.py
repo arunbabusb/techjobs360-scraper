@@ -214,6 +214,32 @@ def install_gate():
             "Every new job checked once against job_rules.json: off-topic roles to Drafts, core roles to their discipline. Switch off to undo.")
 
 
+def shots():
+    """Read-only: pictures of the job cards on the home page and /jobs/ (branch article-shots)."""
+    from playwright.sync_api import sync_playwright
+    os.makedirs("stats/shots", exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for kind, vp in (("desktop", {"width": 1366, "height": 900}), ("mobile", {"width": 390, "height": 844})):
+            ctx = b.new_context(viewport=vp, device_scale_factor=1 if kind == "desktop" else 2, user_agent=UA["User-Agent"])
+            pg = ctx.new_page()
+            for name, path, sel in (("home", "/", "#job-posting-section, .job_listings"), ("jobs", "/jobs/", ".tj360c, .job_listings, main")):
+                pg.goto(f"{WP}{path}?v={int(time.time())}", wait_until="domcontentloaded", timeout=90000)
+                pg.wait_for_timeout(4000)
+                el = pg.query_selector(sel)
+                if el:
+                    el.scroll_into_view_if_needed()
+                    pg.mouse.wheel(0, 200)
+                    pg.wait_for_timeout(2500)
+                info = pg.evaluate("""(sel) => { const root = document.querySelector(sel) || document.body;
+                  return [...root.querySelectorAll('img')].filter(i => i.getBoundingClientRect().width > 20 && i.getBoundingClientRect().width < 140).slice(0, 10)
+                    .map(i => (i.currentSrc || i.src).split('/').pop().slice(0, 60) + ' ' + Math.round(i.getBoundingClientRect().width) + 'px'); }""", sel)
+                print(kind, name, json.dumps(info))
+                pg.screenshot(path=f"stats/shots/{name}-cards-{kind}.png")
+            ctx.close()
+        b.close()
+
+
 def fix(apply=False):
     cats = all_pages("/wp/v2/job-categories", {"_fields": "id,slug"})
     slug = {c["id"]: c["slug"] for c in cats}
@@ -250,4 +276,4 @@ if __name__ == "__main__":
     if task == "fix":
         fix("--apply" in sys.argv)
     else:
-        {"report": report, "install-logos": install_logos, "install-gate": install_gate}[task]()
+        {"report": report, "install-logos": install_logos, "install-gate": install_gate, "shots": shots}[task]()
