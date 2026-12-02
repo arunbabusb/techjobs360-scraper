@@ -229,7 +229,8 @@ def sample_urls():
     guide = api("GET", "/wp/v2/posts", params={"categories": CAREER_GUIDE, "per_page": 1, "_fields": "link"}).json()[0]["link"]
     jobs = []
     try:
-        jobs = [x["link"] for x in api("GET", "/wp/v2/job-listings", params={"per_page": 8, "_fields": "link"}).json()]
+        jobs = [x["link"] for x in api("GET", "/wp/v2/job-listings", params={"per_page": 30, "_fields": "link,content"}).json()
+                if 'class="tj-apply google-anno-skip' in x.get("content", {}).get("rendered", "")][:5]
     except Exception as e:
         print("job list via REST failed:", str(e)[:80])
     return guide, jobs
@@ -247,7 +248,7 @@ def health(guide, jobs, label):
     job = None
     for u in jobs:
         c, jh = get(u)
-        if c == 200 and 'class="tj-apply' in jh:
+        if c == 200 and 'class="tj-apply google-anno-skip' in jh:
             job = (u, jh)
             break
     if job:
@@ -288,7 +289,7 @@ def dom():
     guide, jobs = sample_urls()
     for u in jobs:
         c, h = get(u)
-        if c != 200 or 'class="tj-apply' not in h:
+        if c != 200 or 'class="tj-apply google-anno-skip' not in h:
             continue
         print("JOB", u, "| tj360a mentions:", h.count("tj360a"), "| style tags:", h.count("<style"))
         i = h.find('class="tj-apply')
@@ -297,7 +298,12 @@ def dom():
         print("--- job_application at", j, "| tj-apply at", i)
         print(h[max(j - 400, 0):j + 900] if j > 0 else "(none)")
         k = h.find("tj360a-css")
-        print("--- css block:", h[k - 20:k + 400] if k > 0 else "(not in page)")
+        print("--- css block:", h[k - 20:k + 400] if k > 0 else "(not inline)")
+        for href in re.findall(r'<link[^>]+href=["\']([^"\']+\.css[^"\']*)', h):
+            if "litespeed" in href or "cache" in href:
+                css = requests.get(href if href.startswith("http") else WP + href, headers=UA, timeout=60).text
+                if ".tj-apply a[href]" in css or "tj360a" in css:
+                    print("--- apply-box rule found in", href[:120])
         break
     c, h = get(guide)
     print("\nGUIDE", guide, "| tj360a mentions:", h.count("tj360a"))
