@@ -143,9 +143,10 @@ add_action( 'wp_head', function () {
 			. 'html body .job_description:has(.tj-apply a[href^="http"])~.job_application{display:none!important}'
 			. '@media(max-width:600px){' . $b . '{padding:22px 16px!important}' . $b . ' a[href]{display:block!important;width:100%!important;box-sizing:border-box!important}}';
 	} elseif ( is_singular( 'post' ) ) {
-		$css .= '.tj360a-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}'
-			. '.tj360a-share-label{color:#475569;font-weight:600;font-size:13.5px;margin-right:4px}'
-			. '.tj360a-share a{display:inline-block;padding:7px 14px;border-radius:18px;font-size:13.5px;font-weight:600;text-decoration:none!important;color:#fff!important}'
+		$css .= '.tj360a-share{display:flex!important;flex-wrap:wrap;gap:8px!important;align-items:center;margin:18px 0 22px!important;padding:0!important;background:none!important;border:0!important}'
+			. '.tj360a-share-label{color:#475569;font-weight:600;font-size:13.5px;margin-right:4px;flex:0 0 auto}'
+			. '.tj360a-share a{display:inline-block!important;flex:0 0 auto!important;width:auto!important;padding:6px 14px!important;border-radius:18px!important;font-size:13.5px!important;font-weight:600!important;line-height:1.4!important;text-decoration:none!important;color:#fff!important;min-height:0!important}'
+			. '.single-post .tj-toc ol{list-style:none!important;margin:0!important;padding:0!important}.single-post .tj-toc li{margin:6px 0}'
 			. '.tj360a-btn-li{background:#0a66c2}'
 			. '.tj360a-more{margin:34px 0 10px;padding-top:20px;border-top:1px solid #e2e8f0}'
 			. '.tj360a-more-title{margin:0 0 10px!important;font-size:14px!important;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.04em}'
