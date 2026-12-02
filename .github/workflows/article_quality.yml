@@ -13,7 +13,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, diag, install, health]
+        options: [report, diag, install, health, dom]
         default: report
 
 concurrency:

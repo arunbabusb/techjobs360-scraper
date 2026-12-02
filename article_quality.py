@@ -283,6 +283,29 @@ def install():
     print("Installed and checked.")
 
 
+def dom():
+    """Read-only: the markup around the apply box on a job page, and the article layout on a guide."""
+    guide, jobs = sample_urls()
+    for u in jobs:
+        c, h = get(u)
+        if c != 200 or 'class="tj-apply' not in h:
+            continue
+        print("JOB", u, "| tj360a mentions:", h.count("tj360a"), "| style tags:", h.count("<style"))
+        i = h.find('class="tj-apply')
+        print(h[i - 200:i + 1500])
+        j = h.find('class="job_application')
+        print("--- job_application at", j, "| tj-apply at", i)
+        print(h[max(j - 400, 0):j + 900] if j > 0 else "(none)")
+        k = h.find("tj360a-css")
+        print("--- css block:", h[k - 20:k + 400] if k > 0 else "(not in page)")
+        break
+    c, h = get(guide)
+    print("\nGUIDE", guide, "| tj360a mentions:", h.count("tj360a"))
+    b = h.split("<body", 1)[-1]
+    i = b.find("tj360a-share")
+    print(re.sub(r"\s+", " ", b[i - 300:i + 2500]) if i > 0 else "(no share row)")
+
+
 def health_only():
     """Read-only: home page and one REST call, 8 times 15 s apart."""
     for i in range(8):
@@ -304,4 +327,4 @@ def health_only():
 
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report, "diag": diag, "install": install, "health": health_only}[task]()
+    {"report": report, "diag": diag, "install": install, "health": health_only, "dom": dom}[task]()
