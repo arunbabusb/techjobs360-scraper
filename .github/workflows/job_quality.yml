@@ -1,0 +1,45 @@
+name: Job quality (rulebook, categories, logos)
+
+# Arun, 2 Dec 2026: dark logo tiles on job cards and an HR role among the
+# engineering jobs. 'report' changes nothing.
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: 'What to run'
+        type: choice
+        options: [report]
+        default: report
+
+concurrency:
+  group: job-quality
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+      - name: Run
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: python job_quality.py "${{ inputs.task }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: job-quality-${{ github.run_id }}
+          path: stats/job_quality.json
+          retention-days: 14
+          if-no-files-found: ignore
