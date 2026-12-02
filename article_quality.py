@@ -237,10 +237,12 @@ def sample_urls():
 
 def health(guide, jobs, label):
     code, h = get(WP + "/")
-    ok = code == 200 and "</html>" in h
+    ok = code == 200 and len(h) > 20000 and "<footer" in h
     print(f"[{label}] home: HTTP {code}{'' if ok else '  PROBLEM'}")
     code, h = get(guide)
-    gok = code == 200 and "</html>" in h
+    gok = code == 200 and len(h) > 20000 and "<footer" in h
+    if not gok:
+        print(f"  guide page: {len(h)} bytes, ends with: {h[-300:]!r}")
     print(f"[{label}] career guide: HTTP {code} {json.dumps(page_check(guide)) if gok else 'PROBLEM'}")
     job = None
     for u in jobs:
