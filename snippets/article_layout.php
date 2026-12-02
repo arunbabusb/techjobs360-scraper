@@ -217,7 +217,9 @@ function tj360a_fix_shares( $post_id ) {
 	global $wpdb;
 	if ( tj360a_is_job( $post_id ) || 'post' !== get_post_type( $post_id ) ) { return; }
 	$t = $wpdb->prefix . 'fsp_schedules';
-	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, channel_id, customization_data FROM {$t} WHERE wp_post_id = %d AND status = 'not_sent'", $post_id ) );
+	// fsp_schedules holds over a million rows: stay on the primary key, newest few thousand only.
+	$max = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$t}" );
+	$rows = $wpdb->get_results( $wpdb->prepare( "SELECT id, channel_id, customization_data FROM {$t} WHERE id > %d AND wp_post_id = %d AND status = 'not_sent'", $max - 5000, $post_id ) );
 	foreach ( (array) $rows as $r ) {
 		$cd = json_decode( (string) $r->customization_data, true );
 		if ( ! is_array( $cd ) || empty( $cd['post_content'] ) || false !== strpos( $cd['post_content'], 'New on TechJobs360' ) ) { continue; }
@@ -226,17 +228,19 @@ function tj360a_fix_shares( $post_id ) {
 		$wpdb->update( $t, array( 'customization_data' => wp_json_encode( $cd, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ), array( 'id' => (int) $r->id ) );
 	}
 }
-// Shares FS Poster queued in another request: check the queue at most once a minute.
+// Shares FS Poster queued in another request: look at the newest queue rows every 3 minutes.
 add_action( 'init', function () {
-	if ( is_admin() || get_transient( 'tj360a_fsp_sweep' ) ) { return; }
-	set_transient( 'tj360a_fsp_sweep', 1, 60 );
+	if ( is_admin() || wp_doing_ajax() || get_transient( 'tj360a_fsp_sweep' ) ) { return; }
+	set_transient( 'tj360a_fsp_sweep', 1, 180 );
 	global $wpdb;
 	$t = $wpdb->prefix . 'fsp_schedules';
-	$ids = $wpdb->get_col( "SELECT DISTINCT s.wp_post_id FROM {$t} s JOIN {$wpdb->posts} p ON p.ID = s.wp_post_id"
-		. " WHERE s.status = 'not_sent' AND p.post_type = 'post' AND s.customization_data NOT LIKE '%New on TechJobs360%'"
-		. " AND NOT EXISTS (SELECT 1 FROM {$wpdb->postmeta} m WHERE m.post_id = p.ID AND m.meta_key IN ('_company_name','fsp_employer','_application','_job_location') AND m.meta_value <> '')"
-		. " ORDER BY s.id DESC LIMIT 20" );
-	foreach ( (array) $ids as $id ) { tj360a_fix_shares( (int) $id ); }
+	$max = (int) $wpdb->get_var( "SELECT MAX(id) FROM {$t}" );
+	if ( ! $max ) { return; }
+	$ids = $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT s.wp_post_id FROM {$t} s JOIN {$wpdb->posts} p ON p.ID = s.wp_post_id"
+		. " WHERE s.id > %d AND s.status = 'not_sent' AND p.post_type = 'post'", $max - 2000 ) );
+	foreach ( array_slice( (array) $ids, 0, 10 ) as $id ) {
+		if ( ! tj360a_is_job( (int) $id ) ) { tj360a_fix_shares( (int) $id ); }
+	}
 }, 99 );
 add_action( 'transition_post_status', function ( $new, $old, $post ) {
 	if ( 'publish' === $new && 'post' === $post->post_type ) {
