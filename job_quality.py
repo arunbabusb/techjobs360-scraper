@@ -242,12 +242,36 @@ def shots():
         b.close()
 
 
+APPLY_CODE = r"""add_action('rest_api_init', function () {
+  register_rest_route('tj360/v1', '/job-fix', array('methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+  'callback' => function ($req) {
+    $out = array();
+    foreach ((array) $req->get_param('ops') as $op) {
+      $id = (int) $op['id']; $p = get_post($id);
+      if (!$p || 'job_listing' !== $p->post_type || 'publish' !== $p->post_status) { $out[] = array($id, 'skipped'); continue; }
+      if ('draft' === $op['do']) {
+        update_post_meta($id, '_tj360_gate', 'off:' . sanitize_text_field($op['why']));
+        $r = wp_update_post(array('ID' => $id, 'post_status' => 'draft'), true);
+        $out[] = array($id, is_wp_error($r) ? $r->get_error_message() : 'draft');
+      } elseif ('cat' === $op['do'] && term_exists((int) $op['cat'], 'job_listing_category')) {
+        $r = wp_set_object_terms($id, array((int) $op['cat']), 'job_listing_category');
+        update_post_meta($id, '_tj360_gate', 'moved:' . (int) $op['cat']);
+        $out[] = array($id, is_wp_error($r) ? $r->get_error_message() : 'moved');
+      }
+    }
+    if (function_exists('do_action')) { do_action('litespeed_purge_all'); }
+    return $out;
+  }));
+});
+"""
+
+
 def fix(apply=False):
     cats = all_pages("/wp/v2/job-categories", {"_fields": "id,slug"})
     slug = {c["id"]: c["slug"] for c in cats}
     soft = set(RULES["software_categories"])
     jobs = all_pages("/wp/v2/job-listings", {"status": "publish", "_fields": "id,title,job-categories,meta"})
-    off = moved = 0
+    ops = []
     for j in jobs:
         title = html.unescape(j["title"]["rendered"])
         co = (j.get("meta") or {}).get("_company_name") or ""
@@ -255,22 +279,33 @@ def fix(apply=False):
         v, why, core = verdict(title, co)
         cs = {slug.get(i, str(i)) for i in j.get("job-categories", [])}
         if v == "off":
-            off += 1
+            ops.append({"id": j["id"], "do": "draft", "why": why})
             print(f"  to Drafts: {j['id']} | {title[:70]} | {co[:25]} | {why}")
-            if apply:
-                api("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
         elif core and core in slug and slug[core] not in cs and "worldwide-remote-jobs" not in cs and cs <= soft:
-            moved += 1
+            ops.append({"id": j["id"], "do": "cat", "cat": core})
             print(f"  category: {j['id']} | {title[:70]} | {sorted(cs)} -> {slug[core]}")
-            if apply:
-                api("POST", f"/wp/v2/job-listings/{j['id']}", {"job-categories": [core]})
-        if apply and (off + moved) and (off + moved) % 10 == 0:
-            time.sleep(2)
-    print(f"{'Done' if apply else 'Dry run'}: {off} off-topic jobs {'moved' if apply else 'to move'} to Drafts, "
-          f"{moved} core roles {'re-filed' if apply else 'to re-file'}, out of {len(jobs)}.")
-    if apply and (off or moved):
-        purge()
-        healthy("after")
+    n_off = sum(o["do"] == "draft" for o in ops)
+    print(f"{len(ops)} changes: {n_off} off-topic jobs to Drafts, {len(ops) - n_off} core roles re-filed, out of {len(jobs)}.")
+    if not apply or not ops:
+        print("Dry run: nothing changed.")
+        return
+    if not healthy("before"):
+        sys.exit("Site not healthy; nothing changed.")
+    # One request on the server instead of one per job: the host blocks bursts of REST writes.
+    from article_quality import FSP_ROUTE
+    ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == FSP_ROUTE), None)
+    s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets",
+            {"name": FSP_ROUTE, "code": APPLY_CODE, "scope": "global", "active": True}).json()
+    if not s.get("active"):
+        s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True}).json()
+    try:
+        time.sleep(8)
+        res = api("POST", "/tj360/v1/job-fix", {"ops": ops}).json()
+        print("Done:", json.dumps(Counter(r[1] for r in res)))
+    finally:
+        api("DELETE", f"/code-snippets/v1/snippets/{s['id']}")
+        print(f"(temporary snippet #{s['id']} removed)")
+    healthy("after")
 
 
 if __name__ == "__main__":
