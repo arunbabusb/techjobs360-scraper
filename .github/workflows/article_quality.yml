@@ -13,7 +13,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, diag, install, health, dom, shots]
+        options: [report, diag, install, health, dom, shots, draft-hydrogen]
         default: report
 
 concurrency:

@@ -8,6 +8,7 @@ job-post labels. This script reports (read-only) and, task by task, repairs.
 
     python article_quality.py report     # read-only: posts by source, ad/label counts on live pages, FS Poster setup
     python article_quality.py diag       # read-only: FS Poster share queue for recent articles
+    python article_quality.py draft-hydrogen  # hydrogen news bot posts -> draft + tag moved-to-avoltium (old links redirect)
     python article_quality.py install    # snippet "TJ360 - article layout and apply box" (checks before/after, switches itself off on trouble)
 Env: TECHJOBS_WP_URL, TECHJOBS_WP_USERNAME, TECHJOBS_WP_APP_PASSWORD.
 """
@@ -352,6 +353,50 @@ def shots():
         b.close()
 
 
+def find_bot_posts():
+    import html as _h
+    seen, out = set(), []
+    for term in ("hydrogen", "PIB Backgrounder", "electrolyser", "electrolyzer"):
+        for page in range(1, 6):
+            try:
+                rows = api("GET", "/wp/v2/posts", params={"search": term, "per_page": 50, "page": page, "status": "publish",
+                                                          "_fields": "id,date,slug,title,categories,content"}).json()
+            except RuntimeError:
+                break
+            for p in rows:
+                if p["id"] in seen or CAREER_GUIDE in p["categories"]:
+                    continue
+                seen.add(p["id"])
+                c = _h.unescape(p["content"]["rendered"])
+                if sum(x in c for x in ("Technical Breakdown", "Market & Economic Impact", "Future Outlook")) >= 2:
+                    out.append(p)
+            if len(rows) < 50:
+                break
+    return out
+
+
+def draft_hydrogen():
+    """Take the green-hydrogen news bot's posts off TechJobs360 (draft, reversible) and tag them
+    moved-to-avoltium so their old links redirect to avoltium.in."""
+    bot = find_bot_posts()
+    print(f"{len(bot)} hydrogen news bot posts published on TechJobs360.")
+    if not bot:
+        return
+    tag = api("GET", "/wp/v2/tags", params={"slug": "moved-to-avoltium", "_fields": "id"}).json()
+    tag_id = tag[0]["id"] if tag else api("POST", "/wp/v2/tags", {"name": "moved-to-avoltium", "slug": "moved-to-avoltium"}).json()["id"]
+    os.makedirs("stats", exist_ok=True)
+    done = []
+    for p in bot:
+        r = api("POST", f"/wp/v2/posts/{p['id']}", {"status": "draft", "tags": [tag_id]}).json()
+        done.append({"id": p["id"], "date": p["date"], "slug": p["slug"], "title": p["title"]["rendered"], "status": r.get("status")})
+        print(f"  {p['id']} {p['date'][:10]} -> {r.get('status')}  {p['title']['rendered'][:80]}")
+    with open("stats/article_quality.json", "w") as f:
+        json.dump({"drafted": done, "undo": "set each id back to publish in Posts > Drafts"}, f, indent=1)
+    time.sleep(3)
+    r = requests.get(f"{WP}/{bot[0]['slug']}/", headers=UA, timeout=60, allow_redirects=False)
+    print(f"old link /{bot[0]['slug']}/ now answers HTTP {r.status_code} -> {r.headers.get('location')}")
+
+
 def health_only():
     """Read-only: home page and one REST call, 8 times 15 s apart."""
     for i in range(8):
@@ -373,4 +418,4 @@ def health_only():
 
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report, "diag": diag, "install": install, "health": health_only, "dom": dom, "shots": shots}[task]()
+    {"report": report, "diag": diag, "install": install, "health": health_only, "dom": dom, "shots": shots, "draft-hydrogen": draft_hydrogen}[task]()

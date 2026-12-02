@@ -161,6 +161,40 @@ add_action( 'wp_head', function () {
 	if ( $css ) { echo '<style id="tj360a-css">' . $css . '</style>'; }
 }, 100 );
 
+/**
+ * The apply box, fixed in the page itself so it does not depend on stylesheets loading
+ * (on phones the combined CSS can arrive late, and a theme rule with !important drops the
+ * link's background). Inline !important beats any stylesheet rule.
+ */
+function tj360a_apply_box_html( $html ) {
+	$i = strpos( $html, 'class="tj-apply google-anno-skip' );
+	if ( false === $i ) { return $html; }
+	if ( ! preg_match( '~<a\s[^>]*>~', $html, $m, PREG_OFFSET_CAPTURE, $i ) || $m[0][1] - $i > 4000 ) { return $html; }
+	$tag = $m[0][0];
+	$new = preg_replace( '~\sstyle=("|\')[^"\']*\1~', '', $tag );
+	$new = preg_replace( '~^<a\s~', '<a class="tj360a-applybtn" style="display:inline-block !important;background:#16a34a !important;background-image:none !important;'
+		. 'color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;text-decoration:none !important;padding:14px 30px !important;border-radius:10px !important;'
+		. 'font-weight:800 !important;font-size:17px !important;line-height:1.3 !important;border:0 !important;box-shadow:none !important;max-width:100%;box-sizing:border-box;margin:4px 0" ', $new );
+	$html = substr_replace( $html, $new, $m[0][1], strlen( $tag ) );
+	if ( preg_match( '~href=["\']https?://~', $tag ) ) {   // one working button is enough: hide the second one under the box
+		$html = preg_replace( '~<div class="job_application application">~', '<div class="job_application application" style="display:none">', $html, 1 );
+	}
+	return $html;
+}
+add_action( 'template_redirect', function () {
+	if ( is_admin() || is_feed() ) { return; }
+	if ( is_singular( 'job_listing' ) || ( is_singular( 'post' ) && tj360a_is_job( get_queried_object_id() ) ) ) { ob_start( 'tj360a_apply_box_html' ); }
+}, 2 );
+
+/** Green-hydrogen news posts taken off TechJobs360 (tag moved-to-avoltium) send visitors to Avoltium. */
+add_action( 'template_redirect', function () {
+	if ( ! is_404() ) { return; }
+	$slug = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' );
+	if ( '' === $slug || false !== strpos( $slug, '/' ) ) { return; }
+	$q = get_posts( array( 'name' => sanitize_title( $slug ), 'post_type' => 'post', 'post_status' => 'draft', 'tag' => 'moved-to-avoltium', 'numberposts' => 1, 'fields' => 'ids' ) );
+	if ( $q ) { wp_redirect( 'https://www.avoltium.in/', 301 ); exit; }
+}, 1 );
+
 /** Article message for FS Poster, written into the post's not-yet-sent shares. */
 function tj360a_share_text( $post_id, $channel_id ) {
 	$p = get_post( $post_id );
