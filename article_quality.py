@@ -281,6 +281,25 @@ def install():
     print("Installed and checked.")
 
 
+def health_only():
+    """Read-only: home page and one REST call, 8 times 15 s apart."""
+    for i in range(8):
+        t = time.time()
+        try:
+            r = requests.get(WP + f"/?nocache={int(t)}", headers=UA, timeout=60)
+            h = r.headers
+            print(f"home: HTTP {r.status_code} in {time.time()-t:.1f}s  server={h.get('server')} cf-cache={h.get('cf-cache-status')} ls-cache={h.get('x-litespeed-cache')}")
+        except Exception as e:
+            print(f"home: {type(e).__name__} in {time.time()-t:.1f}s")
+        t = time.time()
+        try:
+            r = requests.get(WP + "/wp-json/wp/v2/posts?per_page=1&_fields=id", headers=UA, timeout=60)
+            print(f"  rest: HTTP {r.status_code} in {time.time()-t:.1f}s")
+        except Exception as e:
+            print(f"  rest: {type(e).__name__}")
+        time.sleep(15)
+
+
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report, "diag": diag, "install": install}[task]()
+    {"report": report, "diag": diag, "install": install, "health": health_only}[task]()
