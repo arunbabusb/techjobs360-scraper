@@ -39,7 +39,9 @@ function tj360g_verdict( $title, $company ) {
 	$r = tj360g_rules();
 	if ( ! $r ) { return array( 'keep', '', 0 ); }
 	$t = tj360g_norm( $title );
-	if ( in_array( trim( tj360g_norm( $company ) ), $r['platform_companies'], true ) ) { return array( 'keep', 'ai platform', 0 ); }
+	$c = tj360g_norm( $company );
+	if ( '' !== trim( $c ) && substr( $t, -strlen( ' at' . $c ) ) === ' at' . $c ) { $t = substr( $t, 0, -strlen( ' at' . $c ) ) . ' '; }   // judge the role, not the company name
+	if ( in_array( trim( $c ), $r['platform_companies'], true ) ) { return array( 'keep', 'ai platform', 0 ); }
 	$bad = tj360g_has( $t, $r['off_topic'] );
 	if ( $bad && ! tj360g_has( $t, $r['role_nouns'] ) ) { return array( 'off', $bad, 0 ); }
 	if ( tj360g_has( $t, $r['software'] ) ) { return array( 'keep', '', 0 ); }
@@ -60,7 +62,8 @@ function tj360g_check( $post_id ) {
 	if ( $v[2] && term_exists( (int) $v[2], 'job_listing_category' ) ) {
 		$cur  = wp_get_object_terms( $post_id, 'job_listing_category', array( 'fields' => 'slugs' ) );
 		$soft = (array) tj360g_rules()['software_categories'];
-		if ( is_array( $cur ) && ! in_array( 'worldwide-remote-jobs', $cur, true ) && ! array_diff( $cur, $soft ) ) {
+		$target = get_term( (int) $v[2], 'job_listing_category' );
+		if ( is_array( $cur ) && $target && ! is_wp_error( $target ) && ! in_array( $target->slug, $cur, true ) && ! in_array( 'worldwide-remote-jobs', $cur, true ) && ! array_diff( $cur, $soft ) ) {
 			wp_set_object_terms( $post_id, array( (int) $v[2] ), 'job_listing_category' );
 			update_post_meta( $post_id, '_tj360_gate', 'moved:' . (int) $v[2] );
 			return;

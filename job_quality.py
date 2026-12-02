@@ -71,8 +71,10 @@ def has(t, words):
 
 def verdict(title, company=""):
     """('keep'|'off', reason, core discipline slug or None)."""
-    t = norm(title)
-    if company and norm(company).strip() in RULES["platform_companies"]:
+    t, c = norm(title), norm(company)
+    if c.strip() and t.endswith(" at" + c):      # "Role at Company": judge the role, not the company name
+        t = t[: -len(" at" + c)] + " "
+    if company and c.strip() in RULES["platform_companies"]:
         return "keep", "ai platform", None
     role = has(t, RULES["role_nouns"])
     bad = has(t, RULES["off_topic"])
@@ -257,7 +259,7 @@ def fix(apply=False):
             print(f"  to Drafts: {j['id']} | {title[:70]} | {co[:25]} | {why}")
             if apply:
                 api("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
-        elif core and core in slug and "worldwide-remote-jobs" not in cs and cs <= soft:
+        elif core and core in slug and slug[core] not in cs and "worldwide-remote-jobs" not in cs and cs <= soft:
             moved += 1
             print(f"  category: {j['id']} | {title[:70]} | {sorted(cs)} -> {slug[core]}")
             if apply:
