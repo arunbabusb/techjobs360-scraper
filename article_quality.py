@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Article quality on TechJobs360: find what publishes blog articles, how they
+look to readers, and how they are shared to LinkedIn.
+
+Arun, 2 Dec 2026: a green-hydrogen "PIB Backgrounder" article went out on
+TechJobs360 and LinkedIn as a wall of text, with an ad above the headline and
+job-post labels. This script reports (read-only) and, task by task, repairs.
+
+    python article_quality.py report     # read-only: posts by source, ad/label counts on live pages, FS Poster setup
+Env: TECHJOBS_WP_URL, TECHJOBS_WP_USERNAME, TECHJOBS_WP_APP_PASSWORD.
+"""
+import json
+import os
+import re
+import sys
+import time
+
+import requests
+
+WP = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").rstrip("/")
+AUTH = (os.getenv("TECHJOBS_WP_USERNAME") or "", os.getenv("TECHJOBS_WP_APP_PASSWORD") or "")
+UA = {"User-Agent": "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) TechJobs360-check/1.0"}
+CAREER_GUIDE = 245
+# The hydrogen news bot (daily_news_bot.py) always writes these three headings.
+BOT_SIGNATURE = ("Technical Breakdown", "Market &amp; Economic Impact", "Future Outlook")
+
+
+def api(method, path, body=None, params=None):
+    r = requests.request(method, f"{WP}/wp-json{path}", auth=AUTH, json=body, params=params,
+                         headers=UA, timeout=90)
+    if r.status_code >= 400:
+        raise RuntimeError(f"{method} {path}: {r.status_code} {r.text[:300]}")
+    return r
+
+
+def recent_posts(pages=4):
+    out = []
+    for page in range(1, pages + 1):
+        r = api("GET", "/wp/v2/posts", params={"per_page": 100, "page": page, "status": "publish",
+                                                "_fields": "id,date,slug,title,categories,featured_media,content,link"})
+        rows = r.json()
+        out += rows
+        if page >= int(r.headers.get("X-WP-TotalPages", 1)):
+            break
+    return out
+
+
+def is_bot_post(p):
+    c = p["content"]["rendered"]
+    return all(s in c for s in BOT_SIGNATURE)
+
+
+def paragraph_stats(html):
+    paras = re.findall(r"<(p|li)\b[^>]*>(.*?)</\1>", html, re.S | re.I)
+    words = [len(re.sub(r"<[^>]+>", " ", body).split()) for _, body in paras]
+    return len(words), (max(words) if words else 0)
+
+
+def page_check(url):
+    try:
+        h = requests.get(url + ("&" if "?" in url else "?") + f"nocache={int(time.time())}",
+                         headers=UA, timeout=90).text
+    except Exception as e:
+        return {"error": type(e).__name__}
+    body = h.split("<body", 1)[-1]
+    first_h = re.search(r"<h[12]\b", body)
+    first_ad = body.find("tj360-ad-slot")
+    return {
+        "ad_slots": body.count('class="tj360-ad-slot'),
+        "ad_before_first_heading_in_body": bool(first_h and 0 <= first_ad < first_h.start()),
+        "verified_opening_label": "Verified Opening" in body,
+        "sticky_apply_bar": "tj360-sticky-apply" in body,
+        "jobposting_schema": '"@type":"JobPosting"' in h.replace(" ", ""),
+        "hiring_alert_share_text": "Hiring%20Alert" in body,
+        "salary_teaser": "tj360-salary-teaser" in body,
+    }
+
+
+FSP_ROUTE = "TJ360 temp article check (delete)"
+FSP_CODE = r"""add_action('rest_api_init', function () {
+  register_rest_route('tj360/v1', '/art-check', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+  'callback' => function ($req) {
+    global $wpdb; $P = $wpdb->prefix; $o = array();
+    $cols = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_channels"); $o['channel_cols'] = $cols;
+    $safe = array_values(array_filter($cols, function ($c) { return !preg_match('/token|secret|pass|cookie|access|proxy|key/i', $c); }));
+    $o['channels'] = $wpdb->get_results("SELECT `" . implode('`,`', $safe) . "` FROM {$P}fsp_channels WHERE is_deleted=0", ARRAY_A);
+    foreach ($o['channels'] as &$c) { foreach ($c as $k => $v) { if (is_string($v) && strlen($v) > 1500) { $c[$k] = substr($v, 0, 1500); } } }
+    $o['schedule_cols'] = $wpdb->get_col("SHOW COLUMNS FROM {$P}fsp_schedules");
+    $ids = array_filter(array_map('intval', explode(',', (string) $req->get_param('ids'))));
+    if ($ids) { $o['schedules'] = $wpdb->get_results("SELECT id,post_id,channel_id,status,LEFT(error_msg,160) err,send_time FROM {$P}fsp_schedules WHERE post_id IN (" . implode(',', $ids) . ") ORDER BY id DESC LIMIT 60", ARRAY_A); }
+    $names = $wpdb->get_results("SELECT option_name, LEFT(option_value, 400) v FROM {$wpdb->options} WHERE option_name LIKE 'fsp\_%' LIMIT 200", ARRAY_A);
+    foreach ($names as &$n) { if (preg_match('/token|secret|pass|cookie|key|license|code/i', $n['option_name'])) { $n['v'] = '[masked]'; } }
+    $o['options'] = $names;
+    $o['blog_page'] = array('page_for_posts' => get_option('page_for_posts'), 'title' => get_the_title((int) get_option('page_for_posts')));
+    return $o;
+  }));
+});
+"""
+
+
+def with_temp_route(code, name, path, params=None):
+    ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == name), None)
+    body = {"name": name, "code": code, "scope": "global", "active": True}
+    snip = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body).json()
+    if not snip.get("active"):
+        snip = api("POST", f"/code-snippets/v1/snippets/{snip['id']}", {"active": True}).json()
+    print("temporary snippet", snip.get("id"), "active", snip.get("active"), str(snip.get("code_error") or "")[:200])
+    try:
+        time.sleep(8)
+        return api("GET", path, params=params).json()
+    finally:
+        api("DELETE", f"/code-snippets/v1/snippets/{snip['id']}")
+        print(f"(temporary snippet #{snip['id']} removed)")
+
+
+def report():
+    posts = recent_posts()
+    print(f"Newest {len(posts)} published posts, from {posts[-1]['date'][:10]} to {posts[0]['date'][:10]}.")
+    bot = [p for p in posts if is_bot_post(p)]
+    guides = [p for p in posts if CAREER_GUIDE in p["categories"]]
+    print(f"  hydrogen news bot posts: {len(bot)}   career guides: {len(guides)}   others: {len(posts) - len(bot) - len(guides)}")
+    print("\nHydrogen news bot posts (id | date | categories | image | paragraphs, longest in words | title):")
+    for p in bot:
+        n, longest = paragraph_stats(p["content"]["rendered"])
+        print(f"  {p['id']} | {p['date'][:10]} | {p['categories']} | {'yes' if p['featured_media'] else 'NO'} | {n}, {longest} | {p['title']['rendered'][:70]}  /{p['slug']}/")
+    print("\nCareer guides (id | date | paragraphs, longest | title):")
+    for p in guides[:12]:
+        n, longest = paragraph_stats(p["content"]["rendered"])
+        print(f"  {p['id']} | {p['date'][:10]} | {n}, {longest} | {p['title']['rendered'][:80]}")
+    other = [p for p in posts if p not in bot and p not in guides][:10]
+    print("\nOther recent posts:")
+    for p in other:
+        print(f"  {p['id']} | {p['date'][:10]} | {p['categories']} | {p['title']['rendered'][:80]}")
+
+    print("\nHow the live pages look to a phone visitor:")
+    for label, p in (("hydrogen post", bot[0] if bot else None), ("career guide", guides[0] if guides else None)):
+        if p:
+            print(f"  {label}: {p['link']}\n    {json.dumps(page_check(p['link']))}")
+
+    print("\nAd snippets:")
+    for x in api("GET", "/code-snippets/v1/snippets").json():
+        if x.get("active") and x["id"] in (344, 363):
+            print(f"--- #{x['id']} {x['name']}\n{x['code']}\n")
+
+    ids = ",".join(str(p["id"]) for p in bot[:20])
+    data = with_temp_route(FSP_CODE, FSP_ROUTE, "/tj360/v1/art-check", {"ids": ids})
+    print("\nFS Poster:")
+    print(json.dumps(data, indent=1, ensure_ascii=False)[:20000])
+    os.makedirs("stats", exist_ok=True)
+    with open("stats/article_quality.json", "w") as f:
+        json.dump({"bot_posts": [{"id": p["id"], "slug": p["slug"], "date": p["date"]} for p in bot],
+                   "fsp": data}, f, indent=1)
+
+
+if __name__ == "__main__":
+    task = sys.argv[1] if len(sys.argv) > 1 else "report"
+    {"report": report}[task]()

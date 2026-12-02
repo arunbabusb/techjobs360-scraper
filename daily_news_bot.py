@@ -24,6 +24,13 @@ WP_USERNAME = os.getenv("WP_USERNAME")
 WP_APP_PASSWORD = os.getenv("WP_APP_PASSWORD")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
+# 2 Dec 2026: green-hydrogen news does not belong on TechJobs360 (a tech job
+# site whose blog carries career guides). This repo's WP_URL secret points
+# there, so refuse rather than publish off-topic posts.
+if "techjobs360" in WP_URL.lower():
+    print("This bot writes green-hydrogen news for Avoltium; WP_URL is TechJobs360, so nothing is published.")
+    raise SystemExit(0)
+
 def get_wp_categories():
     try:
         res = requests.get(f"{WP_URL}/wp-json/wp/v2/categories?per_page=100")

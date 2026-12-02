@@ -1,10 +1,15 @@
 name: Avoltium Daily News Bot
 
+# Off for TechJobs360 (2 Dec 2026). This repo's WP_URL secret points at
+# techjobs360.com, so this green-hydrogen news bot was posting up to ten
+# off-topic AI news rewrites a day there: raw RSS headlines as titles
+# ("PIB Backgrounder"), long unbroken paragraphs, no category or picture,
+# then FS Poster shared them to LinkedIn as "Hiring:" posts. TechJobs360's
+# blog is for career guides (career_articles.yml and the server-side career
+# engine); Avoltium has its own article workflow in arunbabusb/avoltium.in.
+# daily_news_bot.py now also refuses to post to techjobs360.com.
 on:
-  schedule:
-    # Runs at 04:00 UTC (09:30 AM IST) every day
-    - cron: '0 4 * * *'
-  workflow_dispatch: # Allows manual trigger from GitHub UI
+  workflow_dispatch: # manual only
 
 jobs:
   run-bot:
