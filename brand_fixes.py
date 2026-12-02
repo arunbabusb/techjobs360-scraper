@@ -39,7 +39,8 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 from company_logos import _req
 from techjobs360_pipeline import WP_URL, log
 
-TAGLINE = "India's Tech Career Hub"
+# Worldwide positioning (Arun, Nov-Dec 2026); matches tools/set_tagline.py and the live site.
+TAGLINE = "Worldwide Tech Career Hub"
 ICON_SLUG = "techjobs360-site-icon"
 NAVY, LIME = (22, 33, 84), (132, 204, 22)      # the logo's "TechJobs" and "360"
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
