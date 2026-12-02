@@ -312,6 +312,46 @@ def dom():
     print(re.sub(r"\s+", " ", b[i - 300:i + 2500]) if i > 0 else "(no share row)")
 
 
+def shots():
+    """Read-only: phone and desktop pictures of the job apply box and of a career guide (stats/shots/)."""
+    from playwright.sync_api import sync_playwright
+    guide, jobs = sample_urls()
+    os.makedirs("stats/shots", exist_ok=True)
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for kind, vp in (("mobile", {"width": 390, "height": 844}), ("desktop", {"width": 1280, "height": 900})):
+            ctx = b.new_context(viewport=vp, device_scale_factor=2 if kind == "mobile" else 1, user_agent=UA["User-Agent"])
+            pg = ctx.new_page()
+            if jobs:
+                pg.goto(jobs[0] + f"?v={int(time.time())}", wait_until="domcontentloaded", timeout=90000)
+                pg.wait_for_timeout(5000)
+                info = pg.evaluate("""() => { const a = document.querySelector('.job_description .tj-apply a[href]');
+                  const j = document.querySelector('.job_application'); const cs = a && getComputedStyle(a);
+                  return {link: a ? [cs.backgroundColor, cs.color, cs.textDecorationLine, Math.round(a.getBoundingClientRect().height)] : null,
+                          wpjm_button_display: j ? getComputedStyle(j).display : 'none'}; }""")
+                print(kind, "JOB", jobs[0], json.dumps(info))
+                box = pg.query_selector(".job_description .tj-apply")
+                if box:
+                    box.scroll_into_view_if_needed()
+                    pg.wait_for_timeout(800)
+                    r = box.bounding_box()
+                    pg.screenshot(path=f"stats/shots/job-{kind}.png", clip={"x": 0, "y": max(r["y"] - 120, 0), "width": vp["width"], "height": min(r["height"] + 380, 1400)})
+            pg.goto(guide + f"?v={int(time.time())}", wait_until="domcontentloaded", timeout=90000)
+            pg.wait_for_timeout(6000)
+            info = pg.evaluate("""() => { const c = document.querySelector('.entry-content'); if (!c) return null;
+              const ps = [...c.querySelectorAll('p')].map(p => p.innerText.split(/\\s+/).length);
+              const ads = [...c.querySelectorAll('.tj360-ad-slot')].map(a => { let n = a.previousElementSibling; while (n && !/^H[23]$/.test(n.tagName)) n = n.previousElementSibling; return n ? n.innerText.slice(0, 40) : '(top)'; });
+              return {paragraphs: ps.length, longest_words: Math.max(...ps), ads_after_sections: ads,
+                      verified: document.body.innerText.includes('Verified Opening'), sticky: !!document.querySelector('#tj360-sticky-apply')}; }""")
+            print(kind, "GUIDE", guide, json.dumps(info))
+            pg.screenshot(path=f"stats/shots/guide-{kind}.png", full_page=False)
+            pg.evaluate("window.scrollTo(0, 1400)")
+            pg.wait_for_timeout(1500)
+            pg.screenshot(path=f"stats/shots/guide-{kind}-2.png")
+            ctx.close()
+        b.close()
+
+
 def health_only():
     """Read-only: home page and one REST call, 8 times 15 s apart."""
     for i in range(8):
@@ -333,4 +373,4 @@ def health_only():
 
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report, "diag": diag, "install": install, "health": health_only, "dom": dom}[task]()
+    {"report": report, "diag": diag, "install": install, "health": health_only, "dom": dom, "shots": shots}[task]()

@@ -134,12 +134,14 @@ add_action( 'wp_head', function () {
 	$css = '';
 	if ( is_singular( 'job_listing' ) || ( is_singular( 'post' ) && tj360a_is_job( get_queried_object_id() ) ) ) {
 		// The apply box: a real green button inside the box, and no second button under it.
-		$css .= '.tj-apply{text-align:center}'
-			. '.tj-apply a[href]{display:inline-block!important;background:#16a34a!important;color:#fff!important;text-decoration:none!important;'
-			. 'padding:14px 34px!important;border-radius:10px!important;font-weight:800!important;font-size:17px!important;line-height:1.3!important;border:0!important;box-shadow:none!important;margin:6px 0 2px!important}'
-			. '.tj-apply a[href]:hover,.tj-apply a[href]:focus{background:#15803d!important;color:#fff!important}'
-			. '.job_description:has(.tj-apply a[href^="http"])~.job_application{display:none!important}'
-			. '@media(max-width:600px){.tj-apply{padding:22px 16px!important}.tj-apply a[href]{display:block!important;width:100%;box-sizing:border-box}}';
+		// Specific selectors so the theme's own link rules (which drop the button's background) lose.
+		$b = 'html body .job_description .tj-apply';
+		$css .= $b . '{text-align:center}'
+			. $b . ' a[href]{display:inline-block!important;background:#16a34a!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;'
+			. 'padding:14px 34px!important;border-radius:10px!important;font-weight:800!important;font-size:17px!important;line-height:1.3!important;border:0!important;box-shadow:none!important;margin:6px 0 2px!important;opacity:1!important}'
+			. $b . ' a[href]:hover,' . $b . ' a[href]:focus{background:#15803d!important;color:#fff!important}'
+			. 'html body .job_description:has(.tj-apply a[href^="http"])~.job_application{display:none!important}'
+			. '@media(max-width:600px){' . $b . '{padding:22px 16px!important}' . $b . ' a[href]{display:block!important;width:100%!important;box-sizing:border-box!important}}';
 	} elseif ( is_singular( 'post' ) ) {
 		$css .= '.tj360a-share{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px}'
 			. '.tj360a-share-label{color:#475569;font-weight:600;font-size:13.5px;margin-right:4px}'

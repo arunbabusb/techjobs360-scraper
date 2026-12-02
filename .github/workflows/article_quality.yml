@@ -13,7 +13,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, diag, install, health, dom]
+        options: [report, diag, install, health, dom, shots]
         default: report
 
 concurrency:
@@ -34,6 +34,9 @@ jobs:
         run: |
           which php || (sudo apt-get update -qq && sudo apt-get install -y -qq php-cli)
           (echo '<?php'; cat snippets/article_layout.php) > /tmp/al.php && php -l /tmp/al.php
+      - name: Browser for pictures
+        if: inputs.task == 'shots'
+        run: pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium >/dev/null
       - name: Run
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
@@ -45,6 +48,8 @@ jobs:
         if: always()
         with:
           name: article-quality-${{ github.run_id }}
-          path: stats/article_quality.json
+          path: |
+            stats/article_quality.json
+            stats/shots/
           retention-days: 14
           if-no-files-found: ignore
