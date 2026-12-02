@@ -28,8 +28,20 @@ BOT_SIGNATURE = ("Technical Breakdown", "Market &amp; Economic Impact", "Future 
 
 
 def api(method, path, body=None, params=None):
-    r = requests.request(method, f"{WP}/wp-json{path}", auth=AUTH, json=body, params=params,
-                         headers=UA, timeout=90)
+    for attempt in range(3):   # the host answers 520 now and then; try again before giving up
+        try:
+            r = requests.request(method, f"{WP}/wp-json{path}", auth=AUTH, json=body, params=params,
+                                 headers=UA, timeout=90)
+        except requests.RequestException as e:
+            if attempt == 2:
+                raise
+            print(f"  {method} {path}: {type(e).__name__}, retrying")
+            time.sleep(15)
+            continue
+        if r.status_code < 500 or attempt == 2:
+            break
+        print(f"  {method} {path}: HTTP {r.status_code}, retrying")
+        time.sleep(15)
     if r.status_code >= 400:
         raise RuntimeError(f"{method} {path}: {r.status_code} {r.text[:300]}")
     return r
