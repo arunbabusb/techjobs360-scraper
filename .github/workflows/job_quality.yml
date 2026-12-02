@@ -12,8 +12,12 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report]
+        options: [report, install-logos, install-gate, fix]
         default: report
+      apply:
+        description: 'fix only: make the changes (off = dry run)'
+        type: boolean
+        default: false
 
 concurrency:
   group: job-quality
@@ -28,14 +32,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -q requests
+      - run: pip install -q requests pillow
       - name: Run
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
-        run: python job_quality.py "${{ inputs.task }}"
+        run: python job_quality.py "${{ inputs.task }}" ${{ inputs.apply && '--apply' || '' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -43,7 +43,15 @@
   "it administrator",
   "technical account manager",
   "solutions consultant",
-  "solution consultant"
+  "solution consultant",
+  "engineering manager",
+  "product manager",
+  "product designer",
+  "designer",
+  "ux",
+  "ui",
+  "salesforce",
+  "solutions architect"
  ],
  "off_topic": [
   "hr",
@@ -181,7 +189,12 @@
   "web",
   "mobile",
   "programmer",
-  "platform engineer"
+  "platform engineer",
+  "product designer",
+  "ux",
+  "ui",
+  "visual design",
+  "interaction designer"
  ],
  "core": [
   [
@@ -194,7 +207,11 @@
     "construction manager",
     "site engineer",
     "surveyor",
-    "facade"
+    "facade",
+    "structures",
+    "rcc",
+    "steel structure",
+    "steel structures"
    ]
   ],
   [
@@ -236,9 +253,11 @@
     "qa qc",
     "qc engineer",
     "quality control",
-    "quality engineer",
     "industrial engineer",
-    "lean"
+    "lean",
+    "process quality engineer",
+    "supplier quality engineer",
+    "manufacturing quality engineer"
    ]
   ],
   [
@@ -267,10 +286,13 @@
     "stress engineer",
     "cad engineer",
     "design engineer",
-    "designer",
     "automotive",
     "aerospace",
     "thermal engineer",
+    "product design engineer",
+    "mechanical designer",
+    "cad designer",
+    "hvac designer",
     "product design engineer"
    ]
   ],
@@ -287,10 +309,19 @@
     "ehs",
     "safety engineer",
     "layout engineer",
-    "field service engineer",
-    "application engineer",
-    "applications engineer"
+    "field service engineer"
    ]
   ]
+ ],
+ "software_categories": [
+  "software-engineering",
+  "backend-development",
+  "full-stack-development",
+  "qa-testing",
+  "frontend-development",
+  "data-science-ai",
+  "cloud-devops",
+  "core-engineering",
+  "hard-tech-engineering"
  ]
 }

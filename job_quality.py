@@ -8,7 +8,10 @@ several sources (server job engine, GitHub pipeline, Apify, remote AI platforms)
 each with its own filter, so the rulebook here (job_rules.json) is applied on the
 site itself to every new job, whatever its source, and once to the whole database.
 
-    python job_quality.py report    # read-only: off-topic jobs, wrong categories, logo coverage, card markup
+    python job_quality.py report        # read-only: off-topic jobs, wrong categories, logo coverage, card markup
+    python job_quality.py install-logos # snippet "TJ360 - real logos on job cards" (+ light fallback tile), checked before/after
+    python job_quality.py install-gate  # snippet "TJ360 - job quality gate": every new job checked against job_rules.json
+    python job_quality.py fix [--apply] # whole database once: off-topic jobs to Drafts, core roles to their discipline (dry run without --apply)
 Env: TECHJOBS_WP_URL, TECHJOBS_WP_USERNAME, TECHJOBS_WP_APP_PASSWORD.
 """
 import html
@@ -130,5 +133,121 @@ def report():
               open("stats/job_quality.json", "w"), indent=1)
 
 
+def page(path):
+    try:
+        r = requests.get(f"{WP}{path}{'&' if '?' in path else '?'}v={int(time.time())}", headers=UA, timeout=90)
+        return r.status_code, r.text
+    except Exception as e:
+        return 0, type(e).__name__
+
+
+def healthy(label):
+    ok = True
+    for path in ("/", "/jobs/"):
+        code, h = page(path)
+        good = code == 200 and len(h) > 20000 and "<footer" in h
+        cards = re.findall(r'<img[^>]+class="[^"]*company_logo[^"]*"[^>]*>', h)
+        dark = sum("discover-hero" in c for c in cards)
+        print(f"[{label}] {path}: HTTP {code}{'' if good else ' PROBLEM'}  job-card logos: {len(cards)}, dark Discover crops: {dark}")
+        ok = ok and good
+    return ok
+
+
+def put_snippet(name, code, desc):
+    snips = api("GET", "/code-snippets/v1/snippets").json()
+    ex = next((x for x in snips if x.get("name") == name), None)
+    body = {"name": name, "code": code, "scope": "global", "active": True, "desc": desc}
+    s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body).json()
+    if not s.get("active"):
+        s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True}).json()
+    print(f"snippet #{s.get('id')} '{name}' active={s.get('active')} error={str(s.get('code_error') or '')[:200]}")
+    return s
+
+
+def purge():
+    from article_quality import with_temp_route, PURGE_CODE, FSP_ROUTE
+    try:
+        with_temp_route(PURGE_CODE, FSP_ROUTE, "/tj360/v1/art-purge")
+    except Exception as e:
+        print("cache purge failed:", str(e)[:120])
+
+
+def install(name, code, desc):
+    if not healthy("before"):
+        sys.exit("Site not healthy before the change; nothing installed.")
+    s = put_snippet(name, code, desc)
+    purge()
+    time.sleep(5)
+    if not s.get("active") or not healthy("after"):
+        api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False})
+        purge()
+        sys.exit("PROBLEM after install: snippet switched off again.")
+    print("Installed and checked.")
+
+
+def generic_tile():
+    if api("GET", "/wp/v2/media", params={"slug": "tj360-tile-generic", "_fields": "id"}).json():
+        return
+    import io
+    from PIL import Image, ImageDraw
+    im = Image.new("RGB", (256, 256), "#f1f5f9")
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((100, 62, 156, 98), radius=10, outline="#94a3b8", width=10)    # handle
+    d.rounded_rectangle((52, 86, 204, 196), radius=18, fill="#94a3b8")                 # case
+    d.rectangle((52, 128, 204, 136), fill="#f1f5f9")
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    r = requests.post(f"{WP}/wp-json/wp/v2/media", auth=AUTH, data=buf.getvalue(), timeout=90,
+                      headers=dict(UA, **{"Content-Type": "image/png", "Content-Disposition": 'attachment; filename="tj360-tile-generic.png"'}))
+    print("fallback tile uploaded:", r.status_code)
+
+
+def install_logos():
+    generic_tile()
+    install("TJ360 - real logos on job cards", open("snippets/job_card_logos.php").read(),
+            "Job lists show the company's real square logo instead of the dark Discover card; light tile when none. Switch off to undo.")
+
+
+def install_gate():
+    code = open("snippets/job_gate.php").read().replace("__TJ360G_RULES__", json.dumps(RULES))
+    install("TJ360 - job quality gate", code,
+            "Every new job checked once against job_rules.json: off-topic roles to Drafts, core roles to their discipline. Switch off to undo.")
+
+
+def fix(apply=False):
+    cats = all_pages("/wp/v2/job-categories", {"_fields": "id,slug"})
+    slug = {c["id"]: c["slug"] for c in cats}
+    soft = set(RULES["software_categories"])
+    jobs = all_pages("/wp/v2/job-listings", {"status": "publish", "_fields": "id,title,job-categories,meta"})
+    off = moved = 0
+    for j in jobs:
+        title = html.unescape(j["title"]["rendered"])
+        co = (j.get("meta") or {}).get("_company_name") or ""
+        co = co[0] if isinstance(co, list) and co else (co if isinstance(co, str) else "")
+        v, why, core = verdict(title, co)
+        cs = {slug.get(i, str(i)) for i in j.get("job-categories", [])}
+        if v == "off":
+            off += 1
+            print(f"  to Drafts: {j['id']} | {title[:70]} | {co[:25]} | {why}")
+            if apply:
+                api("POST", f"/wp/v2/job-listings/{j['id']}", {"status": "draft"})
+        elif core and core in slug and "worldwide-remote-jobs" not in cs and cs <= soft:
+            moved += 1
+            print(f"  category: {j['id']} | {title[:70]} | {sorted(cs)} -> {slug[core]}")
+            if apply:
+                api("POST", f"/wp/v2/job-listings/{j['id']}", {"job-categories": [core]})
+        if apply and (off + moved) and (off + moved) % 10 == 0:
+            time.sleep(2)
+    print(f"{'Done' if apply else 'Dry run'}: {off} off-topic jobs {'moved' if apply else 'to move'} to Drafts, "
+          f"{moved} core roles {'re-filed' if apply else 'to re-file'}, out of {len(jobs)}.")
+    if apply and (off or moved):
+        purge()
+        healthy("after")
+
+
 if __name__ == "__main__":
-    {"report": report}[sys.argv[1] if len(sys.argv) > 1 else "report"]()
+    task = sys.argv[1] if len(sys.argv) > 1 else "report"
+    if task == "fix":
+        fix("--apply" in sys.argv)
+    else:
+        {"report": report, "install-logos": install_logos, "install-gate": install_gate}[task]()
