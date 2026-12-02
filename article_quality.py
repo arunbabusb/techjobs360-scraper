@@ -7,6 +7,8 @@ TechJobs360 and LinkedIn as a wall of text, with an ad above the headline and
 job-post labels. This script reports (read-only) and, task by task, repairs.
 
     python article_quality.py report     # read-only: posts by source, ad/label counts on live pages, FS Poster setup
+    python article_quality.py diag       # read-only: FS Poster share queue for recent articles
+    python article_quality.py install    # snippet "TJ360 - article layout and apply box" (checks before/after, switches itself off on trouble)
 Env: TECHJOBS_WP_URL, TECHJOBS_WP_USERNAME, TECHJOBS_WP_APP_PASSWORD.
 """
 import json
@@ -195,6 +197,78 @@ def diag():
             print(h[j - 600:j + 1500])
 
 
+LAYOUT_NAME = "TJ360 - article layout and apply box"
+PURGE_CODE = r"""add_action('rest_api_init', function () {
+  register_rest_route('tj360/v1', '/art-purge', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+  'callback' => function () { do_action('litespeed_purge_all'); return array('purged' => true); }));
+});
+"""
+
+
+def get(url):
+    try:
+        r = requests.get(url + ("&" if "?" in url else "?") + f"nocache={int(time.time())}", headers=UA, timeout=90)
+        return r.status_code, r.text
+    except Exception as e:
+        return 0, type(e).__name__
+
+
+def sample_urls():
+    guide = api("GET", "/wp/v2/posts", params={"categories": CAREER_GUIDE, "per_page": 1, "_fields": "link"}).json()[0]["link"]
+    jobs = []
+    try:
+        jobs = [x["link"] for x in api("GET", "/wp/v2/job-listings", params={"per_page": 8, "_fields": "link"}).json()]
+    except Exception as e:
+        print("job list via REST failed:", str(e)[:80])
+    return guide, jobs
+
+
+def health(guide, jobs, label):
+    code, h = get(WP + "/")
+    ok = code == 200 and "</html>" in h
+    print(f"[{label}] home: HTTP {code}{'' if ok else '  PROBLEM'}")
+    code, h = get(guide)
+    gok = code == 200 and "</html>" in h
+    print(f"[{label}] career guide: HTTP {code} {json.dumps(page_check(guide)) if gok else 'PROBLEM'}")
+    job = None
+    for u in jobs:
+        c, jh = get(u)
+        if c == 200 and 'class="tj-apply' in jh:
+            job = (u, jh)
+            break
+    if job:
+        u, jh = job
+        body = jh.split("<body", 1)[-1]
+        print(f"[{label}] job page {u}: JobPosting={'JobPosting' in jh} apply-box css={'tj360a-css' in jh} "
+              f"wpjm button={'application_button' in body}")
+    return ok and gok
+
+
+def install():
+    guide, jobs = sample_urls()
+    if not health(guide, jobs, "before"):
+        sys.exit("Site not healthy before the change; nothing installed.")
+    code = open("snippets/article_layout.php").read()
+    ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == LAYOUT_NAME), None)
+    body = {"name": LAYOUT_NAME, "code": code, "scope": "global", "active": True,
+            "desc": "Articles read as articles (no job labels, ads between sections, short paragraphs); "
+                    "visible apply button in job apply boxes; article text for FS Poster shares. Switch off to undo."}
+    s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body).json()
+    if not s.get("active"):
+        s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True}).json()
+    print(f"snippet #{s.get('id')} active={s.get('active')} error={str(s.get('code_error') or '')[:200]}")
+    try:
+        with_temp_route(PURGE_CODE, FSP_ROUTE, "/tj360/v1/art-purge")
+    except Exception as e:
+        print("cache purge failed:", str(e)[:120])
+    time.sleep(5)
+    if not s.get("active") or not health(guide, jobs, "after"):
+        api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False})
+        print("PROBLEM after install: snippet switched off again.")
+        sys.exit(1)
+    print("Installed and checked.")
+
+
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report, "diag": diag}[task]()
+    {"report": report, "diag": diag, "install": install}[task]()
