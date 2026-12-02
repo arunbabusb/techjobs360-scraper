@@ -246,6 +246,15 @@
   "title": "Technical Content Writer (Contract)",
   "v": 3
  },
+ "emp:handshake:00cfc8969af20e79": {
+  "listing": 190186,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Staff Product Designer (Visual Design & Systems), Autonomous Recruiting",
+  "v": 4
+ },
  "emp:handshake:0297367d7022eb46": {
   "listing": 189791,
   "post": null,
@@ -299,6 +308,15 @@
   "status": "live",
   "title": "Enterprise Customer Success Manager",
   "v": 3
+ },
+ "emp:handshake:4eb7243a70d2c299": {
+  "listing": 190184,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Account Manager, EMEA",
+  "v": 4
  },
  "emp:handshake:5281eade305afbe7": {
   "listing": 188761,
@@ -1135,6 +1153,15 @@
   "title": "Electrical Test Automation Engineer",
   "v": 3
  },
+ "list_AAABoGQSNXPZAh8oJJFO-Z0n": {
+  "listing": 190182,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Multilingual Primary Care Physician (MD) \u2014 Clinical Documentation & AI Evaluation",
+  "v": 4
+ },
  "list_AAABoGQSiGKJ1DuAHBZB_p5e": {
   "listing": 189798,
   "post": null,
@@ -1333,6 +1360,15 @@
   "title": "Asset & Wealth Management Expert",
   "v": 3
  },
+ "list_AAABoKMig9vns0-qeYBLhoVI": {
+  "listing": 190193,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Medical Expert (M.D./D.O.)",
+  "v": 4
+ },
  "list_AAABoKMiq5IG9oGdNZVA55nH": {
   "listing": 188388,
   "post": 188386,
@@ -1448,6 +1484,15 @@
   "status": "live",
   "title": "Life, Physical & Social Science Expert",
   "v": 3
+ },
+ "list_AAABoKOPjbVqcleYq1NNjKxo": {
+  "listing": 190183,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Medical Expert",
+  "v": 4
  },
  "list_AAABoKOQ-XTPt9-0CBNIAZJt": {
   "listing": 187909,
@@ -1566,6 +1611,15 @@
   "title": "Infrastructure / Site Reliability Engineer (SRE)",
   "v": 3
  },
+ "list_AAABoRnCSK6MhF7a8UVK85GA": {
+  "listing": 190192,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "General Physician",
+  "v": 4
+ },
  "list_AAABoSaogGy2NBr71LpJgrqO": {
   "listing": 189797,
   "post": null,
@@ -1573,6 +1627,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Primary Care Physician (MD) - Clinical Documentation & AI Evaluation",
+  "v": 4
+ },
+ "list_AAABoT1vGd94TFFDINNPm6-H": {
+  "listing": 190188,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Pediatrician (MD)",
   "v": 4
  },
  "list_AAABoTaaCqWbv9-5L3ZCnrvq": {
@@ -1730,6 +1793,42 @@
   "src": "mercor",
   "status": "live",
   "title": "Retail Trader",
+  "v": 4
+ },
+ "list_AAABoWtv330pzH8496dGyKTt": {
+  "listing": 190191,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Psychiatrist",
+  "v": 4
+ },
+ "list_AAABoWtv69DhD_Gd84dDAocK": {
+  "listing": 190190,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Geriatrician",
+  "v": 4
+ },
+ "list_AAABoWtv9pI6MJtsV35ELp_E": {
+  "listing": 190189,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Otolaryngologist (ENT)",
+  "v": 4
+ },
+ "list_AAABoWtwCj4E5CDOjQ1KxL5m": {
+  "listing": 190187,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Ophthalmologist",
   "v": 4
  },
  "list_AAABoWtwGWHBJHEIwBFOP4OG": {
@@ -2336,6 +2435,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Higher Education Experts",
+  "v": 4
+ },
+ "list_AAABogy6TN30omdL54pBvZGn": {
+  "listing": 190185,
+  "post": null,
+  "published": "2026-12-02",
+  "src": "mercor",
+  "status": "live",
+  "title": "Palliative Care Physician - Canada",
   "v": 4
  },
  "list_AAABoh_4fP6K-S6bZ1lJTrc3": {
