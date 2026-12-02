@@ -1695,6 +1695,332 @@ add_filter( 'posts_where', function ( $where, $q ) {
     return $where . " AND ( ( {$old} ) OR ( {$jobs} ) )";
 }, 20, 2 );
 """,
+
+    # Full-width pages (Arun, 30 Nov 2026: "whitish" bars on web and mobile).
+    # The theme's boxed mode capped pages at 1200 px (1030/800/480 px on smaller
+    # screens) with grey bars beside them. Pages now run edge to edge; content
+    # stays in the centred column (1280 px on big screens). Also a compact
+    # header and a one-line breadcrumb. Preview ?newlook=1 first, then live.
+    "TJ360 - full width layout": r"""
+if ( ! function_exists( 'tj360_wide_on' ) ) {
+    function tj360_wide_on() {
+        // Live (Arun, 1 Dec 2026: "get all the fixes in stage wise"). ?oldlook=1 shows the boxed page.
+        return ! isset( $_GET['oldlook'] );
+    }
+}
+add_filter( 'body_class', function ( $c ) { if ( tj360_wide_on() ) { $c[] = 'tj360-wide'; } return $c; } );
+add_action( 'wp_head', function () {
+    if ( is_admin() || ! tj360_wide_on() ) { return; }
+    $b = 'body.tj360-wide';
+    echo '<style id="tj360-wide">'
+    // The theme's boxed mode (on because a custom background is set) capped every
+    // page at 1200 px (1030/800/480 px on smaller screens) with grey bars beside it.
+    . 'html{background:#eef2f6!important}'
+    . $b . '.custom-background .site,' . $b . ' .site{max-width:none!important;width:100%!important;margin:0!important;box-shadow:none!important}'
+    . $b . '.tj360-home-new,' . $b . '.tj360-list-new,' . $b . '.tj360-newlook{background:#eef2f6!important}'
+    . $b . '.tj360-home-new .site,' . $b . '.tj360-list-new .site,' . $b . '.tj360-newlook .site{background:transparent!important}'
+    . $b . '.tj360-home-new .top-job-section,' . $b . '.tj360-home-new .tj-home-more{background:#eef2f6!important}'
+    // Header: white from edge to edge, less empty height.
+    . $b . ' #masthead{background:#fff!important;border-bottom:1px solid #e2e8f0}'
+    . $b . ' #masthead .header-t{background:#f8fafc!important}'
+    . $b . ' #masthead .header-main{padding-top:14px!important;padding-bottom:14px!important}'
+    . '@media(min-width:1400px){' . $b . ' .container{max-width:1280px!important;width:auto!important}}'
+    . '@media(max-width:767px){' . $b . ' .container{max-width:100%!important}}'
+    // Breadcrumb: one short grey line instead of the full job title in 18 px.
+    . $b . ' .breadcrumb-wrap{padding:14px 0 0!important}'
+    . $b . ' #crumbs{font-size:14px!important;line-height:1.5!important;color:#64748b!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    . $b . ' #crumbs span{font-size:inherit!important}'
+    . $b . ' #crumbs a{color:#15803d!important}'
+    // Less empty space above the main box.
+    . $b . '.tj360-list-new #content{margin-top:16px!important}'
+    . $b . '.tj360-newlook .site-main>article{margin-top:12px!important}'
+    . $b . '.tj360-newlook #content>.container,' . $b . '.tj360-list-new #content>.container{padding-top:12px!important;margin-top:0!important}'
+    // Laptops (1200-1439 px): the menu wrapped "Career Guide" onto a second row.
+    . '@media(min-width:1200px) and (max-width:1439px){'
+    . $b . ' #masthead .header-main .container{display:flex!important;align-items:center!important}'
+    . $b . ' #masthead .site-branding{width:auto!important;max-width:none!important;flex:0 0 auto!important}'
+    . $b . ' #masthead .menu-wrap{width:auto!important;max-width:none!important;flex:1 1 auto!important}'
+    . $b . ' #masthead .menu-wrap nav li{margin-left:0!important;margin-right:0!important}'
+    . $b . ' #masthead .menu-wrap nav li a{padding-left:11px!important;padding-right:11px!important;font-size:15.5px!important}'
+    . '}'
+    . '</style>';
+}, 101 );
+""",
+
+    # Clearer cards and job pages (Arun, 30 Nov 2026: "small elements, logos and
+    # details not clear"). Bigger logos (60 px) and text (title 18 px, place and
+    # time 14 px), no "New )" separator glitch, plain job titles without career-site
+    # codes, "Bengaluru, India" not "Bengaluru, in", tidy company names, green
+    # instead of blue on job pages, /jobs/ search box fixes, duplicate side menu
+    # hidden. Display only: stored jobs are untouched. Preview ?newlook=1 first.
+    "TJ360 - clearer text and logos": r"""
+if ( ! function_exists( 'tj360_clear_on' ) ) {
+    function tj360_clear_on() {
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the previous look (and the job lists that page loads).
+        if ( isset( $_GET['oldlook'] ) ) { return false; }
+        return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
+    }
+    function tj360_clear_front() {
+        return ( ! is_admin() || wp_doing_ajax() ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+    }
+    // Job titles from some company career sites carry internal codes
+    // ("IN_RBAI_Senior Engineer/..._Charcon"). Show the plain title.
+    function tj360_clean_job_title( $t ) {
+        $t = preg_replace( '~^[A-Z]{2}_[A-Z0-9]{2,8}_~', '', (string) $t );
+        if ( false !== strpos( $t, '_' ) ) { $t = trim( preg_replace( '~\s{2,}~', ' ', str_replace( '_', ' ', $t ) ) ); }
+        return $t;
+    }
+    // "Bengaluru, in" -> "Bengaluru, India" (lower-case two-letter country codes only,
+    // so US states such as "San Jose, CA" stay as they are).
+    function tj360_clear_location( $loc ) {
+        static $cc = array(
+            'in' => 'India', 'us' => 'USA', 'gb' => 'UK', 'uk' => 'UK', 'de' => 'Germany', 'fr' => 'France',
+            'nl' => 'Netherlands', 'ie' => 'Ireland', 'ca' => 'Canada', 'au' => 'Australia', 'sg' => 'Singapore',
+            'ae' => 'UAE', 'pl' => 'Poland', 'es' => 'Spain', 'it' => 'Italy', 'jp' => 'Japan', 'cn' => 'China',
+            'ch' => 'Switzerland', 'se' => 'Sweden', 'br' => 'Brazil', 'mx' => 'Mexico', 'il' => 'Israel',
+            'pt' => 'Portugal', 'ro' => 'Romania', 'cz' => 'Czechia', 'hu' => 'Hungary', 'at' => 'Austria',
+            'be' => 'Belgium', 'dk' => 'Denmark', 'fi' => 'Finland', 'no' => 'Norway', 'nz' => 'New Zealand',
+            'ph' => 'Philippines', 'my' => 'Malaysia', 'kr' => 'South Korea', 'za' => 'South Africa',
+            'tw' => 'Taiwan', 'vn' => 'Vietnam', 'id' => 'Indonesia', 'th' => 'Thailand', 'tr' => 'Turkey',
+            'sa' => 'Saudi Arabia', 'ar' => 'Argentina', 'cl' => 'Chile', 'co' => 'Colombia', 'eg' => 'Egypt',
+        );
+        $loc = (string) $loc;
+        if ( ! preg_match( '~^(.*?),\s*([a-z]{2})$~', $loc, $m ) || ! isset( $cc[ $m[2] ] ) ) { return $loc; }
+        $city = trim( $m[1] );
+        if ( $city === strtolower( $city ) ) { $city = ucwords( $city ); }
+        return $city . ', ' . $cc[ $m[2] ];
+    }
+    // Company names that read badly as typed by the career site.
+    function tj360_clear_names( $html ) {
+        static $names = array(
+            'Boschgroup' => 'Bosch', 'Newrelic' => 'New Relic', 'Inmobi' => 'InMobi', 'Paypal' => 'PayPal',
+            'Servicenow' => 'ServiceNow', 'Openai' => 'OpenAI', 'Linkedin' => 'LinkedIn', 'Posthog' => 'PostHog',
+            'Analogdevices' => 'Analog Devices', 'Nvidia' => 'NVIDIA', 'Sumologic' => 'Sumo Logic',
+            'Includedhealth' => 'Included Health', 'Connectwise' => 'ConnectWise', 'Fampay' => 'FamPay',
+        );
+        foreach ( $names as $from => $to ) {
+            if ( false !== strpos( $html, $from ) ) { $html = preg_replace( '~\b' . $from . '\b~', $to, $html ); }
+        }
+        // Category cards print the place themselves ("Bosch · coimbatore, in"). Only on
+        // job pages and job lists, and only for common country codes.
+        if ( is_front_page() || is_page( 'jobs' ) || is_category() || is_tax( 'job_listing_category' ) || is_singular( 'job_listing' ) || wp_doing_ajax() ) {
+            $html = preg_replace_callback( '~(\s*)([^<>\x{00B7},\s][^<>\x{00B7},]{1,39}),\s(in|us|gb|uk|de|sg|ae|nl|ie|fr|pl|es|ca|au)(?=\s*<)~u', function ( $m ) {
+                return $m[1] . tj360_clear_location( trim( $m[2] ) . ', ' . $m[3] );
+            }, $html );
+        }
+        // Old side-bar text from the clean-energy days.
+        return str_replace(
+            'connecting professionals with opportunities in technology, clean energy, and renewable careers',
+            'listing fresh tech openings from company career pages worldwide, with free salary tools and career guides',
+            $html
+        );
+    }
+}
+add_filter( 'body_class', function ( $c ) { if ( tj360_clear_on() ) { $c[] = 'tj360-clear'; } return $c; } );
+add_action( 'init', function () {
+    add_filter( 'the_title', function ( $title, $id = 0 ) {
+        if ( ! tj360_clear_on() || ! tj360_clear_front() || ! $id || 'job_listing' !== get_post_type( $id ) ) { return $title; }
+        $title = tj360_clean_job_title( $title );
+        // On cards the company is shown right under the title: drop the "at Company" ending there.
+        $own_page = is_singular( 'job_listing' ) && (int) get_queried_object_id() === (int) $id;
+        if ( ! $own_page ) {
+            $co = trim( (string) get_post_meta( $id, '_company_name', true ) );
+            if ( '' !== $co ) { $title = preg_replace( '~\s+at\s+' . preg_quote( $co, '~' ) . '\s*$~i', '', $title ); }
+        }
+        return $title;
+    }, 20, 2 );
+    add_filter( 'the_job_location', function ( $loc ) {
+        return ( tj360_clear_on() && tj360_clear_front() ) ? tj360_clear_location( $loc ) : $loc;
+    }, PHP_INT_MAX );
+}, 20 );
+add_filter( 'job_manager_get_listings_result', function ( $result ) {
+    if ( tj360_clear_on() && ! empty( $result['html'] ) ) { $result['html'] = tj360_clear_names( $result['html'] ); }
+    return $result;
+}, 30 );
+add_action( 'template_redirect', function () {
+    if ( ! tj360_clear_on() || is_admin() || is_feed() ) { return; }
+    // On a job page the code and the short place also sit in the job text and the
+    // "Job details" box, which the theme prints without the usual content filter.
+    $code = '';
+    $loc  = '';
+    if ( is_singular( 'job_listing' ) ) {
+        $p = get_queried_object();
+        if ( $p && preg_match( '~^([A-Z]{2}_[A-Z0-9]{2,8}_)~', (string) $p->post_title, $m ) ) { $code = $m[1]; }
+        $loc = $p ? (string) get_post_meta( $p->ID, '_job_location', true ) : '';
+    }
+    ob_start( function ( $html ) use ( $code, $loc ) {
+        if ( '' !== $code ) { $html = str_replace( $code, '', $html ); }
+        if ( '' !== $loc ) {
+            $nice = tj360_clear_location( $loc );
+            if ( $nice !== $loc ) { $html = preg_replace( '~\b' . preg_quote( $loc, '~' ) . '\b~', $nice, $html ); }
+        }
+        return tj360_clear_names( $html );
+    } );
+}, 3 );
+add_action( 'wp_head', function () {
+    if ( is_admin() || ! tj360_clear_on() ) { return; }
+    $b = 'body.tj360-clear';
+    $cards = $b . ' #job-posting-section article.job_listing,' . $b . ' div.job_listings article.job_listing';
+    $in = function ( $sel ) use ( $b ) {
+        return $b . ' #job-posting-section article.job_listing ' . $sel . ',' . $b . ' div.job_listings article.job_listing ' . $sel;
+    };
+    echo '<style id="tj360-clear">'
+    // Job cards (home and /jobs/): bigger logos and text, logo at the top, no stray separators.
+    . $cards . '{align-items:flex-start!important;padding:18px 20px!important;border-color:#e2e8f0!important;box-shadow:0 1px 2px rgba(15,23,42,.05)!important}'
+    . $in( 'figure.company-logo' ) . '{width:60px!important;height:60px!important;flex:0 0 60px!important}'
+    . $in( 'figure.company-logo img' ) . '{width:60px!important;height:60px!important;padding:5px!important;object-fit:contain!important;border:1px solid #e2e8f0!important;border-radius:12px!important;background:#fff!important}'
+    . $in( 'h2.entry-title' ) . '{font-size:18px!important;line-height:1.35!important;margin:0 0 3px!important}'
+    . $in( 'h2.entry-title a' ) . '{text-decoration:none!important;border:0!important}'
+    . $in( '.company-name' ) . '{font-size:15px!important;font-weight:600!important;color:#334155!important}'
+    . $in( '.entry-meta' ) . '{font-size:14px!important;color:#475569!important;gap:8px 14px!important;margin-top:8px!important}'
+    . $in( '.entry-meta>*' ) . '{border:0!important;margin:0!important}'
+    . $in( '.entry-meta>*::after' ) . '{content:none!important}'
+    . $in( '.tj-new' ) . '{font-size:12px!important;padding:2px 10px!important;border:0!important}'
+    . $in( '.tj-ago' ) . '{font-size:14px!important;color:#64748b!important}'
+    . $in( '.tj-pay' ) . '{font-size:14.5px!important}'
+    . $in( '.company-address' ) . ',' . $in( '.company-address a' ) . '{font-size:14px!important;color:#475569!important;text-decoration:none!important}'
+    . $in( 'li.job-type' ) . '{font-size:12.5px!important;font-weight:700!important;padding:3px 11px!important;line-height:1.5!important;border:1px solid #bbf7d0!important;background:#f0fdf4!important;color:#15803d!important;border-radius:999px!important}'
+    . $in( 'figure.company-logo' ) . '{align-self:flex-start!important;margin-top:2px!important}'
+    // Home: two equal columns that fill the row (the ad row spans both).
+    . '@media(min-width:768px){' . $b . ' #job-posting-section .job_listings:has(>article.job_listing){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}'
+    . $b . ' #job-posting-section article.job_listing{width:auto!important;max-width:none!important;flex:none!important;margin:0!important}}'
+    . $b . ' #job-posting-section .tj360-home-ad{grid-column:1/-1}'
+    . $b . ' .job_listings h2.entry-title{border-bottom:0!important;padding-bottom:0!important}'
+    // Category pages (their own card design).
+    . $b . ' .tj360c .tj360c-list img{width:56px!important;height:56px!important;object-fit:contain}'
+    . $b . ' .tj360c .tj360c-chip,' . $b . ' .tj360c .tj360c-date{font-size:13px!important}'
+    . $b . ' .tj360c [class*="side"] a:not([class*="btn"]){color:#15803d!important}'
+    // Job page: larger company line and small print, green instead of blue.
+    . $b . ' .tj-hero-logo{width:64px!important;height:64px!important;flex-basis:64px!important;padding:5px}'
+    . $b . ' .tj-hero-co{font-size:19px!important}'
+    . $b . ' .tj-hero-meta{font-size:15px!important;color:#475569!important}'
+    . $b . ' .tj360-human-meta,' . $b . ' .tj360-human-meta *{font-size:14px!important}'
+    . $b . ' .tj360-share-bar span,' . $b . ' .tj360-share-bar a,' . $b . ' .tj360-share-bar button{font-size:14px!important}'
+    . $b . '.tj360-newlook .job_description h2,' . $b . '.tj360-newlook .job_description h3{font-size:15px!important}'
+    . $b . ' .tj360-pillar-article>div:first-child{border-left-color:#16a34a!important;background:#f6f8fa!important}'
+    . $b . ' .tj360-pillar-article>div:first-child>span:first-child{color:#166534!important;background:#dcfce7!important;font-size:12.5px!important}'
+    . $b . ' .tj360-pillar-article a:not([class*="btn"]),' . $b . ' .tj360-tools-box a{color:#15803d!important;text-decoration-color:rgba(21,128,61,.35)!important}'
+    . $b . ' .tj360-tools-box{border-color:#bbf7d0!important;background:#f7fdf9!important}'
+    . $b . ' .job-manager-pagination a{color:#15803d!important}'
+    // /jobs/ search box: proper heights, the hidden "remote only" label back, green ticks.
+    . $b . ' .job_filters input[type=checkbox]{accent-color:#16a34a}'
+    . $b . ' .job_filters ul.job_types label{text-transform:capitalize;font-size:14px!important}'
+    . $b . ' .job_filters .search_remote_position label{position:static!important;left:auto!important;display:inline-flex!important;align-items:center;gap:8px;min-height:46px;font-size:15px!important}'
+    . $b . ' .job_filters .select2-container{width:100%!important}'
+    . $b . ' .job_filters .select2-selection--multiple,' . $b . ' .job_filters .select2-selection--single{min-height:46px!important;height:auto!important;border:1px solid #e5e7eb!important;border-radius:10px!important;display:flex!important;align-items:center}'
+    . $b . ' .job_filters .select2-search__field{margin:0!important;height:30px!important}'
+    . $b . ' .job_filters .chosen-container{width:100%!important}'
+    . $b . ' .job_filters .chosen-container-multi .chosen-choices{min-height:46px!important;height:46px!important;border:1px solid #e5e7eb!important;border-radius:10px!important;padding:6px 10px!important;background:#fff!important;box-shadow:none!important;display:flex!important;align-items:center;overflow:hidden}'
+    // Side bar: the "Company & Legal" menu was shown twice.
+    . $b . ' #nav_menu-4{display:none!important}'
+    . '@media(max-width:640px){'
+    . $in( 'figure.company-logo' ) . ',' . $in( 'figure.company-logo img' ) . '{width:52px!important;height:52px!important;flex-basis:52px!important}'
+    . $in( 'h2.entry-title' ) . '{font-size:17px!important}'
+    . $cards . '{padding:16px!important}'
+    . '}'
+    . '</style>';
+}, 101 );
+""",
+
+    # Ad boxes (Arun, 30 Nov 2026: "ads not uniquely placed"). Same ad units and
+    # places; the home-page ad now spans the whole "Latest jobs" row instead of
+    # 760 px on the left, every box gets the same white card, and Google's ad
+    # intent chips stay out of the search band and the job lists
+    # (google-anno-skip). Preview ?newlook=1 first, then live.
+    "TJ360 - tidy ad boxes": r"""
+if ( ! function_exists( 'tj360_adtidy_on' ) ) {
+    function tj360_adtidy_on() {
+        // Live (Arun, 1 Dec 2026). ?oldlook=1 shows the old ad boxes.
+        return ! isset( $_GET['oldlook'] );
+    }
+    // Google's ad intents (the "Browse Careers" / "Hire Engineers" chips) were landing
+    // inside the search band and between job cards. google-anno-skip is Google's own
+    // class for keeping them out of a section; they can still appear in article text.
+    function tj360_adtidy_skip( $html ) {
+        $ids = '(?:banner-section|job-posting-section)';
+        $html = preg_replace( '~(<(?:div|section)\b[^>]*\bid="' . $ids . '"[^>]*\bclass=")~', '$1google-anno-skip ', $html );
+        $html = preg_replace( '~(<(?:div|section)\b[^>]*\bclass=")([^"]*"[^>]*\bid="' . $ids . '")~', '$1google-anno-skip $2', $html );
+        $html = preg_replace( '~<div class="job_listings\b~', '<div class="google-anno-skip job_listings', $html );
+        $html = preg_replace( '~<div class="tj360c(["\s])~', '<div class="google-anno-skip tj360c$1', $html );
+        return $html;
+    }
+}
+add_filter( 'body_class', function ( $c ) { if ( tj360_adtidy_on() ) { $c[] = 'tj360-adtidy'; } return $c; } );
+add_action( 'template_redirect', function () {
+    if ( tj360_adtidy_on() && ! is_admin() && ! is_feed() ) { ob_start( 'tj360_adtidy_skip' ); }
+}, 1 );
+add_action( 'wp_head', function () {
+    if ( is_admin() || ! tj360_adtidy_on() ) { return; }
+    $b = 'body.tj360-adtidy';
+    echo '<style id="tj360-adtidy">'
+    // One look for every ad box: white card, label on top, ad centred.
+    . $b . ' .tj360-ad-slot{background:#fff!important;border:1px solid #e2e8f0!important;border-radius:14px!important}'
+    . $b . ' .tj360-ad-slot ins.adsbygoogle{width:100%!important;max-width:970px;margin-left:auto;margin-right:auto}'
+    // Home page: the ad in "Latest jobs" stopped at 760 px and sat to the left of a
+    // 1170 px row. It now spans the whole row, between two rows of cards.
+    . $b . ' #job-posting-section .tj360-home-ad{max-width:none!important;width:100%!important;flex:0 0 100%!important;grid-column:1/-1;margin:4px 0 16px!important;box-sizing:border-box}'
+    . $b . ' .tj360-home-ad-2{max-width:1170px!important;width:calc(100% - 30px)!important;margin:0 auto 28px!important;box-sizing:border-box}'
+    . '@media(max-width:640px){' . $b . ' .tj360-ad-slot{border-radius:0!important;border-left:0!important;border-right:0!important}}'
+    . '</style>';
+}, 101 );
+""",
+
+    # Home page (Arun, 1 Dec 2026, audit action 4): at most two "Latest jobs"
+    # cards per company; the rest stay on /jobs/ and Worldwide Remote Jobs.
+    # Live; ?oldlook=1 shows every card.
+    "TJ360 - home: two jobs per company": r"""
+if ( ! function_exists( 'tj360_home_cap' ) ) {
+    // Home "Latest jobs": at most two cards per company, so one platform's many
+    // listings (12 of the first 20 were Mercor or Handshake) don't fill the page.
+    function tj360_home_cap( $html ) {
+        $start = strpos( $html, 'id="job-posting-section"' );
+        $end   = false === $start ? false : strpos( $html, '</section>', $start );
+        if ( false === $end ) { return $html; }
+        $seen = array();
+        $sec  = preg_replace_callback( '~<article class="post-\d+ [^"]*\bjob_listing\b[^"]*"[^>]*>.*?</article>~s', function ( $m ) use ( &$seen ) {
+            if ( ! preg_match( '~<div class="company-name">\s*(.*?)\s*</div>~s', $m[0], $c ) ) { return $m[0]; }
+            $co = strtolower( trim( wp_strip_all_tags( $c[1] ) ) );
+            if ( '' === $co ) { return $m[0]; }
+            $seen[ $co ] = isset( $seen[ $co ] ) ? $seen[ $co ] + 1 : 1;
+            return $seen[ $co ] > 2 ? '' : $m[0];
+        }, substr( $html, $start, $end - $start ) );
+        return null === $sec ? $html : substr( $html, 0, $start ) . $sec . substr( $html, $end );
+    }
+}
+add_action( 'template_redirect', function () {
+    if ( is_front_page() && ! is_admin() && ! isset( $_GET['oldlook'] ) ) { ob_start( 'tj360_home_cap' ); }
+}, 4 );
+""",
+
+    # Worldwide category intros (Arun, 1 Dec 2026, audit). Runs once; the old
+    # texts are kept in the option tj360_cat_intro_backup.
+    "TJ360 - worldwide category intros": r"""
+// One-time update (Arun, 1 Dec 2026, audit): general topic categories said
+// "India" / "tier-1 Indian MNCs" although the site is a worldwide job board.
+// City and company pages (Bengaluru, Hyderabad, "Amazon jobs in India") keep
+// their India text on purpose. Old texts are saved in the option
+// tj360_cat_intro_backup before anything changes; runs once.
+add_action( 'init', function () {
+    if ( get_option( 'tj360_cat_intro_v1' ) ) { return; }
+    $new = array(
+        'software-engineering'    => 'Software engineering jobs worldwide: backend, frontend, full-stack and mobile roles at product companies and global tech employers, taken from their own career pages.',
+        'cloud-devops'            => 'Cloud, DevOps and SRE jobs worldwide: cloud architects, platform and site reliability engineers, and Kubernetes, AWS, Azure and Google Cloud infrastructure roles.',
+        'data-science-ai'         => 'AI, machine learning, data science and data engineering jobs worldwide, from ML engineering and research to analytics roles at tech employers.',
+        'product-tech-operations' => 'Product management, technical operations, customer success and engineering leadership roles at tech companies worldwide.',
+        'remote-tech-jobs'        => 'Remote software, cloud, data and product jobs. Each listing names the countries the employer hires from, so check it before you apply.',
+        'career-guide'            => 'Career guides for tech job seekers worldwide: pay and offers, interviews, skills, CVs, switching careers and AI careers.',
+    );
+    $backup = array();
+    foreach ( $new as $slug => $text ) {
+        $t = get_term_by( 'slug', $slug, 'category' );
+        if ( ! $t ) { continue; }
+        $backup[ $slug ] = $t->description;
+        wp_update_term( $t->term_id, 'category', array( 'description' => $text ) );
+    }
+    update_option( 'tj360_cat_intro_backup', $backup, false );
+    update_option( 'tj360_cat_intro_v1', gmdate( 'c' ), false );
+}, 30 );
+""",
 }
 
 
