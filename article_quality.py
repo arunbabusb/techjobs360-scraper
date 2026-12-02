@@ -98,6 +98,28 @@ FSP_CODE = r"""add_action('rest_api_init', function () {
 """
 
 
+DIAG_CODE = r"""add_action('rest_api_init', function () {
+  register_rest_route('tj360/v1', '/art-diag', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
+  'callback' => function ($req) {
+    global $wpdb; $P = $wpdb->prefix; $o = array();
+    $ids = array_filter(array_map('intval', explode(',', (string) $req->get_param('ids'))));
+    if ($ids) { $o['schedules'] = $wpdb->get_results("SELECT id,wp_post_id,channel_id,status,LEFT(error_msg,160) err,send_time,LEFT(customization_data,600) cd,LEFT(data,300) d FROM {$P}fsp_schedules WHERE wp_post_id IN (" . implode(',', $ids) . ") ORDER BY id DESC LIMIT 40", ARRAY_A); }
+    $o['status_counts'] = $wpdb->get_results("SELECT channel_id, status, COUNT(*) c FROM {$P}fsp_schedules WHERE created_at > DATE_SUB(NOW(), INTERVAL 3 DAY) GROUP BY channel_id, status", ARRAY_A);
+    $o['latest_any'] = $wpdb->get_results("SELECT id,wp_post_id,channel_id,status,LEFT(customization_data,400) cd,created_at FROM {$P}fsp_schedules ORDER BY id DESC LIMIT 4", ARRAY_A);
+    $dir = WP_PLUGIN_DIR . '/fs-poster'; $hits = array();
+    if (is_dir($dir)) {
+      $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS));
+      foreach ($it as $f) { if (substr($f, -4) !== '.php') { continue; } $lines = @file($f); if (!$lines) { continue; }
+        foreach ($lines as $n => $l) { if (preg_match('/custom_field_|get_post_meta\s*\(|apply_filters\s*\(\s*[\'"]fsp/i', $l)) { $hits[] = str_replace($dir, '', $f) . ':' . ($n + 1) . ': ' . trim(substr($l, 0, 220)); } }
+        if (count($hits) > 120) { break; } }
+    }
+    $o['fsp_code'] = $hits;
+    return $o;
+  }));
+});
+"""
+
+
 def with_temp_route(code, name, path, params=None):
     ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == name), None)
     body = {"name": name, "code": code, "scope": "global", "active": True}
@@ -152,6 +174,27 @@ def report():
                    "fsp": data}, f, indent=1)
 
 
+def diag():
+    """Read-only: FS Poster schedules for recent articles and how it reads custom fields;
+    the job-page markup around the in-description apply box."""
+    posts = recent_posts(pages=1)
+    ids = [p["id"] for p in posts[:40] if not re.search(r" at ", p["title"]["rendered"])][:25]
+    data = with_temp_route(DIAG_CODE, FSP_ROUTE, "/tj360/v1/art-diag", {"ids": ",".join(map(str, ids))})
+    print(json.dumps(data, indent=1, ensure_ascii=False)[:25000])
+    r = api("GET", "/wp/v2/job-listings", params={"search": "Associate AI/ML Engineer Generative AI", "per_page": 1, "_fields": "id,link"}).json()
+    if r:
+        url = r[0]["link"]
+        h = requests.get(url, headers=UA, timeout=90).text
+        i = h.find('class="tj-apply')
+        print("\nJOB PAGE", url, "tj-apply at", i)
+        if i > 0:
+            print(h[i - 300:i + 1800])
+        j = h.find('class="job_application')
+        print("\n--- job_application at", j)
+        if j > 0:
+            print(h[j - 600:j + 1500])
+
+
 if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
-    {"report": report}[task]()
+    {"report": report, "diag": diag}[task]()
