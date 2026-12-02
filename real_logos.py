@@ -113,6 +113,21 @@ DOMAINS.update({
     "applieddmaterials": "appliedmaterials.com", "mahindra": "mahindra.com", "tatamotors": "tatamotors.com",
     "ashokleyland": "ashokleyland.com", "kirloskar": "kirloskar.com", "grundfos": "grundfos.com",
     "xylem": "xylem.com", "weir": "global.weir", "sulzer": "sulzer.com", "flowserve": "flowserve.com",
+    # 2 Dec 2026: companies with the most jobs on the site and no real logo yet.
+    "thermofisherscientific": "thermofisher.com", "honeywellaerospace": "honeywell.com",
+    "eurofins": "eurofins.com", "nebius": "nebius.com", "prolific": "prolific.com",
+    "jpmorganchaseco": "jpmorganchase.com", "dtcc": "dtcc.com", "csbbank": "csb.co.in",
+    "nielseniq": "nielseniq.com", "americanexpress": "americanexpress.com", "akamai": "akamai.com",
+    "levistraussco": "levistrauss.com", "atlassian": "atlassian.com", "deliveroo": "deliveroo.co.uk",
+    "exl": "exlservice.com", "oracle": "oracle.com", "keysighttechnologiesinc": "keysight.com",
+    "keysight": "keysight.com", "fortive": "fortive.com", "kyndryl": "kyndryl.com", "shure": "shure.com",
+    "transunion": "transunion.com", "zoom": "zoom.com", "boeing": "boeing.com", "axon": "axon.com",
+    "kraken": "kraken.com", "valeo": "valeo.com", "trainline": "thetrainline.com",
+    "elevenlabs": "elevenlabs.io", "snorkelai": "snorkel.ai", "macquariegroup": "macquarie.com",
+    "jefferies": "jefferies.com", "odoo": "odoo.com", "signify": "signify.com",
+    "spglobal": "spglobal.com", "irissoftware": "irissoftware.com", "rubrikjobboard": "rubrik.com",
+    "hitachienergy": "hitachienergy.com", "gevernova": "gevernova.com", "philips": "philips.com",
+    "stryker": "stryker.com", "bakerhughes": "bakerhughes.com", "cadence": "cadence.com",
 })
 
 # A job listing whose featured image is one of these is showing the company's
