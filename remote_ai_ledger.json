@@ -354,6 +354,15 @@
   "title": "Revenue Operations Manager",
   "v": 3
  },
+ "emp:handshake:6ed12afb78157acb": {
+  "listing": 190420,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Enterprise Customer Success Manager",
+  "v": 4
+ },
  "emp:handshake:90b17355f3de5fdb": {
   "listing": 189789,
   "post": null,
@@ -424,6 +433,15 @@
   "src": "emp:handshake",
   "status": "live",
   "title": "Staff Product Designer, Handshake AI",
+  "v": 4
+ },
+ "emp:handshake:f9aca28cb05ba7c8": {
+  "listing": 190418,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Strategic Customer Success Manager, Federal",
   "v": 4
  },
  "emp:prolific:0555c40725c6fe6a": {
@@ -855,6 +873,15 @@
   "title": "Physician Talent Network",
   "v": 3
  },
+ "list_AAABnJzRBPRcrO1IUeVFkqqc": {
+  "listing": 190416,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Nursing Talent Network",
+  "v": 4
+ },
  "list_AAABnJzhSEoldeI_qvBLq6pS": {
   "listing": 188303,
   "post": 188301,
@@ -946,6 +973,15 @@
   "status": "retired",
   "title": "Customer Success Engineer (LatAm)",
   "v": 3
+ },
+ "list_AAABnlNc5vKNKKMWYLxGQ7NX": {
+  "listing": 190426,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinicians Survey \u2013 Ambulatory & Community Care Insights",
+  "v": 4
  },
  "list_AAABoAA0CcB7r_IpsvtENYja": {
   "listing": 188674,
@@ -1153,6 +1189,15 @@
   "title": "Electrical Test Automation Engineer",
   "v": 3
  },
+ "list_AAABoF6Jhh_gEMICBt9PQoR0": {
+  "listing": 190422,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Pediatric Inpatient Nurses (RN)",
+  "v": 4
+ },
  "list_AAABoGQSNXPZAh8oJJFO-Z0n": {
   "listing": 190182,
   "post": null,
@@ -1169,6 +1214,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Multilingual Inpatient Hospitalist (MD) \u2014 Clinical Documentation & AI Evaluation",
+  "v": 4
+ },
+ "list_AAABoGYcR_Q8k7gMhOdC84s-": {
+  "listing": 190421,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Certified Medical Coder (ICD-10) \u2014 Multilingual Clinical Documentation & AI Evaluation",
   "v": 4
  },
  "list_AAABoGvWRUT2estOlP9J4o1I": {
@@ -1585,6 +1639,24 @@
   "title": "Securities, Commodities, and Financial Services Sales Agents",
   "v": 3
  },
+ "list_AAABoO9-ZN2SY-OreZ1K5oxH": {
+  "listing": 190424,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Neurologists (MD/DO) \u2013 Paid Research Study (Migraine)",
+  "v": 4
+ },
+ "list_AAABoO94SrBCWFrRmM1A07Rq": {
+  "listing": 190425,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Urologists & Medical Oncologists (Prostate Cancer) \u2013 Paid Research Study",
+  "v": 4
+ },
  "list_AAABoOppU3x5v3XMbLRHP4rK": {
   "listing": 188142,
   "post": 188140,
@@ -1958,6 +2030,24 @@
   "status": "live",
   "title": "(US Only) iPhone Users: Earn Money for Sharing Your Fitness Data",
   "v": 3
+ },
+ "list_AAABoXuE96XzQVNYx-VDPpQa": {
+  "listing": 190419,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Licensed US Pharmacist",
+  "v": 4
+ },
+ "list_AAABoXuFI1cFQY7IcqZCaJ4q": {
+  "listing": 190423,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Certified Pharmacy Technician (CPhT)",
+  "v": 4
  },
  "list_AAABoYQqZfrpr7vPO4JFA62D": {
   "listing": 188376,
@@ -2374,6 +2464,15 @@
   "title": "Excel Expert \u2014 Private Equity",
   "v": 3
  },
+ "list_AAABoeqoekvqG0PyJuJPwKEv": {
+  "listing": 190417,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinical Documentation & Medical Necessity Reviewer (RN/LPN)",
+  "v": 4
+ },
  "list_AAABoeqolT5tlmjFO69CV5TO": {
   "listing": 188711,
   "post": null,
@@ -2444,6 +2543,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Palliative Care Physician - Canada",
+  "v": 4
+ },
+ "list_AAABoh_4WjDD4dn2ePFCorY-": {
+  "listing": 190427,
+  "post": null,
+  "published": "2026-12-03",
+  "src": "mercor",
+  "status": "live",
+  "title": "Rubrics Expert - Healthcare",
   "v": 4
  },
  "list_AAABoh_4fP6K-S6bZ1lJTrc3": {
