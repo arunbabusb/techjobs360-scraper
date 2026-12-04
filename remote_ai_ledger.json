@@ -439,8 +439,9 @@
   "listing": 189221,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-04",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Staff Product Designer, Handshake AI",
   "v": 4
  },
@@ -451,6 +452,15 @@
   "src": "emp:handshake",
   "status": "live",
   "title": "Enterprise Account Manager",
+  "v": 4
+ },
+ "emp:handshake:f6b6c846e54fbe9e": {
+  "listing": 190635,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Marketing & Events Coordinator",
   "v": 4
  },
  "emp:handshake:f9aca28cb05ba7c8": {
@@ -856,6 +866,15 @@
   "title": "Management Consultant Talent Network",
   "v": 3
  },
+ "list_AAABnJ0Tj07Vgzf7imVMBZB6": {
+  "listing": 190642,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Compliance & Risk Specialist Talent Network",
+  "v": 4
+ },
  "list_AAABnJxZFVfIEAN0_ZNOCrGk": {
   "listing": 188586,
   "post": null,
@@ -932,8 +951,9 @@
   "listing": 189446,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-04",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Insurance Expert",
   "v": 4
  },
@@ -1747,6 +1767,15 @@
   "title": "Urologists & Medical Oncologists (Prostate Cancer) \u2013 Paid Research Study",
   "v": 4
  },
+ "list_AAABoOQ9VHgy1czLdJ5C5574": {
+  "listing": 190637,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Expert",
+  "v": 4
+ },
  "list_AAABoOppU3x5v3XMbLRHP4rK": {
   "listing": 188142,
   "post": 188140,
@@ -1955,6 +1984,33 @@
   "src": "mercor",
   "status": "live",
   "title": "US Contract Attorney \u2014 Federal Litigation",
+  "v": 4
+ },
+ "list_AAABoWoHm--lhpCWq05MdZXj": {
+  "listing": 190641,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "US Contract Attorney \u2014 Transactional",
+  "v": 4
+ },
+ "list_AAABoWoHuWaDFZD8pR9DzbZ7": {
+  "listing": 190640,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "US Contract Attorney \u2014 In-House Counsel",
+  "v": 4
+ },
+ "list_AAABoWoZmUZ_SLUqJNtCkJsp": {
+  "listing": 190639,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "US Contract Attorney \u2014 Litigation",
   "v": 4
  },
  "list_AAABoWsjEohggV1F8gdLEoVO": {
@@ -2590,6 +2646,24 @@
   "title": "Practising Lawyer (Korea, Spain, Germany, France, Japan) \u2014 AI Legal Writing Survey",
   "v": 4
  },
+ "list_AAABofcbjXJZRlgupLdGTpgP": {
+  "listing": 190633,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Audio & Music Production (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjc-ERYffi41N_LGL": {
+  "listing": 190636,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Game Dev, NFT/AR/VR & Game Art (Must own MacBook)",
+  "v": 4
+ },
  "list_AAABofcbjkdYncRWCDxIdJNr": {
   "listing": 189227,
   "post": null,
@@ -2617,6 +2691,15 @@
   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
   "v": 4
  },
+ "list_AAABofcbjuntVWHUFgxC7bY2": {
+  "listing": 190634,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Product Design & 3D Rendering (Must own MacBook)",
+  "v": 4
+ },
  "list_AAABofcbjzd6DwS3GRRA0bcA": {
   "listing": 189222,
   "post": null,
@@ -2633,6 +2716,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Astrophysics, High-Energy Physics & Plasma / Fluids (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcigrTn7JN3rd9MdKRV": {
+  "listing": 190632,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Architecture, Landscape & Interior / Trade Show Design (Must own MacBook)",
   "v": 4
  },
  "list_AAABofvfl94SAaye36JOwo-t": {
@@ -2671,6 +2763,15 @@
   "title": "Rubrics Expert - Financial Services",
   "v": 4
  },
+ "list_AAABoh_4zcXSVbrFJSFOmKTv": {
+  "listing": 190643,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Rubrics Expert - Legal",
+  "v": 4
+ },
  "list_AAABoh_5Qv09iivLH2lAzYaF": {
   "listing": 189228,
   "post": null,
@@ -2678,6 +2779,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Rubrics Expert - Technology & Software",
+  "v": 4
+ },
+ "list_AAABohp62k1gc8ue349JLqQK": {
+  "listing": 190638,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Experts",
   "v": 4
  },
  "list_AAABohqRvG_8qkyx0blHU7zI": {
