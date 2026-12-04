@@ -282,6 +282,15 @@
   "title": "AI Red Teamer, Cybersecurity (Remote)",
   "v": 3
  },
+ "emp:handshake:2c16fa5fb4311a07": {
+  "listing": 190574,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Support Specialist, Contract",
+  "v": 4
+ },
  "emp:handshake:2fdb5c088c887643": {
   "listing": 189442,
   "post": null,
@@ -433,6 +442,15 @@
   "src": "emp:handshake",
   "status": "live",
   "title": "Staff Product Designer, Handshake AI",
+  "v": 4
+ },
+ "emp:handshake:ea117a0bbba48480": {
+  "listing": 190578,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Enterprise Account Manager",
   "v": 4
  },
  "emp:handshake:f9aca28cb05ba7c8": {
@@ -856,6 +874,15 @@
   "title": "Business Intelligence Analyst Talent Network",
   "v": 3
  },
+ "list_AAABnJz6-RP8K0Qe1IxHK6LT": {
+  "listing": 190584,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Lawyer Talent Network",
+  "v": 4
+ },
  "list_AAABnJzIt-SOsdwOeF5Ebarf": {
   "listing": 187699,
   "post": 187697,
@@ -919,6 +946,15 @@
   "title": "Finance Domain Expert \u2014 AI Training & Evaluation",
   "v": 3
  },
+ "list_AAABn_IzT2flOAEpVdlGZ7p2": {
+  "listing": 190577,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Domain Expert \u2014 AI Training & Evaluation",
+  "v": 4
+ },
  "list_AAABn_cBCuQM7WBSR_BNoqrS": {
   "listing": 188145,
   "post": 188143,
@@ -927,6 +963,24 @@
   "status": "live",
   "title": "Preclinical R&D Expert \u2013 ADC & Bispecifics",
   "v": 3
+ },
+ "list_AAABn_cm_oIN381KOgpHz7lE": {
+  "listing": 190575,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Partner & General Counsel - Legal Domain Expert",
+  "v": 4
+ },
+ "list_AAABn_cmfyK8fYxPzZtNu7Dh": {
+  "listing": 190576,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Counsel \u2014 Legal Domain Expert",
+  "v": 4
  },
  "list_AAABn_cmmRN6Ktqn67xMZ56E": {
   "listing": 188741,
@@ -962,6 +1016,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Public Health Expert",
+  "v": 4
+ },
+ "list_AAABnbZyA4_gXfJsVdJPW44R": {
+  "listing": 190583,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Litigation Expert",
   "v": 4
  },
  "list_AAABnfiedfZUWZxgc0lLT79a": {
@@ -1423,6 +1486,15 @@
   "title": "Medical Expert (M.D./D.O.)",
   "v": 4
  },
+ "list_AAABoKMimtHLeNSrQLtBOLFn": {
+  "listing": 190582,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Expert (J.D./LL.B.)",
+  "v": 4
+ },
  "list_AAABoKMiq5IG9oGdNZVA55nH": {
   "listing": 188388,
   "post": 188386,
@@ -1566,6 +1638,15 @@
   "title": "Engineering Expert",
   "v": 3
  },
+ "list_AAABoKOQUds_uf4uJMtGK64s": {
+  "listing": 190581,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Expert",
+  "v": 4
+ },
  "list_AAABoKOQo_tcpjmZ2_xLb7qN": {
   "listing": 188309,
   "post": 188307,
@@ -1583,6 +1664,15 @@
   "status": "live",
   "title": "Education & Training Expert",
   "v": 3
+ },
+ "list_AAABoLA_3WENxZ1c_rpCtI2L": {
+  "listing": 190579,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Lawyers & Legal Experts \u2014 Global Talent Pool (USA, UK, Germany, France, Spain, Australia, Japan, Korea)",
+  "v": 4
  },
  "list_AAABoMpfJwEz6JAEUZZPMo7Q": {
   "listing": 188794,
@@ -1857,6 +1947,15 @@
   "status": "live",
   "title": "Software Engineer \u2013 Retail Investing Platforms (Paid Expert Interview)",
   "v": 3
+ },
+ "list_AAABoWoHfr1BOfMq7LtFPbpS": {
+  "listing": 190585,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "US Contract Attorney \u2014 Federal Litigation",
+  "v": 4
  },
  "list_AAABoWsjEohggV1F8gdLEoVO": {
   "listing": 189447,
@@ -2481,6 +2580,15 @@
   "status": "live",
   "title": "Healthcare Payer Landscape & Reimbursement Analyst (RCM)",
   "v": 3
+ },
+ "list_AAABofHGD07UlwjpJg5AyIFY": {
+  "listing": 190580,
+  "post": null,
+  "published": "2026-12-04",
+  "src": "mercor",
+  "status": "live",
+  "title": "Practising Lawyer (Korea, Spain, Germany, France, Japan) \u2014 AI Legal Writing Survey",
+  "v": 4
  },
  "list_AAABofcbjkdYncRWCDxIdJNr": {
   "listing": 189227,
