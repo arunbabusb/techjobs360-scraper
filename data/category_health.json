@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T04:19:41+00:00",
+ "checked": "2026-12-05T11:56:16+00:00",
  "stale_after_days": 4,
  "stale_domains": [],
  "categories": [
@@ -9,7 +9,7 @@
    "name": "Power Systems & Utilities",
    "total": 2,
    "newest": "2026-11-11T04:34:15",
-   "age_days": 22,
+   "age_days": 24,
    "added_14d": 0,
    "status": "stale"
   },
@@ -19,7 +19,7 @@
    "name": "Frontend Development",
    "total": 8,
    "newest": "2026-11-17T08:17:59",
-   "age_days": 16,
+   "age_days": 18,
    "added_14d": 0,
    "status": "stale"
   },
@@ -29,7 +29,7 @@
    "name": "Internships",
    "total": 1,
    "newest": "2026-11-18T04:34:18",
-   "age_days": 15,
+   "age_days": 17,
    "added_14d": 0,
    "status": "stale"
   },
@@ -37,10 +37,10 @@
    "id": 796,
    "slug": "aerospace-automotive",
    "name": "Aerospace & Automotive",
-   "total": 8,
+   "total": 7,
    "newest": "2026-11-21T04:34:16",
-   "age_days": 12,
-   "added_14d": 4,
+   "age_days": 14,
+   "added_14d": 0,
    "status": "stale"
   },
   {
@@ -49,8 +49,8 @@
    "name": "HVAC & Building Services",
    "total": 1,
    "newest": "2026-11-21T04:34:15",
-   "age_days": 12,
-   "added_14d": 1,
+   "age_days": 14,
+   "added_14d": 0,
    "status": "stale"
   },
   {
@@ -59,18 +59,18 @@
    "name": "Oil & Gas Engineering",
    "total": 6,
    "newest": "2026-11-25T04:37:07",
-   "age_days": 8,
-   "added_14d": 2,
+   "age_days": 10,
+   "added_14d": 1,
    "status": "stale"
   },
   {
-   "id": 264,
-   "slug": "electrical-engineering",
-   "name": "Electrical Engineering",
-   "total": 16,
-   "newest": "2026-11-27T04:37:08",
-   "age_days": 6,
-   "added_14d": 4,
+   "id": 809,
+   "slug": "product-management-product-design-2",
+   "name": "Product Management",
+   "total": 2,
+   "newest": "2026-11-30T08:53:27",
+   "age_days": 5,
+   "added_14d": 1,
    "status": "stale"
   },
   {
@@ -94,33 +94,13 @@
    "status": "stale"
   },
   {
-   "id": 814,
-   "slug": "manufacturing-production",
-   "name": "Manufacturing & Production",
-   "total": 24,
-   "newest": "2026-11-30T06:31:36",
-   "age_days": 3,
-   "added_14d": 13,
-   "status": "fresh"
-  },
-  {
-   "id": 809,
-   "slug": "product-management-product-design-2",
-   "name": "Product Management",
-   "total": 2,
-   "newest": "2026-11-30T08:53:27",
-   "age_days": 3,
-   "added_14d": 1,
-   "status": "fresh"
-  },
-  {
    "id": 813,
    "slug": "chemical-process-process-manufacturing",
    "name": "Chemical & Process",
-   "total": 27,
+   "total": 26,
    "newest": "2026-12-02T04:31:57",
-   "age_days": 1,
-   "added_14d": 17,
+   "age_days": 3,
+   "added_14d": 10,
    "status": "fresh"
   },
   {
@@ -129,8 +109,8 @@
    "name": "Civil Engineering",
    "total": 14,
    "newest": "2026-12-02T04:31:58",
-   "age_days": 1,
-   "added_14d": 7,
+   "age_days": 3,
+   "added_14d": 5,
    "status": "fresh"
   },
   {
@@ -139,8 +119,8 @@
    "name": "Clean Energy & Renewables",
    "total": 2,
    "newest": "2026-12-02T04:31:59",
-   "age_days": 1,
-   "added_14d": 2,
+   "age_days": 3,
+   "added_14d": 1,
    "status": "fresh"
   },
   {
@@ -149,7 +129,7 @@
    "name": "Core Engineering",
    "total": 20,
    "newest": "2026-12-02T05:54:39",
-   "age_days": 1,
+   "age_days": 3,
    "added_14d": 16,
    "status": "fresh"
   },
@@ -157,40 +137,10 @@
    "id": 798,
    "slug": "electronics-hardware",
    "name": "Electronics & Hardware",
-   "total": 3,
+   "total": 1,
    "newest": "2026-12-02T04:31:59",
-   "age_days": 1,
+   "age_days": 3,
    "added_14d": 1,
-   "status": "fresh"
-  },
-  {
-   "id": 392,
-   "slug": "fresher",
-   "name": "Fresher & Entry-Level",
-   "total": 16,
-   "newest": "2026-12-02T04:31:58",
-   "age_days": 1,
-   "added_14d": 10,
-   "status": "fresh"
-  },
-  {
-   "id": 789,
-   "slug": "mechanical-design-rd",
-   "name": "Mechanical Design & R&D",
-   "total": 13,
-   "newest": "2026-12-02T04:31:57",
-   "age_days": 1,
-   "added_14d": 7,
-   "status": "fresh"
-  },
-  {
-   "id": 811,
-   "slug": "structural-engineering",
-   "name": "Structural Engineering",
-   "total": 15,
-   "newest": "2026-12-02T04:31:58",
-   "age_days": 1,
-   "added_14d": 8,
    "status": "fresh"
   },
   {
@@ -199,48 +149,28 @@
    "name": "Backend Development",
    "total": 65,
    "newest": "2026-12-03T15:16:49",
-   "age_days": 0,
-   "added_14d": 10,
+   "age_days": 1,
+   "added_14d": 9,
    "status": "fresh"
   },
   {
    "id": 810,
    "slug": "civil-structural-2",
    "name": "Civil & Structural",
-   "total": 45,
-   "newest": "2026-12-03T08:07:49",
-   "age_days": 0,
-   "added_14d": 31,
+   "total": 47,
+   "newest": "2026-12-04T04:37:09",
+   "age_days": 1,
+   "added_14d": 30,
    "status": "fresh"
   },
   {
-   "id": 85,
-   "slug": "cloud-devops",
-   "name": "Cloud & DevOps",
-   "total": 95,
-   "newest": "2026-12-03T08:07:34",
-   "age_days": 0,
-   "added_14d": 17,
-   "status": "fresh"
-  },
-  {
-   "id": 84,
-   "slug": "data-science-ai",
-   "name": "Data Science & AI",
-   "total": 163,
-   "newest": "2026-12-04T04:16:56",
-   "age_days": 0,
-   "added_14d": 49,
-   "status": "fresh"
-  },
-  {
-   "id": 779,
-   "slug": "electrical-electronics",
-   "name": "Electrical & Electronics",
-   "total": 57,
-   "newest": "2026-12-04T04:17:48",
-   "age_days": 0,
-   "added_14d": 37,
+   "id": 264,
+   "slug": "electrical-engineering",
+   "name": "Electrical Engineering",
+   "total": 16,
+   "newest": "2026-12-04T04:37:10",
+   "age_days": 1,
+   "added_14d": 3,
    "status": "fresh"
   },
   {
@@ -249,8 +179,18 @@
    "name": "Energy & Renewables",
    "total": 10,
    "newest": "2026-12-03T15:17:30",
-   "age_days": 0,
-   "added_14d": 6,
+   "age_days": 1,
+   "added_14d": 4,
+   "status": "fresh"
+  },
+  {
+   "id": 392,
+   "slug": "fresher",
+   "name": "Fresher & Entry-Level",
+   "total": 17,
+   "newest": "2026-12-04T04:37:12",
+   "age_days": 1,
+   "added_14d": 7,
    "status": "fresh"
   },
   {
@@ -259,58 +199,118 @@
    "name": "Full Stack Development",
    "total": 37,
    "newest": "2026-12-04T04:18:08",
+   "age_days": 1,
+   "added_14d": 6,
+   "status": "fresh"
+  },
+  {
+   "id": 814,
+   "slug": "manufacturing-production",
+   "name": "Manufacturing & Production",
+   "total": 25,
+   "newest": "2026-12-04T04:37:14",
+   "age_days": 1,
+   "added_14d": 5,
+   "status": "fresh"
+  },
+  {
+   "id": 789,
+   "slug": "mechanical-design-rd",
+   "name": "Mechanical Design & R&D",
+   "total": 17,
+   "newest": "2026-12-04T04:37:15",
+   "age_days": 1,
+   "added_14d": 9,
+   "status": "fresh"
+  },
+  {
+   "id": 811,
+   "slug": "structural-engineering",
+   "name": "Structural Engineering",
+   "total": 17,
+   "newest": "2026-12-04T04:37:09",
+   "age_days": 1,
+   "added_14d": 9,
+   "status": "fresh"
+  },
+  {
+   "id": 85,
+   "slug": "cloud-devops",
+   "name": "Cloud & DevOps",
+   "total": 97,
+   "newest": "2026-12-05T11:55:51",
    "age_days": 0,
-   "added_14d": 7,
+   "added_14d": 19,
+   "status": "fresh"
+  },
+  {
+   "id": 84,
+   "slug": "data-science-ai",
+   "name": "Data Science & AI",
+   "total": 167,
+   "newest": "2026-12-05T10:46:13",
+   "age_days": 0,
+   "added_14d": 42,
+   "status": "fresh"
+  },
+  {
+   "id": 779,
+   "slug": "electrical-electronics",
+   "name": "Electrical & Electronics",
+   "total": 58,
+   "newest": "2026-12-05T01:02:39",
+   "age_days": 0,
+   "added_14d": 37,
    "status": "fresh"
   },
   {
    "id": 263,
    "slug": "mechanical-engineering",
    "name": "Mechanical Engineering",
-   "total": 105,
-   "newest": "2026-12-04T04:17:39",
+   "total": 120,
+   "newest": "2026-12-05T10:46:23",
    "age_days": 0,
-   "added_14d": 75,
+   "added_14d": 84,
    "status": "fresh"
   },
   {
    "id": 812,
    "slug": "process-manufacturing",
    "name": "Process & Manufacturing",
-   "total": 100,
-   "newest": "2026-12-04T04:11:01",
+   "total": 113,
+   "newest": "2026-12-05T01:03:08",
    "age_days": 0,
-   "added_14d": 73,
+   "added_14d": 71,
    "status": "fresh"
   },
   {
    "id": 71,
    "slug": "qa-testing",
    "name": "QA & Testing",
-   "total": 35,
-   "newest": "2026-12-04T04:18:46",
+   "total": 36,
+   "newest": "2026-12-04T17:05:32",
    "age_days": 0,
-   "added_14d": 2,
+   "added_14d": 3,
    "status": "fresh"
   },
   {
    "id": 62,
    "slug": "software-engineering",
    "name": "Software Engineering",
-   "total": 638,
-   "newest": "2026-12-04T04:18:34",
+   "total": 680,
+   "newest": "2026-12-05T11:55:43",
    "age_days": 0,
-   "added_14d": 180,
+   "added_14d": 209,
    "status": "fresh"
   },
   {
    "id": 951,
    "slug": "worldwide-remote-jobs",
    "name": "Worldwide Remote Jobs",
-   "total": 859,
-   "newest": "2026-12-03T23:57:12",
+   "total": 952,
+   "newest": "2026-12-05T11:09:37",
    "age_days": 0,
-   "added_14d": 700,
+   "added_14d": 756,
    "status": "fresh"
   }
  ]
