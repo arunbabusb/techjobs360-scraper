@@ -857,6 +857,15 @@
   "title": "Marketing Specialist Talent Network",
   "v": 3
  },
+ "list_AAABnJ0LvLdNuRT_1I9Iib8_": {
+  "listing": 190964,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Graphic & UX/UI Designer Talent Network",
+  "v": 4
+ },
  "list_AAABnJ0M26ceiz86vu1MT759": {
   "listing": 188294,
   "post": 188292,
@@ -975,6 +984,15 @@
   "title": "Music Production Expert - Norwegian",
   "v": 4
  },
+ "list_AAABn_IWofn3FqA7EqdBN5aX": {
+  "listing": 190966,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Hebrew",
+  "v": 4
+ },
  "list_AAABn_Iz3TRXq5o1-J5Gdot8": {
   "listing": 188787,
   "post": null,
@@ -1051,8 +1069,9 @@
   "listing": 189443,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Public Health Expert",
   "v": 4
  },
@@ -1533,6 +1552,15 @@
   "title": "Application Users - EViews on Windows - STEM",
   "v": 3
  },
+ "list_AAABoJgvaf2xJcx9tANJF5O8": {
+  "listing": 190965,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - PowerPoint on Windows - Professionals",
+  "v": 4
+ },
  "list_AAABoJgvejt9L0cNECdNWbCo": {
   "listing": 187924,
   "post": 187922,
@@ -1829,6 +1857,15 @@
   "title": "Legal Expert",
   "v": 4
  },
+ "list_AAABoKOQYnwSIWKGcHtHKYnW": {
+  "listing": 190963,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Arts & Design Expert",
+  "v": 4
+ },
  "list_AAABoKOQo_tcpjmZ2_xLb7qN": {
   "listing": 188309,
   "post": 188307,
@@ -2037,6 +2074,24 @@
   "title": "Electrical Engineer",
   "v": 3
  },
+ "list_AAABoUX0FsrPqLbZr_lPg4xU": {
+  "listing": 190955,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Character Animator",
+  "v": 4
+ },
+ "list_AAABoUYJgC6FFGQLBmRFJZvf": {
+  "listing": 190962,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Film & Video Craft Expert (Camera, VFX, Editing & Performance)",
+  "v": 4
+ },
  "list_AAABoVBl9Qiee5DoU-hGapwb": {
   "listing": 187897,
   "post": 187895,
@@ -2114,6 +2169,42 @@
   "status": "live",
   "title": "Clinical Survey Research & Methodology Expert (Physician / PhD)",
   "v": 3
+ },
+ "list_AAABoWTgIFc6PljFQHhBDpYR": {
+  "listing": 190961,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Cinematographer",
+  "v": 4
+ },
+ "list_AAABoWTgOSL7w8GZCUNK9YsE": {
+  "listing": 190960,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Performance & Directing Supervisor",
+  "v": 4
+ },
+ "list_AAABoWTgSJZkV8di89dEJ5Z3": {
+  "listing": 190959,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "VFX & Compositing Supervisor",
+  "v": 4
+ },
+ "list_AAABoWTgVrfzF78gL6BI_brn": {
+  "listing": 190958,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Colorist & Finishing Editor",
+  "v": 4
  },
  "list_AAABoWUVTB6QpgVqdb5Nkon1": {
   "listing": 187693,
@@ -2867,8 +2958,9 @@
   "listing": 190633,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audio & Music Production (Must own MacBook)",
   "v": 4
  },
@@ -2894,8 +2986,9 @@
   "listing": 189226,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Materials Science, Chemistry & Physics Simulation (Must own MacBook)",
   "v": 4
  },
@@ -2921,8 +3014,9 @@
   "listing": 189222,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Cybersecurity & Reverse Engineering (Must own MacBook)",
   "v": 4
  },
@@ -2948,8 +3042,9 @@
   "listing": 189441,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Higher Education Experts",
   "v": 4
  },
@@ -2960,6 +3055,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Palliative Care Physician - Canada",
+  "v": 4
+ },
+ "list_AAABohP5Jqaj1-rfqpJFXrRD": {
+  "listing": 190957,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior 3D Creative Technologist (Real-time 3D and Web)",
+  "v": 4
+ },
+ "list_AAABohP5LZ6aNkRjkl1FMIMu": {
+  "listing": 190956,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Game Designer (AI Prototyping)",
   "v": 4
  },
  "list_AAABoh_4WjDD4dn2ePFCorY-": {
@@ -3002,8 +3115,9 @@
   "listing": 190638,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Insurance Experts",
   "v": 4
  },
@@ -3011,8 +3125,9 @@
   "listing": 189445,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Investment Banking Experts",
   "v": 4
  },
@@ -3020,8 +3135,9 @@
   "listing": 189229,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Data Science Experts",
   "v": 4
  },
@@ -3029,8 +3145,9 @@
   "listing": 189440,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-06",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Chemical Engineering Experts",
   "v": 4
  },
