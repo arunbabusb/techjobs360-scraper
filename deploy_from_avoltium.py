@@ -11,13 +11,12 @@ AUTH = (os.getenv("TECHJOBS_WP_USERNAME") or "admin", os.getenv("TECHJOBS_WP_APP
 UA = {"User-Agent": "TechJobs360-deploy/1.0"}
 NAME = "TJ360 From Avoltium strip"
 CODE = r"""add_action('init', function () {
-    if (get_option('tj_fa_purged_v3')) { return; }
-    update_option('tj_fa_purged_v3', 1, false);
-    do_action('litespeed_purge_all');
-    if (function_exists('wp_cache_clear_cache')) { wp_cache_clear_cache(); }
+    if (get_option('tj_fa_purged_v4')) { return; }
+    update_option('tj_fa_purged_v4', 1, false);
+    do_action('litespeed_purge_url', home_url('/'));
 }, 99);
 function tj_from_avoltium_items() {
-    $c = get_transient('tj_from_av_v2');
+    $c = get_transient('tj_from_av_v3');
     if (is_array($c)) { return $c; }
     $items = array();
     $r = wp_remote_get('https://www.avoltium.in/wp-json/wp/v2/posts?per_page=3&_fields=link,title,featured_media', array('timeout' => 8));
@@ -26,21 +25,22 @@ function tj_from_avoltium_items() {
         if (is_array($d)) {
             foreach ($d as $p) {
                 if (empty($p['link']) || empty($p['title']['rendered'])) { continue; }
-                $img = '';
+                $img = ''; $full = '';
                 if (!empty($p['featured_media'])) {
                     $m = wp_remote_get('https://www.avoltium.in/wp-json/wp/v2/media/' . (int) $p['featured_media'] . '?_fields=source_url,media_details', array('timeout' => 8));
                     if (!is_wp_error($m) && 200 === wp_remote_retrieve_response_code($m)) {
                         $md = json_decode(wp_remote_retrieve_body($m), true);
+                        if (!empty($md['source_url'])) { $full = $md['source_url']; }
                         if (!empty($md['media_details']['sizes']['medium_large']['source_url'])) { $img = $md['media_details']['sizes']['medium_large']['source_url']; }
                         elseif (!empty($md['media_details']['sizes']['medium']['source_url'])) { $img = $md['media_details']['sizes']['medium']['source_url']; }
                         elseif (!empty($md['source_url'])) { $img = $md['source_url']; }
                     }
                 }
-                $items[] = array('t' => wp_strip_all_tags(html_entity_decode($p['title']['rendered'])), 'u' => $p['link'], 'i' => $img);
+                $items[] = array('t' => wp_strip_all_tags(html_entity_decode($p['title']['rendered'])), 'u' => $p['link'], 'i' => $img, 'f' => $full);
             }
         }
     }
-    set_transient('tj_from_av_v2', $items, $items ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
+    set_transient('tj_from_av_v3', $items, $items ? 6 * HOUR_IN_SECONDS : 15 * MINUTE_IN_SECONDS);
     return $items;
 }
 add_action('wp_footer', function () {
@@ -54,11 +54,15 @@ add_action('wp_footer', function () {
        . '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px">';
     foreach ($items as $it) {
         $h .= '<a href="' . esc_url($it['u']) . '" target="_blank" rel="noopener" style="display:block;border:1px solid #d9e2ec;border-radius:10px;overflow:hidden;background:#fff;text-decoration:none;color:inherit">';
-        if ($it['i']) { $h .= '<img src="' . esc_url($it['i']) . '" alt="" loading="lazy" style="display:block;width:100%;height:150px;object-fit:cover">'; }
+        if ($it['i']) {
+            // If the resized picture is missing on Avoltium, fall back to the full-size one; hide it if that fails too.
+            $fb = !empty($it['f']) ? $it['f'] : '';
+            $h .= '<img src="' . esc_url($it['i']) . '" data-full="' . esc_url($fb) . '" alt="" loading="lazy" onerror="var f=this.getAttribute(\'data-full\');if(f&&this.src!==f){this.src=f;}else{this.onerror=null;this.style.display=\'none\';}" style="display:block;width:100%;height:150px;object-fit:cover;background:#eef2f6">';
+        }
         $h .= '<span style="display:block;padding:12px 14px;font-weight:600;line-height:1.35">' . esc_html($it['t']) . '</span></a>';
     }
     echo $h . '</div></section>';
-    echo '<script>(function(){try{var s=document.getElementById("tj-from-avoltium");if(!s)return;var f=document.querySelector("footer, #colophon, .site-footer");if(f&&f.parentNode){f.parentNode.insertBefore(s,f);}s.style.display="block";}catch(e){}})();</script>';
+    echo '<script>(function(){try{var s=document.getElementById("tj-from-avoltium");if(!s)return;var f=document.querySelector(".tj360-foot, footer, #colophon, .site-footer");if(f&&f.parentNode){f.parentNode.insertBefore(s,f);}s.style.display="block";}catch(e){}})();</script>';
 }, 5);
 """
 
