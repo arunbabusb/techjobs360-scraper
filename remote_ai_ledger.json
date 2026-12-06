@@ -975,6 +975,24 @@
   "title": "Insurance Expert",
   "v": 4
  },
+ "list_AAABn_IS83KS6RwpBCpHdZCh": {
+  "listing": 190994,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Slovak",
+  "v": 4
+ },
+ "list_AAABn_IWXYBfWQtjGGNLXYj6": {
+  "listing": 190993,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Hungarian",
+  "v": 4
+ },
  "list_AAABn_IWbN3bC6hnJ7BAKJz6": {
   "listing": 190772,
   "post": null,
@@ -982,6 +1000,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Music Production Expert - Norwegian",
+  "v": 4
+ },
+ "list_AAABn_IWhgBaGeRGAOtDhalT": {
+  "listing": 190992,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Urdu",
   "v": 4
  },
  "list_AAABn_IWofn3FqA7EqdBN5aX": {
@@ -1137,6 +1164,33 @@
   "src": "mercor",
   "status": "live",
   "title": "Music Production Expert - Mandarin Chinese",
+  "v": 4
+ },
+ "list_AAABnzh0kP34kYOzBF1JTaIA": {
+  "listing": 190996,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Punjabi",
+  "v": 4
+ },
+ "list_AAABnzh0lIymACKXZE9D4Jo7": {
+  "listing": 190991,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Russian",
+  "v": 4
+ },
+ "list_AAABnzh1FRUcYXCLZIRGx4nJ": {
+  "listing": 190995,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Production Expert - Vietnamese",
   "v": 4
  },
  "list_AAABnzhzhwBMMeMWHlhEWL_h": {
@@ -1487,6 +1541,60 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - FruitLoops Studio on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgm29LSpSu7mYtHu76n": {
+  "listing": 191000,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Adobe Illustrator on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgm6x9CphybYGBCw71A": {
+  "listing": 190999,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Blender on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgmvv154mBck81Ez4MZ": {
+  "listing": 191002,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Photoshop on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgmzdVdKtb1bdNEj7ws": {
+  "listing": 191001,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Premiere on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgnCdIMK4tluUhKjZfq": {
+  "listing": 190998,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Unreal Engine on Windows - Generalist",
+  "v": 4
+ },
+ "list_AAABoJgnF8j710kq7tNP9JUX": {
+  "listing": 190997,
+  "post": null,
+  "published": "2026-12-06",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - DaVinci Resolve on macOS - Generalist",
   "v": 4
  },
  "list_AAABoJgqKEnGDYqhKlxERLZR": {
