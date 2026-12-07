@@ -83,7 +83,7 @@ jobs:
           workload_identity_provider: projects/174735010106/locations/global/workloadIdentityPools/github/providers/techjobs360-scraper
           service_account: tj360-reporter@tj360-stats-10180628.iam.gserviceaccount.com
           token_format: access_token
-          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
+          access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/indexing
 
       - name: Export Search Console and Analytics
         if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' || inputs.task == 'indexing-check' || inputs.task == 'gsc-coverage' }}
@@ -93,6 +93,7 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '338943781' }}
           GSC_INSPECT_N: ${{ inputs.task == 'gsc-coverage' && '400' || '' }}
+          GIAPI_METADATA: ${{ inputs.task == 'gsc-coverage' && '1' || '' }}
           PYTHONUNBUFFERED: '1'
         run: python analytics_export.py
 
