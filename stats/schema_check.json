@@ -1,6 +1,286 @@
 {
- "checked_at": "2026-12-07T03:30:48+00:00",
+ "checked_at": "2026-12-07T03:35:10+00:00",
  "pages": [
+  {
+   "id": 191117,
+   "link": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/",
+   "date": "2026-12-07T09:04:41",
+   "location": "IND-Hyderabad 115 IT Park Area",
+   "company": "Broadcom",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Software Engineer – Platform Sustainment & Modernization (ICB2)",
+      "description": "<4025 chars>",
+      "datePosted": "2026-12-07T09:04:41+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Software Engineer – Platform Sustainment & Modernization (ICB2)",
+      "description": "<4025 chars>",
+      "datePosted": "2026-12-07T09:04:41+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191116,
+   "link": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/",
+   "date": "2026-12-07T09:04:31",
+   "location": "IND-Hyderabad 115 IT Park Area",
+   "company": "Broadcom",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Software Engineer – Platform Sustainment & Modernization",
+      "description": "<4025 chars>",
+      "datePosted": "2026-12-07T09:04:31+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Software Engineer – Platform Sustainment & Modernization",
+      "description": "<4025 chars>",
+      "datePosted": "2026-12-07T09:04:31+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191115,
+   "link": "https://www.techjobs360.com/job/staff-software-engineer-platform-architecture-modernization-at-broadcom/",
+   "date": "2026-12-07T09:04:20",
+   "location": "IND-Hyderabad 115 IT Park Area",
+   "company": "Broadcom",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Staff Software Engineer – Platform Architecture & Modernization",
+      "description": "<4060 chars>",
+      "datePosted": "2026-12-07T09:04:20+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/staff-software-engineer-platform-architecture-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Staff Software Engineer – Platform Architecture & Modernization",
+      "description": "<4060 chars>",
+      "datePosted": "2026-12-07T09:04:20+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/staff-software-engineer-platform-architecture-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191114,
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-platform-sustainment-modernization-at-broadcom/",
+   "date": "2026-12-07T09:04:08",
+   "location": "IND-Hyderabad 115 IT Park Area",
+   "company": "Broadcom",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Software Engineer – Platform Sustainment & Modernization",
+      "description": "<4060 chars>",
+      "datePosted": "2026-12-07T09:04:08+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-software-engineer-platform-sustainment-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Software Engineer – Platform Sustainment & Modernization",
+      "description": "<4060 chars>",
+      "datePosted": "2026-12-07T09:04:08+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Broadcom",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-broadcom.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "IND-Hyderabad 115 IT Park Area",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-software-engineer-platform-sustainment-modernization-at-broadcom/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
   {
    "id": 191112,
    "link": "https://www.techjobs360.com/job/wet-etch-process-engineer-at-tata-electronics/",
@@ -81,7 +361,7 @@
     2
    ],
    "as_served": {
-    "cache": "miss",
+    "cache": "hit",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -149,7 +429,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -289,7 +569,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -304,12 +584,16 @@
        "name": "Flosum",
        "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-flosum.png"
       },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Romania"
+      },
       "directApply": false,
       "url": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
       "jobLocationType": "TELECOMMUTE"
      }
     ],
-    "location_ok": false
+    "location_ok": true
    },
    "uncached": {
     "cache": "miss",
@@ -327,12 +611,16 @@
        "name": "Flosum",
        "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-flosum.png"
       },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Romania"
+      },
       "directApply": false,
       "url": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
       "jobLocationType": "TELECOMMUTE"
      }
     ],
-    "location_ok": false
+    "location_ok": true
    }
   },
   {
@@ -345,29 +633,6 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "[ISO] Senior Front-end Software Engineer with AI experience (React)",
-      "description": "<3820 chars>",
-      "datePosted": "2026-12-07T06:24:26+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Software Mind",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-softwaremind.png"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": false
-   },
-   "uncached": {
     "cache": "miss",
     "blocks": [
      {
@@ -383,102 +648,15 @@
        "name": "Software Mind",
        "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-softwaremind.png"
       },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Moldova"
+      },
       "directApply": false,
       "url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
       "jobLocationType": "TELECOMMUTE"
      }
     ],
-    "location_ok": false
-   }
-  },
-  {
-   "id": 191037,
-   "link": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
-   "date": "2026-12-07T06:20:20",
-   "location": "Remote (Peru)",
-   "company": "Atento",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Asesor de ventas portabilidad desde casa Part time – Comisiones ilimitadas + tar",
-      "description": "<2044 chars>",
-      "datePosted": "2026-12-07T06:20:20+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Atento"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": false
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Asesor de ventas portabilidad desde casa Part time – Comisiones ilimitadas + tar",
-      "description": "<2044 chars>",
-      "datePosted": "2026-12-07T06:20:20+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Atento"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": false
-   }
-  },
-  {
-   "id": 191038,
-   "link": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
-   "date": "2026-12-07T06:14:54",
-   "location": "Remote (Brazil)",
-   "company": "XTENT Group",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Desenvolvedor(a) Backend (Quarkus Java + PostgreSQL)",
-      "description": "<1355 chars>",
-      "datePosted": "2026-12-07T06:14:54+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "XTENT Group",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-xtentgroup.png"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "Brazil"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
     "location_ok": true
    },
    "uncached": {
@@ -487,148 +665,22 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Desenvolvedor(a) Backend (Quarkus Java + PostgreSQL)",
-      "description": "<1355 chars>",
-      "datePosted": "2026-12-07T06:14:54+05:30",
+      "title": "[ISO] Senior Front-end Software Engineer with AI experience (React)",
+      "description": "<3820 chars>",
+      "datePosted": "2026-12-07T06:24:26+05:30",
       "validThrough": "2027-03-07T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "XTENT Group",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-xtentgroup.png"
+       "name": "Software Mind",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-softwaremind.png"
       },
       "applicantLocationRequirements": {
        "@type": "Country",
-       "name": "Brazil"
+       "name": "Moldova"
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 191040,
-   "link": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
-   "date": "2026-12-07T06:13:02",
-   "location": "Remote (United States)",
-   "company": "Lockheed Martin Corporation",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "ServiceNow Software Engineer Stf",
-      "description": "<8252 chars>",
-      "datePosted": "2026-12-07T06:13:02+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Lockheed Martin Corporation",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-lockheedmartincorporation.png"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "United States"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "ServiceNow Software Engineer Stf",
-      "description": "<8252 chars>",
-      "datePosted": "2026-12-07T06:13:02+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Lockheed Martin Corporation",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-lockheedmartincorporation.png"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "United States"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 191042,
-   "link": "https://www.techjobs360.com/job/data-analyst-senior/",
-   "date": "2026-12-07T06:11:15",
-   "location": "Remote (Brazil)",
-   "company": "BMP",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Data Analyst Sênior",
-      "description": "<5392 chars>",
-      "datePosted": "2026-12-07T06:11:15+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "BMP"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "Brazil"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/data-analyst-senior/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Data Analyst Sênior",
-      "description": "<5392 chars>",
-      "datePosted": "2026-12-07T06:11:15+05:30",
-      "validThrough": "2027-03-07T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "BMP"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "Brazil"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/data-analyst-senior/",
+      "url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
       "jobLocationType": "TELECOMMUTE"
      }
     ],
@@ -636,7 +688,7 @@
    }
   }
  ],
- "location_ok": 7,
+ "location_ok": 10,
  "snippets": [
   {
    "id": 5,
@@ -663,8 +715,8 @@
    "id": 340,
    "name": "TJ360 - accurate JobPosting data",
    "active": true,
-   "modified": "2026-12-02T23:33:10+00:00",
-   "code": "if ( ! function_exists( 'tj360_jp_on' ) ) {\n    function tj360_jp_on() {\n        // Live on every job page (Google's Rich Results Test passed on the preview, 22 Nov 2026).\n        return is_singular( 'job_listing' ) && ! isset( $_GET['oldschema'] );\n    }\n    function tj360_jp_countries( $text ) {\n        $map = array( 'india' => array( 'IN', 'India' ), 'united states' => array( 'US', 'United States' ), 'usa' => array( 'US', 'United States' ),\n            'united kingdom' => array( 'GB', 'United Kingdom' ), 'canada' => array( 'CA', 'Canada' ), 'australia' => array( 'AU', 'Australia' ),\n            'germany' => array( 'DE', 'Germany' ), 'singapore' => array( 'SG', 'Singapore' ), 'portugal' => array( 'PT', 'Portugal' ),\n            'brazil' => array( 'BR', 'Brazil' ), 'philippines' => array( 'PH', 'Philippines' ), 'mexico' => array( 'MX', 'Mexico' ),\n            'netherlands' => array( 'NL', 'Netherlands' ), 'france' => array( 'FR', 'France' ), 'spain' => array( 'ES', 'Spain' ),\n            'ireland' => array( 'IE', 'Ireland' ), 'japan' => array( 'JP', 'Japan' ), 'united arab emirates' => array( 'AE', 'United Arab Emirates' ),\n            'dubai' => array( 'AE', 'United Arab Emirates' ), 'poland' => array( 'PL', 'Poland' ), 'israel' => array( 'IL', 'Israel' ) );\n        $cities = '~\\b(bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|new delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|sanand|kochi|coimbatore|hosur|trivandrum|thiruvananthapuram|mysuru|mysore|chandigarh|jaipur|indore|nagpur|vadodara)\\b~i';\n        $found = array();\n        $t = ' ' . strtolower( (string) $text ) . ' ';\n        foreach ( $map as $k => $v ) { if ( preg_match( '~\\b' . preg_quote( $k, '~' ) . '\\b~', $t ) ) { $found[ $v[0] ] = $v; } }\n        if ( ! isset( $found['IN'] ) && preg_match( $cities, $t ) ) { $found['IN'] = array( 'IN', 'India' ); }\n        // Worldwide tech hubs, so locations outside India are recognised too (3 Dec 2026).\n\t\t$hubs = array(\n\t\t\t'US' => array( 'United States', '/\\b(san francisco|new york|nyc|seattle|austin|boston|chicago|los angeles|denver|atlanta|dallas|houston|miami|silicon valley|bay area|mountain view|palo alto|san jose|san diego|sunnyvale|menlo park|redmond|portland|phoenix|raleigh|pittsburgh|philadelphia|washington dc)\\b/' ),\n\t\t\t'GB' => array( 'United Kingdom', '/\\b(london|manchester|edinburgh|glasgow|bristol|cambridge|oxford|leeds|birmingham|belfast|uk)\\b/' ),\n\t\t\t'DE' => array( 'Germany', '/\\b(berlin|munich|hamburg|frankfurt|cologne|stuttgart|dusseldorf)\\b/' ),\n\t\t\t'FR' => array( 'France', '/\\b(paris|lyon|toulouse)\\b/' ),\n\t\t\t'NL' => array( 'Netherlands', '/\\b(amsterdam|rotterdam|eindhoven|utrecht)\\b/' ),\n\t\t\t'IE' => array( 'Ireland', '/\\b(dublin|ireland)\\b/' ),\n\t\t\t'ES' => array( 'Spain', '/\\b(madrid|barcelona)\\b/' ),\n\t\t\t'PT' => array( 'Portugal', '/\\b(lisbon|porto)\\b/' ),\n\t\t\t'PL' => array( 'Poland', '/\\b(warsaw|krakow|wroclaw)\\b/' ),\n\t\t\t'SE' => array( 'Sweden', '/\\b(stockholm|sweden)\\b/' ),\n\t\t\t'CH' => array( 'Switzerland', '/\\b(zurich|geneva|switzerland)\\b/' ),\n\t\t\t'CA' => array( 'Canada', '/\\b(toronto|vancouver|montreal|ottawa|calgary|waterloo)\\b/' ),\n\t\t\t'AU' => array( 'Australia', '/\\b(sydney|melbourne|brisbane)\\b/' ),\n\t\t\t'AE' => array( 'United Arab Emirates', '/\\b(abu dhabi|uae)\\b/' ),\n\t\t\t'JP' => array( 'Japan', '/\\b(tokyo|japan)\\b/' ),\n\t\t\t'IL' => array( 'Israel', '/\\b(tel aviv)\\b/' ),\n\t\t);\n\t\tforeach ( $hubs as $code => $h ) {\n\t\t\tif ( ! isset( $found[ $code ] ) && preg_match( $h[1], $t ) ) {\n\t\t\t\t$found[ $code ] = array( $code, $h[0] );\n\t\t\t}\n\t\t}\n\t\treturn array_values( $found );\n    }\n    function tj360_jp_salary( $text ) {\n        $num = '([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kK])?';\n        $cur = '(\\$|US\\$|USD|INR|Rs\\.?|\\x{20B9})';\n        $rx  = '~' . $cur . '\\s*' . $num . '\\s*(?:(?:-|\\x{2013}|to)\\s*' . $cur . '?\\s*' . $num . ')?\\s*(?:/|per\\s*)\\s*(hr|hour|month|mo|year|yr|annum)\\b~iu';\n        if ( ! preg_match( $rx, (string) $text, $m ) ) { return null; }\n        $v = function ( $n, $k ) { $x = (float) str_replace( ',', '', $n ); return $k ? $x * 1000 : $x; };\n        $currency = ( false !== stripos( $m[1], 'INR' ) || false !== stripos( $m[1], 'Rs' ) || \"\\xE2\\x82\\xB9\" === $m[1] ) ? 'INR' : 'USD';\n        $unit = strtolower( $m[7] );\n        $unit = in_array( $unit, array( 'hr', 'hour' ), true ) ? 'HOUR' : ( in_array( $unit, array( 'month', 'mo' ), true ) ? 'MONTH' : 'YEAR' );\n        $min = $v( $m[2], $m[3] );\n        $val = array( '@type' => 'QuantitativeValue', 'unitText' => $unit );\n        if ( ! empty( $m[5] ) ) { $val['minValue'] = $min; $val['maxValue'] = $v( $m[5], $m[6] ); } else { $val['value'] = $min; }\n        if ( $min <= 0 ) { return null; }\n        return array( '@type' => 'MonetaryAmount', 'currency' => $currency, 'value' => $val );\n    }\n    function tj360_jp_fix( $s, $post ) {\n        $id      = $post->ID;\n        $company = trim( (string) get_post_meta( $id, '_company_name', true ) );\n        $title   = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );\n        if ( $company ) { $title = preg_replace( '~\\s+at\\s+' . preg_quote( $company, '~' ) . '\\s*$~i', '', $title ); }\n        $s['title'] = trim( $title );\n        $raw  = preg_replace( '~<!--.*?-->~s', '', (string) $post->post_content );\n        $desc = wp_kses( wpautop( $raw ), array( 'p' => array(), 'br' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(),\n            'strong' => array(), 'b' => array(), 'em' => array(), 'h2' => array(), 'h3' => array(), 'h4' => array() ) );\n        $desc = force_balance_tags( $desc );\n        $desc = trim( preg_replace( '~\\s+~', ' ', preg_replace( '~<p>\\s*</p>~', '', $desc ) ) );\n        $desc = preg_replace( '~^(\\s*</[a-z0-9]+>)+~i', '', $desc );\n        if ( strlen( $desc ) > 200 ) { $s['description'] = function_exists( 'mb_substr' ) ? mb_substr( $desc, 0, 20000 ) : substr( $desc, 0, 20000 ); }\n        // Employment type from the job's own type; the AI-work platforms hire contractors.\n        $types = wp_get_post_terms( $id, 'job_listing_type', array( 'fields' => 'slugs' ) );\n        $types = is_wp_error( $types ) ? array() : $types;\n        $emp = array();\n        foreach ( $types as $t ) {\n            if ( false !== strpos( $t, 'full' ) ) { $emp[] = 'FULL_TIME'; }\n            elseif ( false !== strpos( $t, 'part' ) ) { $emp[] = 'PART_TIME'; }\n            elseif ( preg_match( '~contract|freelanc~', $t ) ) { $emp[] = 'CONTRACTOR'; }\n            elseif ( false !== strpos( $t, 'intern' ) ) { $emp[] = 'INTERN'; }\n            elseif ( false !== strpos( $t, 'temp' ) ) { $emp[] = 'TEMPORARY'; }\n        }\n        if ( preg_match( '~^(mercor|alignerr|micro1|ethos|handshake)~i', $company ) ) { $emp = array( 'CONTRACTOR' ); }\n        elseif ( ! $emp && preg_match( '~\\bintern(ship)?\\b~i', $title ) ) { $emp = array( 'INTERN' ); }\n        if ( $emp ) { $s['employmentType'] = count( $emp ) > 1 ? array_values( array_unique( $emp ) ) : $emp[0]; } else { unset( $s['employmentType'] ); }\n        // Employer: its own name and real logo; never TechJobs360's.\n        $org = array( '@type' => 'Organization', 'name' => $company ? $company : ( isset( $s['hiringOrganization']['name'] ) ? $s['hiringOrganization']['name'] : '' ) );\n        if ( function_exists( 'tj360_real_logo_id' ) ) { $rid = tj360_real_logo_id( $org['name'] ); if ( $rid ) { $u = wp_get_attachment_image_url( $rid, 'full' ); if ( $u ) { $org['logo'] = $u; } } }\n        $s['hiringOrganization'] = $org;\n        // Where: remote jobs are TELECOMMUTE with the countries that may apply.\n        $loc    = trim( (string) get_post_meta( $id, '_job_location', true ) );\n        $remote = preg_match( '~\\bremote\\b~i', $loc . ' ' . $title ) || in_array( 'remote', $types, true );\n        // The location field decides the country; the description only when the field names none.\n        $where  = tj360_jp_countries( $loc );\n        // US state codes (\"San Francisco, CA\") count as the United States; capitals in the location field only.\n        if ( ! $where && preg_match( '/,\\s*(AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY|DC)\\b/', $loc ) ) { $where = array( array( 'US', 'United States' ) ); }\n        if ( ! $where ) { $where = tj360_jp_countries( wp_strip_all_tags( substr( $raw, 0, 1500 ) ) ); }\n        if ( $remote ) {\n            $s['jobLocationType'] = 'TELECOMMUTE';\n            $req = array();\n            foreach ( $where as $c ) { $req[] = array( '@type' => 'Country', 'name' => $c[1] ); }\n            if ( $req ) { $s['applicantLocationRequirements'] = 1 === count( $req ) ? $req[0] : $req; } else { unset( $s['applicantLocationRequirements'] ); }\n            unset( $s['jobLocation'] );   // a remote job has no street address\n        } else {\n            unset( $s['applicantLocationRequirements'], $s['jobLocationType'] );\n            if ( $loc ) {\n                $s['jobLocation'] = array( '@type' => 'Place', 'address' => array( '@type' => 'PostalAddress',\n                    'addressLocality' => $loc, 'addressCountry' => $where ? $where[0][0] : 'IN' ) );\n            }\n        }\n        $pay = get_post_meta( $id, '_job_salary', true );\n        $sal = tj360_jp_salary( $pay ? $pay : wp_strip_all_tags( substr( $raw, 0, 4000 ) ) );\n        if ( $sal ) { $s['baseSalary'] = $sal; } else { unset( $s['baseSalary'] ); }\n        $s['directApply'] = false;\n        return $s;\n    }\n}\nadd_action( 'template_redirect', function () {\n    if ( ! tj360_jp_on() ) { return; }\n    $post = get_queried_object();\n    if ( ! $post || empty( $post->ID ) ) { return; }\n    ob_start( function ( $html ) use ( $post ) {\n        return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script>~s',\n            function ( $m ) use ( $post ) {\n                $data = json_decode( $m[1], true );\n                if ( ! is_array( $data ) ) { return $m[0]; }\n                $fixed = tj360_jp_fix( $data, $post );\n                return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';\n            }, $html, 1 );\n    } );\n}, 1 );\n"
+   "modified": "2026-12-07T03:34:45+00:00",
+   "code": "if ( ! function_exists( 'tj360_jp_on' ) ) {\n    function tj360_jp_on() {\n        // Live on every job page (Google's Rich Results Test passed on the preview, 22 Nov 2026).\n        return is_singular( 'job_listing' ) && ! isset( $_GET['oldschema'] );\n    }\n    function tj360_jp_countries( $text ) {\n        $map = array( 'india' => array( 'IN', 'India' ), 'united states' => array( 'US', 'United States' ), 'usa' => array( 'US', 'United States' ),\n            'united kingdom' => array( 'GB', 'United Kingdom' ), 'canada' => array( 'CA', 'Canada' ), 'australia' => array( 'AU', 'Australia' ),\n            'germany' => array( 'DE', 'Germany' ), 'singapore' => array( 'SG', 'Singapore' ), 'portugal' => array( 'PT', 'Portugal' ),\n            'brazil' => array( 'BR', 'Brazil' ), 'philippines' => array( 'PH', 'Philippines' ), 'mexico' => array( 'MX', 'Mexico' ),\n            'netherlands' => array( 'NL', 'Netherlands' ), 'france' => array( 'FR', 'France' ), 'spain' => array( 'ES', 'Spain' ),\n            'ireland' => array( 'IE', 'Ireland' ), 'japan' => array( 'JP', 'Japan' ), 'united arab emirates' => array( 'AE', 'United Arab Emirates' ),\n            'dubai' => array( 'AE', 'United Arab Emirates' ), 'poland' => array( 'PL', 'Poland' ), 'israel' => array( 'IL', 'Israel' ) );\n        $cities = '~\\b(bengaluru|bangalore|hyderabad|pune|chennai|mumbai|delhi|new delhi|gurgaon|gurugram|noida|kolkata|ahmedabad|sanand|kochi|coimbatore|hosur|trivandrum|thiruvananthapuram|mysuru|mysore|chandigarh|jaipur|indore|nagpur|vadodara)\\b~i';\n        $found = array();\n        $t = ' ' . strtolower( (string) $text ) . ' ';\n        foreach ( $map as $k => $v ) { if ( preg_match( '~\\b' . preg_quote( $k, '~' ) . '\\b~', $t ) ) { $found[ $v[0] ] = $v; } }\n        if ( ! isset( $found['IN'] ) && preg_match( $cities, $t ) ) { $found['IN'] = array( 'IN', 'India' ); }\n        // Worldwide tech hubs, so locations outside India are recognised too (3 Dec 2026).\n\t\t$hubs = array(\n\t\t\t'US' => array( 'United States', '/\\b(san francisco|new york|nyc|seattle|austin|boston|chicago|los angeles|denver|atlanta|dallas|houston|miami|silicon valley|bay area|mountain view|palo alto|san jose|san diego|sunnyvale|menlo park|redmond|portland|phoenix|raleigh|pittsburgh|philadelphia|washington dc)\\b/' ),\n\t\t\t'GB' => array( 'United Kingdom', '/\\b(london|manchester|edinburgh|glasgow|bristol|cambridge|oxford|leeds|birmingham|belfast|uk)\\b/' ),\n\t\t\t'DE' => array( 'Germany', '/\\b(berlin|munich|hamburg|frankfurt|cologne|stuttgart|dusseldorf)\\b/' ),\n\t\t\t'FR' => array( 'France', '/\\b(paris|lyon|toulouse)\\b/' ),\n\t\t\t'NL' => array( 'Netherlands', '/\\b(amsterdam|rotterdam|eindhoven|utrecht)\\b/' ),\n\t\t\t'IE' => array( 'Ireland', '/\\b(dublin|ireland)\\b/' ),\n\t\t\t'ES' => array( 'Spain', '/\\b(madrid|barcelona)\\b/' ),\n\t\t\t'PT' => array( 'Portugal', '/\\b(lisbon|porto)\\b/' ),\n\t\t\t'PL' => array( 'Poland', '/\\b(warsaw|krakow|wroclaw)\\b/' ),\n\t\t\t'SE' => array( 'Sweden', '/\\b(stockholm|sweden)\\b/' ),\n\t\t\t'CH' => array( 'Switzerland', '/\\b(zurich|geneva|switzerland)\\b/' ),\n\t\t\t'CA' => array( 'Canada', '/\\b(toronto|vancouver|montreal|ottawa|calgary|waterloo)\\b/' ),\n\t\t\t'AU' => array( 'Australia', '/\\b(sydney|melbourne|brisbane)\\b/' ),\n\t\t\t'AE' => array( 'United Arab Emirates', '/\\b(abu dhabi|uae)\\b/' ),\n\t\t\t'JP' => array( 'Japan', '/\\b(tokyo|japan)\\b/' ),\n\t\t\t'IL' => array( 'Israel', '/\\b(tel aviv)\\b/' ),\n\t\t);\n\t\tforeach ( $hubs as $code => $h ) {\n\t\t\tif ( ! isset( $found[ $code ] ) && preg_match( $h[1], $t ) ) {\n\t\t\t\t$found[ $code ] = array( $code, $h[0] );\n\t\t\t}\n\t\t}\n\t\treturn array_values( $found );\n    }\n    function tj360_jp_salary( $text ) {\n        $num = '([0-9][0-9,]*(?:\\.[0-9]+)?)\\s*([kK])?';\n        $cur = '(\\$|US\\$|USD|INR|Rs\\.?|\\x{20B9})';\n        $rx  = '~' . $cur . '\\s*' . $num . '\\s*(?:(?:-|\\x{2013}|to)\\s*' . $cur . '?\\s*' . $num . ')?\\s*(?:/|per\\s*)\\s*(hr|hour|month|mo|year|yr|annum)\\b~iu';\n        if ( ! preg_match( $rx, (string) $text, $m ) ) { return null; }\n        $v = function ( $n, $k ) { $x = (float) str_replace( ',', '', $n ); return $k ? $x * 1000 : $x; };\n        $currency = ( false !== stripos( $m[1], 'INR' ) || false !== stripos( $m[1], 'Rs' ) || \"\\xE2\\x82\\xB9\" === $m[1] ) ? 'INR' : 'USD';\n        $unit = strtolower( $m[7] );\n        $unit = in_array( $unit, array( 'hr', 'hour' ), true ) ? 'HOUR' : ( in_array( $unit, array( 'month', 'mo' ), true ) ? 'MONTH' : 'YEAR' );\n        $min = $v( $m[2], $m[3] );\n        $val = array( '@type' => 'QuantitativeValue', 'unitText' => $unit );\n        if ( ! empty( $m[5] ) ) { $val['minValue'] = $min; $val['maxValue'] = $v( $m[5], $m[6] ); } else { $val['value'] = $min; }\n        if ( $min <= 0 ) { return null; }\n        return array( '@type' => 'MonetaryAmount', 'currency' => $currency, 'value' => $val );\n    }\n    function tj360_jp_fix( $s, $post ) {\n        $id      = $post->ID;\n        $company = trim( (string) get_post_meta( $id, '_company_name', true ) );\n        $title   = html_entity_decode( get_the_title( $id ), ENT_QUOTES, 'UTF-8' );\n        if ( $company ) { $title = preg_replace( '~\\s+at\\s+' . preg_quote( $company, '~' ) . '\\s*$~i', '', $title ); }\n        $s['title'] = trim( $title );\n        $raw  = preg_replace( '~<!--.*?-->~s', '', (string) $post->post_content );\n        $desc = wp_kses( wpautop( $raw ), array( 'p' => array(), 'br' => array(), 'ul' => array(), 'ol' => array(), 'li' => array(),\n            'strong' => array(), 'b' => array(), 'em' => array(), 'h2' => array(), 'h3' => array(), 'h4' => array() ) );\n        $desc = force_balance_tags( $desc );\n        $desc = trim( preg_replace( '~\\s+~', ' ', preg_replace( '~<p>\\s*</p>~', '', $desc ) ) );\n        $desc = preg_replace( '~^(\\s*</[a-z0-9]+>)+~i', '', $desc );\n        if ( strlen( $desc ) > 200 ) { $s['description'] = function_exists( 'mb_substr' ) ? mb_substr( $desc, 0, 20000 ) : substr( $desc, 0, 20000 ); }\n        // Employment type from the job's own type; the AI-work platforms hire contractors.\n        $types = wp_get_post_terms( $id, 'job_listing_type', array( 'fields' => 'slugs' ) );\n        $types = is_wp_error( $types ) ? array() : $types;\n        $emp = array();\n        foreach ( $types as $t ) {\n            if ( false !== strpos( $t, 'full' ) ) { $emp[] = 'FULL_TIME'; }\n            elseif ( false !== strpos( $t, 'part' ) ) { $emp[] = 'PART_TIME'; }\n            elseif ( preg_match( '~contract|freelanc~', $t ) ) { $emp[] = 'CONTRACTOR'; }\n            elseif ( false !== strpos( $t, 'intern' ) ) { $emp[] = 'INTERN'; }\n            elseif ( false !== strpos( $t, 'temp' ) ) { $emp[] = 'TEMPORARY'; }\n        }\n        if ( preg_match( '~^(mercor|alignerr|micro1|ethos|handshake)~i', $company ) ) { $emp = array( 'CONTRACTOR' ); }\n        elseif ( ! $emp && preg_match( '~\\bintern(ship)?\\b~i', $title ) ) { $emp = array( 'INTERN' ); }\n        if ( $emp ) { $s['employmentType'] = count( $emp ) > 1 ? array_values( array_unique( $emp ) ) : $emp[0]; } else { unset( $s['employmentType'] ); }\n        // Employer: its own name and real logo; never TechJobs360's.\n        $org = array( '@type' => 'Organization', 'name' => $company ? $company : ( isset( $s['hiringOrganization']['name'] ) ? $s['hiringOrganization']['name'] : '' ) );\n        if ( function_exists( 'tj360_real_logo_id' ) ) { $rid = tj360_real_logo_id( $org['name'] ); if ( $rid ) { $u = wp_get_attachment_image_url( $rid, 'full' ); if ( $u ) { $org['logo'] = $u; } } }\n        $s['hiringOrganization'] = $org;\n        // Where: remote jobs are TELECOMMUTE with the countries that may apply.\n        $loc    = trim( (string) get_post_meta( $id, '_job_location', true ) );\n        $remote = preg_match( '~\\bremote\\b~i', $loc . ' ' . $title ) || in_array( 'remote', $types, true );\n        // The location field decides the country; the description only when the field names none.\n        $where  = tj360_jp_countries( $loc );\n        // US state codes (\"San Francisco, CA\") count as the United States; capitals in the location field only.\n        if ( ! $where && preg_match( '/,\\s*(AL|AK|AZ|AR|CA|CO|CT|FL|GA|HI|IA|ID|IL|KS|KY|LA|MA|MD|ME|MI|MN|MO|MS|MT|NC|ND|NE|NH|NJ|NM|NV|NY|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VA|VT|WA|WI|WV|WY|DC)\\b/', $loc ) ) { $where = array( array( 'US', 'United States' ) ); }\n        // \"Remote (Romania)\", \"Remote (Algeria, Anguilla)\": countries the map above lacks are named in brackets (7 Dec 2026).\n        if ( ! $where && preg_match( '~\\bremote\\s*\\(([^)]+)\\)~i', $loc, $tj_rm ) ) {\n            foreach ( array_filter( array_map( 'trim', explode( ',', $tj_rm[1] ) ) ) as $tj_cn ) {\n                if ( preg_match( '~^[\\p{L} .&\\'-]{3,60}$~u', $tj_cn ) && ! preg_match( '~^(worldwide|anywhere|global|emea|apac|latam|europe|americas|asia|africa)$~i', $tj_cn ) ) { $where[] = array( '', $tj_cn ); }\n            }\n        }\n        if ( ! $where ) { $where = tj360_jp_countries( wp_strip_all_tags( substr( $raw, 0, 1500 ) ) ); }\n        if ( $remote ) {\n            $s['jobLocationType'] = 'TELECOMMUTE';\n            $req = array();\n            foreach ( $where as $c ) { $req[] = array( '@type' => 'Country', 'name' => $c[1] ); }\n            if ( $req ) { $s['applicantLocationRequirements'] = 1 === count( $req ) ? $req[0] : $req; } else { unset( $s['applicantLocationRequirements'] ); }\n            unset( $s['jobLocation'] );   // a remote job has no street address\n        } else {\n            unset( $s['applicantLocationRequirements'], $s['jobLocationType'] );\n            if ( $loc ) {\n                $s['jobLocation'] = array( '@type' => 'Place', 'address' => array( '@type' => 'PostalAddress',\n                    'addressLocality' => $loc, 'addressCountry' => $where ? $where[0][0] : 'IN' ) );\n            }\n        }\n        $pay = get_post_meta( $id, '_job_salary', true );\n        $sal = tj360_jp_salary( $pay ? $pay : wp_strip_all_tags( substr( $raw, 0, 4000 ) ) );\n        if ( $sal ) { $s['baseSalary'] = $sal; } else { unset( $s['baseSalary'] ); }\n        $s['directApply'] = false;\n        return $s;\n    }\n}\nadd_action( 'template_redirect', function () {\n    if ( ! tj360_jp_on() ) { return; }\n    $post = get_queried_object();\n    if ( ! $post || empty( $post->ID ) ) { return; }\n    ob_start( function ( $html ) use ( $post ) {\n        return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script>~s',\n            function ( $m ) use ( $post ) {\n                $data = json_decode( $m[1], true );\n                if ( ! is_array( $data ) ) { return $m[0]; }\n                $fixed = tj360_jp_fix( $data, $post );\n                return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';\n            }, $html, 1 );\n    } );\n}, 1 );\n"
   }
  ]
 }
