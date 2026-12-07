@@ -3810,12 +3810,87 @@ def sitemap_noindex_live(args):
     sitemap_noindex_fix(args)
 
 
+RM_META_NAME = "TJ360 - temporary noindex meta sync"
+RM_META_CODE = r"""/**
+ * TEMPORARY (site_ops.py noindex-meta). Admins only. Arun approved 7 Dec 2026: record the noindex of the
+ * old job-copy posts (snippet #376) in Rank Math's own per-post robots setting, so Rank Math builds the
+ * sitemap index without empty pages. Old values are backed up in option tj360_noindex_meta_backup;
+ * undo=1 restores them. Works in batches (offset, limit). Deactivated by the same run.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/noindex-meta', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $req ) {
+            $backup = get_option( 'tj360_noindex_meta_backup', array() );
+            $backup = is_array( $backup ) ? $backup : array();
+            if ( $req->get_param( 'undo' ) ) {
+                $n = 0;
+                foreach ( $backup as $id => $old ) {
+                    if ( '' === $old || null === $old ) { delete_post_meta( (int) $id, 'rank_math_robots' ); }
+                    else { update_post_meta( (int) $id, 'rank_math_robots', $old ); }
+                    $n++;
+                }
+                delete_option( 'tj360_noindex_meta_backup' );
+                return array( 'restored' => $n );
+            }
+            if ( ! function_exists( 'tj360_is_old_job_copy' ) ) { return array( 'error' => 'tj360_is_old_job_copy missing' ); }
+            $offset = (int) $req->get_param( 'offset' ); $limit = max( 1, min( 400, (int) $req->get_param( 'limit' ) ) );
+            $ids = get_posts( array( 'post_type' => 'post', 'post_status' => 'publish', 'fields' => 'ids', 'orderby' => 'ID', 'order' => 'ASC',
+                                     'posts_per_page' => $limit, 'offset' => $offset, 'no_found_rows' => true ) );
+            $changed = 0; $copies = 0; $kept = 0;
+            foreach ( $ids as $id ) {
+                $p = get_post( $id );
+                if ( ! $p || ! tj360_is_old_job_copy( $p ) ) { $kept++; continue; }
+                $copies++;
+                $cur = get_post_meta( $id, 'rank_math_robots', true );
+                $arr = is_array( $cur ) ? $cur : array();
+                if ( in_array( 'noindex', $arr, true ) ) { continue; }
+                if ( ! array_key_exists( $id, $backup ) ) { $backup[ $id ] = $cur; }
+                $arr = array_values( array_diff( $arr, array( 'index' ) ) );
+                $arr[] = 'noindex';
+                if ( ! in_array( 'follow', $arr, true ) && ! in_array( 'nofollow', $arr, true ) ) { $arr[] = 'follow'; }
+                update_post_meta( $id, 'rank_math_robots', $arr );
+                $changed++;
+            }
+            update_option( 'tj360_noindex_meta_backup', $backup, false );
+            return array( 'batch' => count( $ids ), 'copies' => $copies, 'changed' => $changed, 'kept_indexable' => $kept, 'backup_size' => count( $backup ) );
+        },
+    ) );
+} );
+"""
+
+
+def noindex_meta(args):
+    """Arun approved 7 Dec: set Rank Math's per-post robots to noindex on the old job-copy posts (already noindexed
+    by #376), so the sitemap index is built without empty pages. Backup kept on the site; TJ360_UNDO=1 restores."""
+    def run():
+        if os.getenv("TJ360_UNDO") or getattr(args, "task", "") == "noindex-meta-undo":
+            return [_req("POST", "/tj360/v1/noindex-meta", {"undo": 1})[0]]
+        out, offset = [], 0
+        while True:
+            r, _ = _req("POST", "/tj360/v1/noindex-meta", {"offset": offset, "limit": 300}, timeout=180)
+            out.append(r)
+            log(f"offset {offset}: {r}")
+            if not r.get("batch") or r.get("error"):
+                break
+            offset += r["batch"]
+        return out
+    res, note = _with_temp_snippet(RM_META_NAME, RM_META_CODE, "Temporary noindex meta sync. Safe to delete.", run)
+    tot = {k: sum(int(x.get(k) or 0) for x in res) for k in ("copies", "changed", "kept_indexable")}
+    log(f"noindex-meta: {tot} ({note})")
+    with open(os.path.join(os.path.dirname(STATS_PATH), "noindex_meta.json"), "w", encoding="utf-8") as f:
+        json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "totals": tot, "batches": res}, f, indent=1)
+    if not args.dry_run and not os.getenv("TJ360_UNDO") and getattr(args, "task", "") != "noindex-meta-undo":
+        sitemap_noindex_fix(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3825,7 +3900,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta}[args.task](args)
 
 
 if __name__ == "__main__":
