@@ -72,12 +72,16 @@ def _sitemap_sample(n):
     import re as _re
     base = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com").rstrip("/")
     ua = {"User-Agent": "Mozilla/5.0 (compatible; tj360-reporter)"}
-    idx = requests.get(base + "/sitemap_index.xml", headers=ua, timeout=60).text
+    import time as _t
+    t0 = _t.time()
+    idx = requests.get(base + "/sitemap_index.xml", headers=ua, timeout=20).text
     groups = {}
     for loc in _re.findall(r"<loc>\s*(.*?)\s*</loc>", idx):
-        for _ in range(3):
+        if _t.time() - t0 > 180:   # never let sitemap fetching eat the run
+            break
+        for _ in range(2):
             try:
-                body = requests.get(loc, headers=ua, timeout=60)
+                body = requests.get(loc, headers=ua, timeout=20)
                 if body.status_code == 200:
                     kind = _re.sub(r"\d*\.xml$", "", loc.rsplit("/", 1)[-1])
                     groups.setdefault(kind, []).extend(_re.findall(r"<loc>\s*(.*?)\s*</loc>", body.text))
@@ -97,11 +101,21 @@ def _sitemap_sample(n):
 def gsc_coverage(h, site, n):
     """Search Console's Pages report, rebuilt from URL Inspection on a sample of n sitemap URLs.
     Saves counts per coverage state, per sitemap kind, and example URLs for each problem state."""
+    import time as _t
+    t0 = _t.time()
     sample, sizes = _sitemap_sample(n)
+    log(f"Coverage sample: {len(sample)} URLs from {sizes} in {int(_t.time() - t0)} s")
     rows = []
     for kind, u in sample:
-        r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=h,
-                          json={"inspectionUrl": u, "siteUrl": site}, timeout=60)
+        if _t.time() - t0 > 600:   # 10-minute cap; report what we have
+            log("Coverage sample: time cap reached")
+            break
+        try:
+            r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=h,
+                              json={"inspectionUrl": u, "siteUrl": site}, timeout=20)
+        except Exception as e:
+            rows.append({"kind": kind, "url": u, "coverage": f"error {type(e).__name__}"})
+            continue
         if r.status_code != 200:
             rows.append({"kind": kind, "url": u, "coverage": f"error HTTP {r.status_code}"})
             if r.status_code in (401, 403, 429):
@@ -191,6 +205,11 @@ def giapi_metadata(token):
     try:
         jobs = json.load(open(os.path.join("stats", "new_jobs.json"), encoding="utf-8")).get("jobs", [])
         urls += [j["link"] for j in jobs[:6]]
+    except Exception:
+        pass
+    try:
+        sent = json.load(open(os.path.join("stats", "indexing_state.json"), encoding="utf-8"))
+        urls += [u for u, k in list(sent.items())[:6] if k == "URL_UPDATED"]
     except Exception:
         pass
     h = {"Authorization": f"Bearer {token}"}
