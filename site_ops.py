@@ -3446,6 +3446,16 @@ add_action( 'rest_api_init', function () {
                 $facts['options'][] = array( 'name' => $r['option_name'], 'bytes' => (int) $r['len'],
                     'entries' => is_array( $v ) ? count( $v ) : null );
             }
+            // Last results Google gave (URL, time, status, message) from the plugins' own logs; keys never appear in these.
+            $facts['recent'] = array();
+            foreach ( array( 'giapi_auto_submissions', 'giapi_requests', 'google_indexing_api_log' ) as $name ) {
+                $v = get_option( $name );
+                if ( ! is_array( $v ) ) { continue; }
+                $tail = array_slice( $v, -6, 6, true );
+                $txt  = wp_json_encode( $tail );
+                $txt  = preg_replace( '~-----BEGIN[^"]*~', '[removed]', (string) $txt );
+                $facts['recent'][ $name ] = substr( $txt, 0, 2500 );
+            }
             return $facts;
         },
     ) );
