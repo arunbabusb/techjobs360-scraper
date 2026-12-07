@@ -3284,6 +3284,11 @@ def schema_check(args):
         out["pages"].append(item)
         log(f"{j['id']}: served ok={item.get('as_served', {}).get('location_ok')} uncached ok={item.get('uncached', {}).get('location_ok')}")
     out["location_ok"] = sum(1 for p in out["pages"] if p.get("as_served", {}).get("location_ok"))
+    # The live code that writes these fields (snippets are edited on the site, so the repo copy can be stale).
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    out["snippets"] = [{"id": x.get("id"), "name": x.get("name"), "active": x.get("active"), "modified": x.get("modified"),
+                        "code": x.get("code")} for x in snippets or []
+                       if any(k in (x.get("code") or "") for k in ("applicantLocationRequirements", "TELECOMMUTE"))]
     with open(os.path.join(os.path.dirname(STATS_PATH), "schema_check.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     log(f"{out['location_ok']} of {len(out['pages'])} newest job pages carry a valid location in JobPosting")
