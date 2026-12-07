@@ -3652,12 +3652,62 @@ def share_cards_off(_args):
     log(f"off: {_share_cards_snippet(live=False)}")
 
 
+def noindex_check(_args):
+    """Read-only: are posts that the site tells Google not to index still listed in the sitemap?
+    Samples 40 URLs from the Rank Math post sitemaps and records each page's robots meta, and records
+    FACTS about the noindex snippet (hooks and function names, never code). -> stats/noindex_check.json"""
+    base = WP_URL.rstrip("/")
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+    def get(url):
+        for attempt in range(3):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=ua), timeout=40) as r:
+                    return r.read().decode("utf-8", "replace")
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(5)
+
+    idx = get(base + "/sitemap_index.xml")
+    post_maps = [html.unescape(x) for x in re.findall(r"<loc>\s*(.*?)\s*</loc>", idx) if "/post-sitemap" in x]
+    urls = []
+    for m in post_maps:
+        urls += [html.unescape(u) for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", get(m))]
+    step = max(1, len(urls) // 40)
+    rows = []
+    for u in urls[::step][:40]:
+        try:
+            page = get(u)
+            m = re.search(r"<meta[^>]+name=[\"']robots[\"'][^>]*content=[\"']([^\"']*)", page, re.I)
+            rows.append({"url": u, "robots": m.group(1) if m else None})
+        except Exception as e:
+            rows.append({"url": u, "error": str(e)[:100]})
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+           "post_sitemap_urls": len(urls), "sampled": len(rows),
+           "noindex_in_sample": sum(1 for r in rows if "noindex" in (r.get("robots") or "")), "pages": rows}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    out["snippets"] = []
+    for x in snippets or []:
+        code = x.get("code") or ""
+        if "noindex" not in code.lower() or not x.get("active"):
+            continue
+        out["snippets"].append({"id": x.get("id"), "name": x.get("name"),
+                                "filters": sorted(set(re.findall(r"add_(?:filter|action)\(\s*'([^']+)'", code))),
+                                "functions": sorted(set(re.findall(r"function\s+([a-z0-9_]+)\s*\(", code))),
+                                "option_names": sorted(set(re.findall(r"get_option\(\s*'([A-Za-z0-9_.-]+)'", code))),
+                                "meta_keys": sorted(set(re.findall(r"_post_meta\([^,]+,\s*'([^']+)'", code)))})
+    with open(os.path.join(os.path.dirname(STATS_PATH), "noindex_check.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"post sitemap URLs {len(urls)}; noindex in sample {out['noindex_in_sample']}/{len(rows)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3667,7 +3717,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check}[args.task](args)
 
 
 if __name__ == "__main__":
