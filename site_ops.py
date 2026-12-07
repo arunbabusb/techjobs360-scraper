@@ -3599,12 +3599,65 @@ def share_card_probe(_args):
     log(f"share card probe: {str(out)[:400]}")
 
 
+SHARE_CARDS_NAME = "TJ360 - job share cards"
+
+
+def _share_cards_snippet(live=None, ids=""):
+    """Upsert the share-card snippet (code from snippets/job_share_cards.php), keep it active, then call its route."""
+    code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "job_share_cards.php"), encoding="utf-8").read()
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SHARE_CARDS_NAME), None)
+    if not existing or (existing.get("code") or "").strip() != code.strip() or not existing.get("active"):
+        body = {"name": SHARE_CARDS_NAME, "code": code, "scope": "global", "active": True,
+                "desc": "Sharp 1200x627 LinkedIn/Telegram pictures for job shares (FS Poster). Switch: tj360_share_cards_live."}
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log(f"Snippet #{saved.get('id')} saved, active={saved.get('active')}, error={saved.get('code_error')}")
+        if not saved.get("active"):
+            raise SystemExit("Share-card snippet did not activate; site unchanged otherwise.")
+    q = []
+    if live is not None:
+        q.append(f"live={1 if live else 0}")
+    if ids:
+        q.append(f"id={ids}&force=1")
+    res, _ = _req("POST", "/tj360/v1/share-card?" + "&".join(q), {})
+    return res
+
+
+def share_cards_preview(_args):
+    """Deploy the share-card snippet switched OFF for FS Poster, draw cards for the newest jobs
+    (plus TJ360_SC_IDS if set) and save them to stats/share_cards/ for review."""
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=6&_fields=id")
+    ids = [str(j["id"]) for j in newest or []] + [x for x in (os.getenv("TJ360_SC_IDS") or "").split(",") if x.strip()]
+    res = _share_cards_snippet(live=False, ids=",".join(ids))
+    outdir = os.path.join(os.path.dirname(STATS_PATH), "share_cards")
+    os.makedirs(outdir, exist_ok=True)
+    for pid, c in (res.get("cards") or {}).items():
+        if not c:
+            log(f"{pid}: no card"); continue
+        req = urllib.request.Request(c["url"] + f"?v={int(time.time())}", headers={"User-Agent": wp_headers()["User-Agent"]})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            open(os.path.join(outdir, f"{pid}.png"), "wb").write(r.read())
+        log(f"{pid}: {c['url']} ({c['ms']} ms)")
+    json.dump(res, open(os.path.join(outdir, "result.json"), "w"), indent=1)
+
+
+def share_cards_live(_args):
+    """Switch FS Poster to the share cards for job listings (undo: share-cards-off)."""
+    log(f"live: {_share_cards_snippet(live=True)}")
+
+
+def share_cards_off(_args):
+    log(f"off: {_share_cards_snippet(live=False)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3614,7 +3667,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off}[args.task](args)
 
 
 if __name__ == "__main__":
