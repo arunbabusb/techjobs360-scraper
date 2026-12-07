@@ -1,0 +1,105 @@
+{
+ "checked_at": "2026-12-07T04:22:40+00:00",
+ "snippets": [
+  {
+   "id": 204,
+   "name": "TJ360 IndexNow",
+   "active": false,
+   "modified": "2026-08-28T15:15:14+00:00",
+   "matches": [
+    "indexnow"
+   ],
+   "endpoints": [
+    "https://api.indexnow.org/IndexNow"
+   ],
+   "hooks": [
+    "template_redirect",
+    "transition_post_status"
+   ],
+   "option_names": [],
+   "holds_key_material": false,
+   "lines": 57
+  },
+  {
+   "id": 213,
+   "name": "TechJobs360 Instant Auto-Publisher & Indexer",
+   "active": false,
+   "modified": "2026-08-27T08:30:46+00:00",
+   "matches": [
+    "indexnow"
+   ],
+   "endpoints": [
+    "https://api.indexnow.org/indexnow",
+    "https://www.bing.com/indexnow",
+    "https://www.bing.com/ping"
+   ],
+   "hooks": [
+    "transition_post_status"
+   ],
+   "option_names": [],
+   "holds_key_material": false,
+   "lines": 50
+  },
+  {
+   "id": 354,
+   "name": "TJ360 Free Job Feeds",
+   "active": true,
+   "modified": "2026-11-30T05:15:09+00:00",
+   "matches": [
+    "indexnow",
+    "instant-indexing"
+   ],
+   "endpoints": [
+    "https://api.indexnow.org/indexnow"
+   ],
+   "hooks": [
+    "init",
+    "rest_api_init"
+   ],
+   "option_names": [
+    "rank-math-options-instant-indexing",
+    "rank_math_indexnow_api_key",
+    "tj360ff_ats_cursor",
+    "tj360ff_companies",
+    "tj360ff_cursor",
+    "tj360ff_day",
+    "tj360ff_enabled",
+    "tj360ff_hn_thread",
+    "tj360ff_last",
+    "tj360ff_learned",
+    "tj360ff_log",
+    "tj360ff_logo_miss",
+    "tj360ff_world_day"
+   ],
+   "holds_key_material": false,
+   "lines": 753
+  },
+  {
+   "id": 375,
+   "name": "TJ360 - Google Indexing API catch-up for new jobs",
+   "active": true,
+   "modified": "2026-12-02T18:49:38+00:00",
+   "matches": [
+    "Indexing API"
+   ],
+   "endpoints": [],
+   "hooks": [
+    "init"
+   ],
+   "option_names": [
+    "tj360_giapi_count",
+    "tj360_giapi_since"
+   ],
+   "holds_key_material": false,
+   "lines": 84
+  }
+ ],
+ "plugins": [
+  {
+   "plugin": "fast-indexing-api/instant-indexing",
+   "status": "active",
+   "name": "Instant Indexing",
+   "version": "1.1.22"
+  }
+ ]
+}

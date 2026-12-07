@@ -1,0 +1,10 @@
+[
+ {
+  "siteUrl": "https://www.techjobs360.com/",
+  "permissionLevel": "siteOwner"
+ },
+ {
+  "siteUrl": "sc-domain:techjobs360.com",
+  "permissionLevel": "siteOwner"
+ }
+]
