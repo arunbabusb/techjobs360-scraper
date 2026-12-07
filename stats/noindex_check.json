@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T16:00:10+00:00",
+ "checked_at": "2026-12-07T16:13:33+00:00",
  "headers": {
   "plain": {
    "cf-cache-status": "DYNAMIC",
@@ -23,26 +23,9 @@
   }
  },
  "post_sitemaps": 6,
- "post_sitemaps_missing": [
-  {
-   "sitemap": "https://www.techjobs360.com/post-sitemap2.xml",
-   "status": 404
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/post-sitemap3.xml",
-   "status": 404
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/post-sitemap4.xml",
-   "status": 404
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/post-sitemap5.xml",
-   "status": 404
-  }
- ],
- "post_sitemap_urls": 9,
- "sampled": 9,
+ "post_sitemaps_missing": [],
+ "post_sitemap_urls": 41,
+ "sampled": 40,
  "noindex_in_sample": 0,
  "pages": [
   {
@@ -78,7 +61,131 @@
    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
   },
   {
-   "url": "https://www.techjobs360.com/the-math-doesnt-add-up-the-brutal-reality-of-surviving-on-a-3-5-lpa-package-in-bangalore/",
+   "url": "https://www.techjobs360.com/blog/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/moving-from-service-companies-to-product-companies/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-write-a-tech-cv-that-passes-ats-screening/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/backend-developer-roadmap-skills-to-learn-in-order/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-prepare-for-a-software-engineering-interview-in-6-weeks/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/in-hand-salary-vs-ctc-breakdown-india-tax-slabs-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/ultimate-tech-resume-guide-beat-ats-algorithms-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-negotiate-a-tech-job-offer-without-losing-it/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/blog/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/moving-from-service-companies-to-product-companies/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-write-a-tech-cv-that-passes-ats-screening/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/backend-developer-roadmap-skills-to-learn-in-order/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-prepare-for-a-software-engineering-interview-in-6-weeks/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/in-hand-salary-vs-ctc-breakdown-india-tax-slabs-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/ultimate-tech-resume-guide-beat-ats-algorithms-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-negotiate-a-tech-job-offer-without-losing-it/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/blog/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/moving-from-service-companies-to-product-companies/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-write-a-tech-cv-that-passes-ats-screening/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/backend-developer-roadmap-skills-to-learn-in-order/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-prepare-for-a-software-engineering-interview-in-6-weeks/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/in-hand-salary-vs-ctc-breakdown-india-tax-slabs-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/ultimate-tech-resume-guide-beat-ats-algorithms-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-negotiate-a-tech-job-offer-without-losing-it/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/blog/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/moving-from-service-companies-to-product-companies/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-write-a-tech-cv-that-passes-ats-screening/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/backend-developer-roadmap-skills-to-learn-in-order/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-prepare-for-a-software-engineering-interview-in-6-weeks/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/in-hand-salary-vs-ctc-breakdown-india-tax-slabs-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/ultimate-tech-resume-guide-beat-ats-algorithms-2026/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "url": "https://www.techjobs360.com/how-to-negotiate-a-tech-job-offer-without-losing-it/",
    "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
   }
  ],
