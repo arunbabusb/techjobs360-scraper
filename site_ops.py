@@ -3683,7 +3683,19 @@ def noindex_check(_args):
             rows.append({"url": u, "robots": m.group(1) if m else None})
         except Exception as e:
             rows.append({"url": u, "error": str(e)[:100]})
-    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    # Which cache answered? Headers of the first post sitemap, plain and cache-busted.
+    heads = {}
+    if post_maps:
+        for label, u in (("plain", post_maps[0]), ("busted", post_maps[0] + "?tj=" + str(int(time.time())))):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(u, headers=ua), timeout=40) as r:
+                    body = r.read().decode("utf-8", "replace")
+                    heads[label] = {k: r.headers.get(k) for k in ("cf-cache-status", "x-litespeed-cache", "age", "last-modified", "cache-control", "x-robots-tag")}
+                    heads[label]["urls"] = len(re.findall(r"<loc>", body))
+                    heads[label]["generated_comment"] = (re.findall(r"<!--(.{0,120}?)-->", body) or [None])[-1]
+            except Exception as e:
+                heads[label] = {"error": str(e)[:120]}
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "headers": heads,
            "post_sitemap_urls": len(urls), "sampled": len(rows),
            "noindex_in_sample": sum(1 for r in rows if "noindex" in (r.get("robots") or "")), "pages": rows}
     snippets, _ = _req("GET", "/code-snippets/v1/snippets")
