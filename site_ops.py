@@ -3773,12 +3773,44 @@ def sitemap_noindex_fix(args):
         noindex_check(args)
 
 
+SMAP_SKIP_NAME = "TJ360 - sitemap skips noindexed job copies"
+SMAP_SKIP_CODE = r"""/**
+ * Search Console 'Submitted URL marked noindex' (7 Dec 2026). Snippet #376 hides the old job-copy
+ * posts (noindex) and also filters rank_math/sitemap/entry, but Rank Math passes a slim post row
+ * without the content #376 needs, so the posts stayed in the sitemap. This loads the full post
+ * and applies the same rule. Undo: deactivate.
+ */
+add_filter( 'rank_math/sitemap/entry', function ( $url, $type, $object ) {
+    if ( false === $url || 'post' !== $type || ! function_exists( 'tj360_is_old_job_copy' ) ) { return $url; }
+    $id = ( is_object( $object ) && isset( $object->ID ) ) ? (int) $object->ID : 0;
+    if ( ! $id ) { return $url; }
+    $p = get_post( $id );
+    return ( $p && tj360_is_old_job_copy( $p ) ) ? false : $url;
+}, 20, 3 );
+"""
+
+
+def sitemap_noindex_live(args):
+    """Install the sitemap rule (full post for #376's test), empty Rank Math's sitemap cache, re-check."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == SMAP_SKIP_NAME), None)
+    body = {"name": SMAP_SKIP_NAME, "code": SMAP_SKIP_CODE, "scope": "global", "active": True,
+            "desc": "Keeps noindexed old job-copy posts out of the Rank Math sitemap."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} active={saved.get('active')} error={saved.get('code_error')}")
+    if not saved.get("active"):
+        raise SystemExit("Sitemap snippet did not activate.")
+    sitemap_noindex_fix(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3788,7 +3820,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live}[args.task](args)
 
 
 if __name__ == "__main__":
