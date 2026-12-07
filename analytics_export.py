@@ -176,6 +176,36 @@ def _inspect_job_urls(h, site, n_new=10, n_old=10):
     return {"checked": len(res), "summary": summary, "pages": res}
 
 
+
+def giapi_metadata(token):
+    """Read-only: did Google receive Indexing API notices for pages the site's plugin sent?
+    urlNotifications/metadata shows the latest notice Google got for a URL from ANY robot of the property."""
+    import re as _re
+    urls = []
+    try:
+        rec = json.load(open(os.path.join("stats", "indexing_check.json"), encoding="utf-8"))
+        txt = ((rec.get("instant_indexing") or {}).get("recent") or {}).get("giapi_auto_submissions") or ""
+        urls += [u.replace("\\/", "/") for u in _re.findall(r'"url":"(.*?)"', txt)]
+    except Exception:
+        pass
+    try:
+        jobs = json.load(open(os.path.join("stats", "new_jobs.json"), encoding="utf-8")).get("jobs", [])
+        urls += [j["link"] for j in jobs[:6]]
+    except Exception:
+        pass
+    h = {"Authorization": f"Bearer {token}"}
+    res = []
+    for u in dict.fromkeys(urls):
+        r = requests.get("https://indexing.googleapis.com/v3/urlNotifications/metadata", headers=h,
+                         params={"url": u}, timeout=30)
+        body = r.json() if r.headers.get("content-type", "").startswith("application/json") else {}
+        res.append({"url": u, "status": r.status_code,
+                    "latest_update": (body.get("latestUpdate") or {}).get("notifyTime"),
+                    "latest_remove": (body.get("latestRemove") or {}).get("notifyTime"),
+                    "error": (body.get("error") or {}).get("message")})
+    _write(os.path.join("stats", "giapi_metadata.json"), res)
+    log(f"Indexing API metadata: {[(x['status'], x['latest_update']) for x in res]}")
+
 def export_gsc(token):
     h = {"Authorization": f"Bearer {token}"}
     sites = requests.get("https://www.googleapis.com/webmasters/v3/sites", headers=h, timeout=30).json()
@@ -307,6 +337,11 @@ def main():
         log("GOOGLE_SA_JSON not set: Search Console / Analytics not connected yet.")
         return 0
     failed = False
+    if os.getenv("GIAPI_METADATA"):
+        try:
+            giapi_metadata(token)
+        except Exception as e:
+            log(f"Indexing API metadata: {e}")
     for name, fn in (("Search Console", export_gsc), ("Analytics", export_ga)):
         try:
             fn(token)
