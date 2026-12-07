@@ -3540,6 +3540,21 @@ add_action( 'rest_api_init', function () {
                 }
             }
             $o['fsp_hooks'] = array_keys( $hooks );
+            // Call sites (3 lines each) of the hooks a share picture would use.
+            $o['call_sites'] = array();
+            if ( is_dir( $root ) ) {
+                $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
+                foreach ( $it as $f ) {
+                    if ( substr( $f, -4 ) !== '.php' ) { continue; }
+                    $lines = file( $f );
+                    foreach ( (array) $lines as $i => $ln ) {
+                        if ( preg_match( '~fsp_schedule_media_list_to_upload|fsp_schedule_posting_data~', $ln ) ) {
+                            $o['call_sites'][] = array( 'file' => str_replace( $root, '', (string) $f ), 'line' => $i + 1,
+                                'code' => trim( implode( '', array_slice( $lines, max( 0, $i - 6 ), 10 ) ) ) );
+                        }
+                    }
+                }
+            }
             $o['fsp_thumbnail_calls'] = array_slice( $calls, 0, 25, true );
             // LinkedIn channel media settings (keys/values about media only).
             $P = $wpdb->prefix;
