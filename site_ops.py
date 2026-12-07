@@ -3702,12 +3702,71 @@ def noindex_check(_args):
     log(f"post sitemap URLs {len(urls)}; noindex in sample {out['noindex_in_sample']}/{len(rows)}")
 
 
+SMAP_FIX_NAME = "TJ360 - temporary sitemap cache check"
+SMAP_FIX_CODE = r"""/**
+ * TEMPORARY (site_ops.py sitemap-noindex-fix). Admins only. Tests whether the sitemap entry filter
+ * already drops noindexed old job-copy posts, and only then empties Rank Math's sitemap cache so
+ * the sitemap is rebuilt without them. Deactivated by the same run.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/sitemap-noindex', array(
+        'methods'             => 'POST',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function ( $req ) {
+            global $wpdb;
+            $out = array( 'tests' => array() );
+            $all_dropped = true; $n = 0;
+            foreach ( (array) $req->get_param( 'urls' ) as $u ) {
+                $id = url_to_postid( $u );
+                if ( ! $id ) { $out['tests'][] = array( 'url' => $u, 'id' => 0 ); continue; }
+                $p = get_post( $id );
+                $is_copy = function_exists( 'tj360_is_old_job_copy' ) ? (bool) tj360_is_old_job_copy( $p ) : null;
+                $entry = apply_filters( 'rank_math/sitemap/entry', array( 'loc' => get_permalink( $id ), 'mod' => $p->post_modified_gmt ), 'post', $p );
+                $dropped = ( false === $entry || empty( $entry ) );
+                $out['tests'][] = array( 'url' => $u, 'id' => $id, 'old_job_copy' => $is_copy, 'dropped_by_filter' => $dropped );
+                $n++;
+                if ( ! $dropped ) { $all_dropped = false; }
+            }
+            $out['filter_drops_all'] = $n > 0 && $all_dropped;
+            if ( $out['filter_drops_all'] && $req->get_param( 'apply' ) ) {
+                if ( class_exists( '\\RankMath\\Sitemap\\Cache' ) ) { \RankMath\Sitemap\Cache::invalidate_storage(); $out['rank_math_cache'] = 'invalidated'; }
+                $out['transients_deleted'] = (int) $wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_rank\\_math\\_sitemap\\_%' OR option_name LIKE '\\_transient\\_timeout\\_rank\\_math\\_sitemap\\_%' OR option_name LIKE 'rank_math_sitemap_cache%'" );
+                do_action( 'litespeed_purge_all' );
+                $out['litespeed'] = 'purged';
+            }
+            return $out;
+        },
+    ) );
+} );
+"""
+
+
+def sitemap_noindex_fix(args):
+    """Search Console 'Submitted URL marked noindex': ~1,120 old job-copy posts are noindexed (snippet #376)
+    but still listed in the Rank Math post sitemaps. If #376's sitemap filter already drops them, the
+    sitemap is stale: empty Rank Math's sitemap cache (and LiteSpeed) so it is rebuilt, then re-check."""
+    sample = []
+    try:
+        d = json.load(open(os.path.join(os.path.dirname(STATS_PATH), "noindex_check.json"), encoding="utf-8"))
+        sample = [p["url"] for p in d.get("pages", []) if "noindex" in (p.get("robots") or "")][:5]
+    except Exception:
+        pass
+    res, note = _with_temp_snippet(SMAP_FIX_NAME, SMAP_FIX_CODE, "Temporary sitemap cache check. Safe to delete.",
+                                   lambda: _req("POST", "/tj360/v1/sitemap-noindex", {"urls": sample, "apply": not args.dry_run})[0])
+    log(f"sitemap-noindex: {json.dumps(res)[:1500]} ({note})")
+    with open(os.path.join(os.path.dirname(STATS_PATH), "sitemap_noindex_fix.json"), "w", encoding="utf-8") as f:
+        json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "result": res}, f, indent=1)
+    if res.get("filter_drops_all") and not args.dry_run:
+        time.sleep(20)
+        noindex_check(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3717,7 +3776,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix}[args.task](args)
 
 
 if __name__ == "__main__":
