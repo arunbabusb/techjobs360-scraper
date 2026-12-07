@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T03:46:35+00:00",
+ "checked_at": "2026-12-07T03:48:59+00:00",
  "robots_txt": {
   "status": 200,
   "text": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /wp-login.php\nDisallow: /wp-includes/\nDisallow: /?s=\nDisallow: /search/\nDisallow: /*?job_types=\nDisallow: /*?search_keywords=\nDisallow: /*?search_location=\nDisallow: /*?post_type=\nDisallow: /*?filter_job_type=\nDisallow: /*?filter_job_category=\nDisallow: /*?filter_company_name=\nD"
@@ -77,7 +77,13 @@
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap1.xml",
-   "error": "HTTP Error 525: <none>"
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/",
+    "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/"
+   ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap2.xml",
@@ -181,7 +187,13 @@
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap12.xml",
-   "error": "HTTP Error 520: <none>"
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/principal-software-development-engineer-backend-dev-c-linux-gdb-at-zscaler/",
+    "https://www.techjobs360.com/job/senior-software-engineer-frontend-at-tekion/"
+   ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap13.xml",
@@ -195,7 +207,13 @@
   },
   {
    "sitemap": "https://www.techjobs360.com/category-sitemap.xml",
-   "error": "HTTP Error 525: <none>"
+   "status": 200,
+   "urls": 34,
+   "job_urls": 0,
+   "sample": [
+    "https://www.techjobs360.com/category/uncategorized/",
+    "https://www.techjobs360.com/category/career-guide/"
+   ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing_region-sitemap.xml",
@@ -228,12 +246,12 @@
    ]
   }
  ],
- "total_urls": 3485,
- "job_urls": 2194,
+ "total_urls": 3919,
+ "job_urls": 2594,
  "newest": [
   {
    "link": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-icb2-at-broadcom/",
    "x_robots": null,
@@ -242,7 +260,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/software-engineer-platform-sustainment-modernization-at-broadcom/",
    "x_robots": null,
@@ -251,7 +269,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/staff-software-engineer-platform-architecture-modernization-at-broadcom/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/staff-software-engineer-platform-architecture-modernization-at-broadcom/",
    "x_robots": null,
@@ -260,7 +278,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/senior-software-engineer-platform-sustainment-modernization-at-broadcom/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/senior-software-engineer-platform-sustainment-modernization-at-broadcom/",
    "x_robots": null,
@@ -269,7 +287,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/wet-etch-process-engineer-at-tata-electronics/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/wet-etch-process-engineer-at-tata-electronics/",
    "x_robots": null,
@@ -278,7 +296,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/senior-structural-engineer-concrete-buildings-at-dar/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/senior-structural-engineer-concrete-buildings-at-dar/",
    "x_robots": null,
@@ -287,7 +305,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/",
    "x_robots": null,
@@ -296,7 +314,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/",
    "x_robots": null,
@@ -305,7 +323,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
    "x_robots": null,
@@ -314,7 +332,7 @@
   },
   {
    "link": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
-   "in_sitemap": false,
+   "in_sitemap": true,
    "status": 200,
    "final_url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
    "x_robots": null,
