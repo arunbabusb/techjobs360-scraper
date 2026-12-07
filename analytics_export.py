@@ -112,6 +112,8 @@ def _inspect_job_urls(h, site, n_new=10, n_old=10):
 def export_gsc(token):
     h = {"Authorization": f"Bearer {token}"}
     sites = requests.get("https://www.googleapis.com/webmasters/v3/sites", headers=h, timeout=30).json()
+    # Every property this robot can see (e.g. avoltium.in too), so a missing grant is visible.
+    _write(os.path.join("stats", "gsc_sites.json"), sites.get("siteEntry", []))
     entries = [s for s in sites.get("siteEntry", []) if "techjobs360" in s.get("siteUrl", "")]
     if not entries:
         log("Search Console: the service account has no techjobs360 property yet (add it as a user).")
