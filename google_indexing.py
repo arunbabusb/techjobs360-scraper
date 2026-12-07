@@ -17,6 +17,7 @@ INDEXING_MAX (default 90) a run, two runs a day. The 45-day window
 also backfills older live listings over the first few days.
 """
 import json
+import time
 import os
 import sys
 import urllib.error
@@ -33,9 +34,19 @@ DAYS = int(os.getenv("INDEXING_DAYS", "45"))
 
 
 def wp(path):
-    req = urllib.request.Request(f"{WP_URL}/wp-json{path}", headers=wp_headers())
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.loads(r.read() or b"[]")
+    # Cloudflare sometimes answers 520/525 for a moment (2 Dec run failed on one); retry 5xx.
+    for attempt in range(4):
+        try:
+            req = urllib.request.Request(f"{WP_URL}/wp-json{path}", headers=wp_headers())
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read() or b"[]")
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 3:
+                raise
+        except urllib.error.URLError:
+            if attempt == 3:
+                raise
+        time.sleep(10 * (attempt + 1))
 
 
 def listings(status, after):
