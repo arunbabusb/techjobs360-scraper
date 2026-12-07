@@ -3294,12 +3294,51 @@ def schema_check(args):
     log(f"{out['location_ok']} of {len(out['pages'])} newest job pages carry a valid location in JobPosting")
 
 
+JP_SNIPPET_ID = 340
+JP_ANCHOR = "        if ( ! $where ) { $where = tj360_jp_countries( wp_strip_all_tags( substr( $raw, 0, 1500 ) ) ); }"
+JP_INSERT = r"""        // "Remote (Romania)", "Remote (Algeria, Anguilla)": countries the map above lacks are named in brackets (7 Dec 2026).
+        if ( ! $where && preg_match( '~\bremote\s*\(([^)]+)\)~i', $loc, $tj_rm ) ) {
+            foreach ( array_filter( array_map( 'trim', explode( ',', $tj_rm[1] ) ) ) as $tj_cn ) {
+                if ( preg_match( '~^[\p{L} .&\'-]{3,60}$~u', $tj_cn ) && ! preg_match( '~^(worldwide|anywhere|global|emea|apac|latam|europe|americas|asia|africa)$~i', $tj_cn ) ) { $where[] = array( '', $tj_cn ); }
+            }
+        }
+"""
+
+
+def remote_location_fix(args):
+    """Google for Jobs: a remote job (jobLocationType TELECOMMUTE) must name the countries applicants may live in
+    (applicantLocationRequirements). Live snippet #340 only knows ~20 countries, so remote jobs in Romania, Peru,
+    Colombia... carried no location at all (4 of the 10 newest on 7 Dec). This adds one fallback to the LIVE code:
+    the countries named in "Remote (...)". Old code saved to backups/snippets/ first. Undo: paste it back."""
+    snip, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
+    code = snip.get("code") or ""
+    if "Remote (Romania)" in code:
+        log("Already applied."); return
+    if code.count(JP_ANCHOR) != 1:
+        raise SystemExit(f"Anchor found {code.count(JP_ANCHOR)} times in live snippet {JP_SNIPPET_ID}; not changing it.")
+    os.makedirs("backups/snippets", exist_ok=True)
+    day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    with open(f"backups/snippets/{JP_SNIPPET_ID}-{day}.php", "w", encoding="utf-8") as f:
+        f.write(code)
+    new = code.replace(JP_ANCHOR, JP_INSERT + JP_ANCHOR, 1)
+    if args.dry_run:
+        log("Dry run: change prepared, not saved."); return
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"code": new})
+    back, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
+    if not back.get("active") or "Remote (Romania)" not in (back.get("code") or ""):
+        _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"code": code})
+        raise SystemExit("Snippet came back inactive or unchanged; old code restored.")
+    log(f"Snippet {JP_SNIPPET_ID} updated and active.")
+    purge_cache(args)
+    schema_check(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3309,7 +3348,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix}[args.task](args)
 
 
 if __name__ == "__main__":
