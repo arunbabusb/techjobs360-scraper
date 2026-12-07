@@ -1,0 +1,41 @@
+{
+ "checked_at": "2026-12-07T15:50:04+00:00",
+ "result": {
+  "tests": [
+   {
+    "url": "https://www.techjobs360.com/senior-ai-engineer-enterprise-agentic-systems-at-rubrik/",
+    "id": 188408,
+    "old_job_copy": true,
+    "dropped_by_filter": true
+   },
+   {
+    "url": "https://www.techjobs360.com/physics-expert-remote-at-mercor/",
+    "id": 188286,
+    "old_job_copy": true,
+    "dropped_by_filter": true
+   },
+   {
+    "url": "https://www.techjobs360.com/life-physical-social-science-expert-remote-at-mercor/",
+    "id": 188155,
+    "old_job_copy": true,
+    "dropped_by_filter": true
+   },
+   {
+    "url": "https://www.techjobs360.com/lead-engineer-testing-rtpe-group-dd-at-wabtec/",
+    "id": 188045,
+    "old_job_copy": true,
+    "dropped_by_filter": true
+   },
+   {
+    "url": "https://www.techjobs360.com/qa-automation-specialist-servicenow-platform-at-boschgroup/",
+    "id": 187954,
+    "old_job_copy": true,
+    "dropped_by_filter": true
+   }
+  ],
+  "filter_drops_all": true,
+  "rank_math_cache": "invalidated",
+  "transients_deleted": 0,
+  "litespeed": "purged"
+ }
+}
