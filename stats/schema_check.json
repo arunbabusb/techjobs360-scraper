@@ -1,0 +1,618 @@
+{
+ "checked_at": "2026-12-07T03:28:50+00:00",
+ "pages": [
+  {
+   "id": 191108,
+   "link": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/",
+   "date": "2026-12-07T08:58:44",
+   "location": "Vadodara, Gujarat, India",
+   "company": "Linde Engineering",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Principal Process Design Engineer Senior Process Design Engineer (Hydrogen & Synthesis Gas Plants)",
+      "description": "<7866 chars>",
+      "datePosted": "2026-12-07T08:58:44+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Linde Engineering",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-lindeengineering.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vadodara, Gujarat, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Principal Process Design Engineer Senior Process Design Engineer (Hydrogen & Synthesis Gas Plants)",
+      "description": "<7866 chars>",
+      "datePosted": "2026-12-07T08:58:44+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Linde Engineering",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-lindeengineering.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vadodara, Gujarat, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191106,
+   "link": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/",
+   "date": "2026-12-07T08:58:27",
+   "location": "Gurugram, Haryana, India",
+   "company": "WSP in India",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Engineer – Electrical",
+      "description": "<10320 chars>",
+      "datePosted": "2026-12-07T08:58:27+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "WSP in India",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-wspinindia.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gurugram, Haryana, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Engineer – Electrical",
+      "description": "<10320 chars>",
+      "datePosted": "2026-12-07T08:58:27+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "WSP in India",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-wspinindia.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Gurugram, Haryana, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191033,
+   "link": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
+   "date": "2026-12-07T06:26:06",
+   "location": "Remote (Romania)",
+   "company": "Flosum",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Node.js Developer (Romania)",
+      "description": "<6740 chars>",
+      "datePosted": "2026-12-07T06:26:06+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Flosum",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-flosum.png"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Node.js Developer (Romania)",
+      "description": "<6740 chars>",
+      "datePosted": "2026-12-07T06:26:06+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Flosum",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-flosum.png"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-node-js-developer-romania/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   }
+  },
+  {
+   "id": 191035,
+   "link": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
+   "date": "2026-12-07T06:24:26",
+   "location": "Remote (Moldova)",
+   "company": "Software Mind",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "[ISO] Senior Front-end Software Engineer with AI experience (React)",
+      "description": "<3820 chars>",
+      "datePosted": "2026-12-07T06:24:26+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Software Mind",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-softwaremind.png"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "[ISO] Senior Front-end Software Engineer with AI experience (React)",
+      "description": "<3820 chars>",
+      "datePosted": "2026-12-07T06:24:26+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Software Mind",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-softwaremind.png"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/iso-senior-front-end-software-engineer-with-ai-experience-react/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   }
+  },
+  {
+   "id": 191037,
+   "link": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
+   "date": "2026-12-07T06:20:20",
+   "location": "Remote (Peru)",
+   "company": "Atento",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Asesor de ventas portabilidad desde casa Part time – Comisiones ilimitadas + tar",
+      "description": "<2044 chars>",
+      "datePosted": "2026-12-07T06:20:20+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Atento"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Asesor de ventas portabilidad desde casa Part time – Comisiones ilimitadas + tar",
+      "description": "<2044 chars>",
+      "datePosted": "2026-12-07T06:20:20+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Atento"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/asesor-de-ventas-portabilidad-desde-casa-part-time-comisiones-ilimitadas-tar/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   }
+  },
+  {
+   "id": 191038,
+   "link": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
+   "date": "2026-12-07T06:14:54",
+   "location": "Remote (Brazil)",
+   "company": "XTENT Group",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Desenvolvedor(a) Backend (Quarkus Java + PostgreSQL)",
+      "description": "<1355 chars>",
+      "datePosted": "2026-12-07T06:14:54+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "XTENT Group",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-xtentgroup.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Desenvolvedor(a) Backend (Quarkus Java + PostgreSQL)",
+      "description": "<1355 chars>",
+      "datePosted": "2026-12-07T06:14:54+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "XTENT Group",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-xtentgroup.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/desenvolvedora-backend-quarkus-java-postgresql/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191040,
+   "link": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
+   "date": "2026-12-07T06:13:02",
+   "location": "Remote (United States)",
+   "company": "Lockheed Martin Corporation",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "ServiceNow Software Engineer Stf",
+      "description": "<8252 chars>",
+      "datePosted": "2026-12-07T06:13:02+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Lockheed Martin Corporation",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-lockheedmartincorporation.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "United States"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "ServiceNow Software Engineer Stf",
+      "description": "<8252 chars>",
+      "datePosted": "2026-12-07T06:13:02+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Lockheed Martin Corporation",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-lockheedmartincorporation.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "United States"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/servicenow-software-engineer-stf/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191042,
+   "link": "https://www.techjobs360.com/job/data-analyst-senior/",
+   "date": "2026-12-07T06:11:15",
+   "location": "Remote (Brazil)",
+   "company": "BMP",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Data Analyst Sênior",
+      "description": "<5392 chars>",
+      "datePosted": "2026-12-07T06:11:15+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "BMP"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/data-analyst-senior/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Data Analyst Sênior",
+      "description": "<5392 chars>",
+      "datePosted": "2026-12-07T06:11:15+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "BMP"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/data-analyst-senior/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 191043,
+   "link": "https://www.techjobs360.com/job/qa-voice-and-text-validation/",
+   "date": "2026-12-07T06:03:07",
+   "location": "Remote (Colombia)",
+   "company": "Accenture",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "QA (Voice and Text Validation)",
+      "description": "<2543 chars>",
+      "datePosted": "2026-12-07T06:03:07+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Accenture"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/qa-voice-and-text-validation/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "QA (Voice and Text Validation)",
+      "description": "<2543 chars>",
+      "datePosted": "2026-12-07T06:03:07+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Accenture"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/qa-voice-and-text-validation/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": false
+   }
+  },
+  {
+   "id": 191044,
+   "link": "https://www.techjobs360.com/job/react-engineer-remote-latin-america/",
+   "date": "2026-12-07T05:54:50",
+   "location": "Remote (Algeria, Anguilla, Antigua and Barbuda)",
+   "company": "Bluelight Consulting",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "hit",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "React Engineer – Remote, Latin America",
+      "description": "<3401 chars>",
+      "datePosted": "2026-12-07T05:54:50+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Bluelight Consulting"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "United States"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/react-engineer-remote-latin-america/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "React Engineer – Remote, Latin America",
+      "description": "<3401 chars>",
+      "datePosted": "2026-12-07T05:54:50+05:30",
+      "validThrough": "2027-03-07T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Bluelight Consulting"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "United States"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/react-engineer-remote-latin-america/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  }
+ ],
+ "location_ok": 6
+}
