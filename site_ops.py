@@ -3353,12 +3353,66 @@ def remote_location_fix(args):
     schema_check(args)
 
 
+def sitemap_check(_args):
+    """Read-only: can Google find the job pages? robots.txt, every sitemap in the Rank Math index (URL count,
+    job URLs), whether the newest job pages are listed, and each one's robots meta / X-Robots-Tag. -> stats/sitemap_check.json"""
+    base = WP_URL.rstrip("/")
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}
+
+    def get(url):
+        req = urllib.request.Request(url, headers=ua)
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, r.geturl(), dict(r.headers), r.read().decode("utf-8", "replace")
+
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        st, final, hd, body = get(base + "/robots.txt")
+        out["robots_txt"] = {"status": st, "text": body[:3000]}
+    except Exception as e:
+        out["robots_txt"] = {"error": str(e)[:160]}
+    maps, all_urls = [], set()
+    try:
+        st, final, hd, idx = get(base + "/sitemap_index.xml")
+        for loc in re.findall(r"<loc>\s*(.*?)\s*</loc>", idx):
+            try:
+                s2, f2, h2, b2 = get(html.unescape(loc))
+                urls = [html.unescape(u) for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", b2)]
+                all_urls.update(urls)
+                maps.append({"sitemap": loc, "status": s2, "urls": len(urls), "job_urls": sum("/job/" in u for u in urls),
+                             "sample": urls[:2]})
+            except Exception as e:
+                maps.append({"sitemap": loc, "error": str(e)[:160]})
+    except Exception as e:
+        out["index_error"] = str(e)[:160]
+    out["sitemaps"] = maps
+    out["total_urls"] = len(all_urls)
+    out["job_urls"] = sum("/job/" in u for u in all_urls)
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=10&_fields=id,link")
+    pages = []
+    for j in newest or []:
+        item = {"link": j["link"], "in_sitemap": j["link"] in all_urls}
+        try:
+            st, final, hd, body = get(j["link"])
+            m = re.search(r"<meta[^>]+name=[\"']robots[\"'][^>]*>", body, re.I)
+            c = re.search(r"<link[^>]+rel=[\"']canonical[\"'][^>]*>", body, re.I)
+            item.update({"status": st, "final_url": final, "x_robots": hd.get("X-Robots-Tag") or hd.get("x-robots-tag"),
+                         "robots_meta": m.group(0) if m else None, "canonical": c.group(0) if c else None})
+        except Exception as e:
+            item["error"] = str(e)[:160]
+        pages.append(item)
+    out["newest"] = pages
+    with open(os.path.join(os.path.dirname(STATS_PATH), "sitemap_check.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"Sitemaps: {len(maps)}, {out['total_urls']} URLs, {out['job_urls']} job URLs; newest in sitemap: "
+        f"{sum(p.get('in_sitemap', False) for p in pages)}/{len(pages)}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3368,7 +3422,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check}[args.task](args)
 
 
 if __name__ == "__main__":
