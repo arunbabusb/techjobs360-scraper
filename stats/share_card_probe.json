@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T07:02:30+00:00",
+ "checked_at": "2026-12-07T07:17:57+00:00",
  "site": {
   "gd": {
    "GD Version": "2.3.3",
@@ -79,6 +79,263 @@
    "fsp_schedule_posted",
    "fsp_before_reschedule_schedules",
    "fsp_get_shared_post_link"
+  ],
+  "call_sites": [
+   {
+    "file": "/App/Watermark/App/Bootstrap.php",
+    "line": 11,
+    "code": "class Bootstrap\n{\n    public static function init(): void\n    {\n        // REST routes moved to the attribute router — see #[ApiController] on App\\Watermark\\App\\Controller.\n\n        add_filter('fsp_schedule_media_list_to_upload', [Listener::class, 'applyWatermark'], 10, 2);\n\n        add_action('fsp_cron', [ Listener::class, 'cleanupWatermarkArtifacts' ]);\n    }"
+   },
+   {
+    "file": "/App/AI/App/Bootstrap.php",
+    "line": 16,
+    "code": "add_action('fsp_save_settings', [Listener::class, 'saveSocialNetworkSettings'], 10, 2);\n        add_filter('fsp_get_settings', [Listener::class, 'getSocialNetworkSettings'], 10, 2);\n        add_filter('fsp_channel_custom_post_data', [ Listener::class, 'getCustomPostData' ], 99, 3);\n\n        add_filter('fsp_add_short_code', [Listener::class, 'addAIToShortCodes']);\n        add_filter('fsp_schedule_media_list_to_upload', [Listener::class, 'addAIToMediaList'], 10, 2);\n        add_filter('fsp_ai_save_template', [Listener::class, 'save'], 10, 2);\n        add_filter('fsp_ai_text_generator', [Listener::class, 'ShortCodeAITextGenerator'], 10, 4);\n        add_filter('fsp_ai_image_generator', [Listener::class, 'AIImageGenerator'], 10, 4);"
+   },
+   {
+    "file": "/App/SocialNetworks/Facebook/Adapters/PostingDataAdapter.php",
+    "line": 93,
+    "code": "throw new ScheduleShareException(fsp__('The image resolution is too large'));\n            }\n\n            $postingData->uploadMedia = [ $storyMedia ];\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    /**"
+   },
+   {
+    "file": "/App/SocialNetworks/Facebook/Adapters/PostingDataAdapter.php",
+    "line": 209,
+    "code": "'url'   =>  $url,\n                    'path'  =>  $path,\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    private function createImageForStory($photoPath, $title): ?array"
+   },
+   {
+    "file": "/App/SocialNetworks/Twitter/Adapters/PostingDataAdapter.php",
+    "line": 36,
+    "code": "$postingData->firstComment = $this->getPostingDataFirstComment();\n\n        if (Settings::get('twitter_cut_post_text', true)) {\n            $postingData->message = TwitterAutoCut::cut($postingData->message, ! empty($postingData->link));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Twitter/Adapters/PostingDataAdapter.php",
+    "line": 102,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataFirstComment()"
+   },
+   {
+    "file": "/App/SocialNetworks/Email/Adapters/PostingDataAdapter.php",
+    "line": 35,
+    "code": "$postingData = new PostingData();\n\n        $postingData->segmentId = (int) ($this->scheduleObj->getChannel()->data_obj->segment_id ?? 0);\n        $postingData->subject   = $this->getPostingDataTitle();\n        $postingData->body      = $this->getPostingDataMessage();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle(): string"
+   },
+   {
+    "file": "/App/SocialNetworks/Tumblr/Adapters/PostingDataAdapter.php",
+    "line": 32,
+    "code": "$postingData->title = $this->getPostingDataTitle();\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->tags = $this->getPostingDataTags();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/Tumblr/Adapters/PostingDataAdapter.php",
+    "line": 113,
+    "code": "'url'   =>  $url,\n                    'path'  =>  $path\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataTags()"
+   },
+   {
+    "file": "/App/SocialNetworks/Odnoklassniki/Adapters/PostingDataAdapter.php",
+    "line": 31,
+    "code": "$postingData->channelId = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->channelType = $this->scheduleObj->getChannel()->channel_type;\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Odnoklassniki/Adapters/PostingDataAdapter.php",
+    "line": 101,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/WordPress/Adapters/PostingDataAdapter.php",
+    "line": 35,
+    "code": "$postingData->tags = $this->getPostingDataTags();\n        $postingData->categories = $this->getPostingDataCategories();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n        $postingData->postType = $this->getPostingDataPostType();\n        $postingData->preservePostType = $this->getPostingDataPreservePostType();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/WordPress/Adapters/PostingDataAdapter.php",
+    "line": 109,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataTags()"
+   },
+   {
+    "file": "/App/SocialNetworks/Bluesky/Adapters/PostingDataAdapter.php",
+    "line": 32,
+    "code": "$postingData->uploadMedia = $this->getPostingDataUploadMedia();\n        $postingData->firstComment = $this->getPostingDataFirstComment();\n        $postingData->link = $this->getPostingDataLink();\n        $this->fillLinkCardMetaFromPost($postingData);\n        $postingData->uploadMedia = $this->normalizeUploadMediaByPlatformRules($postingData->uploadMedia);\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    private function normalizeUploadMediaByPlatformRules(array $uploadMedia): array"
+   },
+   {
+    "file": "/App/SocialNetworks/Bluesky/Adapters/PostingDataAdapter.php",
+    "line": 135,
+    "code": "'width' => $width,\n                    'height' => $height,\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataFirstComment()"
+   },
+   {
+    "file": "/App/SocialNetworks/TruthSocial/Adapters/PostingDataAdapter.php",
+    "line": 46,
+    "code": "$cut = $cut - mb_strlen($postingData->link) - 1;\n            }\n\n            $postingData->message = Helper::cutText($postingData->message, $cut);\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/TruthSocial/Adapters/PostingDataAdapter.php",
+    "line": 112,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Instagram/Adapters/PostingDataAdapter.php",
+    "line": 59,
+    "code": "if (! $this->scheduleObj->readOnlyMode && $postingData->edge === 'story' && $postingData->uploadMedia[0]['type'] === 'video' && $this->getMethod() === 'cookie') {\n            throw new ScheduleShareException(fsp__('The cookie method doesn\\'t support sharing videos on stories'));\n        }\n\n        $postingData->uploadMedia = array_slice($postingData->uploadMedia, 0, 10);\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getEdge()"
+   },
+   {
+    "file": "/App/SocialNetworks/Instagram/Adapters/PostingDataAdapter.php",
+    "line": 147,
+    "code": "'url'   =>  $url,\n                    'path'  =>  $path,\n                ];\n            }\n        }\n\n        $mediaListToUpload = apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n\n        return $this->cropMedia($mediaListToUpload, $message, $link);\n    }"
+   },
+   {
+    "file": "/App/SocialNetworks/Mastodon/Adapters/PostingDataAdapter.php",
+    "line": 47,
+    "code": "if (mb_strlen($postingData->message, 'UTF-8') > $budget) {\n            // cutText() adds \"...\" after the cut; with no room even for that, the status carries only the link\n            $postingData->message = $budget >= 3 ? Helper::cutText($postingData->message, $budget - 3) : '';\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Mastodon/Adapters/PostingDataAdapter.php",
+    "line": 113,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Reddit/Adapters/PostingDataAdapter.php",
+    "line": 43,
+    "code": "$postingData->firstComment = $this->getPostingDataFirstComment();\n\n        if (empty($postingData->title) && ! $this->scheduleObj->readOnlyMode) {\n            throw new ScheduleShareException(fsp__('Post title can\\'t be empty.'));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/Reddit/Adapters/PostingDataAdapter.php",
+    "line": 136,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataFirstComment()"
+   },
+   {
+    "file": "/App/SocialNetworks/GoogleBusinessProfile/Adapters/PostingDataAdapter.php",
+    "line": 34,
+    "code": "$postingData->locationId = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->linkType = $this->getPostingDataLinkType();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/GoogleBusinessProfile/Adapters/PostingDataAdapter.php",
+    "line": 111,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/YoutubeShorts/Adapters/PostingDataAdapter.php",
+    "line": 33,
+    "code": "$postingData->firstComment = $this->getPostingDataFirstComment();\n\n        if (! $this->scheduleObj->readOnlyMode && empty($postingData->uploadMedia)) {\n            throw new ScheduleShareException(fsp__('A video is required to share a post on YouTube Shorts.'));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle(): string"
+   },
+   {
+    "file": "/App/SocialNetworks/YoutubeShorts/Adapters/PostingDataAdapter.php",
+    "line": 130,
+    "code": "'path'      => $path,\n                    'url'       => wp_get_attachment_url($mediaID),\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataFirstComment(): string"
+   },
+   {
+    "file": "/App/SocialNetworks/Medium/Adapters/PostingDataAdapter.php",
+    "line": 30,
+    "code": "$postingData->channelId = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->channelType = $this->scheduleObj->getChannel()->channel_type;\n        $postingData->title = $this->getPostingDataTitle();\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->tags = $this->getPostingDataTags();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/Blogger/Adapters/PostingDataAdapter.php",
+    "line": 32,
+    "code": "$postingData->isDraft   = $this->getPostingDataIsDraft();\n        $postingData->title     = $this->getPostingDataTitle();\n        $postingData->content   = $this->getPostingDataContent();\n        $postingData->labels    = $this->getPostingDataLabels();\n        $postingData->kind      = $this->getPostingDataIKind();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataIsDraft()"
+   },
+   {
+    "file": "/App/SocialNetworks/Youtube/Adapters/PostingDataAdapter.php",
+    "line": 30,
+    "code": "$postingData->message = $this->getPostingDataMessage();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        $postingData->uploadMedia = array_slice($postingData->uploadMedia, 0, 5, true);\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Youtube/Adapters/PostingDataAdapter.php",
+    "line": 81,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Webhook/Adapters/PostingDataAdapter.php",
+    "line": 36,
+    "code": "$postingData->method = $this->getPostingDataMethod();\n        $postingData->contentType = $this->getPostingDataContentType();\n        $postingData->headers = $this->getPostingDataHeaders();\n        $postingData->formData = $this->getPostingDataFormData();\n        $postingData->jsonData = $this->getPostingDataJsonData();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataUrl()"
+   },
+   {
+    "file": "/App/SocialNetworks/Flickr/Adapters/PostingDataAdapter.php",
+    "line": 37,
+    "code": "$this->applyPrivacySettings($postingData);\n\n        if (empty($postingData->uploadMedia) && ! $this->scheduleObj->readOnlyMode) {\n            throw new ScheduleShareException(fsp__('An image or video is required to post on Flickr'));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle(): string"
+   },
+   {
+    "file": "/App/SocialNetworks/Flickr/Adapters/PostingDataAdapter.php",
+    "line": 180,
+    "code": "'type' => $isVideo ? 'video' : 'image',\n                'path' => $path,\n                'url'  => $url,\n            ];\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Plurk/Adapters/PostingDataAdapter.php",
+    "line": 29,
+    "code": "{\n        $postingData = new PostingData();\n\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->qualifier = $this->getPostingDataQualifier();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Threads/Adapters/PostingDataAdapter.php",
+    "line": 35,
+    "code": "$postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        if (Settings::get('threads_cut_post_text', true)) {\n            $postingData->message = Helper::cutText($postingData->message, 497);\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Threads/Adapters/PostingDataAdapter.php",
+    "line": 87,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n\n    public function getPostingDataLink()"
+   },
+   {
+    "file": "/App/SocialNetworks/Discord/Adapters/PostingDataAdapter.php",
+    "line": 28,
+    "code": "$postingData = new PostingData();\n\n        $postingData->channelId         = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->message           = $this->getPostingDataMessage();\n        $postingData->uploadMedia       = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Discord/Adapters/PostingDataAdapter.php",
+    "line": 83,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Telegram/Adapters/PostingDataAdapter.php",
+    "line": 32,
+    "code": "$postingData->silent            = $this->getPostingDataSilent();\n        $postingData->uploadMedia       = $this->getPostingDataUploadMedia();\n        $postingData->addReadMoreBtn    = $this->getPostingDataAddReadMoreBtn();\n        $postingData->readMoreBtnUrl    = $this->getPostingDataLink();\n        $postingData->readMoreBtnText   = $this->getPostingDataAddReadMoreBtnText();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Telegram/Adapters/PostingDataAdapter.php",
+    "line": 122,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        $mediaListToUpload = apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n\n        // Telegram shows a 320x320 frame when it cannot read the size itself (moov atom at the end), so it is sent along.\n        // Read after the filter, so a watermarked file is the one measured."
+   },
+   {
+    "file": "/App/SocialNetworks/Tiktok/Adapters/PostingDataAdapter.php",
+    "line": 50,
+    "code": "$postingData->promotionalContentType = $this->getPostingDataPromotionalContentType();\n\n        if (! $this->scheduleObj->readOnlyMode && empty($postingData->uploadMedia)) {\n            throw new ScheduleShareException(fsp__('An image/video is required to share a post on Tiktok.'));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/Tiktok/Adapters/PostingDataAdapter.php",
+    "line": 113,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        $mediaListToUpload = apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n\n        return $this->cropMedia($mediaListToUpload);\n    }"
+   },
+   {
+    "file": "/App/SocialNetworks/Linkedin/Adapters/PostingDataAdapter.php",
+    "line": 34,
+    "code": "$postingData->message = $this->getPostingDataMessage();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        $postingData->uploadMedia = array_slice($postingData->uploadMedia, 0, 20);\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Linkedin/Adapters/PostingDataAdapter.php",
+    "line": 125,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Xing/Adapters/PostingDataAdapter.php",
+    "line": 32,
+    "code": "$postingData->remoteId = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->visibility = $this->scheduleObj->getSchedule()->customization_data_obj->visibility ?? 'public';\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Xing/Adapters/PostingDataAdapter.php",
+    "line": 102,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Pinterest/Adapters/PostingDataAdapter.php",
+    "line": 39,
+    "code": "$postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        if (empty($postingData->uploadMedia) && ! $this->scheduleObj->readOnlyMode) {\n            throw new ScheduleShareException(fsp__('An image is required to pin on board'));\n        }\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataTitle()"
+   },
+   {
+    "file": "/App/SocialNetworks/Pinterest/Adapters/PostingDataAdapter.php",
+    "line": 144,
+    "code": "'type'  =>  $mimeType,\n                'path'  =>  $path,\n                'url'   =>  $url\n            ];\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   },
+   {
+    "file": "/App/SocialNetworks/Vk/Adapters/PostingDataAdapter.php",
+    "line": 31,
+    "code": "$postingData->ownerId = $this->scheduleObj->getChannel()->remote_id;\n        $postingData->ownerType = $this->scheduleObj->getChannel()->channel_type;\n        $postingData->message = $this->getPostingDataMessage();\n        $postingData->link = $this->getPostingDataLink();\n        $postingData->uploadMedia = $this->getPostingDataUploadMedia();\n\n        return apply_filters('fsp_schedule_posting_data', $postingData, $this->scheduleObj);\n    }\n\n    public function getPostingDataMessage()"
+   },
+   {
+    "file": "/App/SocialNetworks/Vk/Adapters/PostingDataAdapter.php",
+    "line": 99,
+    "code": "'path'  =>  $path,\n                    'url'   =>  $url\n                ];\n            }\n        }\n\n        return apply_filters('fsp_schedule_media_list_to_upload', $mediaListToUpload, $this->scheduleObj);\n    }\n}"
+   }
   ],
   "fsp_thumbnail_calls": {
    "/App/Watermark/Api/Api.php": [
