@@ -165,3 +165,13 @@ lazy-loader's grey SVG placeholder as a "broken image" — the real source is in
 
 Verified 2026-09-01: 100/100 live listings have a logo assigned, all logo
 files return 200, homepage has no dead links.
+
+## Job share pictures (FS Poster)
+
+FS Poster used to upload each job's featured image, often a ~150px company logo that LinkedIn
+stretched into a blurry square. Code Snippets entry "TJ360 - job share cards"
+(`snippets/job_share_cards.php`, deployed by `site_ops.py share-cards-preview`) draws a sharp
+1200x627 card per job in `uploads/tj360-share/` and swaps it into FS Poster's upload list through
+the `fsp_schedule_media_list_to_upload` filter, for job listings only. Featured images on the site
+are not touched. Switch: `share-cards-live` / `share-cards-off` (option `tj360_share_cards_live`).
+Change the drawing: edit the PHP, bump `TJ360_SC_REV`, run `share-cards-preview`.
