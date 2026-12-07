@@ -67,6 +67,73 @@ def _write(path, data):
 # ------------------------------------------------------------ Search Console --
 
 
+def _sitemap_sample(n):
+    """An even sample of n URLs across every sitemap in the Rank Math index (public URLs only)."""
+    import re as _re
+    base = os.getenv("TECHJOBS_WP_URL", "https://www.techjobs360.com").rstrip("/")
+    ua = {"User-Agent": "Mozilla/5.0 (compatible; tj360-reporter)"}
+    idx = requests.get(base + "/sitemap_index.xml", headers=ua, timeout=60).text
+    groups = {}
+    for loc in _re.findall(r"<loc>\s*(.*?)\s*</loc>", idx):
+        for _ in range(3):
+            try:
+                body = requests.get(loc, headers=ua, timeout=60)
+                if body.status_code == 200:
+                    kind = _re.sub(r"\d*\.xml$", "", loc.rsplit("/", 1)[-1])
+                    groups.setdefault(kind, []).extend(_re.findall(r"<loc>\s*(.*?)\s*</loc>", body.text))
+                    break
+            except Exception:
+                pass
+    # Job pages get most of the sample; every other kind at least a few.
+    out, kinds = [], sorted(groups)
+    quota = {k: (int(n * 0.6) if k.startswith("job_listing-") else max(5, int(n * 0.4 / max(1, len(kinds) - 1)))) for k in kinds}
+    for k in kinds:
+        urls = groups[k]
+        step = max(1, len(urls) // max(1, quota[k]))
+        out += [(k, u) for u in urls[::step][:quota[k]]]
+    return out, {k: len(v) for k, v in groups.items()}
+
+
+def gsc_coverage(h, site, n):
+    """Search Console's Pages report, rebuilt from URL Inspection on a sample of n sitemap URLs.
+    Saves counts per coverage state, per sitemap kind, and example URLs for each problem state."""
+    sample, sizes = _sitemap_sample(n)
+    rows = []
+    for kind, u in sample:
+        r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=h,
+                          json={"inspectionUrl": u, "siteUrl": site}, timeout=60)
+        if r.status_code != 200:
+            rows.append({"kind": kind, "url": u, "coverage": f"error HTTP {r.status_code}"})
+            if r.status_code in (401, 403, 429):
+                break
+            continue
+        ir = r.json().get("inspectionResult", {})
+        ix = ir.get("indexStatusResult", {})
+        rich = ir.get("richResultsResult", {})
+        rows.append({"kind": kind, "url": u, "coverage": ix.get("coverageState"), "verdict": ix.get("verdict"),
+                     "fetch": ix.get("pageFetchState"), "robots": ix.get("robotsTxtState"),
+                     "last_crawl": ix.get("lastCrawlTime"), "google_canonical": ix.get("googleCanonical"),
+                     "user_canonical": ix.get("userCanonical"), "sitemaps": ix.get("sitemap"),
+                     "referring": (ix.get("referringUrls") or [])[:3],
+                     "rich": rich.get("verdict"),
+                     "rich_issues": sorted({i.get("issueMessage") for d in rich.get("detectedItems", []) for it in d.get("items", []) for i in it.get("issues", [])})})
+    by_state, by_kind = {}, {}
+    for x in rows:
+        by_state[x["coverage"]] = by_state.get(x["coverage"], 0) + 1
+        by_kind.setdefault(x["kind"], {}).setdefault(x["coverage"], 0)
+        by_kind[x["kind"]][x["coverage"]] += 1
+    issues = {}
+    for x in rows:
+        for i in x.get("rich_issues") or []:
+            issues[i] = issues.get(i, 0) + 1
+    from datetime import datetime, timezone
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "site": site,
+           "sitemap_sizes": sizes, "inspected": len(rows), "by_state": by_state, "by_kind": by_kind,
+           "rich_result_issues": issues, "pages": rows}
+    _write(os.path.join("stats", "gsc_coverage.json"), out)
+    log(f"Coverage sample: {len(rows)} URLs: {by_state}")
+
+
 def _inspect_job_urls(h, site, n_new=10, n_old=10):
     """Does Google know our job pages? URL Inspection (read-only) on the newest India listings and on the
     first job pages sent to the Indexing API (mid Nov). Quota is 2,000 a day; this uses 20."""
@@ -160,6 +227,12 @@ def export_gsc(token):
                             "indexed": sum(int(c.get("indexed", 0)) for c in s.get("contents", []))} for s in sm]
     except Exception as e:  # report, don't fail the export
         out["sitemaps"] = f"unavailable ({str(e)[:80]})"
+    n_cov = int(os.getenv("GSC_INSPECT_N") or 0)
+    if n_cov:
+        try:
+            gsc_coverage(h, site, n_cov)
+        except Exception as e:  # report, don't fail the export
+            log(f"Coverage sample failed: {e}")
     try:
         out["url_inspection"] = _inspect_job_urls(h, site)
     except Exception as e:  # report, don't fail the export

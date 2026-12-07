@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, schema-check, remote-location-fix, sitemap-check, indexing-check]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage]
         default: report
       apify_days:
         description: 'apify-days only: JSON list of scrape days to set'
@@ -63,7 +63,7 @@ jobs:
           PYTHONUNBUFFERED: '1'
         run: |
           TASK="${{ inputs.task || 'report' }}"
-          if [ "$TASK" = "analytics" ]; then exit 0; fi   # handled by the next step
+          if [ "$TASK" = "analytics" ] || [ "$TASK" = "gsc-coverage" ]; then exit 0; fi   # handled by the next step
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
@@ -76,7 +76,7 @@ jobs:
       # for tj360-reporter (read-only). Only this repository is allowed.
       - name: Sign in to Google (keyless)
         id: gauth
-        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' || inputs.task == 'indexing-check' }}
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' || inputs.task == 'indexing-check' || inputs.task == 'gsc-coverage' }}
         continue-on-error: true
         uses: google-github-actions/auth@v2
         with:
@@ -86,12 +86,13 @@ jobs:
           access_token_scopes: https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly
 
       - name: Export Search Console and Analytics
-        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' || inputs.task == 'indexing-check' }}
+        if: ${{ github.event_name == 'schedule' || inputs.task == 'report' || inputs.task == 'analytics' || inputs.task == 'indexing-check' || inputs.task == 'gsc-coverage' }}
         continue-on-error: true
         env:
           GOOGLE_ACCESS_TOKEN: ${{ steps.gauth.outputs.access_token }}
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || '338943781' }}
+          GSC_INSPECT_N: ${{ inputs.task == 'gsc-coverage' && '400' || '' }}
           PYTHONUNBUFFERED: '1'
         run: python analytics_export.py
 
