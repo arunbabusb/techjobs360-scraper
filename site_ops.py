@@ -3672,8 +3672,12 @@ def noindex_check(_args):
     idx = get(base + "/sitemap_index.xml")
     post_maps = [html.unescape(x) for x in re.findall(r"<loc>\s*(.*?)\s*</loc>", idx) if "/post-sitemap" in x]
     urls = []
+    missing = []
     for m in post_maps:
-        urls += [html.unescape(u) for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", get(m))]
+        try:
+            urls += [html.unescape(u) for u in re.findall(r"<loc>\s*(.*?)\s*</loc>", get(m))]
+        except urllib.error.HTTPError as e:
+            missing.append({"sitemap": m, "status": e.code})
     step = max(1, len(urls) // 40)
     rows = []
     for u in urls[::step][:40]:
@@ -3696,6 +3700,7 @@ def noindex_check(_args):
             except Exception as e:
                 heads[label] = {"error": str(e)[:120]}
     out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "headers": heads,
+           "post_sitemaps": len(post_maps), "post_sitemaps_missing": missing,
            "post_sitemap_urls": len(urls), "sampled": len(rows),
            "noindex_in_sample": sum(1 for r in rows if "noindex" in (r.get("robots") or "")), "pages": rows}
     snippets, _ = _req("GET", "/code-snippets/v1/snippets")
