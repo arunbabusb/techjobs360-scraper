@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-07T04:22:40+00:00",
+ "checked_at": "2026-12-07T06:19:04+00:00",
  "snippets": [
   {
    "id": 204,
@@ -101,5 +101,114 @@
    "name": "Instant Indexing",
    "version": "1.1.22"
   }
- ]
+ ],
+ "instant_indexing": {
+  "settings_keys": [
+   "json_key",
+   "post_types",
+   "bing_post_types",
+   "indexnow_api_key"
+  ],
+  "json_key_set": true,
+  "json_key_valid": true,
+  "json_key_type": "service_account",
+  "json_key_robot": "techjobs360-indexing@nomadic-basis-464307-h9.iam.gserviceaccount.com",
+  "json_key_project": "nomadic-basis-464307-h9",
+  "post_types": [
+   "job_listing"
+  ],
+  "bing_post_types": [
+   "post",
+   "page"
+  ],
+  "indexnow_key_set": true,
+  "tj360_giapi_count": {
+   "day": "2026-12-06",
+   "n": 111
+  },
+  "tj360_giapi_since": "1796251248",
+  "options": [
+   {
+    "name": "rank_math_indexnow_log",
+    "bytes": 17838,
+    "entries": 100
+   },
+   {
+    "name": "google_indexing_api_license",
+    "bytes": 32,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_activation",
+    "bytes": 0,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_key",
+    "bytes": 53,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_email",
+    "bytes": 20,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_on",
+    "bytes": 1,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_merge",
+    "bytes": 8,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_logs",
+    "bytes": 0,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_about",
+    "bytes": 0,
+    "entries": null
+   },
+   {
+    "name": "google_indexing_api_log",
+    "bytes": 3604,
+    "entries": 30
+   },
+   {
+    "name": "google_indexing_api",
+    "bytes": 0,
+    "entries": null
+   },
+   {
+    "name": "resume_manager_discourage_resume_search_indexing",
+    "bytes": 1,
+    "entries": null
+   },
+   {
+    "name": "giapi_requests",
+    "bytes": 11449,
+    "entries": 4
+   },
+   {
+    "name": "giapi_auto_submissions",
+    "bytes": 13068,
+    "entries": 100
+   },
+   {
+    "name": "tj360_giapi_since",
+    "bytes": 10,
+    "entries": null
+   },
+   {
+    "name": "tj360_giapi_count",
+    "bytes": 48,
+    "entries": 2
+   }
+  ]
+ },
+ "temp_snippet": "#378 deactivated"
 }
