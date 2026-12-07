@@ -3312,9 +3312,28 @@ def remote_location_fix(args):
     the countries named in "Remote (...)". Old code saved to backups/snippets/ first. Undo: paste it back."""
     snip, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
     code = snip.get("code") or ""
+
+    def save(c):
+        # Code Snippets can save new code as inactive; activate it in a second call (same as single-jobposting).
+        _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"code": c, "active": True})
+        b, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
+        if not b.get("active"):
+            _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"active": True})
+            b, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
+        return b
+
     if "Remote (Romania)" in code:
-        log("Already applied."); return
+        if not snip.get("active"):
+            back = save(code)
+            log(f"Already applied; snippet re-activated: active={back.get('active')}.")
+        else:
+            log("Already applied and active.")
+        schema_check(args)
+        return
     if code.count(JP_ANCHOR) != 1:
+        if not snip.get("active"):
+            back = save(code)
+            log(f"Snippet was inactive; re-activated as is: active={back.get('active')}.")
         raise SystemExit(f"Anchor found {code.count(JP_ANCHOR)} times in live snippet {JP_SNIPPET_ID}; not changing it.")
     os.makedirs("backups/snippets", exist_ok=True)
     day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -3323,10 +3342,11 @@ def remote_location_fix(args):
     new = code.replace(JP_ANCHOR, JP_INSERT + JP_ANCHOR, 1)
     if args.dry_run:
         log("Dry run: change prepared, not saved."); return
-    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"code": new})
-    back, _ = _req("GET", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}")
+    back = save(new)
+    log(f"Saved: active={back.get('active')}, changed={'Remote (Romania)' in (back.get('code') or '')}, error={back.get('code_error')}")
     if not back.get("active") or "Remote (Romania)" not in (back.get("code") or ""):
-        _req("POST", f"/code-snippets/v1/snippets/{JP_SNIPPET_ID}", {"code": code})
+        again = save(code)
+        log(f"Restored old code: active={again.get('active')}")
         raise SystemExit("Snippet came back inactive or unchanged; old code restored.")
     log(f"Snippet {JP_SNIPPET_ID} updated and active.")
     purge_cache(args)
