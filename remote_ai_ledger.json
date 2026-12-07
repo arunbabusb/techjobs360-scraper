@@ -485,8 +485,9 @@
   "listing": 188700,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-07",
   "src": "emp:prolific",
-  "status": "live",
+  "status": "retired",
   "title": "Participant Recruitment Partner/Sourcer",
   "v": 3
  },
@@ -1974,6 +1975,15 @@
   "title": "Arts & Design Expert",
   "v": 4
  },
+ "list_AAABoKOQcWLb5MeHmbFGHq7W": {
+  "listing": 191130,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Humanities Expert",
+  "v": 4
+ },
  "list_AAABoKOQo_tcpjmZ2_xLb7qN": {
   "listing": 188309,
   "post": 188307,
@@ -2588,10 +2598,20 @@
   "listing": 188376,
   "post": 188374,
   "published": "2026-11-21",
+  "retired": "2026-12-07",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Luxury Automotive Strategy Expert",
   "v": 3
+ },
+ "list_AAABoZ5Af5H0GMoyXaBBDKW2": {
+  "listing": 191131,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Open Source Maintainer / Core Contributor \u2013 Software Engineer",
+  "v": 4
  },
  "list_AAABoZp0wzuyh1qXnV5ADJMG": {
   "listing": 188382,
@@ -2655,6 +2675,69 @@
   "status": "live",
   "title": "Mechanical Engineer Reviewer",
   "v": 3
+ },
+ "list_AAABoa1gUkpcGLZXlqdBXK5J": {
+  "listing": 191139,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Commercial Video Editor & Post-Production Lead (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1r0Q2Xlj69bvJGq7d-": {
+  "listing": 191137,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Brand & Advertising Art Director (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1r6s480sXRHpNIq6eg": {
+  "listing": 191136,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Editorial, Deck & Document Designer (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1rvJBdN-DTyENP7KJ4": {
+  "listing": 191138,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Motion Designer & Creative Technologist (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1sCbPwvr1_PhpCHLux": {
+  "listing": 191135,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "3D Generalist: Modeling, Rigging & Animation (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1sG_xxohFZc4dMB4BX": {
+  "listing": 191134,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Architectural & Interior Visualization Specialist (AI Evaluation)",
+  "v": 4
+ },
+ "list_AAABoa1sLA0lq8iNfmRFUqbI": {
+  "listing": 191133,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Music Producer & Audio Post Specialist (AI Evaluation)",
+  "v": 4
  },
  "list_AAABoaOWz1A9HHs5C2VDcas_": {
   "listing": 188793,
@@ -2931,8 +3014,9 @@
   "listing": 189451,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-07",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Sales Manager \u2013 AI Training Specialist",
   "v": 4
  },
@@ -2949,8 +3033,9 @@
   "listing": 188760,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-07",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "AI Evaluation Rubric Reviewer",
   "v": 3
  },
@@ -3266,6 +3351,33 @@
   "src": "mercor",
   "status": "live",
   "title": "HR & Staffing Experts",
+  "v": 4
+ },
+ "list_AAABokLSVdph0_wXOZNH5oow": {
+  "listing": 191141,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Staff Oracle Fusion Financials Lead, Record to Report & Accounting Hub",
+  "v": 4
+ },
+ "list_AAABokLUcCuCxi3HgKhFx4D-": {
+  "listing": 191140,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Staff Oracle Fusion Order-to-Cash Lead (Subscription Billing Integration)",
+  "v": 4
+ },
+ "list_AAABokLUeHpQiiaTfDVIuYtS": {
+  "listing": 191132,
+  "post": null,
+  "published": "2026-12-07",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Oracle EPM Cloud Implementation Lead (FCCS, ARCS, EDMCS)",
   "v": 4
  }
 }
