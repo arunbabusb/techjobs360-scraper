@@ -21,11 +21,37 @@ except ImportError:
                     k, v = line.split("=", 1)
                     os.environ.setdefault(k.strip(), v.strip("\"'"))
 
-WP_URL      = (os.getenv("TECHJOBS_WP_URL") or "https://www.techjobs360.com").strip()
-WP_USERNAME = (os.getenv("TECHJOBS_WP_USERNAME") or "admin").strip()
-# No fallback: a password written here is readable by anyone with the repo.
-WP_APP_PASS = (os.getenv("TECHJOBS_WP_APP_PASSWORD") or "").strip()
-INDEXNOW_KEY = (os.getenv("INDEXNOW_KEY") or "45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d").strip()
+def _first_env(*names, default=""):
+    for n in names:
+        v = os.getenv(n, "").strip()
+        if v:
+            return v
+    return default
+
+
+WP_URL      = _first_env("TECHJOBS_WP_URL", "WP_URL", default="https://www.techjobs360.com")
+WP_USERNAME = _first_env("TECHJOBS_WP_USERNAME", "WP_USERNAME", default="admin")
+WP_APP_PASS = _first_env(
+    "TECHJOBS_WP_APP_PASSWORD", "WP_APP_PASS", "WP_APP_PASSWORD", "WORDPRESS_APP_PASSWORD",
+)
+INDEXNOW_KEY = _first_env("INDEXNOW_KEY", default="45d7b3c29f8e4a1b8c2d6e7f0a9b3c4d")
+TELEGRAM_BOT_TOKEN = _first_env("TELEGRAM_BOT_TOKEN", "TG_BOT_TOKEN")
+TELEGRAM_CHAT_ID   = _first_env("TELEGRAM_CHAT_ID", "TG_CHAT_ID")
+
+
+def credential_report():
+    """Which credentials resolved — names and presence only, never values.
+
+    Printed at the start of a run so a failure caused by a misnamed secret is
+    obvious from the log instead of surfacing as an opaque 401 later on.
+    """
+    return {
+        "wp_url": WP_URL,
+        "wp_username": WP_USERNAME,
+        "wp_app_password": "set" if WP_APP_PASS else "MISSING",
+        "indexnow_key": "set" if INDEXNOW_KEY else "not set (optional)",
+        "telegram": "set" if TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID else "not set (optional)",
+    }
 
 def log(msg):
     try:

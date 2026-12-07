@@ -32,9 +32,10 @@ jobs:
 
       - name: Run Daily News Bot
         env:
-          WP_URL: ${{ secrets.WP_URL }}
-          WP_USERNAME: ${{ secrets.WP_USERNAME }}
-          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD }}
+          WP_URL: ${{ secrets.WP_URL || secrets.TECHJOBS_WP_URL }}
+          WP_USERNAME: ${{ secrets.WP_USERNAME || secrets.TECHJOBS_WP_USERNAME }}
+          WP_APP_PASSWORD: ${{ secrets.WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WORDPRESS_APP_PASSWORD }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD || secrets.WP_APP_PASS || secrets.WP_APP_PASSWORD }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python daily_news_bot.py
