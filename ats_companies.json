@@ -853,5 +853,29 @@
     "name": "handshake",
     "ats": "ashby",
     "token": "handshake"
+  },
+  {
+    "name": "freehand",
+    "ats": "ashby",
+    "token": "freehand",
+    "_total_jobs": 13,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "triomics",
+    "ats": "ashby",
+    "token": "triomics",
+    "_total_jobs": 11,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
+  },
+  {
+    "name": "pingidentity",
+    "ats": "greenhouse",
+    "token": "pingidentity",
+    "_total_jobs": 68,
+    "_india_tech_jobs": 3,
+    "_source": "vc-board"
   }
 ]
