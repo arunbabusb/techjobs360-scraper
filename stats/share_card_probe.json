@@ -1,0 +1,209 @@
+{
+ "checked_at": "2026-12-07T07:02:30+00:00",
+ "site": {
+  "gd": {
+   "GD Version": "2.3.3",
+   "FreeType Support": true,
+   "FreeType Linkage": "with freetype",
+   "GIF Read Support": true,
+   "GIF Create Support": true,
+   "JPEG Support": true,
+   "PNG Support": true,
+   "WBMP Support": true,
+   "XPM Support": true,
+   "XBM Support": true,
+   "WebP Support": true,
+   "BMP Support": true,
+   "AVIF Support": true,
+   "TGA Read Support": true,
+   "JIS-mapped Japanese Font Support": false
+  },
+  "imagick": false,
+  "fonts": [
+   "/usr/share/fonts/google-droid/DroidSansArmenian.ttf",
+   "/usr/share/fonts/google-droid/DroidSans.ttf",
+   "/usr/share/fonts/google-droid/DroidSansDevanagari-Regular.ttf",
+   "/usr/share/fonts/google-droid/DroidSansGeorgian.ttf",
+   "/usr/share/fonts/google-droid/DroidSansArabic.ttf",
+   "/usr/share/fonts/google-droid/DroidSansTamil-Bold.ttf",
+   "/usr/share/fonts/google-droid/DroidSansEthiopic-Bold.ttf",
+   "/usr/share/fonts/google-droid/DroidSans-Bold.ttf",
+   "/usr/share/fonts/google-droid/DroidSansEthiopic-Regular.ttf",
+   "/usr/share/fonts/google-droid/DroidSansJapanese.ttf",
+   "/usr/share/fonts/google-droid/DroidSansHebrew-Regular.ttf",
+   "/usr/share/fonts/google-droid/DroidSansThai.ttf",
+   "/usr/share/fonts/google-droid/DroidSansHebrew-Bold.ttf",
+   "/usr/share/fonts/google-droid/DroidSansTamil-Regular.ttf",
+   "/usr/share/fonts/google-droid/DroidSansFallback.ttf",
+   "/usr/share/fonts/dejavu/DejaVuSansMono-BoldOblique.ttf",
+   "/usr/share/fonts/dejavu/DejaVuSansMono.ttf",
+   "/usr/share/fonts/dejavu/DejaVuSansMono-Oblique.ttf",
+   "/usr/share/fonts/dejavu/DejaVuSansMono-Bold.ttf",
+   "/usr/share/fonts/urw-base35/NimbusMonoPS-Bold.otf",
+   "/usr/share/fonts/urw-base35/NimbusMonoPS-Italic.otf",
+   "/usr/share/fonts/urw-base35/D050000L.otf",
+   "/usr/share/fonts/urw-base35/Z003-MediumItalic.otf",
+   "/usr/share/fonts/urw-base35/URWBookman-Demi.otf",
+   "/usr/share/fonts/urw-base35/URWGothic-Book.otf",
+   "/usr/share/fonts/urw-base35/URWBookman-DemiItalic.otf",
+   "/usr/share/fonts/urw-base35/C059-Italic.otf",
+   "/usr/share/fonts/urw-base35/NimbusMonoPS-Regular.otf",
+   "/usr/share/fonts/urw-base35/URWGothic-BookOblique.otf",
+   "/usr/share/fonts/urw-base35/NimbusSansNarrow-Regular.otf",
+   "/usr/share/fonts/urw-base35/NimbusSans-Regular.otf",
+   "/usr/share/fonts/urw-base35/URWBookman-Light.otf",
+   "/usr/share/fonts/urw-base35/NimbusRoman-Regular.otf",
+   "/usr/share/fonts/urw-base35/NimbusSans-Bold.otf",
+   "/usr/share/fonts/urw-base35/NimbusMonoPS-BoldItalic.otf",
+   "/usr/share/fonts/urw-base35/NimbusRoman-BoldItalic.otf",
+   "/usr/share/fonts/urw-base35/P052-Bold.otf",
+   "/usr/share/fonts/urw-base35/NimbusSansNarrow-BoldOblique.otf",
+   "/usr/share/fonts/urw-base35/URWBookman-LightItalic.otf",
+   "/usr/share/fonts/urw-base35/URWGothic-DemiOblique.otf"
+  ],
+  "upload_dir_writable": true,
+  "fsp_hooks": [
+   "fsp_ai_image_generator",
+   "fsp_schedule_posting_data",
+   "fsp_schedule_post_content",
+   "fsp_schedule_post_link",
+   "fsp_schedule_media_list_to_upload",
+   "fsp_channel_custom_post_data",
+   "fsp_long_running_schedule_ids",
+   "fsp_before_create_schedules",
+   "fsp_can_create_schedules",
+   "fsp_can_reschedule_schedules",
+   "fsp_share_schedule_dispatch",
+   "fsp_share_post",
+   "fsp_schedule_failed",
+   "fsp_schedule_posted",
+   "fsp_before_reschedule_schedules",
+   "fsp_get_shared_post_link"
+  ],
+  "fsp_thumbnail_calls": {
+   "/App/Watermark/Api/Api.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/AI/App/Listener.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Facebook/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Twitter/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Tumblr/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Odnoklassniki/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/WordPress/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Bluesky/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/TruthSocial/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Instagram/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Mastodon/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Reddit/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/GoogleBusinessProfile/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/YoutubeShorts/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Youtube/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Flickr/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Threads/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Discord/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Telegram/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Tiktok/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Linkedin/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Xing/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Pinterest/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/SocialNetworks/Vk/Adapters/PostingDataAdapter.php": [
+    "wp_get_attachment_url"
+   ],
+   "/App/Providers/Helpers/WPPostThumbnail.php": [
+    "wp_get_attachment_url"
+   ]
+  },
+  "channels": {
+   "13": {
+    "custom_post_data.upload_media": true,
+    "custom_post_data.upload_media_type": "featured_image",
+    "custom_post_data.attach_link": false
+   },
+   "14": {
+    "custom_post_data.upload_media": true,
+    "custom_post_data.upload_media_type": "featured_image",
+    "custom_post_data.attach_link": true
+   },
+   "15": {
+    "custom_post_data.attach_link": true,
+    "custom_post_data.upload_media": true,
+    "custom_post_data.upload_media_type": "featured_image"
+   },
+   "16": {
+    "custom_post_data.upload_media": true,
+    "custom_post_data.upload_media_type": "featured_image",
+    "custom_post_data.attach_link": true
+   },
+   "17": {
+    "custom_post_data.attach_link": true,
+    "custom_post_data.upload_media": true,
+    "custom_post_data.upload_media_type": "featured_image"
+   }
+  },
+  "fsp_settings": {
+   "fsp_auto_share_delay": "30",
+   "fsp_enable_post_interval": "1",
+   "fsp_fb_media_type_to_upload": "featured_image",
+   "fsp_fb_post_media_type_to_upload": "featured_image",
+   "fsp_fb_post_upload_media": "0",
+   "fsp_fb_upload_media": "1",
+   "fsp_instagram_feed_image_background_color": "ffffff",
+   "fsp_instagram_feed_image_mode": "fit_with_background",
+   "fsp_instagram_media_type_to_upload": "featured_image",
+   "fsp_linkedin_media_type_to_upload": "featured_image",
+   "fsp_linkedin_upload_media": "1",
+   "fsp_mastodon_media_type_to_upload": "featured_image",
+   "fsp_mastodon_upload_media": "0",
+   "fsp_post_interval": "120",
+   "fsp_telegram_media_type_to_upload": "featured_image",
+   "fsp_telegram_upload_media": "1",
+   "fsp_threads_media_type_to_upload": "featured_image",
+   "fsp_threads_upload_media": "1"
+  }
+ },
+ "temp_snippet": "#379 deactivated"
+}
