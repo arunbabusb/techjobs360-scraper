@@ -3408,6 +3408,51 @@ def sitemap_check(_args):
         f"{sum(p.get('in_sitemap', False) for p in pages)}/{len(pages)}")
 
 
+IDX_FACTS_NAME = "TJ360 - temporary indexing settings check"
+IDX_FACTS_CODE = r"""/**
+ * TEMPORARY (site_ops.py indexing-check). Admins only, read-only. Reports FACTS about the
+ * Instant Indexing settings (is a Google key set, which robot, which post types), never the key.
+ * The same run deactivates this snippet.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/indexing-facts', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            global $wpdb;
+            $o   = get_option( 'rank-math-options-instant-indexing', array() );
+            $o   = is_array( $o ) ? $o : array();
+            $raw = isset( $o['json_key'] ) ? (string) $o['json_key'] : '';
+            $j   = $raw ? json_decode( $raw, true ) : null;
+            $facts = array(
+                'settings_keys'      => array_keys( $o ),
+                'json_key_set'       => '' !== trim( $raw ),
+                'json_key_valid'     => is_array( $j ),
+                'json_key_type'      => is_array( $j ) && isset( $j['type'] ) ? $j['type'] : null,
+                'json_key_robot'     => is_array( $j ) && isset( $j['client_email'] ) ? $j['client_email'] : null,
+                'json_key_project'   => is_array( $j ) && isset( $j['project_id'] ) ? $j['project_id'] : null,
+                'post_types'         => isset( $o['post_types'] ) ? $o['post_types'] : null,
+                'bing_post_types'    => isset( $o['bing_post_types'] ) ? $o['bing_post_types'] : null,
+                'indexnow_key_set'   => ! empty( $o['indexnow_api_key'] ) || (bool) get_option( 'rank_math_indexnow_api_key' ),
+                'tj360_giapi_count'  => get_option( 'tj360_giapi_count' ),
+                'tj360_giapi_since'  => get_option( 'tj360_giapi_since' ),
+            );
+            // Other indexing options: name and size only, plus entry counts for list-like logs.
+            $rows = $wpdb->get_results( "SELECT option_name, LENGTH(option_value) AS len FROM {$wpdb->options} WHERE option_name LIKE '%giapi%' OR option_name LIKE '%instant%index%' OR option_name LIKE '%indexnow%' OR option_name LIKE '%indexing%'", ARRAY_A );
+            $facts['options'] = array();
+            foreach ( (array) $rows as $r ) {
+                if ( false !== strpos( $r['option_name'], 'rank-math-options-instant-indexing' ) ) { continue; }
+                $v = get_option( $r['option_name'] );
+                $facts['options'][] = array( 'name' => $r['option_name'], 'bytes' => (int) $r['len'],
+                    'entries' => is_array( $v ) ? count( $v ) : null );
+            }
+            return $facts;
+        },
+    ) );
+} );
+"""
+
+
 def indexing_check(_args):
     """Read-only: the live code of every snippet that talks to Google's Indexing API or IndexNow, and the
     indexing plugins' state. -> stats/indexing_check.json"""
@@ -3434,6 +3479,12 @@ def indexing_check(_args):
         out["plugins"] = [p for p in plugins if "index" in (p.get("name") or "").lower()]
     except urllib.error.HTTPError as e:
         out["plugins"] = f"unavailable (HTTP {e.code})"
+    try:
+        out["instant_indexing"], out["temp_snippet"] = _with_temp_snippet(
+            IDX_FACTS_NAME, IDX_FACTS_CODE, "Temporary read-only indexing settings check. Safe to delete.",
+            lambda: _req("GET", "/tj360/v1/indexing-facts")[0])
+    except Exception as e:
+        out["instant_indexing"] = f"unavailable ({str(e)[:160]})"
     with open(os.path.join(os.path.dirname(STATS_PATH), "indexing_check.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     log(f"{len(out['snippets'])} indexing snippets; plugins: {out['plugins']}")
