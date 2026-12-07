@@ -66,6 +66,49 @@ def _write(path, data):
 
 # ------------------------------------------------------------ Search Console --
 
+
+def _inspect_job_urls(h, site, n_new=10, n_old=10):
+    """Does Google know our job pages? URL Inspection (read-only) on the newest India listings and on the
+    first job pages sent to the Indexing API (mid Nov). Quota is 2,000 a day; this uses 20."""
+    urls = []
+    try:
+        jobs = json.load(open(os.path.join("stats", "new_jobs.json"), encoding="utf-8")).get("jobs", [])
+        urls += [j["link"] for j in jobs if "Worldwide Remote Jobs" not in (j.get("categories") or [])][:n_new]
+    except Exception:
+        pass
+    try:
+        sent = json.load(open(os.path.join("stats", "indexing_state.json"), encoding="utf-8"))
+        urls += [u for u, kind in sent.items() if kind == "URL_UPDATED" and u not in urls][:n_old]
+    except Exception:
+        pass
+    res = []
+    for u in urls:
+        r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=h,
+                          json={"inspectionUrl": u, "siteUrl": site}, timeout=60)
+        if r.status_code != 200:
+            res.append({"url": u, "error": f"HTTP {r.status_code}: {r.text[:160]}"})
+            if r.status_code in (401, 403, 429):
+                break
+            continue
+        ir = r.json().get("inspectionResult", {})
+        ix = ir.get("indexStatusResult", {})
+        rich = ir.get("richResultsResult", {})
+        res.append({"url": u, "verdict": ix.get("verdict"), "coverage": ix.get("coverageState"),
+                    "indexing": ix.get("indexingState"), "robots": ix.get("robotsTxtState"),
+                    "fetch": ix.get("pageFetchState"), "last_crawl": ix.get("lastCrawlTime"),
+                    "google_canonical": ix.get("googleCanonical"), "user_canonical": ix.get("userCanonical"),
+                    "rich_results": rich.get("verdict"),
+                    "rich_items": [{"type": d.get("richResultType"),
+                                    "issues": [i.get("issueMessage") for it in d.get("items", []) for i in it.get("issues", [])][:5]}
+                                   for d in rich.get("detectedItems", [])]})
+    summary = {}
+    for x in res:
+        k = x.get("coverage") or x.get("error", "error")[:40]
+        summary[k] = summary.get(k, 0) + 1
+    log(f"URL inspection: {len(res)} job pages: {summary}")
+    return {"checked": len(res), "summary": summary, "pages": res}
+
+
 def export_gsc(token):
     h = {"Authorization": f"Bearer {token}"}
     sites = requests.get("https://www.googleapis.com/webmasters/v3/sites", headers=h, timeout=30).json()
@@ -115,6 +158,10 @@ def export_gsc(token):
                             "indexed": sum(int(c.get("indexed", 0)) for c in s.get("contents", []))} for s in sm]
     except Exception as e:  # report, don't fail the export
         out["sitemaps"] = f"unavailable ({str(e)[:80]})"
+    try:
+        out["url_inspection"] = _inspect_job_urls(h, site)
+    except Exception as e:  # report, don't fail the export
+        out["url_inspection"] = f"unavailable ({str(e)[:120]})"
     _write(GSC_PATH, out)
     log(f"Search Console {site}: {total_clicks} clicks, {total_impr} impressions, {start}..{end}")
 
