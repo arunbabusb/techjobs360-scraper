@@ -71,6 +71,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -3246,12 +3247,54 @@ def tools_publish(args):
         purge_cache(args)
 
 
+def schema_check(args):
+    """Read-only: for the 10 newest job listings, save each page's live JobPosting block(s) in full
+    next to the listing's own location, company and job types, plus whether the page was served
+    from cache. Answers "does each job page carry a valid location for Google for Jobs?"
+    (jobLocation, or jobLocationType TELECOMMUTE with applicantLocationRequirements). -> stats/schema_check.json"""
+    rows, _ = _req("GET", "/wp/v2/job-listings?per_page=10&_fields=id,link,date,meta,job-types")
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "pages": []}
+    for j in rows or []:
+        meta = j.get("meta") or {}
+        item = {"id": j["id"], "link": j["link"], "date": j.get("date"),
+                "location": meta.get("_job_location"), "company": meta.get("_company_name"),
+                "job_types": j.get("job-types")}
+        for variant, url in (("as_served", j["link"]), ("uncached", j["link"] + ("&" if "?" in j["link"] else "?") + "tj360nocache=" + str(int(time.time())))):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": wp_headers()["User-Agent"]})
+                with urllib.request.urlopen(req, timeout=45) as res:
+                    page = res.read().decode("utf-8", "replace")
+                    cache = res.headers.get("x-litespeed-cache") or res.headers.get("X-LiteSpeed-Cache")
+                blocks = []
+                for m in re.finditer(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", page, re.S):
+                    try:
+                        data = json.loads(m.group(1))
+                    except ValueError:
+                        continue
+                    nodes = data.get("@graph", [data]) if isinstance(data, dict) else data
+                    for node in nodes if isinstance(nodes, list) else []:
+                        if isinstance(node, dict) and node.get("@type") == "JobPosting":
+                            node = dict(node)
+                            node["description"] = f"<{len(node.get('description') or '')} chars>"
+                            blocks.append(node)
+                ok = [b for b in blocks if b.get("jobLocation") or (b.get("jobLocationType") == "TELECOMMUTE" and b.get("applicantLocationRequirements"))]
+                item[variant] = {"cache": cache, "blocks": blocks, "location_ok": bool(blocks) and len(ok) == len(blocks)}
+            except Exception as e:  # report, don't fail
+                item[variant] = {"error": str(e)[:160]}
+        out["pages"].append(item)
+        log(f"{j['id']}: served ok={item.get('as_served', {}).get('location_ok')} uncached ok={item.get('uncached', {}).get('location_ok')}")
+    out["location_ok"] = sum(1 for p in out["pages"] if p.get("as_served", {}).get("location_ok"))
+    with open(os.path.join(os.path.dirname(STATS_PATH), "schema_check.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"{out['location_ok']} of {len(out['pages'])} newest job pages carry a valid location in JobPosting")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3261,7 +3304,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check}[args.task](args)
 
 
 if __name__ == "__main__":
