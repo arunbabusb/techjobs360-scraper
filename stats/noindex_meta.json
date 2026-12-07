@@ -1,0 +1,45 @@
+{
+ "checked_at": "2026-12-07T16:10:17+00:00",
+ "totals": {
+  "copies": 1143,
+  "changed": 1143,
+  "kept_indexable": 8
+ },
+ "batches": [
+  {
+   "batch": 300,
+   "copies": 297,
+   "changed": 297,
+   "kept_indexable": 3,
+   "backup_size": 297
+  },
+  {
+   "batch": 300,
+   "copies": 300,
+   "changed": 300,
+   "kept_indexable": 0,
+   "backup_size": 597
+  },
+  {
+   "batch": 300,
+   "copies": 300,
+   "changed": 300,
+   "kept_indexable": 0,
+   "backup_size": 897
+  },
+  {
+   "batch": 251,
+   "copies": 246,
+   "changed": 246,
+   "kept_indexable": 5,
+   "backup_size": 1143
+  },
+  {
+   "batch": 0,
+   "copies": 0,
+   "changed": 0,
+   "kept_indexable": 0,
+   "backup_size": 1143
+  }
+ ]
+}
