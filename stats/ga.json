@@ -166,22 +166,22 @@
   {
    "date": "20261206",
    "activeUsers": 1024.0,
-   "sessions": 1029.0,
+   "sessions": 1028.0,
    "screenPageViews": 1047.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 36458.0
+   "sessions": 36337.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 1098.0
+   "sessions": 1095.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 655.0
+   "sessions": 609.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
@@ -205,15 +205,15 @@
    {
     "country": "United States",
     "sessions": 1595.0,
-    "engagedSessions": 263.0,
-    "averageSessionDuration": 5.9,
+    "engagedSessions": 275.0,
+    "averageSessionDuration": 6.2,
     "screenPageViews": 1677.0
    },
    {
     "country": "China",
-    "sessions": 634.0,
+    "sessions": 635.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.7,
+    "averageSessionDuration": 0.8,
     "screenPageViews": 632.0
    },
    {
@@ -227,7 +227,7 @@
     "country": "Ireland",
     "sessions": 170.0,
     "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
+    "averageSessionDuration": 0.3,
     "screenPageViews": 170.0
    },
    {
@@ -268,8 +268,8 @@
    {
     "country": "India",
     "sessions": 99.0,
-    "engagedSessions": 53.0,
-    "averageSessionDuration": 293.6,
+    "engagedSessions": 54.0,
+    "averageSessionDuration": 278.5,
     "screenPageViews": 274.0
    },
    {
@@ -314,13 +314,21 @@
     "city": "Weihai",
     "sessions": 556.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.1,
+    "averageSessionDuration": 0.2,
     "screenPageViews": 557.0
    },
    {
     "country": "United States",
+    "city": "(not set)",
+    "sessions": 244.0,
+    "engagedSessions": 90.0,
+    "averageSessionDuration": 11.6,
+    "screenPageViews": 258.0
+   },
+   {
+    "country": "United States",
     "city": "Boardman",
-    "sessions": 219.0,
+    "sessions": 217.0,
     "engagedSessions": 4.0,
     "averageSessionDuration": 0.2,
     "screenPageViews": 220.0
@@ -329,8 +337,8 @@
     "country": "United States",
     "city": "Flint Hill",
     "sessions": 217.0,
-    "engagedSessions": 114.0,
-    "averageSessionDuration": 16.0,
+    "engagedSessions": 118.0,
+    "averageSessionDuration": 16.5,
     "screenPageViews": 230.0
    },
    {
@@ -345,24 +353,16 @@
     "country": "United States",
     "city": "Des Moines",
     "sessions": 177.0,
-    "engagedSessions": 44.0,
-    "averageSessionDuration": 7.5,
+    "engagedSessions": 47.0,
+    "averageSessionDuration": 7.8,
     "screenPageViews": 195.0
-   },
-   {
-    "country": "United States",
-    "city": "(not set)",
-    "sessions": 176.0,
-    "engagedSessions": 68.0,
-    "averageSessionDuration": 12.1,
-    "screenPageViews": 185.0
    },
    {
     "country": "Ireland",
     "city": "Dublin",
     "sessions": 170.0,
     "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
+    "averageSessionDuration": 0.3,
     "screenPageViews": 170.0
    },
    {
@@ -394,7 +394,7 @@
     "city": "Forest City",
     "sessions": 118.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.1,
+    "averageSessionDuration": 0.2,
     "screenPageViews": 118.0
    },
    {
@@ -410,16 +410,8 @@
     "city": "Beijing",
     "sessions": 97.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 2.2,
+    "averageSessionDuration": 2.3,
     "screenPageViews": 70.0
-   },
-   {
-    "country": "United States",
-    "city": "",
-    "sessions": 68.0,
-    "engagedSessions": 17.0,
-    "averageSessionDuration": 7.8,
-    "screenPageViews": 73.0
    },
    {
     "country": "United States",
@@ -428,6 +420,14 @@
     "engagedSessions": 1.0,
     "averageSessionDuration": 0.1,
     "screenPageViews": 65.0
+   },
+   {
+    "country": "Japan",
+    "city": "Suginami City",
+    "sessions": 63.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 63.0
    }
   ],
   "device": [
@@ -435,9 +435,9 @@
     "deviceCategory": "desktop",
     "operatingSystem": "Windows",
     "browser": "Chrome",
-    "sessions": 3572.0,
-    "engagedSessions": 273.0,
-    "averageSessionDuration": 7.8,
+    "sessions": 3520.0,
+    "engagedSessions": 285.0,
+    "averageSessionDuration": 7.9,
     "screenPageViews": 3630.0
    },
    {
@@ -446,7 +446,7 @@
     "browser": "Chrome",
     "sessions": 445.0,
     "engagedSessions": 30.0,
-    "averageSessionDuration": 17.3,
+    "averageSessionDuration": 17.1,
     "screenPageViews": 520.0
    },
    {
@@ -481,8 +481,8 @@
     "operatingSystem": "Macintosh",
     "browser": "Chrome",
     "sessions": 6.0,
-    "engagedSessions": 2.0,
-    "averageSessionDuration": 29.4,
+    "engagedSessions": 3.0,
+    "averageSessionDuration": 29.6,
     "screenPageViews": 4.0
    },
    {
@@ -491,7 +491,7 @@
     "browser": "Safari",
     "sessions": 6.0,
     "engagedSessions": 3.0,
-    "averageSessionDuration": 357.7,
+    "averageSessionDuration": 175.1,
     "screenPageViews": 11.0
    },
    {
@@ -500,7 +500,7 @@
     "browser": "Safari (in-app)",
     "sessions": 6.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 8.5,
+    "averageSessionDuration": 9.0,
     "screenPageViews": 8.0
    },
    {
@@ -544,17 +544,17 @@
    {
     "sessionSource": "(direct)",
     "sessionMedium": "(none)",
-    "sessions": 3032.0,
-    "engagedSessions": 276.0,
-    "averageSessionDuration": 6.8,
-    "screenPageViews": 3076.0
+    "sessions": 2998.0,
+    "engagedSessions": 288.0,
+    "averageSessionDuration": 7.0,
+    "screenPageViews": 3078.0
    },
    {
     "sessionSource": "facebook.com",
     "sessionMedium": "referral",
-    "sessions": 554.0,
+    "sessions": 552.0,
     "engagedSessions": 4.0,
-    "averageSessionDuration": 0.1,
+    "averageSessionDuration": 0.2,
     "screenPageViews": 557.0
    },
    {
@@ -564,14 +564,6 @@
     "engagedSessions": 1.0,
     "averageSessionDuration": 0.4,
     "screenPageViews": 405.0
-   },
-   {
-    "sessionSource": "(not set)",
-    "sessionMedium": "(not set)",
-    "sessions": 49.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 32.7,
-    "screenPageViews": 4.0
    },
    {
     "sessionSource": "google",
@@ -601,8 +593,8 @@
     "sessionSource": "linkedin.com",
     "sessionMedium": "referral",
     "sessions": 13.0,
-    "engagedSessions": 5.0,
-    "averageSessionDuration": 70.6,
+    "engagedSessions": 6.0,
+    "averageSessionDuration": 72.9,
     "screenPageViews": 14.0
    },
    {
@@ -610,8 +602,16 @@
     "sessionMedium": "referral",
     "sessions": 11.0,
     "engagedSessions": 7.0,
-    "averageSessionDuration": 34.0,
+    "averageSessionDuration": 34.7,
     "screenPageViews": 13.0
+   },
+   {
+    "sessionSource": "(not set)",
+    "sessionMedium": "(not set)",
+    "sessions": 4.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 2.0
    },
    {
     "sessionSource": "l.meta.ai",
@@ -655,36 +655,29 @@
     "screenPageViews": 158.0
    },
    {
-    "landingPagePlusQueryString": "",
-    "sessions": 44.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 35.0,
-    "screenPageViews": 0.0
-   },
-   {
     "landingPagePlusQueryString": "/editorial-policy/",
     "sessions": 33.0,
     "engagedSessions": 17.0,
-    "averageSessionDuration": 13.6,
+    "averageSessionDuration": 14.0,
     "screenPageViews": 33.0
    },
    {
     "landingPagePlusQueryString": "/salary-tools/",
-    "sessions": 29.0,
+    "sessions": 28.0,
     "engagedSessions": 20.0,
-    "averageSessionDuration": 21.9,
-    "screenPageViews": 40.0
+    "averageSessionDuration": 22.6,
+    "screenPageViews": 39.0
    },
    {
     "landingPagePlusQueryString": "/category/career-guide/",
     "sessions": 18.0,
     "engagedSessions": 17.0,
     "averageSessionDuration": 30.7,
-    "screenPageViews": 33.0
+    "screenPageViews": 34.0
    },
    {
     "landingPagePlusQueryString": "(not set)",
-    "sessions": 11.0,
+    "sessions": 12.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 0.0
@@ -742,7 +735,7 @@
     "landingPagePlusQueryString": "/category/mumbai-tech-jobs/",
     "sessions": 6.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.0,
+    "averageSessionDuration": 1.0,
     "screenPageViews": 6.0
    },
    {
@@ -756,7 +749,7 @@
     "landingPagePlusQueryString": "/job/senior-data-analyst-at-target/",
     "sessions": 6.0,
     "engagedSessions": 1.0,
-    "averageSessionDuration": 4.9,
+    "averageSessionDuration": 5.5,
     "screenPageViews": 6.0
    },
    {
@@ -786,15 +779,22 @@
     "engagedSessions": 0.0,
     "averageSessionDuration": 1.5,
     "screenPageViews": 5.0
+   },
+   {
+    "landingPagePlusQueryString": "/job/calibration-engineer-diagnosis-obd-at-boschgroup/",
+    "sessions": 5.0,
+    "engagedSessions": 2.0,
+    "averageSessionDuration": 12.4,
+    "screenPageViews": 6.0
    }
   ],
   "by_day_country": [
    {
     "date": "20261206",
     "country": "United States",
-    "sessions": 382.0,
-    "engagedSessions": 53.0,
-    "averageSessionDuration": 4.4,
+    "sessions": 381.0,
+    "engagedSessions": 64.0,
+    "averageSessionDuration": 5.3,
     "screenPageViews": 395.0
    },
    {
@@ -818,7 +818,7 @@
     "country": "China",
     "sessions": 290.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.5,
+    "averageSessionDuration": 0.8,
     "screenPageViews": 290.0
    },
    {
@@ -866,7 +866,7 @@
     "country": "Ireland",
     "sessions": 47.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.0,
+    "averageSessionDuration": 0.2,
     "screenPageViews": 47.0
    },
    {

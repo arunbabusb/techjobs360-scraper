@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-07T03:20:19+00:00",
+ "generated_at": "2026-12-07T11:29:02+00:00",
  "totals": {
-  "job_listings": 2586,
+  "job_listings": 2608,
   "posts": 1152
  },
  "jobs_per_day": {
-  "2026-11-22": 43,
+  "2026-11-22": 37,
   "2026-11-23": 78,
   "2026-11-24": 60,
   "2026-11-25": 25,
@@ -19,7 +19,7 @@
   "2026-12-04": 127,
   "2026-12-05": 108,
   "2026-12-06": 104,
-  "2026-12-07": 44
+  "2026-12-07": 66
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -31,7 +31,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 43
+   "count": 46
   },
   {
    "id": 403,
@@ -43,7 +43,7 @@
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 58
+   "count": 60
   },
   {
    "id": 791,
@@ -55,7 +55,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 108
+   "count": 113
   }
  ],
  "active_plugins": [
@@ -175,8 +175,8 @@
    "name": "TJ360 - accurate JobPosting data",
    "active": true,
    "lines": [
-    "124: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
-    "129: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
+    "130: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
+    "135: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
    ]
   },
   {
@@ -240,11 +240,12 @@
   "#374 TJ360 - closed or deleted jobs return 410 Gone",
   "#375 TJ360 - Google Indexing API catch-up for new jobs",
   "#376 TJ360 - Noindex old job-copy blog posts",
-  "#377 TJ360 - Site-wide design language"
+  "#377 TJ360 - Site-wide design language",
+  "#380 TJ360 - job share cards"
  ],
  "job_page_schema": [
   {
-   "id": 191033,
+   "id": 191124,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -256,12 +257,12 @@
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 6740,
+     "description_chars": 4861,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -269,7 +270,7 @@
    ]
   },
   {
-   "id": 191035,
+   "id": 191123,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -281,12 +282,12 @@
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 3820,
+     "description_chars": 6120,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -294,7 +295,7 @@
    ]
   },
   {
-   "id": 191037,
+   "id": 191122,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -306,12 +307,12 @@
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 2044,
+     "description_chars": 9480,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
