@@ -3500,12 +3500,96 @@ def indexing_check(_args):
     log(f"{len(out['snippets'])} indexing snippets; plugins: {out['plugins']}")
 
 
+SC_PROBE_NAME = "TJ360 - temporary share card probe"
+SC_PROBE_CODE = r"""/**
+ * TEMPORARY (site_ops.py share-card-probe). Admins only, read-only. Facts for building job share
+ * pictures: image library support, fonts on the server, and how FS Poster picks a post's picture
+ * (hook NAMES and media-related channel setting values only; no tokens). Deactivated by the same run.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/share-card-probe', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            global $wpdb;
+            $o = array();
+            $o['gd'] = function_exists( 'gd_info' ) ? gd_info() : null;
+            $o['imagick'] = class_exists( 'Imagick' );
+            $o['fonts'] = array();
+            foreach ( array( '/usr/share/fonts', '/usr/local/share/fonts' ) as $dir ) {
+                if ( ! is_dir( $dir ) ) { continue; }
+                $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) );
+                foreach ( $it as $f ) { if ( preg_match( '~\.(ttf|otf)$~i', $f ) && count( $o['fonts'] ) < 40 ) { $o['fonts'][] = (string) $f; } }
+            }
+            $up = wp_upload_dir();
+            $o['upload_dir_writable'] = wp_is_writable( $up['basedir'] );
+            // FS Poster: filter/action names that mention image, media, thumb or attachment.
+            $root = WP_PLUGIN_DIR . '/fs-poster';
+            $hooks = array(); $calls = array();
+            if ( is_dir( $root ) ) {
+                $it = new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $root, FilesystemIterator::SKIP_DOTS ) );
+                foreach ( $it as $f ) {
+                    if ( substr( $f, -4 ) !== '.php' ) { continue; }
+                    $t = file_get_contents( $f );
+                    if ( preg_match_all( "~(apply_filters|do_action)\\(\\s*['\"]([A-Za-z0-9_\\-/]+)['\"]~", $t, $m ) ) {
+                        foreach ( $m[2] as $h ) { if ( preg_match( '~image|media|thumb|attach|share|schedul|post_data~i', $h ) ) { $hooks[ $h ] = true; } }
+                    }
+                    if ( preg_match_all( '~(get_post_thumbnail_id|wp_get_attachment_url|get_the_post_thumbnail_url|_thumbnail_id)~', $t, $m2 ) ) {
+                        $calls[ str_replace( $root, '', (string) $f ) ] = array_values( array_unique( $m2[1] ) );
+                    }
+                }
+            }
+            $o['fsp_hooks'] = array_keys( $hooks );
+            $o['fsp_thumbnail_calls'] = array_slice( $calls, 0, 25, true );
+            // LinkedIn channel media settings (keys/values about media only).
+            $P = $wpdb->prefix;
+            $rows = $wpdb->get_results( "SELECT id, custom_settings FROM {$P}fsp_channels WHERE is_deleted=0", ARRAY_A );
+            $o['channels'] = array();
+            foreach ( (array) $rows as $r ) {
+                $cs = json_decode( $r['custom_settings'], true );
+                $keep = array();
+                $walk = function ( $a, $pre ) use ( &$walk, &$keep ) {
+                    foreach ( (array) $a as $k => $v ) {
+                        $key = $pre . $k;
+                        if ( is_array( $v ) ) { $walk( $v, $key . '.' ); }
+                        elseif ( preg_match( '~media|image|thumb|attach|link_card|upload~i', $key ) ) { $keep[ $key ] = $v; }
+                    }
+                };
+                $walk( $cs, '' );
+                $o['channels'][ $r['id'] ] = $keep;
+            }
+            $o['fsp_settings'] = array();
+            foreach ( $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'fsp%' AND (option_name LIKE '%media%' OR option_name LIKE '%image%' OR option_name LIKE '%thumb%' OR option_name LIKE '%interval%' OR option_name LIKE '%delay%' OR option_name LIKE '%schedule%')", ARRAY_A ) as $r ) {
+                $o['fsp_settings'][ $r['option_name'] ] = substr( $r['option_value'], 0, 300 );
+            }
+            return $o;
+        },
+    ) );
+} );
+"""
+
+
+def share_card_probe(_args):
+    """Read-only facts for building job share pictures (image library, fonts, how FS Poster picks a
+    picture). Writes stats/share_card_probe.json. Hook names and media settings only, never tokens."""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    try:
+        out["site"], out["temp_snippet"] = _with_temp_snippet(
+            SC_PROBE_NAME, SC_PROBE_CODE, "Temporary read-only share card probe. Safe to delete.",
+            lambda: _req("GET", "/tj360/v1/share-card-probe")[0])
+    except Exception as e:
+        out["error"] = str(e)[:300]
+    with open(os.path.join(os.path.dirname(STATS_PATH), "share_card_probe.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"share card probe: {str(out)[:400]}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3515,7 +3599,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe}[args.task](args)
 
 
 if __name__ == "__main__":
