@@ -3286,8 +3286,9 @@ def schema_check(args):
     out["location_ok"] = sum(1 for p in out["pages"] if p.get("as_served", {}).get("location_ok"))
     # The live code that writes these fields (snippets are edited on the site, so the repo copy can be stale).
     snippets, _ = _req("GET", "/code-snippets/v1/snippets")
-    out["snippets"] = [{"id": x.get("id"), "name": x.get("name"), "active": x.get("active"), "modified": x.get("modified"),
-                        "code": x.get("code")} for x in snippets or []
+    # Names only: the repo is public, so snippet code is never saved here.
+    out["snippets"] = [{"id": x.get("id"), "name": x.get("name"), "active": x.get("active"), "modified": x.get("modified")}
+                       for x in snippets or []
                        if any(k in (x.get("code") or "") for k in ("applicantLocationRequirements", "TELECOMMUTE"))]
     with open(os.path.join(os.path.dirname(STATS_PATH), "schema_check.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
@@ -3407,12 +3408,43 @@ def sitemap_check(_args):
         f"{sum(p.get('in_sitemap', False) for p in pages)}/{len(pages)}")
 
 
+def indexing_check(_args):
+    """Read-only: the live code of every snippet that talks to Google's Indexing API or IndexNow, and the
+    indexing plugins' state. -> stats/indexing_check.json"""
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    keys = ("indexing.googleapis", "urlNotifications", "indexnow", "Indexing API", "instant-indexing", "instant_indexing")
+    # The repo is public: never save snippet code here (an indexing snippet may hold a key). Facts only.
+    out["snippets"] = []
+    for x in snippets or []:
+        code = x.get("code") or ""
+        if not any(k.lower() in code.lower() for k in keys):
+            continue
+        out["snippets"].append({
+            "id": x.get("id"), "name": x.get("name"), "active": x.get("active"), "modified": x.get("modified"),
+            "matches": [k for k in keys if k.lower() in code.lower()],
+            "endpoints": sorted(set(re.findall(r"https://[a-z0-9.-]*(?:googleapis\.com|indexnow\.org|bing\.com)/[A-Za-z0-9/._:-]*", code))),
+            "hooks": sorted(set(re.findall(r"add_action\(\s*'([a-z_]+)'", code)))[:15],
+            "option_names": sorted(set(re.findall(r"get_option\(\s*'([A-Za-z0-9_.-]+)'", code)))[:15],
+            "holds_key_material": bool(re.search(r"private_key|BEGIN PRIVATE KEY", code)),
+            "lines": code.count("\n") + 1,
+        })
+    try:
+        plugins, _ = _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")
+        out["plugins"] = [p for p in plugins if "index" in (p.get("name") or "").lower()]
+    except urllib.error.HTTPError as e:
+        out["plugins"] = f"unavailable (HTTP {e.code})"
+    with open(os.path.join(os.path.dirname(STATS_PATH), "indexing_check.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    log(f"{len(out['snippets'])} indexing snippets; plugins: {out['plugins']}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3422,7 +3454,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check}[args.task](args)
 
 
 if __name__ == "__main__":
