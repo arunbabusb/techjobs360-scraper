@@ -1,24 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-11-07",
- "end": "2026-12-04",
+ "start": "2026-11-08",
+ "end": "2026-12-05",
  "permissions": {
   "sc-domain:techjobs360.com": "siteOwner",
   "https://www.techjobs360.com/": "siteOwner"
  },
  "totals": {
   "clicks": 11,
-  "impressions": 37,
-  "ctr": 0.2973
+  "impressions": 35,
+  "ctr": 0.3143
  },
  "daily": [
-  {
-   "date": "2026-11-07",
-   "clicks": 0,
-   "impressions": 3,
-   "ctr": 0,
-   "position": 1
-  },
   {
    "date": "2026-11-08",
    "clicks": 0,
@@ -207,6 +200,13 @@
    "impressions": 4,
    "ctr": 0,
    "position": 38
+  },
+  {
+   "date": "2026-12-05",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 91
   }
  ],
  "top_queries": [
@@ -234,7 +234,7 @@
   {
    "query": "tech savvy engineers jobs",
    "clicks": 0,
-   "impressions": 1,
+   "impressions": 2,
    "ctr": 0,
    "position": 91
   },
@@ -257,9 +257,9 @@
   {
    "page": "https://www.techjobs360.com/",
    "clicks": 11,
-   "impressions": 36,
-   "ctr": 0.3056,
-   "position": 22.6
+   "impressions": 34,
+   "ctr": 0.3235,
+   "position": 26.5
   },
   {
    "page": "https://techjobs360.com/",
@@ -330,17 +330,18 @@
   },
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-12-06T06:23:01.735Z",
+   "last_downloaded": "2026-12-08T09:23:01.631Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 6275,
+   "submitted": 4431,
    "indexed": 0
   }
  ],
  "url_inspection": {
   "checked": 20,
   "summary": {
-   "URL is unknown to Google": 20
+   "URL is unknown to Google": 12,
+   "Discovered - currently not indexed": 8
   },
   "pages": [
    {
@@ -476,7 +477,7 @@
    {
     "url": "https://www.techjobs360.com/job/senior-solutions-engineer-at-snowflake/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -489,7 +490,7 @@
    {
     "url": "https://www.techjobs360.com/job/controls-design-engineer-at-wabtec/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -502,7 +503,7 @@
    {
     "url": "https://www.techjobs360.com/job/ai-platform-engineer-at-servicenow/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -515,7 +516,7 @@
    {
     "url": "https://www.techjobs360.com/job/project-engineer-elv-systems-at-edurun-group/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -528,7 +529,7 @@
    {
     "url": "https://www.techjobs360.com/job/project-engineer-cctv-fire-alarm-systems-at-edurun-group/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -567,7 +568,7 @@
    {
     "url": "https://www.techjobs360.com/job/lead-engineer-process-chemical-industries-energy-chennai-at-ramboll/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -580,7 +581,7 @@
    {
     "url": "https://www.techjobs360.com/job/software-engineer-l1-at-twilio/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -593,7 +594,7 @@
    {
     "url": "https://www.techjobs360.com/job/hw-design-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
