@@ -413,8 +413,9 @@
   "listing": 189655,
   "post": null,
   "published": "2026-11-30",
+  "retired": "2026-12-08",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Account Manager",
   "v": 4
  },
@@ -450,8 +451,9 @@
   "listing": 190578,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-08",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Account Manager",
   "v": 4
  },
@@ -2162,8 +2164,9 @@
   "listing": 190830,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audio Engineer (Speech / TTS Audio Specialist) \u2013 Brazilian Portuguese",
   "v": 4
  },
@@ -2198,8 +2201,9 @@
   "listing": 190955,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Character Animator",
   "v": 4
  },
@@ -2594,6 +2598,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Certified Pharmacy Technician (CPhT)",
+  "v": 4
+ },
+ "list_AAABoYOO8zQtYcKO699P24Q1": {
+  "listing": 191333,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Software Engineer, Backend (Node.js, TypeScript, Rust)",
   "v": 4
  },
  "list_AAABoYQqZfrpr7vPO4JFA62D": {
@@ -3203,6 +3216,15 @@
   "title": "Practising Lawyer (Korea, Spain, Germany, France, Japan) \u2014 AI Legal Writing Survey",
   "v": 4
  },
+ "list_AAABofcbjQ5LWHBvliVGDo0S": {
+  "listing": 191326,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Quant Trading & Market Analytics (Must own MacBook)",
+  "v": 4
+ },
  "list_AAABofcbjXJZRlgupLdGTpgP": {
   "listing": 190633,
   "post": null,
@@ -3222,6 +3244,15 @@
   "title": "Game Dev, NFT/AR/VR & Game Art (Must own MacBook)",
   "v": 4
  },
+ "list_AAABofcbjf0kkd8nl9lPk7_M": {
+  "listing": 191332,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance (Deal Rooms, Accounting, ERP & BI) (Must own MacBook)",
+  "v": 4
+ },
  "list_AAABofcbjkdYncRWCDxIdJNr": {
   "listing": 189227,
   "post": null,
@@ -3229,6 +3260,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Quantum Computing (Algorithms, Error Correction, Circuits & Control) (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjm27drKp6eNLVJSx": {
+  "listing": 191331,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Creative, UI/UX & 3D Flagships (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjmitKQUACNFDIrEv": {
+  "listing": 191330,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Recursive Self-Improvement (RSI \u2014 ML / RL Research Eng) (Must own MacBook)",
   "v": 4
  },
  "list_AAABofcbjnbKOW0Z6fBLnYxd": {
@@ -3250,6 +3299,24 @@
   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
   "v": 4
  },
+ "list_AAABofcbjqcGs6bsQeZNdLm3": {
+  "listing": 191329,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Medical and HealthCare (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjsKip_XMQKdBCreP": {
+  "listing": 191328,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Biology, Bioinformatics & Medical Imaging (Must own MacBook)",
+  "v": 4
+ },
  "list_AAABofcbjuntVWHUFgxC7bY2": {
   "listing": 190634,
   "post": null,
@@ -3257,6 +3324,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Product Design & 3D Rendering (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbjupzaGdCqQVJCZcf": {
+  "listing": 191327,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Alignment & Enterprise SaaS Operations (Must own MacBook)",
   "v": 4
  },
  "list_AAABofcbjzd6DwS3GRRA0bcA": {
@@ -3276,6 +3352,33 @@
   "src": "mercor",
   "status": "live",
   "title": "Astrophysics, High-Energy Physics & Plasma / Fluids (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcbkKL5wpXzfAtOAKXF": {
+  "listing": 191325,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal & Compliance (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofcib7nDRu3y2XdFEZNw": {
+  "listing": 191324,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Software Engineering (Brownfield Repos, CI/CD, Cloud & Infra) (Must own MacBook)",
+  "v": 4
+ },
+ "list_AAABofciengQ5SgzKihAqqm3": {
+  "listing": 191323,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Hardware Design (Mechanical CAD, CAE, BIM & PCB) (Must own MacBook)",
   "v": 4
  },
  "list_AAABofcigrTn7JN3rd9MdKRV": {
@@ -3447,6 +3550,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Outlook Expert \u2014 Services",
+  "v": 4
+ },
+ "list_AAABojppG4DCG0TepDZCYpVk": {
+  "listing": 191334,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Business Strategy & Decision-Making Expert",
   "v": 4
  },
  "list_AAABokLOPqsgb09875NOKKDd": {
