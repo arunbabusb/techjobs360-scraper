@@ -403,8 +403,9 @@
   "listing": 189444,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-08",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Manager, Scaled Customer Success",
   "v": 4
  },
@@ -596,8 +597,9 @@
   "listing": 188666,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-08",
   "src": "emp:snorkelai",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Manager, Coder Fellows",
   "v": 3
  },
@@ -3020,6 +3022,60 @@
   "title": "Enterprise Sales Manager \u2013 AI Training Specialist",
   "v": 4
  },
+ "list_AAABodwhFg-ByligFaNMTbdJ": {
+  "listing": 191286,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Regulatory Affairs Expert",
+  "v": 4
+ },
+ "list_AAABodwhJxxnEH_MCFZCbpsk": {
+  "listing": 191285,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinical Development & Operations Expert",
+  "v": 4
+ },
+ "list_AAABodwhNcs38ACc-CRIT5kC": {
+  "listing": 191284,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Pharmacovigilance & Medical Safety Expert",
+  "v": 4
+ },
+ "list_AAABodwhSO6KHR7Vl4tALZJa": {
+  "listing": 191283,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "CMC, Manufacturing & Quality Expert",
+  "v": 4
+ },
+ "list_AAABodwhWFi4jOyOolVBaJGw": {
+  "listing": 191282,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Medical Affairs & Commercial Expert",
+  "v": 4
+ },
+ "list_AAABodwhbMXQuKR3sa9LBqVq": {
+  "listing": 191281,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Drug Discovery & Translational Science Expert",
+  "v": 4
+ },
  "list_AAABoe5-EDcz8NJf_69EcIgl": {
   "listing": 190761,
   "post": null,
@@ -3272,8 +3328,9 @@
   "listing": 190427,
   "post": null,
   "published": "2026-12-03",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Rubrics Expert - Healthcare",
   "v": 4
  },
@@ -3281,8 +3338,9 @@
   "listing": 189448,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Rubrics Expert - Financial Services",
   "v": 4
  },
@@ -3290,8 +3348,9 @@
   "listing": 190643,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Rubrics Expert - Legal",
   "v": 4
  },
@@ -3299,8 +3358,9 @@
   "listing": 189228,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-08",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Rubrics Expert - Technology & Software",
   "v": 4
  },
@@ -3353,6 +3413,51 @@
   "title": "HR & Staffing Experts",
   "v": 4
  },
+ "list_AAABoi-m3Y5GOIkDvptDlaSc": {
+  "listing": 191280,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Outlook Expert \u2014 Sales",
+  "v": 4
+ },
+ "list_AAABoi-smHgiT5z7oCVDcr9T": {
+  "listing": 191279,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Outlook Expert \u2014 Finance",
+  "v": 4
+ },
+ "list_AAABoi-uliZ1XEBisbpC2qM2": {
+  "listing": 191278,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Outlook Expert \u2014 Legal",
+  "v": 4
+ },
+ "list_AAABoi-wapZkELgXoF5G2oDw": {
+  "listing": 191277,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Outlook Expert \u2014 Services",
+  "v": 4
+ },
+ "list_AAABokLOPqsgb09875NOKKDd": {
+  "listing": 191276,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Boomi & Oracle Cloud ERP Integration Lead",
+  "v": 4
+ },
  "list_AAABokLSVdph0_wXOZNH5oow": {
   "listing": 191141,
   "post": null,
@@ -3378,6 +3483,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Senior Oracle EPM Cloud Implementation Lead (FCCS, ARCS, EDMCS)",
+  "v": 4
+ },
+ "list_AAABokLUkA9pzfL3kYFLSrcH": {
+  "listing": 191287,
+  "post": null,
+  "published": "2026-12-08",
+  "src": "mercor",
+  "status": "live",
+  "title": "Staff Oracle Fusion Procure-to-Pay & Fixed Assets Lead",
   "v": 4
  }
 }
