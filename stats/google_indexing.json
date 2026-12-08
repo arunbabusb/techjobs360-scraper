@@ -1,9 +1,9 @@
 {
- "ran_at": "2026-12-07T07:03:24+00:00",
+ "ran_at": "2026-12-08T03:39:12+00:00",
  "updated": 90,
  "deleted": 0,
  "errors": [],
- "skipped_already_sent": 0,
+ "skipped_already_sent": 90,
  "result_note": "stopped at 90 requests (daily quota guard)",
  "result": "ok"
 }
