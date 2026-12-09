@@ -2493,6 +2493,15 @@
   "title": "Rheumatologist",
   "v": 3
  },
+ "list_AAABoWtwVok0kLHc4h5Gp7qo": {
+  "listing": 191504,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Neurologist",
+  "v": 4
+ },
  "list_AAABoWtwYkSInwja94FDHa0o": {
   "listing": 188478,
   "post": 188476,
@@ -2626,6 +2635,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Open Source Maintainer / Core Contributor \u2013 Software Engineer",
+  "v": 4
+ },
+ "list_AAABoZQFI1_FwyFlEzJGgZW-": {
+  "listing": 191505,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "US Patent Attorney \u2014 Prosecution & Litigation",
   "v": 4
  },
  "list_AAABoZp0wzuyh1qXnV5ADJMG": {
@@ -3552,6 +3570,69 @@
   "title": "Outlook Expert \u2014 Services",
   "v": 4
  },
+ "list_AAABojhWMEiZElrt4-lAIqvV": {
+  "listing": 191509,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finance Expert",
+  "v": 4
+ },
+ "list_AAABojjnxPoQIhn2Lm1PObvt": {
+  "listing": 191503,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Corporate Accounting Expert",
+  "v": 4
+ },
+ "list_AAABojjortkfAWE3swBGSLEm": {
+  "listing": 191502,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Corporate Accounting Reviewer",
+  "v": 4
+ },
+ "list_AAABojjpjyCkVi3j1w5IQJBR": {
+  "listing": 191501,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Deal Desk & Revenue Operations Expert",
+  "v": 4
+ },
+ "list_AAABojjquXzJTqjkjn9BJq65": {
+  "listing": 191500,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "M&A Transaction Expert",
+  "v": 4
+ },
+ "list_AAABojpFe6G80y4H_-lPTrhv": {
+  "listing": 191507,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Market Research Methodologist \u2013 Report Quality & Insights Evaluation Expert",
+  "v": 4
+ },
+ "list_AAABojpLin3KBk-as1NEso1c": {
+  "listing": 191506,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Consultant \u2013 Business Report Quality & Strategic Insights Expert",
+  "v": 4
+ },
  "list_AAABojppG4DCG0TepDZCYpVk": {
   "listing": 191334,
   "post": null,
@@ -3604,6 +3685,33 @@
   "src": "mercor",
   "status": "live",
   "title": "Staff Oracle Fusion Procure-to-Pay & Fixed Assets Lead",
+  "v": 4
+ },
+ "list_AAABoke9AO-GUfXFyONDeJGR": {
+  "listing": 191508,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Private Credit Investment Professional (Senior Associate / VP)",
+  "v": 4
+ },
+ "list_AAABolki_mxwcmq12SFK8ZTs": {
+  "listing": 191510,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "Sales Leader \u2013 AI Agent Evaluation",
+  "v": 4
+ },
+ "list_AAABolkis8fvSQ5YadlDJL9A": {
+  "listing": 191511,
+  "post": null,
+  "published": "2026-12-09",
+  "src": "mercor",
+  "status": "live",
+  "title": "GTM Engineer / Growth Operator \u2013 AI Agent Evaluation",
   "v": 4
  }
 }
