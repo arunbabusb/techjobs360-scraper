@@ -48,8 +48,9 @@ add_action('tj360cf_hourly', function () {
 });
 add_action('pre_get_posts', function ($q) {
   if (is_admin() || !$q->is_main_query() || !$q->is_category()) return;
-  $o = get_queried_object();
-  if ($o && isset($o->slug) && in_array($o->slug, tj360cf_slugs(), true)) { $q->set('post_type', array('post', 'job_listing')); }
+  $slug = basename((string) $q->get('category_name'));
+  if ('' === $slug) { $o = get_queried_object(); $slug = $o && isset($o->slug) ? $o->slug : ''; }
+  if (in_array($slug, tj360cf_slugs(), true)) { $q->set('post_type', array('post', 'job_listing')); }
 }, 20);
 add_action('rest_api_init', function () {
   register_rest_route('tj360/v1', '/cat-backfill', array('methods' => 'POST',
