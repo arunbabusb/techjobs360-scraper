@@ -51,7 +51,7 @@ add_action('pre_get_posts', function ($q) {
   $slug = basename((string) $q->get('category_name'));
   if ('' === $slug) { $o = get_queried_object(); $slug = $o && isset($o->slug) ? $o->slug : ''; }
   if (in_array($slug, tj360cf_slugs(), true)) { $q->set('post_type', array('post', 'job_listing')); }
-}, 20);
+}, 9999);
 add_action('rest_api_init', function () {
   register_rest_route('tj360/v1', '/cat-backfill', array('methods' => 'POST',
     'permission_callback' => function () { return current_user_can('manage_options'); },
