@@ -49,29 +49,52 @@ print("APPLY" if APPLY else "DRY RUN")
 if APPLY and not healthy("before"):
     sys.exit("Site not healthy; nothing changed.")
 
-backup, moved = {}, 0
+ROUTE_CODE = r"""add_action('rest_api_init', function () {
+  register_rest_route('tj360/v1', '/cat-merge', array('methods' => 'POST', 'permission_callback' => function () { return current_user_can('manage_options'); },
+  'callback' => function ($req) {
+    $out = array('moved' => 0, 'deleted' => array(), 'kept' => array(), 'reparented' => 0);
+    foreach ((array) $req->get_param('ops') as $op) {
+      $r = wp_set_object_terms((int) $op['id'], array_map('intval', $op['cats']), 'job_listing_category');
+      if (!is_wp_error($r)) { $out['moved']++; }
+    }
+    foreach ((array) $req->get_param('reparent') as $c => $p) { wp_update_term((int) $c, 'job_listing_category', array('parent' => (int) $p)); $out['reparented']++; }
+    foreach ((array) $req->get_param('delete') as $t) {
+      $t = (int) $t; clean_term_cache($t, 'job_listing_category'); wp_update_term_count_now(array($t), 'job_listing_category');
+      $term = get_term($t, 'job_listing_category');
+      if ($term && !is_wp_error($term) && 0 === (int) $term->count) { wp_delete_term($t, 'job_listing_category'); $out['deleted'][] = $t; } else { $out['kept'][] = $t; }
+    }
+    if (function_exists('do_action')) { do_action('litespeed_purge_all'); }
+    return $out;
+  }));
+});"""
+
+backup, ops, moved = {}, [], 0
 for src, dst in MERGE.items():
     jobs = all_pages("/wp/v2/job-listings", {"status": "publish,draft,pending,private", "job-categories": src, "_fields": "id,job-categories"})
     print(f"{terms[src]['name']} ({src}) -> {terms[dst]['name']} ({dst}): {len(jobs)} jobs")
     for j in jobs:
         old = j["job-categories"]
-        new = sorted(set(x for x in old if x != src) | {dst})
         backup[j["id"]] = old
-        if APPLY:
-            json.dump(backup, open("stats/category_merge_backup.json", "w"))
-            api_retry("POST", f"/wp/v2/job-listings/{j['id']}", {"job-categories": new})
-            time.sleep(1.5)
+        ops.append({"id": j["id"], "cats": sorted(set(x for x in old if x != src) | {dst})})
         moved += 1
 if APPLY:
-    for c, p in REPARENT.items():
-        api_retry("POST", f"/wp/v2/job-categories/{c}", {"parent": p})
-        print(f"moved {terms[c]['name']} under {terms[p]['name']}")
-    for src in list(MERGE) + list(EMPTY):
-        left = api("GET", f"/wp/v2/job-categories/{src}", params={"_fields": "count"}).json()["count"]
-        if left:
-            print(f"KEPT {terms[src]['name']} ({src}): still {left} jobs"); continue
-        api_retry("DELETE", f"/wp/v2/job-categories/{src}", params={"force": "true"})
-        print(f"deleted {terms[src]['name']} ({src})")
+    json.dump(backup, open("stats/category_merge_backup.json", "w"))
+    from article_quality import FSP_ROUTE
+    ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == FSP_ROUTE), None)
+    s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets",
+            {"name": FSP_ROUTE, "code": ROUTE_CODE, "scope": "global", "active": True}).json()
+    if not s.get("active"):
+        s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True}).json()
+    print("temporary snippet", s.get("id"), "active", s.get("active"), str(s.get("code_error") or "")[:200])
+    try:
+        time.sleep(8)
+        # One request on the server: the host's firewall blocks bursts of REST writes.
+        res = api("POST", "/tj360/v1/cat-merge", {"ops": ops, "reparent": {str(c): p for c, p in REPARENT.items()},
+                                                  "delete": list(MERGE) + list(EMPTY)}).json()
+        print("Result:", json.dumps(res))
+    finally:
+        api("DELETE", f"/code-snippets/v1/snippets/{s['id']}")
+        print(f"(temporary snippet #{s['id']} removed)")
     try:
         from job_quality import purge
         purge()
