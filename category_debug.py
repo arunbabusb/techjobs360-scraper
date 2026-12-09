@@ -7,17 +7,22 @@ CODE = r"""add_action('rest_api_init', function () {
   register_rest_route('tj360/v1', '/cat-debug', array('methods' => 'GET', 'permission_callback' => function () { return current_user_can('manage_options'); },
   'callback' => function () {
     $out = array();
-    foreach (array('mnc-tech-jobs', 'tcs-jobs', 'off-campus-drives-2026', 'bangalore-tech-jobs') as $slug) {
-      $c = get_category_by_slug($slug);
-      if (!$c) { $out[$slug] = 'no such category'; continue; }
-      $jobs = new WP_Query(array('post_type' => 'job_listing', 'post_status' => 'publish', 'cat' => $c->term_id, 'posts_per_page' => 3, 'fields' => 'ids'));
-      $both = new WP_Query(array('post_type' => array('post', 'job_listing'), 'post_status' => 'publish', 'cat' => $c->term_id, 'posts_per_page' => 3));
-      $out[$slug] = array('term_id' => $c->term_id, 'term_count' => $c->count, 'jobs_in_cat' => $jobs->found_posts, 'sample' => $jobs->posts,
-        'both_found' => $both->found_posts, 'both_types' => wp_list_pluck($both->posts, 'post_type'));
+    foreach ($GLOBALS['wp_filter']['pre_get_posts']->callbacks as $prio => $cbs) {
+      foreach ($cbs as $cb) {
+        $f = $cb['function']; $r = null;
+        try { $r = is_array($f) ? new ReflectionMethod($f[0], $f[1]) : new ReflectionFunction($f); } catch (Throwable $e) {}
+        $out['pre_get_posts'][] = $prio . ' ' . ($r ? basename($r->getFileName()) . ':' . $r->getStartLine() : 'unknown');
+      }
     }
-    $out['taxonomy_objects'] = get_taxonomy('category')->object_type;
-    $out['hook_priority'] = has_action('pre_get_posts');
-    $out['hook_prios'] = isset($GLOBALS['wp_filter']['pre_get_posts']) ? array_keys($GLOBALS['wp_filter']['pre_get_posts']->callbacks) : array();
+    foreach (array('posts_pre_query', 'the_posts', 'posts_request', 'posts_where', 'request') as $h) {
+      if (isset($GLOBALS['wp_filter'][$h])) {
+        foreach ($GLOBALS['wp_filter'][$h]->callbacks as $prio => $cbs) foreach ($cbs as $cb) {
+          $f = $cb['function']; $r = null;
+          try { $r = is_array($f) ? new ReflectionMethod($f[0], $f[1]) : new ReflectionFunction($f); } catch (Throwable $e) {}
+          $out[$h][] = $prio . ' ' . ($r ? basename($r->getFileName()) . ':' . $r->getStartLine() : 'unknown');
+        }
+      }
+    }
     return $out;
   }));
 });"""
