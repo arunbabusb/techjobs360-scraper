@@ -11,6 +11,19 @@ import time
 
 from job_quality import all_pages, api, healthy
 
+
+def api_retry(method, path, body=None, params=None):
+    """The site's firewall sometimes answers 403 to a burst of writes: wait and try again."""
+    for attempt in range(6):
+        try:
+            return api(method, path, body, params)
+        except RuntimeError as e:
+            if (": 403 " in str(e) or ": 429 " in str(e)) and attempt < 5:
+                print(f"  firewall said no ({str(e)[:40]}), waiting {45 * (attempt + 1)}s")
+                time.sleep(45 * (attempt + 1))
+                continue
+            raise
+
 APPLY = sys.argv[1:] == ["apply"]
 # source id -> canonical id
 MERGE = {813: 812, 814: 812,      # Chemical & Process, Manufacturing & Production -> Process & Manufacturing
@@ -45,19 +58,19 @@ for src, dst in MERGE.items():
         new = sorted(set(x for x in old if x != src) | {dst})
         backup[j["id"]] = old
         if APPLY:
-            api("POST", f"/wp/v2/job-listings/{j['id']}", {"job-categories": new})
-            time.sleep(0.4)
+            json.dump(backup, open("stats/category_merge_backup.json", "w"))
+            api_retry("POST", f"/wp/v2/job-listings/{j['id']}", {"job-categories": new})
+            time.sleep(1.5)
         moved += 1
 if APPLY:
-    json.dump(backup, open("stats/category_merge_backup.json", "w"))
     for c, p in REPARENT.items():
-        api("POST", f"/wp/v2/job-categories/{c}", {"parent": p})
+        api_retry("POST", f"/wp/v2/job-categories/{c}", {"parent": p})
         print(f"moved {terms[c]['name']} under {terms[p]['name']}")
     for src in list(MERGE) + list(EMPTY):
         left = api("GET", f"/wp/v2/job-categories/{src}", params={"_fields": "count"}).json()["count"]
         if left:
             print(f"KEPT {terms[src]['name']} ({src}): still {left} jobs"); continue
-        api("DELETE", f"/wp/v2/job-categories/{src}", params={"force": "true"})
+        api_retry("DELETE", f"/wp/v2/job-categories/{src}", params={"force": "true"})
         print(f"deleted {terms[src]['name']} ({src})")
     try:
         from job_quality import purge
