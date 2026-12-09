@@ -22,7 +22,7 @@ if (!function_exists('tj360cf_slugs')) {
     $city = false;
     foreach ($cities as $name => $slug) { if (has_term($name, 'job_listing_region', $id)) { $out[] = $slug; $city = true; } }
     if (!$remote && has_term('India', 'job_listing_region', $id)) { $out[] = 'mnc-tech-jobs'; }
-    if (has_term('Fresher & Entry-Level', 'job_listing_category', $id)) { $out[] = 'off-campus-drives-2026'; }
+    if (has_term('fresher', 'job_listing_category', $id)) { $out[] = 'off-campus-drives-2026'; }
     return array_values(array_unique($out));
   }
   function tj360cf_assign($id) {
