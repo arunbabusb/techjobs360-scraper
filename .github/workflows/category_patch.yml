@@ -1,0 +1,32 @@
+name: Category pages patch
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests pillow
+      - name: Patch and check
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: python category_patch.py
+      - name: Keep the backup
+        if: always()
+        run: |
+          [ -f stats/category_snippet_backup.php ] || exit 0
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -f stats/category_snippet_backup.php; git commit -qm "chore: category snippet backup [skip ci]" || exit 0
+          git pull --rebase --autostash origin main && git push
