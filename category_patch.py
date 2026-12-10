@@ -1,17 +1,8 @@
-"""Temporary read-only run: dry run of subcategory_fill plus a test of company job boards."""
-import subcategory_fill
-import ats_scraper
-
-subcategory_fill.main(False)
-for name, ats, token in [
-    ("harman", "workday", "harman.wd3.myworkdayjobs.com/harman/HARMAN"),
-    ("accenture", "workday", "accenture.wd103.myworkdayjobs.com/accenture/AccentureCareers"),
-    ("cisco", "workday", "cisco.wd5.myworkdayjobs.com/cisco/Cisco_Careers"),
-    ("wipro", "smartrecruiters", "Wipro"),
-    ("capgemini", "smartrecruiters", "Capgemini"),
-]:
-    try:
-        jobs, status = ats_scraper.scrape_company({"name": name, "ats": ats, "token": token})
-        print(f"FEED|{name}|{ats}|{token}|{status}|{len(jobs)}|{[j['title'][:40] for j in jobs[:3]]}")
-    except Exception as e:
-        print(f"FEED|{name}|error {type(e).__name__}: {str(e)[:80]}")
+"""Temporary read-only check of the Off-Campus page."""
+import re, time, html, requests
+from job_quality import UA, WP
+r = requests.get(f"{WP}/category/off-campus-drives-2026/?v={int(time.time())}", headers=UA, timeout=90)
+print("OC|HTTP", r.status_code, "count", re.findall(r'tj360c-count">([\d,]+)', r.text))
+for t, rest in re.findall(r'<h2 class="tj360c-title"><a [^>]*>(.*?)</a></h2>(.{0,600}?)</article>', r.text, re.S)[:30]:
+    m = re.findall(r"<strong>(.*?)</strong>|(\d+ (?:m|h|d|w) ago)", rest)
+    print("OC|", html.unescape(t)[:60], "|", " ".join(a or b for a, b in m))
