@@ -610,7 +610,8 @@ def _remote_platforms_snippet():
         return "'" + str(v).replace("\\", "\\\\").replace("'", "\\'") + "'"
     rows = ",\n        ".join(
         f"array( 'name' => {q(p['name'])}, 'url' => {q(p['url'])}, 'blurb' => {q(p.get('blurb', ''))}, "
-        f"'feed' => {'true' if p.get('jobs_feed') else 'false'} )" for p in plats)
+        f"'feed' => {'true' if p.get('jobs_feed') else 'false'}, "
+        f"'referral' => {'true' if p.get('referral', True) else 'false'} )" for p in plats)
     return r"""
 function tj360_remote_platforms() {
     return array(
@@ -658,6 +659,7 @@ add_action( 'tj360c_after_filters', function ( $term ) {
     if ( is_paged() || '' !== $cur ) { return; }
     echo '<section class="tj360-plat"><h2>Platforms hiring remote AI experts</h2><div class="tj360-plat-row">';
     foreach ( tj360_remote_platforms() as $p ) {
+        if ( empty( $p['referral'] ) ) { continue; }
         $logo = function_exists( 'tj360_real_logo_id' ) ? tj360_real_logo_id( $p['name'] ) : 0;
         echo '<div class="tj360-plat-card"><div class="tj360-plat-top">';
         echo $logo ? wp_get_attachment_image( $logo, array( 40, 40 ), false, array( 'alt' => $p['name'] . ' logo', 'loading' => 'lazy' ) ) : '';

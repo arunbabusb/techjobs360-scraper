@@ -7,7 +7,8 @@ WHAT IT DOES
    the JSON work.mercor.com/explore loads, no login) and keeps the active roles
    open to people in India. micro1's reader is built but off; see below.
 2. Publishes each new one as a post in "Worldwide Remote Jobs" plus a WP Job Manager
-   listing, with the Apply button on Arun's referral link for that platform.
+   listing, with the Apply button on Arun's referral link for that platform (Mercor: plain job
+   link, no referral, since 10 Dec 2026).
    With more than one feed, new roles alternate between the platforms.
 3. Takes down (drafts) roles a platform has closed, so no dead listing stays live.
    A platform that could not be read this run is left alone.
@@ -52,6 +53,7 @@ import html
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -220,8 +222,9 @@ def fmt_pay(lo, hi, frequency):
     return f"{rng} per {unit} (USD)" if unit else f"{rng} (USD)"
 
 
-def apply_url(listing_id, code):
-    return f"https://work.mercor.com/jobs/{listing_id}?referralCode={code}"
+def apply_url(listing_id):
+    """Plain Mercor job link. No referral code (Arun, 10 Dec 2026)."""
+    return f"https://work.mercor.com/jobs/{listing_id}"
 
 
 def md_to_html(md, limit=7000):
@@ -267,7 +270,7 @@ def md_to_html(md, limit=7000):
     return "\n".join(out)
 
 
-def to_job(x, code):
+def to_job(x):
     """A Mercor listing in the shape the page builders use."""
     elig = _countries(x.get("eligibleLocation"))
     if elig and len(elig) > 1:
@@ -297,7 +300,8 @@ def to_job(x, code):
         "posted": (x.get("postedAt") or x.get("createdAt") or "")[:10],
         "client": x.get("companyName") if x.get("companyBrandVisible") else "",
         "description_html": md_to_html(x.get("description") or ""),
-        "apply_url": apply_url(x["listingId"], code),
+        "apply_url": apply_url(x["listingId"]),
+        "referral": False,
         "india_explicit": "IND" in elig,
         "referral_amount": x.get("referralAmount") or 0,
     }
@@ -768,12 +772,14 @@ def job_body(j, platforms=None):
              (f"Posted on {p}", j["posted"])]
     rows = "".join(f"<li><strong>{html.escape(k)}:</strong> {html.escape(v)}</li>" for k, v in facts if v)
     client = (f"<p>{p} runs this role for {html.escape(j['client'])}.</p>" if j["client"] else "")
-    rel = "nofollow noopener" if emp else "sponsored nofollow noopener"
+    referral = not emp and j.get("referral", True)
+    rel = "sponsored nofollow noopener" if referral else "nofollow noopener"
     apply_btn = (f'<p style="margin:22px 0"><a href="{html.escape(j["apply_url"])}" target="_blank" '
                  f'rel="{rel}" style="{BTN}">Apply on {p} &rarr;</a></p>')
     more = (f'<p>Browse more paid AI training roles in <a href="{WP_URL}/category/{CATEGORY_SLUG}/">'
             f'Worldwide Remote Jobs</a>, or see <a href="{WP_URL}/{HUB_SLUG}/">all the platforms we list</a>.')
-    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")]
+    others = [o for o in (platforms or []) if o.get("key") != j["src"] and o.get("url")
+              and o.get("referral", True)]
     if others:
         links = [f'<a href="{html.escape(o["url"])}" target="_blank" rel="sponsored nofollow noopener">'
                  f'{html.escape(o["name"])}</a>' for o in others]
@@ -783,7 +789,7 @@ def job_body(j, platforms=None):
     more += "</p>"
     return "\n".join([
         '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
-        "" if emp else disclosure(p),
+        disclosure(p) if referral else "",
         f"<ul>{rows}</ul>",
         client,
         "<h2>About the role</h2>",
@@ -830,6 +836,8 @@ def job_schema(j):
 def hub_page(platforms, count):
     cards = []
     for p in platforms:
+        if not p.get("referral", True):
+            continue
         cards.append(
             f'<div style="{BOX}"><h2 style="margin:0 0 6px">{html.escape(p["name"])}</h2>'
             f'<p style="margin:0 0 12px">{html.escape(p["blurb"])}</p>'
@@ -840,8 +848,8 @@ def hub_page(platforms, count):
         "Companies building AI models pay professionals to check, grade and write training data "
         "in their own field: software, data, engineering, finance, medicine, law, languages and more.</p>",
         f'<p><a href="{WP_URL}/job-category/{CATEGORY_SLUG}/">See all {count} open Worldwide Remote Jobs &rarr;</a></p>',
-        (f'<p style="{BOX}"><strong>Referral disclosure:</strong> the Join buttons below and the Apply '
-         "buttons on our Worldwide Remote Jobs are TechJobs360 referral links. If you are hired through one, "
+        (f'<p style="{BOX}"><strong>Referral disclosure:</strong> the Join buttons below, and Apply '
+         "buttons on job pages that carry a referral notice, are TechJobs360 referral links. If you are hired through one, "
          "TechJobs360 may receive a referral bonus from that platform. You sign up on the platform's own "
          "site, in the same way as signing up there directly.</p>"),
         *cards,
@@ -982,6 +990,68 @@ def upsert_hub(platforms, count, apply):
     log(f"Hub page {'updated' if existing else 'created'}: {page.get('link')}")
 
 
+MERCOR_REF_RE = re.compile(r"(https://work\.mercor\.com/[^\s\"'<>?#]*)\?referralCode=[0-9a-fA-F-]+")
+MERCOR_NOTE_RE = re.compile(r"<p[^>]*>\s*<strong>Referral disclosure:</strong>[^<]*?Mercor referral link.*?</p>\s*", re.S)
+OTHERS_RE = re.compile(r" Not the right fit\? (.*?) (?:also has|also have) paid remote AI work for professionals "
+                       r"\((?:a referral link|referral links)\)\.", re.S)
+
+
+def strip_mercor(text):
+    """Remove Arun's Mercor referral from published HTML; other platforms are kept."""
+    out = MERCOR_NOTE_RE.sub("", text or "")
+
+    def others(m):
+        links = [a for a in re.findall(r"<a [^>]*>.*?</a>", m.group(1), re.S) if "mercor.com" not in a]
+        if not links:
+            return ""
+        if len(links) == len(re.findall(r"<a [^>]*>", m.group(1))):
+            return m.group(0)
+        one = len(links) == 1
+        names = links[0] if one else ", ".join(links[:-1]) + " and " + links[-1]
+        return (f" Not the right fit? {names} {'also has' if one else 'also have'} paid remote AI work "
+                f"for professionals ({'a referral link' if one else 'referral links'}).")
+
+    out = OTHERS_RE.sub(others, out)
+    # A Mercor Apply button is no longer a paid link.
+    out = re.sub(r"<a [^>]*work\.mercor\.com[^>]*>",
+                 lambda m: m.group(0).replace("sponsored nofollow", "nofollow"), out)
+    return MERCOR_REF_RE.sub(r"\1", out)
+
+
+def unrefer_mercor(apply):
+    """Clean every published or draft job, post and page that still carries the Mercor code."""
+    changed = left = 0
+    for route in ("job-listings", "posts", "pages"):
+        found = {}
+        for term in ("mercor",):
+            rows = _get_all(f"/wp/v2/{route}?search={term}&status=publish,draft&context=edit"
+                            "&_fields=id,content,meta")
+            found.update({r["id"]: r for r in rows or []})
+        for r in found.values():
+            raw = (r.get("content") or {}).get("raw") or ""
+            link = ((r.get("meta") or {}).get("_application") or "") if isinstance(r.get("meta"), dict) else ""
+            body = {}
+            if strip_mercor(raw) != raw:
+                body["content"] = strip_mercor(raw)
+            if MERCOR_REF_RE.search(link):
+                body["meta"] = {"_application": MERCOR_REF_RE.sub(r"\1", link)}
+            if not body:
+                continue
+            if not apply:
+                changed += 1
+                continue
+            try:
+                _req("POST", f"/wp/v2/{route}/{r['id']}", body)
+                changed += 1
+                time.sleep(1)  # shared host: go gently
+            except (urllib.error.URLError, OSError) as e:
+                left += 1
+                log(f"  [FAIL] {route} {r['id']}: {e}")
+    msg = f"Mercor referral {'removed from' if apply else 'found on'} {changed} items; {left} failed."
+    log(msg)
+    print(f"::notice title=Mercor links::{msg}")
+
+
 def source_of(key):
     if key.startswith(EMPLOYER_PREFIX):
         return EMPLOYER_PREFIX + key.split(":")[1]
@@ -1002,6 +1072,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--limit", type=int, default=12, help="New roles to publish this run.")
+    ap.add_argument("--unrefer-mercor", action="store_true",
+                    help="Strip the Mercor referral code from pages already on the site.")
     ap.add_argument("--page-only", action="store_true", help="Only rebuild the hub page.")
     ap.add_argument("--sources-only", action="store_true",
                     help="Read the platforms and show what would be published; no WordPress calls.")
@@ -1010,6 +1082,10 @@ def main():
         args.apply = False
 
     platforms = load_platforms()
+    if args.unrefer_mercor:
+        unrefer_mercor(args.apply)
+        upsert_hub(platforms, sum(1 for v in load_ledger().values() if v.get("status") == "live"), args.apply)
+        return
     by_key = {p["key"]: p for p in platforms}
     ledger = load_ledger()
 
@@ -1019,14 +1095,13 @@ def main():
     mercor_jobs, micro1_rows, m1_code = [], [], ""
     mercor = by_key.get("mercor")
     if mercor and mercor.get("jobs_feed"):
-        code = os.getenv("MERCOR_REFERRAL_CODE") or mercor["referral_code"]
         try:
             raw = fetch_mercor()
             ok = [x for x in raw if is_live(x)]
             # Every live role, wherever it is open (Arun, 22 Nov 2026: "don't worry
             # about USA or other location, just list remote jobs from worldwide").
             # Each page still says which countries the role is open to.
-            mercor_jobs = sorted((to_job(x, code) for x in ok), key=rank)
+            mercor_jobs = sorted((to_job(x) for x in ok), key=rank)
             live["mercor"] = {j["id"] for j in mercor_jobs}
             log(f"Mercor: {len(raw)} listings, {len(ok)} live, "
                 f"{sum(1 for x in ok if open_to_india(x))} of them open to India.")

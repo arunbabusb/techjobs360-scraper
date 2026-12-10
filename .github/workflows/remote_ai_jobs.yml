@@ -19,6 +19,10 @@ on:
         description: 'New roles to publish this run'
         type: string
         default: '12'
+      unrefer_mercor:
+        description: 'Only remove the Mercor referral code from existing pages'
+        type: boolean
+        default: false
       page_only:
         description: 'Only rebuild the /remote-ai-work/ page'
         type: boolean
@@ -55,6 +59,7 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then
             ARGS="$ARGS --apply"
           fi
+          if [ "${{ inputs.unrefer_mercor }}" = "true" ]; then ARGS="$ARGS --unrefer-mercor"; fi
           if [ "${{ inputs.page_only }}" = "true" ]; then ARGS="$ARGS --page-only"; fi
           python remote_ai_jobs.py $ARGS
       - name: Save the ledger
