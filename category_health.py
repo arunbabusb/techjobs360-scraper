@@ -12,6 +12,8 @@ import base64
 import html
 import json
 import os
+import re
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -23,6 +25,12 @@ STALE_DAYS = int(os.getenv("TJ360_STALE_DAYS", "4"))
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "category_health.json")
 # Core Engineering parent + its disciplines (see techjobs360_pipeline.CORE_ENGINEERING_CATEGORIES)
 CORE_IDS = {403, 810, 779, 812, 791, 263}
+# public pages whose newest job is checked too (same list as category_patch.py)
+PAGES = ["software-engineering", "backend-developer", "frontend-developer", "full-stack-developer",
+         "qa-automation-testing", "data-science-ai", "cloud-devops", "android-mobile-developer",
+         "product-tech-operations", "mnc-tech-jobs", "bangalore-tech-jobs", "hyderabad-tech-jobs",
+         "pune-tech-jobs", "delhi-ncr-tech-jobs", "mumbai-tech-jobs", "remote-tech-jobs",
+         "off-campus-drives-2026", "tcs-jobs", "infosys-jobs", "cognizant-jobs", "cisco-jobs"]
 SOFTWARE_DOMAINS = {"data-science-ai", "cloud-devops", "qa-automation-testing", "android-mobile-developer",
                     "frontend-developer", "backend-developer", "full-stack-developer", "software-engineering"}
 
@@ -33,6 +41,26 @@ def get(path):
     req = urllib.request.Request(f"{WP}/wp-json{path}", headers=h)
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read()), r.headers.get("X-WP-Total")
+
+
+def check_pages():
+    """The public /category/<slug>/ pages can go stale while the job categories look fresh, so read them too."""
+    stale = []
+    for slug in PAGES:
+        try:
+            req = urllib.request.Request(f"{WP}/category/{slug}/?v={int(datetime.now().timestamp())}",
+                                         headers={"User-Agent": "TechJobs360-category-health/1.0"})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                m = re.search(r"(\d+) (m|h|d|w) ago", r.read().decode("utf-8", "replace"))
+            days = {"m": 0, "h": 0, "d": 1, "w": 7}[m.group(2)] * int(m.group(1)) if m else None
+        except Exception as e:  # one page failing must not stop the report
+            days = None
+            print(f"page {slug}: {type(e).__name__}")
+        if days is None or days >= STALE_DAYS:
+            stale.append({"page": f"/category/{slug}/", "newest_days": days})
+            print(f"::warning::Public page /category/{slug}/ is stale (newest: {days if days is not None else 'not found'} days)")
+        time.sleep(2)
+    return stale
 
 
 def main():
@@ -69,6 +97,7 @@ def main():
     rows.sort(key=lambda r: (r["status"] == "fresh", -(r.get("age_days") or 0)))
     report = {"checked": now.isoformat(timespec="seconds"), "stale_after_days": STALE_DAYS,
               "stale_domains": sorted(stale_domains), "categories": rows}
+    report["stale_pages"] = check_pages()
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(report, open(OUT, "w"), indent=1)
     print(f"{'category':38} {'total':>6} {'newest(d)':>9} {'14d':>5}  status")
