@@ -1,0 +1,9 @@
+[
+ {"name": "PhysicsX", "ats": "greenhouse", "token": "physicsx"},
+ {"name": "Isomorphic Labs", "ats": "greenhouse", "token": "isomorphiclabs"},
+ {"name": "Tomorrow.io", "ats": "greenhouse", "token": "tomorrow"},
+ {"name": "Edison Scientific", "ats": "greenhouse", "token": "edisonscientific"},
+ {"name": "CuspAI", "ats": "ashby", "token": "cuspai"},
+ {"name": "Chai Discovery", "ats": "ashby", "token": "chaidiscovery"},
+ {"name": "Neural Concept", "ats": "ashby", "token": "neuralconcept"}
+]
