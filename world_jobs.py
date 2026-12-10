@@ -11,6 +11,11 @@ No AI tokens are used. Dry run by default.
 
     python world_jobs.py                  # what would change
     python world_jobs.py --apply          # do it (default 10 new roles a run)
+    python world_jobs.py --offcampus      # fresher, graduate and intern roles from every board we know
+
+--offcampus reads ats_companies.json and world_companies.json, keeps entry-level
+technical titles in any country, and files them under Fresher as well, which is
+what the Off-Campus Drives page shows. Default 25 new roles a run.
 """
 
 import argparse
@@ -21,7 +26,7 @@ import time
 import urllib.error
 from datetime import datetime, timedelta, timezone
 
-from ats_scraper import ATS_ADAPTERS
+from ats_scraper import ATS_ADAPTERS, display_name, fetch_detail_description
 from company_logos import _req
 from job_listing_publisher import TAX_CATEGORY
 from remote_ai_jobs import clean_html, interleave, md_to_html
@@ -33,6 +38,31 @@ CATEGORY = ("Worldwide Tech Jobs", "worldwide-tech-jobs")
 NON_TECH = re.compile(r"(?i)recruit|talent|sales|marketing|account (?:executive|manager)|business development|"
                       r"customer success|revenue|finance|fp&a|account(?:ant|ing)|counsel|legal|\bhr\b|people|"
                       r"workplace|communications|office manager|general (?:interest|application)")
+
+OFFCAMPUS_LEDGER = "offcampus_world_ledger.json"
+ENTRY = re.compile(r"(?i)\b(intern|internship|graduate|new grad(?:uate)?|early[- ]career|entry[- ]level|campus|"
+                   r"fresher|trainee|apprentice(?:ship)?|junior|jr)\b|"
+                   r"\bassociate (?:software|systems?|data|qa|devops|hardware|design|product) (?:engineer|developer)\b|"
+                   r"\b(?:software|data|systems?|hardware) (?:engineer|developer) (?:i|1)\b(?![-/])")
+SENIOR = re.compile(r"(?i)\b(senior|sr|staff|principal|lead|manager|director|head|vp|architect)\b|post[- ]?graduate program manager")
+TECH = re.compile(r"(?i)\b(software|developer|engineer(?:ing)?|data|cloud|devops|security|cyber|qa|test|hardware|firmware|"
+                  r"embedded|machine learning|ml|ai|research|scientist|analyst|technical|technology|it|web|mobile|"
+                  r"front[- ]?end|back[- ]?end|full[- ]?stack)\b")
+
+
+def entry_level(title):
+    return bool(ENTRY.search(title) and TECH.search(title) and not SENIOR.search(title) and not NON_TECH.search(title))
+
+
+def boards(offcampus):
+    """Boards to read: the AI-for-R&D list, plus every company board we know for off-campus."""
+    found, seen = [], set()
+    for c in load(COMPANIES, []) + (load("ats_companies.json", []) if offcampus else []):
+        if (c["ats"], c["token"]) not in seen:
+            seen.add((c["ats"], c["token"]))
+            name = c.get("display_name") or (c["name"] if c in load(COMPANIES, []) else display_name(c["name"]))
+            found.append({"name": name, "ats": c["ats"], "token": c["token"]})
+    return found
 
 
 def load(path, default):
@@ -55,6 +85,7 @@ def jobs_from(company, rows):
                     "location": (r.get("location") or "").strip() or "Location on employer's page",
                     "remote": r.get("work_mode") == "Remote" or "remote" in (r.get("location") or "").lower(),
                     "posted": (r.get("posted_date") or "")[:10],
+                    "detail": {k: r.get(k) or "" for k in ("_wd_detail", "_sr_detail")},
                     "body": clean_html(desc) if "<" in desc else md_to_html(desc)})
     return sorted(out, key=lambda j: j["posted"], reverse=True)
 
@@ -69,17 +100,33 @@ def content(j):
     ])
 
 
-def category_id():
-    name, slug = CATEGORY
+def norm_title(title):
+    return re.sub(r"[^a-z0-9]+", " ", html.unescape(title).lower()).strip()
+
+
+def titles_on_site(days=60):
+    """"Role at Company" of recent listings: the India/remote engine reads some of the same boards."""
+    since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
+    found = set()
+    for page in range(1, 61):
+        rows = _req("GET", f"/wp/v2/job-listings?per_page=100&page={page}&after={since}&_fields=title") or []
+        found.update(norm_title(r["title"]["rendered"]) for r in rows)
+        if len(rows) < 100:
+            break
+        time.sleep(1)
+    return found
+
+
+def category_id(name=CATEGORY[0], slug=CATEGORY[1]):
     found = _req("GET", f"/wp/v2/{TAX_CATEGORY}?slug={slug}") or []
     return found[0]["id"] if found else _req("POST", f"/wp/v2/{TAX_CATEGORY}", {"name": name, "slug": slug})["id"]
 
 
-def publish(j, cat):
+def publish(j, cats):
     media = attach_featured_card(None, j["company"], j["title"])
     made = _req("POST", "/wp/v2/job-listings", {
         "title": f"{j['title']} at {j['company']}", "content": content(j), "status": "publish",
-        "featured_media": media or 0, TAX_CATEGORY: [cat],
+        "featured_media": media or 0, TAX_CATEGORY: cats,
         "meta": {"_company_name": j["company"], "_job_location": j["location"], "_application": j["url"],
                  "_remote_position": 1 if j["remote"] else 0, "_filled": 0,
                  "_job_expires": (datetime.now(timezone.utc) + timedelta(days=45)).strftime("%Y-%m-%d")},
@@ -91,19 +138,27 @@ def publish(j, cat):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
-    ap.add_argument("--limit", type=int, default=10)
+    ap.add_argument("--offcampus", action="store_true")
+    ap.add_argument("--limit", type=int)
     args = ap.parse_args()
+    limit = args.limit or (25 if args.offcampus else 10)
 
-    ledger = load(LEDGER, {})
+    ledger_file = OFFCAMPUS_LEDGER if args.offcampus else LEDGER
+    ledger = load(ledger_file, {})
+    listed = set(ledger) | set(load(LEDGER if args.offcampus else OFFCAMPUS_LEDGER, {}))  # no role twice
+    on_site = titles_on_site() if args.offcampus else set()
     queues = []
-    for c in load(COMPANIES, []):
+    for c in boards(args.offcampus):
         rows = ATS_ADAPTERS[c["ats"]](c["token"])
         if rows is None:
             log(f"{c['name']}: board not read; its pages are left as they are.")
             continue
         jobs = jobs_from(c["name"], rows)
+        if args.offcampus:
+            jobs = [j for j in jobs if entry_level(j["title"])]
         open_urls = {(r.get("apply_url") or "").strip() for r in rows}
-        new = [j for j in jobs if j["key"] not in ledger]
+        new = [j for j in jobs if j["key"] not in listed
+               and norm_title(f"{j['title']} at {j['company']}") not in on_site]
         log(f"{c['name']}: {len(rows)} open, {len(jobs)} technical, {len(new)} new.")
         queues.append(new)
         # An empty board is treated as a bad read: nothing is taken down.
@@ -117,25 +172,31 @@ def main():
                     except urllib.error.HTTPError as err:
                         log(f"  [FAIL] HTTP {err.code}")
 
-    batch = interleave(*queues)[:args.limit]
-    cat = category_id() if args.apply and batch else None
+    batch = interleave(*queues)[:limit]
+    log(f"{sum(len(q) for q in queues)} new roles found; taking {len(batch)} this run.")
+    cats = []
+    if args.apply and batch:
+        cats = [category_id()] + ([category_id("Fresher", "fresher")] if args.offcampus else [])
     for j in batch:
         if not args.apply:
             log(f"[DRY] {j['company']:18} {j['title'][:60]:60} {j['location'][:40]}")
             continue
+        if not j["body"] and any(j["detail"].values()):
+            text = fetch_detail_description(j["detail"]) or ""
+            j["body"] = clean_html(text) if "<" in text else md_to_html(text)
         try:
-            made = publish(j, cat)
+            made = publish(j, cats)
         except (urllib.error.URLError, OSError) as e:
             log(f"[FAIL] {j['title']}: {e}")
             continue
         ledger[j["key"]] = {"id": made["id"], "company": j["company"], "title": j["title"], "status": "live"}
         log(f"published {j['company']}: {j['title']} -> {made.get('link')}")
-        with open(LEDGER, "w", encoding="utf-8") as f:
+        with open(ledger_file, "w", encoding="utf-8") as f:
             json.dump(ledger, f, indent=1)
         time.sleep(3)  # shared host: go gently
 
     if args.apply:
-        with open(LEDGER, "w", encoding="utf-8") as f:
+        with open(ledger_file, "w", encoding="utf-8") as f:
             json.dump(ledger, f, indent=1)
     else:
         log("[DRY RUN] Nothing written. Re-run with --apply.")
