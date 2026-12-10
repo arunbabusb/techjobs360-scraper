@@ -12,8 +12,9 @@
   "listing": 188644,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Review",
   "v": 3
  },
@@ -41,8 +42,9 @@
   "listing": 188650,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "German-Speaking Google Workspace AI Reviewer \u2013 London",
   "v": 3
  },
@@ -69,8 +71,9 @@
   "listing": 188640,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Portuguese (Portugal) Workspace AI Evaluator \u2014 Remote Contract",
   "v": 3
  },
@@ -96,17 +99,28 @@
   "listing": 188642,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Portuguese (Portugal) Google Workspace AI Reviewer",
   "v": 3
+ },
+ "al:558ca50f-363d-4eac-af0f-5f9223ebeb08": {
+  "listing": 191846,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Finance Expert: AI Financial Reasoning Review",
+  "v": 4
  },
  "al:562fa900-511e-4799-8945-d94ee02963d4": {
   "listing": 188648,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "French Workspace Evaluator \u2013 Gmail & Google AI Review",
   "v": 3
  },
@@ -114,8 +128,9 @@
   "listing": 188668,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "German-Speaking Workspace AI Evaluator \u2013 Zurich",
   "v": 3
  },
@@ -123,8 +138,9 @@
   "listing": 188614,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Portuguese (Portugal) Google Workspace AI Evaluator",
   "v": 3
  },
@@ -159,8 +175,9 @@
   "listing": 188664,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "German Language AI Evaluator \u2013 Google Workspace (Remote, NYC)",
   "v": 3
  },
@@ -168,8 +185,9 @@
   "listing": 188646,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Reviewer",
   "v": 3
  },
@@ -195,8 +213,9 @@
   "listing": 188672,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-10",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "German Workspace AI Reviewer \u2013 Vienna",
   "v": 3
  },
@@ -236,6 +255,15 @@
   "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
+ },
+ "al:fd47d84e-2bdb-4f9d-808b-d539a718249f": {
+  "listing": 191844,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer - Project Creation",
+  "v": 4
  },
  "emp:afterquery:3ad4bf8c26747a14": {
   "listing": 188662,
@@ -612,7 +640,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Applied Engineer, Evaluations Role",
-  "v": 3
+  "v": 4
  },
  "list_AAABm9Edxc-X1o57aoNE9Ylz": {
   "listing": 187687,
@@ -620,7 +648,16 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "SOC Investigation Specialist Talent Network",
-  "v": 3
+  "v": 4
+ },
+ "list_AAABn2445JJgOdUpk4dC65kk": {
+  "listing": 191845,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Voice Actor: CX Agent Voice Cloning (African American)",
+  "v": 4
  },
  "list_AAABn4KNStkBMy2K25lN2ati": {
   "listing": 188400,
@@ -629,7 +666,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Sales and Marketing Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABn6TCgs826CBSyVRP6L2k": {
   "listing": 188403,
@@ -638,7 +675,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Expert Project Manager",
-  "v": 3
+  "v": 4
  },
  "list_AAABn6cbz1DVowHS5z1HsIWl": {
   "listing": 188379,
@@ -647,7 +684,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Management Consultant Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABn6i483EoSNpFPh1PSKFO": {
   "listing": 188710,
@@ -656,7 +693,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Stanford Youth Study \u2014 US Parents & Kids (Age 9\u201313)",
-  "v": 3
+  "v": 4
  },
  "list_AAABn6vGkxZngsMTe7xP7rqG": {
   "listing": 187906,
@@ -665,7 +702,16 @@
   "src": "mercor",
   "status": "live",
   "title": "Data Scientist Talent Network",
-  "v": 3
+  "v": 4
+ },
+ "list_AAABn7QE-IGAlH7zJwpKN6uM": {
+  "listing": 191847,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Voice Actor: CX Agent Voice Cloning (Australian English)",
+  "v": 4
  },
  "list_AAABn7sbKWVBevHeOepIpIpu": {
   "listing": 187711,
@@ -683,7 +729,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Atomic Layer Deposition (ALD) Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABn7y1hc_w_rS_H_hIF6Zt": {
   "listing": 188734,
@@ -692,7 +738,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Inorganic Materials, Semiconductor & Superconductor Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABn8s_5pBqtFNJEKBJyrdM": {
   "listing": 187696,
@@ -970,6 +1016,15 @@
   "title": "Customer Success Engineer (India)",
   "v": 3
  },
+ "list_AAABnQw10KNPyjduO8lAFo-e": {
+  "listing": 191843,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Voice Actor: CX Agent Voice Cloning (USA)",
+  "v": 4
+ },
  "list_AAABnY3OUdmzni2lUiBJ7IiS": {
   "listing": 189446,
   "post": null,
@@ -1142,6 +1197,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Audio Engineer (Speech / TTS Audio Specialist) \u2013 French",
+  "v": 4
+ },
+ "list_AAABnxIY9_U0wUIMB3JBp7IO": {
+  "listing": 191848,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Voice Actor: CX Agent Voice Cloning (Southern USA)",
   "v": 4
  },
  "list_AAABnzh0-n7dhIrcl7ZCpq5r": {
@@ -2586,8 +2650,9 @@
   "listing": 188739,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-10",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "(US Only) iPhone Users: Earn Money for Sharing Your Fitness Data",
   "v": 3
  },
@@ -3041,6 +3106,15 @@
   "src": "mercor",
   "status": "live",
   "title": "English (New Zealand) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABoddbQUy7LCQO6PFLPLqP": {
+  "listing": 191853,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Investment Banking Expert",
   "v": 4
  },
  "list_AAABodjkhcin__KeNFZHg54O": {
@@ -3570,6 +3644,15 @@
   "title": "Outlook Expert \u2014 Services",
   "v": 4
  },
+ "list_AAABojhC4wmMY7LH4qBA9JFT": {
+  "listing": 191854,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Senior Product Evaluation Panelist \u2013 Enterprise/B2B Software (Pilot)",
+  "v": 4
+ },
  "list_AAABojhWMEiZElrt4-lAIqvV": {
   "listing": 191509,
   "post": null,
@@ -3687,13 +3770,32 @@
   "title": "Staff Oracle Fusion Procure-to-Pay & Fixed Assets Lead",
   "v": 4
  },
+ "list_AAABokUrOdeP5HgYNCNHjICh": {
+  "listing": 191852,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Geophysics Expert \u2014 Mineral Exploration Geophysicist",
+  "v": 4
+ },
  "list_AAABoke9AO-GUfXFyONDeJGR": {
   "listing": 191508,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-10",
+  "src": "mercor",
+  "status": "retired",
+  "title": "Private Credit Investment Professional (Senior Associate / VP)",
+  "v": 4
+ },
+ "list_AAABolki41Gt1aMT_bVKI6NK": {
+  "listing": 191851,
+  "post": null,
+  "published": "2026-12-10",
   "src": "mercor",
   "status": "live",
-  "title": "Private Credit Investment Professional (Senior Associate / VP)",
+  "title": "Revenue Operations Expert \u2013 AI Agent Evaluation",
   "v": 4
  },
  "list_AAABolki_mxwcmq12SFK8ZTs": {
@@ -3712,6 +3814,24 @@
   "src": "mercor",
   "status": "live",
   "title": "GTM Engineer / Growth Operator \u2013 AI Agent Evaluation",
+  "v": 4
+ },
+ "list_AAABollC3M0xWNhKcpNIboPS": {
+  "listing": 191849,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Oncologist (Attending)",
+  "v": 4
+ },
+ "list_AAABollDAcNe-YdknfZOt7Za": {
+  "listing": 191850,
+  "post": null,
+  "published": "2026-12-10",
+  "src": "mercor",
+  "status": "live",
+  "title": "Oncology Fellow",
   "v": 4
  }
 }
