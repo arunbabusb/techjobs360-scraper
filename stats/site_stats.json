@@ -1,25 +1,25 @@
 {
- "generated_at": "2026-12-07T11:29:02+00:00",
+ "generated_at": "2026-12-10T05:50:24+00:00",
  "totals": {
-  "job_listings": 2608,
+  "job_listings": 2936,
   "posts": 1152
  },
  "jobs_per_day": {
-  "2026-11-22": 37,
-  "2026-11-23": 78,
-  "2026-11-24": 60,
-  "2026-11-25": 25,
+  "2026-11-25": 16,
   "2026-11-26": 19,
   "2026-11-27": 14,
-  "2026-11-29": 269,
-  "2026-11-30": 112,
-  "2026-12-01": 252,
-  "2026-12-02": 91,
-  "2026-12-03": 109,
-  "2026-12-04": 127,
-  "2026-12-05": 108,
-  "2026-12-06": 104,
-  "2026-12-07": 66
+  "2026-11-29": 268,
+  "2026-11-30": 111,
+  "2026-12-01": 250,
+  "2026-12-02": 95,
+  "2026-12-03": 120,
+  "2026-12-04": 131,
+  "2026-12-05": 110,
+  "2026-12-06": 102,
+  "2026-12-07": 118,
+  "2026-12-08": 68,
+  "2026-12-09": 145,
+  "2026-12-10": 56
  },
  "broken_locations": 0,
  "invented_salary_pages": {
@@ -31,40 +31,40 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 46
+   "count": 48
   },
   {
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 23
+   "count": 25
   },
   {
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 60
+   "count": 72
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 8
+   "count": 11
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 113
+   "count": 124
   }
  ],
  "active_plugins": [
   "Ad Inserter 2.8.22",
-  "Code Snippets 4.1.1",
+  "Code Snippets 4.2.0",
   "FS Poster 8.5.1",
   "Instant Indexing 1.1.22",
   "LiteSpeed Cache 7.9.4",
-  "Rank Math SEO 1.0.283",
+  "Rank Math SEO 1.0.284",
   "RaraTheme Companion 1.4.4",
   "Regions for WP Job Manager 1.18.4",
   "TJ360 Apify Importer 1.6.2",
@@ -175,8 +175,8 @@
    "name": "TJ360 - accurate JobPosting data",
    "active": true,
    "lines": [
-    "130: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
-    "135: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
+    "98: return preg_replace_callback( '~<script type=\"application/ld\\+json\">(\\{\"@context\":\"https://schema\\.org/?\",\"@type\":\"JobPosting\".*?\\})</script",
+    "103: return '<script type=\"application/ld+json\">' . wp_json_encode( $fixed, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';"
    ]
   },
   {
@@ -241,28 +241,32 @@
   "#375 TJ360 - Google Indexing API catch-up for new jobs",
   "#376 TJ360 - Noindex old job-copy blog posts",
   "#377 TJ360 - Site-wide design language",
-  "#380 TJ360 - job share cards"
+  "#380 TJ360 - job share cards",
+  "#382 TJ360 - sitemap skips noindexed job copies",
+  "#384 TJ360 - clean job titles",
+  "#386 TJ360 - category pages add current jobs"
  ],
  "job_page_schema": [
   {
-   "id": 191124,
+   "id": 191654,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
+      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocation",
+      "jobLocationType",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 4861,
+     "description_chars": 3810,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -270,7 +274,7 @@
    ]
   },
   {
-   "id": 191123,
+   "id": 191649,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -287,7 +291,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 6120,
+     "description_chars": 4009,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -295,7 +299,7 @@
    ]
   },
   {
-   "id": 191122,
+   "id": 191648,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -312,7 +316,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 9480,
+     "description_chars": 3843,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
