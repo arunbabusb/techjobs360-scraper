@@ -32,7 +32,8 @@ RULES = {  # job category slug: title pattern
 
 
 def wanted(title, rules=RULES):
-    t = title.lower()
+    # match the role only: the employer ("at Analog Devices", "at Tata Electronics") must not decide
+    t = re.sub(r"\bbusiness process\b", "business", title.lower().rsplit(" at ", 1)[0])
     return [slug for slug, pattern in rules.items() if re.search(pattern, t)]
 
 
