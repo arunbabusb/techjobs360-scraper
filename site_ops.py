@@ -1665,8 +1665,22 @@ function tj360_catjobs_rules( $slug ) {
         'accenture-jobs' => 'accenture', 'amazon-jobs' => 'amazon', 'capgemini-jobs' => 'capgemini',
         'google-jobs' => 'google', 'harman-jobs' => 'harman', 'infosys-jobs' => 'infosys',
         'oracle-jobs' => 'oracle', 'tcs-jobs' => 'tata consultancy|tcs', 'wipro-jobs' => 'wipro',
+        'cognizant-jobs' => 'cognizant', 'cisco-jobs' => 'cisco',
+    );
+    // Page name => job category name, where the two are spelled differently.
+    $alias = array(
+        'backend-developer' => 'backend-development', 'frontend-developer' => 'frontend-development',
+        'full-stack-developer' => 'full-stack-development', 'qa-automation-testing' => 'qa-testing',
+        'off-campus-drives-2026' => 'fresher',
+    );
+    // Pages with no job category of their own: match the job title.
+    $title = array(
+        'android-mobile-developer' => 'android|ios|flutter|react native|mobile developer|mobile engineer',
+        'product-tech-operations' => 'product manager|program manager|business analyst|operations manager|technical writer',
     );
     return array(
+        'job_cat' => isset( $alias[ $slug ] ) ? $alias[ $slug ] : $slug,
+        'title' => isset( $title[ $slug ] ) ? $title[ $slug ] : '',
         'loc' => isset( $city[ $slug ] ) ? $city[ $slug ] : '',
         'co'  => isset( $company[ $slug ] ) ? $company[ $slug ] : '',
         'remote' => ( 'remote-tech-jobs' === $slug ),
@@ -1689,10 +1703,12 @@ add_filter( 'posts_where', function ( $where, $q ) {
     if ( ! $slug || ! $q->is_main_query() ) { return $where; }
     $r   = tj360_catjobs_rules( $slug );
     $or  = array();
-    $or[] = $wpdb->prepare( "EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = {$wpdb->posts}.ID AND tt.taxonomy = 'job_listing_category' AND t.slug = %s )", $slug );
+    $or[] = $wpdb->prepare( "EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} tr JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id JOIN {$wpdb->terms} t ON t.term_id = tt.term_id WHERE tr.object_id = {$wpdb->posts}.ID AND tt.taxonomy = 'job_listing_category' AND t.slug IN ( %s, %s ) )", $slug, $r['job_cat'] );
+    $or[] = $wpdb->prepare( "EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} tr2 WHERE tr2.object_id = {$wpdb->posts}.ID AND tr2.term_taxonomy_id = %d )", (int) $q->get( 'tj360_cat_tt' ) );   // jobs filed under this very category
     if ( $r['loc'] ) { $or[] = $wpdb->prepare( "EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_job_location' AND pm.meta_value REGEXP %s )", '(^|[^a-z])(' . $r['loc'] . ')([^a-z]|$)' ); }
     if ( $r['co'] )  { $or[] = $wpdb->prepare( "EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_company_name' AND pm.meta_value REGEXP %s )", '(^|[^a-z])(' . $r['co'] . ')([^a-z]|$)' ); }
     if ( $r['remote'] ) { $or[] = "EXISTS ( SELECT 1 FROM {$wpdb->postmeta} pm WHERE pm.post_id = {$wpdb->posts}.ID AND pm.meta_key = '_remote_position' AND pm.meta_value = '1' )"; }
+    if ( $r['title'] ) { $or[] = $wpdb->prepare( "{$wpdb->posts}.post_title REGEXP %s", '(^|[^a-z])(' . $r['title'] . ')([^a-z]|$)' ); }
     $old  = $wpdb->prepare( "{$wpdb->posts}.post_type = 'post' AND EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} tr WHERE tr.object_id = {$wpdb->posts}.ID AND tr.term_taxonomy_id = %d )", (int) $q->get( 'tj360_cat_tt' ) );
     $jobs = "{$wpdb->posts}.post_type = 'job_listing' AND ( " . implode( ' OR ', $or ) . ' )';
     return $where . " AND ( ( {$old} ) OR ( {$jobs} ) )";

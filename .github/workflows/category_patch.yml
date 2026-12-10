@@ -2,6 +2,11 @@ name: Category pages patch
 
 on:
   workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write the change (off = dry run)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,7 +27,7 @@ jobs:
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
-        run: python category_patch.py
+        run: python category_patch.py ${{ inputs.apply && '--apply' || '' }}
       - name: Keep the backup
         if: always()
         run: |
