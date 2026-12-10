@@ -49,8 +49,19 @@ EDITS = [
 ]
 
 
+# Jobs filed under the page's own category (MNC, Off-Campus). This line was added to the live snippet
+# earlier, then lost when site-fixes wrote the older copy over it, so put it back when it is missing.
+ANCHOR = "    if ( $r['loc'] ) {"
+OWN_CATEGORY = ("    $or[] = $wpdb->prepare( \"EXISTS ( SELECT 1 FROM {$wpdb->term_relationships} tr2 WHERE tr2.object_id = {$wpdb->posts}.ID "
+                "AND tr2.term_taxonomy_id = %d )\", (int) $q->get( 'tj360_cat_tt' ) );   // jobs filed under this very category\n")
+
+
 def patch(code):
     code = code.replace("\r\n", "\n")
+    if "tr2.term_taxonomy_id" not in code:
+        if code.count(ANCHOR) != 1:
+            sys.exit("Expected the location line once; nothing changed.")
+        code = code.replace(ANCHOR, OWN_CATEGORY + ANCHOR)
     for old, new in EDITS:
         if code.count(old) != 1:
             sys.exit(f"Expected text found {code.count(old)} times; nothing changed: {old[:60]!r}")
@@ -61,7 +72,11 @@ def patch(code):
 def show(label):
     out = {}
     for s in PAGES:
-        r = requests.get(f"{WP}/category/{s}/?v={int(time.time())}", headers=UA, timeout=90)
+        for attempt in range(3):
+            r = requests.get(f"{WP}/category/{s}/?v={int(time.time())}", headers=UA, timeout=90)
+            if r.status_code < 500:
+                break
+            time.sleep(15)
         m = re.search(r'tj360c-count">([\d,]+) listing', r.text)
         n = int(m.group(1).replace(",", "")) if m else -1
         ages = re.findall(r'(\d+ (?:d|h|m|w) ago)', r.text)[:3]
