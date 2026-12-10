@@ -58,5 +58,65 @@
   "company": "CuspAI",
   "title": "Foundry Technical Program Manager (Materials Foundry)",
   "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5036206101": {
+  "id": 191782,
+  "company": "PhysicsX",
+  "title": "Casting Specialist",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6272449004": {
+  "id": 191783,
+  "company": "Isomorphic Labs",
+  "title": "Senior Product Manager (Core Platforms), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8203808003?gh_jid=8203808003": {
+  "id": 191784,
+  "company": "Tomorrow.io",
+  "title": "Government Engagement & Growth Manager, North America",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/ea10b5f7-1672-4294-a9d4-602403e67a89/application": {
+  "id": 191785,
+  "company": "CuspAI",
+  "title": "Research Engineer (Generative Models)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/953bc86e-e5fe-4912-bd7e-59f52f8f7df9/application": {
+  "id": 191786,
+  "company": "Chai Discovery",
+  "title": "Research Scientist, Pre-training Research",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/b8c0c95e-3279-4259-8c21-80014db3b4dd/application": {
+  "id": 191787,
+  "company": "Neural Concept",
+  "title": "Senior CAE and AI Expert",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5035958101": {
+  "id": 191788,
+  "company": "PhysicsX",
+  "title": "AI Engineer: Evals",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6266465004": {
+  "id": 191789,
+  "company": "Isomorphic Labs",
+  "title": "Technical Program Manager (Data), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8195950003?gh_jid=8195950003": {
+  "id": 191790,
+  "company": "Tomorrow.io",
+  "title": "FPGA Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/0052da0a-9fef-4ba7-b27b-f2ecb32ca6f0/application": {
+  "id": 191791,
+  "company": "CuspAI",
+  "title": "Events Lead",
+  "status": "live"
  }
 }
