@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +43,14 @@ jobs:
           TJ360_CORE_PER_RUN: "20"
           PYTHONIOENCODING: "utf-8"
         run: python techjobs360_pipeline.py
+      - name: Sort current jobs into the narrow category pages
+        continue-on-error: true
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+        run: python subcategory_fill.py --apply
       - name: Re-check after filling (read-only)
         continue-on-error: true
         env:
@@ -53,11 +61,13 @@ jobs:
           cp data/category_health.json /tmp/before.json
           python category_health.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save the report
+        if: always()
         continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/category_health.json
+          [ -f subcategory_ledger.json ] && git add -f subcategory_ledger.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: category health report [skip ci]"
           for a in 1 2 3 4 5; do git push && exit 0; git pull --rebase origin "$GITHUB_REF_NAME"; sleep 3; done
