@@ -16,6 +16,7 @@ on:
       - 'real_logos.py'
       - 'remote_ai_jobs.py'
       - 'ai_platforms.json'
+      - 'tools/probe_terac.py'
       - '.github/workflows/verify_sources.yml'
 
 jobs:
@@ -39,6 +40,12 @@ jobs:
         env:
           PYTHONIOENCODING: "utf-8"
         run: python remote_ai_jobs.py --sources-only --limit 12
+      # Terac's public opportunities page: how it is delivered (read only).
+      - name: Probe Terac opportunities (read only)
+        if: always()
+        env:
+          PYTHONIOENCODING: "utf-8"
+        run: python tools/probe_terac.py
       # The two steps below page through the live site's whole job list, which is
       # heavy for the shared host; they run only when started by hand.
       - name: Real logos (dry run)

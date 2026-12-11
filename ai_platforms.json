@@ -44,5 +44,14 @@
     "jobs_feed": false,
     "us_only": true,
     "blurb": "US-based only: the Handshake AI Fellowship offers part-time remote AI work for students and professionals in the US with work authorisation (some F-1 students on CPT or OPT qualify). Paid by the hour; listed projects range from about $17 to $150 an hour."
+  },
+  {
+    "key": "terac",
+    "name": "Terac",
+    "domain": "terac.com",
+    "url": "https://terac.com/refer/5ec0fe52",
+    "referral_code": "5ec0fe52",
+    "jobs_feed": true,
+    "blurb": "A marketplace that pays verified professionals for remote research and AI work: writing and reviewing AI training tasks, evaluating AI output, and paid expert interviews in software, data, finance, law, medicine, design and more. Each opportunity shows its pay; who can take part depends on the project."
   }
 ]
