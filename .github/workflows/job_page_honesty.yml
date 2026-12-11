@@ -70,7 +70,7 @@ jobs:
             code=$(curl -s -o /tmp/p.html -w '%{http_code}' -A 'Mozilla/5.0 TJ360-check' "$u?nocache=$RANDOM")
             size=$(wc -c < /tmp/p.html)
             fatal=$(grep -c -i 'critical error\|Fatal error' /tmp/p.html || true)
-            badge=$(grep -o 'Apply link opens[^<]*' /tmp/p.html | head -1)
+            badge=$(grep -o 'Apply link opens[^<]*' /tmp/p.html | head -1 || true)
             echo "$code ${size}B fatal=$fatal $u $badge"
             if [ "$code" != "200" ] || [ "$fatal" != "0" ] || [ "$size" -lt 5000 ]; then FAIL=1; fi
           done
