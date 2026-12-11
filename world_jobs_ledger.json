@@ -118,5 +118,119 @@
   "company": "CuspAI",
   "title": "Events Lead",
   "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5035380101": {
+  "id": 191998,
+  "company": "PhysicsX",
+  "title": "Platform Security Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6282440004": {
+  "id": 192000,
+  "company": "Isomorphic Labs",
+  "title": "Senior Technical Program Manager [AI Research], London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8038098003?gh_jid=8038098003": {
+  "id": 192001,
+  "company": "Tomorrow.io",
+  "title": "Expert Meteorologist",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/3121b0fa-df7e-4bd1-8ad7-25f841b253a4/application": {
+  "id": 192003,
+  "company": "CuspAI",
+  "title": "Partnerships Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/4b3b298d-f284-4a2a-80a1-868ddec8d9a9/application": {
+  "id": 192004,
+  "company": "Chai Discovery",
+  "title": "Research Scientist, Applied Research",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/c93995c1-84a7-4a73-a12c-e167090c36b2/application": {
+  "id": 192005,
+  "company": "Neural Concept",
+  "title": "Platform Engineer - Security & Reliability",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/5486727008": {
+  "id": 192006,
+  "company": "Cresta",
+  "title": "Applied Data Scientist",
+  "status": "live"
+ },
+ "https://jobs.lever.co/h1/6bf72841-b4a9-47a4-a750-aaa093917e72": {
+  "id": 192008,
+  "company": "H1",
+  "title": "IT Operation Lead",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/1c308353-cc7f-49f5-9c9c-7fe8d2f0ac0e/application": {
+  "id": 192009,
+  "company": "Baseten",
+  "title": "Docs Engineer",
+  "status": "live"
+ },
+ "https://www.houserx.com/careers?gh_jid=4761846005": {
+  "id": 192010,
+  "company": "Houserx",
+  "title": "Pharmacist In Charge (Specialty) - Fort Worth, TX",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/meter/be492f64-02e2-4e74-9f4c-1c314a6118f0/application": {
+  "id": 192012,
+  "company": "Meter",
+  "title": "Brand Design",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Solution-Builder--Technical-Builder-_JR363804": {
+  "id": 192013,
+  "company": "Salesforce",
+  "title": "Solution Builder (Technical Builder)",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/invisible/jobs/4791685101": {
+  "id": 192015,
+  "company": "Invisible Technologies",
+  "title": "Engineering Opportunities at Invisible",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/685baba1-d855-4d54-8d1e-f0dde9dfc845/application": {
+  "id": 192016,
+  "company": "Handshake",
+  "title": "Staff Product Manager, Handshake AI",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/f10ec8eb-b769-4fe3-8454-c29c9efc39c0/application": {
+  "id": 192017,
+  "company": "Freehand",
+  "title": "Solutions Consultant",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/triomics/478f8df8-8e90-48e3-9e87-5bce20bc4e98/application": {
+  "id": 192019,
+  "company": "Triomics",
+  "title": "GTM Leader, Biopharma/Life Sciences",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8975357002": {
+  "id": 192020,
+  "company": "Pingidentity",
+  "title": "Executive Assistant",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/opportunity/8474698?gh_jid=8474698": {
+  "id": 192021,
+  "company": "Okta",
+  "title": "Executive Technical Producer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5307225007": {
+  "id": 192022,
+  "company": "Zscaler",
+  "title": "Critical Accounts Program Manager",
+  "status": "live"
  }
 }
