@@ -1,198 +1,312 @@
 {
- "checked_at": "2026-12-11T22:16:12+00:00",
+ "checked_at": "2026-12-11T22:21:45+00:00",
  "applied": true,
- "limit": 25,
- "pages_seen": 3204,
- "current_template": 1495,
- "changed": 25,
+ "limit": 1600,
+ "pages_seen": 3234,
+ "current_template": 1511,
+ "changed": 1471,
  "errors": 0,
  "by_apply_target": {
-  "employer": 25
+  "employer": 1273,
+  "other": 118,
+  "board": 80
  },
  "by_family": {
-  "civil and structural": 1,
-  "electrical, electronics and controls": 6,
-  "process and chemical engineering": 1,
-  "mechanical, manufacturing and quality": 6,
-  "software engineering": 6,
-  "data and AI": 3,
-  "cloud, DevOps and SRE": 2
+  "mechanical, manufacturing and quality": 221,
+  "software engineering": 635,
+  "electrical, electronics and controls": 76,
+  "semiconductor fab and process": 5,
+  "cloud, DevOps and SRE": 160,
+  "civil and structural": 19,
+  "process and chemical engineering": 18,
+  "VLSI and chip design": 25,
+  "data and AI": 198,
+  "mobile": 12,
+  "QA and test automation": 53,
+  "frontend": 22,
+  "embedded and firmware": 22,
+  "similar": 5
  },
  "sample": [
   {
-   "id": 192223,
-   "link": "https://www.techjobs360.com/job/onshore-structural-engineer-at-kbr/",
-   "title": "Onshore Structural Engineer at KBR",
+   "id": 192198,
+   "link": "https://www.techjobs360.com/job/bms-commissioning-engineer-at-johnson-controls/",
+   "title": "BMS Commissioning Engineer at Johnson Controls",
    "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192197,
+   "link": "https://www.techjobs360.com/job/assistant-project-manager-hvac-applied-at-johnson-controls/",
+   "title": "Assistant Project Manager - HVAC (Applied) at Johnson Controls",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192196,
+   "link": "https://www.techjobs360.com/job/senior-engineer-autosar-and-diagnostics-international-work-timings-6-pm-ist-to-3-am-ist-at-aptiv/",
+   "title": "Senior Engineer - Autosar and Diagnostics International Work Timings - 6 PM IST to 3 AM IST) at Aptiv",
+   "apply": "employer",
+   "family": "software engineering"
+  },
+  {
+   "id": 192195,
+   "link": "https://www.techjobs360.com/job/senior-engineer-algorithm-at-aptiv/",
+   "title": "Senior Engineer - Algorithm at Aptiv",
+   "apply": "employer",
+   "family": "software engineering"
+  },
+  {
+   "id": 192194,
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-systems-at-aptiv/",
+   "title": "Technical Lead Engineer - Systems at Aptiv",
+   "apply": "employer",
+   "family": "software engineering"
+  },
+  {
+   "id": 192115,
+   "link": "https://www.techjobs360.com/job/mechanical-engineer-iii-at-applied-materials/",
+   "title": "Mechanical engineer III at Applied Materials",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192114,
+   "link": "https://www.techjobs360.com/job/mechanical-engineer-iii-senior-at-applied-materials/",
+   "title": "Mechanical Engineer III Senior at Applied Materials",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192113,
+   "link": "https://www.techjobs360.com/job/electrical-engineer-ii-senior-at-applied-materials/",
+   "title": "Electrical Engineer II Senior at Applied Materials",
+   "apply": "employer",
+   "family": "electrical, electronics and controls"
+  },
+  {
+   "id": 192112,
+   "link": "https://www.techjobs360.com/job/welding-supplier-engineer-at-applied-materials/",
+   "title": "Welding - Supplier Engineer at Applied Materials",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192111,
+   "link": "https://www.techjobs360.com/job/electrical-design-engineer-semiconductor-equipment-at-applied-materials/",
+   "title": "Electrical Design Engineer - Semiconductor Equipment at Applied Materials",
+   "apply": "employer",
+   "family": "semiconductor fab and process"
+  },
+  {
+   "id": 192110,
+   "link": "https://www.techjobs360.com/job/lead-design-engineer-analog-circuit-design-at-cadence/",
+   "title": "Lead Design Engineer (Analog Circuit Design) at Cadence",
+   "apply": "employer",
+   "family": "electrical, electronics and controls"
+  },
+  {
+   "id": 192109,
+   "link": "https://www.techjobs360.com/job/bms-remote-commissioning-engineer-with-niagara-framework-at-carrier/",
+   "title": "BMS Remote Commissioning Engineer with Niagara Framework at Carrier",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192108,
+   "link": "https://www.techjobs360.com/job/sr-mgr-subject-matter-expert-sme-sheet-metal-tooling-welding-fixtures-gauges-at-magna/",
+   "title": "Sr. Mgr - Subject Matter Expert (SME) – Sheet Metal Tooling, Welding Fixtures & Gauges at Magna",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192107,
+   "link": "https://www.techjobs360.com/job/mechanical-design-engineer-ii-at-applied-materials/",
+   "title": "Mechanical Design Engineer II at Applied Materials",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192106,
+   "link": "https://www.techjobs360.com/job/manager-hvac-national-accounts-at-carrier/",
+   "title": "Manager- HVAC National Accounts at Carrier",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192105,
+   "link": "https://www.techjobs360.com/job/mechanical-design-specialist-ug-nx-tool-at-boschgroup/",
+   "title": "Mechanical Design Specialist -  (UG NX tool) at Boschgroup",
+   "apply": "employer",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192104,
+   "link": "https://www.techjobs360.com/job/specialist-functional-software-developer-at-magna/",
+   "title": "Specialist Functional Software Developer at Magna",
+   "apply": "employer",
+   "family": "software engineering"
+  },
+  {
+   "id": 192103,
+   "link": "https://www.techjobs360.com/job/specialist-requirements-engineer-thermal-systems-at-magna/",
+   "title": "Specialist Requirements Engineer Thermal Systems at Magna",
+   "apply": "employer",
+   "family": "software engineering"
+  },
+  {
+   "id": 192102,
+   "link": "https://www.techjobs360.com/job/junior-power-platform-developer-at-magna/",
+   "title": "Junior Power Platform Developer at Magna",
+   "apply": "employer",
+   "family": "cloud, DevOps and SRE"
+  },
+  {
+   "id": 192101,
+   "link": "https://www.techjobs360.com/job/staff-data-platform-engineer-at-okta/",
+   "title": "Staff Data Platform Engineer at Okta",
+   "apply": "other",
+   "family": "cloud, DevOps and SRE"
+  },
+  {
+   "id": 192100,
+   "link": "https://www.techjobs360.com/job/quality-engineer-at-smc-ltd/",
+   "title": "Quality Engineer at SMC Ltd",
+   "apply": "board",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 192098,
+   "link": "https://www.techjobs360.com/job/senior-design-engineer-structural-towers-and-telecom-hyderabad-at-ramboll/",
+   "title": "Senior Design Engineer Structural Towers and Telecom - Hyderabad at Ramboll",
+   "apply": "board",
    "family": "civil and structural"
   },
   {
-   "id": 192222,
-   "link": "https://www.techjobs360.com/job/instrumentation-engineer-designer-shortlisted-walkin-for-chennai-bangalore-and-gurgaon-at-kbr/",
-   "title": "Instrumentation Engineer & Designer - Shortlisted Walkin for Chennai, Bangalore and Gurgaon at KBR",
-   "apply": "employer",
+   "id": 192097,
+   "link": "https://www.techjobs360.com/job/electrical-engineer-level-ii-at-worley/",
+   "title": "Electrical Engineer Level II at Worley",
+   "apply": "board",
    "family": "electrical, electronics and controls"
   },
   {
-   "id": 192221,
-   "link": "https://www.techjobs360.com/job/sr-technical-advisor-instrumentation-controls-at-kbr/",
-   "title": "Sr Technical Advisor - Instrumentation/Controls at KBR",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
+   "id": 192096,
+   "link": "https://www.techjobs360.com/job/senior-civil-engineer-at-worley/",
+   "title": "Senior Civil Engineer at Worley",
+   "apply": "board",
+   "family": "civil and structural"
   },
   {
-   "id": 192220,
-   "link": "https://www.techjobs360.com/job/process-engineer-petrochemical-at-kbr/",
-   "title": "Process Engineer - Petrochemical at KBR",
-   "apply": "employer",
+   "id": 192095,
+   "link": "https://www.techjobs360.com/job/process-engineer-at-cra/",
+   "title": "Process Engineer at CRA",
+   "apply": "board",
    "family": "process and chemical engineering"
   },
   {
-   "id": 192219,
-   "link": "https://www.techjobs360.com/job/hvac-specialist-at-kbr/",
-   "title": "HVAC Specialist at KBR",
-   "apply": "employer",
+   "id": 192093,
+   "link": "https://www.techjobs360.com/job/engineer-i-mechanical-design-at-hubbell-incorporated/",
+   "title": "Engineer I - Mechanical Design at Hubbell Incorporated",
+   "apply": "board",
    "family": "mechanical, manufacturing and quality"
   },
   {
-   "id": 192218,
-   "link": "https://www.techjobs360.com/job/senior-design-engineer-memory-subsystem-at-nvidia/",
-   "title": "Senior Design Engineer - Memory Subsystem at NVIDIA",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192217,
-   "link": "https://www.techjobs360.com/job/ehs-associate-at-caterpillar/",
-   "title": "EHS Associate at Caterpillar",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192216,
-   "link": "https://www.techjobs360.com/job/ehs-professional-at-caterpillar/",
-   "title": "EHS Professional at Caterpillar",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192215,
-   "link": "https://www.techjobs360.com/job/supply-chain-planning-engineer-1-at-caterpillar/",
-   "title": "Supply Chain Planning Engineer 1 at Caterpillar",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192214,
-   "link": "https://www.techjobs360.com/job/design-engineer-electrical-wiring-harness-at-caterpillar/",
-   "title": "Design Engineer - Electrical Wiring harness at Caterpillar",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192213,
-   "link": "https://www.techjobs360.com/job/design-engineer-electrical-at-caterpillar/",
-   "title": "Design Engineer - Electrical at Caterpillar",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192212,
-   "link": "https://www.techjobs360.com/job/telecom-engineer-instrumentation-control-at-kbr/",
-   "title": "Telecom Engineer- Instrumentation & Control at KBR",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192211,
-   "link": "https://www.techjobs360.com/job/fire-fighting-design-engineer-at-johnson-controls/",
-   "title": "Fire Fighting- Design Engineer at Johnson Controls",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192210,
-   "link": "https://www.techjobs360.com/job/sr-associate-engineer-tool-design-at-caterpillar/",
-   "title": "Sr Associate Engineer - Tool Design at Caterpillar",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192209,
-   "link": "https://www.techjobs360.com/job/electrical-design-application-engineer-custom-genset-systems-at-caterpillar/",
-   "title": "Electrical Design & Application Engineer - Custom Genset Systems at Caterpillar",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192208,
-   "link": "https://www.techjobs360.com/job/manufacturing-project-engineer-at-caterpillar/",
-   "title": "Manufacturing Project Engineer at Caterpillar",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192207,
-   "link": "https://www.techjobs360.com/job/safety-engineer-at-johnson-controls/",
-   "title": "SAFETY ENGINEER at Johnson Controls",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192206,
-   "link": "https://www.techjobs360.com/job/staff-ai-engineer-at-thermo-fisher-scientific/",
-   "title": "Staff AI Engineer at Thermo Fisher Scientific",
-   "apply": "employer",
-   "family": "data and AI"
-  },
-  {
-   "id": 192205,
-   "link": "https://www.techjobs360.com/job/ai-engineer-at-thermo-fisher-scientific/",
-   "title": "AI Engineer at Thermo Fisher Scientific",
-   "apply": "employer",
-   "family": "data and AI"
-  },
-  {
-   "id": 192204,
-   "link": "https://www.techjobs360.com/job/it-manager-infrastructure-services-at-caterpillar/",
-   "title": "IT Manager - Infrastructure Services at Caterpillar",
+   "id": 191878,
+   "link": "https://www.techjobs360.com/job/senior-devsecops-site-reliability-engineer-aws-at-stryker/",
+   "title": "Senior DevSecOps/Site Reliability Engineer (AWS) at Stryker",
    "apply": "employer",
    "family": "cloud, DevOps and SRE"
   },
   {
-   "id": 192203,
-   "link": "https://www.techjobs360.com/job/lead-software-engineer-java-at-caterpillar/",
-   "title": "Lead Software Engineer - Java at Caterpillar",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192202,
-   "link": "https://www.techjobs360.com/job/lead-software-engineer-aws-snowflake-ml-backend-at-caterpillar/",
-   "title": "Lead Software Engineer (AWS, Snowflake & ML Backend) at Caterpillar",
-   "apply": "employer",
-   "family": "cloud, DevOps and SRE"
-  },
-  {
-   "id": 192201,
-   "link": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar/",
-   "title": "Design Engineer (Engine Rotating Components) at Caterpillar",
+   "id": 191877,
+   "link": "https://www.techjobs360.com/job/project-engineer-product-transfer-at-stryker/",
+   "title": "Project Engineer Product Transfer at Stryker",
    "apply": "employer",
    "family": "mechanical, manufacturing and quality"
   },
   {
-   "id": 192200,
-   "link": "https://www.techjobs360.com/job/service-engineer-at-johnson-controls/",
-   "title": "Service  Engineer at Johnson Controls",
+   "id": 191876,
+   "link": "https://www.techjobs360.com/job/circuit-design-engineer-at-intel/",
+   "title": "Circuit Design Engineer at Intel",
+   "apply": "employer",
+   "family": "electrical, electronics and controls"
+  },
+  {
+   "id": 191875,
+   "link": "https://www.techjobs360.com/job/dft-design-engineer-at-intel/",
+   "title": "DFT Design Engineer at Intel",
+   "apply": "employer",
+   "family": "VLSI and chip design"
+  },
+  {
+   "id": 191874,
+   "link": "https://www.techjobs360.com/job/principal-engineer-gfac-sasia-electrical-at-micron/",
+   "title": "PRINCIPAL ENGINEER GFAC SASIA - ELECTRICAL at Micron",
+   "apply": "employer",
+   "family": "electrical, electronics and controls"
+  },
+  {
+   "id": 191873,
+   "link": "https://www.techjobs360.com/job/ai-and-ml-engineer-at-hp/",
+   "title": "AI and Ml Engineer at HP",
+   "apply": "employer",
+   "family": "data and AI"
+  },
+  {
+   "id": 191872,
+   "link": "https://www.techjobs360.com/job/platform-hardware-design-engineer-at-intel/",
+   "title": "Platform Hardware Design Engineer at Intel",
+   "apply": "employer",
+   "family": "electrical, electronics and controls"
+  },
+  {
+   "id": 191871,
+   "link": "https://www.techjobs360.com/job/software-engineering-smts-mts-backend-kubernetes-docker-helm-at-salesforce/",
+   "title": "Software Engineering, SMTS/MTS (Backend + Kubernetes/Docker/Helm) at Salesforce",
+   "apply": "employer",
+   "family": "cloud, DevOps and SRE"
+  },
+  {
+   "id": 191870,
+   "link": "https://www.techjobs360.com/job/senior-customer-engineer-majors-at-cloudflare/",
+   "title": "Senior Customer Engineer, Majors at Cloudflare",
    "apply": "employer",
    "family": "software engineering"
   },
   {
-   "id": 192199,
-   "link": "https://www.techjobs360.com/job/tech-lead-data-scientist-at-johnson-controls/",
-   "title": "Tech Lead - Data Scientist at Johnson Controls",
+   "id": 191869,
+   "link": "https://www.techjobs360.com/job/system-engineer-at-ge-vernova/",
+   "title": "System Engineer at GE Vernova",
    "apply": "employer",
-   "family": "data and AI"
+   "family": "software engineering"
+  },
+  {
+   "id": 191868,
+   "link": "https://www.techjobs360.com/job/sr-maintaianance-engineer-transformers-radiator-at-vilas-transcore-limited/",
+   "title": "Sr Maintaianance Engineer (Transformers Radiator) at Vilas Transcore Limited",
+   "apply": "board",
+   "family": "software engineering"
+  },
+  {
+   "id": 191866,
+   "link": "https://www.techjobs360.com/job/engineer-mechanical-at-vertiv/",
+   "title": "Engineer Mechanical at Vertiv",
+   "apply": "board",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 191865,
+   "link": "https://www.techjobs360.com/job/production-engineer-at-a1-career-services/",
+   "title": "Production Engineer at A1 Career Services",
+   "apply": "board",
+   "family": "mechanical, manufacturing and quality"
+  },
+  {
+   "id": 191835,
+   "link": "https://www.techjobs360.com/job/senior-smart-contract-engineer-at-0x/",
+   "title": "Senior Smart Contract Engineer at 0x",
+   "apply": "employer",
+   "family": "software engineering"
   }
  ]
 }
