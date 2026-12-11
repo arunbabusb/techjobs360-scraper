@@ -77,6 +77,9 @@ ALIGNERR_PREFIX = "al:"
 ALIGNERR_JOBS = "https://www.alignerr.com/jobs"
 ALIGNERR_SITEMAP = "https://www.alignerr.com/sitemap.xml"
 ALIGNERR_PAGE_BUDGET = 40             # Alignerr job pages read per run, at most
+TERAC_PREFIX = "tr:"
+TERAC_LIST = "https://terac.com/opportunities"
+TERAC_PAGE_BUDGET = 25                # Terac opportunity pages read per run, at most
 MICRO1_PAGE_BUDGET = 45               # micro1 job pages read per run, at most
 PLATFORMS_PATH = "ai_platforms.json"
 LEDGER_PATH = "remote_ai_ledger.json"
@@ -114,7 +117,8 @@ MICRO1_DOMAINS = {
 
 PLATFORM_SITES = {"Mercor": "https://www.mercor.com", "micro1": "https://www.micro1.ai",
                   "AfterQuery": "https://www.afterquery.com", "Snorkel AI": "https://snorkel.ai",
-                  "Prolific": "https://www.prolific.com", "Handshake": "https://joinhandshake.com"}
+                  "Prolific": "https://www.prolific.com", "Handshake": "https://joinhandshake.com",
+                  "Terac": "https://terac.com"}
 
 # AI companies hiring remote staff on their own public job boards (Arun, 23 Nov
 # 2026: "Yes to AfterQuery, Snorkel AI and Prolific"). No referral link: Apply goes
@@ -134,6 +138,10 @@ APPLY_STEPS = {
     "Mercor": ("You apply on Mercor's site: create a Mercor profile, upload your CV and complete "
                "the steps the listing asks for, which usually include a short interview. Mercor "
                "decides who is selected, and pay is agreed with Mercor."),
+    "Terac": ("The button below opens Terac's sign-up page through TechJobs360's referral link. "
+              "Create your free Terac account, then open Opportunities on Terac and find "
+              "this one by its title. Most start with a short screening interview. Terac "
+              "decides who is selected, and pay is agreed with Terac."),
     "micro1": ("You apply on micro1's site: create a micro1 profile, upload your CV and complete "
                "the steps the listing asks for, which usually include a short interview. micro1 "
                "decides who is selected, and pay is agreed with micro1."),
@@ -699,6 +707,134 @@ def alignerr_candidates(rows, ledger, p, want, budget=ALIGNERR_PAGE_BUDGET):
 
 
 # ---------------------------------------------------------------------------
+# Terac (added 11 Dec 2026, Arun: "add this referral link ... after adding their jobs")
+# ---------------------------------------------------------------------------
+# terac.com/opportunities is a public page (robots.txt allows it) that links every
+# open opportunity as /opportunities/<id>; each opportunity page carries a
+# schema.org JobPosting block with the title, full description, pay and dates.
+# Arun's Terac link is his general referral link (terac.com/refer/<code>), not one
+# per opportunity: Terac credits his referral for work on any opportunity that
+# takes referrals, so every Apply button is that link and the page tells the
+# reader to find the opportunity by its title after signing up.
+#
+# Kept: paid work for professionals (AI training tasks, evaluations, paid expert
+# interviews). Left out: consumer and patient studies (homeowners, shoppers,
+# smartphone users, people with a health condition), pre-contacted panels, and
+# anything paying under $15 an hour or $20 a task.
+TERAC_SKIP = re.compile(
+    r"(?i)\b(consumers?|shoppers?|homeowners?|patients?|pre-contacted|smartphones?|usu[aá]rios|"
+    r"parents?|enthusiasts?|retail investors?|everyday|participants?|health patients?)\b")
+TERAC_COUNTRY = re.compile(
+    r"(?i)\b(US|U\.S\.|USA|United States|American|UK|United Kingdom|Canada|Canadian|Brazil(?:ian)?|"
+    r"NYC|New York|Australia|India|Germany|France|Mexico)\b")
+
+
+def fetch_terac():
+    """{opportunity id: {}} for every opportunity linked from the public list page."""
+    body = _get(TERAC_LIST, accept="text/html")
+    ids = list(dict.fromkeys(re.findall(r'href="/opportunities/([A-Za-z0-9_-]{10,32})"', body)))
+    if not ids:
+        raise ValueError("Terac list empty")
+    return {i: {"id": i} for i in ids}
+
+
+def _terac_posting(page_html):
+    for m in re.finditer(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', page_html, re.S):
+        try:
+            d = json.loads(m.group(1))
+        except ValueError:
+            continue
+        for x in (d if isinstance(d, list) else d.get("@graph") or [d]):
+            if isinstance(x, dict) and x.get("@type") == "JobPosting":
+                return x
+    return {}
+
+
+def _terac_pay(posting, text):
+    """("$70/hr", 70.0, "hourly") from the JobPosting, else from the page's "Earn $..." line."""
+    sal = posting.get("baseSalary") or {}
+    val = sal.get("value") if isinstance(sal, dict) else None
+    amount, unit = None, ""
+    if isinstance(val, dict):
+        amount = _num(val.get("value") or val.get("maxValue") or val.get("minValue"))
+        unit = (val.get("unitText") or "").upper()
+    elif val is not None:
+        amount = _num(val)
+    m = re.search(r"Earn \$\s?([\d,]+(?:\.\d+)?)\s*(?:/|per\s+)?\s*(hour|hr|task|session|interview)?", text, re.I)
+    if amount is None and m:
+        amount = _num(m.group(1).replace(",", ""))
+    word = (m.group(2) or "").lower() if m else ""
+    if unit == "HOUR" or word in ("hour", "hr") or re.search(r"(?i)\bper hour\b|/hr\b", text[:600]):
+        freq = "hourly"
+    elif word == "task" or re.search(r"(?i)\bper task\b", text[:600]):
+        freq = "per task"
+    else:
+        freq = "one-time"
+    if amount is None:
+        return "", None, ""
+    amt = f"${amount:,.0f}" if float(amount).is_integer() else f"${amount:,.2f}"
+    return {"hourly": f"{amt} an hour", "per task": f"{amt} per task",
+            "one-time": f"{amt}, paid once"}[freq], float(amount), freq
+
+
+def terac_job(oid, p):
+    """A Terac opportunity in the page builders' shape, or None when it is left out."""
+    page = _get(f"{TERAC_LIST}/{oid}", accept="text/html")
+    post = _terac_posting(page)
+    title = re.sub(r"\s+", " ", html.unescape(post.get("title") or "")).strip()
+    if not title:
+        raise ValueError("no JobPosting title")
+    text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", page, flags=re.S)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text)))
+    pay, amount, freq = _terac_pay(post, text)
+    desc = post.get("description") or ""
+    if TERAC_SKIP.search(title):
+        return None
+    if amount is None or (freq == "hourly" and amount < 15) or (freq != "hourly" and amount < 20):
+        return None
+    where = sorted({c.group(1) for c in TERAC_COUNTRY.finditer(f"{title} {html_text(desc)}")})
+    open_to = (f"{', '.join(where)}, as the listing says; Terac checks eligibility when you apply" if where
+               else "Not stated; Terac checks eligibility when you apply")
+    tech = bool(re.search(r"(?i)software|engineer|developer|data|machine learning|\bAI\b|cyber|"
+                          r"architect|product manager|computational", title))
+    return {
+        "id": TERAC_PREFIX + oid, "ext": oid, "src": "terac", "platform": "Terac",
+        "title": title, "pay": pay, "rate_min": amount if freq == "hourly" else None,
+        "rate_max": amount if freq == "hourly" else None, "frequency": freq,
+        "commitment": "", "hours": "", "openings": "", "open_to": open_to,
+        "location_meta": "Remote (" + ("/".join(where[:3]) if where else "check eligibility on Terac") + ")",
+        "domain": "", "tech": tech, "posted": (post.get("datePosted") or "")[:10], "client": "",
+        "description_html": clean_html(desc) if desc else "",
+        "apply_url": p["url"], "india_explicit": "india" in desc.lower(), "referral_amount": 0,
+    }
+
+
+def terac_candidates(rows, ledger, p, want, budget=TERAC_PAGE_BUDGET):
+    out, read, skipped = [], 0, 0
+    for oid in rows:
+        if len(out) >= want or read >= budget:
+            break
+        if TERAC_PREFIX + oid in ledger:
+            continue
+        read += 1
+        try:
+            j = terac_job(oid, p)
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"  Terac page not read for {oid}: {e}")
+            continue
+        if j is None:
+            skipped += 1
+            # Remember it so the page is not read again every run.
+            ledger[TERAC_PREFIX + oid] = {"title": "", "src": "terac", "status": "skipped",
+                                          "published": datetime.now(timezone.utc).strftime("%Y-%m-%d")}
+            continue
+        out.append(j)
+    out.sort(key=lambda j: (not j["tech"], -(j["rate_min"] or 0)))
+    log(f"Terac: read {read} opportunity pages, {len(out)} ready to publish, {skipped} left out.")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Page content
 # ---------------------------------------------------------------------------
 
@@ -788,7 +924,8 @@ def job_body(j, platforms=None):
                  f"paid remote AI work for professionals ({'a referral link' if len(links) == 1 else 'referral links'}).")
     more += "</p>"
     return "\n".join([
-        '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true">',
+        '<div class="tj360-ai-job google-anno-skip" data-google-anno-skip="true"'
+        + (f' data-listing="{html.escape(j["ext"])}">' if j["src"] == "terac" else ">"),
         disclosure(p) if referral else "",
         f"<ul>{rows}</ul>",
         client,
@@ -1057,6 +1194,8 @@ def source_of(key):
         return EMPLOYER_PREFIX + key.split(":")[1]
     if key.startswith(ALIGNERR_PREFIX):
         return "alignerr"
+    if key.startswith(TERAC_PREFIX):
+        return "terac"
     return "micro1" if key.startswith(MICRO1_PREFIX) else "mercor"
 
 
@@ -1075,6 +1214,7 @@ def main():
     ap.add_argument("--unrefer-mercor", action="store_true",
                     help="Strip the Mercor referral code from pages already on the site.")
     ap.add_argument("--page-only", action="store_true", help="Only rebuild the hub page.")
+    ap.add_argument("--source", default="", help="Publish new roles from this source only (e.g. terac).")
     ap.add_argument("--sources-only", action="store_true",
                     help="Read the platforms and show what would be published; no WordPress calls.")
     args = ap.parse_args()
@@ -1126,6 +1266,15 @@ def main():
         except (urllib.error.URLError, OSError, ValueError) as e:
             log(f"Alignerr not read this run ({e}); its pages are left as they are.")
 
+    tr_rows, tr = {}, by_key.get("terac")
+    if tr and tr.get("jobs_feed"):
+        try:
+            tr_rows = fetch_terac()
+            live["terac"] = {TERAC_PREFIX + k for k in tr_rows}
+            log(f"Terac: {len(tr_rows)} open opportunities.")
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            log(f"Terac not read this run ({e}); its pages are left as they are.")
+
     emp_new_all = []
     for board in EMPLOYER_BOARDS:
         src = EMPLOYER_PREFIX + board["key"]
@@ -1152,6 +1301,10 @@ def main():
             for j in alignerr_candidates(al_rows, load_ledger(), al, 3, budget=3):
                 log(f"  [Alignerr] {j['title'][:56]:56} {j['pay'][:20]:20} {j['open_to'][:60]}")
                 log(f"    apply: {j['apply_url']}")
+        if tr_rows:
+            for j in terac_candidates(tr_rows, dict(load_ledger()), tr, 40, budget=60):
+                log(f"  [Terac] {j['title'][:60]:60} {j['pay'][:22]:22} {j['open_to'][:70]}")
+            log(f"    Terac apply link: {tr['url']}")
         m1_new = micro1_candidates(micro1_rows, ledger, m1_code, args.limit) if micro1_rows else []
         mc_new = [j for j in mercor_jobs if j["id"] not in ledger]
         log(f"Would publish up to {args.limit} of: {len(mc_new)} new Mercor, {len(m1_new)}+ new micro1.")
@@ -1227,7 +1380,10 @@ def main():
         al_new = alignerr_candidates(al_rows, ledger, al, args.limit) if al_rows else []
         emp_new = interleave(*[[j for j in emp_new_all if j["src"] == EMPLOYER_PREFIX + b["key"]]
                                for b in EMPLOYER_BOARDS])[:EMPLOYER_PER_RUN]
-        new = interleave(emp_new, mc_new, m1_new, al_new)[: args.limit * 3]
+        tr_new = terac_candidates(tr_rows, ledger, tr, args.limit) if tr_rows else []
+        new = interleave(emp_new, mc_new, m1_new, al_new, tr_new)[: args.limit * 3]
+        if args.source:
+            new = [j for j in new if j["src"] == args.source]
         before = len(new)
         new = [j for j in new if not on_site(j)]
         print(f"::notice title=new roles::{len(new)} of {before} not on the site "
@@ -1235,7 +1391,8 @@ def main():
         log(f"{len(new)} new roles not on the site yet "
             f"({sum(j['src'] == 'mercor' for j in new)} Mercor, "
             f"{sum(j['src'] == 'micro1' for j in new)} micro1, "
-            f"{sum(j['src'] == 'alignerr' for j in new)} Alignerr); publishing up to {args.limit}.")
+            f"{sum(j['src'] == 'alignerr' for j in new)} Alignerr, "
+            f"{sum(j['src'] == 'terac' for j in new)} Terac); publishing up to {args.limit}.")
         for j in new[:args.limit]:
             if not args.apply:
                 log(f"  [DRY] [{j['platform']:6}] {j['title'][:54]:54} {j['pay']:28} {j['open_to']}")

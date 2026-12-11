@@ -51,7 +51,7 @@
     "domain": "terac.com",
     "url": "https://terac.com/refer/5ec0fe52",
     "referral_code": "5ec0fe52",
-    "jobs_feed": false,
+    "jobs_feed": true,
     "blurb": "A marketplace that pays verified professionals for remote research and AI work: writing and reviewing AI training tasks, evaluating AI output, and paid expert interviews in software, data, finance, law, medicine, design and more. Each opportunity shows its pay; who can take part depends on the project."
   }
 ]

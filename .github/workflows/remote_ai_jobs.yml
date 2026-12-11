@@ -1,4 +1,4 @@
-name: Remote AI jobs (Mercor, micro1) and the /remote-ai-work/ page
+name: Remote AI jobs (Mercor, micro1, Alignerr, Terac) and the /remote-ai-work/ page
 
 # Publishes Mercor's and micro1's live roles that are open to India (Apply
 # button on Arun's referral link for that platform, with a referral disclosure
@@ -27,6 +27,10 @@ on:
         description: 'Only rebuild the /remote-ai-work/ page'
         type: boolean
         default: false
+      source:
+        description: 'Publish new roles from this source only (e.g. terac); empty = all'
+        type: string
+        default: ''
 
 concurrency:
   group: techjobs360-job-ingestion
@@ -61,6 +65,7 @@ jobs:
           fi
           if [ "${{ inputs.unrefer_mercor }}" = "true" ]; then ARGS="$ARGS --unrefer-mercor"; fi
           if [ "${{ inputs.page_only }}" = "true" ]; then ARGS="$ARGS --page-only"; fi
+          if [ -n "${{ inputs.source }}" ]; then ARGS="$ARGS --source ${{ inputs.source }}"; fi
           python remote_ai_jobs.py $ARGS
       - name: Save the ledger
         if: always()
