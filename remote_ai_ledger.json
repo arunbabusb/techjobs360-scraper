@@ -109,8 +109,9 @@
   "listing": 191846,
   "post": null,
   "published": "2026-12-10",
+  "retired": "2026-12-11",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Finance Expert: AI Financial Reasoning Review",
   "v": 4
  },
@@ -746,7 +747,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Cybersecurity Research Expert \u2013 Offensive Security & Vulnerability Research",
-  "v": 3
+  "v": 4
  },
  "list_AAABn9Fr4y9bpcGSiR5KqbF3": {
   "listing": 189450,
@@ -764,7 +765,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Biotech Investment Analyst \u2014 Drug Asset & Company Assessment",
-  "v": 3
+  "v": 4
  },
  "list_AAABn9Frhef3j5d5wCJAiYZu": {
   "listing": 188708,
@@ -773,7 +774,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Epidemiologist \u2014 Patient Population Sizing",
-  "v": 3
+  "v": 4
  },
  "list_AAABn9FrqwkKOQjZxPtAX7FV": {
   "listing": 188705,
@@ -782,7 +783,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Payer & Market Access Expert \u2014 Gross-to-Net & Formulary Strategy",
-  "v": 3
+  "v": 4
  },
  "list_AAABn9FsCZc6Mg0uj9hOSohQ": {
   "listing": 189794,
@@ -800,7 +801,7 @@
   "src": "mercor",
   "status": "live",
   "title": "LLM Research Scientist (Pre-training & Computer Vision & Adversarial Robustness)",
-  "v": 3
+  "v": 4
  },
  "list_AAABn9OLr3-vOTm_VcxHXrxt": {
   "listing": 190764,
@@ -818,7 +819,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Medicare Advantage Brokers Survey \u2013 Agent & Enrollment Insights",
-  "v": 3
+  "v": 4
  },
  "list_AAABnHwUEBQJcy230-lMq6-9": {
   "listing": 187760,
@@ -827,7 +828,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Full-Stack Engineer Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnHwex35o5QBU_FhBkZCW": {
   "listing": 187757,
@@ -836,7 +837,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Backend Engineer Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnHwmotmNJkvkSDZK5Yz0": {
   "listing": 187717,
@@ -844,7 +845,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "DevOps / Platform Engineer Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnHwqmLo6wvviVuRHh7T3": {
   "listing": 187714,
@@ -1166,8 +1167,9 @@
   "listing": 190583,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Litigation Expert",
   "v": 4
  },
@@ -2165,8 +2167,9 @@
   "listing": 190637,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Finance Expert",
   "v": 4
  },
@@ -3666,8 +3669,9 @@
   "listing": 191503,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Corporate Accounting Expert",
   "v": 4
  },
@@ -3675,8 +3679,9 @@
   "listing": 191502,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Corporate Accounting Reviewer",
   "v": 4
  },
@@ -3684,8 +3689,9 @@
   "listing": 191501,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Deal Desk & Revenue Operations Expert",
   "v": 4
  },
@@ -3693,8 +3699,9 @@
   "listing": 191500,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-11",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "M&A Transaction Expert",
   "v": 4
  },
@@ -3832,6 +3839,138 @@
   "src": "mercor",
   "status": "live",
   "title": "Oncology Fellow",
+  "v": 4
+ },
+ "tr:0WGZd8H5rAiYfN3J": {
+  "listing": 192080,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Board-Certified Dermatologists: Clinical Case Review for AI Evaluation",
+  "v": 4
+ },
+ "tr:3gq4mTBQHQvq718f": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:IgIwGVu5iA-B2I9z": {
+  "listing": 192088,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Enterprise Data Architects: Interview on Analytics Platforms",
+  "v": 4
+ },
+ "tr:IoWCkyr6WfGbRHhg": {
+  "listing": 192086,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Game Developers: Paid Interview on Cross-Platform Porting Workflows",
+  "v": 4
+ },
+ "tr:J_Ey5ORKR_-KbSpq": {
+  "listing": 192082,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Accounting Professionals: Evaluate AI-Generated Financial Work",
+  "v": 4
+ },
+ "tr:XXdpSQ72H4Bpmvlz": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:YvFCdUzzNEav5SWq": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:ZfaKZyTHri_KOBvd": {
+  "listing": 192090,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Technology Decision Makers: Interview on Workplace Technology Adoption",
+  "v": 4
+ },
+ "tr:ZgDVmvSpkyls0geI": {
+  "listing": 192089,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Voice Contributors: Short Audio Collection via Phone",
+  "v": 4
+ },
+ "tr:hq8LLiguTSnsVj3y": {
+  "listing": 192087,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Software Engineers: Paid Interview on AI Coding Tools",
+  "v": 4
+ },
+ "tr:qlduP6QFzFhLPZCt": {
+  "listing": 192079,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Senior Designers & Art Directors: Help Detect AI-Generated Design",
+  "v": 4
+ },
+ "tr:qw2dqfFXAuOtO0Xh": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:rkVasv7WkFE2Ps2-": {
+  "listing": 192085,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Game Developers: 30-Minute Interview on Platform Selection",
+  "v": 4
+ },
+ "tr:ronMso7Jswozo7Eh": {
+  "listing": 192084,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Technology Decision Makers: Feedback on Workplace Software Designs",
+  "v": 4
+ },
+ "tr:tshSUgiBfiYKdvth": {
+  "listing": 192081,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Legal Professionals: Task Writing for AI Training",
+  "v": 4
+ },
+ "tr:vH5I13s8ECzvFB1G": {
+  "listing": 192083,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Software Engineers: Interview on Product Development Workflows",
   "v": 4
  }
 }
