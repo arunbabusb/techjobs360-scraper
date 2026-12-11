@@ -38,7 +38,9 @@ LEDGER = "world_jobs_ledger.json"
 CATEGORY = ("Worldwide Tech Jobs", "worldwide-tech-jobs")
 NON_TECH = re.compile(r"(?i)recruit|talent|sales|marketing|account (?:executive|manager)|business development|"
                       r"customer success|revenue|finance|fp&a|account(?:ant|ing)|counsel|legal|\bhr\b|people|"
-                      r"workplace|communications|office manager|general (?:interest|application)")
+                      r"workplace|communications|office manager|general (?:interest|application)|"
+                      r"executive assistant|administrative|\bgtm\b|partnerships?\b|events? lead|"
+                      r"pharmacist|nurse|physician|clinician|brand design|solutions? consultant")
 
 OFFCAMPUS_LEDGER = "offcampus_world_ledger.json"
 ENTRY = re.compile(r"(?i)\b(intern|internship|graduate|new grad(?:uate)?|early[- ]career|entry[- ]level|campus|"
@@ -46,9 +48,16 @@ ENTRY = re.compile(r"(?i)\b(intern|internship|graduate|new grad(?:uate)?|early[-
                    r"\bassociate (?:software|systems?|data|qa|devops|hardware|design|product) (?:engineer|developer)\b|"
                    r"\b(?:software|data|systems?|hardware) (?:engineer|developer) (?:i|1)\b(?![-/])")
 SENIOR = re.compile(r"(?i)\b(senior|sr|staff|principal|lead|manager|director|head|vp|architect)\b|post[- ]?graduate program manager")
-TECH = re.compile(r"(?i)\b(software|developer|engineer(?:ing)?|data|cloud|devops|security|cyber|qa|test|hardware|firmware|"
-                  r"embedded|machine learning|ml|ai|research|scientist|analyst|technical|technology|it|web|mobile|"
-                  r"front[- ]?end|back[- ]?end|full[- ]?stack)\b")
+TECH = re.compile(r"(?i)\b(software|developer|engineer(?:ing)?|data|cloud|devops|security|infosec|cyber|qa|test|"
+                  r"hardware|firmware|embedded|machine learning|ml|ai|research|scientist|analyst|technical|"
+                  r"technology|it|web|mobile|front[- ]?end|back[- ]?end|full[- ]?stack|"
+                  # Product roles at technology employers belong on a tech job board.
+                  r"product (?:manager|designer|engineer)|"
+                  # Core Engineering is a first-class lane on TechJobs360, so these
+                  # disciplines must register as technical here too.
+                  r"mechanical|manufacturing|production|civil|structural|electrical|electronics|mechatronics|"
+                  r"chemical|process|piping|hvac|mep|instrumentation|metallurg\w*|casting|cad|cae|"
+                  r"maintenance|quality|reliability|automation|robotics|aerospace|automotive)\b")
 
 
 def entry_level(title):
@@ -102,12 +111,25 @@ def load(path, default):
         return default
 
 
+def tech_role(title):
+    """A title this board should carry: a positive technical signal, not merely
+    the absence of a banned word.
+
+    The curated AI-for-R&D list was small enough that excluding known non-tech
+    words was sufficient. Reading ~120 mainstream employer boards, that leaks:
+    a pharmacist, an executive assistant and a GTM lead all passed an
+    exclude-only test and were published on 2026-12-11. TechJobs360 is a tech
+    job board, so a role now has to look technical to be listed.
+    """
+    return bool(TECH.search(title)) and not NON_TECH.search(title)
+
+
 def jobs_from(company, rows):
     out = []
     for r in rows:
         title = re.sub(r"\s+", " ", r.get("title") or "").strip()
         url = (r.get("apply_url") or "").strip()
-        if not title or not url.startswith("http") or NON_TECH.search(title):
+        if not title or not url.startswith("http") or not tech_role(title):
             continue
         desc = r.get("description") or ""
         out.append({"key": url, "company": company, "title": title, "url": url,
@@ -164,12 +186,41 @@ def publish(j, cats):
     return made
 
 
+def prune(apply):
+    """Draft listings this lane published that are not technical roles."""
+    for ledger_file in (LEDGER, OFFCAMPUS_LEDGER):
+        ledger = load(ledger_file, {})
+        bad = [(u, e) for u, e in ledger.items()
+               if e.get("status") == "live" and not tech_role(e.get("title", ""))]
+        log(f"{ledger_file}: {len(bad)} of {len(ledger)} listed roles are not technical.")
+        for url, e in bad:
+            if not apply:
+                log(f"  [DRY] would draft {e['company']}: {e['title']}")
+                continue
+            try:
+                _req("POST", f"/wp/v2/job-listings/{e['id']}", {"status": "draft"})
+                e["status"] = "retired"
+                log(f"  drafted {e['company']}: {e['title']}")
+            except urllib.error.HTTPError as err:
+                log(f"  [FAIL] HTTP {err.code} on {e['title']}")
+            time.sleep(2)
+        if apply and bad:
+            with open(ledger_file, "w", encoding="utf-8") as f:
+                json.dump(ledger, f, indent=1)
+    if not apply:
+        log("[DRY RUN] Nothing written. Re-run with --apply.")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--offcampus", action="store_true")
     ap.add_argument("--limit", type=int)
+    ap.add_argument("--prune", action="store_true",
+                    help="draft already-published roles that fail the current technical test")
     args = ap.parse_args()
+    if args.prune:
+        return prune(args.apply)
     limit = args.limit or (int(os.getenv("TJ360_OFFCAMPUS_LIMIT", "25")) if args.offcampus
                            else int(os.getenv("TJ360_WORLD_LIMIT", "20")))
 
