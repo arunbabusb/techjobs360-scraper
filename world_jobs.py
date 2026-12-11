@@ -21,10 +21,11 @@ what the Off-Campus Drives page shows. Default 25 new roles a run.
 import argparse
 import html
 import json
+import os
 import re
 import time
 import urllib.error
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from ats_scraper import ATS_ADAPTERS, display_name, fetch_detail_description
 from company_logos import _req
@@ -54,14 +55,42 @@ def entry_level(title):
     return bool(ENTRY.search(title) and TECH.search(title) and not SENIOR.search(title) and not NON_TECH.search(title))
 
 
+# The curated AI-for-R&D list is small (a handful of boards), so on its own this
+# lane could only ever list a trickle of worldwide roles. ats_companies.json
+# already holds ~120 verified employer boards that the India/remote pipeline
+# reads and then discards every non-India posting from. Those same boards are
+# read here so their worldwide roles are listed instead of thrown away.
+#
+# They are read a slice at a time, rotating by date, so one run never has to
+# fetch every board (which would risk the workflow's 55-minute budget). The
+# whole registry comes round every few days, and the curated boards are read
+# on every run because they are this lane's editorial focus.
+WORLD_ALL_BOARDS = os.getenv("TJ360_WORLD_ALL_BOARDS", "1") != "0"
+WORLD_EXTRA_PER_RUN = int(os.getenv("TJ360_WORLD_EXTRA_BOARDS", "40"))
+
+
 def boards(offcampus):
-    """Boards to read: the AI-for-R&D list, plus every company board we know for off-campus."""
+    """Boards to read: the curated AI-for-R&D list first, then a rotating slice
+    of the wider employer registry (all of it for off-campus)."""
+    curated = load(COMPANIES, [])
+    extra = []
+    if offcampus or WORLD_ALL_BOARDS:
+        extra = load("ats_companies.json", [])
+        # Off-campus keeps reading the whole registry, as it always has; the
+        # worldwide run takes a rotating window so each run stays bounded.
+        if not offcampus and extra and WORLD_EXTRA_PER_RUN < len(extra):
+            start = (date.today().toordinal() * WORLD_EXTRA_PER_RUN) % len(extra)
+            extra = (extra + extra)[start:start + WORLD_EXTRA_PER_RUN]
+
+    curated_keys = {(c["ats"], c["token"]) for c in curated}
     found, seen = [], set()
-    for c in load(COMPANIES, []) + (load("ats_companies.json", []) if offcampus else []):
-        if (c["ats"], c["token"]) not in seen:
-            seen.add((c["ats"], c["token"]))
-            name = c.get("display_name") or (c["name"] if c in load(COMPANIES, []) else display_name(c["name"]))
-            found.append({"name": name, "ats": c["ats"], "token": c["token"]})
+    for c in curated + extra:
+        key = (c["ats"], c["token"])
+        if key in seen:
+            continue
+        seen.add(key)
+        name = c.get("display_name") or (c["name"] if key in curated_keys else display_name(c["name"]))
+        found.append({"name": name, "ats": c["ats"], "token": c["token"]})
     return found
 
 
@@ -141,7 +170,8 @@ def main():
     ap.add_argument("--offcampus", action="store_true")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
-    limit = args.limit or (25 if args.offcampus else 10)
+    limit = args.limit or (int(os.getenv("TJ360_OFFCAMPUS_LIMIT", "25")) if args.offcampus
+                           else int(os.getenv("TJ360_WORLD_LIMIT", "20")))
 
     ledger_file = OFFCAMPUS_LEDGER if args.offcampus else LEDGER
     ledger = load(ledger_file, {})
