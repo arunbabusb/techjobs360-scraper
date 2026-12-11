@@ -182,6 +182,47 @@ def probe(_args):
     log(f"menu items: {json.dumps(menus)[:800]}")
 
 
+# ---------------------------------------------------------------- diag (read-only)
+DIAG_NAME = "TJ360 - temporary title snippet check"
+DIAG_CODE = r"""/**
+ * TEMPORARY (seo_cleanup.py diag). Admins only, read-only: is the title clean-up loaded?
+ * The same run switches this snippet off.
+ */
+add_action( 'rest_api_init', function () {
+    register_rest_route( 'tj360/v1', '/title-diag', array(
+        'methods'             => 'GET',
+        'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+        'callback'            => function () {
+            global $wpdb;
+            $row = $wpdb->get_row( $wpdb->prepare( "SELECT id, active, LENGTH(code) AS len, LEFT(code, 120) AS head FROM {$wpdb->prefix}snippets WHERE name = %s", 'TJ360 - job page title cleanup' ), ARRAY_A );
+            return array(
+                'fn'        => function_exists( 'tj360_clean_job_title' ),
+                'rm_filter' => has_filter( 'rank_math/frontend/title', 'tj360_clean_job_title' ),
+                'row'       => $row,
+            );
+        },
+    ) );
+} );
+"""
+
+
+def diag(_args):
+    res, note = _with_temp_snippet(DIAG_NAME, DIAG_CODE, "Temporary read-only check. Safe to delete.",
+                                   lambda: _req("GET", "/tj360/v1/title-diag")[0])
+    log(f"title diag: {json.dumps(res)[:600]} ({note})")
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=1&_fields=id,link")
+    u = newest[0]["link"] + f"?d={int(time.time())}"
+    req = urllib.request.Request(u, headers=UA)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        body = r.read().decode("utf-8", "replace")
+        hd = {k.lower(): v for k, v in r.headers.items()}
+    log(f"{u}: cf-cache={hd.get('cf-cache-status')} ls-cache={hd.get('x-litespeed-cache')} "
+        f"cache-control={hd.get('cache-control')} age={hd.get('age')}")
+    log(f"titles in page: {re.findall(r'<title[^>]*>(.*?)</title>', body, re.S)[:3]}")
+    i = body.find("<title")
+    log(f"before first <title>: {body[max(0, i - 300):i]!r}")
+
+
 # ---------------------------------------------------------------- titles
 TITLE_NAME = "TJ360 - job page title cleanup"
 TITLE_CODE = r"""/**
@@ -377,10 +418,10 @@ def off_topic(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("task", choices=["probe", "titles", "redirects", "cat-redirects", "off-topic"])
+    ap.add_argument("task", choices=["probe", "diag", "titles", "redirects", "cat-redirects", "off-topic"])
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    {"probe": probe, "titles": titles, "redirects": redirects, "cat-redirects": cat_redirects,
+    {"probe": probe, "diag": diag, "titles": titles, "redirects": redirects, "cat-redirects": cat_redirects,
      "off-topic": off_topic}[a.task](a)
 
 
