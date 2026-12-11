@@ -209,6 +209,19 @@ add_filter( 'rank_math/frontend/title', 'tj360_clean_job_title', 99 );
 add_filter( 'rank_math/opengraph/facebook/og_title', 'tj360_clean_job_title', 99 );
 add_filter( 'rank_math/opengraph/twitter/title', 'tj360_clean_job_title', 99 );
 add_filter( 'pre_get_document_title', function ( $t ) { return $t ? tj360_clean_job_title( $t ) : $t; }, 99 );
+// The <title> on job pages is printed after these filters (first try on 11 Dec changed nothing),
+// so also clean the finished <title> and og/twitter title tags in the page itself.
+add_action( 'template_redirect', function () {
+    if ( is_admin() || ! is_singular( 'job_listing' ) ) { return; }
+    ob_start( function ( $html ) {
+        $html = preg_replace_callback( '~(<title[^>]*>)(.*?)(</title>)~is', function ( $m ) {
+            return $m[1] . tj360_clean_job_title( $m[2] ) . $m[3];
+        }, $html, 1 );
+        return preg_replace_callback( '~(<meta[^>]+(?:property|name)=["\'](?:og:title|twitter:title)["\'][^>]+content=["\'])([^"\']*)~i', function ( $m ) {
+            return $m[1] . tj360_clean_job_title( $m[2] );
+        }, $html );
+    } );
+}, 1 );
 """
 
 
