@@ -229,37 +229,36 @@ TITLE_CODE = r"""/**
  * Job page titles (11 Dec 2026). Titles already carry "<role> at <Company>", and the title
  * template adds " at <company>" again, which printed "Design Engineer at Dover at | TechJobs360"
  * (or "... at Dover at Dover"). Keeps the same format, minus the repeat. Job pages only.
+ * The page is decided once at template_redirect, because later code on job pages can change the
+ * main query (the first version, which asked is_singular() at print time, changed nothing).
  * Undo: deactivate this snippet.
  */
-if ( ! function_exists( 'tj360_clean_job_title' ) ) {
-    function tj360_clean_job_title( $t ) {
-        if ( ! is_singular( 'job_listing' ) || ! is_string( $t ) || '' === $t ) { return $t; }
-        $company = trim( (string) get_post_meta( get_queried_object_id(), '_company_name', true ) );
+if ( ! function_exists( 'tj360_job_title_text' ) ) {
+    function tj360_job_title_text( $t, $company ) {
+        if ( ! is_string( $t ) || '' === $t ) { return $t; }
         if ( '' !== $company ) {
             $q = preg_quote( $company, '~' );
-            // "at Dover at Dover" -> "at Dover"
             $t = preg_replace( '~(\bat\s+' . $q . ')(\s+at\s+' . $q . ')+~iu', '$1', $t );
         }
-        // a dangling " at" right before the separator or at the end
         $t = preg_replace( '~\s+at\s*(?=(?:\||&#124;|–|&#8211;|-)\s)~u', ' ', $t );
         $t = preg_replace( '~\s+at\s*$~u', '', $t );
         return trim( preg_replace( '~\s{2,}~u', ' ', $t ) );
     }
 }
-add_filter( 'rank_math/frontend/title', 'tj360_clean_job_title', 99 );
-add_filter( 'rank_math/opengraph/facebook/og_title', 'tj360_clean_job_title', 99 );
-add_filter( 'rank_math/opengraph/twitter/title', 'tj360_clean_job_title', 99 );
-add_filter( 'pre_get_document_title', function ( $t ) { return $t ? tj360_clean_job_title( $t ) : $t; }, 99 );
-// The <title> on job pages is printed after these filters (first try on 11 Dec changed nothing),
-// so also clean the finished <title> and og/twitter title tags in the page itself.
 add_action( 'template_redirect', function () {
     if ( is_admin() || ! is_singular( 'job_listing' ) ) { return; }
-    ob_start( function ( $html ) {
-        $html = preg_replace_callback( '~(<title[^>]*>)(.*?)(</title>)~is', function ( $m ) {
-            return $m[1] . tj360_clean_job_title( $m[2] ) . $m[3];
+    $company = trim( (string) get_post_meta( get_queried_object_id(), '_company_name', true ) );
+    $clean = function ( $t ) use ( $company ) { return tj360_job_title_text( $t, $company ); };
+    add_filter( 'rank_math/frontend/title', $clean, 99 );
+    add_filter( 'rank_math/opengraph/facebook/og_title', $clean, 99 );
+    add_filter( 'rank_math/opengraph/twitter/title', $clean, 99 );
+    add_filter( 'pre_get_document_title', function ( $t ) use ( $clean ) { return $t ? $clean( $t ) : $t; }, 99 );
+    ob_start( function ( $html ) use ( $clean ) {
+        $html = preg_replace_callback( '~(<title[^>]*>)(.*?)(</title>)~is', function ( $m ) use ( $clean ) {
+            return $m[1] . $clean( $m[2] ) . $m[3];
         }, $html, 1 );
-        return preg_replace_callback( '~(<meta[^>]+(?:property|name)=["\'](?:og:title|twitter:title)["\'][^>]+content=["\'])([^"\']*)~i', function ( $m ) {
-            return $m[1] . tj360_clean_job_title( $m[2] );
+        return preg_replace_callback( '~(<meta[^>]+(?:property|name)=["\'](?:og:title|twitter:title)["\'][^>]+content=["\'])([^"\']*)~i', function ( $m ) use ( $clean ) {
+            return $m[1] . $clean( $m[2] );
         }, $html );
     } );
 }, 1 );
