@@ -1,48 +1,51 @@
 {
- "checked_at": "2026-11-24T11:58:29+00:00",
+ "checked_at": "2026-12-11T18:10:56+00:00",
  "dry_run": false,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
    "old_chars": 16225,
-   "new_chars": 16225
+   "new_chars": 16296
   },
   "tech-salary-calculator": {
    "id": 19881,
    "action": "updated",
    "old_chars": 13911,
-   "new_chars": 13911
+   "new_chars": 13982
   },
   "remote-income-calculator": {
    "id": 188774,
    "action": "updated",
    "old_chars": 13737,
-   "new_chars": 13737
+   "new_chars": 13808
   },
   "notice-period-calculator": {
    "id": 188775,
    "action": "updated",
    "old_chars": 8506,
-   "new_chars": 8506
+   "new_chars": 8577
   },
   "gratuity-calculator": {
    "id": 188776,
    "action": "updated",
    "old_chars": 7174,
-   "new_chars": 7174
+   "new_chars": 7245
+  },
+  "job-offer-comparison-calculator": {
+   "id": 192166,
+   "action": "created",
+   "new_chars": 15944
   },
   "salary-tools": {
    "id": 169714,
    "action": "updated",
    "old_chars": 1311,
-   "new_chars": 1311
+   "new_chars": 1519
   }
  },
  "menu_added": [
-  "TechJobs360 Master Primary Menu: Remote Income Calculator",
-  "TechJobs360 Master Primary Menu: Notice Period Calculator",
-  "TechJobs360 Master Primary Menu: Gratuity Calculator"
+  "TechJobs360 Master Primary Menu: Job Offer Comparison"
  ],
  "menus_seen": [
   {
@@ -224,7 +227,7 @@
   {
    "menu": "TechJobs360 Master Primary Menu",
    "id": 745,
-   "items": 31,
+   "items": 34,
    "top": [
     "Tech Jobs",
     "Remote Jobs",
@@ -250,13 +253,11 @@
   {
    "menu": "Tj Jobs By Role",
    "id": 73,
-   "items": 10,
+   "items": 8,
    "top": [
     "Software Engineering (4222)",
-    "DevOps & Cloud (317)",
     "Data Science & Analytics (192)",
     "Marketing & Growth (179)",
-    "Product & Management (174)",
     "Data Engineering (141)",
     "Design & UX (92)",
     "Mobile Development (35)",

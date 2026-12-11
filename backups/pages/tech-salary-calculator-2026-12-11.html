@@ -1,0 +1,159 @@
+<!-- wp:html -->
+<style>.tjc{--g:#15803d;--g2:#16a34a;--gl:#f0fdf4;--b:#e2e8f0;--t:#0f172a;--m:#475569;--bg:#fff;color:var(--t);font-size:16px;line-height:1.55;max-width:960px;margin:0 auto}.tjc *{box-sizing:border-box}.tjc .tjc-lead{color:var(--m);margin:0 0 18px}.tjc .tjc-grid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:820px){.tjc .tjc-grid{grid-template-columns:1fr 1fr}}.tjc .tjc-card{background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:18px}.tjc .tjc-card h2{font-size:18px;margin:0 0 12px}.tjc label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}.tjc label small{font-weight:400;color:var(--m)}.tjc input,.tjc select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--t)}.tjc input:focus,.tjc select:focus{outline:2px solid var(--g2);outline-offset:1px;border-color:var(--g2)}.tjc .tjc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tjc .tjc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tjc .tjc-chips button{border:1px solid var(--b);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--t)}.tjc .tjc-chips button:hover{border-color:var(--g2);color:var(--g)}.tjc .tjc-big{background:var(--gl);border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:14px}.tjc .tjc-big .k{font-size:13px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.03em}.tjc .tjc-big .v{font-size:32px;font-weight:800;color:var(--g);line-height:1.15}.tjc .tjc-big .s{font-size:14px;color:var(--m)}.tjc table{width:100%;border-collapse:collapse;font-size:14.5px}.tjc td,.tjc th{padding:8px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}.tjc td.r,.tjc th.r{text-align:right;white-space:nowrap}.tjc tr.tot td{font-weight:700;border-top:2px solid var(--t)}.tjc .neg{color:#b91c1c}.tjc .tjc-note{font-size:13.5px;color:var(--m);background:#f8fafc;border-left:3px solid var(--g2);padding:10px 12px;border-radius:6px;margin:12px 0}.tjc .tjc-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534}.tjc .tjc-sec{margin-top:28px}.tjc .tjc-sec h2{font-size:21px;margin:0 0 10px}.tjc details{border:1px solid var(--b);border-radius:10px;padding:10px 14px;margin:8px 0}.tjc summary{font-weight:700;cursor:pointer}.tjc .tjc-scroll{overflow-x:auto}.tjc .tjc-links a{display:inline-block;margin:4px 8px 4px 0}</style>
+<div class="tjc google-anno-skip" data-google-anno-skip="true" id="tjc-hike">
+<p class="tjc-lead">Got a new offer or a raise? A 30% hike on CTC is rarely a 30% rise in what lands in your bank account. Compare your current pay and the new offer as monthly take-home, after PF, professional tax and income tax (FY 2025-26 and FY 2026-27 rules). Nothing you type leaves your browser.</p>
+<div class="tjc-grid">
+ <div class="tjc-card">
+  <h2>Current and new pay</h2>
+  <label for="hk-now">Current annual CTC (₹)</label>
+  <input id="hk-now" type="number" inputmode="numeric" min="0" step="10000" value="800000">
+  <div class="tjc-row">
+   <div><label for="hk-mode">New pay as</label><select id="hk-mode"><option value="pct" selected>Hike %</option><option value="ctc">New CTC (₹)</option></select></div>
+   <div><label for="hk-val" id="hk-val-l">Hike %</label><input id="hk-val" type="number" min="0" step="1" value="30"></div>
+  </div>
+  <div class="tjc-chips" id="hk-chips"><button type="button" data-v="10">10%</button><button type="button" data-v="20">20%</button><button type="button" data-v="30">30%</button><button type="button" data-v="50">50%</button><button type="button" data-v="100">100%</button></div>
+  <label for="hk-var">Variable pay in the new offer (₹ a year)</label>
+  <input id="hk-var" type="number" min="0" step="10000" value="0">
+  <div class="tjc-row">
+   <div><label for="hk-basic">Basic pay</label><select id="hk-basic"><option value="50" selected>50% of fixed</option><option value="40">40%</option><option value="45">45%</option></select></div>
+   <div><label for="hk-city">City</label><select id="hk-city"><option value="1">Metro</option><option value="0" selected>Non-metro</option></select></div>
+  </div>
+  <div class="tjc-row">
+   <div><label for="hk-pf">PF</label><select id="hk-pf"><option value="full" selected>12% of basic</option><option value="cap">₹1,800 / month</option><option value="none">No PF</option></select></div>
+   <div><label for="hk-pt">Professional tax</label><select id="hk-pt"><option value="2500" selected>≈₹2,500 a year</option><option value="2400">≈₹2,400 a year</option><option value="0">None</option></select></div>
+  </div>
+  <label for="hk-regime">Tax regime</label><select id="hk-regime"><option value="new" selected>New regime</option><option value="old">Old regime (standard deduction only)</option></select>
+ </div>
+ <div class="tjc-card" aria-live="polite">
+  <div class="tjc-big"><div class="k">Monthly take-home goes up by</div><div class="v" id="hk-diff">—</div><div class="s" id="hk-pct">—</div></div>
+  <table>
+   <tr><th></th><th class="r">Now</th><th class="r">New</th></tr>
+   <tr><td>CTC</td><td class="r" id="hk-c1">—</td><td class="r" id="hk-c2">—</td></tr>
+   <tr><td>Gross pay / month</td><td class="r" id="hk-g1">—</td><td class="r" id="hk-g2">—</td></tr>
+   <tr><td>Income tax / year</td><td class="r" id="hk-t1">—</td><td class="r" id="hk-t2">—</td></tr>
+   <tr class="tot"><td>Take-home / month</td><td class="r" id="hk-n1">—</td><td class="r" id="hk-n2">—</td></tr>
+  </table>
+  <div class="tjc-note" id="hk-note"></div>
+ </div>
+</div>
+<div class="tjc-sec">
+ <h2>What different hikes are worth to you</h2>
+ <div class="tjc-scroll"><table id="hk-table"><tr><th>Hike on CTC</th><th class="r">New CTC</th><th class="r">Take-home / month</th><th class="r">Rise in take-home</th></tr></table></div>
+ <p>Tax goes up in steps, so the rise in take-home is usually a few points lower than the hike on CTC once your income crosses ₹12 lakh. Variable pay in the new offer is only worth something if it is actually paid, so compare the fixed part too.</p>
+</div>
+<div class="tjc-sec">
+ <h2>Before you accept</h2>
+ <details><summary>Joining bonus and relocation</summary><p>A one-time joining bonus is taxed as salary in the year you receive it and often has to be repaid if you leave within a year. Leave it out of the CTC comparison and treat it separately.</p></details>
+ <details><summary>Notice period buyout</summary><p>If the new employer wants you to join early, check who pays the buyout. Our <a href="/notice-period-calculator/">notice period calculator</a> works out the last working day and the buyout amount.</p></details>
+ <details><summary>Stock (RSUs/ESOPs)</summary><p>Stock is usually part of CTC but vests over years and its value moves. Compare offers on cash pay first.</p></details>
+</div>
+<p class="tjc-links">More free tools: <a href="/in-hand-salary-calculator/">In-hand salary</a> · <a href="/remote-income-calculator/">Remote USD income</a> · <a href="/notice-period-calculator/">Notice period & buyout</a> · <a href="/gratuity-calculator/">Gratuity</a> · <a href="/cv-builder/">ATS CV builder</a></p>
+</div>
+<script>/* TechJobs360 salary tax engine (India, FY 2025-26 and FY 2026-27; Budget 2026 left these unchanged).
+   Shared by the salary tools; tested by tools_pages/test_engine.js. Resident individuals below 60. */
+var TJTax = (function () {
+  function slabTax(income, slabs) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < slabs.length; i++) {
+      var upto = slabs[i][0], rate = slabs[i][1];
+      if (income > prev) tax += (Math.min(income, upto) - prev) * rate;
+      prev = upto;
+    }
+    return tax;
+  }
+  var NEW = [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]];
+  var OLD = [[250000, 0], [500000, 0.05], [1000000, 0.20], [Infinity, 0.30]];
+  function surchargeRate(income, regime) {
+    if (income > 50000000 && regime === 'old') return 0.37;
+    if (income > 20000000) return 0.25;
+    if (income > 10000000) return 0.15;
+    if (income > 5000000) return 0.10;
+    return 0;
+  }
+  // Surcharge with marginal relief: tax + surcharge may not exceed tax at the threshold + income above it.
+  function withSurcharge(income, regime, slabs) {
+    var base = slabTax(income, slabs), r = surchargeRate(income, regime);
+    if (!r) return { tax: base, surcharge: 0 };
+    var thresholds = [5000000, 10000000, 20000000, 50000000].filter(function (t) { return t < income; });
+    var t = thresholds[thresholds.length - 1];
+    var atT = slabTax(t, slabs) * (1 + surchargeRate(t, regime));
+    var total = Math.min(base * (1 + r), atT + (income - t));
+    return { tax: base, surcharge: Math.max(0, total - base) };
+  }
+  // taxable = income after standard deduction (and, in the old regime, other deductions)
+  function compute(taxable, regime) {
+    taxable = Math.max(0, Math.round(taxable));
+    var slabs = regime === 'old' ? OLD : NEW;
+    var s = withSurcharge(taxable, regime, slabs);
+    var tax = s.tax, rebate = 0;
+    if (regime === 'new') {
+      if (taxable <= 1200000) { rebate = tax; }
+      else { var relief = Math.max(0, tax - (taxable - 1200000)); rebate = relief; } // marginal relief above 12 lakh
+    } else if (taxable <= 500000) {
+      rebate = Math.min(tax, 12500);
+    }
+    var afterRebate = Math.max(0, tax - rebate) + s.surcharge;
+    var cess = afterRebate * 0.04;
+    return { taxable: taxable, slabTax: tax, rebate: rebate, surcharge: s.surcharge, cess: cess, total: Math.round(afterRebate + cess) };
+  }
+  return { compute: compute, STD_NEW: 75000, STD_OLD: 50000 };
+})();
+/* CTC to in-hand. Employer PF and gratuity are part of CTC; employee PF, professional tax and income tax come out of gross. */
+function tjInHand(o) {
+  var ctc = Math.max(0, +o.ctc || 0), variable = Math.max(0, +o.variable || 0);
+  var fixed = Math.max(0, ctc - variable);
+  var basicPct = (+o.basicPct || 50) / 100;
+  var basic = fixed * basicPct;
+  var pfBase = o.pfCapped ? Math.min(basic, 15000 * 12) : basic;
+  var empPF = o.noPF ? 0 : pfBase * 0.12;          // employer share, inside CTC
+  var gratuity = o.noGratuity ? 0 : basic * 15 / 26 / 12; // accrual, inside CTC
+  var gross = Math.max(0, fixed - empPF - gratuity); // paid as salary over 12 months
+  var hra = basic * (o.metro ? 0.5 : 0.4);
+  var special = Math.max(0, gross - basic - hra);
+  var eePF = empPF;                                  // employee share equals employer share
+  var pt = +o.ptYear || 0;
+  var salaryIncome = gross + variable + (+o.otherIncome || 0);
+  var taxNew = TJTax.compute(salaryIncome - TJTax.STD_NEW, 'new');
+  var ded80c = Math.min(150000, (+o.sec80c || 0) + eePF);
+  var hraEx = Math.min(+o.hraExempt || 0, hra);
+  var oldTaxable = salaryIncome - TJTax.STD_OLD - pt - ded80c - Math.min(+o.sec80d || 0, 100000) - hraEx - Math.min(+o.homeLoan || 0, 200000);
+  var taxOld = TJTax.compute(oldTaxable, 'old');
+  var chosen = o.regime === 'old' ? taxOld : taxNew;
+  var monthlyGross = gross / 12;
+  var monthlyInHand = (gross - eePF - pt - chosen.total * (gross / Math.max(1, salaryIncome))) / 12;
+  return {
+    fixed: fixed, basic: basic, hra: hra, special: special, gross: gross, employerPF: empPF, gratuity: gratuity,
+    employeePF: eePF, pt: pt, taxNew: taxNew, taxOld: taxOld, tax: chosen, monthlyGross: monthlyGross,
+    monthlyInHand: monthlyInHand,
+    annualInHand: gross + variable - eePF - pt - chosen.total
+  };
+}
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var inr=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+ function opts(ctc,variable){var pf=$('hk-pf').value;return {ctc:ctc,variable:variable,basicPct:$('hk-basic').value,metro:$('hk-city').value==='1',pfCapped:pf==='cap',noPF:pf==='none',ptYear:$('hk-pt').value,regime:$('hk-regime').value}}
+ function newCtc(now,pct){return now*(1+pct/100)}
+ function run(){
+  var now=+$('hk-now').value||0, mode=$('hk-mode').value, val=+$('hk-val').value||0;
+  $('hk-val-l').textContent=mode==='pct'?'Hike %':'New CTC (₹)'; $('hk-chips').hidden=mode!=='pct';
+  var nctc=mode==='pct'?newCtc(now,val):val, pct=now?((nctc-now)/now*100):0;
+  var a=tjInHand(opts(now,0)), b=tjInHand(opts(nctc,+$('hk-var').value||0));
+  var d=b.monthlyInHand-a.monthlyInHand;
+  $('hk-diff').textContent=(d>=0?'+':'−')+inr(Math.abs(d))+' / month';
+  $('hk-pct').textContent='A '+pct.toFixed(1)+'% rise in CTC is a '+(a.monthlyInHand?(d/a.monthlyInHand*100).toFixed(1):'0')+'% rise in monthly take-home.';
+  $('hk-c1').textContent=inr(now);$('hk-c2').textContent=inr(nctc);
+  $('hk-g1').textContent=inr(a.gross/12);$('hk-g2').textContent=inr(b.gross/12);
+  $('hk-t1').textContent=inr(a.tax.total);$('hk-t2').textContent=inr(b.tax.total);
+  $('hk-n1').textContent=inr(a.monthlyInHand);$('hk-n2').textContent=inr(b.monthlyInHand);
+  var v=+$('hk-var').value||0;
+  $('hk-note').textContent=v>0?('The new offer’s variable pay ('+inr(v)+' a year) is not in the monthly figure; after tax it adds roughly '+inr(b.annualInHand-b.monthlyInHand*12)+' when paid.'):'Monthly take-home excludes any variable pay or bonus.';
+  var t=$('hk-table'); while(t.rows.length>1)t.deleteRow(1);
+  [10,15,20,30,40,50,75,100].forEach(function(p){var c=newCtc(now,p),x=tjInHand(opts(c,0)),row=t.insertRow();
+   [p+'%',inr(c),inr(x.monthlyInHand),(a.monthlyInHand?((x.monthlyInHand-a.monthlyInHand)/a.monthlyInHand*100).toFixed(1):'0')+'%'].forEach(function(s,i){var c2=row.insertCell();c2.textContent=s;if(i)c2.className='r'})});
+ }
+ document.querySelectorAll('#tjc-hike input,#tjc-hike select').forEach(function(e){e.addEventListener('input',run)});
+ document.querySelectorAll('#hk-chips button').forEach(function(b){b.addEventListener('click',function(){$('hk-mode').value='pct';$('hk-val').value=b.getAttribute('data-v');run()})});
+ run();
+})();
+</script>
+<!-- /wp:html -->
