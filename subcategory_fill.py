@@ -18,15 +18,13 @@ from job_quality import api
 
 CAP = 12
 LEDGER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "subcategory_ledger.json")
+# 11 Dec 2026: HVAC, Power Systems, Electronics & Hardware, Internships, Chemical & Process and
+# Hard Tech were merged into their parent categories (category_merge.py, set dec11, Arun approved).
+# Their rules are gone so this never files jobs under, or brings back, a merged category.
+# A slug that no longer exists on the site is also skipped below.
 RULES = {  # job category slug: title pattern
     "engineering-management": r"\bengineering manager\b|\bmanager,? (software |platform )?engineering\b|"
                               r"\bdirector,? (of )?engineering\b|\bhead of engineering\b",
-    "hard-tech-engineering": r"\b(embedded|firmware|vlsi|fpga|asic|semiconductor|robotics|mechatronics)\b",
-    "electronics-hardware": r"\b(electronics|hardware|pcb|analog|vlsi|battery management)\b",
-    "power-systems-utilities": r"\b(power systems?|transformers?|substation|switchgear|transmission line)\b",
-    "chemical-process-process-manufacturing": r"\b(chemical|process (design |safety )?engineer|refinery|polymer|coating)\b",
-    "hvac-building-services": r"\b(hvac|mep|chillers?|building services)\b",
-    "internships": r"\b(intern|internship|apprentice|trainee)\b",
     "product-management-product-design-2": r"\b(product manager|product management|product owner|product designer)\b",
 }
 
