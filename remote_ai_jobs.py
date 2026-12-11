@@ -723,10 +723,16 @@ def alignerr_candidates(rows, ledger, p, want, budget=ALIGNERR_PAGE_BUDGET):
 # anything paying under $15 an hour or $20 a task.
 TERAC_SKIP = re.compile(
     r"(?i)\b(consumers?|shoppers?|homeowners?|patients?|pre-contacted|smartphones?|usu[aá]rios|"
-    r"parents?|enthusiasts?|retail investors?|everyday|participants?|health patients?)\b")
-TERAC_COUNTRY = re.compile(
-    r"(?i)\b(US|U\.S\.|USA|United States|American|UK|United Kingdom|Canada|Canadian|Brazil(?:ian)?|"
-    r"NYC|New York|Australia|India|Germany|France|Mexico)\b")
+    r"parents?|enthusiasts?|retail investors?|everyday|participants?|health patients?|"
+    r"small business owners?|brazil(?:ian)?)\b")
+TERAC_COUNTRY = {  # case-sensitive, so the word "us" is not read as the US
+    "United States": re.compile(r"\b(?:US|U\.S\.|USA|United States|NYC|New York)\b"),
+    "United Kingdom": re.compile(r"\b(?:UK|U\.K\.|United Kingdom)\b"),
+    "Canada": re.compile(r"\bCanad(?:a|ian)\b"),
+    "Brazil": re.compile(r"\bBrazil(?:ian)?\b"),
+    "Australia": re.compile(r"\bAustralia(?:n)?\b"),
+    "India": re.compile(r"\bIndia\b"),
+}
 
 
 def fetch_terac():
@@ -792,7 +798,8 @@ def terac_job(oid, p):
         return None
     if amount is None or (freq == "hourly" and amount < 15) or (freq != "hourly" and amount < 20):
         return None
-    where = sorted({c.group(1) for c in TERAC_COUNTRY.finditer(f"{title} {html_text(desc)}")})
+    blob = f"{title} {html_text(desc)}"
+    where = [name for name, rx in TERAC_COUNTRY.items() if rx.search(blob)]
     open_to = (f"{', '.join(where)}, as the listing says; Terac checks eligibility when you apply" if where
                else "Not stated; Terac checks eligibility when you apply")
     tech = bool(re.search(r"(?i)software|engineer|developer|data|machine learning|\bAI\b|cyber|"
