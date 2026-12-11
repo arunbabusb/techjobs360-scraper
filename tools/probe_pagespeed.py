@@ -19,9 +19,13 @@ API = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed?"
 out = []
 for url in PAGES:
     for strategy in ("mobile", "desktop"):
-        q = urllib.parse.urlencode({"url": url, "strategy": strategy, "category": "performance"})
+        params = {"url": url, "strategy": strategy, "category": "performance"}
+        key = os.getenv("PSI_KEY", "").strip()
         data = None
         for attempt in range(3):
+            # With a Google API key the shared keyless quota (often used up) doesn't apply;
+            # if the key isn't enabled for PageSpeed, the next try goes without it.
+            q = urllib.parse.urlencode({**params, **({"key": key} if key and attempt < 2 else {})})
             try:
                 with urllib.request.urlopen(API + q, timeout=120) as r:
                     data = json.loads(r.read())
