@@ -165,7 +165,7 @@
   "id": 192045,
   "company": "MongoDB",
   "title": "2027 - Software Engineer Intern, Dublin - 6 Month Internship",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/cloudflare/jobs/8199958?gh_jid=8199958": {
   "id": 192046,
@@ -297,6 +297,156 @@
   "id": 192069,
   "company": "Agoda",
   "title": "[Cooperative Internship 2027] Data Internship BKK",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8138097": {
+  "id": 192246,
+  "company": "Pinterest",
+  "title": "Master's Data Science Internship 2027 (USA)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002": {
+  "id": 192247,
+  "company": "Databricks",
+  "title": "Software Engineering Intern (2027 Start) - Belgrade",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130876": {
+  "id": 192248,
+  "company": "Stripe",
+  "title": "Software Engineer, New Grad",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/418a8f32-1658-47d9-9450-ed3a6e947215/application": {
+  "id": 192249,
+  "company": "Snowflake",
+  "title": "Software Engineer Intern AI/ML - Warsaw (2027)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000166613834": {
+  "id": 192250,
+  "company": "Boschgroup",
+  "title": "Hardware Internship for High Perform Computing Platform",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8358205": {
+  "id": 192251,
+  "company": "Agoda",
+  "title": "[Cooperative Internship 2027] Data Pipeline Intern BKK",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/3fba1c39-c5cb-47d7-9ad2-1cec4d7e9d0c/application": {
+  "id": 192252,
+  "company": "Notion",
+  "title": "Software Engineer Intern (Summer 2027)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4730834005": {
+  "id": 192253,
+  "company": "Scaleai",
+  "title": "Software Engineering Intern (Summer 2027)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8843341002?gh_jid=8843341002": {
+  "id": 192254,
+  "company": "Lyft",
+  "title": "Applied Scientist Intern, PhD (Summer 2027)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/37c87203-d74b-40f9-8ce6-30559f1594af/application": {
+  "id": 192255,
+  "company": "Illumio",
+  "title": "Technical Product Management Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/4476000008": {
+  "id": 192256,
+  "company": "Cresta",
+  "title": "Product Design Intern for AI and Human Agents Platform",
+  "status": "live"
+ },
+ "https://micron.wd1.myworkdayjobs.com/External/job/Sanand---303A---ATSSDMOD-India/Auotmation-Intern-Engineer_JR107398": {
+  "id": 192257,
+  "company": "Micron",
+  "title": "Automation Intern",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8138090": {
+  "id": 192258,
+  "company": "Pinterest",
+  "title": "Master's Machine Learning Internship 2027 (USA)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002": {
+  "id": 192259,
+  "company": "Databricks",
+  "title": "PhD GenAI Research Scientist Intern",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8202299": {
+  "id": 192260,
+  "company": "Stripe",
+  "title": "Software Engineer, New Grad",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/ab028e3c-c1cf-4455-8915-8e4e6b0cc9e8/application": {
+  "id": 192261,
+  "company": "Snowflake",
+  "title": "Software Engineer Intern - Berlin (2027)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000166609019": {
+  "id": 192262,
+  "company": "Boschgroup",
+  "title": "Internship in Web App Development for Cloud-Based Manufacturing Tools",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8358246": {
+  "id": 192263,
+  "company": "Agoda",
+  "title": "[Cooperative Internship 2027] Data Platform Intern, Devops",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/e32799d2-8ef8-4803-8189-c72514afa816/application": {
+  "id": 192264,
+  "company": "Notion",
+  "title": "Software Engineer, New Grad (Dec 2026)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4730862005": {
+  "id": 192265,
+  "company": "Scaleai",
+  "title": "Software Engineer - New Grad",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8817930002?gh_jid=8817930002": {
+  "id": 192266,
+  "company": "Lyft",
+  "title": "Industrialization Engineer Intern (Summer 2027)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/95bc7491-9b2f-493c-9297-e9cb36a63b45/application": {
+  "id": 192267,
+  "company": "Illumio",
+  "title": "Engineering Intern, Security Platforms",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/4123863008": {
+  "id": 192268,
+  "company": "Cresta",
+  "title": "Machine Learning Engineering Intern",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8140169": {
+  "id": 192269,
+  "company": "Pinterest",
+  "title": "PhD Data Science Internship 2027 (USA)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=6866534002": {
+  "id": 192270,
+  "company": "Databricks",
+  "title": "Software Engineering Intern (2027 Start) - Amsterdam",
   "status": "live"
  }
 }

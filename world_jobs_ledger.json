@@ -69,7 +69,7 @@
   "id": 191783,
   "company": "Isomorphic Labs",
   "title": "Senior Product Manager (Core Platforms), London",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/tomorrow/jobs/8203808003?gh_jid=8203808003": {
   "id": 191784,
@@ -225,7 +225,7 @@
   "id": 192021,
   "company": "Okta",
   "title": "Executive Technical Producer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/zscaler/jobs/5307225007": {
   "id": 192022,
@@ -351,6 +351,126 @@
   "id": 192042,
   "company": "Pingidentity",
   "title": "Senior Technical Support Engineer",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5033133101": {
+  "id": 192226,
+  "company": "PhysicsX",
+  "title": "Research Program Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6288982004": {
+  "id": 192227,
+  "company": "Isomorphic Labs",
+  "title": "Principal, Security Engineering Lead, London or Lausanne",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8233121003?gh_jid=8233121003": {
+  "id": 192228,
+  "company": "Tomorrow.io",
+  "title": "Systems Engineer - Satellite Mission Operations",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/efcaa040-870e-4786-97e2-d88bfb0e4498/application": {
+  "id": 192229,
+  "company": "CuspAI",
+  "title": "Scientific Software Engineer (Lab Integration)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/ad8dd3de-8139-4385-8c5a-566a359e9be0/application": {
+  "id": 192230,
+  "company": "Chai Discovery",
+  "title": "Software Engineer, AI Platform",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/39fff108-8b6a-4ebb-8049-c166d53e7f7b/application": {
+  "id": 192231,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - US, Detroit",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/5389409008": {
+  "id": 192232,
+  "company": "Cresta",
+  "title": "Customer Engineer, APAC",
+  "status": "live"
+ },
+ "https://jobs.lever.co/h1/1722cd81-8e62-4eac-b971-b698357ccb9e": {
+  "id": 192233,
+  "company": "H1",
+  "title": "Sr. AWS Cloud Infrastructure Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/0574212c-fbdf-49e5-a34c-164530c93170/application": {
+  "id": 192234,
+  "company": "Baseten",
+  "title": "Head of Global Safety & Security",
+  "status": "live"
+ },
+ "https://www.houserx.com/careers?gh_jid=4742618005": {
+  "id": 192235,
+  "company": "Houserx",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/meter/a9a86ea2-a83f-41ba-b4a4-bc22ae117600/application": {
+  "id": 192236,
+  "company": "Meter",
+  "title": "Support Engineer (NYC)",
+  "status": "live"
+ },
+ "https://airproducts.wd5.myworkdayjobs.com/AP0001/job/Barauni-India/Shift-Engineer---Barauni_JR-2026-20921": {
+  "id": 192237,
+  "company": "Air Products",
+  "title": "Shift Engineer - Barauni",
+  "status": "live"
+ },
+ "https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite/job/India-Bengaluru/Circuit-Silicon-Correlation-DFT-Engineer_JR2012806": {
+  "id": 192238,
+  "company": "NVIDIA",
+  "title": "Senior Circuit Silicon Correlation DFT Engineer",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Senior-Manager--Technical-Consulting---Consumer-goods_JR371760": {
+  "id": 192239,
+  "company": "Salesforce",
+  "title": "Senior Manager, Technical Consulting - Consumer goods",
+  "status": "live"
+ },
+ "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Manufacturing-Engineer_R2635623": {
+  "id": 192240,
+  "company": "Applied Materials",
+  "title": "Manufacturing Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/71b3c435-3520-4eae-b95a-aca9be76739f/application": {
+  "id": 192241,
+  "company": "G2i",
+  "title": "Senior FullStack Developer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/cc0876a4-3f7e-4b3e-ba31-08f1ceb39deb/application": {
+  "id": 192242,
+  "company": "Handshake",
+  "title": "Staff Software Engineer, Pay, Trust and Safety",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/1f616b29-e36f-45be-ab6b-bc7a25bc8b6d/application": {
+  "id": 192243,
+  "company": "Freehand",
+  "title": "AI Product Manager (India)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/triomics/7d11b748-6bf6-4a77-bb43-cec078d1707f/application": {
+  "id": 192244,
+  "company": "Triomics",
+  "title": "ML Model Evaluation Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8950701002": {
+  "id": 192245,
+  "company": "Pingidentity",
+  "title": "Senior Staff Site Reliability Engineer",
   "status": "live"
  }
 }
