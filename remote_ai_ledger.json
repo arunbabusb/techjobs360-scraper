@@ -238,6 +238,15 @@
   "title": "Russian Language Evaluator \u2013 Gmail & Google Workspace AI",
   "v": 3
  },
+ "al:e38d559c-e061-4fdd-b777-ba46bab07ccd": {
+  "listing": 192183,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Legal Expert: AI Legal Reasoning Review",
+  "v": 4
+ },
  "al:ee0e4b0a-eab3-4c80-a74a-6e68d11fb982": {
   "listing": 188675,
   "post": null,
@@ -512,6 +521,15 @@
   "status": "live",
   "title": "Applied Science Manager, Marketplace Optimisation",
   "v": 3
+ },
+ "emp:prolific:20bf4a4a2f9122e3": {
+  "listing": 192181,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "AI Research Engineer",
+  "v": 4
  },
  "emp:prolific:27176f3c74158532": {
   "listing": 188700,
@@ -1151,7 +1169,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Agent Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABnbZvN90BjMOYKy1PJ6Q2": {
   "listing": 189443,
@@ -1289,7 +1307,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Network Engineer - Talent Network (Data for Autonomous Systems)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoAcnNYJrBQ1cXOBEq52k": {
   "listing": 188151,
@@ -1298,7 +1316,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Preclinical R&D Expert \u2013 In-house Drug Development",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt85EtAs4-vl_FE0r4e": {
   "listing": 189793,
@@ -1316,7 +1334,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Accounting & Audit Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt8RxNstvLu_zBCzY6E": {
   "listing": 188588,
@@ -1325,7 +1343,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Engineering & Software Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt8Xf0go3Q6ISpDh4AF": {
   "listing": 188667,
@@ -1334,7 +1352,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Materials Science Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt8bMBAKZ7C0OhMPqh8": {
   "listing": 188684,
@@ -1343,7 +1361,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Biochemistry & Life Sciences Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt8iAkrN7-29JFCOYBm": {
   "listing": 188681,
@@ -1352,7 +1370,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Pharmaceutical R&D Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt9DOoFFFxe6OhHDYhe": {
   "listing": 188770,
@@ -1361,7 +1379,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Insurance Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoBt9Gyyhs3BhJitBYYIf": {
   "listing": 188795,
@@ -1964,6 +1982,15 @@
   "status": "live",
   "title": "Mathematics Expert",
   "v": 3
+ },
+ "list_AAABoKOP0J3agGkWShxFwpQh": {
+  "listing": 192191,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Consumer & Lifestyle Expert",
+  "v": 4
  },
  "list_AAABoKOP6g9ZUjU9LdNBCqS7": {
   "listing": 187708,
@@ -2858,6 +2885,33 @@
   "title": "Lifestyle & Travel Concierge Expert",
   "v": 4
  },
+ "list_AAABoakxrPXaSjQJyZVELrab": {
+  "listing": 192189,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Mechanical Engineering & Simulation Expert \u2014 Hephaestus",
+  "v": 4
+ },
+ "list_AAABoakydlDLb6-BB6tGOZK0": {
+  "listing": 192188,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Electrical Engineering & Simulation Expert \u2014 Hephaestus",
+  "v": 4
+ },
+ "list_AAABoakzFm6BA01wrmhBP7gf": {
+  "listing": 192187,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Network Engineering & Simulation Expert \u2014 Hephaestus",
+  "v": 4
+ },
  "list_AAABocH7WsSchpN0-_lM7qeZ": {
   "listing": 188064,
   "post": 188062,
@@ -3109,6 +3163,24 @@
   "src": "mercor",
   "status": "live",
   "title": "English (New Zealand) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodda7rBOuu8-efdMp5zh": {
+  "listing": 192185,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Law Expert",
+  "v": 4
+ },
+ "list_AAABoddartrKlmqr13pC7I-j": {
+  "listing": 192186,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Accounting Expert",
   "v": 4
  },
  "list_AAABoddbQUy7LCQO6PFLPLqP": {
@@ -3582,6 +3654,15 @@
   "title": "Investment Banking Experts",
   "v": 4
  },
+ "list_AAABohqXyXHCp5ToCf9Mu5Iv": {
+  "listing": 192182,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Public Health Experts",
+  "v": 4
+ },
  "list_AAABohqcDWwaXV8VM_tDTpZR": {
   "listing": 189229,
   "post": null,
@@ -3654,6 +3735,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Senior Product Evaluation Panelist \u2013 Enterprise/B2B Software (Pilot)",
+  "v": 4
+ },
+ "list_AAABojhKgTYwwN0ACipF7oQa": {
+  "listing": 192190,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Domain Professional \u2013 Product Evaluation Panel",
   "v": 4
  },
  "list_AAABojhWMEiZElrt4-lAIqvV": {
@@ -3823,6 +3913,15 @@
   "title": "GTM Engineer / Growth Operator \u2013 AI Agent Evaluation",
   "v": 4
  },
+ "list_AAABolkjFFcbW5RZMJVG85hL": {
+  "listing": 192192,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "SDR / BDR \u2013 AI Agent Evaluation",
+  "v": 4
+ },
  "list_AAABollC3M0xWNhKcpNIboPS": {
   "listing": 191849,
   "post": null,
@@ -3839,6 +3938,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Oncology Fellow",
+  "v": 4
+ },
+ "list_AAABomG0wPw9x9j9nz5JIbZl": {
+  "listing": 192184,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "mercor",
+  "status": "live",
+  "title": "Litigation Experts",
   "v": 4
  },
  "tr:0WGZd8H5rAiYfN3J": {
