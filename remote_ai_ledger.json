@@ -952,7 +952,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Software Engineer (AI-Native Platform & Integrations)",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJyE_If_2vn0hvhMxLnv": {
   "listing": 187918,
@@ -961,7 +961,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Business Intelligence Analyst Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJz6-RP8K0Qe1IxHK6LT": {
   "listing": 190584,
@@ -978,7 +978,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Machine Learning Engineer Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJzK0z1CNefOyERAAb9m": {
   "listing": 188469,
@@ -987,7 +987,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Physician Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJzRBPRcrO1IUeVFkqqc": {
   "listing": 190416,
@@ -1005,7 +1005,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Physicist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnOP9NgGZSJmIf4dF5rx2": {
   "listing": 187903,
@@ -1088,7 +1088,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Finance Domain Expert \u2014 AI Training & Evaluation",
-  "v": 3
+  "v": 4
  },
  "list_AAABn_IzT2flOAEpVdlGZ7p2": {
   "listing": 190577,
@@ -1106,7 +1106,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Preclinical R&D Expert \u2013 ADC & Bispecifics",
-  "v": 3
+  "v": 4
  },
  "list_AAABn_cm_oIN381KOgpHz7lE": {
   "listing": 190575,
@@ -1133,7 +1133,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Private Equity & Venture Capital - Finance Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABn_cnGneX3MsXDwZIK5rB": {
   "listing": 188740,
@@ -1142,7 +1142,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Investment Banking & M&A - Finance Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABn_hJu3e9hgqimAtByK05": {
   "listing": 187790,
@@ -3850,6 +3850,15 @@
   "title": "Board-Certified Dermatologists: Clinical Case Review for AI Evaluation",
   "v": 4
  },
+ "tr:2MFRHlKbmyEqddXr": {
+  "listing": 192151,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines",
+  "v": 4
+ },
  "tr:3gq4mTBQHQvq718f": {
   "published": "2026-12-11",
   "src": "terac",
@@ -4003,6 +4012,15 @@
   "title": "Government and Public Policy Professionals: AI Training Tasks",
   "v": 4
  },
+ "tr:diHwl3pAFsiGvJSz": {
+  "listing": 192149,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Revit Architects: Paid Drawing & Model Review Project",
+  "v": 4
+ },
  "tr:dskNZGujXQZskkvT": {
   "listing": 192131,
   "post": null,
@@ -4010,6 +4028,15 @@
   "src": "terac",
   "status": "live",
   "title": "Economists: Economic Analysis for AI Training",
+  "v": 4
+ },
+ "tr:h4W-thvCRE65pcI6": {
+  "listing": 192150,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Brand Evaluators: Image Evaluation Task",
   "v": 4
  },
  "tr:hq8LLiguTSnsVj3y": {
@@ -4053,6 +4080,12 @@
   "status": "live",
   "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
   "v": 4
+ },
+ "tr:nT6vGYPQv2gkZsL7": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:oIPVzzKDieMJC8Z8": {
   "published": "2026-12-11",
