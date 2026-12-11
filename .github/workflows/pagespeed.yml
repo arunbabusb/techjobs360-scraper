@@ -1,0 +1,33 @@
+name: Page speed check (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: 'Space-separated URLs (blank = home, /jobs/, Worldwide Remote Jobs)'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: PageSpeed Insights
+        env:
+          PSI_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          PAGES: ${{ inputs.pages }}
+        run: python tools/probe_pagespeed.py $PAGES
+      - name: Keep the report
+        if: always()
+        run: |
+          [ -f stats/pagespeed.json ] || exit 0
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git add stats/pagespeed.json; git commit -qm "chore: page speed report [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push && exit 0; sleep 5; done
