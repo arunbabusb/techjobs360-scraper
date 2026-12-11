@@ -853,7 +853,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Frontend Engineer Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0BfkepVYhBI7hH_5wP": {
   "listing": 187921,
@@ -862,7 +862,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Mathematician Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0CrCN6LLqupi9Bf6jc": {
   "listing": 188300,
@@ -871,7 +871,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Biologist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0EyzP13xP26dJJXKpS": {
   "listing": 188297,
@@ -880,7 +880,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Chemist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0GDeo6y-KRhahHKrzF": {
   "listing": 188312,
@@ -889,7 +889,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Financial Analyst Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0HTJ8DWBVFUwtKbrNa": {
   "listing": 188397,
@@ -898,7 +898,7 @@
   "src": "mercor",
   "status": "live",
   "title": "HR & Administration Specialist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0Inam2YWpSD1xI1ZX9": {
   "listing": 188394,
@@ -907,7 +907,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Marketing Specialist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0LvLdNuRT_1I9Iib8_": {
   "listing": 190964,
@@ -925,7 +925,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Physical Scientist Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0O3XD6A34Rv91Ad60d": {
   "listing": 188391,
@@ -934,7 +934,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Management Consultant Talent Network",
-  "v": 3
+  "v": 4
  },
  "list_AAABnJ0Tj07Vgzf7imVMBZB6": {
   "listing": 190642,
@@ -3856,6 +3856,33 @@
   "status": "skipped",
   "title": ""
  },
+ "tr:3ozXQ6JWPN8rcnHr": {
+  "listing": 192141,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Finance and Operations Leaders: Interview on Reconciliation Infrastructure",
+  "v": 4
+ },
+ "tr:CHAzZvGgI-nZEhnh": {
+  "listing": 192130,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Product Managers: Paid Assessment for AI Training",
+  "v": 4
+ },
+ "tr:DD1yZ44NtSwmheGu": {
+  "listing": 192125,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+  "v": 4
+ },
  "tr:IgIwGVu5iA-B2I9z": {
   "listing": 192088,
   "post": null,
@@ -3863,6 +3890,15 @@
   "src": "terac",
   "status": "live",
   "title": "Enterprise Data Architects: Interview on Analytics Platforms",
+  "v": 4
+ },
+ "tr:Im6Nq72LDPXHBhtN": {
+  "listing": 192126,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Business Professionals: Presentation Slide Deck Evaluation for AI Training",
   "v": 4
  },
  "tr:IoWCkyr6WfGbRHhg": {
@@ -3883,6 +3919,30 @@
   "title": "Accounting Professionals: Evaluate AI-Generated Financial Work",
   "v": 4
  },
+ "tr:Pidfs0Lfl7dQKqFv": {
+  "listing": 192136,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps",
+  "v": 4
+ },
+ "tr:S66mR-_-VrtNeurb": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:U39GfmzPU65EF-AH": {
+  "listing": 192139,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Speakers: Voice Recording for an Audio Collection Project",
+  "v": 4
+ },
  "tr:XXdpSQ72H4Bpmvlz": {
   "published": "2026-12-11",
   "src": "terac",
@@ -3890,6 +3950,12 @@
   "title": ""
  },
  "tr:YvFCdUzzNEav5SWq": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:YxwRLXuEAM8rsLJe": {
   "published": "2026-12-11",
   "src": "terac",
   "status": "skipped",
@@ -3913,6 +3979,39 @@
   "title": "Voice Contributors: Short Audio Collection via Phone",
   "v": 4
  },
+ "tr:_0ttA0w2-U_TIRVR": {
+  "listing": 192129,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Data Analytics Experts: Benchmark Evaluation Project",
+  "v": 4
+ },
+ "tr:_Stz3dccOjL3NbIY": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:dUM9OKskt7CbaqY2": {
+  "listing": 192127,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Government and Public Policy Professionals: AI Training Tasks",
+  "v": 4
+ },
+ "tr:dskNZGujXQZskkvT": {
+  "listing": 192131,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Economists: Economic Analysis for AI Training",
+  "v": 4
+ },
  "tr:hq8LLiguTSnsVj3y": {
   "listing": 192087,
   "post": null,
@@ -3920,6 +4019,63 @@
   "src": "terac",
   "status": "live",
   "title": "Software Engineers: Paid Interview on AI Coding Tools",
+  "v": 4
+ },
+ "tr:j73ClFMsPlOW6-DX": {
+  "listing": 192138,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
+  "v": 4
+ },
+ "tr:lHDVRLninDhK74hg": {
+  "listing": 192135,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Finance Experts: Develop Investment Scenarios for AI Training",
+  "v": 4
+ },
+ "tr:lQbGuQLm6UM9lr8_": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:lRmx_4VAyyRUiMER": {
+  "listing": 192137,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
+  "v": 4
+ },
+ "tr:oIPVzzKDieMJC8Z8": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:pF8SWu5KJg07hgaL": {
+  "listing": 192128,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Compliance Experts: AI Training Tasks",
+  "v": 4
+ },
+ "tr:qk5_uy8iDxGD_s7s": {
+  "listing": 192142,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Residential Mortgage Processors: Interview on Loan Workflows",
   "v": 4
  },
  "tr:qlduP6QFzFhLPZCt": {
@@ -3946,6 +4102,15 @@
   "title": "Game Developers: 30-Minute Interview on Platform Selection",
   "v": 4
  },
+ "tr:rnQ7w48eO7UAGV2H": {
+  "listing": 192133,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Computational Biologists (Wet Lab): Building Research Tasks for AI Training",
+  "v": 4
+ },
  "tr:ronMso7Jswozo7Eh": {
   "listing": 192084,
   "post": null,
@@ -3964,6 +4129,12 @@
   "title": "Legal Professionals: Task Writing for AI Training",
   "v": 4
  },
+ "tr:v-5MjHtUqBaQfqdX": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
  "tr:vH5I13s8ECzvFB1G": {
   "listing": 192083,
   "post": null,
@@ -3971,6 +4142,39 @@
   "src": "terac",
   "status": "live",
   "title": "Software Engineers: Interview on Product Development Workflows",
+  "v": 4
+ },
+ "tr:vTEoi_bNuk657Z77": {
+  "listing": 192134,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Software Developers: Interview on AI Assistant Integrations",
+  "v": 4
+ },
+ "tr:vx3mLmGlPylGTzPJ": {
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:wLRJmcVQMtaM4uRi": {
+  "listing": 192132,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "P&C Insurance Experts: AI Training Tasks",
+  "v": 4
+ },
+ "tr:zR5k_kq52ymzMOLn": {
+  "listing": 192140,
+  "post": null,
+  "published": "2026-12-11",
+  "src": "terac",
+  "status": "live",
+  "title": "Accounting Professionals: Interview on Reconciliation Workflows",
   "v": 4
  }
 }
