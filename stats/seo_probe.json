@@ -1,0 +1,254 @@
+{
+ "checked_at": "2026-12-11T17:24:33+00:00",
+ "policy": {
+  "/contact/": {
+   "status": 200,
+   "location": null,
+   "title": "Contact TechJobs360 – TechJobs360",
+   "og_title": "Contact TechJobs360 – TechJobs360",
+   "canonical": "https://www.techjobs360.com/contact/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  "/contact-us/": {
+   "status": 301,
+   "location": "https://www.techjobs360.com/contact/"
+  },
+  "/terms-of-service/": {
+   "status": 200,
+   "location": null,
+   "title": "Terms of Service – TechJobs360",
+   "og_title": "Terms of Service – TechJobs360",
+   "canonical": "https://www.techjobs360.com/terms-of-service/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  "/terms-and-conditions/": {
+   "status": 301,
+   "location": "https://www.techjobs360.com/terms-of-service/"
+  },
+  "/editorial-standards/": {
+   "status": 200,
+   "location": null,
+   "title": "Editorial Standards – TechJobs360",
+   "og_title": "Editorial Standards – TechJobs360",
+   "canonical": "https://www.techjobs360.com/editorial-standards/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  "/editorial-policy/": {
+   "status": 200,
+   "location": null,
+   "title": "Editorial Policy – TechJobs360",
+   "og_title": "Editorial Policy – TechJobs360",
+   "canonical": "https://www.techjobs360.com/editorial-policy/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  "/editorial-guidelines/": {
+   "status": 301,
+   "location": "https://www.techjobs360.com/editorial-policy/"
+  }
+ },
+ "jobs": [
+  {
+   "id": 192151,
+   "post_title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines (Remote) at Terac at | TechJobs360",
+   "og_title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "id": 192150,
+   "post_title": "Brand Evaluators: Image Evaluation Task (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Brand Evaluators: Image Evaluation Task (Remote) at Terac at | TechJobs360",
+   "og_title": "Brand Evaluators: Image Evaluation Task (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/brand-evaluators-image-evaluation-task-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "id": 192149,
+   "post_title": "Revit Architects: Paid Drawing & Model Review Project (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Revit Architects: Paid Drawing & Model Review Project (Remote) at Terac at | TechJobs360",
+   "og_title": "Revit Architects: Paid Drawing & Model Review Project (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/revit-architects-paid-drawing-model-review-project-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "id": 192142,
+   "post_title": "Residential Mortgage Processors: Interview on Loan Workflows (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Residential Mortgage Processors: Interview on Loan Workflows (Remote) at Terac at | TechJobs360",
+   "og_title": "Residential Mortgage Processors: Interview on Loan Workflows (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/residential-mortgage-processors-interview-on-loan-workflows-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "id": 192139,
+   "post_title": "Speakers: Voice Recording for an Audio Collection Project (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Speakers: Voice Recording for an Audio Collection Project (Remote) at Terac at | TechJobs360",
+   "og_title": "Speakers: Voice Recording for an Audio Collection Project (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/speakers-voice-recording-for-an-audio-collection-project-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  },
+  {
+   "id": 192136,
+   "post_title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps (Remote) at Terac",
+   "company": "Terac",
+   "status": 200,
+   "title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps (Remote) at Terac at | TechJobs360",
+   "og_title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps (Remote) at Terac at | TechJobs360",
+   "canonical": "https://www.techjobs360.com/job/product-managers-1-on-1-interview-on-software-strategy-and-roadmaps-remote-at-terac/",
+   "robots": "follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large"
+  }
+ ],
+ "hosts": {
+  "http://techjobs360.com/": {
+   "status": 301,
+   "location": "https://techjobs360.com/"
+  },
+  "https://techjobs360.com/": {
+   "status": 301,
+   "location": "https://www.techjobs360.com/"
+  },
+  "http://www.techjobs360.com/": {
+   "status": 301,
+   "location": "https://www.techjobs360.com/"
+  }
+ },
+ "rank_math_titles": {
+  "title_separator": "–",
+  "homepage_title": "TechJobs360 – Remote Tech, Clean Energy & Hydrogen Jobs Worldwide",
+  "pt_job_listing_title": "%title% at %cf_company_name% | TechJobs360",
+  "pt_job_listing_description": "Apply for %title% at %cf_company_name%. %cf_job_location%. View full details and apply on TechJobs360.",
+  "pt_job_listing_custom_robots": "on",
+  "pt_job_listing_robots": [
+   "index"
+  ],
+  "pt_job_listing_default_rich_snippet": "jobposting",
+  "pt_job_listing_default_snippet_name": "%title% at %cf_company_name% | TechJobs360",
+  "pt_job_listing_default_snippet_desc": "Apply for %title% at %cf_company_name%. %cf_job_location%. View full details and apply on TechJobs360.",
+  "pt_job_listing_link_suggestions": "on",
+  "pt_job_listing_primary_taxonomy": "job_listing_category",
+  "pt_job_listing_slack_enhanced_sharing": "on",
+  "pt_job_listing_facebook_image": "",
+  "tax_job_listing_category_title": "%term% Jobs – TechJobs360",
+  "tax_job_listing_category_description": "Browse %term% jobs worldwide. Find remote & on-site %term% positions from top companies. Apply today on TechJobs360.",
+  "tax_job_listing_category_custom_robots": "1",
+  "tax_job_listing_category_robots": [
+   "index"
+  ],
+  "tax_job_listing_category_add_meta_box": "1",
+  "tax_job_listing_type_title": "%term% Jobs – TechJobs360",
+  "tax_job_listing_type_description": "Find %term% jobs worldwide. Apply for the latest %term% positions in tech, clean energy & renewables on TechJobs360.",
+  "tax_job_listing_type_custom_robots": "1",
+  "tax_job_listing_type_robots": [
+   "index"
+  ],
+  "tax_job_listing_type_add_meta_box": "1",
+  "tax_job_listing_category_slack_enhanced_sharing": "1",
+  "pt_job_listing_advanced_robots": {
+   "max-snippet": -1,
+   "max-video-preview": -1,
+   "max-image-preview": "large"
+  },
+  "pt_job_listing_bulk_editing": "editing",
+  "tax_job_listing_category_advanced_robots": {
+   "max-snippet": -1,
+   "max-video-preview": -1,
+   "max-image-preview": "large"
+  },
+  "tax_job_listing_type_advanced_robots": {
+   "max-snippet": -1,
+   "max-video-preview": -1,
+   "max-image-preview": "large"
+  },
+  "pt_job_listing_add_meta_box": "on",
+  "tax_job_listing_region_add_meta_box": "on",
+  "pt_job_listing_default_article_type": "Article",
+  "pt_job_listing_autodetect_video": "on",
+  "pt_job_listing_autogenerate_image": "off",
+  "pt_job_listing_ls_use_fk": "titles",
+  "pt_job_listing_analyze_fields": "",
+  "pt_job_listing_image_overlay": "",
+  "tax_job_listing_region_title": "%term% Archives %page% %sep% %sitename%",
+  "tax_job_listing_region_description": "%term_description%",
+  "tax_job_listing_region_custom_robots": "off",
+  "tax_job_listing_region_robots": [
+   "index"
+  ],
+  "tax_job_listing_region_advanced_robots": {
+   "max-snippet": -1,
+   "max-video-preview": -1,
+   "max-image-preview": "large"
+  },
+  "tax_job_listing_region_slack_enhanced_sharing": "on",
+  "tax_job_listing_region_bulk_editing": "0",
+  "remove_job_listing_region_snippet_data": "off",
+  "tax_job_listing_region_image_overlay": "",
+  "breadcrumbs_job_listing": "on"
+ },
+ "temp_snippet": "#387 deactivated",
+ "menu_items": [
+  {
+   "id": 4284,
+   "title": "Contact Us",
+   "url": "https://www.techjobs360.com/contact-us/",
+   "menu": 13
+  },
+  {
+   "id": 25301,
+   "title": "Contact TechJobs360",
+   "url": "https://www.techjobs360.com/contact/",
+   "menu": 283
+  },
+  {
+   "id": 4282,
+   "title": "Terms and Conditions",
+   "url": "https://www.techjobs360.com/terms-and-conditions/",
+   "menu": 13
+  },
+  {
+   "id": 16402,
+   "title": "Contact",
+   "url": "https://www.techjobs360.com/7b3c2-contact/",
+   "menu": 216
+  },
+  {
+   "id": 16402,
+   "title": "Contact",
+   "url": "https://www.techjobs360.com/7b3c2-contact/",
+   "menu": 216
+  },
+  {
+   "id": 25263,
+   "title": "Contact Us",
+   "url": "https://www.techjobs360.com/contact-us/",
+   "menu": 282
+  },
+  {
+   "id": 25311,
+   "title": "Contact TechJobs360",
+   "url": "https://www.techjobs360.com/contact/",
+   "menu": 283
+  },
+  {
+   "id": 25316,
+   "title": "Contact",
+   "url": "https://www.techjobs360.com/contact-2/",
+   "menu": 283
+  },
+  {
+   "id": 25318,
+   "title": "Contact TechJobs360",
+   "url": "https://www.techjobs360.com/contact/",
+   "menu": 283
+  }
+ ]
+}
