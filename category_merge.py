@@ -6,6 +6,7 @@ Empty duplicates: deleted (children first moved under the canonical term). Old c
 in stats/category_merge_backup.json. Distinct disciplines (Oil & Gas, Mechanical Design, HVAC, Aerospace...) are kept.
 """
 import json
+import os
 import sys
 import time
 
@@ -36,6 +37,20 @@ EMPTY = {24: 403, 25: 403,        # Clean Energy & Core Engineering (x2)
          30: 84,                  # Data Science -> Data Science & AI
          86: 808, 69: 808}        # Product & Design (2nd), Product & Management
 REPARENT = {402: 85, 387: 85}     # children of the second Cloud & DevOps
+BACKUP = "stats/category_merge_backup.json"
+
+# 11 Dec 2026 (Arun: "fix everything"): one-job categories that never get new jobs, because the job
+# engine files those roles under the bigger discipline. Their jobs move to that discipline and the
+# empty term is deleted, so no category page or dropdown entry sits stale. Run with TJ360_MERGE_SET=dec11.
+if os.getenv("TJ360_MERGE_SET") == "dec11":
+    MERGE = {801: 263,   # HVAC & Building Services -> Mechanical Engineering (the engine files HVAC/MEP there)
+             787: 779,   # Power Systems & Utilities -> Electrical & Electronics
+             798: 779,   # Electronics & Hardware -> Electrical & Electronics
+             815: 392,   # Internships -> Fresher & Entry-Level (also the duplicate "Internships" in the search box)
+             813: 812,   # Chemical & Process (left over after the 9 Dec merge) -> Process & Manufacturing
+             37: 403}    # Hard Tech & Engineering (old, no live jobs) -> Core Engineering
+    EMPTY, REPARENT = {}, {}
+    BACKUP = "stats/category_merge_backup_dec11.json"
 
 terms = {t["id"]: t for t in all_pages("/wp/v2/job-categories", {"hide_empty": "false", "_fields": "id,name,slug,parent,count"})}
 need = set(MERGE) | set(MERGE.values()) | set(EMPTY) | set(EMPTY.values()) | set(REPARENT)
@@ -78,7 +93,7 @@ for src, dst in MERGE.items():
         ops.append({"id": j["id"], "cats": sorted(set(x for x in old if x != src) | {dst})})
         moved += 1
 if APPLY:
-    json.dump(backup, open("stats/category_merge_backup.json", "w"))
+    json.dump(backup, open(BACKUP, "w"))
     from article_quality import FSP_ROUTE
     ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == FSP_ROUTE), None)
     s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets",

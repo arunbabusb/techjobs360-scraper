@@ -49,7 +49,7 @@ plugin's recent log. Neither ever prints the token.
 
 ## Manual only (`workflow_dispatch`, no cron)
 
-`dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`, `push-check`; `push-fix`), `fix_apply_urls.yml`,
+`seo_cleanup.yml` (`seo_cleanup.py`: probe, job title cleanup, policy redirects, merged-category redirects, off-topic drafts), `dedupe_career_guides.yml`, `deploy_seo_fixes.yml`, `site_ops.yml` (repairs: `fix-locations`, `parent-core`, `single-jobposting`, `fix-salary-claims`; checks: `check-secrets`, `analytics`, `push-check`; `push-fix`), `fix_apply_urls.yml`,
 `fix_post_archives.yml`, `organise_menu.yml`, `repair_job_posts.yml`,
 `repair_listing_styles.yml`
 

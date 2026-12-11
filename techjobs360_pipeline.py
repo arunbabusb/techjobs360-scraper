@@ -482,7 +482,10 @@ def publish_wp_job_manager_listing(job, post_url, media_id, content):
         t_low = full_title.lower()
         has = lambda pattern: re.search(pattern, t_low) is not None
         cat_id = core_engineering_category(t_low)
-        if cat_id:
+        if has(r"\b(engineering manager|manager,? engineering|head of engineering|director,? engineering|"
+               r"director of engineering|vp,? (of )?engineering|engineering director|engineering lead manager)\b"):
+            cat_id = 397  # Engineering Management (no new jobs since Nov; 11 Dec 2026)
+        elif cat_id:
             pass
         elif has(r"\b(ai|ml|machine learning|data scien\w*|data engineer\w*|deep learning|genai)\b"):
             cat_id = 84

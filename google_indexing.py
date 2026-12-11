@@ -12,8 +12,10 @@ scope https://www.googleapis.com/auth/indexing. Nothing secret is stored.
 
 State: stats/indexing_state.json keeps which URLs were sent (so each URL is
 sent once per state), and stats/google_indexing.json is the last run's report.
-Quota: the API allows 200 publish requests a day by default; we use at most
-INDEXING_MAX (default 90) a run, two runs a day. The 45-day window
+Quota: the API allows 200 publish requests a day (Pacific time) by default.
+GitHub often runs only one of the two scheduled runs a day, so a run may send up
+to INDEXING_MAX (default 180), and stats/indexing_quota.json keeps the day's
+total under DAILY_CAP (190) when both runs do happen (11 Dec 2026). The 45-day window
 also backfills older live listings over the first few days.
 """
 import json
@@ -29,7 +31,23 @@ from techjobs360_pipeline import WP_URL, wp_headers
 API = "https://indexing.googleapis.com/v3/urlNotifications:publish"
 STATE = "stats/indexing_state.json"
 REPORT = "stats/google_indexing.json"
-MAX = int(os.getenv("INDEXING_MAX", "90"))
+MAX = int(os.getenv("INDEXING_MAX", "180"))
+DAILY_CAP = int(os.getenv("INDEXING_DAILY_CAP", "190"))
+QUOTA = "stats/indexing_quota.json"
+
+
+def pacific_day():
+    # Google resets the Indexing API quota at midnight Pacific time; UTC-8 is close enough
+    # (in summer the day starts an hour early, which only makes the guard stricter).
+    return (datetime.now(timezone.utc) - timedelta(hours=8)).strftime("%Y-%m-%d")
+
+
+def sent_today():
+    try:
+        q = json.load(open(QUOTA))
+        return int(q.get("sent", 0)) if q.get("day") == pacific_day() else 0
+    except (OSError, ValueError):
+        return 0
 DAYS = int(os.getenv("INDEXING_DAYS", "45"))
 
 
@@ -98,14 +116,17 @@ def main():
             except urllib.error.HTTPError:
                 pass
         sent = 0
+        already = sent_today()
+        limit = max(0, min(MAX, DAILY_CAP - already))
+        report["sent_earlier_today"] = already
         for url, kind in todo:
             if not url or "/job/" not in url:
                 continue
             if state.get(url) == kind:
                 report["skipped_already_sent"] += 1
                 continue
-            if sent >= MAX:
-                report["result_note"] = f"stopped at {MAX} requests (daily quota guard)"
+            if sent >= limit:
+                report["result_note"] = f"stopped at {limit} requests (daily quota guard, {already} sent earlier today)"
                 break
             code, err = publish(token, url, kind)
             sent += 1
@@ -120,6 +141,8 @@ def main():
                 if code == 429:
                     break
         report["result"] = "ok" if not report["errors"] else "errors"
+        report["sent_this_run"] = sent
+        json.dump({"day": pacific_day(), "sent": already + sent}, open(QUOTA, "w"))
     finally:
         os.makedirs("stats", exist_ok=True)
         # Keep the state file small: only the most recent 3,000 URLs.

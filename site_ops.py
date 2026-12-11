@@ -1564,7 +1564,8 @@ add_action( 'template_redirect', function () {
         'terms-and-conditions' => '/terms-of-service/',
         'contact-us'           => '/contact/',
         'contact-2'            => '/contact/',
-        'editorial-guidelines' => '/editorial-policy/',
+        'editorial-guidelines' => '/editorial-standards/',
+        'editorial-policy'     => '/editorial-standards/',
     );
     $slug = get_post_field( 'post_name', get_queried_object_id() );
     if ( isset( $map[ $slug ] ) ) {
