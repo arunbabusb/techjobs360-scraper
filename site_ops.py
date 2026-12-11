@@ -3194,10 +3194,14 @@ TOOL_PAGES = {
     "remote-income-calculator": "Remote Income Calculator: US$ Pay to Rupees After Tax",
     "notice-period-calculator": "Notice Period and Buyout Calculator",
     "gratuity-calculator": "Gratuity Calculator (New Labour Codes)",
+    "job-offer-comparison-calculator": "Job Offer Comparison Calculator: Which Offer Pays More?",
+    "hourly-salary-converter": "Hourly to Salary Converter (Any Currency)",
     "salary-tools": None,
 }
 TOOL_MENU = [("Salary Hike Calculator", "tech-salary-calculator"), ("Remote Income Calculator", "remote-income-calculator"),
-             ("Notice Period Calculator", "notice-period-calculator"), ("Gratuity Calculator", "gratuity-calculator")]
+             ("Notice Period Calculator", "notice-period-calculator"), ("Gratuity Calculator", "gratuity-calculator"),
+             ("Job Offer Comparison", "job-offer-comparison-calculator"),
+             ("Hourly to Salary Converter", "hourly-salary-converter")]
 
 
 def tools_publish(args):

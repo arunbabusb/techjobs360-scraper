@@ -1,0 +1,68 @@
+<style>{{CSS}}</style>
+<div class="tjc" id="tjc-hr">
+<p class="tjc-lead">Turn an hourly rate into a yearly salary, or a salary into an hourly rate, in any currency. Useful for comparing a full-time offer with contract, freelance or remote AI work. Nothing you type leaves your browser.</p>
+<div class="tjc-grid">
+ <div class="tjc-card">
+  <h2>Your pay</h2>
+  <div class="tjc-row">
+   <div><label for="hr-amt">Amount</label><input id="hr-amt" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+   <div><label for="hr-per">Per</label><select id="hr-per"><option value="hour" selected>Hour</option><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option><option value="year">Year</option></select></div>
+  </div>
+  <label for="hr-cur">Currency</label><select id="hr-cur"><option value="$" selected>US$ / any dollar</option><option value="₹">₹ Indian rupee</option><option value="€">€ Euro</option><option value="£">£ Pound</option><option value="">No symbol</option></select>
+  <div class="tjc-row">
+   <div><label for="hr-h">Hours a day</label><input id="hr-h" type="number" min="0" max="24" step="any" value="8"></div>
+   <div><label for="hr-d">Days a week</label><input id="hr-d" type="number" min="0" max="7" step="any" value="5"></div>
+  </div>
+  <div class="tjc-row">
+   <div><label for="hr-w">Weeks a year</label><input id="hr-w" type="number" min="0" max="52.18" step="any" value="52"></div>
+   <div><label for="hr-off">Unpaid weeks off</label><input id="hr-off" type="number" min="0" max="52" step="any" value="0"></div>
+  </div>
+  <div class="tjc-chips" id="hr-chips"><button type="button" data-p="40">Full time, 40 h</button><button type="button" data-p="20">Part time, 20 h</button><button type="button" data-p="free">Freelance, 4 weeks unpaid</button></div>
+ </div>
+ <div class="tjc-card" aria-live="polite">
+  <div class="tjc-big"><div class="k">Yearly</div><div class="v" id="hr-year">—</div><div class="s" id="hr-hours">—</div></div>
+  <table>
+   <tr><td>Hourly</td><td class="r" id="hr-o-hour">—</td></tr>
+   <tr><td>Daily</td><td class="r" id="hr-o-day">—</td></tr>
+   <tr><td>Weekly</td><td class="r" id="hr-o-week">—</td></tr>
+   <tr><td>Monthly (yearly ÷ 12)</td><td class="r" id="hr-o-month">—</td></tr>
+   <tr class="tot"><td>Yearly</td><td class="r" id="hr-o-year">—</td></tr>
+  </table>
+  <div class="tjc-note" id="hr-note"></div>
+ </div>
+</div>
+<div class="tjc-sec">
+ <h2>How the converter works</h2>
+ <p>Paid hours a year = hours a day × days a week × (weeks a year − unpaid weeks off). An hourly or daily rate is multiplied up to a year with those hours or days; a weekly rate with the paid weeks; a monthly figure is × 12. Everything else is then divided back down. These are amounts before tax.</p>
+ <p><strong>Worked example:</strong> US$25 an hour, 8 hours a day, 5 days a week, 52 paid weeks: 8 × 5 × 52 = 2,080 hours, so US$52,000 a year, US$4,333 a month, US$1,000 a week and US$200 a day. Take 4 weeks off unpaid and the year drops to 1,920 hours and US$48,000.</p>
+ <details><summary>How do I compare a contract rate with a salary?</summary><p>A salaried job usually pays for leave and holidays and adds benefits such as health cover, PF or a pension. As a contractor you pay for those yourself and have gaps between projects. A common rule of thumb is that a contract rate needs to be 1.3 to 1.5 times the hourly value of a salary to come out even, but check your own costs.</p></details>
+ <details><summary>Why is a month not 4 weeks?</summary><p>A year has 52 weeks and a bit, so a month averages 52 ÷ 12 = 4.33 weeks. Multiplying a weekly rate by 4 undercounts a month by about 8%.</p></details>
+</div>
+<p class="tjc-links">More free tools: {{TOOLS_LINKS}}</p>
+</div>
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ // calc-start
+ function conv(o){
+  var weeks=Math.max(0,o.w-o.off), days=o.d*weeks, hours=o.h*days, year;
+  if(o.per==='hour'){year=o.amt*hours;}else if(o.per==='day'){year=o.amt*days;}else if(o.per==='week'){year=o.amt*weeks;}else if(o.per==='month'){year=o.amt*12;}else{year=o.amt;}
+  return {year:year,month:year/12,week:weeks>0?year/weeks:NaN,day:days>0?year/days:NaN,hour:hours>0?year/hours:NaN,hours:hours,weeks:weeks};
+ }
+ // calc-end
+ if(typeof document==='undefined'){module.exports={conv:conv};return;}
+ function money(x,c){if(!isFinite(x))return '—';var d=x<100?2:0;return c+x.toLocaleString(c==='₹'?'en-IN':undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+ function run(){
+  var c=$('hr-cur').value;
+  var r=conv({amt:Math.max(0,+$('hr-amt').value||0),per:$('hr-per').value,h:Math.max(0,+$('hr-h').value||0),d:Math.max(0,+$('hr-d').value||0),w:Math.max(0,+$('hr-w').value||0),off:Math.max(0,+$('hr-off').value||0)});
+  ['hour','day','week','month','year'].forEach(function(k){$('hr-o-'+k).textContent=money(r[k],c);});
+  $('hr-year').textContent=money(r.year,c);
+  $('hr-hours').textContent=Math.round(r.hours).toLocaleString()+' paid hours over '+(Math.round(r.weeks*10)/10)+' weeks';
+  $('hr-note').textContent='Before tax. Compare with the take-home tools below for Indian salaries, or the remote income calculator for US$ contract work paid in India.';
+ }
+ document.querySelectorAll('#tjc-hr input,#tjc-hr select').forEach(function(e){e.addEventListener('input',run);e.addEventListener('change',run)});
+ document.querySelectorAll('#hr-chips button').forEach(function(b){b.addEventListener('click',function(){var p=b.getAttribute('data-p');
+  if(p==='free'){$('hr-h').value=8;$('hr-d').value=5;$('hr-w').value=52;$('hr-off').value=4;}else{$('hr-h').value=p==='40'?8:4;$('hr-d').value=5;$('hr-w').value=52;$('hr-off').value=0;}run();});});
+ run();
+})();
+</script>

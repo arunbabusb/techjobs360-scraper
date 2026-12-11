@@ -1,49 +1,57 @@
 {
- "checked_at": "2026-11-24T11:58:29+00:00",
+ "checked_at": "2026-12-11T18:14:58+00:00",
  "dry_run": false,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
-   "old_chars": 16225,
-   "new_chars": 16225
+   "old_chars": 16355,
+   "new_chars": 16355
   },
   "tech-salary-calculator": {
    "id": 19881,
    "action": "updated",
-   "old_chars": 13911,
-   "new_chars": 13911
+   "old_chars": 14041,
+   "new_chars": 14041
   },
   "remote-income-calculator": {
    "id": 188774,
    "action": "updated",
-   "old_chars": 13737,
-   "new_chars": 13737
+   "old_chars": 13867,
+   "new_chars": 13867
   },
   "notice-period-calculator": {
    "id": 188775,
    "action": "updated",
-   "old_chars": 8506,
-   "new_chars": 8506
+   "old_chars": 8636,
+   "new_chars": 8636
   },
   "gratuity-calculator": {
    "id": 188776,
    "action": "updated",
-   "old_chars": 7174,
-   "new_chars": 7174
+   "old_chars": 7304,
+   "new_chars": 7304
+  },
+  "job-offer-comparison-calculator": {
+   "id": 192166,
+   "action": "updated",
+   "old_chars": 16003,
+   "new_chars": 16003
+  },
+  "hourly-salary-converter": {
+   "id": 192175,
+   "action": "updated",
+   "old_chars": 8674,
+   "new_chars": 8674
   },
   "salary-tools": {
    "id": 169714,
    "action": "updated",
-   "old_chars": 1311,
-   "new_chars": 1311
+   "old_chars": 1717,
+   "new_chars": 1717
   }
  },
- "menu_added": [
-  "TechJobs360 Master Primary Menu: Remote Income Calculator",
-  "TechJobs360 Master Primary Menu: Notice Period Calculator",
-  "TechJobs360 Master Primary Menu: Gratuity Calculator"
- ],
+ "menu_added": [],
  "menus_seen": [
   {
    "menu": "Career Tools",
@@ -224,7 +232,7 @@
   {
    "menu": "TechJobs360 Master Primary Menu",
    "id": 745,
-   "items": 31,
+   "items": 36,
    "top": [
     "Tech Jobs",
     "Remote Jobs",
@@ -250,13 +258,11 @@
   {
    "menu": "Tj Jobs By Role",
    "id": 73,
-   "items": 10,
+   "items": 8,
    "top": [
     "Software Engineering (4222)",
-    "DevOps & Cloud (317)",
     "Data Science & Analytics (192)",
     "Marketing & Growth (179)",
-    "Product & Management (174)",
     "Data Engineering (141)",
     "Design & UX (92)",
     "Mobile Development (35)",

@@ -1,0 +1,187 @@
+<!-- wp:html -->
+<style>.tjc{--g:#15803d;--g2:#16a34a;--gl:#f0fdf4;--b:#e2e8f0;--t:#0f172a;--m:#475569;--bg:#fff;color:var(--t);font-size:16px;line-height:1.55;max-width:960px;margin:0 auto}.tjc *{box-sizing:border-box}.tjc .tjc-lead{color:var(--m);margin:0 0 18px}.tjc .tjc-grid{display:grid;grid-template-columns:1fr;gap:18px}@media(min-width:820px){.tjc .tjc-grid{grid-template-columns:1fr 1fr}}.tjc .tjc-card{background:var(--bg);border:1px solid var(--b);border-radius:14px;padding:18px}.tjc .tjc-card h2{font-size:18px;margin:0 0 12px}.tjc label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}.tjc label small{font-weight:400;color:var(--m)}.tjc input,.tjc select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--t)}.tjc input:focus,.tjc select:focus{outline:2px solid var(--g2);outline-offset:1px;border-color:var(--g2)}.tjc .tjc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tjc .tjc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tjc .tjc-chips button{border:1px solid var(--b);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--t)}.tjc .tjc-chips button:hover{border-color:var(--g2);color:var(--g)}.tjc .tjc-big{background:var(--gl);border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:14px}.tjc .tjc-big .k{font-size:13px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.03em}.tjc .tjc-big .v{font-size:32px;font-weight:800;color:var(--g);line-height:1.15}.tjc .tjc-big .s{font-size:14px;color:var(--m)}.tjc table{width:100%;border-collapse:collapse;font-size:14.5px}.tjc td,.tjc th{padding:8px 6px;border-bottom:1px solid var(--b);text-align:left;vertical-align:top}.tjc td.r,.tjc th.r{text-align:right;white-space:nowrap}.tjc tr.tot td{font-weight:700;border-top:2px solid var(--t)}.tjc .neg{color:#b91c1c}.tjc .tjc-note{font-size:13.5px;color:var(--m);background:#f8fafc;border-left:3px solid var(--g2);padding:10px 12px;border-radius:6px;margin:12px 0}.tjc .tjc-tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#dcfce7;color:#166534}.tjc .tjc-sec{margin-top:28px}.tjc .tjc-sec h2{font-size:21px;margin:0 0 10px}.tjc details{border:1px solid var(--b);border-radius:10px;padding:10px 14px;margin:8px 0}.tjc summary{font-weight:700;cursor:pointer}.tjc .tjc-scroll{overflow-x:auto}.tjc .tjc-links a{display:inline-block;margin:4px 8px 4px 0}</style>
+<div class="tjc google-anno-skip" data-google-anno-skip="true" id="tjc-inhand">
+<p class="tjc-lead">Enter your CTC to see your monthly take-home pay, your income tax under the new and old regimes, and a sample payslip. Uses the income tax rules for FY 2025-26 and FY 2026-27 (Budget 2026 kept them the same). Everything runs in your browser; nothing you type is sent anywhere.</p>
+<div class="tjc-grid">
+ <div class="tjc-card">
+  <h2>Your salary</h2>
+  <label for="ih-ctc">Annual CTC (₹)</label>
+  <input id="ih-ctc" type="number" inputmode="numeric" min="0" step="10000" value="1200000">
+  <div class="tjc-chips" data-for="ih-ctc"><button type="button" data-v="400000">4 L</button><button type="button" data-v="600000">6 L</button><button type="button" data-v="1000000">10 L</button><button type="button" data-v="1500000">15 L</button><button type="button" data-v="2500000">25 L</button><button type="button" data-v="5000000">50 L</button></div>
+  <label for="ih-var">Variable pay / bonus inside the CTC (₹ a year) <small>paid once, not monthly</small></label>
+  <input id="ih-var" type="number" inputmode="numeric" min="0" step="10000" value="0">
+  <div class="tjc-row">
+   <div><label for="ih-basic">Basic pay <small>% of fixed pay</small></label>
+    <select id="ih-basic"><option value="50" selected>50%</option><option value="40">40%</option><option value="45">45%</option><option value="35">35%</option></select></div>
+   <div><label for="ih-city">City type <small>for HRA</small></label>
+    <select id="ih-city"><option value="1">Metro</option><option value="0" selected>Non-metro</option></select></div>
+  </div>
+  <div class="tjc-row">
+   <div><label for="ih-pf">Provident fund (PF)</label>
+    <select id="ih-pf"><option value="full" selected>12% of basic</option><option value="cap">₹1,800 / month</option><option value="none">No PF</option></select></div>
+   <div><label for="ih-pt">Professional tax <small>₹ a year</small></label>
+    <select id="ih-pt"><option value="2500" selected>≈₹2,500 (KA, MH, TN)</option><option value="2400">≈₹2,400 (TS, WB, GJ)</option><option value="0">₹0 (DL, HR, UP)</option></select></div>
+  </div>
+  <label for="ih-regime">Tax regime</label>
+  <select id="ih-regime"><option value="new" selected>New regime (default)</option><option value="old">Old regime</option></select>
+  <div id="ih-old" hidden>
+   <div class="tjc-row">
+    <div><label for="ih-80c">Extra 80C <small>beyond your PF</small></label><input id="ih-80c" type="number" min="0" step="5000" value="0"></div>
+    <div><label for="ih-80d">80D health insurance</label><input id="ih-80d" type="number" min="0" step="5000" value="0"></div>
+   </div>
+   <div class="tjc-row">
+    <div><label for="ih-hrax">HRA exemption <small>₹ a year</small></label><input id="ih-hrax" type="number" min="0" step="5000" value="0"></div>
+    <div><label for="ih-home">Home loan interest <small>max ₹2 L</small></label><input id="ih-home" type="number" min="0" step="5000" value="0"></div>
+   </div>
+  </div>
+ </div>
+ <div class="tjc-card" aria-live="polite">
+  <div class="tjc-big"><div class="k">Monthly take-home</div><div class="v" id="ih-month">—</div><div class="s" id="ih-year">—</div></div>
+  <p id="ih-compare" style="margin:0 0 12px"></p>
+  <table>
+   <tr><th>Monthly payslip</th><th class="r">₹</th></tr>
+   <tr><td>Basic</td><td class="r" id="ih-p-basic">—</td></tr>
+   <tr><td>HRA</td><td class="r" id="ih-p-hra">—</td></tr>
+   <tr><td>Special allowance</td><td class="r" id="ih-p-spl">—</td></tr>
+   <tr class="tot"><td>Gross pay</td><td class="r" id="ih-p-gross">—</td></tr>
+   <tr><td>Your PF</td><td class="r neg" id="ih-p-pf">—</td></tr>
+   <tr><td>Professional tax</td><td class="r neg" id="ih-p-pt">—</td></tr>
+   <tr><td>Income tax (TDS)</td><td class="r neg" id="ih-p-tax">—</td></tr>
+   <tr class="tot"><td>Take-home</td><td class="r" id="ih-p-net">—</td></tr>
+  </table>
+  <div class="tjc-note" id="ih-ctcnote"></div>
+ </div>
+</div>
+<div class="tjc-sec">
+ <h2>How this is worked out</h2>
+ <p>Your CTC includes money you don't get each month: the employer's PF share and the gratuity your employer sets aside (basic × 15/26 a year). Take those out and you have your gross pay. Your own PF share, professional tax and income tax then come out of gross pay, and what is left is your take-home. Variable pay is paid once (often yearly), so it is in the yearly figure but not the monthly one.</p>
+ <p>Since the new labour codes (in force from 21 November 2025), "wages" — basic pay plus dearness allowance — should be at least half of your pay, so many companies now set basic at 50%. If your offer letter shows a different basic, pick it above.</p>
+</div>
+<div class="tjc-sec">
+ <h2>Income tax slabs (FY 2025-26 and FY 2026-27)</h2>
+ <div class="tjc-scroll"><table>
+  <tr><th>New regime: taxable income</th><th class="r">Rate</th><th>Old regime: taxable income</th><th class="r">Rate</th></tr>
+  <tr><td>Up to ₹4 lakh</td><td class="r">0%</td><td>Up to ₹2.5 lakh</td><td class="r">0%</td></tr>
+  <tr><td>₹4–8 lakh</td><td class="r">5%</td><td>₹2.5–5 lakh</td><td class="r">5%</td></tr>
+  <tr><td>₹8–12 lakh</td><td class="r">10%</td><td>₹5–10 lakh</td><td class="r">20%</td></tr>
+  <tr><td>₹12–16 lakh</td><td class="r">15%</td><td>Above ₹10 lakh</td><td class="r">30%</td></tr>
+  <tr><td>₹16–20 lakh</td><td class="r">20%</td><td></td><td></td></tr>
+  <tr><td>₹20–24 lakh</td><td class="r">25%</td><td></td><td></td></tr>
+  <tr><td>Above ₹24 lakh</td><td class="r">30%</td><td></td><td></td></tr>
+ </table></div>
+ <p>New regime: standard deduction ₹75,000, and no tax at all if taxable income is up to ₹12 lakh (section 87A rebate), so a salary up to ₹12.75 lakh pays nothing. Just above ₹12 lakh, marginal relief keeps the tax from exceeding the income above ₹12 lakh. Old regime: standard deduction ₹50,000, rebate up to ₹5 lakh taxable, plus deductions such as 80C, 80D, HRA and home loan interest. Both add 4% health and education cess; a surcharge applies above ₹50 lakh.</p>
+</div>
+<div class="tjc-sec">
+ <h2>Common questions</h2>
+ <details><summary>Why is my in-hand pay so much lower than CTC ÷ 12?</summary><p>Because CTC counts the employer's PF and gratuity (paid later, not monthly), any variable pay, and then your own PF, professional tax and income tax are taken from what's left.</p></details>
+ <details><summary>Which regime should I choose?</summary><p>For most people earning up to about ₹15–20 lakh the new regime is lower because of its ₹12 lakh rebate and wider slabs. The old regime can win if you claim large deductions (HRA in a big city, full 80C, health insurance, home loan interest). Fill in the old-regime boxes above and compare.</p></details>
+ <details><summary>Is the tax figure exact?</summary><p>It's a close estimate for a resident individual under 60 with salary income. Your employer's TDS can differ month to month, and other income, capital gains or arrears change the final tax. For a filing decision, check with a chartered accountant.</p></details>
+</div>
+<p class="tjc-links">More free tools: <a href="/tech-salary-calculator/">Salary hike</a> · <a href="/remote-income-calculator/">Remote USD income</a> · <a href="/notice-period-calculator/">Notice period & buyout</a> · <a href="/gratuity-calculator/">Gratuity</a> · <a href="/cv-builder/">ATS CV builder</a></p>
+</div>
+<script>/* TechJobs360 salary tax engine (India, FY 2025-26 and FY 2026-27; Budget 2026 left these unchanged).
+   Shared by the salary tools; tested by tools_pages/test_engine.js. Resident individuals below 60. */
+var TJTax = (function () {
+  function slabTax(income, slabs) {
+    var tax = 0, prev = 0;
+    for (var i = 0; i < slabs.length; i++) {
+      var upto = slabs[i][0], rate = slabs[i][1];
+      if (income > prev) tax += (Math.min(income, upto) - prev) * rate;
+      prev = upto;
+    }
+    return tax;
+  }
+  var NEW = [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]];
+  var OLD = [[250000, 0], [500000, 0.05], [1000000, 0.20], [Infinity, 0.30]];
+  function surchargeRate(income, regime) {
+    if (income > 50000000 && regime === 'old') return 0.37;
+    if (income > 20000000) return 0.25;
+    if (income > 10000000) return 0.15;
+    if (income > 5000000) return 0.10;
+    return 0;
+  }
+  // Surcharge with marginal relief: tax + surcharge may not exceed tax at the threshold + income above it.
+  function withSurcharge(income, regime, slabs) {
+    var base = slabTax(income, slabs), r = surchargeRate(income, regime);
+    if (!r) return { tax: base, surcharge: 0 };
+    var thresholds = [5000000, 10000000, 20000000, 50000000].filter(function (t) { return t < income; });
+    var t = thresholds[thresholds.length - 1];
+    var atT = slabTax(t, slabs) * (1 + surchargeRate(t, regime));
+    var total = Math.min(base * (1 + r), atT + (income - t));
+    return { tax: base, surcharge: Math.max(0, total - base) };
+  }
+  // taxable = income after standard deduction (and, in the old regime, other deductions)
+  function compute(taxable, regime) {
+    taxable = Math.max(0, Math.round(taxable));
+    var slabs = regime === 'old' ? OLD : NEW;
+    var s = withSurcharge(taxable, regime, slabs);
+    var tax = s.tax, rebate = 0;
+    if (regime === 'new') {
+      if (taxable <= 1200000) { rebate = tax; }
+      else { var relief = Math.max(0, tax - (taxable - 1200000)); rebate = relief; } // marginal relief above 12 lakh
+    } else if (taxable <= 500000) {
+      rebate = Math.min(tax, 12500);
+    }
+    var afterRebate = Math.max(0, tax - rebate) + s.surcharge;
+    var cess = afterRebate * 0.04;
+    return { taxable: taxable, slabTax: tax, rebate: rebate, surcharge: s.surcharge, cess: cess, total: Math.round(afterRebate + cess) };
+  }
+  return { compute: compute, STD_NEW: 75000, STD_OLD: 50000 };
+})();
+/* CTC to in-hand. Employer PF and gratuity are part of CTC; employee PF, professional tax and income tax come out of gross. */
+function tjInHand(o) {
+  var ctc = Math.max(0, +o.ctc || 0), variable = Math.max(0, +o.variable || 0);
+  var fixed = Math.max(0, ctc - variable);
+  var basicPct = (+o.basicPct || 50) / 100;
+  var basic = fixed * basicPct;
+  var pfBase = o.pfCapped ? Math.min(basic, 15000 * 12) : basic;
+  var empPF = o.noPF ? 0 : pfBase * 0.12;          // employer share, inside CTC
+  var gratuity = o.noGratuity ? 0 : basic * 15 / 26 / 12; // accrual, inside CTC
+  var gross = Math.max(0, fixed - empPF - gratuity); // paid as salary over 12 months
+  var hra = basic * (o.metro ? 0.5 : 0.4);
+  var special = Math.max(0, gross - basic - hra);
+  var eePF = empPF;                                  // employee share equals employer share
+  var pt = +o.ptYear || 0;
+  var salaryIncome = gross + variable + (+o.otherIncome || 0);
+  var taxNew = TJTax.compute(salaryIncome - TJTax.STD_NEW, 'new');
+  var ded80c = Math.min(150000, (+o.sec80c || 0) + eePF);
+  var hraEx = Math.min(+o.hraExempt || 0, hra);
+  var oldTaxable = salaryIncome - TJTax.STD_OLD - pt - ded80c - Math.min(+o.sec80d || 0, 100000) - hraEx - Math.min(+o.homeLoan || 0, 200000);
+  var taxOld = TJTax.compute(oldTaxable, 'old');
+  var chosen = o.regime === 'old' ? taxOld : taxNew;
+  var monthlyGross = gross / 12;
+  var monthlyInHand = (gross - eePF - pt - chosen.total * (gross / Math.max(1, salaryIncome))) / 12;
+  return {
+    fixed: fixed, basic: basic, hra: hra, special: special, gross: gross, employerPF: empPF, gratuity: gratuity,
+    employeePF: eePF, pt: pt, taxNew: taxNew, taxOld: taxOld, tax: chosen, monthlyGross: monthlyGross,
+    monthlyInHand: monthlyInHand,
+    annualInHand: gross + variable - eePF - pt - chosen.total
+  };
+}
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var inr=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+ function run(){
+  var regime=$('ih-regime').value; $('ih-old').hidden = regime!=='old';
+  var pf=$('ih-pf').value;
+  var r=tjInHand({ctc:$('ih-ctc').value,variable:$('ih-var').value,basicPct:$('ih-basic').value,metro:$('ih-city').value==='1',
+   pfCapped:pf==='cap',noPF:pf==='none',ptYear:$('ih-pt').value,regime:regime,sec80c:$('ih-80c').value,sec80d:$('ih-80d').value,
+   hraExempt:$('ih-hrax').value,homeLoan:$('ih-home').value});
+  var mTax=r.tax.total*(r.gross/Math.max(1,r.gross+(+$('ih-var').value||0)))/12;
+  $('ih-month').textContent=inr(r.monthlyInHand)+' / month';
+  $('ih-year').textContent='Take-home for the year, with variable pay: '+inr(r.annualInHand);
+  $('ih-p-basic').textContent=inr(r.basic/12); $('ih-p-hra').textContent=inr(r.hra/12); $('ih-p-spl').textContent=inr(r.special/12);
+  $('ih-p-gross').textContent=inr(r.gross/12); $('ih-p-pf').textContent='−'+inr(r.employeePF/12); $('ih-p-pt').textContent='−'+inr(r.pt/12);
+  $('ih-p-tax').textContent='−'+inr(mTax); $('ih-p-net').textContent=inr(r.monthlyInHand);
+  var tn=r.taxNew.total, to=r.taxOld.total, better=tn<=to?'new':'old';
+  $('ih-compare').innerHTML='Yearly income tax: new regime <strong>'+inr(tn)+'</strong> · old regime <strong>'+inr(to)+'</strong>. '
+   +(tn===to?'Both are the same.':'<span class="tjc-tag">'+(better==='new'?'New':'Old')+' regime saves '+inr(Math.abs(tn-to))+'</span>');
+  $('ih-ctcnote').textContent='Inside your CTC but not paid monthly: employer PF '+inr(r.employerPF)+' and gratuity '+inr(r.gratuity)+' a year'
+   +((+$('ih-var').value||0)>0?', plus variable pay '+inr(+$('ih-var').value)+'.':'.');
+ }
+ document.querySelectorAll('#tjc-inhand input,#tjc-inhand select').forEach(function(e){e.addEventListener('input',run)});
+ document.querySelectorAll('#tjc-inhand .tjc-chips button').forEach(function(b){b.addEventListener('click',function(){$('ih-ctc').value=b.getAttribute('data-v');run()})});
+ run();
+})();
+</script>
+<!-- /wp:html -->
