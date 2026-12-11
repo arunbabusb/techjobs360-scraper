@@ -1,0 +1,35 @@
+{
+ "checked_at": "2026-12-11T17:47:29Z",
+ "results": [
+  {
+   "url": "https://www.techjobs360.com/",
+   "strategy": "mobile",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://www.techjobs360.com/",
+   "strategy": "desktop",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://www.techjobs360.com/jobs/",
+   "strategy": "mobile",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://www.techjobs360.com/jobs/",
+   "strategy": "desktop",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://avoltium.in/",
+   "strategy": "mobile",
+   "error": "HTTP Error 429: Too Many Requests"
+  },
+  {
+   "url": "https://avoltium.in/",
+   "strategy": "desktop",
+   "error": "HTTP Error 429: Too Many Requests"
+  }
+ ]
+}
