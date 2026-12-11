@@ -7,6 +7,11 @@ on:
         description: 'Make the changes (off = dry run)'
         type: boolean
         default: false
+      set:
+        description: 'Which merge list (dec09 = first merge, dec11 = one-job categories)'
+        type: choice
+        options: [dec09, dec11]
+        default: dec09
 
 concurrency:
   group: job-categories-merge
@@ -31,11 +36,12 @@ jobs:
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
+          TJ360_MERGE_SET: ${{ inputs.set }}
         run: python category_merge.py ${{ inputs.apply && 'apply' || '' }}
       - name: Keep the backup
         if: always()
         run: |
-          [ -f stats/category_merge_backup.json ] || exit 0
+          ls stats/category_merge_backup*.json >/dev/null 2>&1 || exit 0
           git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
-          git add stats/category_merge_backup.json; git commit -qm "chore: category merge backup [skip ci]" || exit 0
+          git add stats/category_merge_backup*.json; git commit -qm "chore: category merge backup [skip ci]" || exit 0
           git pull --rebase --autostash origin main && git push

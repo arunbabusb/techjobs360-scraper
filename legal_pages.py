@@ -251,7 +251,7 @@ def tj_terms():
 <h2 id="third-parties">Links and third parties</h2>
 <p>Links take you to websites we do not control. Their terms and privacy policies apply, and we are not responsible for them. Advertising is provided by third parties and is not an endorsement.</p>
 <h2 id="tools">Articles and tools</h2>
-<p>Career articles, salary calculators and the CV builder give general information and estimates. They are not legal, tax, financial or career advice for your situation. Some articles are drafted with the help of AI tools under our <a href="/editorial-policy/">editorial policy</a>.</p>
+<p>Career articles, salary calculators and the CV builder give general information and estimates. They are not legal, tax, financial or career advice for your situation. Some articles are drafted with the help of AI tools under our <a href="/editorial-standards/">editorial policy</a>.</p>
 {liability_section("Job listings may be inaccurate, out of date, filled, or withdrawn by the employer.")}
 <h2 id="takedown">Complaints and takedown</h2>
 <p>If something on the site is unlawful, infringes your rights or concerns you, contact our Grievance Officer. We act on valid complaints as the Information Technology Act, 2000 and the IT Rules, 2021 require.</p>
@@ -272,7 +272,7 @@ def tj_disclaimer():
 <h2 id="salary">Salaries and calculators</h2>
 <p>Salary figures in listings come from employers or are shown as "not disclosed". Our calculators give estimates from the numbers you enter and general rules; they are not tax, financial or legal advice. Check important decisions with a qualified professional and the official source.</p>
 <h2 id="articles">Career articles</h2>
-<p>Our articles give general information and opinions to help you think through your options. They are not professional advice for your circumstances. Some are drafted with the help of AI tools under our <a href="/editorial-policy/">editorial policy</a>; if you spot an error, tell us and we will correct it.</p>
+<p>Our articles give general information and opinions to help you think through your options. They are not professional advice for your circumstances. Some are drafted with the help of AI tools under our <a href="/editorial-standards/">editorial policy</a>; if you spot an error, tell us and we will correct it.</p>
 <h2 id="logos">Company names and logos</h2>
 <p>Company names, logos and trade marks belong to their owners. We use them only to identify who is hiring. Their use does not mean the company endorses or works with TechJobs360. Owners can ask us to remove them at {MAIL}.</p>
 <h2 id="links">External links</h2>
