@@ -1,31 +1,22 @@
 {
- "checked_at": "2026-12-11T22:13:29+00:00",
- "applied": false,
- "limit": 5000,
- "pages_seen": 3196,
- "current_template": 1499,
- "changed": 1499,
+ "checked_at": "2026-12-11T22:16:12+00:00",
+ "applied": true,
+ "limit": 25,
+ "pages_seen": 3204,
+ "current_template": 1495,
+ "changed": 25,
  "errors": 0,
  "by_apply_target": {
-  "employer": 1301,
-  "other": 118,
-  "board": 80
+  "employer": 25
  },
  "by_family": {
-  "civil and structural": 20,
-  "electrical, electronics and controls": 82,
-  "process and chemical engineering": 19,
-  "mechanical, manufacturing and quality": 227,
-  "software engineering": 643,
-  "data and AI": 201,
-  "cloud, DevOps and SRE": 162,
-  "semiconductor fab and process": 5,
-  "VLSI and chip design": 25,
-  "mobile": 12,
-  "QA and test automation": 54,
-  "frontend": 22,
-  "embedded and firmware": 22,
-  "similar": 5
+  "civil and structural": 1,
+  "electrical, electronics and controls": 6,
+  "process and chemical engineering": 1,
+  "mechanical, manufacturing and quality": 6,
+  "software engineering": 6,
+  "data and AI": 3,
+  "cloud, DevOps and SRE": 2
  },
  "sample": [
   {
@@ -202,111 +193,6 @@
    "title": "Tech Lead - Data Scientist at Johnson Controls",
    "apply": "employer",
    "family": "data and AI"
-  },
-  {
-   "id": 192198,
-   "link": "https://www.techjobs360.com/job/bms-commissioning-engineer-at-johnson-controls/",
-   "title": "BMS Commissioning Engineer at Johnson Controls",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192197,
-   "link": "https://www.techjobs360.com/job/assistant-project-manager-hvac-applied-at-johnson-controls/",
-   "title": "Assistant Project Manager - HVAC (Applied) at Johnson Controls",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192196,
-   "link": "https://www.techjobs360.com/job/senior-engineer-autosar-and-diagnostics-international-work-timings-6-pm-ist-to-3-am-ist-at-aptiv/",
-   "title": "Senior Engineer - Autosar and Diagnostics International Work Timings - 6 PM IST to 3 AM IST) at Aptiv",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192195,
-   "link": "https://www.techjobs360.com/job/senior-engineer-algorithm-at-aptiv/",
-   "title": "Senior Engineer - Algorithm at Aptiv",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192194,
-   "link": "https://www.techjobs360.com/job/technical-lead-engineer-systems-at-aptiv/",
-   "title": "Technical Lead Engineer - Systems at Aptiv",
-   "apply": "employer",
-   "family": "software engineering"
-  },
-  {
-   "id": 192115,
-   "link": "https://www.techjobs360.com/job/mechanical-engineer-iii-at-applied-materials/",
-   "title": "Mechanical engineer III at Applied Materials",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192114,
-   "link": "https://www.techjobs360.com/job/mechanical-engineer-iii-senior-at-applied-materials/",
-   "title": "Mechanical Engineer III Senior at Applied Materials",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192113,
-   "link": "https://www.techjobs360.com/job/electrical-engineer-ii-senior-at-applied-materials/",
-   "title": "Electrical Engineer II Senior at Applied Materials",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192112,
-   "link": "https://www.techjobs360.com/job/welding-supplier-engineer-at-applied-materials/",
-   "title": "Welding - Supplier Engineer at Applied Materials",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192111,
-   "link": "https://www.techjobs360.com/job/electrical-design-engineer-semiconductor-equipment-at-applied-materials/",
-   "title": "Electrical Design Engineer - Semiconductor Equipment at Applied Materials",
-   "apply": "employer",
-   "family": "semiconductor fab and process"
-  },
-  {
-   "id": 192110,
-   "link": "https://www.techjobs360.com/job/lead-design-engineer-analog-circuit-design-at-cadence/",
-   "title": "Lead Design Engineer (Analog Circuit Design) at Cadence",
-   "apply": "employer",
-   "family": "electrical, electronics and controls"
-  },
-  {
-   "id": 192109,
-   "link": "https://www.techjobs360.com/job/bms-remote-commissioning-engineer-with-niagara-framework-at-carrier/",
-   "title": "BMS Remote Commissioning Engineer with Niagara Framework at Carrier",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192108,
-   "link": "https://www.techjobs360.com/job/sr-mgr-subject-matter-expert-sme-sheet-metal-tooling-welding-fixtures-gauges-at-magna/",
-   "title": "Sr. Mgr - Subject Matter Expert (SME) – Sheet Metal Tooling, Welding Fixtures & Gauges at Magna",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192107,
-   "link": "https://www.techjobs360.com/job/mechanical-design-engineer-ii-at-applied-materials/",
-   "title": "Mechanical Design Engineer II at Applied Materials",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
-  },
-  {
-   "id": 192106,
-   "link": "https://www.techjobs360.com/job/manager-hvac-national-accounts-at-carrier/",
-   "title": "Manager- HVAC National Accounts at Carrier",
-   "apply": "employer",
-   "family": "mechanical, manufacturing and quality"
   }
  ]
 }
