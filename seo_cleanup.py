@@ -223,6 +223,40 @@ def diag(_args):
     log(f"before first <title>: {body[max(0, i - 300):i]!r}")
 
 
+# ---------------------------------------------------------------- timing (read-only)
+def timing(_args):
+    """Load times right now, as a visitor sees them (cached) and as a first visitor would (cache-busted)."""
+    newest, _ = _req("GET", "/wp/v2/job-listings?per_page=1&_fields=link")
+    urls = [BASE + "/", BASE + "/jobs/", newest[0]["link"], BASE + "/job-category/core-engineering/",
+            "https://avoltium.in/"]
+    rows = []
+    for u in urls:
+        for label, q in (("cached", ""), ("fresh", f"?t={int(time.time() * 1000)}")):
+            for _ in range(2):
+                t0 = time.time()
+                req = urllib.request.Request(u + q, headers=UA)
+                try:
+                    with urllib.request.urlopen(req, timeout=90) as r:
+                        first = r.read(1)
+                        ttfb = time.time() - t0
+                        body = first + r.read()
+                        hd = {k.lower(): v for k, v in r.headers.items()}
+                        st = r.status
+                except Exception as e:
+                    rows.append({"url": u, "kind": label, "error": str(e)[:100], "secs": round(time.time() - t0, 2)})
+                    log(f"{label:6} {u}: ERROR {str(e)[:80]} after {time.time() - t0:.1f}s")
+                    continue
+                total = time.time() - t0
+                rows.append({"url": u, "kind": label, "status": st, "ttfb": round(ttfb, 2), "total": round(total, 2),
+                             "kb": len(body) // 1024, "cf": hd.get("cf-cache-status"), "ls": hd.get("x-litespeed-cache")})
+                log(f"{label:6} {u}: {st} first byte {ttfb:.2f}s, done {total:.2f}s, {len(body)//1024} KB, "
+                    f"cf={hd.get('cf-cache-status')} ls={hd.get('x-litespeed-cache')}")
+                time.sleep(2)
+    os.makedirs("stats", exist_ok=True)
+    json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": rows},
+              open("stats/load_times.json", "w"), indent=1)
+
+
 # ---------------------------------------------------------------- titles
 TITLE_NAME = "TJ360 - job page title cleanup"
 TITLE_CODE = r"""/**
@@ -417,10 +451,10 @@ def off_topic(args):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("task", choices=["probe", "diag", "titles", "redirects", "cat-redirects", "off-topic"])
+    ap.add_argument("task", choices=["probe", "timing", "diag", "titles", "redirects", "cat-redirects", "off-topic"])
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    {"probe": probe, "diag": diag, "titles": titles, "redirects": redirects, "cat-redirects": cat_redirects,
+    {"probe": probe, "timing": timing, "diag": diag, "titles": titles, "redirects": redirects, "cat-redirects": cat_redirects,
      "off-topic": off_topic}[a.task](a)
 
 

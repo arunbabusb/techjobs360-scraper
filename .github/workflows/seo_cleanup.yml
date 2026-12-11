@@ -6,7 +6,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [probe, diag, titles, redirects, cat-redirects, off-topic]
+        options: [probe, timing, diag, titles, redirects, cat-redirects, off-topic]
         default: probe
       dry_run:
         description: 'Report only, change nothing'
