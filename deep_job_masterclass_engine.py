@@ -29,10 +29,6 @@ _CELL = 'style="background: #f8fafc; padding: 12px 16px; border-radius: 10px; bo
 _CELL_LABEL = 'style="color: #334155; font-size: 13px; font-weight: 600;"'
 _CELL_VALUE = 'style="color: #0f172a; font-size: 16px; font-weight: 700;"'
 
-_CORE = re.compile(
-    r"\b(civil|structural|mechanical|electrical|instrumentation|piping|chemical|process engineer|hvac|mep|"
-    r"maintenance|production engineer|manufacturing|plant|site engineer|project engineer|planning engineer|"
-    r"commissioning|welding|metallurg\w*|substation|power systems?|quality control|qc engineer|design engineer)\b")
 _SOFTWARE = re.compile(r"\b(software|developer|data|cloud|devops|front ?end|back ?end|full ?stack|sdet|sap|java|python|"
                        r"react|android|ios|firmware|embedded|sre|kubernetes)\b")
 
@@ -41,20 +37,86 @@ def _has(pattern, text):
     return re.search(pattern, text) is not None
 
 
+def _rows(*pairs):
+    return list(pairs)
+
+
+# Engineering families (11 Dec 2026, Arun: "skills tables that match the role").
+# Checked in order; the first match wins, so the narrow families come first
+# (a "wet etch process engineer" is a fab role, not a chemical-plant one).
+_ENGINEERING = (
+    (r"\b(etch|lithograph\w*|wafer|fab|semiconductor|yield|cvd|pvd|cmp|diffusion|implant|metrology|thin film|osat|cleanroom)\b",
+     {"name": "semiconductor fab and process",
+      "rows": _rows(("Process & equipment", "Etch, deposition (CVD / PVD), lithography, CMP, wet clean, and the tools that run them"),
+                    ("Fundamentals", "Semiconductor physics, chemistry, vacuum and plasma basics"),
+                    ("Methods", "SPC, DOE, FMEA, 8D and yield or defect analysis"),
+                    ("Cleanroom & safety", "Cleanroom protocol, chemical and gas handling, equipment safety (SEMI S2 awareness)")),
+      "technical": "process fundamentals for your module, reading SPC charts, and how you would chase a yield or defect excursion",
+      "practical": "a process change or excursion you handled: the data you used, the experiment you ran and what you changed"}),
+    (r"\b(asic|vlsi|rtl|verification engineer|design verification|physical design|dft|sta|analog design|analog layout|soc)\b",
+     {"name": "VLSI and chip design",
+      "rows": _rows(("Languages", "Verilog / SystemVerilog, UVM for verification, scripting in Python, Perl or Tcl"),
+                    ("EDA tools", "Cadence and Synopsys flows: simulation, synthesis, place and route, timing"),
+                    ("Fundamentals", "Digital logic, CMOS, timing (setup / hold), low-power design"),
+                    ("Ways of working", "Test plans, coverage closure, bug tracking, version control")),
+      "technical": "digital design and timing questions, writing or reading RTL, and verification or debug scenarios",
+      "practical": "a block you designed or verified: the spec, the hardest bug and how you closed coverage or timing"}),
+    (r"\b(civil|structural|site engineer|construction|geotech\w*|highway|bridge|quantity survey\w*|billing engineer|surveyor)\b",
+     {"name": "civil and structural",
+      "rows": _rows(("Design & drafting", "AutoCAD, Revit, STAAD.Pro, ETABS or SAFE"),
+                    ("Codes", "IS 456 / IS 800, Eurocodes or ACI / AISC, whichever the project follows"),
+                    ("Site & cost", "BOQ, estimation, billing, method statements, quality checks on site"),
+                    ("Safety", "Site HSE practice, permits, temporary works")),
+      "technical": "structural or construction fundamentals, a design check, and how you would apply the relevant code",
+      "practical": "a project you worked on: what you designed, built or measured, and a problem you solved on site"}),
+    (r"\b(electrical|electronics?|substation|power systems?|switchgear|transformer|pcb|circuit|hardware|instrumentation|control systems?|plc|scada|rf)\b",
+     {"name": "electrical, electronics and controls",
+      "rows": _rows(("Design tools", "AutoCAD Electrical or EPLAN, ETAP for power, Altium / OrCAD / KiCad for boards, LTspice for circuits"),
+                    ("Fundamentals", "Circuits, power and machines, signals, protection, as the role needs"),
+                    ("Codes & standards", "IEC, IEEE, IS or NEC, plus EMC and safety standards for products"),
+                    ("Test & commissioning", "Test equipment, PLC / SCADA basics, commissioning and fault finding")),
+      "technical": "circuit or power fundamentals, a sizing or protection calculation, and fault-finding scenarios",
+      "practical": "a board, panel or system you designed, tested or commissioned, and a fault you traced"}),
+    (r"\b(process engineer|chemical|refinery|petrochemical|water treatment|wastewater|oil and gas|hydrogen|electroly\w*|piping)\b",
+     {"name": "process and chemical engineering",
+      "rows": _rows(("Documents", "PFDs, P&IDs, datasheets, line lists"),
+                    ("Tools", "Aspen HYSYS or Plus, Excel models, basic CFD or simulation where used"),
+                    ("Fundamentals", "Mass and energy balances, fluid flow, heat transfer, separations"),
+                    ("Safety & codes", "HAZOP, ASME / API codes, process safety management")),
+      "technical": "mass and energy balances, sizing a line, pump or vessel, and process safety questions",
+      "practical": "a unit or project you worked on: what you designed or improved and the numbers behind it"}),
+    (r"\b(mechanical|design engineer|manufacturing|production|maintenance|tooling|cnc|quality|qc|qa engineer|automotive|hvac|mep|"
+     r"plant|commissioning|welding|metallurg\w*|project engineer|planning engineer|industrial engineer|supplier|npd)\b",
+     {"name": "mechanical, manufacturing and quality",
+      "rows": _rows(("CAD & analysis", "SolidWorks, Creo, CATIA or NX; GD&T and tolerance stack-ups; FEA basics (ANSYS)"),
+                    ("Manufacturing", "Machining, casting, sheet metal, welding and assembly processes"),
+                    ("Quality tools", "PPAP, APQP, FMEA, SPC, 8D, Lean and Six Sigma"),
+                    ("Codes & documents", "Drawings, BOMs, ASME / ISO standards, work instructions, safety practice")),
+      "technical": "engineering fundamentals for the role, a drawing or tolerance question, and a manufacturing or quality problem",
+      "practical": "a part, line or project you owned: the problem, what you changed and the measured result"}),
+)
+
+_NON_TECH = re.compile(r"\b(customer (service|support)|call cent(er|re)|sales|business development|marketing|recruit\w*|hr|"
+                       r"human resources|account(ant|s)|finance|teacher|tutor|nurse|driver|delivery|"
+                       r"atencion|ventas|trabaja)\b")
+
+
 def _domain(role_lower):
     """Skills table and interview topics for the role family. General guidance only."""
-    if _CORE.search(role_lower) and not _SOFTWARE.search(role_lower):
-        return {
-            "name": "core engineering (civil, mechanical, electrical, process)",
-            "rows": [
-                ("Design & drafting tools", "AutoCAD, SolidWorks / CATIA / Creo, STAAD.Pro / ETABS (civil), ETAP (electrical)"),
-                ("Engineering fundamentals", "Strength of materials, thermodynamics, fluid mechanics, circuits, as the discipline needs"),
-                ("Codes & standards", "IS / BIS, ASME, IEC, API, NBC: whichever the project follows"),
-                ("Site & documentation", "Drawings, P&IDs, BOQs, method statements, safety (HSE) practice"),
-            ],
-            "technical": "fundamentals of your discipline, a design or calculation problem, and how you would apply the relevant codes",
-            "practical": "a past project: your role, the drawings or calculations you owned, and a problem you solved on site",
-        }
+    if not _SOFTWARE.search(role_lower):
+        for pattern, family in _ENGINEERING:
+            if re.search(pattern, role_lower):
+                return family
+        if _NON_TECH.search(role_lower):
+            return {
+                "name": "similar",
+                "rows": _rows(("Core skills", "The skills the job description lists first; read them twice"),
+                              ("Tools", "The software the description names (for example a CRM, Excel or a ticketing tool)"),
+                              ("Communication", "Clear writing and speaking with customers, colleagues and managers"),
+                              ("Ways of working", "Targets, reporting, and how the team measures good work")),
+                "technical": "questions or a short task built around the main duties in the job description",
+                "practical": "a real situation from your past work and how you handled it",
+            }
     if _has(r"\b(devops|cloud|aws|azure|gcp|sre|site reliability|platform|infrastructure|kubernetes)\b", role_lower):
         name, langs, tools = ("cloud, DevOps and SRE", "Go, Python, Bash, Terraform (HCL)",
                               "Kubernetes, Docker, CI/CD, monitoring (Prometheus, Grafana)")
@@ -70,6 +132,9 @@ def _domain(role_lower):
     elif _has(r"\b(android|ios|mobile|flutter|react native)\b", role_lower):
         name, langs, tools = ("mobile", "Kotlin, Swift, Dart or JavaScript",
                               "Android SDK / iOS SDK, Flutter or React Native, app store release basics")
+    elif _has(r"\b(firmware|embedded)\b", role_lower):
+        name, langs, tools = ("embedded and firmware", "C, C++, a little Python for test scripts",
+                              "Microcontrollers (ARM Cortex-M), RTOS basics, debuggers, oscilloscopes and logic analysers")
     else:
         name, langs, tools = ("software engineering", "Java, Python, Go, C# or C++",
                               "A web framework, SQL and NoSQL databases, Git, cloud basics")
@@ -86,7 +151,53 @@ def _domain(role_lower):
     }
 
 
-def _description_html(raw_desc, apply_url):
+# Where the apply button really goes (11 Dec 2026). Pages used to say "the
+# employer's own site" even when the link opened LinkedIn or another job board.
+_BOARDS = (
+    ("linkedin.com", "LinkedIn"), ("indeed.", "Indeed"), ("naukri.com", "Naukri"), ("glassdoor.", "Glassdoor"),
+    ("foundit.", "foundit"), ("monsterindia.", "foundit"), ("instahyre.com", "Instahyre"), ("wellfound.com", "Wellfound"),
+    ("angel.co", "Wellfound"), ("remoteok.", "Remote OK"), ("remotive.", "Remotive"), ("arbeitnow.", "Arbeitnow"),
+    ("adzuna.", "Adzuna"), ("weworkremotely.", "We Work Remotely"), ("himalayas.app", "Himalayas"), ("jooble.", "Jooble"),
+    ("shine.com", "Shine"), ("internshala.com", "Internshala"), ("cutshort.io", "Cutshort"), ("hirist.", "Hirist"),
+    ("iimjobs.", "iimjobs"), ("jobicy.", "Jobicy"), ("workingnomads.", "Working Nomads"), ("simplyhired.", "SimplyHired"),
+    ("ziprecruiter.", "ZipRecruiter"), ("google.com", "Google"),
+)
+_ATS = ("greenhouse.io", "lever.co", "myworkdayjobs.com", "workday.com", "ashbyhq.com", "smartrecruiters.com",
+        "icims.com", "taleo.net", "successfactors.", "oraclecloud.com", "bamboohr.com", "workable.com",
+        "recruitee.com", "jobvite.com", "personio.", "teamtailor.com", "breezy.hr", "freshteam.com",
+        "zohorecruit.", "darwinbox.", "keka.com", "eightfold.ai", "phenompeople.com", "avature.net",
+        "careers-page.com", "rippling.com", "dover.com", "pinpointhq.com", "jazzhr.com", "applytojob.com")
+
+
+def apply_target(apply_url, company=""):
+    """How to describe the apply link honestly. Returns short labels for the page."""
+    host = re.sub(r"^www\.", "", (re.match(r"https?://([^/?#]+)", str(apply_url or ""), re.I) or [None, ""])[1].lower())
+    for needle, board in _BOARDS:
+        if needle in host:
+            return {"kind": "board", "where": board, "button": f"Apply on {board}", "cell": f"Through {board}",
+                    "sentence": f"You apply through the original posting on {board}, and TechJobs360 never charges candidates.",
+                    "faq": f"Use the apply button below. It opens the original posting on {board}.",
+                    "full": f"Read the full description on {board}"}
+    if any(a in host for a in _ATS) or "career" in host or "jobs." in host or host.startswith("job"):
+        return {"kind": "employer", "where": "the employer's careers page", "button": "Apply on the employer's careers page",
+                "cell": "On the employer's careers page",
+                "sentence": "You apply on the employer's own careers page, and TechJobs360 never charges candidates.",
+                "faq": f"Use the apply button below. It opens {company or 'the employer'}'s own careers page.",
+                "full": "Read the full description on the employer's careers page"}
+    if host:
+        return {"kind": "other", "where": "the original posting", "button": "Apply on the original posting",
+                "cell": "On the original posting",
+                "sentence": "You apply through the original posting, and TechJobs360 never charges candidates.",
+                "faq": "Use the apply button below. It opens the original posting for this job.",
+                "full": "Read the full description on the original posting"}
+    return {"kind": "none", "where": "the original posting", "button": "Apply on the original posting",
+            "cell": "On the original posting",
+            "sentence": "You apply through the original posting, and TechJobs360 never charges candidates.",
+            "faq": "Use the apply button below. It opens the original posting for this job.",
+            "full": "Read the full description on the original posting"}
+
+
+def _description_html(raw_desc, apply_url, full_label="Read the full description on the original posting"):
     """The employer's description as simple, safe HTML, capped at DESCRIPTION_WORD_LIMIT words."""
     text = str(raw_desc or "")
     for _ in range(2):  # Greenhouse sends entity-encoded HTML
@@ -123,7 +234,7 @@ def _description_html(raw_desc, apply_url):
         return "", 0
     if truncated:
         out.append(f'<p><a href="{_html.escape(apply_url, quote=True)}" target="_blank" rel="noopener nofollow">'
-                   f"Read the full description on the employer's site &rarr;</a></p>")
+                   f"{_html.escape(full_label)} &rarr;</a></p>")
     return "\n        ".join(out), words
 
 
@@ -138,7 +249,8 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     d = _domain(role_name.lower())
     disclosed = bool(re.search(r"\d", str(salary or "")))
     salary_color = "#16a34a" if disclosed else "#0f172a"
-    description, desc_words = _description_html(raw_desc, apply_url)
+    t = apply_target(apply_url, company)
+    description, desc_words = _description_html(raw_desc, apply_url, t["full"])
     if not description:
         description = (f"<p>The employer's posting has the full description. Open it from the "
                        f'<a href="{e(apply_url, quote=True)}" target="_blank" rel="noopener nofollow">apply link</a>.</p>')
@@ -156,7 +268,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
         <span style="background: #dbeafe; color: #1e40af; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; padding: 5px 14px; border-radius: 20px; display: inline-block; margin-bottom: 10px;">Job opening</span>
         <p style="font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: #0f172a; line-height: 1.3; margin: 0 0 14px 0;">{e(role_name)} at {e(company)}</p>
         <p style="font-size: 16px; line-height: 1.8; color: #1e293b; font-weight: 600; margin: 0;">
-            {e(company)} is hiring a <strong>{e(role_name)}</strong> in <strong>{e(location)}</strong>. The role details below come from the employer's posting. You apply on the employer's own site, and TechJobs360 never charges candidates.
+            {e(company)} is hiring a <strong>{e(role_name)}</strong> in <strong>{e(location)}</strong>. The role details below come from the employer's posting. {e(t["sentence"])}
         </p>
     </div>
 
@@ -180,7 +292,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
             <div {_CELL}><span {_CELL_LABEL}>Location</span><br><strong {_CELL_VALUE}>{e(location)}</strong></div>
             <div {_CELL}><span {_CELL_LABEL}>Salary / CTC</span><br><strong style="color: {salary_color}; font-size: 16px; font-weight: 700;">{e(str(salary))}</strong></div>
             <div {_CELL}><span {_CELL_LABEL}>Experience</span><br><strong {_CELL_VALUE}>See the job description</strong></div>
-            <div {_CELL}><span {_CELL_LABEL}>How to apply</span><br><strong {_CELL_VALUE}>On the employer's site</strong></div>
+            <div {_CELL}><span {_CELL_LABEL}>How to apply</span><br><strong {_CELL_VALUE}>{e(t["cell"])}</strong></div>
         </div>
     </div>
 
@@ -190,7 +302,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </div>
 
     <h2 id="section-stack" {_H2}>3. Skills that usually matter in {e(d["name"])} roles</h2>
-    <p>General guidance from TechJobs360, not part of {e(company)}'s posting. The job description above is what counts for this role.</p>
+    <p>General guidance from TechJobs360 for {e(d["name"])} roles, not part of {e(company)}'s posting. The job description above is what counts for this role.</p>
     <div style="overflow-x: auto; margin: 20px 0;">
         <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
             <thead><tr style="background: #1e293b; color: #ffffff;"><th style="padding: 12px 16px;">Area</th><th style="padding: 12px 16px;">What to be comfortable with</th></tr></thead>
@@ -228,15 +340,15 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
 
     <h2 id="section-faq" {_H2}>6. Questions and how to apply</h2>
     <div class="google-anno-skip" data-google-anno-skip="true" style="display: flex; flex-direction: column; gap: 18px; margin: 20px 0 36px 0;">
-        <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">How do I apply?</p><p {_CARD_TEXT}>Use the apply button below. It opens {e(company)}'s own application page.</p></div>
+        <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">How do I apply?</p><p {_CARD_TEXT}>{e(t["faq"])}</p></div>
         <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Does TechJobs360 recruit for this job or charge a fee?</p><p {_CARD_TEXT}>No. We list openings from employers' career sites. {e(company)} runs the hiring, and nobody should ask you to pay to apply.</p></div>
-        <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Is this job still open?</p><p {_CARD_TEXT}>We check listings against the employer's page every day and take down jobs that have closed.</p></div>
+        <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Is this job still open?</p><p {_CARD_TEXT}>We re-check the apply link every day and take down jobs whose posting has closed.</p></div>
         <div><p style="font-size: 16.5px; font-weight: 700; color: #0f172a; margin: 0 0 6px 0;">Should I apply if I don't match every requirement?</p><p {_CARD_TEXT}>Usually yes, if you meet most of the core requirements and can show you learn quickly. A referral from someone on the team can help your resume get read.</p></div>
     </div>
 
     <div class="tj-apply google-anno-skip" data-google-anno-skip="true" style="text-align: center; margin: 40px 0 20px 0; background: #ffffff; border: 2px solid #e2e8f0; border-radius: 16px; padding: 32px;">
         <p style="margin: 0 0 16px 0; font-size: 20px; font-weight: 800; color: #0f172a;">Apply for {e(role_name)} at {e(company)}</p>
-        <a href="{e(apply_url, quote=True)}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block;">Apply on the employer's site &rarr;</a>
+        <a href="{e(apply_url, quote=True)}" target="_blank" rel="noopener nofollow" style="background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff !important; padding: 16px 42px; border-radius: 12px; font-weight: 800; font-size: 17px; text-decoration: none; display: inline-block;">{e(t["button"])} &rarr;</a>
         <div style="font-size: 13px; color: #475569; font-weight: 600; margin-top: 12px;">Free to apply. TechJobs360 never charges candidates.</div>
     </div>
 
