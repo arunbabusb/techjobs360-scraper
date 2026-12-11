@@ -12,6 +12,10 @@ on:
         description: 'Publish for real (leave off for a dry run)'
         type: boolean
         default: false
+      prune:
+        description: 'Clean-up only: draft listed roles that are not technical'
+        type: boolean
+        default: false
 
 concurrency:
   group: techjobs360-job-ingestion
@@ -42,6 +46,10 @@ jobs:
         run: |
           ARGS=""
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.apply }}" = "true" ]; then ARGS="--apply"; fi
+          if [ "${{ inputs.prune }}" = "true" ]; then
+            python world_jobs.py --prune $ARGS
+            exit 0
+          fi
           python world_jobs.py $ARGS
           python world_jobs.py --offcampus $ARGS
       - name: Save the ledger
