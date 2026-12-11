@@ -1388,9 +1388,10 @@ def main():
         emp_new = interleave(*[[j for j in emp_new_all if j["src"] == EMPLOYER_PREFIX + b["key"]]
                                for b in EMPLOYER_BOARDS])[:EMPLOYER_PER_RUN]
         tr_new = terac_candidates(tr_rows, ledger, tr, args.limit) if tr_rows else []
-        new = interleave(emp_new, mc_new, m1_new, al_new, tr_new)[: args.limit * 3]
+        new = interleave(emp_new, mc_new, m1_new, al_new, tr_new)
         if args.source:
             new = [j for j in new if j["src"] == args.source]
+        new = new[: args.limit * 3]
         before = len(new)
         new = [j for j in new if not on_site(j)]
         print(f"::notice title=new roles::{len(new)} of {before} not on the site "
