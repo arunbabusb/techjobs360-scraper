@@ -9,6 +9,7 @@ TOOLS = [
     ("remote-income-calculator", "Remote USD income"),
     ("notice-period-calculator", "Notice period & buyout"),
     ("gratuity-calculator", "Gratuity"),
+    ("job-offer-comparison-calculator", "Job offer comparison"),
     ("cv-builder", "ATS CV builder"),
 ]
 PAGES = [t[0] for t in TOOLS if t[0] != "cv-builder"]
