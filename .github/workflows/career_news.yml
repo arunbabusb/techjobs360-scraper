@@ -14,7 +14,7 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: [install, verify, refresh, off]
+        options: ["install", "verify", "refresh", "off"]
         default: install
 
 concurrency:

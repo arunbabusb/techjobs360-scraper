@@ -136,13 +136,38 @@ def verify():
     good = 'id="tj-career-news"' in home
     print(f"  {'ok ' if good else 'BAD'} homepage 'Career news today' strip")
     ok &= good
-    icons = sorted(set(re.findall(r'class="tjcn-logo" src="([^"]+)"', body)))
+    icons = sorted(set(u for u in re.findall(r'class="tjcn-logo"[^>]*?(?:data-src|src)="([^"]+)"', body) if not u.startswith("data:")))
     print(f"  publisher logos: {len(icons)}")
     if icons:
         r = requests.get(icons[0], headers=UA, timeout=30)
         good = r.status_code == 200 and r.headers.get("content-type", "").startswith("image/")
         print(f"  {'ok ' if good else 'BAD'} {icons[0].rsplit('/', 1)[-1]}: {r.status_code} {r.headers.get('content-type')}")
         ok &= good
+    # Story pages: every headline opens a page on this site.
+    links = re.findall(r'<h3 class="tjcn-title"><a href="([^"]+)"', body)
+    internal = [u for u in links if u.startswith(WP + "/career-news/")]
+    good = bool(links) and len(internal) == len(links)
+    print(f"  {'ok ' if good else 'BAD'} headlines open on this site: {len(internal)}/{len(links)}")
+    ok &= good
+    if internal:
+        code, st = page(internal[0].replace(WP, ""))
+        checks = [
+            ("story page loads", healthy(code, st)),
+            ("story page is noindex", bool(re.search(r'<meta name=["\']robots["\'][^>]*noindex', st))),
+            ("link to the publisher's full story", "Read the full story on" in st),
+            ("jobs on the story page", 'class="tjcn-job"' in st),
+            ("more news on the story page", "More " in st and "career news" in st),
+        ]
+        for label, cond in checks:
+            print(f"  {'ok ' if cond else 'BAD'} {label}")
+            ok &= cond
+        print(f"  summary in our words on {internal[0].rsplit('/', 2)[-2]}: {'yes' if 'What happened' in st else 'not yet (publisher excerpt shown)'}")
+    chips = re.findall(r'class="tjcn-chip"[^>]*>([^<]+)<', body)
+    print(f"  company job chips on the page: {len(chips)} {chips[:3]}")
+    hire = body.count('class="tjcn-hire"')
+    good = hire >= 1
+    print(f"  {'ok ' if good else 'BAD'} 'Hiring now' rows: {hire}")
+    ok &= good
     return ok
 
 
@@ -152,6 +177,7 @@ def install():
         print("Homepage not healthy before the change; nothing installed.")
         return 1
     ex = find_snippet()
+    previous = (ex or {}).get("code") if (ex or {}).get("active") else None
     snip = {"name": NAME, "code": build().split("<?php", 1)[-1], "scope": "global", "active": True,
             "desc": "Career news, India and World, from publishers' public RSS feeds, refreshed every 2 hours. "
                     "Page /career-news/ and a homepage strip. Source: server_engine/tj360_career_news.php"}
@@ -180,11 +206,18 @@ def install():
     print("\nA check failed; undoing this run's changes.")
     if menu_id:
         api("DELETE", f"/wp/v2/menu-items/{menu_id}", params={"force": "true"})
-    if page_id and created:
+    if previous:
+        # The working version that was live before this run goes back in, so the
+        # page never shows a bare [shortcode].
+        api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"code": previous, "active": True})
+        purge()
+        print("The previous working version of the snippet is back; the site is as it was.")
+        return 1
+    if page_id:
         api("POST", f"/wp/v2/pages/{page_id}", {"status": "draft"})
     api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False})
     purge()
-    print("Snippet switched OFF; the site is back to how it was.")
+    print("Snippet switched OFF and the page set to draft; the site is back to how it was.")
     return 1
 
 
