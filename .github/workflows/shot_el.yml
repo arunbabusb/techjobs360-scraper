@@ -1,0 +1,80 @@
+name: Screenshot one element on a live page
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: 'Space separated paths (query strings allowed)'
+        default: '/jobs/ /jobs/?oldlook=1'
+      selector:
+        description: 'CSS selector to shoot'
+        default: '#secondary'
+      label:
+        description: 'File name prefix'
+        default: 'el'
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - env:
+          PATHS: ${{ inputs.paths }}
+          SEL: ${{ inputs.selector }}
+          LABEL: ${{ inputs.label }}
+        run: |
+          python - <<'PY'
+          import os, re
+          from playwright.sync_api import sync_playwright
+          os.makedirs("stats/screens", exist_ok=True)
+          label = re.sub(r"[^a-z0-9_-]", "", os.environ["LABEL"].lower()) or "el"
+          sel = os.environ["SEL"]
+          B = "https://www.techjobs360.com"
+          UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for n, path in enumerate(os.environ["PATHS"].split()):
+                  ctx = b.new_context(viewport={"width": 412, "height": 915}, user_agent=UA,
+                                      is_mobile=True, has_touch=True, device_scale_factor=2)
+                  pg = ctx.new_page()
+                  url = B + path
+                  try:
+                      pg.goto(url, wait_until="domcontentloaded", timeout=70000)
+                      pg.wait_for_timeout(3000)
+                      pg.mouse.wheel(0, 60000); pg.wait_for_timeout(3000)
+                      pg.mouse.wheel(0, 60000); pg.wait_for_timeout(2000)
+                      el = pg.query_selector(sel)
+                      vis = pg.evaluate("""(s)=>{const e=document.querySelector(s); if(!e) return 'missing';
+                        const r=e.getBoundingClientRect(), cs=getComputedStyle(e);
+                        return 'display='+cs.display+' vis='+cs.visibility+' size='+Math.round(r.width)+'x'+Math.round(r.height);}""", sel)
+                      print(f"{url}  {sel} -> {vis}")
+                      out = f"stats/screens/{label}-{n}.png"
+                      if el:
+                          try:
+                              el.screenshot(path=out)
+                          except Exception:
+                              pg.screenshot(path=out, full_page=True)
+                      else:
+                          pg.screenshot(path=out, full_page=True)
+                      print("saved", out)
+                  except Exception as e:
+                      print("FAILED", url, str(e)[:160])
+                  ctx.close()
+              b.close()
+          PY
+      - name: Commit
+        run: |
+          if [ -z "$(git status --porcelain stats/screens)" ]; then echo "nothing to commit"; exit 0; fi
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/screens
+          git commit -m "chore: element screenshots [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
