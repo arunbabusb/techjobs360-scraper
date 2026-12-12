@@ -238,6 +238,103 @@ def _description_html(raw_desc, apply_url, full_label="Read the full description
     return "\n        ".join(out), words
 
 
+# ── Take-home pay example (12 Dec 2026) ──────────────────────────────────────
+# Arun spotted that the old hard-coded table did not add up (₹1,00,000 less its
+# deductions is not ₹81,344) and overstated tax (₹12 LPA pays no income tax under
+# the new regime). These figures are now worked out with the same rules as the
+# site's salary calculator (tools_pages/tax_engine.js, tjInHand): basic 50% of
+# CTC, employer PF and gratuity inside CTC, employee PF 12% of basic, new-regime
+# slabs, ₹75,000 standard deduction, Section 87A rebate with marginal relief, 4% cess.
+
+_NEW_SLABS = ((400000, 0.0), (800000, 0.05), (1200000, 0.10), (1600000, 0.15),
+              (2000000, 0.20), (2400000, 0.25), (float("inf"), 0.30))
+STD_DEDUCTION_NEW = 75000
+PT_YEAR_EXAMPLE = 2500   # Karnataka, Maharashtra, Tamil Nadu are about ₹2,500 a year; some states charge none
+
+
+def new_regime_tax(taxable):
+    """Yearly income tax under the new regime (no surcharge below ₹50 lakh), cess included."""
+    taxable = max(0.0, taxable)
+    tax, lower = 0.0, 0.0
+    for upto, rate in _NEW_SLABS:
+        if taxable > lower:
+            tax += (min(taxable, upto) - lower) * rate
+        lower = upto
+    if taxable <= 1200000:
+        tax = 0.0
+    else:
+        tax = min(tax, taxable - 1200000)   # marginal relief just above ₹12 lakh
+    return round(tax * 1.04)
+
+
+def take_home(ctc, basic_pct=0.50, pt_year=PT_YEAR_EXAMPLE):
+    """Monthly figures for a CTC with no variable pay. Rounded so the rows add up exactly."""
+    basic = ctc * basic_pct
+    employer_pf = round(basic * 0.12 / 12)
+    gratuity = round(basic * 15 / 26 / 12 / 12)
+    ctc_m = round(ctc / 12)
+    gross_m = ctc_m - employer_pf - gratuity
+    gross_y = ctc - basic * 0.12 - basic * 15 / 26 / 12
+    tax_m = round(new_regime_tax(gross_y - STD_DEDUCTION_NEW) / 12)
+    employee_pf = employer_pf
+    pt_m = round(pt_year / 12)
+    return {"ctc": ctc_m, "employer_pf": employer_pf, "gratuity": gratuity, "gross": gross_m,
+            "employee_pf": employee_pf, "pt": pt_m, "tax": tax_m,
+            "in_hand": gross_m - employee_pf - pt_m - tax_m}
+
+
+def _inr(n):
+    """Indian digit grouping: 1,50,979."""
+    s = str(int(round(abs(n))))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        head = ",".join([head[max(0, i - 2):i] for i in range(len(head), 0, -2)][::-1])
+        s = head + "," + tail
+    return "₹" + s
+
+
+def _take_home_table(packages=(1200000, 2400000)):
+    cols = [take_home(c) for c in packages]
+    td = 'style="padding: 11px 14px; text-align: right; white-space: nowrap;"'
+    tdl = 'style="padding: 11px 14px;"'
+    minus = 'style="padding: 11px 14px; text-align: right; white-space: nowrap; color: #b91c1c;"'
+    sub = 'style="padding: 11px 14px; text-align: right; white-space: nowrap; font-weight: 800; color: #0f172a;"'
+
+    def row(label, key, kind="plain", note=""):
+        lab = f'{label}<br><span style="font-size: 12.5px; color: #64748b; font-weight: 500;">{note}</span>' if note else label
+        if kind == "minus":
+            cells = "".join(f'<td {minus}>− {_inr(c[key])}</td>' for c in cols)
+            return f'<tr style="border-bottom: 1px solid #e2e8f0;"><td {tdl}>{lab}</td>{cells}</tr>'
+        if kind == "sub":
+            cells = "".join(f'<td {sub}>{_inr(c[key])}</td>' for c in cols)
+            return (f'<tr style="border-bottom: 1px solid #cbd5e1; background: #f8fafc;"><td {tdl}><strong>{lab}</strong></td>{cells}</tr>')
+        if kind == "total":
+            cells = "".join(f'<td style="padding: 13px 14px; text-align: right; white-space: nowrap; font-weight: 900; color: #15803d; font-size: 17px;">{_inr(c[key])}</td>' for c in cols)
+            return (f'<tr style="background: #f0fdf4; border-top: 2px solid #16a34a;"><td {tdl}><strong style="color: #15803d;">{lab}</strong></td>{cells}</tr>')
+        cells = "".join(f'<td {td}>{_inr(c[key])}</td>' for c in cols)
+        return f'<tr style="border-bottom: 1px solid #e2e8f0;"><td {tdl}>{lab}</td>{cells}</tr>'
+
+    heads = "".join(f'<th style="padding: 12px 14px; text-align: right;">₹{c // 100000} LPA</th>' for c in packages)
+    rows = "".join([
+        row("CTC per month", "ctc"),
+        row("Employer PF", "employer_pf", "minus", "12% of basic. Part of CTC, goes to your PF account"),
+        row("Gratuity set aside", "gratuity", "minus", "Part of CTC, paid when you leave after 5 years"),
+        row("= Gross salary", "gross", "sub"),
+        row("Your PF", "employee_pf", "minus", "12% of basic, saved in your PF account"),
+        row("Professional tax", "pt", "minus", "About ₹2,500 a year in KA, MH, TN; nil in some states"),
+        row("Income tax (incl. 4% cess)", "tax", "minus", "₹0 up to ₹12 lakh taxable income (Section 87A)"),
+        row("= Take-home per month", "in_hand", "total"),
+    ])
+    return f"""<p>Two common package sizes, worked out the same way as our salary calculator. This is an example, not this job's salary.</p>
+    <div style="overflow-x: auto; margin: 20px 0;">
+        <table class="google-anno-skip" data-google-anno-skip="true" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
+            <thead><tr style="background: #1e293b; color: #ffffff;"><th style="padding: 12px 14px;">Per month</th>{heads}</tr></thead>
+            <tbody>{rows}</tbody>
+        </table>
+    </div>
+    <p style="font-size: 13.5px; color: #475569;">Assumes basic pay is 50% of CTC, no variable pay, and the new tax regime with the ₹75,000 standard deduction. Your offer letter's split may differ, so the take-home will too.</p>"""
+
+
 def generate_3000_word_job_guide(title, company, location, salary, raw_desc, apply_url):
     """Return the HTML body for one job page (name kept for existing callers)."""
     clean_title = re.sub(r"\(.*?\)", "", title).replace("&#8211;", "-").replace("&amp;", "&").strip()
@@ -320,19 +417,7 @@ def generate_3000_word_job_guide(title, company, location, salary, raw_desc, app
     </div>
 
     <h2 id="section-salary" {_H2}>5. Take-home pay example (FY 2026–27, new tax regime)</h2>
-    <p>An example for two common package sizes, not this job's salary. Under the new tax regime (Section 115BAC) salaried employees get a standard deduction of ₹75,000.</p>
-    <div style="overflow-x: auto; margin: 20px 0;">
-        <table class="google-anno-skip" data-google-anno-skip="true" style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14.5px;">
-            <thead><tr style="background: #1e293b; color: #ffffff;"><th style="padding: 12px 16px;">Component</th><th style="padding: 12px 16px;">Example: ₹12 LPA</th><th style="padding: 12px 16px;">Example: ₹24 LPA</th></tr></thead>
-            <tbody>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;"><td style="padding: 12px 16px; font-weight: 700;">Basic salary (40% of CTC)</td><td style="padding: 12px 16px;">₹40,000 / mo</td><td style="padding: 12px 16px;">₹80,000 / mo</td></tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;"><td style="padding: 12px 16px; font-weight: 700; color: #dc2626;">Employee EPF (12% of basic)</td><td style="padding: 12px 16px; color: #dc2626;">-₹4,800 / mo</td><td style="padding: 12px 16px; color: #dc2626;">-₹9,600 / mo</td></tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #ffffff;"><td style="padding: 12px 16px; font-weight: 700; color: #dc2626;">Income tax (TDS)</td><td style="padding: 12px 16px; color: #dc2626;">-₹6,933 / mo</td><td style="padding: 12px 16px; color: #dc2626;">-₹32,450 / mo</td></tr>
-                <tr style="border-bottom: 1px solid #e2e8f0; background: #f8fafc;"><td style="padding: 12px 16px; font-weight: 700; color: #dc2626;">Professional tax</td><td style="padding: 12px 16px; color: #dc2626;">-₹200 / mo</td><td style="padding: 12px 16px; color: #dc2626;">-₹200 / mo</td></tr>
-                <tr style="background: #f0fdf4; border-top: 2px solid #16a34a;"><td style="padding: 12px 16px; font-weight: 800; color: #16a34a;">Approx. in-hand</td><td style="padding: 12px 16px; font-weight: 900; color: #16a34a;">₹81,344 / mo</td><td style="padding: 12px 16px; font-weight: 900; color: #16a34a;">₹1,44,304 / mo</td></tr>
-            </tbody>
-        </table>
-    </div>
+    {_take_home_table()}
     <div class="tj360-tools-box google-anno-skip" data-google-anno-skip="true" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #bfdbfe; border-radius: 16px; padding: 24px; text-align: center; margin: 28px 0;">
         <p style="margin: 0 0 14px 0; font-size: 15px; color: #1e293b; font-weight: 600;">Work out the take-home pay for your own offer, in either tax regime.</p>
         <a href="https://www.techjobs360.com/in-hand-salary-calculator/" style="background: #2563eb; color: #ffffff; padding: 12px 28px; font-size: 15px; font-weight: 700; border-radius: 10px; text-decoration: none; display: inline-block;">Open the salary calculator &rarr;</a>
