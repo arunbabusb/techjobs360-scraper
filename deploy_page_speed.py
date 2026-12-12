@@ -62,6 +62,19 @@ def jquery_deferred(body):
     return bool(m and re.search(r"\bdefer\b", m.group(0))), (m.group(0)[:160] if m else "jquery tag not found")
 
 
+def has_snippet_css(body):
+    """The snippet's CSS, inline or inside LiteSpeed's combined stylesheet."""
+    if "tj360ps-jt{" in body:
+        return True
+    for href in re.findall(r'<link[^>]+href="([^"]+/litespeed/css/[^"]+\.css[^"]*)"', body):
+        try:
+            if "tj360ps-jt" in requests.get(href, headers=UA, timeout=30).text:
+                return True
+        except requests.RequestException:
+            pass
+    return False
+
+
 def inline_js(body):
     """Page text plus LiteSpeed's base64 inline scripts, decoded."""
     import base64
@@ -126,7 +139,7 @@ def verify(baseline=None):
 
     home = bodies["/"]
     for label, cond in [
-        ("snippet style block on the homepage", 'id="tj360ps-css"' in home),
+        ("snippet styles on the homepage", has_snippet_css(home)),
         ("menu button has a name", 'aria-label="Open menu"' in home),
         ("category dropdown has a name", 'aria-label="Job category"' in home),
         ("job type tags sit in a list", "tj360ps-jt" in home),
