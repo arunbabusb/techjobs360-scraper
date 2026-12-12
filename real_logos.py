@@ -16,7 +16,10 @@ WHERE A LOGO COMES FROM (first hit wins)
    this purpose.
 3. The company website's own icon (the largest apple-touch-icon / icon its
    homepage declares), then Google's copy of it (favicon service), but only
-   for a domain listed in DOMAINS below or in the Discover brand registry.
+   for a domain listed in DOMAINS below, in the Discover brand registry, or
+   given by the company's own job listing: its website, else its apply link
+   when that is on the employer's own site (not a job board or ATS) and the
+   domain looks like the company's name (terac.com for Terac).
    Domains are never guessed from the name: "boschgroup.com" is not Bosch, and
    a wrong logo is worse than a letter tile.
 4. The employer's Lever or Greenhouse board logo.
@@ -36,6 +39,7 @@ Dry run by default: lists what it would upload and from where.
 import argparse
 import io
 import json
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -293,19 +297,88 @@ def favicon_url(domain):
     return f"https://www.google.com/s2/favicons?domain={urllib.parse.quote(domain)}&sz=256"
 
 
+# Hosts of job boards, applicant-tracking systems, aggregators, link shorteners
+# and form services. A job's apply link on one of these says nothing about the
+# employer's own website, so it is never used to find a logo.
+NOT_EMPLOYER = {
+    "greenhouse.io", "lever.co", "ashbyhq.com", "smartrecruiters.com", "myworkdayjobs.com",
+    "workday.com", "linkedin.com", "lnkd.in", "indeed.com", "himalayas.app", "remotive.com",
+    "remoteok.com", "remoteok.io", "arbeitnow.com", "jobicy.com", "workable.com", "recruitee.com",
+    "bamboohr.com", "icims.com", "taleo.net", "successfactors.com", "successfactors.eu",
+    "jobvite.com", "breezy.hr", "teamtailor.com", "personio.de", "personio.com", "wellfound.com",
+    "angel.co", "ycombinator.com", "workatastartup.com", "google.com", "forms.gle", "bit.ly",
+    "tinyurl.com", "naukri.com", "instahyre.com", "cutshort.io", "hirist.tech", "hirist.com",
+    "glassdoor.com", "glassdoor.co.in", "monster.com", "foundit.in", "shine.com", "apna.co",
+    "internshala.com", "unstop.com", "freshersworld.com", "ziprecruiter.com", "simplyhired.com",
+    "dice.com", "builtin.com", "otta.com", "welcometothejungle.com", "weworkremotely.com",
+    "remote.co", "flexjobs.com", "jooble.org", "adzuna.com", "careerjet.com", "talent.com",
+    "oraclecloud.com", "applytojob.com", "jazzhr.com", "rippling-ats.com", "pinpointhq.com",
+    "comeet.com", "dover.com", "keka.com", "darwinbox.in", "zohorecruit.com", "zoho.com",
+    "freshteam.com", "typeform.com", "notion.site", "techjobs360.com",
+}
+
+
+def registrable_domain(url):
+    """'https://careers.carrier.com/x' -> 'carrier.com'; 'jobs.tata.co.in' -> 'tata.co.in'."""
+    host = (urllib.parse.urlparse(url or "").hostname or "").lower().strip(".")
+    if host.startswith("www."):
+        host = host[4:]
+    parts = [p for p in host.split(".") if p]
+    if len(parts) < 2:
+        return ""
+    if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "net", "ac", "gov", "edu"):
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:])
+
+
+def employer_domain(company, url):
+    """The employer's own domain from a link on its job listing, or None.
+
+    Only when the link is not a job board or ATS, and the domain's name looks
+    like the company's ("terac.com" for Terac, "hitachienergy.com" for Hitachi
+    Energy). A recruiter or agency domain fails that test, so it never lends its
+    logo to someone else's job.
+    """
+    domain = registrable_domain(url)
+    if not domain or domain in NOT_EMPLOYER:
+        return None
+    label = re.sub(r"[^a-z0-9]", "", domain.split(".")[0])
+    key = key_for(company)
+    if len(label) < 3 or len(key) < 3:
+        return None
+    alike = label in key or key in label or len(os.path.commonprefix([label, key])) >= 4
+    return domain if alike else None
+
+
+LISTING_DOMAINS = {}  # company key -> employer domain from its job listings; filled by site_linkedin_logos()
+
+
 def domain_for(key):
     if key in DOMAINS:
         return DOMAINS[key]
     cfg = BRAND_REGISTRY.get(key)
-    return cfg.get("domain") if cfg else None
+    if cfg and cfg.get("domain"):
+        return cfg["domain"]
+    return LISTING_DOMAINS.get(key)
 
 
 def site_linkedin_logos():
-    """Company key -> URL of a real logo some job listing on the site already uses."""
+    """Company key -> URL of a real logo some job listing on the site already uses.
+
+    Also records each company's own domain from its listings (company website,
+    else apply link) in LISTING_DOMAINS, for the site-icon source.
+    """
     listings = _get_all("/wp/v2/job-listings?_fields=id,featured_media,meta")
     by_media = {}
     for x in listings:
-        name = ((x.get("meta") or {}).get("_company_name") or "").strip()
+        meta = x.get("meta") or {}
+        name = (meta.get("_company_name") or "").strip()
+        if name and key_for(name) not in LISTING_DOMAINS:
+            for link in (meta.get("_company_website"), meta.get("_application")):
+                d = employer_domain(name, link)
+                if d:
+                    LISTING_DOMAINS[key_for(name)] = d
+                    break
         if x.get("featured_media") and name:
             by_media.setdefault(x["featured_media"], name)
     found = {}
@@ -377,7 +450,11 @@ def main():
             candidates.append(("ashby board", lambda t=token: ashby_logo(t)))
         if domain_for(k):
             d = domain_for(k)
-            candidates.append((f"site icon of {d}", lambda d=d: site_icon_url(d)))
+            if k not in DOMAINS and not BRAND_REGISTRY.get(k):
+                d_label = f"{d}, from its job listing"
+            else:
+                d_label = d
+            candidates.append((f"site icon of {d_label}", lambda d=d: site_icon_url(d)))
             candidates.append((f"Wikidata logo of {d}", lambda c=company, d=d: wikidata_logo_url(c, d)))
             candidates.append((f"google icon of {d}", favicon_url(d), 48))
         if ats in ("lever", "greenhouse"):
