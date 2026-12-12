@@ -27,7 +27,7 @@
  * Undo: deactivate this snippet (deploy_page_speed.py --off), then purge.
  */
 if ( ! defined( 'TJ360PS_VERSION' ) ) {
-	define( 'TJ360PS_VERSION', '1.0.0' );
+	define( 'TJ360PS_VERSION', '1.0.1' );
 }
 if ( ! defined( 'TJ360PS_MAX_NEW' ) ) {
 	define( 'TJ360PS_MAX_NEW', 12 );
@@ -257,7 +257,10 @@ add_action( 'wp_head', function () {
 		. '.jobscout_job_filters .search_submit input[type=submit]:hover{background-color:#166534!important}'
 		. '.tj-home-more a{background-color:#15803d!important;color:#fff!important}'
 		. '.tj-home-more a:hover{background-color:#166534!important}'
-		. '.tj360-ad-label{color:#64748b!important}'
+		. 'html body .tj360-ad-slot span.tj360-ad-label,html body span.tj360-ad-label{color:#64748b!important}'
+		// Header "Post Jobs" button: white on the deeper green.
+		. 'html body .menu-wrap .btn-wrap a.btn{background-color:#15803d!important;border-color:#15803d!important;color:#fff!important}'
+		. 'html body .menu-wrap .btn-wrap a.btn:hover{background-color:#166534!important}'
 		. 'a.tj-art-all,#tj-from-avoltium a{color:#166534!important}'
 		. 'notification_time.notification_time{color:#595959!important}'
 		. '</style>' . "\n";
