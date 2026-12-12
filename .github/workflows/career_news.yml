@@ -1,0 +1,47 @@
+name: Career news (install / check / refresh / off)
+
+# Runs by itself when the career news snippet changes on main, and on demand
+# from the Actions tab. Install checks the live site afterwards and undoes
+# its changes if a check fails.
+on:
+  push:
+    branches: [main]
+    paths:
+      - server_engine/tj360_career_news.php
+      - deploy_career_news.py
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [install, verify, refresh, off]
+        default: install
+
+concurrency:
+  group: career-news
+  cancel-in-progress: false
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet requests
+      - name: PHP syntax
+        run: python deploy_career_news.py --build-only /tmp/s.php && php -l /tmp/s.php
+      - name: Run
+        run: |
+          case "${{ inputs.action || 'install' }}" in
+            install) python deploy_career_news.py --install ;;
+            verify)  python deploy_career_news.py --verify ;;
+            refresh) python deploy_career_news.py --refresh ;;
+            off)     python deploy_career_news.py --off ;;
+          esac
