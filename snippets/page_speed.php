@@ -24,10 +24,13 @@
  *    breaks inside quoted strings, a syntax error. They are escaped in that
  *    one script, so the builder runs.
  *
+ * 6. Page titles that claim a fixed job count ("Browse 20,000+ Tech Jobs")
+ *    show the real number of live jobs, rounded down to the nearest 500.
+ *
  * Undo: deactivate this snippet (deploy_page_speed.py --off), then purge.
  */
 if ( ! defined( 'TJ360PS_VERSION' ) ) {
-	define( 'TJ360PS_VERSION', '1.0.2' );
+	define( 'TJ360PS_VERSION', '1.0.3' );
 }
 if ( ! defined( 'TJ360PS_MAX_NEW' ) ) {
 	define( 'TJ360PS_MAX_NEW', 12 );
@@ -267,6 +270,29 @@ add_action( 'wp_head', function () {
 		. '.widget_media_image figure.is-style-rounded img{border-radius:12px!important;width:180px!important;max-width:60%!important;height:auto!important}'
 		. '</style>' . "\n";
 }, 99 );
+
+/* 6. Honest job count in the /jobs/ page title ("Browse 20,000+" was set by
+ *    hand when the board had ~3,300 jobs). Rounded down to the nearest 500. */
+function tj360ps_job_count_label() {
+	$n = get_transient( 'tj360ps_jobcount' );
+	if ( false === $n ) {
+		$c = wp_count_posts( 'job_listing' );
+		$n = isset( $c->publish ) ? (int) $c->publish : 0;
+		set_transient( 'tj360ps_jobcount', $n, 6 * HOUR_IN_SECONDS );
+	}
+	$n = (int) $n;
+	return $n >= 1000 ? number_format( (int) ( floor( $n / 500 ) * 500 ) ) . '+' : ( $n > 0 ? (string) $n : '' );
+}
+function tj360ps_fix_count( $text ) {
+	$label = tj360ps_job_count_label();
+	if ( ! is_string( $text ) || '' === $label ) {
+		return $text;
+	}
+	return preg_replace( '/\b\d{1,3}(?:,\d{3})+\+?(?=\s+(?:Tech\s+)?Jobs\b)/i', $label, $text );
+}
+foreach ( array( 'rank_math/frontend/title', 'rank_math/opengraph/facebook/og_title', 'rank_math/opengraph/twitter/title', 'pre_get_document_title' ) as $tj360ps_hook ) {
+	add_filter( $tj360ps_hook, 'tj360ps_fix_count', 1000 );
+}
 
 // Purge the page cache once when this snippet's version changes.
 add_action( 'init', function () {

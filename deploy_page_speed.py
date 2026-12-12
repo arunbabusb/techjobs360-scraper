@@ -142,11 +142,19 @@ def verify(baseline=None):
         ("snippet styles on the homepage", has_snippet_css(home)),
         ("menu button has a name", 'aria-label="Open menu"' in home),
         ("category dropdown has a name", 'aria-label="Job category"' in home),
-        ("job type tags sit in a list", "tj360ps-jt" in home),
+        # Only when the cards print a job-type tag: no tag at all is fine too.
+        ("job type tags sit in a list", "tj360ps-jt" in home or 'class="job-type' not in home),
         ("old hero script gone", "fixHero" not in inline_js(home)),
     ]:
         print(f"  {'ok ' if cond else 'BAD'} {label}")
         ok &= cond
+
+    code, jobs_page = page("/jobs/")
+    t = re.search(r"<title>([^<]*)", jobs_page)
+    t = t.group(1) if t else ""
+    good = "20,000" not in t
+    print(f"  {'ok ' if good else 'BAD'} /jobs/ title count: {t[:80]}")
+    ok &= good
 
     d, tag = jquery_deferred(home)
     print(f"  {'ok ' if d else 'BAD'} jQuery deferred on the homepage: {tag}")
