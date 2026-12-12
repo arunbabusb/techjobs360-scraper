@@ -27,7 +27,7 @@
  * Undo: deactivate this snippet (deploy_page_speed.py --off), then purge.
  */
 if ( ! defined( 'TJ360PS_VERSION' ) ) {
-	define( 'TJ360PS_VERSION', '1.0.1' );
+	define( 'TJ360PS_VERSION', '1.0.2' );
 }
 if ( ! defined( 'TJ360PS_MAX_NEW' ) ) {
 	define( 'TJ360PS_MAX_NEW', 12 );
@@ -263,6 +263,8 @@ add_action( 'wp_head', function () {
 		. 'html body .menu-wrap .btn-wrap a.btn:hover{background-color:#166534!important}'
 		. 'a.tj-art-all,#tj-from-avoltium a{color:#166534!important}'
 		. 'notification_time.notification_time{color:#595959!important}'
+		// Footer logo widget: the "Rounded" image style cut the wide logo into a big white oval.
+		. '.widget_media_image figure.is-style-rounded img{border-radius:12px!important;width:180px!important;max-width:60%!important;height:auto!important}'
 		. '</style>' . "\n";
 }, 99 );
 
