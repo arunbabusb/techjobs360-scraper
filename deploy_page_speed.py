@@ -149,6 +149,13 @@ def verify(baseline=None):
         print(f"  {'ok ' if cond else 'BAD'} {label}")
         ok &= cond
 
+    code, jobs_page = page("/jobs/")
+    t = re.search(r"<title>([^<]*)", jobs_page)
+    t = t.group(1) if t else ""
+    good = "20,000" not in t
+    print(f"  {'ok ' if good else 'BAD'} /jobs/ title count: {t[:80]}")
+    ok &= good
+
     d, tag = jquery_deferred(home)
     print(f"  {'ok ' if d else 'BAD'} jQuery deferred on the homepage: {tag}")
     ok &= d
