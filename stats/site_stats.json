@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-12T22:25:01+00:00",
+ "generated_at": "2026-12-12T22:42:04+00:00",
  "totals": {
-  "job_listings": 3369,
+  "job_listings": 3370,
   "posts": 1154
  },
  "jobs_per_day": {
-  "2026-11-29": 229,
+  "2026-11-29": 227,
   "2026-11-30": 110,
   "2026-12-01": 259,
   "2026-12-02": 98,
@@ -15,11 +15,11 @@
   "2026-12-06": 102,
   "2026-12-07": 118,
   "2026-12-08": 68,
-  "2026-12-09": 149,
+  "2026-12-09": 150,
   "2026-12-10": 144,
   "2026-12-11": 164,
   "2026-12-12": 152,
-  "2026-12-13": 46
+  "2026-12-13": 47
  },
  "broken_locations": 1,
  "invented_salary_pages": {
@@ -55,7 +55,7 @@
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 129
+   "count": 130
   }
  ],
  "active_plugins": [
@@ -254,7 +254,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 192586,
+   "id": 192592,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -271,7 +271,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 5744,
+     "description_chars": 8843,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -279,7 +279,7 @@
    ]
   },
   {
-   "id": 192585,
+   "id": 192591,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -296,7 +296,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 7080,
+     "description_chars": 8229,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -304,7 +304,7 @@
    ]
   },
   {
-   "id": 192584,
+   "id": 192590,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -321,7 +321,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 6155,
+     "description_chars": 7730,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
