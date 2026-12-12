@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11T19:39:49+00:00",
+ "checked": "2026-12-12T00:09:51+00:00",
  "stale_after_days": 4,
  "stale_domains": [],
  "categories": [
@@ -44,16 +44,6 @@
    "status": "fresh"
   },
   {
-   "id": 71,
-   "slug": "qa-testing",
-   "name": "QA & Testing",
-   "total": 38,
-   "newest": "2026-12-09T11:56:43",
-   "age_days": 2,
-   "added_14d": 5,
-   "status": "fresh"
-  },
-  {
    "id": 796,
    "slug": "aerospace-automotive",
    "name": "Aerospace & Automotive",
@@ -77,10 +67,10 @@
    "id": 810,
    "slug": "civil-structural-2",
    "name": "Civil & Structural",
-   "total": 51,
-   "newest": "2026-12-11T19:38:57",
+   "total": 52,
+   "newest": "2026-12-11T23:26:12",
    "age_days": 0,
-   "added_14d": 33,
+   "added_14d": 34,
    "status": "fresh"
   },
   {
@@ -97,40 +87,40 @@
    "id": 85,
    "slug": "cloud-devops",
    "name": "Cloud & DevOps",
-   "total": 111,
-   "newest": "2026-12-11T19:35:27",
+   "total": 112,
+   "newest": "2026-12-12T00:08:21",
    "age_days": 0,
-   "added_14d": 25,
+   "added_14d": 26,
    "status": "fresh"
   },
   {
    "id": 403,
    "slug": "core-engineering",
    "name": "Core Engineering",
-   "total": 31,
-   "newest": "2026-12-11T19:37:55",
+   "total": 32,
+   "newest": "2026-12-11T23:31:55",
    "age_days": 0,
-   "added_14d": 23,
+   "added_14d": 24,
    "status": "fresh"
   },
   {
    "id": 84,
    "slug": "data-science-ai",
    "name": "Data Science & AI",
-   "total": 193,
-   "newest": "2026-12-11T19:35:46",
+   "total": 195,
+   "newest": "2026-12-12T00:09:12",
    "age_days": 0,
-   "added_14d": 57,
+   "added_14d": 59,
    "status": "fresh"
   },
   {
    "id": 779,
    "slug": "electrical-electronics",
    "name": "Electrical & Electronics",
-   "total": 80,
-   "newest": "2026-12-11T19:38:47",
+   "total": 81,
+   "newest": "2026-12-11T23:56:56",
    "age_days": 0,
-   "added_14d": 61,
+   "added_14d": 62,
    "status": "fresh"
   },
   {
@@ -147,10 +137,10 @@
    "id": 392,
    "slug": "fresher",
    "name": "Fresher & Entry-Level",
-   "total": 69,
-   "newest": "2026-12-11T07:41:05",
+   "total": 92,
+   "newest": "2026-12-11T22:27:20",
    "age_days": 0,
-   "added_14d": 59,
+   "added_14d": 82,
    "status": "fresh"
   },
   {
@@ -197,20 +187,30 @@
    "id": 812,
    "slug": "process-manufacturing",
    "name": "Process & Manufacturing",
-   "total": 130,
-   "newest": "2026-12-11T19:38:23",
+   "total": 131,
+   "newest": "2026-12-11T23:26:04",
    "age_days": 0,
-   "added_14d": 90,
+   "added_14d": 91,
+   "status": "fresh"
+  },
+  {
+   "id": 71,
+   "slug": "qa-testing",
+   "name": "QA & Testing",
+   "total": 40,
+   "newest": "2026-12-12T00:08:11",
+   "age_days": 0,
+   "added_14d": 7,
    "status": "fresh"
   },
   {
    "id": 62,
    "slug": "software-engineering",
    "name": "Software Engineering",
-   "total": 817,
-   "newest": "2026-12-11T19:34:36",
+   "total": 827,
+   "newest": "2026-12-12T00:09:00",
    "age_days": 0,
-   "added_14d": 296,
+   "added_14d": 306,
    "status": "fresh"
   },
   {
@@ -230,17 +230,17 @@
    "total": 1347,
    "newest": "2026-12-11T18:41:00",
    "age_days": 0,
-   "added_14d": 1007,
+   "added_14d": 1002,
    "status": "fresh"
   },
   {
    "id": 967,
    "slug": "worldwide-tech-jobs",
    "name": "Worldwide Tech Jobs",
-   "total": 94,
-   "newest": "2026-12-11T07:41:05",
+   "total": 133,
+   "newest": "2026-12-11T22:27:20",
    "age_days": 0,
-   "added_14d": 94,
+   "added_14d": 133,
    "status": "fresh"
   }
  ],
