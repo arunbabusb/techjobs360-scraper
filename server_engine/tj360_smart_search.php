@@ -31,9 +31,10 @@
  *    vacancies." — as if the site were empty. It now says no job matched, and
  *    offers popular searches and a link back to all jobs.
  *
- * 7. Filter chips above the homepage list, as on LinkedIn: Date posted, Job type
- *    (only types that have open jobs) and Remote, plus Clear filters. They keep
- *    whatever was typed in the search box, and survive moving to page 2.
+ * 7. Filter chips above the homepage list, as on LinkedIn: Location (India, its
+ *    main cities, or Worldwide), Date posted, Experience, Job type (only types
+ *    with open jobs) and Remote, plus Clear filters. They keep whatever was typed
+ *    in the search box, and survive moving to page 2.
  *
  * Safety: every database step is checked. If the database cannot run the
  * whole-word match, or any query fails, search falls back to WPJM's own
@@ -43,7 +44,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360SS_VERSION' ) ) {
-define( 'TJ360SS_VERSION', '1.0.0' );
+define( 'TJ360SS_VERSION', '1.1.0' );
 define( 'TJ360SS_MAX_TERMS', 6 );
 
 /* How much one whole-word match counts, by where it is found. Descriptions are
@@ -422,6 +423,80 @@ function tj360ss_param( $k ) {
 	return '';
 }
 
+/* Location chip choices: India, a city, or Worldwide. Patterns are whole words in
+ * the job's location, covering how the data spells each place ("Bengaluru",
+ * "bangalore, in", "Bangalore, IND"). Whole words also keep "Indiana" and
+ * "Indianapolis" out of India. Worldwide is everything that is not India. */
+function tj360ss_places() {
+	$india = 'india|ind|bangalore|bengaluru|hyderabad|secunderabad|pune|chennai|madras|mumbai|bombay|thane|delhi|ncr|gurgaon|gurugram|noida|faridabad|ghaziabad|kolkata|calcutta|ahmedabad|kochi|cochin|coimbatore|trivandrum|thiruvananthapuram|jaipur|indore|chandigarh|mysore|mysuru|nagpur|vadodara|bhubaneswar|visakhapatnam|karnataka|telangana|maharashtra|tamil nadu|kerala|haryana|uttar pradesh|gujarat|west bengal|andhra pradesh';
+	return array(
+		'india'     => array( 'All India', $india, false ),
+		'bangalore' => array( 'Bangalore', 'bangalore|bengaluru', false ),
+		'pune'      => array( 'Pune', 'pune', false ),
+		'hyderabad' => array( 'Hyderabad', 'hyderabad|secunderabad', false ),
+		'chennai'   => array( 'Chennai', 'chennai|madras', false ),
+		'delhi-ncr' => array( 'Delhi NCR', 'delhi|ncr|gurgaon|gurugram|noida|faridabad|ghaziabad', false ),
+		'mumbai'    => array( 'Mumbai', 'mumbai|bombay|thane', false ),
+		'world'     => array( 'Worldwide', $india, true ),
+	);
+}
+
+/* Experience chip choices, read from the job title (titles mark seniority
+ * reliably; descriptions mention every level in passing). */
+function tj360ss_levels() {
+	return array(
+		'entry'  => array( 'Entry level & interns', 'intern|interns|internship|internships|fresher|freshers|graduate|graduates|trainee|trainees|entry[[:space:]-]?level|junior|jr' ),
+		'senior' => array( 'Senior & lead', 'senior|sr|lead|staff|principal|architect|head|director|manager|vp' ),
+	);
+}
+
+/* IDs of open jobs whose location (or title) matches a chip's whole-word pattern,
+ * or does not match it when $negate. False if the database step failed. */
+function tj360ss_attr_ids( $field, $pattern, $negate ) {
+	$d = tj360ss_dialect();
+	if ( empty( $d['ok'] ) ) { return false; }
+	$key = 'tj360ss_a_' . md5( $field . '|' . $pattern . '|' . (int) $negate . '|' . tj360ss_cache_ver() );
+	$ids = get_transient( $key );
+	if ( is_array( $ids ) ) { return $ids; }
+	global $wpdb;
+	$col = 'title' === $field ? 'p.post_title' : "COALESCE( ( SELECT meta_value FROM {$wpdb->postmeta} WHERE post_id = p.ID AND meta_key = '_job_location' LIMIT 1 ), '' )";
+	if ( $d['lower'] ) { $col = "LOWER($col)"; }
+	$op               = $negate ? 'NOT REGEXP' : 'REGEXP';
+	$prev             = $wpdb->suppress_errors( true );
+	$wpdb->last_error = '';
+	// phpcs:ignore WordPress.DB.PreparedSQL -- column expression and operator are ours; the pattern goes through prepare().
+	$rows = $wpdb->get_col( $wpdb->prepare( "SELECT p.ID FROM {$wpdb->posts} p WHERE p.post_type = 'job_listing' AND p.post_status = 'publish' AND $col $op %s", $d['l'] . '(' . $pattern . ')' . $d['r'] ) );
+	$err  = $wpdb->last_error;
+	$wpdb->suppress_errors( $prev );
+	if ( '' !== $err || ! is_array( $rows ) ) { return false; }
+	$ids = array_map( 'intval', $rows );
+	set_transient( $key, $ids, HOUR_IN_SECONDS );
+	return $ids;
+}
+
+/* Narrow a listing query to the Location and Experience chips. */
+function tj360ss_apply_attr_filters( $query_args ) {
+	$sets   = array();
+	$places = tj360ss_places();
+	$where  = sanitize_key( tj360ss_param( 'where' ) );
+	if ( isset( $places[ $where ] ) ) {
+		$sets[] = tj360ss_attr_ids( 'location', $places[ $where ][1], $places[ $where ][2] );
+	}
+	$levels = tj360ss_levels();
+	$level  = sanitize_key( tj360ss_param( 'level' ) );
+	if ( isset( $levels[ $level ] ) ) {
+		$sets[] = tj360ss_attr_ids( 'title', $levels[ $level ][1], false );
+	}
+	foreach ( $sets as $ids ) {
+		if ( false === $ids ) { continue; } // could not filter: show more, never break
+		if ( ! empty( $query_args['post__in'] ) ) {
+			$ids = array_values( array_intersect( array_map( 'intval', (array) $query_args['post__in'] ), $ids ) );
+		}
+		$query_args['post__in'] = $ids ? $ids : array( 0 );
+	}
+	return $query_args;
+}
+
 /* Date posted: 1, 7 or 30 days, else 0 (any time). */
 function tj360ss_posted_days() {
 	$d = (int) tj360ss_param( 'posted' );
@@ -440,6 +515,7 @@ function tj360ss_query_args( $query_args, $args ) {
 		$since = (int) ( floor( time() / HOUR_IN_SECONDS ) * HOUR_IN_SECONDS ) - $days * DAY_IN_SECONDS;
 		$query_args['date_query'] = array( array( 'column' => 'post_date_gmt', 'after' => gmdate( 'Y-m-d H:i:s', $since ), 'inclusive' => true ) );
 	}
+	$query_args = tj360ss_apply_attr_filters( $query_args ); // before keywords, which keep their ranking within this set
 	if ( empty( $query_args['s'] ) || empty( $args['search_keywords'] ) ) { return $query_args; }
 
 	$ids = tj360ss_ranked_ids( $args['search_keywords'] );
@@ -499,12 +575,19 @@ function tj360ss_data_attributes( $data ) {
 }
 add_filter( 'job_manager_jobs_shortcode_data_attributes', 'tj360ss_data_attributes' );
 
-/* The chip row: one plain form, so it works without JavaScript too. */
+/* The chip row, as on LinkedIn: one plain form, so it works without JavaScript too.
+ * Order follows what job seekers narrow by first: where, when, how senior, what kind. */
 function tj360ss_chips_html() {
 	$path   = strtok( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/', '?' ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 	$days   = tj360ss_posted_days();
 	$type   = sanitize_title( tj360ss_param( 'search_job_type' ) );
 	$remote = '1' === tj360ss_param( 'remote' );
+	$places = tj360ss_places();
+	$where  = sanitize_key( tj360ss_param( 'where' ) );
+	$where  = isset( $places[ $where ] ) ? $where : '';
+	$levels = tj360ss_levels();
+	$level  = sanitize_key( tj360ss_param( 'level' ) );
+	$level  = isset( $levels[ $level ] ) ? $level : '';
 
 	$hidden = '';
 	foreach ( array( 'search_keywords', 'search_location', 'search_category' ) as $k ) {
@@ -512,40 +595,58 @@ function tj360ss_chips_html() {
 		if ( '' !== $v ) { $hidden .= '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">'; }
 	}
 
-	$dates = array( 0 => 'Date posted', 1 => 'Past 24 hours', 7 => 'Past week', 30 => 'Past month' );
-	$date  = '';
-	foreach ( $dates as $v => $label ) {
-		$date .= '<option value="' . ( $v ? (int) $v : '' ) . '"' . selected( $days, $v, false ) . '>' . esc_html( $label ) . '</option>';
-	}
-
-	$types = get_terms( array( 'taxonomy' => 'job_listing_type', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC' ) );
-	$tsel  = '';
-	if ( is_array( $types ) && $types ) {
-		$tsel = '<option value="">Job type</option>';
-		foreach ( $types as $t ) {
-			$tsel .= '<option value="' . esc_attr( $t->slug ) . '"' . selected( $type, $t->slug, false ) . '>' . esc_html( html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ) ) . '</option>';
+	$opts = function ( $first, $choices, $current ) {
+		$o = '<option value="">' . esc_html( $first ) . '</option>';
+		foreach ( $choices as $v => $label ) {
+			$o .= '<option value="' . esc_attr( $v ) . '"' . selected( (string) $current, (string) $v, false ) . '>' . esc_html( $label ) . '</option>';
 		}
+		return $o;
+	};
+	$place_labels = array();
+	foreach ( $places as $k => $p ) { $place_labels[ $k ] = $p[0]; }
+	$level_labels = array();
+	foreach ( $levels as $k => $l ) { $level_labels[ $k ] = $l[0]; }
+	$type_labels = array();
+	$types       = get_terms( array( 'taxonomy' => 'job_listing_type', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC' ) );
+	if ( is_array( $types ) ) {
+		foreach ( $types as $t ) { $type_labels[ $t->slug ] = html_entity_decode( $t->name, ENT_QUOTES, 'UTF-8' ); }
 	}
 
-	$any = $days || $type || $remote || '' !== tj360ss_param( 'search_keywords' ) || '' !== tj360ss_param( 'search_location' ) || '' !== tj360ss_param( 'search_category' );
-	$go  = ' onchange="this.form.submit()"';
+	$active = (int) (bool) $where + (int) (bool) $days + (int) (bool) $level + (int) (bool) $type + (int) $remote;
+	$go     = ' onchange="this.form.submit()"';
+	$chip   = function ( $name, $label, $options, $on ) use ( $go ) {
+		return '<label class="tj360ss-chip' . ( $on ? ' on' : '' ) . '"><span class="screen-reader-text">' . esc_html( $label ) . '</span>'
+			. '<select name="' . esc_attr( $name ) . '"' . $go . '>' . $options . '</select></label>';
+	};
 
+	$chev  = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23475569' stroke-width='1.6'/%3E%3C/svg%3E\")";
+	$chevg = str_replace( '%23475569', '%2314532d', $chev );
 	$html  = '<style>'
-		. '.tj360ss-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}'
-		. '.tj360ss-chip{display:inline-flex;align-items:center;gap:6px;margin:0;padding:4px 14px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;font-size:14px;line-height:1.7;cursor:pointer}'
-		. '.tj360ss-chip select{width:auto;height:auto;margin:0;padding:2px 0;border:0;box-shadow:none;background:transparent;font:inherit;color:inherit;cursor:pointer}'
-		. '.tj360ss-chip input{margin:0;accent-color:#15803d}'
+		. '.tj360ss-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}'
+		. '.tj360ss-chips .tj360ss-lbl{font-size:13px;font-weight:600;color:#64748b;margin-right:2px}'
+		. '.tj360ss-chip{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;margin:0;padding:0 14px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#0f172a;font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s;white-space:nowrap}'
+		. '.tj360ss-chip:hover{border-color:#94a3b8;background:#f8fafc}'
+		. '.tj360ss-chip:focus-within{box-shadow:0 0 0 3px rgba(21,128,61,.25);border-color:#15803d}'
+		. '.tj360ss-chip select{-webkit-appearance:none;appearance:none;field-sizing:content;width:auto;max-width:13em;height:34px;margin:0;padding:0 18px 0 0;border:0;box-shadow:none;background:transparent ' . $chev . ' no-repeat right center;font:inherit;color:inherit;cursor:pointer;outline:0}'
+		. '.tj360ss-chip input{width:16px;height:16px;margin:0;accent-color:#15803d;cursor:pointer}'
 		. '.tj360ss-chip.on{border-color:#15803d;background:#ecfdf3;color:#14532d;font-weight:600}'
-		. '.tj360ss-chips a.tj360ss-clear{font-size:14px;margin-left:2px}'
+		. '.tj360ss-chip.on select{background-image:' . $chevg . '}'
+		. '.tj360ss-chips a.tj360ss-clear{margin-left:auto;font-size:14px;font-weight:600;color:#15803d;text-decoration:none;white-space:nowrap}'
+		. '.tj360ss-chips a.tj360ss-clear:hover{text-decoration:underline}'
+		. '@media (max-width:640px){.tj360ss-chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px}.tj360ss-chips::-webkit-scrollbar{display:none}.tj360ss-chips .tj360ss-lbl{display:none}}'
 		. '</style>';
 	$html .= '<form class="tj360ss-chips" method="get" action="' . esc_url( $path ) . '" role="search" aria-label="Filter jobs">' . $hidden;
-	$html .= '<label class="tj360ss-chip' . ( $days ? ' on' : '' ) . '"><span class="screen-reader-text">Date posted</span><select name="posted"' . $go . '>' . $date . '</select></label>';
-	if ( '' !== $tsel ) {
-		$html .= '<label class="tj360ss-chip' . ( $type ? ' on' : '' ) . '"><span class="screen-reader-text">Job type</span><select name="search_job_type"' . $go . '>' . $tsel . '</select></label>';
+	$html .= '<span class="tj360ss-lbl">Filter</span>';
+	$html .= $chip( 'where', 'Location', $opts( 'Location', $place_labels, $where ), (bool) $where );
+	$html .= $chip( 'posted', 'Date posted', $opts( 'Date posted', array( 1 => 'Past 24 hours', 7 => 'Past week', 30 => 'Past month' ), $days ? $days : '' ), (bool) $days );
+	$html .= $chip( 'level', 'Experience', $opts( 'Experience', $level_labels, $level ), (bool) $level );
+	if ( $type_labels ) {
+		$html .= $chip( 'search_job_type', 'Job type', $opts( 'Job type', $type_labels, $type ), (bool) $type );
 	}
 	$html .= '<label class="tj360ss-chip' . ( $remote ? ' on' : '' ) . '"><input type="checkbox" name="remote" value="1"' . checked( $remote, true, false ) . $go . '> Remote</label>';
-	if ( $any ) {
-		$html .= '<a class="tj360ss-clear" href="' . esc_url( $path ) . '">Clear filters</a>';
+	$searching = '' !== tj360ss_param( 'search_keywords' ) || '' !== tj360ss_param( 'search_location' ) || '' !== tj360ss_param( 'search_category' );
+	if ( $active || $searching ) {
+		$html .= '<a class="tj360ss-clear" href="' . esc_url( $path ) . '">Clear' . ( $active ? ' filters (' . $active . ')' : ' search' ) . '</a>';
 	}
 	$html .= '<noscript><button type="submit">Apply</button></noscript></form>';
 	return $html;
@@ -636,7 +737,7 @@ function tj360ss_searching() {
 }
 
 function tj360ss_filter_keys() {
-	return array( 'search_keywords', 'search_location', 'search_category', 'search_job_type', 'posted', 'remote' );
+	return array( 'search_keywords', 'search_location', 'search_category', 'search_job_type', 'posted', 'remote', 'where', 'level' );
 }
 
 /* A search that found nothing must not say the whole site is empty. */

@@ -12,7 +12,8 @@ The checks are made against the public site, as a visitor would see it:
   * every page loads, with no PHP "critical error";
   * the filter chips are on the homepage (the snippet is running);
   * a search that finds nothing says so, not "There are currently no vacancies.";
-  * choosing a category on the homepage changes the jobs shown.
+  * choosing a category on the homepage changes the jobs shown;
+  * the Location chip is there, and India and Worldwide give different jobs.
 Top results for a few searches are printed for a person to read in the log.
 """
 import argparse
@@ -108,8 +109,17 @@ def verify():
     else:
         print("  category filter: no category dropdown found on the homepage (not checked)")
 
+    code_in, india = page(HOME, where="india")
+    code_w, world = page(HOME, where="world")
+    in_ids, w_ids = listing_ids(india), listing_ids(world)
+    good = healthy(code_in, india) and healthy(code_w, world) and in_ids and w_ids and in_ids != w_ids and 'name="where"' in home
+    print(f"  Location chip (India {len(in_ids)} shown, Worldwide {len(w_ids)} shown): "
+          f"{'OK' if good else 'PROBLEM: missing, empty, or both lists the same'}")
+    ok &= bool(good)
+
     for params in ({"search_keywords": "python"}, {"search_keywords": "java"}, {"search_keywords": "nurse"},
-                   {"search_location": "Bengaluru"}, {"posted": "1"}, {"remote": "1"}):
+                   {"search_location": "Bengaluru"}, {"where": "bangalore"}, {"level": "entry"}, {"level": "senior"},
+                   {"posted": "1"}, {"remote": "1"}):
         code, body = page(HOME, **params)
         good = healthy(code, body)
         ok &= good
