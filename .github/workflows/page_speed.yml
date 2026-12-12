@@ -1,0 +1,46 @@
+name: Page speed snippet (install / check / off)
+
+# Runs by itself when the snippet changes on main, and on demand from the
+# Actions tab. Install checks the live site afterwards (pages load, no new
+# script errors in a real browser) and switches the snippet off again if not.
+on:
+  push:
+    branches: [main]
+    paths:
+      - snippets/page_speed.php
+      - deploy_page_speed.py
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [install, verify, off]
+        default: install
+
+concurrency:
+  group: page-speed
+  cancel-in-progress: false
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet requests playwright && python -m playwright install --with-deps chromium
+      - name: PHP syntax
+        run: python deploy_page_speed.py --build-only /tmp/s.php && php -l /tmp/s.php
+      - name: Run
+        run: |
+          case "${{ inputs.action || 'install' }}" in
+            install) python deploy_page_speed.py --install ;;
+            verify)  python deploy_page_speed.py --verify ;;
+            off)     python deploy_page_speed.py --off ;;
+          esac
