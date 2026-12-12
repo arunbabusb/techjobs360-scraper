@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T22:22:37+00:00",
+ "generated_at": "2026-12-12T22:25:01+00:00",
  "totals": {
   "job_listings": 3369,
   "posts": 1154
@@ -249,7 +249,8 @@
   "#390 TJ360 - merged job category redirects",
   "#391 TJ360 Smart Job Search",
   "#392 TJ360 - page speed and accessibility",
-  "#393 TJ360 Career News"
+  "#393 TJ360 Career News",
+  "#394 TJ360 - sidebar tidy: no duplicate or empty widgets"
  ],
  "job_page_schema": [
   {
