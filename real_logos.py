@@ -25,6 +25,17 @@ WHERE A LOGO COMES FROM (first hit wins)
 4. The employer's Lever or Greenhouse board logo.
 No hit: nothing is uploaded and the card keeps its letter tile.
 
+WORDMARKS
+---------
+The homepage shows logos in a 46px square. A long wordmark (Danaher's name
+beside its symbol) shrinks there to a sliver about 39x6 px. So a logo whose
+mark is more than 2.5x wider than tall is held back while the other sources
+get their turn for a square icon. If none has one, the wordmark is made
+readable: its symbol cut out when it has one standing apart from the name
+(Danaher's oval, Canadian Solar's sun), else the company's initials on the
+brand's own colour (Thermo Fisher: "TF" in its red). Each run also fixes up
+to --fix-limit wordmark logos uploaded before this rule.
+
 WHAT IT WRITES
 --------------
 A 256x256 PNG on white per company, uploaded once with the media slug
@@ -45,7 +56,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from ats_scraper import display_name, load_registry
 from company_logos import _get_all, _req
@@ -186,6 +197,151 @@ def square_png(data, min_size=64):
     canvas.save(buf, format="PNG", optimize=True)
     return buf.getvalue()
 
+
+# A logo whose mark is this many times wider than tall is a wordmark: in a
+# square card tile it shrinks to a sliver (Danaher's was 126x20 px inside 150,
+# about 47x7 on the card). A square icon of the same brand reads at any size.
+WIDE = 2.5
+
+
+def ink_aspect(data):
+    """Width / height of the inked part of an image on white; 0 if unreadable."""
+    try:
+        im = Image.open(io.BytesIO(data)).convert("RGB")
+    except Exception:
+        return 0
+    diff = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255)))
+    box = diff.convert("L").point(lambda p: 255 if p > 16 else 0).getbbox()
+    if not box:
+        return 0
+    return (box[2] - box[0]) / max(box[3] - box[1], 1)
+
+
+def _on_white(data):
+    """Raw image bytes -> RGB image on white, or None."""
+    try:
+        im = Image.open(io.BytesIO(data))
+        im.load()
+    except Exception:
+        return None
+    im = im.convert("RGBA")
+    white = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    white.alpha_composite(im)
+    return white.convert("RGB")
+
+
+def leading_symbol(data):
+    """The brand symbol at the front of a wordmark, as PNG bytes, or None.
+
+    Danaher's blue oval and Canadian Solar's sun stand apart from the name, are
+    much taller than its letters and roughly square: cut out, they are the
+    brand's own mark and read at card size. An ordinary first letter is not
+    taken (the "T" of Thermo Fisher sits 1px from the "h"; spaced capitals are
+    all one height).
+    """
+    im = _on_white(data)
+    if im is None:
+        return None
+    mask = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda p: 255 if p > 40 else 0)
+    box = mask.getbbox()
+    if not box:
+        return None
+    im, mask = im.crop(box), mask.crop(box)
+    W, H = mask.size
+    runs, x = [], 0
+    while x < W:  # columns with ink, grouped into separate shapes
+        if mask.crop((x, 0, x + 1, H)).getbbox():
+            start = x
+            while x < W and mask.crop((x, 0, x + 1, H)).getbbox():
+                x += 1
+            b = mask.crop((start, 0, x, H)).getbbox()
+            runs.append((start, x, b[1], b[3]))
+        else:
+            x += 1
+    if len(runs) < 2:
+        return None
+    s0, e0, y0, y1 = runs[0]
+    w, h = e0 - s0, y1 - y0
+    gap = runs[1][0] - e0
+    letters = max(r[3] - r[2] for r in runs[1:4])
+    if gap < max(3, 0.025 * W) or h < 1.3 * letters or w < 0.12 * W or not 0.5 <= w / max(h, 1) <= 2.2:
+        return None
+    buf = io.BytesIO()
+    im.crop((s0, y0, e0, y1)).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+_SUFFIXES = {"inc", "ltd", "llc", "llp", "plc", "gmbh", "spa", "srl", "sa", "ag", "se", "bv", "nv", "co",
+             "corp", "corporation", "company", "limited", "group", "holdings", "pvt", "private", "the", "and", "of"}
+
+
+def monogram(company, wordmark):
+    """Initials on the brand's own colour (taken from its wordmark), PNG bytes.
+
+    For a lettering-only wordmark such as Thermo Fisher's, which no square tile
+    can show legibly: "TF" in Thermo Fisher red reads at card size, the way a
+    letter avatar does.
+    """
+    words = [w for w in re.findall(r"[A-Za-z0-9]+", company or "") if w.lower() not in _SUFFIXES]
+    initials = "".join(w[0] for w in words[:2]).upper() or "?"
+    colour = (30, 41, 59)
+    im = _on_white(wordmark)
+    if im is not None:  # the most common strongly coloured ink, else the most common dark ink
+        counts = {}
+        for r, g, b in im.convert("RGB").resize((128, 128)).getdata():
+            if min(r, g, b) > 225:
+                continue
+            q = (r // 16 * 16, g // 16 * 16, b // 16 * 16)
+            chroma = max(q) - min(q)
+            counts[q] = counts.get(q, 0) + (4 if chroma > 60 else 1)
+        if counts:
+            colour = max(counts, key=counts.get)
+    luma = 0.299 * colour[0] + 0.587 * colour[1] + 0.114 * colour[2]
+    ink = (255, 255, 255) if luma < 170 else (15, 23, 42)
+    tile = Image.new("RGB", (SIZE, SIZE), (255, 255, 255))
+    draw = ImageDraw.Draw(tile)
+    draw.rounded_rectangle((8, 8, SIZE - 8, SIZE - 8), radius=36, fill=colour)
+    size = 128 if len(initials) == 1 else 104
+    try:
+        font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", size)
+    except OSError:
+        font = ImageFont.load_default(size=size)
+    l, t, r, b = draw.textbbox((0, 0), initials, font=font)
+    draw.text(((SIZE - (r - l)) / 2 - l, (SIZE - (b - t)) / 2 - t), initials, font=font, fill=ink)
+    buf = io.BytesIO()
+    tile.save(buf, format="PNG", optimize=True)
+    return buf.getvalue()
+
+
+def readable(company, label, raw):
+    """A wordmark made readable at card size: its symbol if it has one, else initials."""
+    sym = leading_symbol(raw)
+    sq = square_png(sym, 24) if sym else None
+    if sq and ink_aspect(sq) < WIDE:
+        return sq, f"{label} (symbol cut from its wordmark)"
+    return monogram(company, raw), f"{label} (wordmark has no symbol: initials in its colour)"
+
+
+def first_logo(candidates, company=""):
+    """(png, label) of the first usable logo that reads at card size.
+
+    A wordmark is held back while later sources (site icons) get their turn;
+    if none of them gives a square mark, the first wordmark is made readable
+    (its symbol, else initials in its colour).
+    """
+    wordmark = None
+    for label, url, *minimum in candidates:
+        url = url() if callable(url) else url
+        raw = _fetch(url) if url else None
+        png = square_png(raw, *minimum) if raw else None
+        if not png:
+            continue
+        if ink_aspect(png) < WIDE:
+            return png, label
+        wordmark = wordmark or (label, raw)
+    if wordmark:
+        return readable(company, *wordmark)
+    return None, None
 
 def _board_html(ats, token):
     url = {
@@ -414,10 +570,34 @@ def upload(key, company, png):
     return media["id"]
 
 
+def candidates_for(k, company, linkedin, registry):
+    """Where a logo for this company may come from, best source first."""
+    ats, token = (registry.get(k) or (None, None, None))[1:]
+    candidates = []
+    if k in linkedin:
+        candidates.append(("site logo", linkedin[k][1]))
+    if ats == "ashby":
+        candidates.append(("ashby board", lambda t=token: ashby_logo(t)))
+    if domain_for(k):
+        d = domain_for(k)
+        if k not in DOMAINS and not BRAND_REGISTRY.get(k):
+            d_label = f"{d}, from its job listing"
+        else:
+            d_label = d
+        candidates.append((f"site icon of {d_label}", lambda d=d: site_icon_url(d)))
+        candidates.append((f"Wikidata logo of {d}", lambda c=company, d=d: wikidata_logo_url(c, d)))
+        candidates.append((f"google icon of {d}", favicon_url(d), 48))
+    if ats in ("lever", "greenhouse"):
+        candidates.append((f"{ats} board", lambda a=ats, t=token: board_logo(a, t)))
+    return candidates
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true", help="Upload the logos.")
     ap.add_argument("--limit", type=int, default=80, help="Max new logos per run.")
+    ap.add_argument("--fix-limit", type=int, default=40,
+                    help="Max wordmark logos to swap for a square icon per run.")
     ap.add_argument("--refresh", action="store_true",
                     help="Also re-check companies that already have a logo (no re-upload).")
     args = ap.parse_args()
@@ -442,31 +622,7 @@ def main():
             log(f"Stopping at --limit {args.limit}; the rest run next time.")
             break
         company = names[k]
-        ats, token = (registry.get(k) or (None, None, None))[1:]
-        candidates = []
-        if k in linkedin:
-            candidates.append(("site logo", linkedin[k][1]))
-        if ats == "ashby":
-            candidates.append(("ashby board", lambda t=token: ashby_logo(t)))
-        if domain_for(k):
-            d = domain_for(k)
-            if k not in DOMAINS and not BRAND_REGISTRY.get(k):
-                d_label = f"{d}, from its job listing"
-            else:
-                d_label = d
-            candidates.append((f"site icon of {d_label}", lambda d=d: site_icon_url(d)))
-            candidates.append((f"Wikidata logo of {d}", lambda c=company, d=d: wikidata_logo_url(c, d)))
-            candidates.append((f"google icon of {d}", favicon_url(d), 48))
-        if ats in ("lever", "greenhouse"):
-            candidates.append((f"{ats} board", lambda a=ats, t=token: board_logo(a, t)))
-
-        png, source = None, None
-        for label, url, *minimum in candidates:
-            url = url() if callable(url) else url
-            png = square_png(_fetch(url), *minimum) if url else None
-            if png:
-                source = label
-                break
+        png, source = first_logo(candidates_for(k, company, linkedin, registry), company)
         if not png:
             missed += 1
             continue
@@ -485,9 +641,61 @@ def main():
 
     log(f"\n{done} logos {'uploaded' if args.apply else 'found'}, "
         f"{missed} companies with no usable logo (they keep the letter tile).")
+    fix_wordmarks(names, linkedin, registry, args)
     if not args.apply:
         log("[DRY RUN] Nothing uploaded. Re-run with --apply.")
 
+
+def existing_logos(keys):
+    """Company key -> (media id, file URL) for logos already on the site."""
+    out, keys = {}, list(keys)
+    for i in range(0, len(keys), 40):
+        slugs = ",".join(f"tj360-logo-{k}" for k in keys[i:i + 40])
+        for m in _req("GET", f"/wp/v2/media?slug={slugs}&per_page=100&_fields=id,slug,source_url") or []:
+            out[m["slug"][len("tj360-logo-"):]] = (m["id"], m["source_url"])
+    return out
+
+
+def fix_wordmarks(names, linkedin, registry, args):
+    """Make existing wordmark logos readable at card size.
+
+    The homepage shows logos in a 46px square, where a long wordmark is a sliver
+    (Danaher: about 39x6 px). Each is replaced by the brand's square icon if a
+    source has one, else the symbol cut from the wordmark, else initials in the
+    brand's colour. The old file stays, renamed tj360-logo-<key>-wordmark: the
+    card snippets look logos up by exact slug and company keys have no hyphens,
+    so it is simply no longer used.
+    """
+    fixed = 0
+    for k, (mid, url) in sorted(existing_logos(names).items()):
+        if fixed >= args.fix_limit:
+            log(f"Stopping wordmark fixes at --fix-limit {args.fix_limit}; the rest run next time.")
+            break
+        data = _fetch(url)
+        if not data or ink_aspect(data) < WIDE:
+            continue
+        cands = [c for c in candidates_for(k, names[k], linkedin, registry) if c[0] != "site logo"]
+        png, source = None, None
+        for label, u, *minimum in cands:  # a real square icon beats anything cut from the wordmark
+            u = u() if callable(u) else u
+            sq = square_png(_fetch(u), *minimum) if u else None
+            if sq and ink_aspect(sq) < WIDE:
+                png, source = sq, label
+                break
+        if not png:
+            png, source = readable(names[k], "current wordmark", data)
+        if not args.apply:
+            log(f"  [DRY] {names[k]:40.40} wordmark -> {source}")
+            fixed += 1
+            continue
+        try:
+            _req("POST", f"/wp/v2/media/{mid}", {"slug": f"tj360-logo-{k}-wordmark"})
+            new = upload(k, names[k], png)
+            log(f"  {names[k]:40.40} wordmark -> {source} (media {new})")
+            fixed += 1
+        except Exception as e:
+            log(f"  [ERR] {names[k]}: {e}")
+    log(f"{fixed} wordmark logos {'made readable' if args.apply else 'can be made readable'}.")
 
 if __name__ == "__main__":
     main()
