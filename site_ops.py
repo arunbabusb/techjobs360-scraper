@@ -1110,30 +1110,73 @@ add_action( 'wp_head', function () {
     # filter row stays at the top while scrolling (one swipeable row on phones)
     # and the card buttons are green like the rest of the site. Live.
     # Sidebar tidy (Arun, 13 Dec 2026, from a phone screenshot of /jobs/):
-    # the sidebar stacks under the content on phones and reads as a second
-    # footer. It carried THREE problems: the nav-menu widget "Company & Legal"
-    # was installed twice (#nav_menu-6 and #nav_menu-4, identical links), two
-    # block widgets (#block-5, #block-6) were empty headings holding open blank
-    # space, and the cta-section on the home page held three empty list widgets
-    # (#block-18/19/20). Stage 1 hides the duplicate and the empties only; no
-    # link is lost (every policy link also sits in the .tj360-legal strip).
+    # on phones the sidebar stacks under the jobs and reads as a second footer.
+    # Stage 1: the nav-menu widget "Company & Legal" was installed twice
+    # (#nav_menu-6 and #nav_menu-4, identical links) and two block widgets
+    # (#block-5, #block-6) were empty headings holding open blank space; the
+    # home page call-to-action strip held three more empty list widgets
+    # (#block-18/19/20). All hidden. No link is lost: every policy link also
+    # sits in the .tj360-legal strip at the very bottom of each page.
+    # Stage 2: the remaining widgets get footer-sized type instead of
+    # body-sized, 44 px link rows instead of ~130 px, the blurb no longer
+    # overflows the right edge, the logo box is tightened, and Google's
+    # auto-ad word annotations are kept out of the sidebar (they were turning
+    # "job" and "career" into ad links and injecting a Browse Careers button).
     # Undo: ?oldlook=1, or deactivate the snippet.
     "TJ360 - sidebar tidy: no duplicate or empty widgets": r"""
+if ( ! function_exists( 'tj360_side_on' ) ) {
+    function tj360_side_on() {
+        return ! is_admin() && ! wp_doing_ajax() && ! is_feed() && ! isset( $_GET['oldlook'] );
+    }
+}
+// Keep Google's auto-ad word annotations out of the sidebar, the same way the
+// header and footer are already marked.
+add_action( 'template_redirect', function () {
+    if ( ! tj360_side_on() ) { return; }
+    ob_start( function ( $html ) {
+        return preg_replace(
+            '~<aside id="secondary" class="widget-area~',
+            '<aside id="secondary" data-google-anno-skip="true" class="google-anno-skip widget-area',
+            $html, 1
+        );
+    } );
+}, 4 );
 add_action( 'wp_head', function () {
-    if ( is_admin() || isset( $_GET['oldlook'] ) ) { return; }
+    if ( ! tj360_side_on() ) { return; }
     echo '<style id="tj360-side-tidy">'
-       // Duplicate "Company & Legal" menu widget (the second copy).
+       /* --- stage 1: duplicate and empty widgets --- */
        . '#secondary #nav_menu-6{display:none!important}'
-       // Empty block widgets that only hold open white space.
        . '#secondary #block-5,#secondary #block-6{display:none!important}'
-       // Empty list widgets in the home page call-to-action strip.
        . '#cta-section #block-18,#cta-section #block-19,#cta-section #block-20{display:none!important}'
-       . '#cta-section:empty,#cta-section:has(> section:only-child > ul > li:empty){display:none!important}'
-       // Any widget left with nothing but an empty heading.
        . '#secondary .widget_block:has(> .wp-block-group .wp-block-heading:empty){display:none!important}'
+       /* --- stage 2: footer-sized type, tight rows, no overflow --- */
+       . '#secondary{overflow-wrap:break-word;word-break:normal}'
+       . '#secondary p,#secondary li,#secondary a{overflow-wrap:anywhere}'
+       . '#secondary .widget{margin:0 0 22px!important;padding:0!important}'
+       . '#secondary .widget-title{font-size:13px!important;font-weight:700!important;'
+       . 'text-transform:uppercase!important;letter-spacing:.07em!important;color:#64748b!important;'
+       . 'margin:0 0 6px!important;padding:0 0 6px!important;border-bottom:1px solid #e2e8f0!important}'
+       . '#secondary .widget_nav_menu ul{list-style:none!important;margin:0!important;padding:0!important}'
+       . '#secondary .widget_nav_menu li{margin:0!important;padding:0!important;border:0!important;'
+       . 'border-bottom:1px solid #eef2f7!important}'
+       . '#secondary .widget_nav_menu li:last-child{border-bottom:0!important}'
+       . '#secondary .widget_nav_menu li a{display:block!important;padding:11px 0!important;'
+       . 'font-size:14.5px!important;line-height:1.35!important;color:#334155!important;text-decoration:none!important}'
+       . '#secondary .widget_nav_menu li a:hover{color:#16a34a!important}'
+       . '#secondary .widget_text p,#secondary .widget_block p{font-size:14px!important;line-height:1.6!important;'
+       . 'color:#475569!important;margin:0 0 10px!important}'
+       /* logo widget: smaller, less white space around it */
+       . '#secondary .widget_media_image{text-align:left!important}'
+       . '#secondary .widget_media_image img{max-width:170px!important;height:auto!important;'
+       . 'background:#fff;border-radius:10px;padding:8px!important;box-shadow:0 1px 3px rgba(15,23,42,.06)}'
+       /* any annotation Google already injected here stops looking like a link */
+       . '#secondary .google-anno{color:inherit!important;text-decoration:none!important;'
+       . 'background:none!important;border:0!important}'
+       . '#secondary .google-auto-placed{display:none!important}'
        . '</style>';
 }, 99 );
 """,
+
 
     "TJ360 - job lists new look": r"""
 if ( ! function_exists( 'tj360_lists_new_on' ) ) {
