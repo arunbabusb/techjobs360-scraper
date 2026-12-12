@@ -177,6 +177,7 @@ def install():
         print("Homepage not healthy before the change; nothing installed.")
         return 1
     ex = find_snippet()
+    previous = (ex or {}).get("code") if (ex or {}).get("active") else None
     snip = {"name": NAME, "code": build().split("<?php", 1)[-1], "scope": "global", "active": True,
             "desc": "Career news, India and World, from publishers' public RSS feeds, refreshed every 2 hours. "
                     "Page /career-news/ and a homepage strip. Source: server_engine/tj360_career_news.php"}
@@ -205,11 +206,18 @@ def install():
     print("\nA check failed; undoing this run's changes.")
     if menu_id:
         api("DELETE", f"/wp/v2/menu-items/{menu_id}", params={"force": "true"})
-    if page_id and created:
+    if previous:
+        # The working version that was live before this run goes back in, so the
+        # page never shows a bare [shortcode].
+        api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"code": previous, "active": True})
+        purge()
+        print("The previous working version of the snippet is back; the site is as it was.")
+        return 1
+    if page_id:
         api("POST", f"/wp/v2/pages/{page_id}", {"status": "draft"})
     api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False})
     purge()
-    print("Snippet switched OFF; the site is back to how it was.")
+    print("Snippet switched OFF and the page set to draft; the site is back to how it was.")
     return 1
 
 
