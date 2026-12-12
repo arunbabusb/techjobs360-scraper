@@ -1156,6 +1156,11 @@ add_action( 'wp_head', function () {
        . '#secondary .widget-title{font-size:13px!important;font-weight:700!important;'
        . 'text-transform:uppercase!important;letter-spacing:.07em!important;color:#64748b!important;'
        . 'margin:0 0 6px!important;padding:0 0 6px!important;border-bottom:1px solid #e2e8f0!important}'
+       /* the search widget's own label is a block label, not a .widget-title */
+       . '#secondary .wp-block-search__label{font-size:13px!important;font-weight:700!important;'
+       . 'text-transform:uppercase!important;letter-spacing:.07em!important;color:#64748b!important;'
+       . 'display:block!important;margin:0 0 6px!important;padding:0 0 6px!important;'
+       . 'border-bottom:1px solid #e2e8f0!important}'
        . '#secondary .widget_nav_menu ul{list-style:none!important;margin:0!important;padding:0!important}'
        . '#secondary .widget_nav_menu li{margin:0!important;padding:0!important;border:0!important;'
        . 'border-bottom:1px solid #eef2f7!important}'
