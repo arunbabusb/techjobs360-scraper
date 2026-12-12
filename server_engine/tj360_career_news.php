@@ -20,6 +20,11 @@
  * News cards name the company when it has open jobs here ("12 Nvidia jobs"),
  * and the news list has a "Hiring now" row after every 6 stories.
  *
+ * Every morning (08:45 India time) a "Career Rundown" post is written from the
+ * day's best summarised stories: 5 from India, 3 from the world, each with a
+ * "Why it matters" line, the source credited and linked, and open jobs.
+ * Saved as a draft for review unless tj360cn_rundown_mode is 'publish'.
+ *
  * [tj360_career_news]                       India and World tabs (the /career-news/ page)
  * [tj360_career_news region="india" limit="10"]
  * On the homepage, a compact strip with the 3 latest from each sits above the articles.
@@ -30,7 +35,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360CN_VERSION' ) ) {
-define( 'TJ360CN_VERSION', '1.1.1' );
+define( 'TJ360CN_VERSION', '1.2.0' );
 define( 'TJ360CN_AD_CLIENT', 'ca-pub-8459363476525914' );
 define( 'TJ360CN_AD_SLOT', '8878282853' );
 define( 'TJ360CN_MAX_AGE_DAYS', 7 );
@@ -387,6 +392,150 @@ function tj360cn_summarize( $max, $budget ) {
 	tj360cn_stories( true );
 	return $done . ' new' . ( $todo ? '' : ' (none needed)' );
 }
+
+/* ---- Daily Career Rundown: one article a day from the best stories ------ */
+// Built from stories whose AI summaries already passed the checks above (no new
+// AI call). Saved as a draft unless option tj360cn_rundown_mode is 'publish'.
+// The site's existing post ad units (snippet 206) and Auto ads fill the ad slots.
+
+function tj360cn_rundown_pick() {
+	$cut  = time() - 30 * HOUR_IN_SECONDS;
+	$pick = array( 'india' => array(), 'world' => array() );
+	$seen = array();
+	foreach ( tj360cn_stories( true ) as $id => $x ) {
+		$r = $x['r'] ?? '';
+		if ( empty( $x['what'] ) || empty( $x['why'] ) || $x['d'] < $cut || ! isset( $pick[ $r ] ) ) {
+			continue;
+		}
+		$max = 'india' === $r ? 5 : 3;
+		$k   = tj360cn_title_key( $x['t'] );
+		if ( count( $pick[ $r ] ) >= $max || isset( $seen[ $k ] ) ) {
+			continue;
+		}
+		$seen[ $k ]       = 1;
+		$x['id']          = $id;
+		$pick[ $r ][]     = $x;
+	}
+	return $pick;
+}
+
+function tj360cn_rundown_html( $pick ) {
+	$ni   = count( $pick['india'] );
+	$nw   = count( $pick['world'] );
+	$list = tj360cn_page_id() ? get_permalink( tj360cn_page_id() ) : home_url( '/career-news/' );
+	$h    = '<p>Today&#8217;s top career stories for tech and engineering job seekers: ' . $ni . ' from India and ' . $nw . ' from around the world, each with what it means for your job search.</p>';
+	$h   .= '<div class="tj-key"><strong>In today&#8217;s rundown</strong><ul>';
+	foreach ( array_merge( $pick['india'], $pick['world'] ) as $x ) {
+		$h .= '<li><a href="#s-' . esc_attr( $x['id'] ) . '">' . esc_html( $x['t'] ) . '</a></li>';
+	}
+	$h .= '</ul></div>';
+	$labels = array( 'india' => '🇮🇳 India', 'world' => '🌍 Around the world' );
+	foreach ( $labels as $r => $label ) {
+		if ( ! $pick[ $r ] ) {
+			continue;
+		}
+		$h .= '<h2>' . esc_html( $label ) . '</h2>';
+		foreach ( $pick[ $r ] as $x ) {
+			$co = tj360cn_company_in( $x['t'] );
+			$h .= '<h3 id="s-' . esc_attr( $x['id'] ) . '">' . esc_html( $x['t'] ) . '</h3>'
+				. '<p>' . esc_html( $x['what'] ) . '</p>'
+				. '<p><strong>Why it matters:</strong> ' . esc_html( $x['why'] ) . '</p>'
+				. '<p class="tj-src">Source: <a href="' . esc_url( $x['u'] ) . '" target="_blank" rel="noopener nofollow">' . esc_html( $x['s'] ) . '</a>'
+				. ( $co ? ' · <a href="' . esc_url( tj360cn_company_url( $co['name'] ) ) . '">' . esc_html( $co['n'] . ' open ' . $co['name'] . ( 1 === $co['n'] ? ' job' : ' jobs' ) ) . ' on TechJobs360</a>' : '' )
+				. '</p>';
+		}
+		$jobs = tj360cn_jobs( '', $r, 5 );
+		if ( $jobs ) {
+			$h .= '<p><strong>' . ( 'india' === $r ? 'Hiring now in India:' : 'Hiring now:' ) . '</strong></p><ul>';
+			foreach ( $jobs as $p ) {
+				$co = (string) get_post_meta( $p->ID, '_company_name', true );
+				$h .= '<li><a href="' . esc_url( get_permalink( $p ) ) . '">' . esc_html( get_the_title( $p ) ) . '</a>' . ( $co ? ' at ' . esc_html( $co ) : '' ) . '</li>';
+			}
+			$h .= '</ul>';
+		}
+	}
+	$h .= '<p>More stories, updated every 2 hours: <a href="' . esc_url( $list ) . '">Career News</a>. Browse current openings at <a href="/jobs/">/jobs/</a>.</p>';
+	$h .= '<div class="tj-note"><p><strong>How this rundown is made:</strong> stories are chosen from public news feeds of the publishers named under each item. The short summaries are written with AI help from each publisher&#8217;s headline and summary only, and checked so they add no facts or figures that are not in the source. Read the full stories on the publishers&#8217; sites. See our <a href="/editorial-standards/">editorial standards</a>.</p></div>';
+	return $h;
+}
+
+function tj360cn_rundown_cat() {
+	$t = get_term_by( 'slug', 'career-news-rundown', 'category' );
+	if ( $t ) {
+		return (int) $t->term_id;
+	}
+	$parent = get_term( 245, 'category' );
+	$n      = wp_insert_term( 'Career News', 'category', array( 'slug' => 'career-news-rundown', 'parent' => ( $parent && ! is_wp_error( $parent ) ) ? 245 : 0 ) );
+	return is_wp_error( $n ) ? 0 : (int) $n['term_id'];
+}
+
+/** Write today's rundown. $dry: build only. $force: even if one was made today. */
+function tj360cn_rundown( $dry = false, $force = false ) {
+	$today = wp_date( 'Y-m-d' );
+	if ( ! $dry && ! $force && get_option( 'tj360cn_rundown_last' ) === $today ) {
+		return array( 'ok' => false, 'msg' => 'already made today', 'id' => (int) get_option( 'tj360cn_rundown_id' ) );
+	}
+	$pick = tj360cn_rundown_pick();
+	$n    = count( $pick['india'] ) + count( $pick['world'] );
+	if ( $n < 4 ) {
+		return array( 'ok' => false, 'msg' => "only $n summarised stories in the last 30 hours; need 4" );
+	}
+	$lead  = $pick['india'] ? $pick['india'][0] : $pick['world'][0];
+	$title = 'Career Rundown, ' . wp_date( 'j M Y' ) . ': ' . wp_trim_words( $lead['t'], 10, '…' );
+	$body  = tj360cn_rundown_html( $pick );
+	$out   = array( 'ok' => true, 'title' => $title, 'stories' => $n, 'india' => count( $pick['india'] ), 'world' => count( $pick['world'] ), 'words' => str_word_count( wp_strip_all_tags( $body ) ) );
+	if ( $dry ) {
+		$out['msg']  = 'dry run, nothing saved';
+		$out['html'] = $body;
+		return $out;
+	}
+	$mode = get_option( 'tj360cn_rundown_mode', 'draft' );
+	kses_remove_filters();
+	$id = wp_insert_post( array( 'post_title' => $title, 'post_content' => $body, 'post_status' => 'publish' === $mode ? 'publish' : 'draft',
+		'post_type' => 'post', 'post_category' => array_filter( array( 245, tj360cn_rundown_cat() ) ),
+		'post_excerpt' => wp_trim_words( $lead['what'], 40, '…' ) ), true );
+	kses_init_filters();
+	if ( is_wp_error( $id ) ) {
+		return array( 'ok' => false, 'msg' => $id->get_error_message() );
+	}
+	update_option( 'tj360cn_rundown_last', $today, false );
+	update_option( 'tj360cn_rundown_id', $id, false );
+	if ( function_exists( 'tj360ca_add_images' ) ) {
+		$out['images'] = tj360ca_add_images( $id, 'business news office career', $title );
+	}
+	$out['id']     = $id;
+	$out['status'] = get_post_status( $id );
+	return $out;
+}
+
+add_action( 'tj360cn_rundown_cron', function () {
+	if ( 'off' !== get_option( 'tj360cn_rundown_mode', 'draft' ) ) {
+		tj360cn_rundown();
+	}
+} );
+add_action( 'init', function () {
+	if ( ! wp_next_scheduled( 'tj360cn_rundown_cron' ) ) {
+		// 03:15 UTC = 08:45 India time, after the early-morning news refreshes.
+		$t = strtotime( 'today 03:15 UTC' );
+		wp_schedule_event( $t > time() ? $t : $t + DAY_IN_SECONDS, 'daily', 'tj360cn_rundown_cron' );
+	}
+} );
+
+add_action( 'rest_api_init', function () {
+	register_rest_route( 'tj360cn/v1', '/rundown', array(
+		'methods'             => 'POST',
+		'permission_callback' => function () { return current_user_can( 'manage_options' ); },
+		'callback'            => function ( $req ) {
+			$mode = (string) $req->get_param( 'mode' );
+			if ( in_array( $mode, array( 'draft', 'publish', 'off' ), true ) ) {
+				update_option( 'tj360cn_rundown_mode', $mode, false );
+			}
+			$r         = tj360cn_rundown( (bool) $req->get_param( 'dry' ), (bool) $req->get_param( 'force' ) );
+			$r['mode'] = get_option( 'tj360cn_rundown_mode', 'draft' );
+			return $r;
+		},
+	) );
+} );
 
 /* ---- Companies in the news that are hiring here ------------------------- */
 

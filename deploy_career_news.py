@@ -9,6 +9,9 @@
 --verify  : run the live checks only (no credentials needed).
 --refresh : collect stories now (admin call) and print what each feed gave.
 --off     : switch the snippet off, set the page to draft, clear the cache.
+--rundown-dry : show what today's Career Rundown article would contain.
+--rundown-now : write today's Career Rundown now (a draft unless the mode is publish).
+--rundown-mode draft|publish|off : how the daily 08:45 IST rundown is saved.
 --build-only PATH : write the snippet's PHP to PATH, for `php -l` in CI.
 """
 import argparse
@@ -72,6 +75,16 @@ def refresh():
     rep = res.get("report") or {}
     print(f"  refresh (v{res.get('version')}): " + ", ".join(f"{k}={v}" for k, v in rep.items()))
     return rep
+
+
+def rundown(dry, force=False, mode=""):
+    body = {"dry": dry, "force": force}
+    if mode:
+        body["mode"] = mode
+    r = api("POST", "/tj360cn/v1/rundown", body)
+    r.pop("html", None)
+    print("  rundown:", ", ".join(f"{k}={v}" for k, v in r.items()))
+    return r
 
 
 def ensure_page():
@@ -199,6 +212,10 @@ def install():
         time.sleep(8)
         print("Checking the live site:")
         if verify():
+            try:
+                rundown(dry=True)  # shows what tomorrow's article would contain
+            except Exception as e:  # the news pages are fine; report only
+                print(f"  note: rundown dry run failed: {e}")
             print("\nInstalled and working.")
             return 0
     except Exception as e:  # undo below
@@ -236,8 +253,9 @@ def off():
 
 def main():
     ap = argparse.ArgumentParser()
-    for f in ("install", "verify", "refresh", "off"):
+    for f in ("install", "verify", "refresh", "off", "rundown-now", "rundown-dry"):
         ap.add_argument(f"--{f}", action="store_true")
+    ap.add_argument("--rundown-mode", default="", choices=["", "draft", "publish", "off"])
     ap.add_argument("--build-only", default="")
     a = ap.parse_args()
     if a.build_only:
@@ -247,6 +265,9 @@ def main():
         return install()
     if a.off:
         return off()
+    if a.rundown_now or a.rundown_dry or a.rundown_mode:
+        r = rundown(dry=a.rundown_dry or not a.rundown_now, force=a.rundown_now, mode=a.rundown_mode)
+        return 0 if r.get("ok") or a.rundown_mode else 1
     if a.refresh:
         refresh()
         return 0
