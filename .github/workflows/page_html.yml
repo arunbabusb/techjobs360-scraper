@@ -29,8 +29,14 @@ jobs:
           # one tag per line so the output is readable
           sed 's/></>\n</g' p.html > p.lines
           echo "=== total lines: $(wc -l < p.lines)"
-          N=$(grep -n -m1 -i -- "${{ inputs.marker }}" p.lines | cut -d: -f1)
-          echo "=== first match for '${{ inputs.marker }}' at line $N"
+          if [ "${{ inputs.marker }}" = "TAIL" ]; then
+            echo "=== last ${{ inputs.lines }} lines"
+            tail -n "${{ inputs.lines }}" p.lines
+            exit 0
+          fi
+          echo "=== all matches:"; grep -n -i -- "${{ inputs.marker }}" p.lines | cut -d: -f1 | tr '\n' ' '; echo
+          N=$(grep -n -i -- "${{ inputs.marker }}" p.lines | tail -1 | cut -d: -f1)
+          echo "=== LAST match for '${{ inputs.marker }}' at line $N"
           if [ -n "$N" ]; then
             S=$((N>60 ? N-60 : 1))
             sed -n "${S},$((N+${{ inputs.lines }}))p" p.lines
