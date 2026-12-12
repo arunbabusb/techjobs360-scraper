@@ -12,6 +12,7 @@ from official employer portal" for every job.
 
     python job_page_honesty.py badge [--dry-run]       # snippet 206 badge, backed up first
     python job_page_honesty.py relabel [--apply] [--limit N]
+        (12 Dec 2026: also swaps in the computed take-home pay table)
         Existing job pages: honest apply labels and a skills / interview section
         for the role's own family. Dry run by default. Only pages on the current
         template (they carry id="section-stack") are touched, and only the apply
@@ -120,6 +121,11 @@ def _section(body):
     return m.group(0) if m else None
 
 
+def _salary_section(body):
+    m = re.search(r'<h2 id="section-salary".*?(?=<div class="tj360-tools-box)', body, re.S)
+    return m.group(0) if m else None
+
+
 def fix_content(raw, title, company, apply_url):
     """Return the page content with honest apply wording and a role-matched skills section."""
     role = title.split(" at ")[0].strip() if " at " in title else title
@@ -141,6 +147,13 @@ def fix_content(raw, title, company, apply_url):
         new = _section(ref)
         if new and new != old:
             out = out.replace(old, new, 1)
+    # Take-home pay example (12 Dec 2026): computed table replaces the old hard-coded one.
+    old_pay = _salary_section(out)
+    if old_pay:
+        ref = generate_3000_word_job_guide(title, company or "the employer", "-", "-", "<p>-</p>", apply_url or "")
+        new_pay = _salary_section(ref)
+        if new_pay and new_pay != old_pay:
+            out = out.replace(old_pay, new_pay, 1)
     return out, t["kind"], _domain(role.lower())["name"]
 
 
