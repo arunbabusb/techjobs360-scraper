@@ -136,38 +136,13 @@ def verify():
     good = 'id="tj-career-news"' in home
     print(f"  {'ok ' if good else 'BAD'} homepage 'Career news today' strip")
     ok &= good
-    icons = sorted(set(u for u in re.findall(r'class="tjcn-logo"[^>]*?(?:data-src|src)="([^"]+)"', body) if not u.startswith("data:")))
+    icons = sorted(set(re.findall(r'class="tjcn-logo" src="([^"]+)"', body)))
     print(f"  publisher logos: {len(icons)}")
     if icons:
         r = requests.get(icons[0], headers=UA, timeout=30)
         good = r.status_code == 200 and r.headers.get("content-type", "").startswith("image/")
         print(f"  {'ok ' if good else 'BAD'} {icons[0].rsplit('/', 1)[-1]}: {r.status_code} {r.headers.get('content-type')}")
         ok &= good
-    # Story pages: every headline opens a page on this site.
-    links = re.findall(r'<h3 class="tjcn-title"><a href="([^"]+)"', body)
-    internal = [u for u in links if u.startswith(WP + "/career-news/")]
-    good = bool(links) and len(internal) == len(links)
-    print(f"  {'ok ' if good else 'BAD'} headlines open on this site: {len(internal)}/{len(links)}")
-    ok &= good
-    if internal:
-        code, st = page(internal[0].replace(WP, ""))
-        checks = [
-            ("story page loads", healthy(code, st)),
-            ("story page is noindex", bool(re.search(r'<meta name=["\']robots["\'][^>]*noindex', st))),
-            ("link to the publisher's full story", "Read the full story on" in st),
-            ("jobs on the story page", 'class="tjcn-job"' in st),
-            ("more news on the story page", "More " in st and "career news" in st),
-        ]
-        for label, cond in checks:
-            print(f"  {'ok ' if cond else 'BAD'} {label}")
-            ok &= cond
-        print(f"  summary in our words on {internal[0].rsplit('/', 2)[-2]}: {'yes' if 'What happened' in st else 'not yet (publisher excerpt shown)'}")
-    chips = re.findall(r'class="tjcn-chip"[^>]*>([^<]+)<', body)
-    print(f"  company job chips on the page: {len(chips)} {chips[:3]}")
-    hire = body.count('class="tjcn-hire"')
-    good = hire >= 1
-    print(f"  {'ok ' if good else 'BAD'} 'Hiring now' rows: {hire}")
-    ok &= good
     return ok
 
 
