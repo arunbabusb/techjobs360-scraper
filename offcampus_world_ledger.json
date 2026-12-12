@@ -448,5 +448,155 @@
   "company": "Databricks",
   "title": "Software Engineering Intern (2027 Start) - Amsterdam",
   "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8140140": {
+  "id": 192561,
+  "company": "Pinterest",
+  "title": "PhD Machine Learning Internship 2027 (USA)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002": {
+  "id": 192562,
+  "company": "Databricks",
+  "title": "Software Engineering Intern (2027 Start) - Berlin",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8257892": {
+  "id": 192563,
+  "company": "Stripe",
+  "title": "Security Engineer, New Grad",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/1bad12df-f443-426f-9d09-e96fc780d698/application": {
+  "id": 192564,
+  "company": "Snowflake",
+  "title": "AI Research Scientist, New Grad \u2013 Agents & Reinforcement Learning",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8358252": {
+  "id": 192565,
+  "company": "Agoda",
+  "title": "[Cooperative Internship 2027] Full-stack Internship BKK",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/85947779-6b87-466a-98bc-30a640448c28/application": {
+  "id": 192567,
+  "company": "Notion",
+  "title": "Software Engineer, Early Career (AI)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8797376002?gh_jid=8797376002": {
+  "id": 192568,
+  "company": "Lyft",
+  "title": "Data Engineer Intern (Summer 2027)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/8013747a-938c-41ef-9d5b-7b6188ae0b5c/application": {
+  "id": 192569,
+  "company": "Illumio",
+  "title": "Security and Compliance Analyst Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/4123841008": {
+  "id": 192570,
+  "company": "Cresta",
+  "title": "Software Engineer Intern",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8138034": {
+  "id": 192571,
+  "company": "Pinterest",
+  "title": "Software Engineering Intern 2027 (Dublin)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=6866538002": {
+  "id": 192572,
+  "company": "Databricks",
+  "title": "Data Science Intern (2027 Start)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8194291": {
+  "id": 192573,
+  "company": "Stripe",
+  "title": "Data Analyst, Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8305482": {
+  "id": 192574,
+  "company": "Agoda",
+  "title": "[Cooperative Internship 2027] Security Analyst Intern, Security team",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/297b4ece-765f-4eea-b1b8-46057cb6501f/application": {
+  "id": 192575,
+  "company": "Notion",
+  "title": "Software Engineer, Growth (Early Career)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8767723002?gh_jid=8767723002": {
+  "id": 192576,
+  "company": "Lyft",
+  "title": "Data Science Intern, Algorithms (Summer 2027 - SF/NYC)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/2bcba5c3-c6e7-407c-92b2-73027594789e/application": {
+  "id": 192577,
+  "company": "Illumio",
+  "title": "Engineering Intern, SRE",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8138039": {
+  "id": 192578,
+  "company": "Pinterest",
+  "title": "Software Engineering Intern 2027 (Toronto)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002": {
+  "id": 192579,
+  "company": "Databricks",
+  "title": "Software Engineering Intern (2027)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8194287": {
+  "id": 192580,
+  "company": "Stripe",
+  "title": "Data Analyst, Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8358244": {
+  "id": 192581,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] Back-end Internship BKK",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8796124002?gh_jid=8796124002": {
+  "id": 192582,
+  "company": "Lyft",
+  "title": "Data Science Intern, Algorithms (Summer 2027 - SF/NYC)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/09d4895b-6de4-4d22-bbc3-aa45f2b24260/application": {
+  "id": 192583,
+  "company": "Illumio",
+  "title": "Security Research, Intern",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8214745": {
+  "id": 192584,
+  "company": "Pinterest",
+  "title": "Software Engineering Intern 2027 (Zurich)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8194285": {
+  "id": 192585,
+  "company": "Stripe",
+  "title": "PhD Data Scientist, Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8355555": {
+  "id": 192586,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] Back-end Internship BKK, GPT Tools",
+  "status": "live"
  }
 }

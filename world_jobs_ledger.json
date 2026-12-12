@@ -472,5 +472,125 @@
   "company": "Pingidentity",
   "title": "Senior Staff Site Reliability Engineer",
   "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5025659101": {
+  "id": 192539,
+  "company": "PhysicsX",
+  "title": "Platform Engineer - Self Hosting LLMs",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6252160004": {
+  "id": 192540,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader / Senior Research Investigator (Translational Biology & In-Vitro Pharmacology), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/7977906003?gh_jid=7977906003": {
+  "id": 192541,
+  "company": "Tomorrow.io",
+  "title": "AI First DevOps Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/bf41aa7b-0f08-439f-8985-4baecbcee3bb/application": {
+  "id": 192542,
+  "company": "CuspAI",
+  "title": "Data Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/dd8bf1b0-be34-42ba-94f7-76e6ebe204f6/application": {
+  "id": 192543,
+  "company": "Chai Discovery",
+  "title": "Research Engineer, ML Infrastructure & Performance",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/9365b781-7493-4eed-9882-cc36129b3f49/application": {
+  "id": 192544,
+  "company": "Neural Concept",
+  "title": "Forward Deployed AI Engineer - France",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/b75ba81e-54cc-4393-a575-bc41776b0113/application": {
+  "id": 192546,
+  "company": "Supabase",
+  "title": "Software Engineer - Spark (APAC)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/dc9355da-6ee7-4108-adf6-2f0096754339/application": {
+  "id": 192548,
+  "company": "Tekion",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8416855": {
+  "id": 192549,
+  "company": "MongoDB",
+  "title": "Software Engineer, Cluster Scalability",
+  "status": "live"
+ },
+ "https://gevernova.wd5.myworkdayjobs.com/vernova_externalsite/job/Noida/Engineer---Controls-Engineering_R5050376-1": {
+  "id": 192550,
+  "company": "GE Vernova",
+  "title": "Engineer - Controls Engineering",
+  "status": "live"
+ },
+ "https://bakerhughes.wd5.myworkdayjobs.com/BakerHughes/job/US-OH-OTHER-OHIO/Rotating-Equipment-Engineer_R171902": {
+  "id": 192551,
+  "company": "Baker Hughes",
+  "title": "Rotating Equipment Engineer",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8384330?gh_jid=8384330": {
+  "id": 192552,
+  "company": "Cloudflare",
+  "title": "Technical Program Manager, Data Center Spares and RMA",
+  "status": "live"
+ },
+ "https://3m.wd1.myworkdayjobs.com/Search/job/IN-BANGALORE/SAP-Automation-Testing-Lead_R01174176-1": {
+  "id": 192553,
+  "company": "3M",
+  "title": "SAP Automation Testing Lead",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8967026002": {
+  "id": 192554,
+  "company": "GitLab",
+  "title": "Professional Services Technical Architect",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/sarvam/86ae80f8-b7eb-43a4-afde-fef58e77e23e/application": {
+  "id": 192555,
+  "company": "Sarvam",
+  "title": "Software Development Engineer 2",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8221933003": {
+  "id": 192556,
+  "company": "Fivetran",
+  "title": "Sr. Analytics Engineer - R&D",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8405194?gh_jid=8405194": {
+  "id": 192557,
+  "company": "Rubrik",
+  "title": "Senior Software Engineer - Systems Engineering",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/b7a70580-e63c-4ea2-a6eb-d3a7053a86a6": {
+  "id": 192558,
+  "company": "Meesho",
+  "title": "Product Manager II - Voice AI",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8477185": {
+  "id": 192559,
+  "company": "Stripe",
+  "title": "Staff Software Engineer, Core Infrastructure",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4761797005": {
+  "id": 192560,
+  "company": "Connectwise",
+  "title": "Software Support Specialist I-1",
+  "status": "live"
  }
 }
