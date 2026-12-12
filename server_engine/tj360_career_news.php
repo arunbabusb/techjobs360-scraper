@@ -10,6 +10,16 @@
  * and links to the full story on the publisher's site. No article text or
  * photos are copied.
  *
+ * Each headline opens a story page on this site (/career-news/<story>/):
+ * "What happened" and "What it means for job seekers" in our own words
+ * (written by the free AI services saved under Tools > AI Keys, from the
+ * publisher's headline and excerpt only), a button to the full story on the
+ * publisher's site, open jobs at the company in the news (or related jobs),
+ * more career news and ad slots. Story pages are noindex: short rewritten
+ * news is not something Google should rank.
+ * News cards name the company when it has open jobs here ("12 Nvidia jobs"),
+ * and the news list has a "Hiring now" row after every 6 stories.
+ *
  * [tj360_career_news]                       India and World tabs (the /career-news/ page)
  * [tj360_career_news region="india" limit="10"]
  * On the homepage, a compact strip with the 3 latest from each sits above the articles.
@@ -20,7 +30,9 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360CN_VERSION' ) ) {
-define( 'TJ360CN_VERSION', '1.0.0' );
+define( 'TJ360CN_VERSION', '1.1.0' );
+define( 'TJ360CN_AD_CLIENT', 'ca-pub-8459363476525914' );
+define( 'TJ360CN_AD_SLOT', '8878282853' );
 define( 'TJ360CN_MAX_AGE_DAYS', 7 );
 define( 'TJ360CN_PER_REGION', 40 );
 
@@ -52,7 +64,7 @@ function tj360cn_sources() {
 function tj360cn_is_career( $title, $excerpt, $mode ) {
 	$t   = strtolower( $title );
 	$all = $t . ' ' . strtolower( $excerpt );
-	if ( preg_match( '/\b(cricket|ipl|bollywood|horoscope|recipe|murder|rape|stocks? to buy|sensex|nifty|share price|target price|q[1-4] results?|quarterly results|webinar|sponsored)\b/', $all ) ) {
+	if ( preg_match( '/\b(cricket|ipl|bollywood|actor|actress|acting|films?|movies?|celebrit\w*|box office|horoscope|recipe|murder|rape|stocks? to buy|sensex|nifty|share price|target price|q[1-4] results?|quarterly results|webinar|sponsored)\b/', $all ) ) {
 		return false;
 	}
 	if ( 'all' === $mode ) {
@@ -180,6 +192,8 @@ function tj360cn_refresh() {
 	remove_filter( 'wp_feed_cache_transient_lifetime', $life );
 	update_option( 'tj360cn_items', $out, false );
 	update_option( 'tj360cn_updated', time(), false );
+	tj360cn_archive( $out );
+	$report['summaries'] = tj360cn_summarize( 20, 70 );
 	// Refresh the cached pages that show the news, not the whole site.
 	foreach ( array( (int) get_option( 'page_on_front' ), tj360cn_page_id() ) as $pid ) {
 		if ( $pid ) {
@@ -210,6 +224,377 @@ add_action( 'rest_api_init', function () {
 	) );
 } );
 
+/* ---- Stories kept on this site ------------------------------------------ */
+
+function tj360cn_id( $x ) {
+	return substr( md5( (string) $x['u'] ), 0, 8 );
+}
+
+function tj360cn_story_url( $x ) {
+	$slug = sanitize_title( wp_trim_words( $x['t'], 9, '' ) );
+	return home_url( '/career-news/' . ( $slug ? $slug . '-' : '' ) . tj360cn_id( $x ) . '/' );
+}
+
+/** All stories seen in the last weeks, by id (what/why summaries included). */
+function tj360cn_stories( $reload = false ) {
+	static $all = null;
+	if ( null === $all || $reload ) {
+		$all = get_option( 'tj360cn_stories', array() );
+		$all = is_array( $all ) ? $all : array();
+	}
+	return $all;
+}
+
+function tj360cn_story( $id ) {
+	$all = tj360cn_stories();
+	return isset( $all[ $id ] ) ? $all[ $id ] : null;
+}
+
+function tj360cn_archive( $out ) {
+	$all = tj360cn_stories( true );
+	foreach ( $out as $region => $items ) {
+		foreach ( $items as $x ) {
+			$id = tj360cn_id( $x );
+			$all[ $id ] = array_merge( $x, isset( $all[ $id ] ) ? array_intersect_key( $all[ $id ], array_flip( array( 'what', 'why', 'tries', 'by' ) ) ) : array(), array( 'r' => $region ) );
+		}
+	}
+	uasort( $all, function ( $a, $b ) { return $b['d'] <=> $a['d']; } );
+	update_option( 'tj360cn_stories', array_slice( $all, 0, 600, true ), false );
+	tj360cn_stories( true );
+}
+
+/* ---- Summaries in our own words (free AI keys from Tools > AI Keys) ------ */
+
+function tj360cn_ai( $prompt ) {
+	$keys = get_option( 'ai_engine_keys', array() );
+	$keys = is_array( $keys ) ? $keys : array();
+	foreach ( array( 'gemini', 'groq', 'openrouter' ) as $p ) {
+		if ( empty( $keys[ $p ] ) ) {
+			continue;
+		}
+		if ( function_exists( 'tj360ca_call' ) ) {
+			$GLOBALS['tj360ca_err'] = array();
+			list( $t, $m ) = tj360ca_call( $p, $keys[ $p ], $prompt );
+			if ( $t ) {
+				return array( $t, $m );
+			}
+			continue;
+		}
+		if ( 'gemini' === $p ) {
+			foreach ( array( 'gemini-flash-latest', 'gemini-flash-lite-latest' ) as $m ) {
+				$r = wp_remote_post( "https://generativelanguage.googleapis.com/v1beta/models/$m:generateContent", array( 'timeout' => 60,
+					'headers' => array( 'Content-Type' => 'application/json', 'x-goog-api-key' => $keys[ $p ] ),
+					'body'    => wp_json_encode( array( 'contents' => array( array( 'parts' => array( array( 'text' => $prompt ) ) ) ),
+						'generationConfig' => array( 'temperature' => 0.3, 'maxOutputTokens' => 4096 ) ) ) ) );
+				$t = is_wp_error( $r ) ? '' : ( json_decode( wp_remote_retrieve_body( $r ), true )['candidates'][0]['content']['parts'][0]['text'] ?? '' );
+				if ( $t ) {
+					return array( $t, "gemini:$m" );
+				}
+			}
+		} elseif ( 'groq' === $p ) {
+			$r = wp_remote_post( 'https://api.groq.com/openai/v1/chat/completions', array( 'timeout' => 60,
+				'headers' => array( 'Content-Type' => 'application/json', 'Authorization' => 'Bearer ' . $keys[ $p ] ),
+				'body'    => wp_json_encode( array( 'model' => 'llama-3.3-70b-versatile', 'temperature' => 0.3, 'max_tokens' => 3000,
+					'messages' => array( array( 'role' => 'user', 'content' => $prompt ) ) ) ) ) );
+			$t = is_wp_error( $r ) ? '' : ( json_decode( wp_remote_retrieve_body( $r ), true )['choices'][0]['message']['content'] ?? '' );
+			if ( $t ) {
+				return array( $t, 'groq:llama-3.3-70b' );
+			}
+		}
+	}
+	return array( '', '' );
+}
+
+/** Numbers in the summary must all appear in the publisher's headline or excerpt. */
+function tj360cn_summary_ok( $x, $what, $why ) {
+	$src = $x['t'] . ' ' . $x['e'];
+	foreach ( array( $what, $why ) as $s ) {
+		if ( preg_match( '/as an ai|language model|i cannot|\bsorry\b/i', $s ) ) {
+			return false;
+		}
+	}
+	$w1 = str_word_count( $what );
+	$w2 = str_word_count( $why );
+	if ( $w1 < 12 || $w1 > 70 || $w2 < 8 || $w2 > 55 ) {
+		return false;
+	}
+	preg_match_all( '/\d+(?:[.,]\d+)*/', $what . ' ' . $why, $m );
+	foreach ( $m[0] as $num ) {
+		if ( false === strpos( $src, $num ) && false === strpos( str_replace( ',', '', $src ), str_replace( ',', '', $num ) ) ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+function tj360cn_summarize( $max, $budget ) {
+	$start = time();
+	$all   = tj360cn_stories( true );
+	$todo  = array();
+	foreach ( $all as $id => $x ) {
+		if ( empty( $x['what'] ) && (int) ( $x['tries'] ?? 0 ) < 2 && $x['d'] > time() - 3 * DAY_IN_SECONDS ) {
+			$todo[ $id ] = $x;
+		}
+		if ( count( $todo ) >= $max ) {
+			break;
+		}
+	}
+	$done = 0;
+	foreach ( array_chunk( $todo, 8, true ) as $batch ) {
+		if ( time() - $start > $budget ) {
+			break;
+		}
+		$list = array();
+		foreach ( $batch as $id => $x ) {
+			$list[] = array( 'id' => $id, 'publisher' => $x['s'], 'region' => 'india' === $x['r'] ? 'India' : 'World', 'headline' => $x['t'], 'excerpt' => $x['e'] );
+		}
+		$prompt = "You write short news briefs for TechJobs360.com, a job site for tech and engineering job seekers in India and worldwide.\n"
+			. "For each story below, write in plain, neutral English:\n"
+			. "- \"what\": 2 sentences (25-50 words) saying what happened, in your own words. Do not copy the headline or excerpt word for word.\n"
+			. "- \"why\": 1-2 sentences (15-40 words) on what it means for job seekers or employees: hiring, skills, pay, job security or where to look for roles.\n"
+			. "STRICT RULES: use ONLY facts in the headline and excerpt. No new numbers, names, dates, quotes or claims. If the excerpt is thin, stay general rather than guess. No hype, no advice to buy or sell shares.\n"
+			. "Return ONLY a JSON array: [{\"id\":\"...\",\"what\":\"...\",\"why\":\"...\"}], one object per story, same ids.\n\nSTORIES:\n"
+			. wp_json_encode( $list, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+		list( $text, $model ) = tj360cn_ai( $prompt );
+		$rows = array();
+		if ( $text && preg_match( '/\[.*\]/s', $text, $m ) ) {
+			$rows = json_decode( $m[0], true );
+		}
+		$by = array();
+		foreach ( (array) $rows as $r ) {
+			if ( is_array( $r ) && isset( $r['id'], $r['what'], $r['why'] ) ) {
+				$by[ (string) $r['id'] ] = $r;
+			}
+		}
+		foreach ( $batch as $id => $x ) {
+			$all[ $id ]['tries'] = (int) ( $x['tries'] ?? 0 ) + 1;
+			if ( ! isset( $by[ $id ] ) ) {
+				continue;
+			}
+			$what = tj360cn_clean( $by[ $id ]['what'] );
+			$why  = tj360cn_clean( $by[ $id ]['why'] );
+			if ( tj360cn_summary_ok( $x, $what, $why ) ) {
+				$all[ $id ]['what'] = $what;
+				$all[ $id ]['why']  = $why;
+				$all[ $id ]['by']   = $model;
+				$done++;
+				do_action( 'litespeed_purge_url', tj360cn_story_url( $x ) );
+			}
+		}
+		update_option( 'tj360cn_stories', $all, false );
+	}
+	tj360cn_stories( true );
+	return $done . ' new' . ( $todo ? '' : ' (none needed)' );
+}
+
+/* ---- Companies in the news that are hiring here ------------------------- */
+
+/** Open jobs per company: normalised name => [name, count]. Cached 6 hours. */
+function tj360cn_companies() {
+	$c = get_transient( 'tj360cn_cos' );
+	if ( is_array( $c ) ) {
+		return $c;
+	}
+	global $wpdb;
+	$rows = $wpdb->get_results( "SELECT pm.meta_value AS name, COUNT(*) AS n FROM {$wpdb->postmeta} pm
+		JOIN {$wpdb->posts} p ON p.ID = pm.post_id AND p.post_type = 'job_listing' AND p.post_status = 'publish'
+		LEFT JOIN {$wpdb->postmeta} f ON f.post_id = p.ID AND f.meta_key = '_filled'
+		WHERE pm.meta_key = '_company_name' AND pm.meta_value <> '' AND ( f.meta_value IS NULL OR f.meta_value <> '1' )
+		GROUP BY pm.meta_value" );
+	$stop = array_flip( array( 'remote', 'confidential', 'stealth', 'various', 'multiple', 'hiring', 'startup', 'company', 'group', 'india', 'global',
+		'digital', 'cloud', 'data', 'software', 'tech', 'solutions', 'services', 'consulting', 'labs', 'next', 'open', 'one', 'first', 'bright', 'smart',
+		'true', 'prime', 'core', 'impact', 'insight', 'elevate', 'talent', 'people', 'work', 'jobs', 'career', 'careers', 'recruit', 'staffing', 'the', 'new',
+		'world', 'apex', 'pulse', 'spark', 'nova', 'zeta', 'alpha', 'beta', 'delta', 'square', 'circle', 'block', 'scale', 'base', 'mint', 'hindu', 'economic times' ) );
+	$c = array();
+	foreach ( (array) $rows as $r ) {
+		$k = strtolower( trim( preg_replace( '/[,.]?\s+(inc|ltd|limited|llc|llp|plc|pvt|private|corp|corporation|co|gmbh|technologies|technology|group|india|global)\.?$/i', '', trim( $r->name ) ) ) );
+		$k = trim( preg_replace( '/[,.]?\s+(inc|ltd|limited|llc|pvt|private|technologies|india)\.?$/i', '', $k ) );
+		if ( strlen( $k ) < 3 || isset( $stop[ $k ] ) || ( strlen( $k ) < 4 && strtoupper( trim( $r->name ) ) !== trim( $r->name ) ) ) {
+			continue;
+		}
+		if ( ! isset( $c[ $k ] ) || $c[ $k ][1] < (int) $r->n ) {
+			$c[ $k ] = array( trim( $r->name ), (int) $r->n + ( isset( $c[ $k ] ) ? $c[ $k ][1] : 0 ) );
+		} else {
+			$c[ $k ][1] += (int) $r->n;
+		}
+	}
+	set_transient( 'tj360cn_cos', $c, 6 * HOUR_IN_SECONDS );
+	return $c;
+}
+
+/** The hiring company a headline names (the one with most open jobs), or null. */
+function tj360cn_company_in( $title ) {
+	static $memo = array();
+	if ( isset( $memo[ $title ] ) ) {
+		return $memo[ $title ];
+	}
+	$best = null;
+	$low  = strtolower( $title );
+	foreach ( tj360cn_companies() as $k => $v ) {
+		if ( false === strpos( $low, $k ) || ! preg_match( '/(?<![\w-])' . preg_quote( $k, '/' ) . '(?![\w-])/u', $low ) ) {
+			continue;
+		}
+		if ( ! $best || $v[1] > $best['n'] ) {
+			$best = array( 'name' => $v[0], 'key' => $k, 'n' => $v[1] );
+		}
+	}
+	return $memo[ $title ] = $best;
+}
+
+function tj360cn_company_url( $name ) {
+	return add_query_arg( 'search_keywords', rawurlencode( $name ), home_url( '/' ) );
+}
+
+/** Open jobs: at the company if given, else the newest in the region. */
+function tj360cn_jobs( $company, $region, $n, $offset = 0 ) {
+	$meta = array( 'relation' => 'AND', array( 'relation' => 'OR', array( 'key' => '_filled', 'compare' => 'NOT EXISTS' ), array( 'key' => '_filled', 'value' => '1', 'compare' => '!=' ) ) );
+	if ( $company ) {
+		$meta[] = array( 'key' => '_company_name', 'value' => $company );
+	} elseif ( 'india' === $region ) {
+		$meta[] = array( 'key' => '_job_location', 'value' => 'India', 'compare' => 'LIKE' );
+	}
+	$q = new WP_Query( array( 'post_type' => 'job_listing', 'post_status' => 'publish', 'posts_per_page' => $n, 'offset' => $offset,
+		'orderby' => 'date', 'order' => 'DESC', 'meta_query' => $meta, 'no_found_rows' => true, 'ignore_sticky_posts' => true ) );
+	return $q->posts;
+}
+
+function tj360cn_job_card( $p ) {
+	$logo = function_exists( 'get_the_company_logo' ) ? get_the_company_logo( $p, 'thumbnail' ) : '';
+	$co   = (string) get_post_meta( $p->ID, '_company_name', true );
+	$loc  = (string) get_post_meta( $p->ID, '_job_location', true );
+	return '<a class="tjcn-job" href="' . esc_url( get_permalink( $p ) ) . '">'
+		. ( $logo ? '<img src="' . esc_url( $logo ) . '" alt="" width="40" height="40" loading="lazy" decoding="async">' : '<span class="tjcn-job-ph" aria-hidden="true">' . esc_html( mb_substr( $co ?: 'J', 0, 1 ) ) . '</span>' )
+		. '<span class="tjcn-job-t"><strong>' . esc_html( get_the_title( $p ) ) . '</strong><span>' . esc_html( trim( $co . ( $loc ? ' · ' . $loc : '' ) ) ) . '</span></span></a>';
+}
+
+function tj360cn_hire_row( $region, $offset ) {
+	$jobs = tj360cn_jobs( '', $region, 3, $offset );
+	if ( ! $jobs ) {
+		return '';
+	}
+	$h = '<div class="tjcn-hire"><div class="tjcn-hire-head"><strong>🔥 Hiring now' . ( 'india' === $region ? ' in India' : '' ) . '</strong><a href="' . esc_url( home_url( '/jobs/' ) ) . '">See all jobs &rarr;</a></div><div class="tjcn-jobs">';
+	foreach ( $jobs as $p ) {
+		$h .= tj360cn_job_card( $p );
+	}
+	return $h . '</div></div>';
+}
+
+function tj360cn_ad( $extra = '' ) {
+	return '<div class="tj360-ad-slot tjcn-ad ' . esc_attr( $extra ) . '"><span class="tj360-ad-label">Advertisement</span>'
+		. '<ins class="adsbygoogle" style="display:block" data-ad-client="' . TJ360CN_AD_CLIENT . '" data-ad-slot="' . TJ360CN_AD_SLOT . '" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+		. '<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>';
+}
+
+/* ---- Story pages: /career-news/<headline>-<id>/ -------------------------- */
+
+add_action( 'init', function () {
+	add_rewrite_rule( '^career-news/([a-z0-9-]*?)-?([a-f0-9]{8})/?$', 'index.php?tjcn_story=$matches[2]', 'top' );
+	if ( get_option( 'tj360cn_rw' ) !== TJ360CN_VERSION ) {
+		update_option( 'tj360cn_rw', TJ360CN_VERSION, false );
+		flush_rewrite_rules( false );
+	}
+}, 20 );
+add_filter( 'query_vars', function ( $v ) {
+	$v[] = 'tjcn_story';
+	return $v;
+} );
+
+add_action( 'template_redirect', function () {
+	if ( get_query_var( 'tjcn_story' ) ) {
+		remove_action( 'template_redirect', 'redirect_canonical' );
+	}
+}, 0 );
+
+add_action( 'template_redirect', function () {
+	$id = get_query_var( 'tjcn_story' );
+	if ( ! $id ) {
+		return;
+	}
+	$x = tj360cn_story( $id );
+	if ( ! $x ) {
+		wp_safe_redirect( home_url( '/career-news/' ), 301 );
+		exit;
+	}
+	$canon = tj360cn_story_url( $x );
+	if ( untrailingslashit( strtok( (string) $_SERVER['REQUEST_URI'], '?' ) ) !== untrailingslashit( (string) wp_parse_url( $canon, PHP_URL_PATH ) ) ) {
+		wp_safe_redirect( $canon, 301 );
+		exit;
+	}
+	global $wp_query;
+	$wp_query->is_home = false;
+	$wp_query->is_404  = false;
+	status_header( 200 );
+	$title = $x['t'] . ' | Career News | TechJobs360';
+	add_filter( 'pre_get_document_title', function () use ( $title ) { return $title; }, 999 );
+	add_filter( 'rank_math/frontend/title', function () use ( $title ) { return $title; }, 999 );
+	add_filter( 'rank_math/frontend/description', function () use ( $x ) { return wp_trim_words( ! empty( $x['what'] ) ? $x['what'] : $x['e'], 28, '…' ); }, 999 );
+	add_filter( 'rank_math/frontend/canonical', function () use ( $canon ) { return $canon; }, 999 );
+	add_filter( 'rank_math/frontend/robots', function () { return array( 'index' => 'noindex', 'follow' => 'follow' ); }, 999 );
+	add_filter( 'rank_math/json_ld', function () { return array(); }, 999 );
+	add_filter( 'wp_robots', function ( $r ) { unset( $r['index'], $r['max-image-preview'] ); $r['noindex'] = true; $r['follow'] = true; return $r; }, 999 );
+	add_filter( 'body_class', function ( $c ) { $c[] = 'tjcn-story-page'; return $c; } );
+	get_header();
+	echo tj360cn_story_html( $x ); // phpcs:ignore
+	get_footer();
+	exit;
+}, 99 );
+
+function tj360cn_story_html( $x ) {
+	$co    = tj360cn_company_in( $x['t'] );
+	$label = 'india' === ( $x['r'] ?? '' ) ? '🇮🇳 India' : '🌍 World';
+	$list  = tj360cn_page_id() ? get_permalink( tj360cn_page_id() ) : home_url( '/career-news/' );
+	$logo  = $x['i'] ? '<img class="tjcn-logo" src="' . esc_url( $x['i'] ) . '" alt="" width="20" height="20">' : '<span class="tjcn-logo tjcn-letter" aria-hidden="true">' . esc_html( mb_substr( $x['s'], 0, 1 ) ) . '</span>';
+	$h     = tj360cn_css() . '<div class="container"><main id="main" class="tjcn-story">'
+		. '<nav class="tjcn-crumb" aria-label="Breadcrumb"><a href="' . esc_url( home_url( '/' ) ) . '">Home</a> › <a href="' . esc_url( $list ) . '">Career News</a> › ' . esc_html( $label ) . '</nav>'
+		. '<article class="tjcn-art"><div class="tjcn-src">' . $logo . '<span class="tjcn-name">' . esc_html( $x['s'] ) . '</span><span class="tjcn-dot" aria-hidden="true">·</span>'
+		. '<time datetime="' . esc_attr( gmdate( 'c', (int) $x['d'] ) ) . '">' . esc_html( human_time_diff( (int) $x['d'], time() ) ) . ' ago</time></div>'
+		. '<h1 class="tjcn-h1">' . esc_html( $x['t'] ) . '</h1>';
+	if ( ! empty( $x['what'] ) ) {
+		$h .= '<div class="tjcn-box"><h2>What happened</h2><p>' . esc_html( $x['what'] ) . '</p>'
+			. '<h2>What it means for job seekers</h2><p>' . esc_html( $x['why'] ) . '</p>'
+			. '<p class="tjcn-by">Summary by TechJobs360, written with AI help from ' . esc_html( $x['s'] ) . '&#8217;s headline and summary. Read the full story for details.</p></div>';
+	} elseif ( '' !== $x['e'] ) {
+		$h .= '<div class="tjcn-box"><h2>In brief</h2><blockquote><p>' . esc_html( $x['e'] ) . '</p><cite>— ' . esc_html( $x['s'] ) . '</cite></blockquote></div>';
+	}
+	$h .= '<p class="tjcn-read"><a class="tjcn-btn" href="' . esc_url( $x['u'] ) . '" target="_blank" rel="noopener">Read the full story on ' . esc_html( $x['s'] ) . ' &#8599;</a></p>';
+	if ( $co ) {
+		$h .= '<p><a class="tjcn-chip tjcn-chip-lg" href="' . esc_url( tj360cn_company_url( $co['name'] ) ) . '">💼 ' . esc_html( $co['name'] ) . ' is hiring: see ' . esc_html( $co['n'] ) . ' open ' . ( 1 === $co['n'] ? 'job' : 'jobs' ) . ' &rarr;</a></p>';
+	}
+	$h .= '</article>' . tj360cn_ad( 'tjcn-ad-story' );
+	$jobs = $co ? tj360cn_jobs( $co['name'], '', 6 ) : array();
+	$head = $co ? 'Open jobs at ' . $co['name'] : ( 'india' === ( $x['r'] ?? '' ) ? 'Latest tech jobs in India' : 'Latest tech jobs' );
+	if ( count( $jobs ) < 3 ) {
+		$jobs = array_merge( $jobs, tj360cn_jobs( '', $x['r'] ?? '', 6 - count( $jobs ) ) );
+		if ( $co ) {
+			$head = 'Open jobs at ' . $co['name'] . ' and more';
+		}
+	}
+	if ( $jobs ) {
+		$h .= '<section class="tjcn-sec"><h2>' . esc_html( $head ) . '</h2><div class="tjcn-jobs">';
+		foreach ( $jobs as $p ) {
+			$h .= tj360cn_job_card( $p );
+		}
+		$h .= '</div><p><a class="tjcn-more" href="' . esc_url( home_url( '/jobs/' ) ) . '">Browse all jobs &rarr;</a></p></section>';
+	}
+	$more = array();
+	foreach ( tj360cn_items( $x['r'] ?? 'india' ) as $y ) {
+		if ( tj360cn_id( $y ) !== tj360cn_id( $x ) ) {
+			$more[] = $y;
+		}
+		if ( count( $more ) >= 6 ) {
+			break;
+		}
+	}
+	if ( $more ) {
+		$h .= '<section class="tjcn-sec"><h2>More ' . esc_html( $label ) . ' career news</h2><div class="tjcn-grid">';
+		foreach ( $more as $y ) {
+			$h .= tj360cn_card( $y, true );
+		}
+		$h .= '</div><p><a class="tjcn-more" href="' . esc_url( $list ) . '">All career news &rarr;</a></p></section>';
+	}
+	return $h . tj360cn_ad( 'tjcn-ad-story-end' ) . '</main></div>';
+}
+
 function tj360cn_card( $x, $compact ) {
 	$ago  = human_time_diff( (int) $x['d'], time() ) . ' ago';
 	$logo = $x['i']
@@ -217,9 +602,15 @@ function tj360cn_card( $x, $compact ) {
 		: '<span class="tjcn-logo tjcn-letter" aria-hidden="true">' . esc_html( mb_substr( $x['s'], 0, 1 ) ) . '</span>';
 	$h = '<article class="tjcn-card"><div class="tjcn-src">' . $logo . '<span class="tjcn-name">' . esc_html( $x['s'] ) . '</span>'
 		. '<span class="tjcn-dot" aria-hidden="true">·</span><time datetime="' . esc_attr( gmdate( 'c', (int) $x['d'] ) ) . '">' . esc_html( $ago ) . '</time></div>'
-		. '<h3 class="tjcn-title"><a href="' . esc_url( $x['u'] ) . '" target="_blank" rel="noopener">' . esc_html( $x['t'] ) . '</a></h3>';
-	if ( ! $compact && '' !== $x['e'] ) {
-		$h .= '<p class="tjcn-ex">' . esc_html( $x['e'] ) . '</p>';
+		. '<h3 class="tjcn-title"><a href="' . esc_url( tj360cn_story_url( $x ) ) . '">' . esc_html( $x['t'] ) . '</a></h3>';
+	$st = tj360cn_story( tj360cn_id( $x ) );
+	$ex = ( $st && ! empty( $st['what'] ) ) ? $st['what'] : $x['e'];
+	if ( ! $compact && '' !== $ex ) {
+		$h .= '<p class="tjcn-ex">' . esc_html( $ex ) . '</p>';
+	}
+	$co = tj360cn_company_in( $x['t'] );
+	if ( $co ) {
+		$h .= '<a class="tjcn-chip" href="' . esc_url( tj360cn_company_url( $co['name'] ) ) . '">💼 ' . esc_html( $co['n'] . ' ' . $co['name'] . ( 1 === $co['n'] ? ' job' : ' jobs' ) ) . '</a>';
 	}
 	return $h . '</article>';
 }
@@ -244,7 +635,7 @@ function tj360cn_css() {
 		. '.tjcn-logo{width:20px;height:20px;border-radius:5px;flex:none;object-fit:contain;background:#fff}'
 		. '.tjcn-letter{display:inline-flex;align-items:center;justify-content:center;background:#15803d;color:#fff;font-weight:700;font-size:11px}'
 		. '.tjcn-name{font-weight:600;color:#334155}'
-		. '.tjcn-title{font-size:16px!important;line-height:1.4!important;margin:0!important;font-weight:650}'
+		. '.tjcn-title,html body .tjcn-card h3.tjcn-title{font-size:16.5px!important;line-height:1.4!important;margin:0!important;padding:0!important;font-weight:650!important;letter-spacing:0!important}'
 		. '.tjcn-title a{color:#0f172a!important;text-decoration:none!important}.tjcn-title a:hover{color:#15803d!important;text-decoration:underline!important}'
 		. '.tjcn-ex{font-size:14px;line-height:1.5;color:#475569;margin:6px 0 0}'
 		. '.tjcn-note{font-size:13px;color:#64748b;margin:8px 0 0}'
@@ -252,7 +643,27 @@ function tj360cn_css() {
 		. '.tjcn-home-head h2{font-size:22px;margin:0;color:#0f172a}.tjcn-home-head a{color:#166534;font-weight:600}'
 		. '.tjcn-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tjcn-cols h3.tjcn-col{font-size:15px;margin:0 0 8px;color:#334155}'
 		. '.tjcn-cols .tjcn-card{margin:0 0 8px;padding:12px 14px}.tjcn-cols .tjcn-title{font-size:15px!important}'
-		. '@media(max-width:700px){.tjcn-cols{grid-template-columns:1fr}.tjcn-grid{grid-template-columns:1fr}}'
+		. '.tjcn-chip{display:inline-flex;align-items:center;gap:4px;margin:10px 0 0;padding:5px 11px;border-radius:999px;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534!important;font-size:13px;font-weight:600;text-decoration:none!important}'
+		. '.tjcn-chip:hover{background:#dcfce7}.tjcn-chip-lg{font-size:15px;padding:9px 16px}'
+		. '.tjcn-grid>.tjcn-hire,.tjcn-grid>.tjcn-ad{grid-column:1/-1}'
+		. '.tjcn-hire{background:#fff;border:1px solid #bbf7d0;border-radius:12px;padding:14px 16px}'
+		. '.tjcn-hire-head{display:flex;justify-content:space-between;gap:12px;margin:0 0 10px;font-size:15px;color:#0f172a}.tjcn-hire-head a{color:#166534;font-weight:600;font-size:14px}'
+		. '.tjcn-jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}'
+		. '.tjcn-job{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;text-decoration:none!important;color:#0f172a!important}'
+		. '.tjcn-job:hover{border-color:#86efac;box-shadow:0 3px 10px rgba(15,23,42,.07)}'
+		. '.tjcn-job img,.tjcn-job-ph{width:40px;height:40px;border-radius:8px;object-fit:contain;background:#fff;border:1px solid #f1f5f9;flex:none}'
+		. '.tjcn-job-ph{display:inline-flex;align-items:center;justify-content:center;background:#15803d;color:#fff;font-weight:700}'
+		. '.tjcn-job-t{display:flex;flex-direction:column;min-width:0}.tjcn-job-t strong{font-size:14.5px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+		. '.tjcn-job-t span{font-size:13px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+		. '.tjcn-story{max-width:860px;margin:0 auto;padding:24px 0 40px}.tjcn-crumb{font-size:13.5px;color:#64748b;margin:0 0 14px}.tjcn-crumb a{color:#166534}'
+		. '.tjcn-art{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:22px 24px;margin:0 0 18px}'
+		. '.tjcn-h1{font-size:28px!important;line-height:1.3!important;margin:6px 0 16px!important;color:#0f172a}'
+		. '.tjcn-box h2{font-size:17px!important;margin:16px 0 6px!important;color:#166534}.tjcn-box p{font-size:16.5px;line-height:1.65;color:#1e293b;margin:0}'
+		. '.tjcn-box blockquote{margin:6px 0;padding:0 0 0 14px;border-left:3px solid #86efac}.tjcn-box cite{font-size:13px;color:#64748b}'
+		. '.tjcn-by{font-size:12.5px!important;color:#64748b!important;margin-top:14px!important}'
+		. '.tjcn-read{margin:18px 0 4px}.tjcn-btn{display:inline-block;padding:11px 18px;border-radius:10px;border:1px solid #cbd5e1;color:#0f172a!important;font-weight:600;text-decoration:none!important;background:#f8fafc}.tjcn-btn:hover{background:#f1f5f9}'
+		. '.tjcn-more{color:#166534;font-weight:600}.tjcn-ad{margin:4px 0 18px}'
+		. '@media(max-width:700px){.tjcn-cols{grid-template-columns:1fr}.tjcn-grid{grid-template-columns:1fr}.tjcn-h1{font-size:23px!important}.tjcn-art{padding:18px 16px}.tjcn-story{padding:14px 0 30px}}'
 		. '</style>';
 }
 
@@ -293,8 +704,13 @@ add_shortcode( 'tj360_career_news', function ( $atts ) {
 			$h .= '<p class="tjcn-note">The latest stories are being collected. Please check back shortly.</p>';
 		} else {
 			$h .= '<div class="tjcn-grid">';
-			foreach ( $items as $x ) {
+			foreach ( $items as $i => $x ) {
 				$h .= tj360cn_card( $x, false );
+				$k = $i + 1;
+				if ( $k < count( $items ) && 0 === $k % 6 ) {
+					// Every 6 stories: an ad after the 12th, 24th..., fresh jobs otherwise.
+					$h .= ( 0 === $k % 12 ) ? tj360cn_ad( 'tjcn-ad-list' ) : tj360cn_hire_row( $r, (int) ( $k / 12 ) * 3 );
+				}
 			}
 			$h .= '</div>';
 		}
