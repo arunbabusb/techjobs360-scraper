@@ -58,12 +58,22 @@
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
+ "al:1955d01f-6a68-4d2f-a95e-d4368d7be1e9": {
+  "listing": 192525,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Technical Project Builder \u2013 AI-Assisted Development",
+  "v": 4
+ },
  "al:24e6621a-6a08-4f09-9365-47aba224f445": {
   "listing": 188608,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-12",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Russian Language AI Evaluator \u2013 Gmail & Google Workspace (NYC)",
   "v": 3
  },
@@ -90,8 +100,9 @@
   "listing": 188610,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-12",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Russian-Speaking Workspace AI Evaluator \u2013 Gmail & Google Workspace",
   "v": 3
  },
@@ -233,8 +244,9 @@
   "listing": 188612,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-12",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Russian Language Evaluator \u2013 Gmail & Google Workspace AI",
   "v": 3
  },
@@ -242,8 +254,9 @@
   "listing": 192183,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-12",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Legal Expert: AI Legal Reasoning Review",
   "v": 4
  },
@@ -270,8 +283,9 @@
   "listing": 191844,
   "post": null,
   "published": "2026-12-10",
+  "retired": "2026-12-12",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Software Engineer - Project Creation",
   "v": 4
  },
@@ -297,8 +311,9 @@
   "listing": 189791,
   "post": null,
   "published": "2026-12-01",
+  "retired": "2026-12-12",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Director, Product Marketing",
   "v": 4
  },
@@ -1166,8 +1181,9 @@
   "listing": 187790,
   "post": 187788,
   "published": "2026-11-17",
+  "retired": "2026-12-12",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Agent Engineer",
   "v": 4
  },
@@ -1388,7 +1404,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Business & Sales Operations Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoCl905TW9jWTfs9Oh44S": {
   "listing": 187705,
@@ -1396,7 +1412,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Legacy Codebase Migration Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoDrL07CqmjVBGadLDIZ6": {
   "listing": 188611,
@@ -1405,7 +1421,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Trainium (NKI) Kernel Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoDrLTtVzOBh5_cNK5rFh": {
   "listing": 188639,
@@ -1414,7 +1430,7 @@
   "src": "mercor",
   "status": "live",
   "title": "CVE Vulnerability Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoDrLqkDg31vugrpECa5L": {
   "listing": 188613,
@@ -1423,7 +1439,7 @@
   "src": "mercor",
   "status": "live",
   "title": "GPU Kernel Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoDrYQdAJqq6xRalOo4e9": {
   "listing": 188641,
@@ -1432,7 +1448,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Expert Interviewer",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEpy3lTX4ecyqy9GZ6_u": {
   "listing": 188609,
@@ -1441,7 +1457,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Kubernetes Task Auditor",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEpz0r9yxMsCwGNKaJl4": {
   "listing": 188603,
@@ -1450,7 +1466,7 @@
   "src": "mercor",
   "status": "live",
   "title": "AI Developer Trace Task Auditor",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEpzcMQTPW8KRotJf4aW": {
   "listing": 188607,
@@ -1459,7 +1475,7 @@
   "src": "mercor",
   "status": "live",
   "title": "AWS Serverless & Infrastructure-as-Code Task Auditor",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEpzlEigUmznqXNFkJZb": {
   "listing": 188649,
@@ -1468,7 +1484,7 @@
   "src": "mercor",
   "status": "live",
   "title": "ML Challenge Task Auditor",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEpzuF806Dv0eAZAV5rw": {
   "listing": 188605,
@@ -1477,7 +1493,7 @@
   "src": "mercor",
   "status": "live",
   "title": "SWE-Bench Task Auditor",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEwrcU6hfpIC_pZGQ7J5": {
   "listing": 188006,
@@ -1486,7 +1502,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Radio Frequency and Electromagnetic Engineering Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEwusCviAsvZ_2FGlLhi": {
   "listing": 188070,
@@ -1540,6 +1556,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Certified Medical Coder (ICD-10) \u2014 Multilingual Clinical Documentation & AI Evaluation",
+  "v": 4
+ },
+ "list_AAABoGoj_ailAMkwhyxJFbC3": {
+  "listing": 192532,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Bilingual German Generalist Expert \u2014 AI Safety",
+  "v": 4
+ },
+ "list_AAABoGoju-Gn415PNTlD5qqF": {
+  "listing": 192533,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Bilingual Chinese Generalist Expert \u2014 AI Safety",
   "v": 4
  },
  "list_AAABoGvWRUT2estOlP9J4o1I": {
@@ -1749,6 +1783,15 @@
   "title": "Application Users - EViews on Windows - STEM",
   "v": 3
  },
+ "list_AAABoJgvVburs2LBFu1KAbxf": {
+  "listing": 192531,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - Word on macOS - Professionals",
+  "v": 4
+ },
  "list_AAABoJgvaf2xJcx9tANJF5O8": {
   "listing": 190965,
   "post": null,
@@ -1775,6 +1818,15 @@
   "status": "live",
   "title": "Application Users - Windows 11 Professional Expert - Professionals",
   "v": 3
+ },
+ "list_AAABoJgvmGStTJPb_JFMXJv8": {
+  "listing": 192530,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Application Users - macOS Sonoma 14.5 Expert - Professionals",
+  "v": 4
  },
  "list_AAABoJgvqc1gDoK02dZJpq-m": {
   "listing": 187769,
@@ -2090,6 +2142,15 @@
   "title": "Finance Expert",
   "v": 3
  },
+ "list_AAABoKOQsxXSV5vKwxhGnL5Z": {
+  "listing": 192529,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Office & Productivity Software Expert",
+  "v": 4
+ },
  "list_AAABoKOQxMW5nhNVUkFOdLPr": {
   "listing": 188291,
   "post": 188289,
@@ -2098,6 +2159,15 @@
   "status": "live",
   "title": "Education & Training Expert",
   "v": 3
+ },
+ "list_AAABoKORCF2dakrez4FCAo_G": {
+  "listing": 192527,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Generalist Expert",
+  "v": 4
  },
  "list_AAABoLA_3WENxZ1c_rpCtI2L": {
   "listing": 190579,
@@ -2880,8 +2950,9 @@
   "listing": 189661,
   "post": null,
   "published": "2026-11-30",
+  "retired": "2026-12-12",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Lifestyle & Travel Concierge Expert",
   "v": 4
  },
@@ -3750,8 +3821,9 @@
   "listing": 191509,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-12",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Finance Expert",
   "v": 4
  },
@@ -3820,6 +3892,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Business Strategy & Decision-Making Expert",
+  "v": 4
+ },
+ "list_AAABojwioFcegDgjE-hJ7JVx": {
+  "listing": 192535,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Voice Actors: CX Agent Voice Cloning - Fiji English Accent",
   "v": 4
  },
  "list_AAABokLOPqsgb09875NOKKDd": {
@@ -3949,6 +4030,24 @@
   "title": "Litigation Experts",
   "v": 4
  },
+ "list_AAABomLwFrz2T7Zz35JM4oQz": {
+  "listing": 192534,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Session Director - Dutch (Remote Voice Recording Sessions)",
+  "v": 4
+ },
+ "list_AAABomc136XnEXpAzENKCKfn": {
+  "listing": 192524,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "mercor",
+  "status": "live",
+  "title": "Clinician (Internal Medicine / Family Medicine)",
+  "v": 4
+ },
  "tr:0WGZd8H5rAiYfN3J": {
   "listing": 192080,
   "post": null,
@@ -3980,6 +4079,15 @@
   "src": "terac",
   "status": "live",
   "title": "Finance and Operations Leaders: Interview on Reconciliation Infrastructure",
+  "v": 4
+ },
+ "tr:A5jzhG9N0gNARxQ6": {
+  "listing": 192526,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "terac",
+  "status": "live",
+  "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
   "v": 4
  },
  "tr:CHAzZvGgI-nZEhnh": {
@@ -4187,6 +4295,15 @@
   "src": "terac",
   "status": "live",
   "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
+  "v": 4
+ },
+ "tr:mseBTQUsB2SoCVBO": {
+  "listing": 192528,
+  "post": null,
+  "published": "2026-12-12",
+  "src": "terac",
+  "status": "live",
+  "title": "Accountants: Ongoing Paid Project for QuickBooks Workflows",
   "v": 4
  },
  "tr:nT6vGYPQv2gkZsL7": {
