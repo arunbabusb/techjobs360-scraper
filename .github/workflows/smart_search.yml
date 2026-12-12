@@ -1,0 +1,46 @@
+name: Smart job search (install / check / off)
+
+# Runs by itself when the search snippet changes on main, and on demand from the
+# Actions tab. Install checks the live site afterwards and switches the snippet
+# off again if any page breaks or the search does not behave.
+on:
+  push:
+    branches: [main]
+    paths:
+      - server_engine/tj360_smart_search.php
+      - deploy_smart_search.py
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "What to do"
+        type: choice
+        options: [install, verify, off]
+        default: install
+
+concurrency:
+  group: smart-search
+  cancel-in-progress: false
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install --quiet requests
+      - name: PHP syntax
+        run: python deploy_smart_search.py --build-only /tmp/s.php && php -l /tmp/s.php
+      - name: Run
+        run: |
+          case "${{ inputs.action || 'install' }}" in
+            install) python deploy_smart_search.py --install ;;
+            verify)  python deploy_smart_search.py --verify ;;
+            off)     python deploy_smart_search.py --off ;;
+          esac
