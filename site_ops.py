@@ -1109,6 +1109,32 @@ add_action( 'wp_head', function () {
     # job-type pills, and the home page's compact cards; on category pages the
     # filter row stays at the top while scrolling (one swipeable row on phones)
     # and the card buttons are green like the rest of the site. Live.
+    # Sidebar tidy (Arun, 13 Dec 2026, from a phone screenshot of /jobs/):
+    # the sidebar stacks under the content on phones and reads as a second
+    # footer. It carried THREE problems: the nav-menu widget "Company & Legal"
+    # was installed twice (#nav_menu-6 and #nav_menu-4, identical links), two
+    # block widgets (#block-5, #block-6) were empty headings holding open blank
+    # space, and the cta-section on the home page held three empty list widgets
+    # (#block-18/19/20). Stage 1 hides the duplicate and the empties only; no
+    # link is lost (every policy link also sits in the .tj360-legal strip).
+    # Undo: ?oldlook=1, or deactivate the snippet.
+    "TJ360 - sidebar tidy: no duplicate or empty widgets": r"""
+add_action( 'wp_head', function () {
+    if ( is_admin() || isset( $_GET['oldlook'] ) ) { return; }
+    echo '<style id="tj360-side-tidy">'
+       // Duplicate "Company & Legal" menu widget (the second copy).
+       . '#secondary #nav_menu-6{display:none!important}'
+       // Empty block widgets that only hold open white space.
+       . '#secondary #block-5,#secondary #block-6{display:none!important}'
+       // Empty list widgets in the home page call-to-action strip.
+       . '#cta-section #block-18,#cta-section #block-19,#cta-section #block-20{display:none!important}'
+       . '#cta-section:empty,#cta-section:has(> section:only-child > ul > li:empty){display:none!important}'
+       // Any widget left with nothing but an empty heading.
+       . '#secondary .widget_block:has(> .wp-block-group .wp-block-heading:empty){display:none!important}'
+       . '</style>';
+}, 99 );
+""",
+
     "TJ360 - job lists new look": r"""
 if ( ! function_exists( 'tj360_lists_new_on' ) ) {
     function tj360_lists_new_on() {
