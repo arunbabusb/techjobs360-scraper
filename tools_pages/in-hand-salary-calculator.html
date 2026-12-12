@@ -1,4 +1,19 @@
-<style>{{CSS}}</style>
+<style>{{CSS}}
+#tjc-inhand .ih-cur{display:inline-flex;gap:4px;padding:4px;background:#f1f5f9;border-radius:999px;margin:0 0 12px;flex-wrap:wrap}
+#tjc-inhand .ih-cur button{border:0;background:transparent;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#334155;cursor:pointer}
+#tjc-inhand .ih-cur button[aria-pressed=true]{background:#fff;color:#15803d;box-shadow:0 1px 3px rgba(15,23,42,.15)}
+#tjc-inhand .tjc-big{background:linear-gradient(135deg,#f0fdf4,#ecfeff);border-color:#a7f3d0}
+#tjc-inhand .ih-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+#tjc-inhand .ih-tile{border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;background:#fff}
+#tjc-inhand .ih-tile2{border-color:#bfdbfe;background:#f8fbff}
+#tjc-inhand .ih-tile .k{font-size:12.5px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em}
+#tjc-inhand .ih-tile .v{font-size:21px;font-weight:800;color:#0f172a;line-height:1.25;margin:4px 0}
+#tjc-inhand .ih-tile2 .v{color:#1d4ed8}
+#tjc-inhand .ih-tile .s{font-size:13px;color:#475569}
+#tjc-inhand .ih-rate{font-size:12.5px;color:#64748b;margin:-4px 0 10px}
+#tjc-inhand .ih-range{padding:0;accent-color:#15803d;height:28px}
+@media(max-width:480px){#tjc-inhand .ih-split{grid-template-columns:1fr}}
+</style>
 <div class="tjc" id="tjc-inhand">
 <p class="tjc-lead">Enter your CTC to see your monthly take-home pay, your income tax under the new and old regimes, and a sample payslip. Uses the income tax rules for FY 2025-26 and FY 2026-27 (Budget 2026 kept them the same). Everything runs in your browser; nothing you type is sent anywhere.</p>
 <div class="tjc-grid">
@@ -9,6 +24,8 @@
   <div class="tjc-chips" data-for="ih-ctc"><button type="button" data-v="400000">4 L</button><button type="button" data-v="600000">6 L</button><button type="button" data-v="1000000">10 L</button><button type="button" data-v="1500000">15 L</button><button type="button" data-v="2500000">25 L</button><button type="button" data-v="5000000">50 L</button></div>
   <label for="ih-var">Variable pay / bonus inside the CTC (₹ a year) <small>paid once, not monthly</small></label>
   <input id="ih-var" type="number" inputmode="numeric" min="0" step="10000" value="0">
+  <label for="ih-payout">Variable you expect to receive <small id="ih-payout-v">100% of target</small></label>
+  <input id="ih-payout" class="ih-range" type="range" min="0" max="100" step="10" value="100" aria-describedby="ih-payout-v">
   <div class="tjc-row">
    <div><label for="ih-basic">Basic pay <small>% of fixed pay</small></label>
     <select id="ih-basic"><option value="50" selected>50%</option><option value="40">40%</option><option value="45">45%</option><option value="35">35%</option></select></div>
@@ -35,10 +52,16 @@
   </div>
  </div>
  <div class="tjc-card" aria-live="polite">
+  <div class="ih-cur" role="group" aria-label="Show amounts in"><button type="button" data-c="INR" aria-pressed="true">₹ INR</button><button type="button" data-c="USD" aria-pressed="false">$ USD</button><button type="button" data-c="EUR" aria-pressed="false">€ EUR</button><button type="button" data-c="GBP" aria-pressed="false">£ GBP</button></div>
   <div class="tjc-big"><div class="k">Monthly take-home</div><div class="v" id="ih-month">—</div><div class="s" id="ih-year">—</div></div>
+  <div class="ih-split">
+   <div class="ih-tile"><div class="k">Without variable pay</div><div class="v" id="ih-fix-m">—</div><div class="s" id="ih-fix-y">—</div></div>
+   <div class="ih-tile ih-tile2"><div class="k">With variable pay <span id="ih-pv">(100%)</span></div><div class="v" id="ih-var-y">—</div><div class="s" id="ih-var-net">—</div></div>
+  </div>
+  <p class="ih-rate" id="ih-rate" hidden></p>
   <p id="ih-compare" style="margin:0 0 12px"></p>
   <table>
-   <tr><th>Monthly payslip</th><th class="r">₹</th></tr>
+   <tr><th>Monthly payslip</th><th class="r" id="ih-sym">₹</th></tr>
    <tr><td>Basic</td><td class="r" id="ih-p-basic">—</td></tr>
    <tr><td>HRA</td><td class="r" id="ih-p-hra">—</td></tr>
    <tr><td>Special allowance</td><td class="r" id="ih-p-spl">—</td></tr>
@@ -85,24 +108,63 @@
 (function(){
  var $=function(id){return document.getElementById(id)};
  var inr=function(x){return '₹'+Math.round(x).toLocaleString('en-IN')};
+ var cur='INR', rates=null, rateDate='';
+ var SYM={INR:'₹',USD:'$',EUR:'€',GBP:'£'};
+ function fmt(x){
+  if(cur==='INR'||!rates||!rates[cur])return inr(x);
+  try{return new Intl.NumberFormat('en-'+(cur==='GBP'?'GB':cur==='EUR'?'IE':'US'),{style:'currency',currency:cur,maximumFractionDigits:0}).format(x*rates[cur])}catch(e){return SYM[cur]+Math.round(x*rates[cur]).toLocaleString()}
+ }
+ function inputs(ctc,variable){
+  var pf=$('ih-pf').value;
+  return {ctc:ctc,variable:variable,basicPct:$('ih-basic').value,metro:$('ih-city').value==='1',
+   pfCapped:pf==='cap',noPF:pf==='none',ptYear:$('ih-pt').value,regime:$('ih-regime').value,sec80c:$('ih-80c').value,sec80d:$('ih-80d').value,
+   hraExempt:$('ih-hrax').value,homeLoan:$('ih-home').value};
+ }
  function run(){
   var regime=$('ih-regime').value; $('ih-old').hidden = regime!=='old';
-  var pf=$('ih-pf').value;
-  var r=tjInHand({ctc:$('ih-ctc').value,variable:$('ih-var').value,basicPct:$('ih-basic').value,metro:$('ih-city').value==='1',
-   pfCapped:pf==='cap',noPF:pf==='none',ptYear:$('ih-pt').value,regime:regime,sec80c:$('ih-80c').value,sec80d:$('ih-80d').value,
-   hraExempt:$('ih-hrax').value,homeLoan:$('ih-home').value});
-  var mTax=r.tax.total*(r.gross/Math.max(1,r.gross+(+$('ih-var').value||0)))/12;
-  $('ih-month').textContent=inr(r.monthlyInHand)+' / month';
-  $('ih-year').textContent='Take-home for the year, with variable pay: '+inr(r.annualInHand);
-  $('ih-p-basic').textContent=inr(r.basic/12); $('ih-p-hra').textContent=inr(r.hra/12); $('ih-p-spl').textContent=inr(r.special/12);
-  $('ih-p-gross').textContent=inr(r.gross/12); $('ih-p-pf').textContent='−'+inr(r.employeePF/12); $('ih-p-pt').textContent='−'+inr(r.pt/12);
-  $('ih-p-tax').textContent='−'+inr(mTax); $('ih-p-net').textContent=inr(r.monthlyInHand);
+  var ctc=Math.max(0,+$('ih-ctc').value||0), target=Math.min(ctc,Math.max(0,+$('ih-var').value||0)), fixedCtc=ctc-target;
+  var pay=(+$('ih-payout').value||0)/100, got=target*pay;
+  $('ih-payout-v').textContent=Math.round(pay*100)+'% of target'+(target?' = '+inr(got)+' a year':'');
+  var r=tjInHand(inputs(fixedCtc+got,got));
+  var f=tjInHand(inputs(fixedCtc,0));
+  var mTax=r.tax.total*(r.gross/Math.max(1,r.gross+got))/12;
+  $('ih-month').textContent=fmt(r.monthlyInHand)+' / month';
+  $('ih-year').textContent='Take-home for the year, with variable pay: '+fmt(r.annualInHand)+(got>0?'. The monthly credit is a little lower than without variable pay because employers usually spread the tax on variable pay across the year\u2019s payslips.':'');
+  $('ih-fix-m').textContent=fmt(f.monthlyInHand)+' / month';
+  $('ih-fix-y').textContent=fmt(f.annualInHand)+' a year, fixed pay only';
+  $('ih-pv').textContent='('+Math.round(pay*100)+'% paid)';
+  $('ih-var-y').textContent=fmt(r.annualInHand)+' a year';
+  var bonusNet=Math.max(0,r.annualInHand-f.annualInHand);
+  $('ih-var-net').textContent=target?('Variable after tax ≈ '+fmt(bonusNet)+(got?' (keeps '+Math.round(bonusNet/got*100)+'% of '+fmt(got)+')':'')+', usually paid once or each quarter'):'Add variable pay on the left to compare';
+  $('ih-sym').textContent=SYM[cur];
+  $('ih-p-basic').textContent=fmt(r.basic/12); $('ih-p-hra').textContent=fmt(r.hra/12); $('ih-p-spl').textContent=fmt(r.special/12);
+  $('ih-p-gross').textContent=fmt(r.gross/12); $('ih-p-pf').textContent='−'+fmt(r.employeePF/12); $('ih-p-pt').textContent='−'+fmt(r.pt/12);
+  $('ih-p-tax').textContent='−'+fmt(mTax); $('ih-p-net').textContent=fmt(r.monthlyInHand);
   var tn=r.taxNew.total, to=r.taxOld.total, better=tn<=to?'new':'old';
-  $('ih-compare').innerHTML='Yearly income tax: new regime <strong>'+inr(tn)+'</strong> · old regime <strong>'+inr(to)+'</strong>. '
-   +(tn===to?'Both are the same.':'<span class="tjc-tag">'+(better==='new'?'New':'Old')+' regime saves '+inr(Math.abs(tn-to))+'</span>');
-  $('ih-ctcnote').textContent='Inside your CTC but not paid monthly: employer PF '+inr(r.employerPF)+' and gratuity '+inr(r.gratuity)+' a year'
-   +((+$('ih-var').value||0)>0?', plus variable pay '+inr(+$('ih-var').value)+'.':'.');
+  $('ih-compare').innerHTML='Yearly income tax: new regime <strong>'+fmt(tn)+'</strong> · old regime <strong>'+fmt(to)+'</strong>. '
+   +(tn===to?'Both are the same.':'<span class="tjc-tag">'+(better==='new'?'New':'Old')+' regime saves '+fmt(Math.abs(tn-to))+'</span>');
+  $('ih-ctcnote').textContent='Inside your CTC but not paid monthly: employer PF '+fmt(r.employerPF)+' and gratuity '+fmt(r.gratuity)+' a year'
+   +(target>0?', plus variable pay of '+fmt(target)+' at target ('+fmt(got)+' at the payout you chose).':'.');
+  var rt=$('ih-rate');
+  if(cur!=='INR'&&rates&&rates[cur]){rt.hidden=false;rt.textContent='1 '+cur+' = ₹'+(1/rates[cur]).toFixed(2)+' · European Central Bank reference rate, '+rateDate+'. For a rough comparison only.'}else{rt.hidden=true}
  }
+ function setCur(c){
+  cur=c; document.querySelectorAll('#tjc-inhand .ih-cur button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-c')===c?'true':'false')});
+  run();
+ }
+ function loadRates(then){
+  if(rates)return then(true);
+  try{var c=JSON.parse(sessionStorage.getItem('tj-fx')||'null');if(c&&c.t>Date.now()-6*3600e3){rates=c.r;rateDate=c.d;return then(true)}}catch(e){}
+  fetch('https://api.frankfurter.dev/v1/latest?base=INR&symbols=USD,EUR,GBP').then(function(x){return x.json()}).then(function(d){
+   if(!d||!d.rates)throw 0; rates=d.rates; rateDate=d.date;
+   try{sessionStorage.setItem('tj-fx',JSON.stringify({t:Date.now(),r:rates,d:rateDate}))}catch(e){}
+   then(true);
+  }).catch(function(){then(false)});
+ }
+ document.querySelectorAll('#tjc-inhand .ih-cur button').forEach(function(b){b.addEventListener('click',function(){
+  var c=b.getAttribute('data-c'); if(c==='INR')return setCur('INR');
+  loadRates(function(ok){ if(ok)setCur(c); else{var rt=$('ih-rate');rt.hidden=false;rt.textContent='Exchange rates could not be loaded just now; amounts stay in rupees.';} });
+ })});
  document.querySelectorAll('#tjc-inhand input,#tjc-inhand select').forEach(function(e){e.addEventListener('input',run)});
  document.querySelectorAll('#tjc-inhand .tjc-chips button').forEach(function(b){b.addEventListener('click',function(){$('ih-ctc').value=b.getAttribute('data-v');run()})});
  run();
