@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-11T18:14:58+00:00",
+ "checked_at": "2026-12-13T06:39:07+00:00",
  "dry_run": false,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
    "old_chars": 16355,
-   "new_chars": 16355
+   "new_chars": 21511
   },
   "tech-salary-calculator": {
    "id": 19881,
@@ -232,14 +232,15 @@
   {
    "menu": "TechJobs360 Master Primary Menu",
    "id": 745,
-   "items": 36,
+   "items": 37,
    "top": [
     "Tech Jobs",
     "Remote Jobs",
     "MNC Jobs",
     "Jobs by City",
     "Salary & Tools",
-    "Career Guide"
+    "Career Guide",
+    "Career News"
    ]
   },
   {
