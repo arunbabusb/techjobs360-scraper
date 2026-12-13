@@ -1,0 +1,19 @@
+name: Dump response headers
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        default: '/jobs/'
+jobs:
+  h:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 Chrome/131.0.0.0 Mobile Safari/537.36"
+          for i in 1 2 3; do
+            echo "===== request $i"
+            curl -sI -A "$UA" --max-time 60 -w "TTFB=%{time_starttransfer}s\n" "https://www.techjobs360.com${{ inputs.path }}"
+            sleep 2
+          done
