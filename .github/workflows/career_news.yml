@@ -14,7 +14,7 @@ on:
       action:
         description: "What to do"
         type: choice
-        options: ["install", "verify", "refresh", "off"]
+        options: ["install", "verify", "refresh", "off", "rundown-now", "rundown-dry", "rundown-publish-daily", "rundown-draft-daily"]
         default: install
 
 concurrency:
@@ -44,4 +44,8 @@ jobs:
             verify)  python deploy_career_news.py --verify ;;
             refresh) python deploy_career_news.py --refresh ;;
             off)     python deploy_career_news.py --off ;;
+            rundown-now) python deploy_career_news.py --rundown-now ;;
+            rundown-dry) python deploy_career_news.py --rundown-dry ;;
+            rundown-publish-daily) python deploy_career_news.py --rundown-mode publish ;;
+            rundown-draft-daily)   python deploy_career_news.py --rundown-mode draft ;;
           esac
