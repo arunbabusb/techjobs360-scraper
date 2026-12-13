@@ -1,0 +1,41 @@
+name: PageSpeed Insights
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        default: 'https://www.techjobs360.com/jobs/'
+jobs:
+  psi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          U="https://www.googleapis.com/pagespeedonline/v5/runPagespeed?strategy=mobile&category=performance&url=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote('${{ inputs.url }}',safe=''))")"
+          curl -s --max-time 180 "$U" -o psi.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('psi.json'))
+          if 'error' in d:
+              print('ERROR', str(d['error'])[:300]); raise SystemExit
+          lr = d['lighthouseResult']
+          print('Performance score:', round(lr['categories']['performance']['score']*100))
+          for k in ['server-response-time','first-contentful-paint','largest-contentful-paint',
+                    'total-blocking-time','cumulative-layout-shift','speed-index','interactive']:
+              a = lr['audits'].get(k)
+              if a: print(f"  {k:<28} {a.get('displayValue')}")
+          print('\nTop opportunities:')
+          for k, a in lr['audits'].items():
+              d2 = a.get('details') or {}
+              ms = d2.get('overallSavingsMs') or 0
+              if ms > 150:
+                  print(f"  {round(ms):>6} ms  {a.get('title')}")
+          le = d.get('loadingExperience', {}).get('metrics')
+          if le:
+              print('\nREAL USER DATA (last 28 days):')
+              for k, v in le.items():
+                  print(f"  {k:<42} {v.get('percentile')}  ({v.get('category')})")
+          else:
+              print('\nNo real-user field data (not enough traffic yet)')
+          PY
