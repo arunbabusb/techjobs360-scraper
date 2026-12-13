@@ -712,5 +712,125 @@
   "company": "Discord",
   "title": "Staff Scaled Abuse Scientist",
   "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5024282101": {
+  "id": 192851,
+  "company": "PhysicsX",
+  "title": "Platform Support Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6251458004": {
+  "id": 192852,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader (In-vitro Pharmacology, Exploratory Sciences), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/7791687003?gh_jid=7791687003": {
+  "id": 192853,
+  "company": "Tomorrow.io",
+  "title": "GNSS Payload Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/f6cc413e-e84a-4261-9c9b-d66287173764/application": {
+  "id": 192854,
+  "company": "CuspAI",
+  "title": "Performance Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/f9536a79-5e81-4d88-be04-8a654c5082d5/application": {
+  "id": 192855,
+  "company": "Chai Discovery",
+  "title": "Data Ops",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/89039678-9741-4d0a-b99b-b2bb9f22e6c1/application": {
+  "id": 192856,
+  "company": "Neural Concept",
+  "title": "Platform Deployment Engineer - West Coast",
+  "status": "live"
+ },
+ "https://www.rightwayhealthcare.com/jobs?gh_jid=8016895003": {
+  "id": 192857,
+  "company": "Rightwayhealthcare",
+  "title": "Data Analyst III, PBM Client Success",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/glance/jobs/7528890": {
+  "id": 192858,
+  "company": "Glance",
+  "title": "Applied Scientist III - Recommendation Systems",
+  "status": "live"
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/8941875002/?gh_jid=8941875002": {
+  "id": 192859,
+  "company": "Druva",
+  "title": "Senior Billing Operations Analyst",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/e4d3b6d8-3db2-46aa-becf-0ca92f1a8799/application": {
+  "id": 192860,
+  "company": "Openai",
+  "title": "Technical Investigator, Misalignment",
+  "status": "live"
+ },
+ "https://jobs.lever.co/linkedin/dff14390-11e2-44a3-aae5-81139888685f": {
+  "id": 192861,
+  "company": "Linkedin",
+  "title": "Deauth Test",
+  "status": "live"
+ },
+ "https://jobs.dropbox.com/listing/8328489?gh_jid=8328489": {
+  "id": 192862,
+  "company": "Dropbox",
+  "title": "FDE & AI Platform Engineering Manager, Corp IT",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/skyflow/8960ebf5-ac20-4b93-b3a7-e8b8c54743c9/application": {
+  "id": 192863,
+  "company": "Skyflow",
+  "title": "Senior Software Engineer",
+  "status": "live"
+ },
+ "https://www.wave.com/en/careers/job/6241747004?gh_jid=6241747004": {
+  "id": 192864,
+  "company": "Wavemm1",
+  "title": "Product Manager - Internal Tools and AI",
+  "status": "live"
+ },
+ "https://www.observe.ai/position?gh_jid=5389451008": {
+  "id": 192865,
+  "company": "Observe.AI",
+  "title": "AI Agent Experience Designer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/atlan/c6bb032c-6ac8-4b59-915c-d59b6f3a86f8/application": {
+  "id": 192866,
+  "company": "Atlan",
+  "title": "AI Native Builder/Architect",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8476465&gh_jid=8476465": {
+  "id": 192867,
+  "company": "Elastic",
+  "title": "Senior Software Engineer - Search Engineering - Elasticsearch",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/discord/jobs/8953922002": {
+  "id": 192868,
+  "company": "Discord",
+  "title": "Senior Developer Advocate, Gaming Advertising",
+  "status": "live"
+ },
+ "http://www.squarespace.com/about/careers?gh_jid=8472759": {
+  "id": 192869,
+  "company": "Squarespace",
+  "title": "Senior Software Engineer Backend, Database",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/PostHog/1464036f-94d5-4dbd-aef8-fe99246a26d4/application": {
+  "id": 192870,
+  "company": "Posthog",
+  "title": "Site Reliability Engineer (US - Pacific/mountain time)",
+  "status": "live"
  }
 }
