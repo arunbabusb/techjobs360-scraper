@@ -55,6 +55,8 @@ from techjobs360_pipeline import WP_URL, log, wp_headers
 GUIDES = [
     "ultimate-tech-resume-guide-beat-ats-algorithms-2026",
     "in-hand-salary-vs-ctc-breakdown-india-tax-slabs-2026",
+    # 14 Dec 2026: the daily article bot posted this twice (curly-apostrophe title mismatch, fixed).
+    "system-design-interviews-a-beginner-s-framework-that-works",
 ]
 MAX_SUFFIX = 40
 

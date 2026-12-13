@@ -148,8 +148,15 @@ def published_titles():
     return titles
 
 
+def norm(title):
+    """WordPress stores titles with curly quotes ("Beginner&#8217;s"); TOPICS use straight ones.
+    Without this a topic with an apostrophe never counted as published and was posted again every day."""
+    t = html.unescape(title).replace("\u2019", "'").replace("\u2018", "'").replace("\u201c", '"').replace("\u201d", '"')
+    return " ".join(t.split()).lower()
+
+
 def pick_topic(posts, force_title=""):
-    done = {html.unescape(p["title"]["rendered"]).strip().lower() for p in posts}
+    done = {norm(p["title"]["rendered"]) for p in posts}
     if force_title:
         for cl in ORDER:
             for t in TOPICS[cl][2]:
@@ -159,14 +166,14 @@ def pick_topic(posts, force_title=""):
     # The cluster after the one last published, skipping clusters with nothing left.
     last = None
     for p in sorted(posts, key=lambda p: p["date"], reverse=True):
-        t = html.unescape(p["title"]["rendered"]).strip().lower()
-        last = next((cl for cl in ORDER if any(x[0].lower() == t for x in TOPICS[cl][2])), None)
+        t = norm(p["title"]["rendered"])
+        last = next((cl for cl in ORDER if any(norm(x[0]) == t for x in TOPICS[cl][2])), None)
         if last:
             break
     start = (ORDER.index(last) + 1) if last else 0
     for i in range(len(ORDER)):
         cl = ORDER[(start + i) % len(ORDER)]
-        left = [t for t in TOPICS[cl][2] if t[0].lower() not in done]
+        left = [t for t in TOPICS[cl][2] if norm(t[0]) not in done]
         if left:
             return cl, left[0]
     return None, None
