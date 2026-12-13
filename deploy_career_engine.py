@@ -7,7 +7,7 @@
 --mode X  : draft | publish | off
 --log     : print the engine's own log
 """
-import argparse, json, os, sys, time
+import argparse, json, os, re, sys, time
 import requests
 import career_articles as ca
 
@@ -44,6 +44,28 @@ def site_ok():
     return True
 
 
+GUIDE = "/system-design-interviews-a-beginner-s-framework-that-works/"
+
+
+def purge_guides():
+    """Ask LiteSpeed to drop its cache so guides pick up the new script (best effort)."""
+    try:
+        requests.post(f"{WP}/wp-json/litespeed/v1/purge_all", auth=AUTH, headers=UA, timeout=30)
+    except requests.RequestException as e:
+        print(f"  cache purge not available ({type(e).__name__}); pages refresh as the cache expires")
+
+def guide_ok(ver):
+    """A career guide still loads and carries the new script version."""
+    try:
+        r = requests.get(WP + GUIDE, params={"tjv": int(time.time())}, headers=UA, timeout=90)
+        ok = r.status_code == 200 and "</html>" in r.text.lower() and "critical error" not in r.text.lower()
+        has = f'data-v="{ver}"' in r.text if ver else "tj360-ui-js" in r.text
+    except requests.RequestException:
+        ok = has = False
+    print(f"  guide page: {'OK' if ok else 'PROBLEM'}; script v{ver}: {'found' if has else 'NOT found'}")
+    return ok and has
+
+
 def main():
     ap = argparse.ArgumentParser()
     for f in ("install", "dry", "now", "log", "install-ui"):
@@ -73,15 +95,24 @@ def main():
             return 1
         NAME2 = "TJ360 Article Interactivity"
         code = open("server_engine/tj360_article_ui.php", encoding="utf-8").read().split("<?php", 1)[-1]
+        ver = (re.search(r'data-v="([^"]+)"', code) or [None, ""])[1]
         ex = next((s for s in (api("GET", "/code-snippets/v1/snippets") or []) if s.get("name") == NAME2), None)
-        body = {"name": NAME2, "code": code, "scope": "front-end", "active": True, "desc": "Interactive career guides: progress bar, contents, FAQ, checklists."}
+        prev = {"code": ex["code"], "active": bool(ex.get("active"))} if ex else None
+        body = {"name": NAME2, "code": code, "scope": "front-end", "active": True, "desc": "Interactive career guides: contents, step cards, scripts, tools, FAQ, checklists."}
         s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body)
         if not s.get("active"):
             s = api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": True})
-        print(f"UI snippet #{s['id']} active={s.get('active')} err={str(s.get('code_error') or '')[:300]}")
+        print(f"UI snippet #{s['id']} v{ver} active={s.get('active')} err={str(s.get('code_error') or '')[:300]}")
+        purge_guides()
         time.sleep(5)
-        if not site_ok():
-            api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False}); print("UI switched OFF"); return 1
+        if not (site_ok() and guide_ok(ver)):
+            if prev:
+                api("POST", f"/code-snippets/v1/snippets/{s['id']}", prev)
+                purge_guides()
+                print("UI check failed: previous version restored")
+            else:
+                api("POST", f"/code-snippets/v1/snippets/{s['id']}", {"active": False}); print("UI check failed: switched OFF")
+            return 1
     if a.mode:
         print(api("POST", "/tj360/v1/career", {"action": "mode", "mode": a.mode}))
     if a.dry or a.now:
