@@ -1511,7 +1511,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical Design Specialist",
-  "v": 3
+  "v": 4
  },
  "list_AAABoEwwgpr7smpYapZMPKgR": {
   "listing": 188067,
@@ -1520,7 +1520,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical Test Automation Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABoF6Jhh_gEMICBt9PQoR0": {
   "listing": 190422,
@@ -1576,6 +1576,15 @@
   "title": "Bilingual Chinese Generalist Expert \u2014 AI Safety",
   "v": 4
  },
+ "list_AAABoGolujPeojikHWRLCaH-": {
+  "listing": 192752,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Bilingual Spanish Generalist Expert \u2014 AI Safety",
+  "v": 4
+ },
  "list_AAABoGvWRUT2estOlP9J4o1I": {
   "listing": 188279,
   "post": 188277,
@@ -1583,7 +1592,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Survey Research & Consumer Insights Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJf7our4yArt1RZFnIec": {
   "listing": 188647,
@@ -1592,7 +1601,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Excel Expert \u2014 General",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJf8KuWQJj-RjEBPibPw": {
   "listing": 188769,
@@ -1601,7 +1610,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Excel Expert \u2014 Finance",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgYdke25i__9elOAaFG": {
   "listing": 188139,
@@ -1610,7 +1619,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Inventor Professional on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgjQYnM_TpzFYBFarRo": {
   "listing": 187784,
@@ -1619,7 +1628,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Visual Studio Code on macOS - Code",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgk59Ut_nllXvdLfqET": {
   "listing": 187781,
@@ -1628,7 +1637,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - PyCharm on macOS - Code",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgk9ki2WVxQqaREbK2c": {
   "listing": 187778,
@@ -1637,7 +1646,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Android Studio on macOS - Code",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJglBEavX4Se3gNNkaI6": {
   "listing": 188082,
@@ -1646,7 +1655,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Quartus II on Windows - Code",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJglE3JYEeYxjXNIVqx5": {
   "listing": 187775,
@@ -1655,7 +1664,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - VMware Fusion on macOS - Code",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgm-80LGK_vet9Hy7mI": {
   "listing": 190841,
@@ -1727,7 +1736,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - AutoCAD Mechanical - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqNtzoVh5hqmtEQLnu": {
   "listing": 188133,
@@ -2756,6 +2765,87 @@
   "title": "(US Only) iPhone Users: Earn Money for Sharing Your Fitness Data",
   "v": 3
  },
+ "list_AAABoXlvyUH1tzlT-IpJg6wm": {
+  "listing": 192751,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "French Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlxQ1_U0AdHynRKwpJ2": {
+  "listing": 192750,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlxYDftYp_n8FROgpw8": {
+  "listing": 192749,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Portuguese Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlxes1TY58ozMJMQpjn": {
+  "listing": 192748,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "German Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlxmGVod2040vVGaYCZ": {
+  "listing": 192747,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Russian Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlyK9PwfCExhuBHMY1G": {
+  "listing": 192746,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Turkish Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlyRHc9GXoJIl5D2ZLc": {
+  "listing": 192745,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Arabic Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlygrOU-ta0mvZC0qz9": {
+  "listing": 192744,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Chinese Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlytUOfloSDF6JPw4yP": {
+  "listing": 192742,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Japanese Linguistic Experts",
+  "v": 4
+ },
  "list_AAABoXuE96XzQVNYx-VDPpQa": {
   "listing": 190419,
   "post": null,
@@ -3234,6 +3324,15 @@
   "src": "mercor",
   "status": "live",
   "title": "English (New Zealand) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVEHAaAjmbH4iJCT7ME": {
+  "listing": 192753,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "mercor",
+  "status": "live",
+  "title": "Swahili Linguistic Expert",
   "v": 4
  },
  "list_AAABodda7rBOuu8-efdMp5zh": {
@@ -4097,6 +4196,15 @@
   "src": "terac",
   "status": "live",
   "title": "Product Managers: Paid Assessment for AI Training",
+  "v": 4
+ },
+ "tr:DAk-N3Ta5toET7mh": {
+  "listing": 192743,
+  "post": null,
+  "published": "2026-12-13",
+  "src": "terac",
+  "status": "live",
+  "title": "US-Based CPAs: Paid AI Training for Accounting Tasks",
   "v": 4
  },
  "tr:DD1yZ44NtSwmheGu": {
