@@ -1,0 +1,26 @@
+name: Verify Cloudflare cache rule
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 Chrome/131 Mobile Safari/537.36"
+          g () { curl -s -D - -o /dev/null -A "$UA" --max-time 60 -w "TTFB=%{time_starttransfer}s\n" "$@" | grep -iE "cf-cache-status|^age:|TTFB" | tr '\n' ' '; echo; }
+          echo "--- anonymous homepage (x3)"
+          for i in 1 2 3; do g "https://www.techjobs360.com/"; sleep 1; done
+          echo "--- anonymous jobs page"
+          for i in 1 2; do g "https://www.techjobs360.com/jobs/"; sleep 1; done
+          echo "--- a job detail page"
+          U=$(curl -s -A "$UA" https://www.techjobs360.com/jobs/ | grep -o 'https://www.techjobs360.com/job/[a-z0-9-]*/' | head -1)
+          echo "    $U"
+          for i in 1 2; do g "$U"; sleep 1; done
+          echo "--- SIMULATED LOGGED-IN (must be DYNAMIC = not cached)"
+          for i in 1 2; do g -H "Cookie: wordpress_logged_in_abc123=arun%7Ctest" "https://www.techjobs360.com/"; sleep 1; done
+          echo "--- wp-admin (must be DYNAMIC)"
+          g "https://www.techjobs360.com/wp-admin/"
+          echo "--- wp-login (must be DYNAMIC)"
+          g "https://www.techjobs360.com/wp-login.php"
