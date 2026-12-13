@@ -163,7 +163,7 @@ For details on customizing:
 - Budget management
 - Cost optimization
 
-See **[APIFY_INTEGRATION.md](./APIFY_INTEGRATION.md)**
+See **[APIFY_INTEGRATION.md](./docs/apify/APIFY_INTEGRATION.md)**
 
 ## Costs
 
@@ -182,7 +182,7 @@ See **[APIFY_INTEGRATION.md](./APIFY_INTEGRATION.md)**
 - Reduce `APIFY_MAX_JOBS` from 35 to 20 → 43% savings
 - Target only essential ATS platforms → 20-40% savings
 
-See [Cost Optimization](./APIFY_INTEGRATION.md#cost-optimization) in Apify docs.
+See [Cost Optimization](./docs/apify/APIFY_INTEGRATION.md#cost-optimization) in Apify docs.
 
 ## Architecture
 
@@ -205,7 +205,7 @@ Uses Apify's **fantastic-jobs** actor for enterprise ATS:
 - Phenom
 - CSoD, Eightfold, JobVite
 
-See [APIFY_INTEGRATION.md](./APIFY_INTEGRATION.md) for full details.
+See [APIFY_INTEGRATION.md](./docs/apify/APIFY_INTEGRATION.md) for full details.
 
 ### Publishing: `techjobs360_pipeline.py`
 Publishes jobs to WordPress:
@@ -224,7 +224,7 @@ Publishes jobs to WordPress:
 | `techjobs360_pipeline.py` | WordPress publisher |
 | `discover_ats_boards.py` | Scans for new ATS boards to add |
 | `.github/workflows/scrape_jobs.yml` | GitHub Actions workflow |
-| `APIFY_INTEGRATION.md` | Detailed Apify setup & configuration |
+| `docs/apify/APIFY_INTEGRATION.md` | Detailed Apify setup & configuration |
 
 ## Monitoring
 
@@ -246,7 +246,7 @@ If `INDEXNOW_KEY` is set:
 ### Apify Not Working
 1. Verify `APIFY_TOKEN` is set correctly
 2. Check Apify account credit balance
-3. See [Troubleshooting](./APIFY_INTEGRATION.md#monitoring--troubleshooting)
+3. See [Troubleshooting](./docs/apify/APIFY_INTEGRATION.md#monitoring--troubleshooting)
 
 ### No Jobs Published
 1. Run with `--dry-run` to check collection
@@ -270,7 +270,7 @@ Found a bug? Missing a platform? Have ideas?
 
 - **Issues & Questions:** GitHub Issues
 - **Setup Help:** See setup section above
-- **Apify-specific:** See [APIFY_INTEGRATION.md](./APIFY_INTEGRATION.md)
+- **Apify-specific:** See [APIFY_INTEGRATION.md](./docs/apify/APIFY_INTEGRATION.md)
 
 ## License
 
