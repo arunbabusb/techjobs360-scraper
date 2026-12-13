@@ -1,8 +1,28 @@
-"""Temporary read-only check of the Off-Campus page."""
-import re, time, html, requests
+"""Temporary read-only audit of every public category page."""
+import re
+import time
+
+import requests
+
 from job_quality import UA, WP
-r = requests.get(f"{WP}/category/off-campus-drives-2026/?v={int(time.time())}", headers=UA, timeout=90)
-print("OC|HTTP", r.status_code, "count", re.findall(r'tj360c-count">([\d,]+)', r.text))
-for t, rest in re.findall(r'<h2 class="tj360c-title"><a [^>]*>(.*?)</a></h2>(.{0,600}?)</article>', r.text, re.S)[:30]:
-    m = re.findall(r"<strong>(.*?)</strong>|(\d+ (?:m|h|d|w) ago)", rest)
-    print("OC|", html.unescape(t)[:60], "|", " ".join(a or b for a, b in m))
+
+
+def get(url):
+    for _ in range(3):
+        r = requests.get(url, headers=UA, timeout=90)
+        if r.status_code < 500:
+            return r
+        time.sleep(15)
+    return r
+
+
+for kind in ("categories", "job-categories"):
+    terms = get(f"{WP}/wp-json/wp/v2/{kind}?per_page=100&_fields=slug,count,link").json()
+    for t in terms:
+        if kind == "job-categories" and not t.get("count"):
+            continue
+        r = get(t["link"] + f"?v={int(time.time())}")
+        ages = re.findall(r"(\d+ (?:m|h|d|w) ago)", r.text)[:2]
+        n = re.search(r'tj360c-count">([\d,]+) listing', r.text)
+        print(f"AUDIT|{kind}|{t['slug']}|{r.status_code}|count={t.get('count')}|shown={n.group(1) if n else '-'}|{ages}")
+        time.sleep(1.5)
