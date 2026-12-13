@@ -1,4 +1,4 @@
-"""Temporary read-only audit of every public category page."""
+"""Temporary read-only look at a few pages."""
 import re
 import time
 
@@ -6,23 +6,10 @@ import requests
 
 from job_quality import UA, WP
 
-
-def get(url):
-    for _ in range(3):
-        r = requests.get(url, headers=UA, timeout=90)
-        if r.status_code < 500:
-            return r
-        time.sleep(15)
-    return r
-
-
-for kind in ("categories", "job-categories"):
-    terms = get(f"{WP}/wp-json/wp/v2/{kind}?per_page=100&_fields=slug,count,link").json()
-    for t in terms:
-        if kind == "job-categories" and not t.get("count"):
-            continue
-        r = get(t["link"] + f"?v={int(time.time())}")
-        ages = re.findall(r"(\d+ (?:m|h|d|w) ago)", r.text)[:2]
-        n = re.search(r'tj360c-count">([\d,]+) listing', r.text)
-        print(f"AUDIT|{kind}|{t['slug']}|{r.status_code}|count={t.get('count')}|shown={n.group(1) if n else '-'}|{ages}")
-        time.sleep(1.5)
+for path in ("/job-category/engineering-management/", "/job-category/product-management-product-design-2/",
+             "/category/tcs-jobs/", "/category/cognizant-jobs/", "/category/frontend-developer/"):
+    r = requests.get(WP + path + f"?v={int(time.time())}", headers=UA, timeout=90, allow_redirects=False)
+    print(f"AUDIT|{path}|{r.status_code}|{r.headers.get('location')}|len={len(r.text)}")
+    t = re.sub(r"\s+", " ", re.sub(r"<script.*?</script>|<style.*?</style>|<[^>]+>", " ", r.text, flags=re.S))
+    print("AUDIT|TEXT|" + t[200:900])
+    print("AUDIT|JOBS|", len(re.findall(r'/job/', r.text)), re.findall(r'tj360c-count[^>]*>[^<]*', r.text)[:2], re.findall(r'(\d+ (?:m|h|d|w) ago)', r.text)[:3])
