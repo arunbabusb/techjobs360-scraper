@@ -592,5 +592,125 @@
   "company": "Connectwise",
   "title": "Software Support Specialist I-1",
   "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5026120101": {
+  "id": 192790,
+  "company": "PhysicsX",
+  "title": "Senior/Principal Machine Learning Engineer (Aerospace Manufacturing)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6251464004": {
+  "id": 192791,
+  "company": "Isomorphic Labs",
+  "title": "Research Investigator / Senior Research Investigator (In-vitro Pharmacology, Exploratory Sciences), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/7812554003?gh_jid=7812554003": {
+  "id": 192792,
+  "company": "Tomorrow.io",
+  "title": "Senior DevOps Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/45a4c269-97dc-4f65-bd82-23bb2724b518/application": {
+  "id": 192793,
+  "company": "CuspAI",
+  "title": "Platform Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/9cc94a28-cac9-48a4-a44c-685a870b6288/application": {
+  "id": 192794,
+  "company": "Chai Discovery",
+  "title": "Scientist, Protein Design",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/3af0f323-7372-465b-bf80-a5b2230cedf5/application": {
+  "id": 192795,
+  "company": "Neural Concept",
+  "title": "HPC and CAE Owner",
+  "status": "live"
+ },
+ "https://www.rightwayhealthcare.com/jobs?gh_jid=8228758003": {
+  "id": 192796,
+  "company": "Rightwayhealthcare",
+  "title": "Analyst, Underwriting",
+  "status": "live"
+ },
+ "https://jobs.lever.co/includedhealth/9b76562f-8355-4d20-8e15-48feefe1ce93": {
+  "id": 192797,
+  "company": "Includedhealth",
+  "title": "Analyst, Client Analytics",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/glance/jobs/8413106": {
+  "id": 192798,
+  "company": "Glance",
+  "title": "Senior Analyst- Ad Monetization",
+  "status": "live"
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/7775798002/?gh_jid=7775798002": {
+  "id": 192799,
+  "company": "Druva",
+  "title": "Senior Staff Software Engineer (Distributed Filesystem)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/72d52104-0c6c-4d2a-a2b3-4abbeb22e7fb/application": {
+  "id": 192800,
+  "company": "Openai",
+  "title": "Cyber Partner Applied AI Architect",
+  "status": "live"
+ },
+ "https://jobs.lever.co/linkedin/6bc701c0-8652-4bd6-8cce-4a8de0031f3f": {
+  "id": 192801,
+  "company": "Linkedin",
+  "title": "TEst",
+  "status": "live"
+ },
+ "https://jobs.dropbox.com/listing/8328492?gh_jid=8328492": {
+  "id": 192802,
+  "company": "Dropbox",
+  "title": "FDE & AI Platform Engineering Manager, Corp IT",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/skyflow/eed2c8bf-cb27-45ca-8d4a-add5d5d992b3/application": {
+  "id": 192803,
+  "company": "Skyflow",
+  "title": "Head of Security Operations",
+  "status": "live"
+ },
+ "https://www.wave.com/en/careers/job/6261225004?gh_jid=6261225004": {
+  "id": 192804,
+  "company": "Wavemm1",
+  "title": "Senior IT IAM Engineer",
+  "status": "live"
+ },
+ "https://www.observe.ai/position?gh_jid=5457986008": {
+  "id": 192805,
+  "company": "Observe.AI",
+  "title": "Technical Support Engineer - 3",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/entropik/90975162": {
+  "id": 192807,
+  "company": "Entropik",
+  "title": "Android Developer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/atlan/dbb8cec5-f9b8-46af-bbbe-9638c5646638/application": {
+  "id": 192808,
+  "company": "Atlan",
+  "title": "AI Native Builder - Frontend",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8469190&gh_jid=8469190": {
+  "id": 192809,
+  "company": "Elastic",
+  "title": "Principal Infrastructure Architect, Curriculum (Platform Engineering)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/discord/jobs/8942653002": {
+  "id": 192810,
+  "company": "Discord",
+  "title": "Staff Scaled Abuse Scientist",
+  "status": "live"
  }
 }

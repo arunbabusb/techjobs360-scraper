@@ -201,7 +201,7 @@
   "id": 192051,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Quality Intern - BQMS",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.dropbox.com/listing/8471857?gh_jid=8471857": {
   "id": 192053,
@@ -291,7 +291,7 @@
   "id": 192068,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Quality Intern - Project",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8335925": {
   "id": 192069,
@@ -327,7 +327,7 @@
   "id": 192250,
   "company": "Boschgroup",
   "title": "Hardware Internship for High Perform Computing Platform",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8358205": {
   "id": 192251,
@@ -399,7 +399,7 @@
   "id": 192262,
   "company": "Boschgroup",
   "title": "Internship in Web App Development for Cloud-Based Manufacturing Tools",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8358246": {
   "id": 192263,
@@ -597,6 +597,150 @@
   "id": 192586,
   "company": "Agoda",
   "title": "[Summer Internship 2027] Back-end Internship BKK, GPT Tools",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8140217": {
+  "id": 192811,
+  "company": "Pinterest",
+  "title": "UX Quantitative Research Intern (USA)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8241260": {
+  "id": 192812,
+  "company": "Stripe",
+  "title": "High School Internship, Software Engineering (Summer 2027)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335899": {
+  "id": 192813,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] CEG Data Analytics Intern (Bangkok Based)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8767697002?gh_jid=8767697002": {
+  "id": 192814,
+  "company": "Lyft",
+  "title": "Data Science Intern, Algorithms (Summer 2027 - Toronto)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8186442": {
+  "id": 192815,
+  "company": "Stripe",
+  "title": "Financial Data Analyst Intern, Technical Operations",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335897": {
+  "id": 192816,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] CEG Project Management Intern - Commercial (Non-technical) (Bangkok Based)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8767710002?gh_jid=8767710002": {
+  "id": 192817,
+  "company": "Lyft",
+  "title": "Software Engineer Intern, Backend (Summer 2027 - Toronto)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8186367": {
+  "id": 192818,
+  "company": "Stripe",
+  "title": "Integration Reliability Engineer Intern, Technical Operations",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335898": {
+  "id": 192819,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] CEG Project Management Intern, Technical (Bangkok Based)",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8797819002?gh_jid=8797819002": {
+  "id": 192820,
+  "company": "Lyft",
+  "title": "Software Engineer Intern, Frontend (Summer 2027)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8212517": {
+  "id": 192821,
+  "company": "Stripe",
+  "title": "Software Engineer, Early Career \u2014 Immediate Start",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335927": {
+  "id": 192822,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] Data Platform Intern, Devops",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8797859002?gh_jid=8797859002": {
+  "id": 192823,
+  "company": "Lyft",
+  "title": "Software Engineer Intern, Fullstack (Summer 2027 - Toronto)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130883": {
+  "id": 192824,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335922": {
+  "id": 192825,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] Full-stack Internship BKK",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8802332002?gh_jid=8802332002": {
+  "id": 192826,
+  "company": "Lyft",
+  "title": "Software Engineer Intern, Machine Learning (Summer 2027 - Toronto)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130867": {
+  "id": 192827,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8335924": {
+  "id": 192828,
+  "company": "Agoda",
+  "title": "[Summer Internship 2027] Supply Full-stack Internship BKK",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8797069002?gh_jid=8797069002": {
+  "id": 192829,
+  "company": "Lyft",
+  "title": "UX Research Intern (Summer 2027)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130807": {
+  "id": 192830,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130805": {
+  "id": 192831,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern (Summer)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8128745": {
+  "id": 192832,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern (Summer)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8130927": {
+  "id": 192833,
+  "company": "Stripe",
+  "title": "Software Engineer, New Grad - Frontend",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8097801": {
+  "id": 192834,
+  "company": "Stripe",
+  "title": "Software Engineer, Intern (Summer or Winter)",
   "status": "live"
  }
 }
