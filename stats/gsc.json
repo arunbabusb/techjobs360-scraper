@@ -1,31 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-11-11",
- "end": "2026-12-08",
+ "start": "2026-11-13",
+ "end": "2026-12-10",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
-  "clicks": 15,
-  "impressions": 45,
-  "ctr": 0.3333
+  "clicks": 16,
+  "impressions": 50,
+  "ctr": 0.32
  },
  "daily": [
-  {
-   "date": "2026-11-11",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 5
-  },
-  {
-   "date": "2026-11-12",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
   {
    "date": "2026-11-13",
    "clicks": 0,
@@ -207,6 +193,20 @@
    "impressions": 4,
    "ctr": 0.5,
    "position": 31.8
+  },
+  {
+   "date": "2026-12-09",
+   "clicks": 1,
+   "impressions": 6,
+   "ctr": 0.1667,
+   "position": 29.2
+  },
+  {
+   "date": "2026-12-10",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "top_queries": [
@@ -265,15 +265,22 @@
    "impressions": 3,
    "ctr": 0,
    "position": 80.7
+  },
+  {
+   "query": "technojobs",
+   "clicks": 0,
+   "impressions": 4,
+   "ctr": 0,
+   "position": 42.2
   }
  ],
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 15,
-   "impressions": 44,
-   "ctr": 0.3409,
-   "position": 27.2
+   "clicks": 16,
+   "impressions": 49,
+   "ctr": 0.3265,
+   "position": 27.9
   },
   {
    "page": "https://techjobs360.com/",
@@ -344,10 +351,10 @@
   },
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-12-10T07:58:58.008Z",
-   "errors": "1",
+   "last_downloaded": "2026-12-13T10:52:33.076Z",
+   "errors": "0",
    "warnings": "0",
-   "submitted": 4433,
+   "submitted": 5126,
    "indexed": 0
   }
  ],
