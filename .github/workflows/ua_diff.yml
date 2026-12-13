@@ -4,6 +4,8 @@ permissions:
 on:
   workflow_dispatch:
     inputs:
+      host:
+        default: 'www.techjobs360.com'
       paths:
         default: '/ /jobs/'
 jobs:
@@ -16,8 +18,8 @@ jobs:
           D="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
           M="Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
           for P in $PATHS; do
-            curl -s -A "$D" --max-time 90 "https://www.techjobs360.com$P" -o d.html
-            curl -s -A "$M" --max-time 90 "https://www.techjobs360.com$P" -o m.html
+            curl -s -A "$D" --max-time 90 "https://${{ inputs.host }}$P" -o d.html
+            curl -s -A "$M" --max-time 90 "https://${{ inputs.host }}$P" -o m.html
             echo "=== $P"
             echo "  desktop bytes: $(wc -c < d.html)   sha: $(sha256sum d.html | cut -c1-16)"
             echo "  mobile  bytes: $(wc -c < m.html)   sha: $(sha256sum m.html | cut -c1-16)"
