@@ -60,6 +60,22 @@ TECH = re.compile(r"(?i)\b(software|developer|engineer(?:ing)?|data|cloud|devops
                   r"maintenance|quality|reliability|automation|robotics|aerospace|automotive)\b")
 
 
+ROLES_LEDGER = "roles_world_ledger.json"
+# --roles lane: product and engineering-management roles, each filed under its own category page.
+ROLE_CATEGORIES = [
+    (re.compile(r"(?i)\b(product manager|product management|product owner|product designer)\b"),
+     ("Product Management", "product-management-product-design-2")),
+    (re.compile(r"(?i)\bengineering manager\b|\b(?:director|head|vp),? (?:of )?engineering\b|"
+                r"\bmanager,? (?:software |platform )?engineering\b"),
+     ("Engineering Management", "engineering-management")),
+]
+
+
+def role_categories(title):
+    role = title.lower().rsplit(" at ", 1)[0]
+    return [c for rx, c in ROLE_CATEGORIES if rx.search(role)]
+
+
 def entry_level(title):
     return bool(ENTRY.search(title) and TECH.search(title) and not SENIOR.search(title) and not NON_TECH.search(title))
 
@@ -188,7 +204,7 @@ def publish(j, cats):
 
 def prune(apply):
     """Draft listings this lane published that are not technical roles."""
-    for ledger_file in (LEDGER, OFFCAMPUS_LEDGER):
+    for ledger_file in (LEDGER, OFFCAMPUS_LEDGER, ROLES_LEDGER):
         ledger = load(ledger_file, {})
         bad = [(u, e) for u, e in ledger.items()
                if e.get("status") == "live" and not tech_role(e.get("title", ""))]
@@ -215,21 +231,28 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--offcampus", action="store_true")
+    ap.add_argument("--roles", action="store_true",
+                    help="product and engineering-management roles from every known board")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--prune", action="store_true",
                     help="draft already-published roles that fail the current technical test")
     args = ap.parse_args()
     if args.prune:
         return prune(args.apply)
+    wide = args.offcampus or args.roles  # read every board, skip roles already on the site
     limit = args.limit or (int(os.getenv("TJ360_OFFCAMPUS_LIMIT", "25")) if args.offcampus
+                           else int(os.getenv("TJ360_ROLES_LIMIT", "20")) if args.roles
                            else int(os.getenv("TJ360_WORLD_LIMIT", "20")))
 
-    ledger_file = OFFCAMPUS_LEDGER if args.offcampus else LEDGER
+    ledger_file = OFFCAMPUS_LEDGER if args.offcampus else ROLES_LEDGER if args.roles else LEDGER
     ledger = load(ledger_file, {})
-    listed = set(ledger) | set(load(LEDGER if args.offcampus else OFFCAMPUS_LEDGER, {}))  # no role twice
-    on_site = titles_on_site() if args.offcampus else set()
+    listed = set(ledger)
+    for other in (LEDGER, OFFCAMPUS_LEDGER, ROLES_LEDGER):  # no role twice
+        if other != ledger_file:
+            listed |= set(load(other, {}))
+    on_site = titles_on_site() if wide else set()
     queues = []
-    for c in boards(args.offcampus):
+    for c in boards(wide):
         rows = ATS_ADAPTERS[c["ats"]](c["token"])
         if rows is None:
             log(f"{c['name']}: board not read; its pages are left as they are.")
@@ -237,6 +260,8 @@ def main():
         jobs = jobs_from(c["name"], rows)
         if args.offcampus:
             jobs = [j for j in jobs if entry_level(j["title"])]
+        elif args.roles:
+            jobs = [j for j in jobs if role_categories(j["title"])]
         open_urls = {(r.get("apply_url") or "").strip() for r in rows}
         new = [j for j in jobs if j["key"] not in listed
                and norm_title(f"{j['title']} at {j['company']}") not in on_site]
@@ -259,6 +284,8 @@ def main():
     if args.apply and batch:
         cats = [category_id()] + ([category_id("Fresher", "fresher")] if args.offcampus else [])
     for j in batch:
+        if args.apply and args.roles:
+            cats = [category_id()] + [category_id(n, sl) for n, sl in role_categories(j["title"])]
         if not args.apply:
             log(f"[DRY] {j['company']:18} {j['title'][:60]:60} {j['location'][:40]}")
             continue
