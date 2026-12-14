@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-14T03:32:50+00:00",
+ "checked_at": "2026-12-14T03:35:16+00:00",
  "live": 3607,
- "to_tidy": 357,
+ "to_tidy": 340,
  "changed": [],
  "dry_run": true,
  "sample": [
@@ -131,16 +131,6 @@
    "new": "Bangalore, India"
   },
   {
-   "id": 192261,
-   "old": "DE-Berlin-Trion Building",
-   "new": "Trion Building, Berlin, Germany"
-  },
-  {
-   "id": 192249,
-   "old": "PL-Warsaw-Lixa C",
-   "new": "Lixa C, Warsaw, Poland"
-  },
-  {
    "id": 192110,
    "old": "HYDERABAD",
    "new": "Hyderabad"
@@ -149,16 +139,6 @@
    "id": 192105,
    "old": "hosur road bangalore, in",
    "new": "Hosur Road Bangalore, India"
-  },
-  {
-   "id": 192067,
-   "old": "PL-Warsaw-Lixa C",
-   "new": "Lixa C, Warsaw, Poland"
-  },
-  {
-   "id": 192050,
-   "old": "PL-Warsaw-Lixa C",
-   "new": "Lixa C, Warsaw, Poland"
   },
   {
    "id": 191994,
@@ -204,6 +184,164 @@
    "id": 191572,
    "old": "ONSITE",
    "new": "Onsite"
+  },
+  {
+   "id": 191318,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191317,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191316,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191315,
+   "old": "Kolkata, in",
+   "new": "Kolkata, India"
   }
+ ],
+ "distinct": [
+  [
+   "BANGALORE",
+   "Bangalore"
+  ],
+  [
+   "Bangalore, in",
+   "Bangalore, India"
+  ],
+  [
+   "Bengaluru Urban, in",
+   "Bengaluru Urban, India"
+  ],
+  [
+   "Bengaluru, in",
+   "Bengaluru, India"
+  ],
+  [
+   "Chennai, in",
+   "Chennai, India"
+  ],
+  [
+   "Coimbatore, in",
+   "Coimbatore, India"
+  ],
+  [
+   "Gurgaon, in",
+   "Gurgaon, India"
+  ],
+  [
+   "HYBRID",
+   "Hybrid"
+  ],
+  [
+   "HYDERABAD",
+   "Hyderabad"
+  ],
+  [
+   "Hyderabad, in",
+   "Hyderabad, India"
+  ],
+  [
+   "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "Gurugram, Haryana, India"
+  ],
+  [
+   "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
+   "Bangalore, KA, India"
+  ],
+  [
+   "IN-MH-MUMBAI-HIRANANDANI BUSINESS PARK POWAI",
+   "Mumbai, MH, India"
+  ],
+  [
+   "IN-Maharashtra-Pune-7th Floor, Tower 1 & 2, Phoenix Millenium Towers S No. 132, ",
+   "Pune, Maharashtra, India"
+  ],
+  [
+   "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolida",
+   "Coimbatore, Tamil Nadu, India"
+  ],
+  [
+   "JAIPUR, in",
+   "JAIPUR, India"
+  ],
+  [
+   "Jaipur, in",
+   "Jaipur, India"
+  ],
+  [
+   "Kolkata, in",
+   "Kolkata, India"
+  ],
+  [
+   "Mumbai, in",
+   "Mumbai, India"
+  ],
+  [
+   "NOIDA",
+   "Noida"
+  ],
+  [
+   "NYC OR REMOTE",
+   "Nyc Or Remote"
+  ],
+  [
+   "ONSITE",
+   "Onsite"
+  ],
+  [
+   "Pune, in",
+   "Pune, India"
+  ],
+  [
+   "REMOTE",
+   "Remote"
+  ],
+  [
+   "REMOTE US",
+   "Remote Us"
+  ],
+  [
+   "Sanand Ahmedabad, in",
+   "Sanand Ahmedabad, India"
+  ],
+  [
+   "US-CA-Menlo Park",
+   "Menlo Park, CA, United States"
+  ],
+  [
+   "US-CO-Denver",
+   "Denver, CO, United States"
+  ],
+  [
+   "US-WA-Bellevue",
+   "Bellevue, WA, United States"
+  ],
+  [
+   "bangalore, in",
+   "Bangalore, India"
+  ],
+  [
+   "bengaluru, in",
+   "Bengaluru, India"
+  ],
+  [
+   "coimbatore, in",
+   "Coimbatore, India"
+  ],
+  [
+   "hosur road bangalore, in",
+   "Hosur Road Bangalore, India"
+  ],
+  [
+   "pune, in",
+   "Pune, India"
+  ]
  ]
 }
