@@ -10,8 +10,14 @@
 #tjc-inhand .ih-tile .v{font-size:21px;font-weight:800;color:#0f172a;line-height:1.25;margin:4px 0}
 #tjc-inhand .ih-tile2 .v{color:#1d4ed8}
 #tjc-inhand .ih-tile .s{font-size:13px;color:#475569}
-#tjc-inhand .ih-rate{font-size:12.5px;color:#64748b;margin:-4px 0 10px}
+#tjc-inhand.tjc p.ih-rate{font-size:12.5px!important;color:#64748b!important;margin:-4px 0 10px!important}
 #tjc-inhand .ih-range{padding:0;accent-color:#15803d;height:28px}
+#tjc-inhand .ih-slabs{display:grid;grid-template-columns:1fr;gap:14px;margin:0 0 12px}
+@media(min-width:700px){#tjc-inhand .ih-slabs{grid-template-columns:1fr 1fr}}
+#tjc-inhand .ih-slab{border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;background:#fff}
+#tjc-inhand .ih-slab table{margin:0 0 12px}
+#tjc-inhand .ih-slab .tjc-tag{margin-left:6px;vertical-align:2px}
+#tjc-inhand.tjc p.ih-both{font-size:14.5px!important;color:#475569!important}
 @media(max-width:480px){#tjc-inhand .ih-split{grid-template-columns:1fr}}
 </style>
 <div class="tjc" id="tjc-inhand">
@@ -83,17 +89,40 @@
 
 <div class="tjc-sec">
  <h2>Income tax slabs (FY 2025-26 and FY 2026-27)</h2>
- <div class="tjc-scroll"><table>
-  <tr><th>New regime: taxable income</th><th class="r">Rate</th><th>Old regime: taxable income</th><th class="r">Rate</th></tr>
-  <tr><td>Up to ₹4 lakh</td><td class="r">0%</td><td>Up to ₹2.5 lakh</td><td class="r">0%</td></tr>
-  <tr><td>₹4–8 lakh</td><td class="r">5%</td><td>₹2.5–5 lakh</td><td class="r">5%</td></tr>
-  <tr><td>₹8–12 lakh</td><td class="r">10%</td><td>₹5–10 lakh</td><td class="r">20%</td></tr>
-  <tr><td>₹12–16 lakh</td><td class="r">15%</td><td>Above ₹10 lakh</td><td class="r">30%</td></tr>
-  <tr><td>₹16–20 lakh</td><td class="r">20%</td><td></td><td></td></tr>
-  <tr><td>₹20–24 lakh</td><td class="r">25%</td><td></td><td></td></tr>
-  <tr><td>Above ₹24 lakh</td><td class="r">30%</td><td></td><td></td></tr>
- </table></div>
- <p>New regime: standard deduction ₹75,000, and no tax at all if taxable income is up to ₹12 lakh (section 87A rebate), so a salary up to ₹12.75 lakh pays nothing. Just above ₹12 lakh, marginal relief keeps the tax from exceeding the income above ₹12 lakh. Old regime: standard deduction ₹50,000, rebate up to ₹5 lakh taxable, plus deductions such as 80C, 80D, HRA and home loan interest. Both add 4% health and education cess; a surcharge applies above ₹50 lakh.</p>
+ <div class="ih-slabs">
+  <div class="ih-slab"><h3>New regime <span class="tjc-tag">Default</span></h3>
+   <table>
+    <tr><th>Taxable income</th><th class="r">Rate</th></tr>
+    <tr><td>Up to ₹4 lakh</td><td class="r">0%</td></tr>
+    <tr><td>₹4–8 lakh</td><td class="r">5%</td></tr>
+    <tr><td>₹8–12 lakh</td><td class="r">10%</td></tr>
+    <tr><td>₹12–16 lakh</td><td class="r">15%</td></tr>
+    <tr><td>₹16–20 lakh</td><td class="r">20%</td></tr>
+    <tr><td>₹20–24 lakh</td><td class="r">25%</td></tr>
+    <tr><td>Above ₹24 lakh</td><td class="r">30%</td></tr>
+   </table>
+   <ul>
+    <li>Standard deduction ₹75,000.</li>
+    <li>No tax if taxable income is up to ₹12 lakh (section 87A rebate), so a salary up to ₹12.75 lakh pays nothing.</li>
+    <li>Just above ₹12 lakh, marginal relief keeps the tax from exceeding the income above ₹12 lakh.</li>
+   </ul>
+  </div>
+  <div class="ih-slab"><h3>Old regime</h3>
+   <table>
+    <tr><th>Taxable income</th><th class="r">Rate</th></tr>
+    <tr><td>Up to ₹2.5 lakh</td><td class="r">0%</td></tr>
+    <tr><td>₹2.5–5 lakh</td><td class="r">5%</td></tr>
+    <tr><td>₹5–10 lakh</td><td class="r">20%</td></tr>
+    <tr><td>Above ₹10 lakh</td><td class="r">30%</td></tr>
+   </table>
+   <ul>
+    <li>Standard deduction ₹50,000.</li>
+    <li>No tax if taxable income is up to ₹5 lakh (rebate).</li>
+    <li>Deductions such as 80C, 80D, HRA and home loan interest lower taxable income.</li>
+   </ul>
+  </div>
+ </div>
+ <p class="ih-both">Both regimes add 4% health and education cess; a surcharge applies above ₹50 lakh.</p>
 </div>
 
 <div class="tjc-sec">

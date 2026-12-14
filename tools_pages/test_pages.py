@@ -21,6 +21,7 @@ with sync_playwright() as pw:
     m = p.inner_text("#ih-month"); check("20L CTC shows monthly", "/ month" in m, m)
     p.select_option("#ih-regime", "old"); check("old regime fields shown", p.is_visible("#ih-80c"))
     p.click("text=6 L"); check("chip sets CTC", p.input_value("#ih-ctc") == "600000")
+    p.select_option("#ih-regime", "new")
     p.fill("#ih-ctc", "2400000"); p.dispatch_event("#ih-ctc", "input")
     p.fill("#ih-var", "240000"); p.dispatch_event("#ih-var", "input")
     check("without-variable tile", p.inner_text("#ih-fix-m") == "₹1,38,204 / month", p.inner_text("#ih-fix-m"))

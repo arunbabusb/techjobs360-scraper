@@ -4,8 +4,8 @@ name: Salary tool pages (check and publish)
 # Calculator. Every run takes phone and desktop pictures of the salary tool
 # pages and records the fonts, sizes and spacing the browser actually uses
 # (stats/tools_ui/<label>.json, stats/screens/tools-<label>-*.png).
-# A push whose commit message contains [publish-tools] (or a manual run with
-# publish ticked) also publishes tools_pages/ to the site with
+# A push whose commit message STARTS with [publish-tools] (or a manual run
+# with publish ticked) also publishes tools_pages/ to the site with
 # `site_ops.py tools-publish` (old content saved to backups/pages/ first),
 # then takes the pictures again.
 on:
@@ -52,7 +52,12 @@ jobs:
           MSG: ${{ github.event.head_commit.message }}
           MANUAL: ${{ inputs.publish }}
         run: |
-          if [ "$MANUAL" = "true" ] || printf '%s' "$MSG" | grep -q '\[publish-tools\]'; then echo "publish=1" >> "$GITHUB_OUTPUT"; else echo "publish=0" >> "$GITHUB_OUTPUT"; fi
+          # Only the first line, and only at its start: a message that merely
+          # mentions the tag (as the commit adding this workflow did) must not publish.
+          FIRST=$(printf '%s\n' "$MSG" | head -n 1)
+          case "$FIRST" in "[publish-tools]"*) PUB=1 ;; *) PUB=0 ;; esac
+          if [ "$MANUAL" = "true" ]; then PUB=1; fi
+          echo "publish=$PUB" >> "$GITHUB_OUTPUT"
 
       - name: Pictures before
         run: python tools_pages/shoot_live.py before
