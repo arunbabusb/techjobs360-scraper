@@ -530,6 +530,36 @@ def _norm(s):
     return re.sub(r"\s+", " ", str(s or "")).strip().lower()
 
 
+_CC = {"in": "India", "us": "United States", "usa": "United States", "gb": "United Kingdom", "uk": "United Kingdom",
+       "de": "Germany", "ca": "Canada", "sg": "Singapore", "ie": "Ireland", "nl": "Netherlands", "fr": "France",
+       "pl": "Poland", "ae": "United Arab Emirates", "au": "Australia", "jp": "Japan", "es": "Spain", "ro": "Romania"}
+
+
+def _title(part):
+    part = part.strip()
+    # Only re-case text that arrived all upper or all lower ("BANGALORE", "bengaluru"); keep "NCR", "SEZ", "McLean".
+    return part.title() if part and (part.isupper() or part.islower()) and len(part) > 3 else part
+
+
+def tidy_location(location):
+    """A readable place for the page and Google's jobLocation (14 Dec 2026).
+
+    Workday sends "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City..." and SmartRecruiters
+    "bengaluru, in"; both were published as is. Gives "Gurugram, Haryana, India" and "Bengaluru, India".
+    Anything it does not recognise is returned unchanged (only re-cased when all upper or lower)."""
+    loc = re.sub(r"\s+", " ", str(location or "")).strip()
+    if not loc:
+        return loc
+    m = re.match(r"^([A-Z]{2})-([A-Za-z .&']+?)-([A-Za-z .&']+?)(?:-.*)?$", loc)
+    if m and m.group(1).lower() in _CC:
+        state, city = _title(m.group(2)), _title(m.group(3))
+        return ", ".join(dict.fromkeys(p for p in (city, state, _CC[m.group(1).lower()]) if p))
+    parts = [p.strip() for p in loc.split(",") if p.strip()]
+    if len(parts) >= 2 and parts[-1].lower() in _CC and len(parts[-1]) <= 3:
+        parts[-1] = _CC[parts[-1].lower()]
+    return ", ".join(_title(p) for p in parts)
+
+
 def is_india_or_remote(location):
     """True when an India-based candidate could plausibly take this role.
 
@@ -641,6 +671,7 @@ def scrape_company(entry):
         location = (r.get("location") or "").strip()
         if not is_india_or_remote(location):
             continue
+        location = tidy_location(location)
 
         domain = classify_domain(title)
         if not domain:

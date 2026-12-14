@@ -27,7 +27,7 @@ import time
 import urllib.error
 from datetime import date, datetime, timedelta, timezone
 
-from ats_scraper import ATS_ADAPTERS, display_name, fetch_detail_description
+from ats_scraper import ATS_ADAPTERS, display_name, fetch_detail_description, tidy_location
 from company_logos import _req
 from job_listing_publisher import TAX_CATEGORY
 from remote_ai_jobs import clean_html, interleave, md_to_html
@@ -149,7 +149,7 @@ def jobs_from(company, rows):
             continue
         desc = r.get("description") or ""
         out.append({"key": url, "company": company, "title": title, "url": url,
-                    "location": (r.get("location") or "").strip() or "Location on employer's page",
+                    "location": tidy_location(r.get("location")) or "Location on employer's page",
                     "remote": r.get("work_mode") == "Remote" or "remote" in (r.get("location") or "").lower(),
                     "posted": (r.get("posted_date") or "")[:10],
                     "detail": {k: r.get(k) or "" for k in ("_wd_detail", "_sr_detail")},
