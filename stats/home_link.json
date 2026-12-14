@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-14T15:37:32+00:00",
- "dry_run": true,
+ "checked_at": "2026-12-14T15:38:26+00:00",
+ "dry_run": false,
  "menu": {
   "id": 745,
   "name": "TechJobs360 Master Primary Menu"
@@ -230,8 +230,9 @@
    "title": "Product & Tech Operations"
   }
  ],
- "result": "would add 'Home' first and move 7 top-level items down one place",
+ "result": "added item 193065",
  "after_top_level": [
+  "Home",
   "Tech Jobs",
   "Remote Jobs",
   "MNC Jobs",
