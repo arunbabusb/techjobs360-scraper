@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T03:58:31+00:00",
+ "checked_at": "2026-12-14T04:01:31+00:00",
  "pages": [
   {
    "id": 192992,
@@ -11,7 +11,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -79,7 +79,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -147,7 +147,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -217,7 +217,7 @@
     2
    ],
    "as_served": {
-    "cache": "miss",
+    "cache": null,
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -285,7 +285,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -355,7 +355,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -423,7 +423,7 @@
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
