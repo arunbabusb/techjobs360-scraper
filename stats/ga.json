@@ -2,12 +2,6 @@
  "property": "338943781",
  "daily": [
   {
-   "date": "20261115",
-   "activeUsers": 3116.0,
-   "sessions": 3099.0,
-   "screenPageViews": 3131.0
-  },
-  {
    "date": "20261116",
    "activeUsers": 3299.0,
    "sessions": 3310.0,
@@ -168,266 +162,272 @@
    "activeUsers": 1027.0,
    "sessions": 1038.0,
    "screenPageViews": 1179.0
+  },
+  {
+   "date": "20261213",
+   "activeUsers": 1135.0,
+   "sessions": 1149.0,
+   "screenPageViews": 1268.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 17484.0
+   "sessions": 15458.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 2386.0
+   "sessions": 2583.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 234.0
+   "sessions": 329.0
   },
   {
    "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 210.0
+   "sessions": 266.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Search",
-   "sessions": 93.0
+   "sessions": 99.0
   },
   {
    "sessionDefaultChannelGroup": "AI Assistant",
-   "sessions": 56.0
+   "sessions": 65.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
-   "sessions": 5.0
+   "sessions": 6.0
   }
  ],
  "breakdown_7d": {
   "country": [
    {
     "country": "United States",
-    "sessions": 2641.0,
-    "engagedSessions": 511.0,
-    "averageSessionDuration": 7.3,
-    "screenPageViews": 2740.0
+    "sessions": 2621.0,
+    "engagedSessions": 533.0,
+    "averageSessionDuration": 7.6,
+    "screenPageViews": 2718.0
    },
    {
     "country": "China",
-    "sessions": 1983.0,
+    "sessions": 2001.0,
     "engagedSessions": 3.0,
     "averageSessionDuration": 0.7,
-    "screenPageViews": 1982.0
+    "screenPageViews": 2003.0
    },
    {
     "country": "India",
-    "sessions": 427.0,
-    "engagedSessions": 232.0,
-    "averageSessionDuration": 139.4,
-    "screenPageViews": 749.0
+    "sessions": 523.0,
+    "engagedSessions": 274.0,
+    "averageSessionDuration": 132.4,
+    "screenPageViews": 916.0
    },
    {
     "country": "Brazil",
-    "sessions": 341.0,
-    "engagedSessions": 14.0,
-    "averageSessionDuration": 6.0,
-    "screenPageViews": 341.0
+    "sessions": 365.0,
+    "engagedSessions": 15.0,
+    "averageSessionDuration": 5.8,
+    "screenPageViews": 364.0
    },
    {
     "country": "Singapore",
-    "sessions": 247.0,
+    "sessions": 230.0,
     "engagedSessions": 3.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 248.0
+    "screenPageViews": 231.0
    },
    {
     "country": "Sweden",
-    "sessions": 221.0,
+    "sessions": 200.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 221.0
-   },
-   {
-    "country": "Hong Kong",
-    "sessions": 194.0,
-    "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
-    "screenPageViews": 194.0
-   },
-   {
-    "country": "Ireland",
-    "sessions": 186.0,
-    "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
-    "screenPageViews": 188.0
+    "screenPageViews": 200.0
    },
    {
     "country": "Germany",
-    "sessions": 183.0,
+    "sessions": 180.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 1.0,
-    "screenPageViews": 183.0
+    "averageSessionDuration": 1.1,
+    "screenPageViews": 180.0
+   },
+   {
+    "country": "Hong Kong",
+    "sessions": 173.0,
+    "engagedSessions": 1.0,
+    "averageSessionDuration": 0.2,
+    "screenPageViews": 173.0
+   },
+   {
+    "country": "Ireland",
+    "sessions": 161.0,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 0.9,
+    "screenPageViews": 163.0
    },
    {
     "country": "Indonesia",
-    "sessions": 151.0,
-    "engagedSessions": 29.0,
-    "averageSessionDuration": 35.9,
-    "screenPageViews": 188.0
+    "sessions": 154.0,
+    "engagedSessions": 34.0,
+    "averageSessionDuration": 36.7,
+    "screenPageViews": 195.0
    },
    {
     "country": "Japan",
-    "sessions": 141.0,
+    "sessions": 132.0,
     "engagedSessions": 1.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 141.0
+    "screenPageViews": 132.0
    },
    {
     "country": "Vietnam",
-    "sessions": 96.0,
-    "engagedSessions": 6.0,
-    "averageSessionDuration": 10.8,
-    "screenPageViews": 106.0
-   },
-   {
-    "country": "Malaysia",
-    "sessions": 88.0,
-    "engagedSessions": 11.0,
-    "averageSessionDuration": 71.6,
-    "screenPageViews": 92.0
+    "sessions": 97.0,
+    "engagedSessions": 9.0,
+    "averageSessionDuration": 15.5,
+    "screenPageViews": 109.0
    },
    {
     "country": "Argentina",
-    "sessions": 83.0,
+    "sessions": 91.0,
     "engagedSessions": 3.0,
-    "averageSessionDuration": 1.2,
-    "screenPageViews": 85.0
+    "averageSessionDuration": 1.1,
+    "screenPageViews": 93.0
    },
    {
     "country": "United Kingdom",
-    "sessions": 75.0,
-    "engagedSessions": 4.0,
-    "averageSessionDuration": 20.9,
-    "screenPageViews": 75.0
+    "sessions": 88.0,
+    "engagedSessions": 5.0,
+    "averageSessionDuration": 29.1,
+    "screenPageViews": 90.0
+   },
+   {
+    "country": "Malaysia",
+    "sessions": 87.0,
+    "engagedSessions": 12.0,
+    "averageSessionDuration": 76.7,
+    "screenPageViews": 92.0
    }
   ],
   "city": [
    {
     "country": "China",
-    "city": "Weihai",
-    "sessions": 1116.0,
+    "city": "Beijing",
+    "sessions": 1206.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 0.0,
-    "screenPageViews": 1114.0
+    "averageSessionDuration": 0.4,
+    "screenPageViews": 1173.0
    },
    {
     "country": "China",
-    "city": "Beijing",
-    "sessions": 914.0,
+    "city": "Weihai",
+    "sessions": 825.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 0.6,
-    "screenPageViews": 864.0
-   },
-   {
-    "country": "United States",
-    "city": "(not set)",
-    "sessions": 484.0,
-    "engagedSessions": 186.0,
-    "averageSessionDuration": 11.8,
-    "screenPageViews": 513.0
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 824.0
    },
    {
     "country": "United States",
     "city": "Flint Hill",
-    "sessions": 399.0,
-    "engagedSessions": 197.0,
-    "averageSessionDuration": 15.8,
-    "screenPageViews": 423.0
+    "sessions": 443.0,
+    "engagedSessions": 216.0,
+    "averageSessionDuration": 15.4,
+    "screenPageViews": 466.0
+   },
+   {
+    "country": "United States",
+    "city": "(not set)",
+    "sessions": 418.0,
+    "engagedSessions": 165.0,
+    "averageSessionDuration": 12.0,
+    "screenPageViews": 440.0
    },
    {
     "country": "United States",
     "city": "Des Moines",
-    "sessions": 348.0,
-    "engagedSessions": 92.0,
-    "averageSessionDuration": 7.9,
-    "screenPageViews": 373.0
+    "sessions": 357.0,
+    "engagedSessions": 96.0,
+    "averageSessionDuration": 8.0,
+    "screenPageViews": 386.0
    },
    {
     "country": "United States",
     "city": "Prineville",
-    "sessions": 278.0,
+    "sessions": 284.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
-    "screenPageViews": 278.0
+    "screenPageViews": 284.0
    },
    {
     "country": "Singapore",
     "city": "Singapore",
-    "sessions": 242.0,
+    "sessions": 225.0,
     "engagedSessions": 3.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 243.0
+    "screenPageViews": 226.0
    },
    {
     "country": "Sweden",
     "city": "Lulea",
-    "sessions": 219.0,
+    "sessions": 198.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 219.0
-   },
-   {
-    "country": "United States",
-    "city": "Boardman",
-    "sessions": 194.0,
-    "engagedSessions": 5.0,
-    "averageSessionDuration": 0.3,
-    "screenPageViews": 195.0
-   },
-   {
-    "country": "Hong Kong",
-    "city": "Hong Kong",
-    "sessions": 191.0,
-    "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
-    "screenPageViews": 191.0
+    "screenPageViews": 198.0
    },
    {
     "country": "United States",
     "city": "Forest City",
-    "sessions": 185.0,
+    "sessions": 187.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 185.0
+    "screenPageViews": 187.0
+   },
+   {
+    "country": "Hong Kong",
+    "city": "Hong Kong",
+    "sessions": 171.0,
+    "engagedSessions": 1.0,
+    "averageSessionDuration": 0.2,
+    "screenPageViews": 171.0
    },
    {
     "country": "Ireland",
     "city": "Dublin",
-    "sessions": 184.0,
-    "engagedSessions": 1.0,
-    "averageSessionDuration": 0.2,
-    "screenPageViews": 186.0
+    "sessions": 159.0,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 0.9,
+    "screenPageViews": 161.0
    },
    {
     "country": "Germany",
     "city": "Frankfurt am Main",
-    "sessions": 159.0,
+    "sessions": 158.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
-    "screenPageViews": 159.0
+    "screenPageViews": 158.0
+   },
+   {
+    "country": "United States",
+    "city": "Boardman",
+    "sessions": 124.0,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 1.1,
+    "screenPageViews": 125.0
    },
    {
     "country": "United States",
     "city": "Fort Worth",
-    "sessions": 105.0,
-    "engagedSessions": 1.0,
+    "sessions": 106.0,
+    "engagedSessions": 0.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 105.0
+    "screenPageViews": 106.0
    },
    {
     "country": "India",
     "city": "Bengaluru",
-    "sessions": 84.0,
-    "engagedSessions": 52.0,
-    "averageSessionDuration": 313.0,
-    "screenPageViews": 354.0
+    "sessions": 101.0,
+    "engagedSessions": 62.0,
+    "averageSessionDuration": 275.4,
+    "screenPageViews": 403.0
    }
   ],
   "device": [
@@ -435,82 +435,82 @@
     "deviceCategory": "desktop",
     "operatingSystem": "Windows",
     "browser": "Chrome",
-    "sessions": 6804.0,
-    "engagedSessions": 599.0,
-    "averageSessionDuration": 8.7,
-    "screenPageViews": 7087.0
+    "sessions": 6806.0,
+    "engagedSessions": 629.0,
+    "averageSessionDuration": 9.5,
+    "screenPageViews": 7108.0
    },
    {
     "deviceCategory": "mobile",
     "operatingSystem": "Android",
     "browser": "Chrome",
-    "sessions": 677.0,
-    "engagedSessions": 98.0,
-    "averageSessionDuration": 23.7,
-    "screenPageViews": 762.0
+    "sessions": 598.0,
+    "engagedSessions": 115.0,
+    "averageSessionDuration": 29.2,
+    "screenPageViews": 710.0
    },
    {
     "deviceCategory": "mobile",
     "operatingSystem": "Android",
     "browser": "Android Webview",
-    "sessions": 150.0,
-    "engagedSessions": 73.0,
-    "averageSessionDuration": 53.1,
-    "screenPageViews": 177.0
+    "sessions": 231.0,
+    "engagedSessions": 103.0,
+    "averageSessionDuration": 49.8,
+    "screenPageViews": 290.0
    },
    {
     "deviceCategory": "mobile",
     "operatingSystem": "iOS",
     "browser": "Safari",
-    "sessions": 124.0,
-    "engagedSessions": 6.0,
-    "averageSessionDuration": 47.1,
-    "screenPageViews": 130.0
+    "sessions": 200.0,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 24.9,
+    "screenPageViews": 204.0
    },
    {
     "deviceCategory": "mobile",
     "operatingSystem": "iOS",
     "browser": "Safari (in-app)",
-    "sessions": 86.0,
-    "engagedSessions": 38.0,
-    "averageSessionDuration": 50.9,
-    "screenPageViews": 111.0
+    "sessions": 112.0,
+    "engagedSessions": 46.0,
+    "averageSessionDuration": 45.6,
+    "screenPageViews": 142.0
    },
    {
     "deviceCategory": "desktop",
     "operatingSystem": "Macintosh",
     "browser": "Chrome",
-    "sessions": 65.0,
-    "engagedSessions": 40.0,
-    "averageSessionDuration": 85.5,
-    "screenPageViews": 92.0
+    "sessions": 72.0,
+    "engagedSessions": 43.0,
+    "averageSessionDuration": 93.8,
+    "screenPageViews": 100.0
    },
    {
     "deviceCategory": "desktop",
     "operatingSystem": "Windows",
     "browser": "Edge",
-    "sessions": 27.0,
-    "engagedSessions": 11.0,
-    "averageSessionDuration": 175.1,
-    "screenPageViews": 32.0
+    "sessions": 38.0,
+    "engagedSessions": 17.0,
+    "averageSessionDuration": 175.8,
+    "screenPageViews": 51.0
    },
    {
     "deviceCategory": "desktop",
     "operatingSystem": "Linux",
     "browser": "Chrome",
-    "sessions": 26.0,
-    "engagedSessions": 14.0,
-    "averageSessionDuration": 154.5,
-    "screenPageViews": 49.0
+    "sessions": 23.0,
+    "engagedSessions": 12.0,
+    "averageSessionDuration": 174.7,
+    "screenPageViews": 46.0
    },
    {
     "deviceCategory": "mobile",
     "operatingSystem": "Android",
     "browser": "Samsung Internet",
-    "sessions": 14.0,
-    "engagedSessions": 6.0,
-    "averageSessionDuration": 46.7,
-    "screenPageViews": 14.0
+    "sessions": 15.0,
+    "engagedSessions": 7.0,
+    "averageSessionDuration": 44.3,
+    "screenPageViews": 15.0
    },
    {
     "deviceCategory": "desktop",
@@ -518,7 +518,7 @@
     "browser": "Safari",
     "sessions": 11.0,
     "engagedSessions": 5.0,
-    "averageSessionDuration": 88.9,
+    "averageSessionDuration": 89.3,
     "screenPageViews": 12.0
    },
    {
@@ -531,6 +531,15 @@
     "screenPageViews": 12.0
    },
    {
+    "deviceCategory": "mobile",
+    "operatingSystem": "iOS",
+    "browser": "(not set)",
+    "sessions": 8.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 8.0
+   },
+   {
     "deviceCategory": "desktop",
     "operatingSystem": "(not set)",
     "browser": "(not set)",
@@ -540,13 +549,13 @@
     "screenPageViews": 5.0
    },
    {
-    "deviceCategory": "mobile",
-    "operatingSystem": "iOS",
+    "deviceCategory": "desktop",
+    "operatingSystem": "",
     "browser": "(not set)",
-    "sessions": 4.0,
+    "sessions": 3.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
-    "screenPageViews": 4.0
+    "screenPageViews": 3.0
    },
    {
     "deviceCategory": "desktop",
@@ -556,89 +565,88 @@
     "engagedSessions": 2.0,
     "averageSessionDuration": 70.1,
     "screenPageViews": 10.0
-   },
-   {
-    "deviceCategory": "desktop",
-    "operatingSystem": "Linux",
-    "browser": "Firefox",
-    "sessions": 2.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 3.1,
-    "screenPageViews": 1.0
    }
   ],
   "source": [
    {
     "sessionSource": "(direct)",
     "sessionMedium": "(none)",
-    "sessions": 6193.0,
-    "engagedSessions": 606.0,
-    "averageSessionDuration": 8.9,
-    "screenPageViews": 6476.0
+    "sessions": 6295.0,
+    "engagedSessions": 642.0,
+    "averageSessionDuration": 9.0,
+    "screenPageViews": 6567.0
    },
    {
     "sessionSource": "facebook.com",
     "sessionMedium": "referral",
-    "sessions": 684.0,
-    "engagedSessions": 3.0,
+    "sessions": 609.0,
+    "engagedSessions": 1.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 687.0
+    "screenPageViews": 609.0
    },
    {
     "sessionSource": "m.facebook.com",
     "sessionMedium": "referral",
-    "sessions": 640.0,
+    "sessions": 609.0,
     "engagedSessions": 2.0,
     "averageSessionDuration": 0.1,
-    "screenPageViews": 641.0
-   },
-   {
-    "sessionSource": "linkedin.com",
-    "sessionMedium": "referral",
-    "sessions": 227.0,
-    "engagedSessions": 138.0,
-    "averageSessionDuration": 125.0,
-    "screenPageViews": 278.0
+    "screenPageViews": 611.0
    },
    {
     "sessionSource": "l.threads.com",
     "sessionMedium": "referral",
-    "sessions": 202.0,
-    "engagedSessions": 106.0,
-    "averageSessionDuration": 88.0,
-    "screenPageViews": 264.0
+    "sessions": 296.0,
+    "engagedSessions": 138.0,
+    "averageSessionDuration": 70.4,
+    "screenPageViews": 383.0
    },
    {
-    "sessionSource": "lnkd.in",
+    "sessionSource": "linkedin.com",
     "sessionMedium": "referral",
-    "sessions": 19.0,
-    "engagedSessions": 11.0,
-    "averageSessionDuration": 93.6,
-    "screenPageViews": 20.0
-   },
-   {
-    "sessionSource": "google",
-    "sessionMedium": "organic",
-    "sessions": 18.0,
-    "engagedSessions": 16.0,
-    "averageSessionDuration": 295.2,
-    "screenPageViews": 74.0
-   },
-   {
-    "sessionSource": "chatgpt.com",
-    "sessionMedium": "ai-assistant",
-    "sessions": 17.0,
-    "engagedSessions": 11.0,
-    "averageSessionDuration": 110.2,
-    "screenPageViews": 19.0
+    "sessions": 256.0,
+    "engagedSessions": 155.0,
+    "averageSessionDuration": 123.9,
+    "screenPageViews": 315.0
    },
    {
     "sessionSource": "(not set)",
     "sessionMedium": "(not set)",
-    "sessions": 7.0,
+    "sessions": 153.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 5.5,
-    "screenPageViews": 3.0
+    "averageSessionDuration": 40.6,
+    "screenPageViews": 46.0
+   },
+   {
+    "sessionSource": "lnkd.in",
+    "sessionMedium": "referral",
+    "sessions": 26.0,
+    "engagedSessions": 14.0,
+    "averageSessionDuration": 81.0,
+    "screenPageViews": 29.0
+   },
+   {
+    "sessionSource": "chatgpt.com",
+    "sessionMedium": "ai-assistant",
+    "sessions": 24.0,
+    "engagedSessions": 14.0,
+    "averageSessionDuration": 58.7,
+    "screenPageViews": 23.0
+   },
+   {
+    "sessionSource": "google",
+    "sessionMedium": "organic",
+    "sessions": 24.0,
+    "engagedSessions": 21.0,
+    "averageSessionDuration": 251.1,
+    "screenPageViews": 104.0
+   },
+   {
+    "sessionSource": "push",
+    "sessionMedium": "notification",
+    "sessions": 3.0,
+    "engagedSessions": 1.0,
+    "averageSessionDuration": 628.4,
+    "screenPageViews": 13.0
    },
    {
     "sessionSource": "bing",
@@ -649,20 +657,12 @@
     "screenPageViews": 7.0
    },
    {
-    "sessionSource": "push",
-    "sessionMedium": "notification",
-    "sessions": 2.0,
-    "engagedSessions": 1.0,
-    "averageSessionDuration": 942.5,
-    "screenPageViews": 13.0
-   },
-   {
     "sessionSource": "threads",
     "sessionMedium": "social",
     "sessions": 2.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 1643.9,
-    "screenPageViews": 22.0
+    "averageSessionDuration": 1426.4,
+    "screenPageViews": 19.0
    },
    {
     "sessionSource": "avoltium.in",
@@ -691,25 +691,32 @@
   ],
   "landing": [
    {
+    "landingPagePlusQueryString": "",
+    "sessions": 144.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 19.2,
+    "screenPageViews": 0.0
+   },
+   {
     "landingPagePlusQueryString": "/salary-tools/",
-    "sessions": 80.0,
-    "engagedSessions": 50.0,
-    "averageSessionDuration": 18.1,
-    "screenPageViews": 112.0
+    "sessions": 93.0,
+    "engagedSessions": 59.0,
+    "averageSessionDuration": 18.3,
+    "screenPageViews": 131.0
    },
    {
     "landingPagePlusQueryString": "/",
-    "sessions": 58.0,
-    "engagedSessions": 25.0,
-    "averageSessionDuration": 353.0,
-    "screenPageViews": 342.0
+    "sessions": 71.0,
+    "engagedSessions": 32.0,
+    "averageSessionDuration": 301.5,
+    "screenPageViews": 384.0
    },
    {
     "landingPagePlusQueryString": "/editorial-policy/",
-    "sessions": 55.0,
-    "engagedSessions": 28.0,
-    "averageSessionDuration": 13.9,
-    "screenPageViews": 56.0
+    "sessions": 48.0,
+    "engagedSessions": 25.0,
+    "averageSessionDuration": 14.0,
+    "screenPageViews": 49.0
    },
    {
     "landingPagePlusQueryString": "/job/freelance-flutter-developer-build-mobile-app-from-figma-api-integration-and-st/",
@@ -720,31 +727,17 @@
    },
    {
     "landingPagePlusQueryString": "/category/career-guide/",
-    "sessions": 35.0,
-    "engagedSessions": 31.0,
-    "averageSessionDuration": 28.4,
-    "screenPageViews": 65.0
+    "sessions": 28.0,
+    "engagedSessions": 24.0,
+    "averageSessionDuration": 27.4,
+    "screenPageViews": 52.0
    },
    {
     "landingPagePlusQueryString": "(not set)",
-    "sessions": 24.0,
+    "sessions": 23.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 2.8,
+    "averageSessionDuration": 2.9,
     "screenPageViews": 0.0
-   },
-   {
-    "landingPagePlusQueryString": "/category/amazon-jobs/",
-    "sessions": 22.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 1.0,
-    "screenPageViews": 22.0
-   },
-   {
-    "landingPagePlusQueryString": "/category/mumbai-tech-jobs/",
-    "sessions": 22.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 0.3,
-    "screenPageViews": 22.0
    },
    {
     "landingPagePlusQueryString": "/category/remote-tech-jobs/",
@@ -754,53 +747,74 @@
     "screenPageViews": 22.0
    },
    {
-    "landingPagePlusQueryString": "/category/cloud-devops/",
+    "landingPagePlusQueryString": "/category/amazon-jobs/",
     "sessions": 21.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.7,
     "screenPageViews": 21.0
    },
    {
-    "landingPagePlusQueryString": "/category/pune-tech-jobs/",
+    "landingPagePlusQueryString": "/category/cloud-devops/",
     "sessions": 21.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.3,
+    "averageSessionDuration": 1.1,
     "screenPageViews": 21.0
    },
    {
     "landingPagePlusQueryString": "/category/full-stack-developer/",
-    "sessions": 19.0,
+    "sessions": 20.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 1.2,
-    "screenPageViews": 19.0
+    "averageSessionDuration": 1.1,
+    "screenPageViews": 20.0
+   },
+   {
+    "landingPagePlusQueryString": "/category/mumbai-tech-jobs/",
+    "sessions": 20.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 20.0
+   },
+   {
+    "landingPagePlusQueryString": "/category/pune-tech-jobs/",
+    "sessions": 20.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 0.4,
+    "screenPageViews": 20.0
    },
    {
     "landingPagePlusQueryString": "/job/desenvolvedora-backend-quarkus-java-postgresql/",
-    "sessions": 17.0,
+    "sessions": 18.0,
     "engagedSessions": 6.0,
-    "averageSessionDuration": 72.1,
-    "screenPageViews": 18.0
+    "averageSessionDuration": 68.1,
+    "screenPageViews": 19.0
    },
    {
     "landingPagePlusQueryString": "/category/data-science-ai/",
-    "sessions": 15.0,
+    "sessions": 16.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
-    "screenPageViews": 15.0
+    "screenPageViews": 16.0
    },
    {
     "landingPagePlusQueryString": "/job/power-bi-developer-visualization-data-and-ai/",
-    "sessions": 15.0,
+    "sessions": 16.0,
     "engagedSessions": 7.0,
-    "averageSessionDuration": 14.9,
-    "screenPageViews": 17.0
+    "averageSessionDuration": 14.0,
+    "screenPageViews": 18.0
+   },
+   {
+    "landingPagePlusQueryString": "/editorial-standards/",
+    "sessions": 15.0,
+    "engagedSessions": 8.0,
+    "averageSessionDuration": 15.1,
+    "screenPageViews": 15.0
    },
    {
     "landingPagePlusQueryString": "/author/admin/",
-    "sessions": 13.0,
+    "sessions": 11.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.6,
-    "screenPageViews": 13.0
+    "averageSessionDuration": 0.7,
+    "screenPageViews": 11.0
    },
    {
     "landingPagePlusQueryString": "/job/hmong-interpreter-interlingva-inc-united-states-99",
@@ -815,20 +829,6 @@
     "engagedSessions": 2.0,
     "averageSessionDuration": 33.0,
     "screenPageViews": 15.0
-   },
-   {
-    "landingPagePlusQueryString": "/job/pessoa-desenvolvedora-backend-java-kotlin-especialista-i-diretoria-e-comm-e-mar/",
-    "sessions": 10.0,
-    "engagedSessions": 5.0,
-    "averageSessionDuration": 52.0,
-    "screenPageViews": 10.0
-   },
-   {
-    "landingPagePlusQueryString": "/job/principal-qa-engineer-qa-manager/",
-    "sessions": 10.0,
-    "engagedSessions": 3.0,
-    "averageSessionDuration": 145.0,
-    "screenPageViews": 20.0
    }
   ],
   "by_day_country": [
@@ -849,20 +849,20 @@
     "screenPageViews": 453.0
    },
    {
-    "date": "20261206",
-    "country": "United States",
-    "sessions": 381.0,
-    "engagedSessions": 64.0,
-    "averageSessionDuration": 5.3,
-    "screenPageViews": 395.0
-   },
-   {
     "date": "20261209",
     "country": "United States",
     "sessions": 358.0,
     "engagedSessions": 99.0,
     "averageSessionDuration": 9.0,
     "screenPageViews": 375.0
+   },
+   {
+    "date": "20261213",
+    "country": "United States",
+    "sessions": 356.0,
+    "engagedSessions": 85.0,
+    "averageSessionDuration": 7.5,
+    "screenPageViews": 373.0
    },
    {
     "date": "20261212",
@@ -897,12 +897,12 @@
     "screenPageViews": 332.0
    },
    {
-    "date": "20261206",
+    "date": "20261213",
     "country": "China",
-    "sessions": 290.0,
+    "sessions": 311.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.8,
-    "screenPageViews": 290.0
+    "averageSessionDuration": 0.6,
+    "screenPageViews": 311.0
    },
    {
     "date": "20261212",
@@ -959,6 +959,14 @@
     "engagedSessions": 2.0,
     "averageSessionDuration": 0.6,
     "screenPageViews": 121.0
+   },
+   {
+    "date": "20261213",
+    "country": "India",
+    "sessions": 105.0,
+    "engagedSessions": 49.0,
+    "averageSessionDuration": 115.4,
+    "screenPageViews": 184.0
    },
    {
     "date": "20261210",
@@ -1057,12 +1065,12 @@
     "screenPageViews": 51.0
    },
    {
-    "date": "20261206",
-    "country": "Ireland",
-    "sessions": 47.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 0.2,
-    "screenPageViews": 47.0
+    "date": "20261213",
+    "country": "Brazil",
+    "sessions": 51.0,
+    "engagedSessions": 1.0,
+    "averageSessionDuration": 1.1,
+    "screenPageViews": 51.0
    },
    {
     "date": "20261211",
@@ -1079,14 +1087,6 @@
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 47.0
-   },
-   {
-    "date": "20261206",
-    "country": "Sweden",
-    "sessions": 46.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 0.0,
-    "screenPageViews": 46.0
    },
    {
     "date": "20261212",
@@ -1155,12 +1155,6 @@
   ]
  },
  "adsense_daily": [
-  {
-   "date": "20261115",
-   "totalAdRevenue": 0.003398,
-   "publisherAdImpressions": 9.0,
-   "publisherAdClicks": 0.0
-  },
   {
    "date": "20261116",
    "totalAdRevenue": 0.025584,
@@ -1322,7 +1316,13 @@
    "totalAdRevenue": 0.15557700000000002,
    "publisherAdImpressions": 373.0,
    "publisherAdClicks": 0.0
+  },
+  {
+   "date": "20261213",
+   "totalAdRevenue": 0.148702,
+   "publisherAdImpressions": 355.0,
+   "publisherAdClicks": 4.0
   }
  ],
- "adsense_total_revenue": 1.31
+ "adsense_total_revenue": 1.46
 }

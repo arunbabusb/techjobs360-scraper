@@ -1,24 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-11-13",
- "end": "2026-12-10",
+ "start": "2026-11-14",
+ "end": "2026-12-11",
  "permissions": {
   "https://www.techjobs360.com/": "siteOwner",
   "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
   "clicks": 16,
-  "impressions": 50,
-  "ctr": 0.32
+  "impressions": 49,
+  "ctr": 0.3265
  },
  "daily": [
-  {
-   "date": "2026-11-13",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 2
-  },
   {
    "date": "2026-11-14",
    "clicks": 0,
@@ -207,6 +200,13 @@
    "impressions": 0,
    "ctr": 0,
    "position": 0
+  },
+  {
+   "date": "2026-12-11",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "top_queries": [
@@ -278,9 +278,9 @@
   {
    "page": "https://www.techjobs360.com/",
    "clicks": 16,
-   "impressions": 49,
-   "ctr": 0.3265,
-   "position": 27.9
+   "impressions": 48,
+   "ctr": 0.3333,
+   "position": 28.5
   },
   {
    "page": "https://techjobs360.com/",
@@ -361,7 +361,8 @@
  "url_inspection": {
   "checked": 20,
   "summary": {
-   "URL is unknown to Google": 20
+   "URL is unknown to Google": 13,
+   "Discovered - currently not indexed": 7
   },
   "pages": [
    {
@@ -510,7 +511,7 @@
    {
     "url": "https://www.techjobs360.com/job/controls-design-engineer-at-wabtec/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -523,7 +524,7 @@
    {
     "url": "https://www.techjobs360.com/job/ai-platform-engineer-at-servicenow/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -536,7 +537,7 @@
    {
     "url": "https://www.techjobs360.com/job/project-engineer-elv-systems-at-edurun-group/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -549,7 +550,7 @@
    {
     "url": "https://www.techjobs360.com/job/project-engineer-cctv-fire-alarm-systems-at-edurun-group/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -575,7 +576,7 @@
    {
     "url": "https://www.techjobs360.com/job/senior-associate-qa-platform-engineer-at-macquarie-group/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -601,7 +602,7 @@
    {
     "url": "https://www.techjobs360.com/job/software-engineer-l1-at-twilio/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -614,7 +615,7 @@
    {
     "url": "https://www.techjobs360.com/job/hw-design-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
