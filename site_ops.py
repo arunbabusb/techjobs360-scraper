@@ -4036,8 +4036,8 @@ def home_link(args):
     """Put a plain "Home" link first in the header menu (Arun asked 14 Dec 2026).
 
     Touches only the menu at the theme's "primary" location (desktop and mobile headers both
-    show it). Every existing item moves down one place so Home comes first; labels, links and
-    nesting stay as they are. The old order is logged and saved to stats/home_link.json.
+    show it). The top-level items move down one place so Home comes first; dropdown items,
+    labels and links stay as they are. The old order is logged and saved to stats/home_link.json.
     Safe to run twice: does nothing if a top-level Home link is already there. Undo: home-link-off.
     """
     home = WP_URL.rstrip("/") + "/"
@@ -4060,14 +4060,15 @@ def home_link(args):
         log(out["result"])
     else:
         if not args.dry_run:
-            # Move everything down one place, last first, so no two items share a place mid-way.
-            for i in reversed(items):
+            # Places are counted per level, so only the top-level items move down one place
+            # (last first, so no two share a place mid-way). Dropdown items are not touched.
+            for i in reversed([i for i in items if not i.get("parent")]):
                 _req("POST", f"/wp/v2/menu-items/{i['id']}", {"menu_order": (i.get("menu_order") or 0) + 1})
             new, _ = _req("POST", "/wp/v2/menu-items", {"title": HOME_LABEL, "type": "custom", "url": home,
                                                          "menus": menu["id"], "parent": 0, "menu_order": 1, "status": "publish"})
             out["result"] = f"added item {new['id']}"
         else:
-            out["result"] = f"would add '{HOME_LABEL}' -> {home} first and move {len(items)} items down one place"
+            out["result"] = f"would add '{HOME_LABEL}' first and move {len([i for i in items if not i.get('parent')])} top-level items down one place"
         log(out["result"])
     after = sorted(_get_all(f"/wp/v2/menu-items?menus={menu['id']}&context=edit"), key=lambda i: i.get("menu_order") or 0)
     out["after_top_level"] = [html.unescape((i.get("title") or {}).get("raw") or (i.get("title") or {}).get("rendered") or "")
@@ -4091,7 +4092,7 @@ def home_link_off(args):
     for i in gone:
         _req("DELETE", f"/wp/v2/menu-items/{i['id']}?force=true")
     for i in items:
-        if i not in gone:
+        if i not in gone and not i.get("parent"):
             _req("POST", f"/wp/v2/menu-items/{i['id']}", {"menu_order": max(1, (i.get("menu_order") or 1) - len(gone))})
     purge_cache(args)
 
