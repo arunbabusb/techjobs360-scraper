@@ -51,7 +51,7 @@
   "id": 191802,
   "company": "Snowflake",
   "title": "Software Engineer Intern - Zurich (2027)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000166389999": {
   "id": 191803,
@@ -417,7 +417,7 @@
   "id": 192265,
   "company": "Scaleai",
   "title": "Software Engineer - New Grad",
-  "status": "live"
+  "status": "retired"
  },
  "https://app.careerpuck.com/job-board/lyft/job/8817930002?gh_jid=8817930002": {
   "id": 192266,
@@ -741,6 +741,72 @@
   "id": 192834,
   "company": "Stripe",
   "title": "Software Engineer, Intern (Summer or Winter)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/558c0c16-5fde-407a-966b-7a2255d3531b/application": {
+  "id": 193122,
+  "company": "Clickhouse",
+  "title": "Research Intern, ClickHouse Labs",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8225282003?gh_jid=8225282003": {
+  "id": 193124,
+  "company": "Celonis",
+  "title": "Summernaut Program - AI & Management Consulting (Value Engineering) Summer Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8222490003?gh_jid=8222490003": {
+  "id": 193125,
+  "company": "Celonis",
+  "title": "Intern AI & Management Consulting (Agentic Customer Journey)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8213877003?gh_jid=8213877003": {
+  "id": 193126,
+  "company": "Celonis",
+  "title": "Intern AI Solutions & Value Engineering (Agentic Customer Journey)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8208057003?gh_jid=8208057003": {
+  "id": 193127,
+  "company": "Celonis",
+  "title": "Intern Demo Experience & Applied AI",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8203121003?gh_jid=8203121003": {
+  "id": 193128,
+  "company": "Celonis",
+  "title": "Associate Technology Consultant - Galaxy Graduate Program",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8202446003?gh_jid=8202446003": {
+  "id": 193129,
+  "company": "Celonis",
+  "title": "Associate Technology Consultant - Galaxy Graduate Program",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8198760003?gh_jid=8198760003": {
+  "id": 193130,
+  "company": "Celonis",
+  "title": "Summernaut Program - AI & Management Consulting (Value Engineering) Summer Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/7767090003?gh_jid=7767090003": {
+  "id": 193131,
+  "company": "Celonis",
+  "title": "Intern AI & Management Consulting (Value Engineering)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/7627708003?gh_jid=7627708003": {
+  "id": 193132,
+  "company": "Celonis",
+  "title": "Associate Deployment Engineer - Galaxy Graduate Program",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/7627681003?gh_jid=7627681003": {
+  "id": 193133,
+  "company": "Celonis",
+  "title": "Associate Deployment Engineer - Galaxy Graduate Program",
   "status": "live"
  }
 }

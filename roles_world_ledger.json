@@ -118,5 +118,125 @@
   "company": "Paytm",
   "title": "Product Management - AI Payments",
   "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8022979": {
+  "id": 193134,
+  "company": "Okta",
+  "title": "Senior Product Designer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5278545007": {
+  "id": 193135,
+  "company": "Zscaler",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8399949": {
+  "id": 193136,
+  "company": "Pinterest",
+  "title": "Engineering Manager II, Observability",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8961261002": {
+  "id": 193137,
+  "company": "Databricks",
+  "title": "Sr. Engineering Manager - Notebook Foundations",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/c20228c2-45ff-4b77-ab77-906f39a06ca3/application": {
+  "id": 193138,
+  "company": "Supabase",
+  "title": "Product Manager - Administration & Governance",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/d9c3c0a0-30c0-423c-9b9f-04f72fe748a4/application": {
+  "id": 193139,
+  "company": "Tekion",
+  "title": "Staff Product Manager",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8415234": {
+  "id": 193140,
+  "company": "MongoDB",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8396130?gh_jid=8396130": {
+  "id": 193141,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Workers AI",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8894806002": {
+  "id": 193142,
+  "company": "GitLab",
+  "title": "Senior Product Manager, Switchboard",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/sarvam/79bb725b-83d4-400c-a207-e2b0a7ccec68/application": {
+  "id": 193143,
+  "company": "Sarvam",
+  "title": "Product Designer",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8225843003": {
+  "id": 193144,
+  "company": "Fivetran",
+  "title": "Staff Product Manager, Hybrid Deployment",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8327831?gh_jid=8327831": {
+  "id": 193145,
+  "company": "Rubrik",
+  "title": "Staff Product Manager, Databases",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/1c0052a9-6664-4602-9aad-0e250d9c0980": {
+  "id": 193146,
+  "company": "Meesho",
+  "title": "Product Manager I",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8464591": {
+  "id": 193147,
+  "company": "Stripe",
+  "title": "Product Designer, Design AI",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4748853005": {
+  "id": 193148,
+  "company": "Connectwise",
+  "title": "Product Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8385595": {
+  "id": 193149,
+  "company": "Twilio",
+  "title": "Senior Manager, Software Engineering, Ola",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000161428419": {
+  "id": 193150,
+  "company": "Freshworks",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8428702": {
+  "id": 193151,
+  "company": "Toast",
+  "title": "Senior Product Manager, New Ventures",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/cf1076c8-e8be-4fc4-8112-aa55051de742": {
+  "id": 193152,
+  "company": "Paytm",
+  "title": "Product Management - Product Manager II - Travel",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8437953?gh_jid=8437953": {
+  "id": 193153,
+  "company": "Coinbase",
+  "title": "Senior Product Manager - International",
+  "status": "live"
  }
 }

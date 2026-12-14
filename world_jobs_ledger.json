@@ -45,7 +45,7 @@
   "id": 191779,
   "company": "Isomorphic Labs",
   "title": "Staff Software Engineer (Agentic Platform), Cambridge, MA",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/tomorrow/jobs/8221759003?gh_jid=8221759003": {
   "id": 191780,
@@ -753,7 +753,7 @@
   "id": 192857,
   "company": "Rightwayhealthcare",
   "title": "Data Analyst III, PBM Client Success",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/glance/jobs/7528890": {
   "id": 192858,
@@ -831,6 +831,126 @@
   "id": 192870,
   "company": "Posthog",
   "title": "Site Reliability Engineer (US - Pacific/mountain time)",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5018019101": {
+  "id": 193101,
+  "company": "PhysicsX",
+  "title": "Simulation Engineer (CFD) - Large Physics Models",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6107782004": {
+  "id": 193102,
+  "company": "Isomorphic Labs",
+  "title": "Software Engineer (Scheduler), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/7730682003?gh_jid=7730682003": {
+  "id": 193103,
+  "company": "Tomorrow.io",
+  "title": "Radar Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/b167f5b8-3366-4182-bddf-516c196e4f01/application": {
+  "id": 193104,
+  "company": "CuspAI",
+  "title": "Application Scientist (Lab Integration)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/19fcda8f-b68a-465a-a960-edc49c7ecdb9/application": {
+  "id": 193105,
+  "company": "Chai Discovery",
+  "title": "Research Scientist",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/89660adc-c92e-4d30-842c-400fe5a90b8d/application": {
+  "id": 193106,
+  "company": "Neural Concept",
+  "title": "Product Engineer | Design Engineering Knowledge",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8484650": {
+  "id": 193107,
+  "company": "Toast",
+  "title": "Senior Software Engineer - Fintech",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/f860267a-efbe-4b99-917c-68131e65b562": {
+  "id": 193108,
+  "company": "Paytm",
+  "title": "Business Analyst | Bangalore | Paytm Money",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/instawork/jobs/4719664006": {
+  "id": 193109,
+  "company": "Instawork",
+  "title": "Engineering Manager/Senior Engineering Manager - Instawork Robotics",
+  "status": "live"
+ },
+ "https://dover.wd103.myworkdayjobs.com/Dover/job/Cebu-City-Cebu-Philippines/Specialist--Business-Process-Controls---Quality---QA-and-Data-Analytics_JR103176": {
+  "id": 193110,
+  "company": "Dover",
+  "title": "Specialist, Business Process Controls & Quality - QA and Data Analytics",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8480111?gh_jid=8480111": {
+  "id": 193111,
+  "company": "Coinbase",
+  "title": "Senior Technical Program Manager, CDP & Coinbase for Agents",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/cffe3bcc-9a6c-41ef-b35c-379be6966fb9/application": {
+  "id": 193112,
+  "company": "Snowflake",
+  "title": "Applied AI Intern - Warsaw 2027",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167039714": {
+  "id": 193113,
+  "company": "Boschgroup",
+  "title": "Production Supervisor",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8976366002": {
+  "id": 193114,
+  "company": "Ethoslife",
+  "title": "Staff Software Engineer",
+  "status": "live"
+ },
+ "https://jobs.lever.co/mindtickle/729831a1-3b5d-42b1-8fae-de4ee21a1dc4": {
+  "id": 193115,
+  "company": "Mindtickle",
+  "title": "Lead Product Designer",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8478587?gh_jid=8478587": {
+  "id": 193116,
+  "company": "Samsara",
+  "title": "Applied Scientist, Safety AI",
+  "status": "live"
+ },
+ "https://jobs.lever.co/fampay/811d4537-ade2-43fa-83c5-e2d07839b402": {
+  "id": 193117,
+  "company": "Fampay",
+  "title": "Data Analyst",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8410783": {
+  "id": 193118,
+  "company": "Inmobi",
+  "title": "Group Product Manager \u2013 Ads Intelligence Platform (ML)",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8444302?gh_jid=8444302": {
+  "id": 193119,
+  "company": "6sense",
+  "title": "Staff Software Engineer - Data Platform & Entity Resolution",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/sumologic/jobs/8484691": {
+  "id": 193120,
+  "company": "Sumo Logic",
+  "title": "Technical Support Engineer",
   "status": "live"
  }
 }
