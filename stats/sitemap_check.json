@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-11T17:10:57+00:00",
+ "checked_at": "2026-12-14T03:24:00+00:00",
  "robots_txt": {
   "status": 200,
   "text": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /wp-login.php\nDisallow: /wp-includes/\nDisallow: /?s=\nDisallow: /search/\nDisallow: /*?job_types=\nDisallow: /*?search_keywords=\nDisallow: /*?search_location=\nDisallow: /*?post_type=\nDisallow: /*?filter_job_type=\nDisallow: /*?filter_job_category=\nDisallow: /*?filter_company_name=\nD"
@@ -8,17 +8,17 @@
   {
    "sitemap": "https://www.techjobs360.com/post-sitemap.xml",
    "status": 200,
-   "urls": 11,
+   "urls": 13,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/blog/",
-    "https://www.techjobs360.com/your-first-90-days-in-a-new-tech-job/"
+    "https://www.techjobs360.com/system-design-interviews-a-beginner-s-framework-that-works/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/page-sitemap.xml",
    "status": 200,
-   "urls": 52,
+   "urls": 55,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/",
@@ -31,8 +31,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-remote-at-terac/",
-    "https://www.techjobs360.com/job/brand-evaluators-image-evaluation-task-remote-at-terac/"
+    "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
+    "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/"
    ]
   },
   {
@@ -41,8 +41,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-platform-engineer-2/",
-    "https://www.techjobs360.com/job/senior-ai-product-engineer-2/"
+    "https://www.techjobs360.com/job/senior-lead-qa-engineer/",
+    "https://www.techjobs360.com/job/senior-site-reliability-engineer-4/"
    ]
   },
   {
@@ -51,8 +51,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/software-engineer-remote-at-handshake/",
-    "https://www.techjobs360.com/job/chip-design-eda-rtl-analog-fpga-must-own-macbook-remote-at-mercor/"
+    "https://www.techjobs360.com/job/digital-banking-sr-analyst-mumbai-at-csb-bank/",
+    "https://www.techjobs360.com/job/systems-adminstrator-wintel-thane-at-csb-bank/"
    ]
   },
   {
@@ -61,8 +61,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/data-engineer-ii-at-mastercard/",
-    "https://www.techjobs360.com/job/staff-software-engineer-backend-java-ai-at-paypal/"
+    "https://www.techjobs360.com/job/qa-lead-at-instawork/",
+    "https://www.techjobs360.com/job/staff-network-engineer-at-okta/"
    ]
   },
   {
@@ -71,8 +71,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/staff-software-engineer-at-pingidentity/",
-    "https://www.techjobs360.com/job/data-scientist-at-wabtec/"
+    "https://www.techjobs360.com/job/principal-software-engineer-at-pearson/",
+    "https://www.techjobs360.com/job/oracle-otm-solution-architect-at-nokia/"
    ]
   },
   {
@@ -81,8 +81,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/formal-verification-engineer-at-nvidia/",
-    "https://www.techjobs360.com/job/software-engineering-pmts-apache-kafka-terraform-at-salesforce/"
+    "https://www.techjobs360.com/job/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
+    "https://www.techjobs360.com/job/senior-technical-program-manager-infrastructure-at-rubrik/"
    ]
   },
   {
@@ -91,8 +91,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/principal-software-engineer-5/",
-    "https://www.techjobs360.com/job/network-operation-engineer-1/"
+    "https://www.techjobs360.com/job/software-development-engineer-3-at-adobe/",
+    "https://www.techjobs360.com/job/software-engineering-pmts-nodejs-javascript-distributed-systems-at-salesforce/"
    ]
   },
   {
@@ -101,8 +101,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/product-engineer-3/",
-    "https://www.techjobs360.com/job/it-analyst-applications-data-engineer-ai-analytics-at-caterpillar/"
+    "https://www.techjobs360.com/job/sr-project-engineer-at-johnson-controls/",
+    "https://www.techjobs360.com/job/manufacturing-equipment-technician-at-thermo-fisher-scientific/"
    ]
   },
   {
@@ -111,8 +111,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/webflow-developer/",
-    "https://www.techjobs360.com/job/platform-engineer-uk/"
+    "https://www.techjobs360.com/job/sr-field-service-engineer-at-thermo-fisher-scientific/",
+    "https://www.techjobs360.com/job/senior-data-engineer-at-stryker/"
    ]
   },
   {
@@ -121,8 +121,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-site-reliability-engineer-devtools/",
-    "https://www.techjobs360.com/job/staff-devops-engineer-ai-security/"
+    "https://www.techjobs360.com/job/ehs-associate-at-caterpillar/",
+    "https://www.techjobs360.com/job/senior-design-engineer-memory-subsystem-at-nvidia/"
    ]
   },
   {
@@ -131,8 +131,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-electronics-engineer/",
-    "https://www.techjobs360.com/job/high-voltage-electrical-engineer/"
+    "https://www.techjobs360.com/job/machine-learning-intern-2027-zurich-at-pinterest/",
+    "https://www.techjobs360.com/job/apprentice-technology-at-target/"
    ]
   },
   {
@@ -141,8 +141,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-mechanical-engineer-engine/",
-    "https://www.techjobs360.com/job/senior-product-quality-engineer-npi-deliverables/"
+    "https://www.techjobs360.com/job/biotechnology-expert-remote-at-mercor/",
+    "https://www.techjobs360.com/job/life-physical-social-science-expert-remote-at-mercor/"
    ]
   },
   {
@@ -151,8 +151,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/development-lead-net-azure-ms-sql-at-boschgroup/",
-    "https://www.techjobs360.com/job/in_rbai_cost-engineer-electronics_in-at-boschgroup/"
+    "https://www.techjobs360.com/job/hardware-design-mechanical-cad-cae-bim-pcb-must-own-macbook-remote-at-mercor/",
+    "https://www.techjobs360.com/job/software-engineering-brownfield-repos-ci-cd-cloud-infra-must-own-macbook-remote-at-mercor/"
    ]
   },
   {
@@ -161,8 +161,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/sr-software-engineer-i-at-samsara/",
-    "https://www.techjobs360.com/job/staff-site-reliability-engineer-environment-automation-at-gitlab/"
+    "https://www.techjobs360.com/job/senior-civil-engineer-15/",
+    "https://www.techjobs360.com/job/engineering-manager-privileged-access-management-pam-india/"
    ]
   },
   {
@@ -171,18 +171,48 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/sr-ai-engineer-agentic-systems-at-rubrik/",
-    "https://www.techjobs360.com/job/software-engineer-delivery-release-at-gitlab/"
+    "https://www.techjobs360.com/job/software-engineer-3-database-integration-and-observability/",
+    "https://www.techjobs360.com/job/security-engineer-hw/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap16.xml",
    "status": 200,
-   "urls": 155,
-   "job_urls": 155,
+   "urls": 200,
+   "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/data-governance-associate-at-dtcc/",
-    "https://www.techjobs360.com/job/java-fullstack-angular-lead-at-iris-software/"
+    "https://www.techjobs360.com/job/engineering-leader-india/",
+    "https://www.techjobs360.com/job/ai-application-engineer-apj/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap17.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/senior-technical-program-manager-10x-scale-infrastructure-program/",
+    "https://www.techjobs360.com/job/team-lead-of-data-science-analytics-security/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap18.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/software-test-engineer-ii-2/",
+    "https://www.techjobs360.com/job/senior-principal-software-engineer/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap19.xml",
+   "status": 200,
+   "urls": 7,
+   "job_urls": 7,
+   "sample": [
+    "https://www.techjobs360.com/job/multiple-positions-controls-sciml-data-engineering/",
+    "https://www.techjobs360.com/job/software-engineers/"
    ]
   },
   {
@@ -198,7 +228,7 @@
   {
    "sitemap": "https://www.techjobs360.com/job_listing_region-sitemap.xml",
    "status": 200,
-   "urls": 52,
+   "urls": 50,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/?job_listing_region=india",
@@ -208,11 +238,11 @@
   {
    "sitemap": "https://www.techjobs360.com/job_listing_category-sitemap.xml",
    "status": 200,
-   "urls": 29,
+   "urls": 24,
    "job_urls": 0,
    "sample": [
-    "https://www.techjobs360.com/job-category/hard-tech-engineering/",
-    "https://www.techjobs360.com/job-category/software-engineering/"
+    "https://www.techjobs360.com/job-category/software-engineering/",
+    "https://www.techjobs360.com/job-category/software-engineering/qa-testing/"
    ]
   },
   {
@@ -226,98 +256,98 @@
    ]
   }
  ],
- "total_urls": 3342,
- "job_urls": 3155,
+ "total_urls": 3792,
+ "job_urls": 3607,
  "newest": [
   {
-   "link": "https://www.techjobs360.com/job/photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/photography-evaluators-paid-task-on-image-quality-and-brand-guidelines-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/brand-evaluators-image-evaluation-task-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/brand-evaluators-image-evaluation-task-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/brand-evaluators-image-evaluation-task-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/revit-architects-paid-drawing-model-review-project-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/revit-architects-paid-drawing-model-review-project-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/revit-architects-paid-drawing-model-review-project-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/residential-mortgage-processors-interview-on-loan-workflows-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/residential-mortgage-processors-interview-on-loan-workflows-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/residential-mortgage-processors-interview-on-loan-workflows-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/speakers-voice-recording-for-an-audio-collection-project-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/speakers-voice-recording-for-an-audio-collection-project-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/speakers-voice-recording-for-an-audio-collection-project-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/product-managers-1-on-1-interview-on-software-strategy-and-roadmaps-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/product-managers-1-on-1-interview-on-software-strategy-and-roadmaps-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/product-managers-1-on-1-interview-on-software-strategy-and-roadmaps-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/software-developers-interview-on-ai-assistant-integrations-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/software-developers-interview-on-ai-assistant-integrations-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/software-developers-interview-on-ai-assistant-integrations-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/computational-biologists-wet-lab-building-research-tasks-for-ai-training-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/computational-biologists-wet-lab-building-research-tasks-for-ai-training-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/computational-biologists-wet-lab-building-research-tasks-for-ai-training-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/pc-insurance-experts-ai-training-tasks-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/pc-insurance-experts-ai-training-tasks-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/pc-insurance-experts-ai-training-tasks-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/economists-economic-analysis-for-ai-training-remote-at-terac/",
+   "link": "https://www.techjobs360.com/job/generator-design-engineer/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/economists-economic-analysis-for-ai-training-remote-at-terac/",
+   "final_url": "https://www.techjobs360.com/job/generator-design-engineer/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/economists-economic-analysis-for-ai-training-remote-at-terac/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/generator-design-engineer/\" />"
   }
  ]
 }
