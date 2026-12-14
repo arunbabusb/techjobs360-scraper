@@ -29,6 +29,8 @@ TASKS
     python site_ops.py ad-css-undo       # put snippet 206 back from backups/snippet_206_before_ad_css_fix.php
     python site_ops.py speed-fixes       # snippet "TJ360 - mobile speed": no Font Awesome kit, banner not lazy, job page fits phones
     python site_ops.py speed-fixes-off   # switch that snippet off
+    python site_ops.py heading-font      # snippet "TJ360 - heading font fix": headings in the system font, real bold
+    python site_ops.py heading-font-off  # switch that snippet off
     add --dry-run to any repair to see what it would do
 
 fix-locations
@@ -3205,6 +3207,43 @@ def speed_fixes_off(args):
     log(f"Mobile speed snippet: {'switched off' if existing else 'not installed'}.")
 
 
+HEADING_FONT_NAME = "TJ360 - heading font fix"
+
+
+def heading_font(args):
+    """Install snippets/heading_font.php: headings use the system font (real bold) instead of the
+    half-loaded Plus Jakarta Sans that browsers fake-bolded. Undo: heading-font-off."""
+    code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "heading_font.php"),
+                encoding="utf-8").read()
+    if code.startswith("<?php"):
+        code = code[len("<?php"):].lstrip("\n")
+    if args.dry_run:
+        log(f"[DRY RUN] would save '{HEADING_FONT_NAME}', {len(code)} bytes.")
+        return
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == HEADING_FONT_NAME), None)
+    body = {"name": HEADING_FONT_NAME, "code": code, "scope": "front-end", "active": True,
+            "desc": "Headings use the system font with real bold weights (Plus Jakarta Sans only half-loaded). Undo: deactivate."}
+    saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+    if not saved.get("active"):
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+    log(f"Snippet #{saved.get('id')} '{HEADING_FONT_NAME}' saved: active={saved.get('active')}")
+    if not saved.get("active"):
+        print("::error::heading font snippet is not active (Code Snippets deactivates code that errors)")
+        raise SystemExit(1)
+    purge_cache(args)
+
+
+def heading_font_off(args):
+    """Undo: switch the heading font snippet off and purge the cache."""
+    snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+    existing = next((x for x in snippets if (x.get("name") or "") == HEADING_FONT_NAME), None)
+    if existing and not args.dry_run:
+        _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
+        purge_cache(args)
+    log(f"Heading font snippet: {'switched off' if existing else 'not installed'}.")
+
+
 DELAY_NAME = "TJ360 - load ads and trackers after first scroll or tap"
 
 
@@ -4024,7 +4063,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -4034,7 +4073,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
 
 
 if __name__ == "__main__":
