@@ -877,5 +877,61 @@
     "_total_jobs": 68,
     "_india_tech_jobs": 3,
     "_source": "vc-board"
+  },
+  {
+    "name": "atomic-financial",
+    "ats": "ashby",
+    "token": "atomic-financial",
+    "_total_jobs": 5,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "clickhouse",
+    "ats": "ashby",
+    "token": "clickhouse",
+    "_total_jobs": 214,
+    "_india_tech_jobs": 1,
+    "_source": "vc-board"
+  },
+  {
+    "name": "celonis",
+    "ats": "greenhouse",
+    "token": "celonis",
+    "_total_jobs": 250,
+    "_india_tech_jobs": 17,
+    "_source": "vc-board"
+  },
+  {
+    "name": "harnessinc",
+    "ats": "greenhouse",
+    "token": "harnessinc",
+    "_total_jobs": 58,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
+  },
+  {
+    "name": "stockx",
+    "ats": "greenhouse",
+    "token": "stockx",
+    "_total_jobs": 17,
+    "_india_tech_jobs": 2,
+    "_source": "vc-board"
+  },
+  {
+    "name": "superapp",
+    "ats": "greenhouse",
+    "token": "superapp",
+    "_total_jobs": 7,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
+  },
+  {
+    "name": "vectranetworks",
+    "ats": "greenhouse",
+    "token": "vectranetworks",
+    "_total_jobs": 31,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
   }
 ]
