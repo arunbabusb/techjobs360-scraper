@@ -209,7 +209,9 @@ def giapi_metadata(token):
         pass
     try:
         sent = json.load(open(os.path.join("stats", "indexing_state.json"), encoding="utf-8"))
-        urls += [u for u, k in list(sent.items())[:6] if k == "URL_UPDATED"]
+        items = [u for u, k in sent.items() if k == "URL_UPDATED"]
+        # oldest 6 and newest 10: the newest were sent hours ago, so a missing notice there is real
+        urls += items[:6] + items[-10:]
     except Exception:
         pass
     h = {"Authorization": f"Bearer {token}"}
