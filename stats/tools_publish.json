@@ -1,48 +1,48 @@
 {
- "checked_at": "2026-12-14T17:46:14+00:00",
+ "checked_at": "2026-12-14T17:51:45+00:00",
  "dry_run": false,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
    "old_chars": 21511,
-   "new_chars": 21511
+   "new_chars": 25594
   },
   "tech-salary-calculator": {
    "id": 19881,
    "action": "updated",
    "old_chars": 14041,
-   "new_chars": 14041
+   "new_chars": 17319
   },
   "remote-income-calculator": {
    "id": 188774,
    "action": "updated",
    "old_chars": 13867,
-   "new_chars": 13867
+   "new_chars": 17145
   },
   "notice-period-calculator": {
    "id": 188775,
    "action": "updated",
    "old_chars": 8636,
-   "new_chars": 8636
+   "new_chars": 11906
   },
   "gratuity-calculator": {
    "id": 188776,
    "action": "updated",
    "old_chars": 7304,
-   "new_chars": 7304
+   "new_chars": 10653
   },
   "job-offer-comparison-calculator": {
    "id": 192166,
    "action": "updated",
    "old_chars": 16003,
-   "new_chars": 16003
+   "new_chars": 19281
   },
   "hourly-salary-converter": {
    "id": 192175,
    "action": "updated",
    "old_chars": 8674,
-   "new_chars": 8674
+   "new_chars": 11952
   },
   "salary-tools": {
    "id": 169714,
