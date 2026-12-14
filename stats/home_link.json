@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T15:36:17+00:00",
+ "checked_at": "2026-12-14T15:37:32+00:00",
  "dry_run": true,
  "menu": {
   "id": 745,
@@ -230,7 +230,7 @@
    "title": "Product & Tech Operations"
   }
  ],
- "result": "would add 'Home' -> https://www.techjobs360.com/ first and move 37 items down one place",
+ "result": "would add 'Home' first and move 7 top-level items down one place",
  "after_top_level": [
   "Tech Jobs",
   "Remote Jobs",
