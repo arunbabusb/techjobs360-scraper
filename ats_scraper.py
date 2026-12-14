@@ -551,8 +551,9 @@ def tidy_location(location):
     if not loc or ";" in loc:
         return loc
     # Workday: upper-case country code, state, city, then the street address.
-    m = re.match(r"^([A-Z]{2})-([A-Za-z .&']+?)-([A-Za-z .&']+?)(?:-.*)?$", loc)
-    if m and m.group(1) in _CC_UPPER:
+    # Needs a street-address tail, or a 2-letter state: "DE-Berlin-Trion Building" is country-city-building.
+    m = re.match(r"^([A-Z]{2})-([A-Za-z .&']+?)-([A-Za-z .&']+?)(-.+)?$", loc)
+    if m and m.group(1) in _CC_UPPER and (m.group(4) or re.fullmatch(r"[A-Z]{2}", m.group(2).strip())):
         state, city = (_cap_words(g.strip().lower()) if g.strip().isupper() and len(g.strip()) > 3 else g.strip()
                        for g in m.group(2, 3))
         return ", ".join(dict.fromkeys(p for p in (city, state, _CC_UPPER[m.group(1)]) if p))

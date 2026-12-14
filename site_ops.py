@@ -4012,7 +4012,9 @@ def tidy_locations(args):
     with open(os.path.join(os.path.dirname(STATS_PATH), "tidy_locations.json"), "w", encoding="utf-8") as f:
         json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "live": len(listings),
                    "to_tidy": len(todo), "changed": done, "dry_run": bool(args.dry_run),
-                   "sample": todo[:40] if args.dry_run else []}, f, ensure_ascii=False, indent=1)
+                   "sample": todo[:40] if args.dry_run else [],
+                   "distinct": sorted({(t["old"][:80], t["new"]) for t in todo})[:300] if args.dry_run else []},
+                  f, ensure_ascii=False, indent=1)
     if done:
         schema_check(args)
 
