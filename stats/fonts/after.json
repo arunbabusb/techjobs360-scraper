@@ -1,0 +1,193 @@
+{
+ "label": "after",
+ "taken_at": "2026-12-14T21:14:08Z",
+ "pages": {
+  "home": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "fonts_loaded": [
+    "Plus Jakarta Sans 400"
+   ],
+   "heading_var": "system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ar",
+   "override_present": true,
+   "h1": {
+    "text": "Techjobs360",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "20.016px",
+    "weight": "800",
+    "spacing": "normal",
+    "synthesis": "weight style small-caps"
+   },
+   "h2": {
+    "text": "Find your next tech job",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "26px",
+    "weight": "800",
+    "spacing": "-0.26px",
+    "synthesis": "weight style small-caps"
+   },
+   "h3": {
+    "text": "🇮🇳 India",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "15px",
+    "weight": "800",
+    "spacing": "normal",
+    "synthesis": "weight style small-caps"
+   },
+   "para": null,
+   "page_scroll_width": 390,
+   "viewport_width": 390
+  },
+  "jobs": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "fonts_loaded": [
+    "Plus Jakarta Sans 400"
+   ],
+   "heading_var": "system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ar",
+   "override_present": true,
+   "h1": {
+    "text": "Jobs",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "25px",
+    "weight": "800",
+    "spacing": "-0.625px",
+    "synthesis": "weight style small-caps"
+   },
+   "h2": {
+    "text": "Latin American Spanish Linguistic Expert (Remote)",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "17px",
+    "weight": "700",
+    "spacing": "-0.306px",
+    "synthesis": "weight style small-caps"
+   },
+   "h3": null,
+   "para": null,
+   "page_scroll_width": 390,
+   "viewport_width": 390
+  },
+  "job": {
+   "url": "https://www.techjobs360.com/job/latin-american-spanish-linguistic-expert-remote-at-mercor/",
+   "status": 200,
+   "fonts_loaded": [
+    "Plus Jakarta Sans 400"
+   ],
+   "heading_var": "system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ar",
+   "override_present": true,
+   "h1": {
+    "text": "Latin American Spanish Linguistic Expert (Remote) ",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "24px",
+    "weight": "800",
+    "spacing": "-0.6px",
+    "synthesis": "weight style small-caps"
+   },
+   "h2": {
+    "text": "ABOUT THE ROLE",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "15px",
+    "weight": "800",
+    "spacing": "-0.27px",
+    "synthesis": "weight style small-caps"
+   },
+   "h3": null,
+   "para": {
+    "text": "Mercor runs this role for General Translation.",
+    "family": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helveti",
+    "size": "14px",
+    "weight": "400",
+    "spacing": "-0.056px",
+    "synthesis": "weight style small-caps"
+   },
+   "page_scroll_width": 390,
+   "viewport_width": 390
+  },
+  "article": {
+   "url": "https://www.techjobs360.com/system-design-interviews-a-beginner-s-framework-that-works/",
+   "status": 200,
+   "fonts_loaded": [
+    "Plus Jakarta Sans 400"
+   ],
+   "heading_var": "system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ar",
+   "override_present": true,
+   "h1": {
+    "text": "System Design Interviews: A Beginner’s Framework T",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "24px",
+    "weight": "800",
+    "spacing": "-0.6px",
+    "synthesis": "weight style small-caps"
+   },
+   "h2": {
+    "text": "01\nUnderstanding the System Design Interview",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "21.5px",
+    "weight": "800",
+    "spacing": "-0.387px",
+    "synthesis": "weight style small-caps"
+   },
+   "h3": {
+    "text": "Clarify Requirements and Scope",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "17.5px",
+    "weight": "750",
+    "spacing": "-0.21px",
+    "synthesis": "weight style small-caps"
+   },
+   "para": {
+    "text": "System design interviews present a major hurdle fo",
+    "family": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helveti",
+    "size": "16px",
+    "weight": "550",
+    "spacing": "-0.064px",
+    "synthesis": "weight style small-caps"
+   },
+   "page_scroll_width": 390,
+   "viewport_width": 390
+  },
+  "inhand": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "fonts_loaded": [
+    "Plus Jakarta Sans 400"
+   ],
+   "heading_var": "system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Helvetica Neue\",Ar",
+   "override_present": true,
+   "h1": {
+    "text": "In-Hand Salary Calculator",
+    "family": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Hel",
+    "size": "24px",
+    "weight": "800",
+    "spacing": "-0.6px",
+    "synthesis": "weight style small-caps"
+   },
+   "h2": {
+    "text": "Your salary",
+    "family": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\",",
+    "size": "18px",
+    "weight": "700",
+    "spacing": "-0.09px",
+    "synthesis": "weight style small-caps"
+   },
+   "h3": {
+    "text": "New regime Default",
+    "family": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\",",
+    "size": "16px",
+    "weight": "700",
+    "spacing": "-0.08px",
+    "synthesis": "weight style small-caps"
+   },
+   "para": {
+    "text": "Enter your CTC to see your monthly take-home pay, ",
+    "family": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\",",
+    "size": "16.5px",
+    "weight": "400",
+    "spacing": "normal",
+    "synthesis": "weight style small-caps"
+   },
+   "page_scroll_width": 390,
+   "viewport_width": 390
+  }
+ }
+}
