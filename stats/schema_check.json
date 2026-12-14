@@ -1,11 +1,219 @@
 {
- "checked_at": "2026-12-14T03:25:32+00:00",
+ "checked_at": "2026-12-14T03:55:50+00:00",
  "pages": [
+  {
+   "id": 192985,
+   "link": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/",
+   "date": "2026-12-14T09:25:40",
+   "location": "Bengaluru East, Karnataka, India",
+   "company": "Caterpillar Inc.",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Design Engineer (Engine Rotating Components)",
+      "description": "<9520 chars>",
+      "datePosted": "2026-12-14T09:25:40+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Caterpillar Inc.",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-caterpillarinc.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru East, Karnataka, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Design Engineer (Engine Rotating Components)",
+      "description": "<9520 chars>",
+      "datePosted": "2026-12-14T09:25:40+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Caterpillar Inc.",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-caterpillarinc.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru East, Karnataka, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 192984,
+   "link": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/",
+   "date": "2026-12-14T09:25:31",
+   "location": "Bengaluru, Karnataka, India",
+   "company": "H&MV Engineering",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Lead Electrical Engineer -Power System",
+      "description": "<8584 chars>",
+      "datePosted": "2026-12-14T09:25:31+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "H&MV Engineering"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, Karnataka, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Lead Electrical Engineer -Power System",
+      "description": "<8584 chars>",
+      "datePosted": "2026-12-14T09:25:31+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "H&MV Engineering"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, Karnataka, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 192982,
+   "link": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/",
+   "date": "2026-12-14T09:25:21",
+   "location": "Vadodara, Gujarat, India",
+   "company": "Worley",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Process Engineer",
+      "description": "<10601 chars>",
+      "datePosted": "2026-12-14T09:25:21+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Worley",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-worley.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vadodara, Gujarat, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Process Engineer",
+      "description": "<10601 chars>",
+      "datePosted": "2026-12-14T09:25:21+05:30",
+      "validThrough": "2027-03-14T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Worley",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-worley.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Vadodara, Gujarat, India",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
   {
    "id": 192900,
    "link": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
    "date": "2026-12-14T05:25:43",
-   "location": "BANGALORE",
+   "location": "Bangalore",
    "company": "Cadence",
    "job_types": [
     2
@@ -60,7 +268,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "BANGALORE",
+        "addressLocality": "Bangalore",
         "addressCountry": "IN"
        }
       },
@@ -75,7 +283,7 @@
    "id": 192899,
    "link": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
    "date": "2026-12-14T05:25:33",
-   "location": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "location": "Gurugram, Haryana, India",
    "company": "Baker Hughes",
    "job_types": [
     2
@@ -130,7 +338,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+        "addressLocality": "Gurugram, Haryana, India",
         "addressCountry": "IN"
        }
       },
@@ -145,7 +353,7 @@
    "id": 192898,
    "link": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
    "date": "2026-12-14T05:25:24",
-   "location": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "location": "Gurugram, Haryana, India",
    "company": "Baker Hughes",
    "job_types": [
     2
@@ -200,7 +408,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+        "addressLocality": "Gurugram, Haryana, India",
         "addressCountry": "IN"
        }
       },
@@ -215,7 +423,7 @@
    "id": 192897,
    "link": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
    "date": "2026-12-14T05:25:12",
-   "location": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+   "location": "Coimbatore, Tamil Nadu, India",
    "company": "Baker Hughes",
    "job_types": [
     2
@@ -240,7 +448,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+        "addressLocality": "Coimbatore, Tamil Nadu, India",
         "addressCountry": "IN"
        }
       },
@@ -270,7 +478,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+        "addressLocality": "Coimbatore, Tamil Nadu, India",
         "addressCountry": "IN"
        }
       },
@@ -285,13 +493,13 @@
    "id": 192896,
    "link": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
    "date": "2026-12-14T05:24:55",
-   "location": "bengaluru, in",
+   "location": "Bengaluru, India",
    "company": "Boschgroup",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": "miss",
+    "cache": "hit",
     "blocks": [
      {
       "@context": "https://schema.org/",
@@ -340,7 +548,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "bengaluru, in",
+        "addressLocality": "Bengaluru, India",
         "addressCountry": "IN"
        }
       },
@@ -355,7 +563,7 @@
    "id": 192895,
    "link": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
    "date": "2026-12-14T05:24:41",
-   "location": "bengaluru, in",
+   "location": "Bengaluru, India",
    "company": "Boschgroup",
    "job_types": [
     2
@@ -380,7 +588,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "bengaluru, in",
+        "addressLocality": "Bengaluru, India",
         "addressCountry": "IN"
        }
       },
@@ -410,7 +618,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "bengaluru, in",
+        "addressLocality": "Bengaluru, India",
         "addressCountry": "IN"
        }
       },
@@ -425,7 +633,7 @@
    "id": 192894,
    "link": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
    "date": "2026-12-14T05:24:32",
-   "location": "bangalore, in",
+   "location": "Bangalore, India",
    "company": "Boschgroup",
    "job_types": [
     2
@@ -450,7 +658,7 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "bangalore, in",
+        "addressLocality": "Bangalore, India",
         "addressCountry": "IN"
        }
       },
@@ -480,214 +688,12 @@
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "bangalore, in",
+        "addressLocality": "Bangalore, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
       "url": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192893,
-   "link": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
-   "date": "2026-12-14T05:24:20",
-   "location": "bangalore, in",
-   "company": "Boschgroup",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Power electronics engineer",
-      "description": "<5613 chars>",
-      "datePosted": "2026-12-14T05:24:20+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Boschgroup",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-boschgroup.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "bangalore, in",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Power electronics engineer",
-      "description": "<5613 chars>",
-      "datePosted": "2026-12-14T05:24:20+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Boschgroup",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-boschgroup.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "bangalore, in",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192947,
-   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
-   "date": "2026-12-14T05:17:17",
-   "location": "Berlin",
-   "company": "SECAIR GmbH",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Full Stack Engineer (m/w/d)",
-      "description": "<2420 chars>",
-      "datePosted": "2026-12-14T05:17:17+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "SECAIR GmbH"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Berlin",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Full Stack Engineer (m/w/d)",
-      "description": "<2420 chars>",
-      "datePosted": "2026-12-14T05:17:17+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "SECAIR GmbH"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Berlin",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192909,
-   "link": "https://www.techjobs360.com/job/generator-design-engineer/",
-   "date": "2026-12-14T04:23:38",
-   "location": "Remote (United States)",
-   "company": "GE Vernova",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Generator design engineer",
-      "description": "<6409 chars>",
-      "datePosted": "2026-12-14T04:23:38+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "GE Vernova",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-gevernova.png"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "United States"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/generator-design-engineer/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Generator design engineer",
-      "description": "<6409 chars>",
-      "datePosted": "2026-12-14T04:23:38+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "GE Vernova",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-gevernova.png"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "United States"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/generator-design-engineer/",
-      "jobLocationType": "TELECOMMUTE"
      }
     ],
     "location_ok": true

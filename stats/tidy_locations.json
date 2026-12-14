@@ -1,10 +1,8 @@
 {
- "checked_at": "2026-12-14T03:35:16+00:00",
+ "checked_at": "2026-12-14T03:55:49+00:00",
  "live": 3607,
- "to_tidy": 340,
- "changed": [],
- "dry_run": true,
- "sample": [
+ "to_tidy": 338,
+ "changed": [
   {
    "id": 192900,
    "old": "BANGALORE",
@@ -204,144 +202,1499 @@
    "id": 191315,
    "old": "Kolkata, in",
    "new": "Kolkata, India"
+  },
+  {
+   "id": 191305,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191304,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191303,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191292,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191291,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 191167,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191166,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191165,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 191161,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191124,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 191123,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191122,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191121,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191017,
+   "old": "REMOTE",
+   "new": "Remote"
+  },
+  {
+   "id": 190971,
+   "old": "IN-MH-MUMBAI-HIRANANDANI BUSINESS PARK POWAI",
+   "new": "Mumbai, MH, India"
+  },
+  {
+   "id": 190777,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 190747,
+   "old": "pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 190746,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190745,
+   "old": "pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 190744,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190853,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190844,
+   "old": "US-CA-Menlo Park",
+   "new": "Menlo Park, CA, United States"
+  },
+  {
+   "id": 190630,
+   "old": "Mumbai, in",
+   "new": "Mumbai, India"
+  },
+  {
+   "id": 190845,
+   "old": "US-CA-Menlo Park",
+   "new": "Menlo Park, CA, United States"
+  },
+  {
+   "id": 190616,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 190848,
+   "old": "US-CO-Denver",
+   "new": "Denver, CO, United States"
+  },
+  {
+   "id": 190595,
+   "old": "pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 190594,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190573,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 190572,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190432,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190431,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190448,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 191192,
+   "old": "REMOTE",
+   "new": "Remote"
+  },
+  {
+   "id": 190414,
+   "old": "IN-Maharashtra-Pune-7th Floor, Tower 1 & 2, Phoenix Millenium Towers S No. 132, 23. Pune-Bangalore Highway",
+   "new": "Pune, Maharashtra, India"
+  },
+  {
+   "id": 190413,
+   "old": "IN-Maharashtra-Pune-7th Floor, Tower 1 & 2, Phoenix Millenium Towers S No. 132, 23. Pune-Bangalore Highway",
+   "new": "Pune, Maharashtra, India"
+  },
+  {
+   "id": 190412,
+   "old": "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
+   "new": "Bangalore, KA, India"
+  },
+  {
+   "id": 190408,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 190273,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 190272,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 190271,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190270,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 191370,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190244,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 190243,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190177,
+   "old": "Mumbai, in",
+   "new": "Mumbai, India"
+  },
+  {
+   "id": 190176,
+   "old": "pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 190158,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 190456,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190563,
+   "old": "HYBRID",
+   "new": "Hybrid"
+  },
+  {
+   "id": 190661,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190855,
+   "old": "HYBRID",
+   "new": "Hybrid"
+  },
+  {
+   "id": 192305,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190032,
+   "old": "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
+   "new": "Bangalore, KA, India"
+  },
+  {
+   "id": 190864,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 190018,
+   "old": "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
+   "new": "Bangalore, KA, India"
+  },
+  {
+   "id": 189939,
+   "old": "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
+   "new": "Bangalore, KA, India"
+  },
+  {
+   "id": 189898,
+   "old": "HYDERABAD",
+   "new": "Hyderabad"
+  },
+  {
+   "id": 189852,
+   "old": "HYDERABAD",
+   "new": "Hyderabad"
+  },
+  {
+   "id": 189851,
+   "old": "HYDERABAD",
+   "new": "Hyderabad"
+  },
+  {
+   "id": 189850,
+   "old": "BANGALORE",
+   "new": "Bangalore"
+  },
+  {
+   "id": 189839,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189838,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 189807,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189806,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189805,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189804,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189671,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189670,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189669,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 189668,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189647,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 189646,
+   "old": "Jaipur, in",
+   "new": "Jaipur, India"
+  },
+  {
+   "id": 189394,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 189321,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189320,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189319,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189318,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 189317,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189316,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189315,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189135,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 189057,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 188879,
+   "old": "REMOTE",
+   "new": "Remote"
+  },
+  {
+   "id": 188876,
+   "old": "HYBRID",
+   "new": "Hybrid"
+  },
+  {
+   "id": 188873,
+   "old": "HYBRID",
+   "new": "Hybrid"
+  },
+  {
+   "id": 188845,
+   "old": "US-CA-Menlo Park",
+   "new": "Menlo Park, CA, United States"
+  },
+  {
+   "id": 188726,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188725,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188724,
+   "old": "Gurgaon, in",
+   "new": "Gurgaon, India"
+  },
+  {
+   "id": 188723,
+   "old": "Kolkata, in",
+   "new": "Kolkata, India"
+  },
+  {
+   "id": 189126,
+   "old": "US-WA-Bellevue",
+   "new": "Bellevue, WA, United States"
+  },
+  {
+   "id": 188698,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188697,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188696,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188693,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 188692,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188691,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 188654,
+   "old": "BANGALORE",
+   "new": "Bangalore"
+  },
+  {
+   "id": 188653,
+   "old": "HYDERABAD",
+   "new": "Hyderabad"
+  },
+  {
+   "id": 188512,
+   "old": "BANGALORE",
+   "new": "Bangalore"
+  },
+  {
+   "id": 188502,
+   "old": "NOIDA",
+   "new": "Noida"
+  },
+  {
+   "id": 188499,
+   "old": "NOIDA",
+   "new": "Noida"
+  },
+  {
+   "id": 188352,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188252,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 188249,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188246,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188243,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188235,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 188232,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188229,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 188226,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 188202,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 188199,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188112,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188107,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188104,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 188050,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188047,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 188038,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188035,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 188032,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187956,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187953,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187950,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187947,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187944,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187941,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187938,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187882,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187879,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 187876,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187873,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187868,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187816,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187813,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187810,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187807,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187804,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187801,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187730,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187727,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187724,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187519,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187516,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 187513,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 187501,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187348,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187345,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187340,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187337,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187334,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187331,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187328,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187325,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187322,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187268,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187265,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187239,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187236,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187233,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187225,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187189,
+   "old": "Bengaluru Urban, in",
+   "new": "Bengaluru Urban, India"
+  },
+  {
+   "id": 187166,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187149,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187146,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187143,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187140,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
+  },
+  {
+   "id": 187132,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 187126,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187120,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 189495,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 187100,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187097,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187094,
+   "old": "Coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187091,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 187088,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187063,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187060,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 187056,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187027,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 187024,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187021,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 187015,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 187012,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
+  },
+  {
+   "id": 187001,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186998,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186995,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186992,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186983,
+   "old": "REMOTE",
+   "new": "Remote"
+  },
+  {
+   "id": 186980,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186977,
+   "old": "REMOTE",
+   "new": "Remote"
+  },
+  {
+   "id": 186973,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186970,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186967,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186962,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186959,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186956,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186945,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
+  },
+  {
+   "id": 186942,
+   "old": "JAIPUR, in",
+   "new": "JAIPUR, India"
+  },
+  {
+   "id": 186866,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 186863,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186860,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186827,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186824,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186821,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186806,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186803,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186800,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186795,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186780,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186727,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 186724,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186575,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186572,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 189699,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 186550,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186547,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 186544,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 186541,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 186536,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186533,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186530,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186527,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186462,
+   "old": "pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 189167,
+   "old": "ONSITE",
+   "new": "Onsite"
+  },
+  {
+   "id": 186453,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 186450,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186447,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 186420,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 186231,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186228,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186201,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186138,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186130,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186127,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186124,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186121,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186099,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186074,
+   "old": "Coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 186071,
+   "old": "Pune, in",
+   "new": "Pune, India"
+  },
+  {
+   "id": 186068,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 186010,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186004,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 186001,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185996,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 185993,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185990,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185984,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 185981,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 185978,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185967,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185948,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 185886,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185881,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185878,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185873,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185870,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185862,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185859,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185776,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185768,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185759,
+   "old": "Sanand Ahmedabad, in",
+   "new": "Sanand Ahmedabad, India"
+  },
+  {
+   "id": 185756,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185753,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185742,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185721,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185407,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185401,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185398,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185351,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185348,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185345,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185274,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185271,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185257,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 185254,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185251,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185142,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185139,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185093,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185090,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 185077,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 185074,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185071,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 185002,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 184999,
+   "old": "Bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 184940,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 184937,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 184918,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 184915,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 184912,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 184908,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 184892,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 184882,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 184864,
+   "old": "Hyderabad, in",
+   "new": "Hyderabad, India"
+  },
+  {
+   "id": 184850,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
+  },
+  {
+   "id": 184847,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
   }
  ],
- "distinct": [
-  [
-   "BANGALORE",
-   "Bangalore"
-  ],
-  [
-   "Bangalore, in",
-   "Bangalore, India"
-  ],
-  [
-   "Bengaluru Urban, in",
-   "Bengaluru Urban, India"
-  ],
-  [
-   "Bengaluru, in",
-   "Bengaluru, India"
-  ],
-  [
-   "Chennai, in",
-   "Chennai, India"
-  ],
-  [
-   "Coimbatore, in",
-   "Coimbatore, India"
-  ],
-  [
-   "Gurgaon, in",
-   "Gurgaon, India"
-  ],
-  [
-   "HYBRID",
-   "Hybrid"
-  ],
-  [
-   "HYDERABAD",
-   "Hyderabad"
-  ],
-  [
-   "Hyderabad, in",
-   "Hyderabad, India"
-  ],
-  [
-   "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
-   "Gurugram, Haryana, India"
-  ],
-  [
-   "IN-KA-BANGALORE-NEON BUILDING WEST TOWER",
-   "Bangalore, KA, India"
-  ],
-  [
-   "IN-MH-MUMBAI-HIRANANDANI BUSINESS PARK POWAI",
-   "Mumbai, MH, India"
-  ],
-  [
-   "IN-Maharashtra-Pune-7th Floor, Tower 1 & 2, Phoenix Millenium Towers S No. 132, ",
-   "Pune, Maharashtra, India"
-  ],
-  [
-   "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolida",
-   "Coimbatore, Tamil Nadu, India"
-  ],
-  [
-   "JAIPUR, in",
-   "JAIPUR, India"
-  ],
-  [
-   "Jaipur, in",
-   "Jaipur, India"
-  ],
-  [
-   "Kolkata, in",
-   "Kolkata, India"
-  ],
-  [
-   "Mumbai, in",
-   "Mumbai, India"
-  ],
-  [
-   "NOIDA",
-   "Noida"
-  ],
-  [
-   "NYC OR REMOTE",
-   "Nyc Or Remote"
-  ],
-  [
-   "ONSITE",
-   "Onsite"
-  ],
-  [
-   "Pune, in",
-   "Pune, India"
-  ],
-  [
-   "REMOTE",
-   "Remote"
-  ],
-  [
-   "REMOTE US",
-   "Remote Us"
-  ],
-  [
-   "Sanand Ahmedabad, in",
-   "Sanand Ahmedabad, India"
-  ],
-  [
-   "US-CA-Menlo Park",
-   "Menlo Park, CA, United States"
-  ],
-  [
-   "US-CO-Denver",
-   "Denver, CO, United States"
-  ],
-  [
-   "US-WA-Bellevue",
-   "Bellevue, WA, United States"
-  ],
-  [
-   "bangalore, in",
-   "Bangalore, India"
-  ],
-  [
-   "bengaluru, in",
-   "Bengaluru, India"
-  ],
-  [
-   "coimbatore, in",
-   "Coimbatore, India"
-  ],
-  [
-   "hosur road bangalore, in",
-   "Hosur Road Bangalore, India"
-  ],
-  [
-   "pune, in",
-   "Pune, India"
-  ]
- ]
+ "dry_run": false,
+ "sample": [],
+ "distinct": []
 }
