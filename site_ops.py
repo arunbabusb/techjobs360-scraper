@@ -3982,12 +3982,47 @@ def noindex_meta(args):
         sitemap_noindex_fix(args)
 
 
+def tidy_locations(args):
+    """Job locations as employers' systems sent them ("IN-HARYANA-GURUGRAM-10th Floor, Tower 10B...", "bengaluru, in")
+    -> "Gurugram, Haryana, India", "Bengaluru, India", using ats_scraper.tidy_location (the same rule new jobs get).
+    Shown on the page and in Google's jobLocation. At most 500 listings a run. Old values saved to
+    stats/tidy_locations.json (public place names only); undo by writing them back."""
+    from ats_scraper import tidy_location
+    listings = _get_all("/wp/v2/job-listings?status=publish&_fields=id,meta", max_pages=60)
+    todo = []
+    for j in listings:
+        old = str((j.get("meta") or {}).get("_job_location") or "")
+        new = tidy_location(old)
+        if new and new != old.strip():
+            todo.append({"id": j["id"], "old": old, "new": new})
+    log(f"{len(listings)} live listings; {len(todo)} locations to tidy.")
+    for t in todo[:15]:
+        log(f"  #{t['id']}: {t['old'][:70]!r} -> {t['new']!r}")
+    done = []
+    if not args.dry_run:
+        for t in todo[:500]:
+            try:
+                _req("POST", f"/wp/v2/job-listings/{t['id']}", {"meta": {"_job_location": t["new"]}})
+                done.append(t)
+            except Exception as e:
+                log(f"  #{t['id']} failed: {str(e)[:120]}")
+        log(f"Tidied {len(done)} of {len(todo)}.")
+        if done:
+            purge_cache(args)
+    with open(os.path.join(os.path.dirname(STATS_PATH), "tidy_locations.json"), "w", encoding="utf-8") as f:
+        json.dump({"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "live": len(listings),
+                   "to_tidy": len(todo), "changed": done, "dry_run": bool(args.dry_run),
+                   "sample": todo[:40] if args.dry_run else []}, f, ensure_ascii=False, indent=1)
+    if done:
+        schema_check(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -3997,7 +4032,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations}[args.task](args)
 
 
 if __name__ == "__main__":
