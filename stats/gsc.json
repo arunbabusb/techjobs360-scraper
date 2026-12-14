@@ -351,22 +351,22 @@
   },
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-12-13T10:52:33.076Z",
+   "last_downloaded": "2026-12-14T11:37:45.924Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 5126,
+   "submitted": 5247,
    "indexed": 0
   }
  ],
  "url_inspection": {
   "checked": 20,
   "summary": {
-   "URL is unknown to Google": 13,
-   "Discovered - currently not indexed": 7
+   "URL is unknown to Google": 14,
+   "Discovered - currently not indexed": 6
   },
   "pages": [
    {
-    "url": "https://www.techjobs360.com/job/wet-etch-process-engineer-at-tata-electronics/",
+    "url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -379,7 +379,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-structural-engineer-concrete-buildings-at-dar/",
+    "url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -392,7 +392,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-principal-process-design-engineer-senior-process-design-engineer-hydrogen-synthesis-gas-plants-at-linde-engineering/",
+    "url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -405,7 +405,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-engineer-electrical-at-wsp-in-india/",
+    "url": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -418,7 +418,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/application-engineer-i-at-johnson-controls/",
+    "url": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -431,7 +431,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/application-engineer-iii-at-johnson-controls/",
+    "url": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -444,7 +444,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/lead-application-engineer-ii-at-johnson-controls-2/",
+    "url": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -457,7 +457,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/application-engineer-bms-controls-at-johnson-controls/",
+    "url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -470,7 +470,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-data-engineer-at-stryker/",
+    "url": "https://www.techjobs360.com/job/junior-software-engineer-backend-and-optimisation/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -483,7 +483,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/sr-field-service-engineer-at-thermo-fisher-scientific/",
+    "url": "https://www.techjobs360.com/job/product-management-ai-payments-at-paytm/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -524,7 +524,7 @@
    {
     "url": "https://www.techjobs360.com/job/ai-platform-engineer-at-servicenow/",
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -589,7 +589,7 @@
    {
     "url": "https://www.techjobs360.com/job/lead-engineer-process-chemical-industries-energy-chennai-at-ramboll/",
     "verdict": "NEUTRAL",
-    "coverage": "URL is unknown to Google",
+    "coverage": "Discovered - currently not indexed",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
@@ -615,7 +615,7 @@
    {
     "url": "https://www.techjobs360.com/job/hw-design-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
+    "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
     "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
     "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
