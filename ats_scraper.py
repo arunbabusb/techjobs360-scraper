@@ -561,8 +561,8 @@ def tidy_location(location):
     parts = [p.strip() for p in loc.split(",") if p.strip()]
     if len(parts) >= 2 and parts[-1] in _CC_LOWER:
         return ", ".join([_cap_words(p) if p.islower() else p for p in parts[:-1]] + [_CC_LOWER[parts[-1]]])
-    # One shouted word or two ("BANGALORE").
-    if re.fullmatch(r"[A-Z ]{4,30}", loc):
+    # One shouted word ("BANGALORE"); "REMOTE US" and "NYC OR REMOTE" stay as sent.
+    if re.fullmatch(r"[A-Z]{4,30}", loc):
         return _cap_words(loc.lower())
     return loc
 
