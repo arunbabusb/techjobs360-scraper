@@ -1,0 +1,243 @@
+{
+ "checked_at": "2026-12-14T15:35:18+00:00",
+ "dry_run": true,
+ "menu": {
+  "id": 745,
+  "name": "TechJobs360 Master Primary Menu"
+ },
+ "home_url": "https://www.techjobs360.com/",
+ "before": [
+  {
+   "id": 187792,
+   "order": 1,
+   "parent": 169724,
+   "title": "Worldwide Remote Jobs"
+  },
+  {
+   "id": 169715,
+   "order": 1,
+   "parent": 0,
+   "title": "Tech Jobs"
+  },
+  {
+   "id": 169716,
+   "order": 1,
+   "parent": 169715,
+   "title": "Software Engineering Jobs"
+  },
+  {
+   "id": 169735,
+   "order": 1,
+   "parent": 169734,
+   "title": "Bangalore Tech Jobs"
+  },
+  {
+   "id": 169738,
+   "order": 1,
+   "parent": 169737,
+   "title": "In-Hand Salary Calculator"
+  },
+  {
+   "id": 169726,
+   "order": 1,
+   "parent": 169725,
+   "title": "Amazon Jobs"
+  },
+  {
+   "id": 169717,
+   "order": 2,
+   "parent": 169715,
+   "title": "Data Science & AI Jobs"
+  },
+  {
+   "id": 169736,
+   "order": 2,
+   "parent": 169734,
+   "title": "Hyderabad Tech Jobs"
+  },
+  {
+   "id": 169739,
+   "order": 2,
+   "parent": 169737,
+   "title": "CTC Hike Calculator"
+  },
+  {
+   "id": 169724,
+   "order": 2,
+   "parent": 0,
+   "title": "Remote Jobs"
+  },
+  {
+   "id": 169727,
+   "order": 2,
+   "parent": 169725,
+   "title": "TCS Jobs"
+  },
+  {
+   "id": 187791,
+   "order": 2,
+   "parent": 169724,
+   "title": "Remote Tech Jobs (India)"
+  },
+  {
+   "id": 169718,
+   "order": 3,
+   "parent": 169715,
+   "title": "Backend Developer Jobs"
+  },
+  {
+   "id": 169740,
+   "order": 3,
+   "parent": 169737,
+   "title": "ATS CV Builder"
+  },
+  {
+   "id": 169725,
+   "order": 3,
+   "parent": 0,
+   "title": "MNC Jobs"
+  },
+  {
+   "id": 170536,
+   "order": 3,
+   "parent": 169734,
+   "title": "Pune Tech Jobs"
+  },
+  {
+   "id": 169728,
+   "order": 3,
+   "parent": 169725,
+   "title": "Google Jobs"
+  },
+  {
+   "id": 169729,
+   "order": 4,
+   "parent": 169725,
+   "title": "Infosys Jobs"
+  },
+  {
+   "id": 188781,
+   "order": 4,
+   "parent": 169737,
+   "title": "Remote Income Calculator"
+  },
+  {
+   "id": 169734,
+   "order": 4,
+   "parent": 0,
+   "title": "Jobs by City"
+  },
+  {
+   "id": 169719,
+   "order": 4,
+   "parent": 169715,
+   "title": "Full Stack Developer Jobs"
+  },
+  {
+   "id": 170537,
+   "order": 4,
+   "parent": 169734,
+   "title": "Delhi NCR Tech Jobs"
+  },
+  {
+   "id": 188782,
+   "order": 5,
+   "parent": 169737,
+   "title": "Notice Period Calculator"
+  },
+  {
+   "id": 169737,
+   "order": 5,
+   "parent": 0,
+   "title": "Salary & Tools"
+  },
+  {
+   "id": 169720,
+   "order": 5,
+   "parent": 169715,
+   "title": "Cloud & DevOps Jobs"
+  },
+  {
+   "id": 170538,
+   "order": 5,
+   "parent": 169734,
+   "title": "Mumbai Tech Jobs"
+  },
+  {
+   "id": 188783,
+   "order": 6,
+   "parent": 169737,
+   "title": "Gratuity Calculator"
+  },
+  {
+   "id": 169721,
+   "order": 6,
+   "parent": 169715,
+   "title": "Frontend Developer Jobs"
+  },
+  {
+   "id": 169741,
+   "order": 6,
+   "parent": 0,
+   "title": "Career Guide"
+  },
+  {
+   "id": 169732,
+   "order": 7,
+   "parent": 169725,
+   "title": "Oracle Jobs"
+  },
+  {
+   "id": 192168,
+   "order": 7,
+   "parent": 169737,
+   "title": "Job Offer Comparison"
+  },
+  {
+   "id": 192511,
+   "order": 7,
+   "parent": 0,
+   "title": "Career News"
+  },
+  {
+   "id": 169722,
+   "order": 7,
+   "parent": 169715,
+   "title": "QA & Automation Jobs"
+  },
+  {
+   "id": 169733,
+   "order": 8,
+   "parent": 169725,
+   "title": "Off-Campus Drives 2026"
+  },
+  {
+   "id": 192177,
+   "order": 8,
+   "parent": 169737,
+   "title": "Hourly to Salary Converter"
+  },
+  {
+   "id": 169723,
+   "order": 8,
+   "parent": 169715,
+   "title": "Android & Mobile Jobs"
+  },
+  {
+   "id": 170535,
+   "order": 9,
+   "parent": 169715,
+   "title": "Product & Tech Operations"
+  }
+ ],
+ "result": "would add 'Home' -> https://www.techjobs360.com/ first and move 37 items down one place",
+ "after_top_level": [
+  "Tech Jobs",
+  "Remote Jobs",
+  "MNC Jobs",
+  "Jobs by City",
+  "Salary & Tools",
+  "Career Guide",
+  "Career News"
+ ]
+}
