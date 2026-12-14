@@ -1,0 +1,209 @@
+{
+ "checked_at": "2026-12-14T03:29:36+00:00",
+ "live": 3607,
+ "to_tidy": 593,
+ "changed": [],
+ "dry_run": true,
+ "sample": [
+  {
+   "id": 192900,
+   "old": "BANGALORE",
+   "new": "Bangalore"
+  },
+  {
+   "id": 192899,
+   "old": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "new": "Gurugram, Haryana, India"
+  },
+  {
+   "id": 192898,
+   "old": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "new": "Gurugram, Haryana, India"
+  },
+  {
+   "id": 192897,
+   "old": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+   "new": "Coimbatore, Tamil Nadu, India"
+  },
+  {
+   "id": 192896,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 192895,
+   "old": "bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 192894,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192893,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192891,
+   "old": "Remote, USA",
+   "new": "Remote, United States"
+  },
+  {
+   "id": 192890,
+   "old": "Chennai, in",
+   "new": "Chennai, India"
+  },
+  {
+   "id": 192874,
+   "old": "San Francisco, CA, US",
+   "new": "San Francisco, CA, United States"
+  },
+  {
+   "id": 192854,
+   "old": "London, UK",
+   "new": "London, United Kingdom"
+  },
+  {
+   "id": 192850,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192849,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192848,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 192847,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192846,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192845,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192844,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192843,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192842,
+   "old": "hosur road bangalore, in",
+   "new": "Hosur Road Bangalore, India"
+  },
+  {
+   "id": 192841,
+   "old": "coimbatore, in",
+   "new": "Coimbatore, India"
+  },
+  {
+   "id": 192811,
+   "old": "Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, US",
+   "new": "Remote, US; San Francisco, CA, US; Seattle, WA, US; New York, NY, United States"
+  },
+  {
+   "id": 192807,
+   "old": "Bengaluru, in",
+   "new": "Bengaluru, India"
+  },
+  {
+   "id": 192793,
+   "old": "London, UK",
+   "new": "London, United Kingdom"
+  },
+  {
+   "id": 192768,
+   "old": "BANGALORE",
+   "new": "Bangalore"
+  },
+  {
+   "id": 192713,
+   "old": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+   "new": "Coimbatore, Tamil Nadu, India"
+  },
+  {
+   "id": 192937,
+   "old": "Remote (Canada, USA)",
+   "new": "Remote (Canada, Usa)"
+  },
+  {
+   "id": 192578,
+   "old": "Toronto, ON, CA",
+   "new": "Toronto, ON, Canada"
+  },
+  {
+   "id": 192576,
+   "old": "San Francisco, CA",
+   "new": "San Francisco, Canada"
+  },
+  {
+   "id": 192571,
+   "old": "Dublin, IE",
+   "new": "Dublin, Ireland"
+  },
+  {
+   "id": 192564,
+   "old": "US-WA-Bellevue",
+   "new": "Bellevue, WA, United States"
+  },
+  {
+   "id": 192561,
+   "old": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, US",
+   "new": "San Francisco, CA, US; Palo Alto, CA, US; Seattle, WA, US; New York, NY, United States"
+  },
+  {
+   "id": 192553,
+   "old": "IN, BANGALORE",
+   "new": "IN, Bangalore"
+  },
+  {
+   "id": 192551,
+   "old": "OH-OTHER-OHIO, US",
+   "new": "Oh-Other-Ohio, United States"
+  },
+  {
+   "id": 192546,
+   "old": "Remote, APAC",
+   "new": "Remote, Apac"
+  },
+  {
+   "id": 192542,
+   "old": "London, UK",
+   "new": "London, United Kingdom"
+  },
+  {
+   "id": 192541,
+   "old": "21 Ha'Arba'a St., 20th floor, Tel Aviv",
+   "new": "21 Ha'Arba'a St., 20Th Floor, Tel Aviv"
+  },
+  {
+   "id": 192405,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  },
+  {
+   "id": 192281,
+   "old": "bangalore, in",
+   "new": "Bangalore, India"
+  }
+ ]
+}
