@@ -1580,8 +1580,9 @@
   "listing": 192752,
   "post": null,
   "published": "2026-12-13",
+  "retired": "2026-12-14",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Bilingual Spanish Generalist Expert \u2014 AI Safety",
   "v": 4
  },
@@ -1745,7 +1746,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - SolidWorks Premium on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqRhQMEa_UPABNQLNa": {
   "listing": 188130,
@@ -1754,7 +1755,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Vivado on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqVi3F6XhyxPFM47qw": {
   "listing": 188127,
@@ -1763,7 +1764,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - MATLAB on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqZViwfNhv2ORD14vu": {
   "listing": 187982,
@@ -1772,7 +1773,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Origin on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqdG410r7FsbBPeriH": {
   "listing": 187979,
@@ -1781,7 +1782,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Stata SE on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgqg0I8vqrLJG1MS64I": {
   "listing": 187976,
@@ -1790,7 +1791,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - EViews on Windows - STEM",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgvVburs2LBFu1KAbxf": {
   "listing": 192531,
@@ -1817,7 +1818,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Excel on macOS - Professionals",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgviY0u8KpFgcdNPJ9_": {
   "listing": 187772,
@@ -1826,7 +1827,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Windows 11 Professional Expert - Professionals",
-  "v": 3
+  "v": 4
  },
  "list_AAABoJgvmGStTJPb_JFMXJv8": {
   "listing": 192530,
@@ -1844,7 +1845,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Application Users - Linux Ubuntu 24.04 Expert - Professionals",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKG68a2Ye1PiakdPq7FS": {
   "listing": 190763,
@@ -1925,7 +1926,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Investment Banking Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMi5yd-bKOyjYtOUZox": {
   "listing": 188370,
@@ -1934,7 +1935,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Asset & Wealth Management Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMig9vns0-qeYBLhoVI": {
   "listing": 190193,
@@ -1961,7 +1962,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Management Consulting Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMj4F2A8dtbrHBJobfe": {
   "listing": 187988,
@@ -2471,8 +2472,9 @@
   "listing": 190961,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-14",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Cinematographer",
   "v": 4
  },
@@ -2480,8 +2482,9 @@
   "listing": 190960,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-14",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Performance & Directing Supervisor",
   "v": 4
  },
@@ -2489,8 +2492,9 @@
   "listing": 190959,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-14",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "VFX & Compositing Supervisor",
   "v": 4
  },
@@ -2498,8 +2502,9 @@
   "listing": 190958,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-14",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Colorist & Finishing Editor",
   "v": 4
  },
@@ -3324,6 +3329,105 @@
   "src": "mercor",
   "status": "live",
   "title": "English (New Zealand) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCn2A5i2_yVKRLW7FI": {
+  "listing": 193097,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Latin American Spanish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCqTI3CAevx5dBo4bW": {
+  "listing": 193096,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Korean Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCsxPi5PkD6epA9KrD": {
+  "listing": 193095,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Simplified Chinese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVD0LKRYKowg_9PYaoR": {
+  "listing": 193093,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Arabic Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVD2hPOOQf0SUFLxLbm": {
+  "listing": 193092,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Hindi Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVD4ylYia6TeD5NjKGR": {
+  "listing": 193091,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Bangla Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVD7VTLrW6oW65Cdby6": {
+  "listing": 193090,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Indonesian Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVD_1Rtf7wdQGZF0524": {
+  "listing": 193089,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Thai Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVDxV3haXmB00BKN57Y": {
+  "listing": 193094,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Traditional Chinese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVECUWPNE5aVVdB9IT1": {
+  "listing": 193088,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Hebrew Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVEEpvBK3U18ZJKUJnY": {
+  "listing": 193086,
+  "post": null,
+  "published": "2026-12-14",
+  "src": "mercor",
+  "status": "live",
+  "title": "Greek Linguistic Expert",
   "v": 4
  },
  "list_AAABodVEHAaAjmbH4iJCT7ME": {
@@ -4211,9 +4315,19 @@
   "listing": 192125,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-14",
+  "src": "terac",
+  "status": "retired",
+  "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+  "v": 4
+ },
+ "tr:IKlT94RivS5EQwt-": {
+  "listing": 193087,
+  "post": null,
+  "published": "2026-12-14",
   "src": "terac",
   "status": "live",
-  "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+  "title": "Strategic Projects Lead @ Terac",
   "v": 4
  },
  "tr:IgIwGVu5iA-B2I9z": {
@@ -4229,8 +4343,9 @@
   "listing": 192126,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-14",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Business Professionals: Presentation Slide Deck Evaluation for AI Training",
   "v": 4
  },
@@ -4376,8 +4491,9 @@
   "listing": 192138,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-14",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
   "v": 4
  },
@@ -4400,8 +4516,9 @@
   "listing": 192137,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-14",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Legal Professionals: Paid Engagement on Specialized Workflows",
   "v": 4
  },
@@ -4409,8 +4526,9 @@
   "listing": 192528,
   "post": null,
   "published": "2026-12-12",
+  "retired": "2026-12-14",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Accountants: Ongoing Paid Project for QuickBooks Workflows",
   "v": 4
  },
