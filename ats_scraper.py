@@ -530,15 +530,15 @@ def _norm(s):
     return re.sub(r"\s+", " ", str(s or "")).strip().lower()
 
 
-_CC = {"in": "India", "us": "United States", "usa": "United States", "gb": "United Kingdom", "uk": "United Kingdom",
-       "de": "Germany", "ca": "Canada", "sg": "Singapore", "ie": "Ireland", "nl": "Netherlands", "fr": "France",
-       "pl": "Poland", "ae": "United Arab Emirates", "au": "Australia", "jp": "Japan", "es": "Spain", "ro": "Romania"}
+_CC_UPPER = {"IN": "India", "US": "United States", "GB": "United Kingdom", "DE": "Germany", "SG": "Singapore",
+             "IE": "Ireland", "NL": "Netherlands", "FR": "France", "PL": "Poland", "AE": "United Arab Emirates"}
+_CC_LOWER = {"in": "India", "us": "United States", "uk": "United Kingdom", "gb": "United Kingdom", "de": "Germany",
+             "sg": "Singapore", "ie": "Ireland", "nl": "Netherlands", "fr": "France", "pl": "Poland"}
 
 
-def _title(part):
-    part = part.strip()
-    # Only re-case text that arrived all upper or all lower ("BANGALORE", "bengaluru"); keep "NCR", "SEZ", "McLean".
-    return part.title() if part and (part.isupper() or part.islower()) and len(part) > 3 else part
+def _cap_words(text):
+    # "bengaluru" -> "Bengaluru", "hosur road bangalore" -> "Hosur Road Bangalore"; "20th" stays "20th".
+    return " ".join(w[:1].upper() + w[1:] for w in text.split(" "))
 
 
 def tidy_location(location):
@@ -546,18 +546,24 @@ def tidy_location(location):
 
     Workday sends "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City..." and SmartRecruiters
     "bengaluru, in"; both were published as is. Gives "Gurugram, Haryana, India" and "Bengaluru, India".
-    Anything it does not recognise is returned unchanged (only re-cased when all upper or lower)."""
+    Deliberately narrow: anything else is returned unchanged ("San Francisco, CA" is a state, not Canada)."""
     loc = re.sub(r"\s+", " ", str(location or "")).strip()
-    if not loc:
+    if not loc or ";" in loc:
         return loc
+    # Workday: upper-case country code, state, city, then the street address.
     m = re.match(r"^([A-Z]{2})-([A-Za-z .&']+?)-([A-Za-z .&']+?)(?:-.*)?$", loc)
-    if m and m.group(1).lower() in _CC:
-        state, city = _title(m.group(2)), _title(m.group(3))
-        return ", ".join(dict.fromkeys(p for p in (city, state, _CC[m.group(1).lower()]) if p))
+    if m and m.group(1) in _CC_UPPER:
+        state, city = (_cap_words(g.strip().lower()) if g.strip().isupper() and len(g.strip()) > 3 else g.strip()
+                       for g in m.group(2, 3))
+        return ", ".join(dict.fromkeys(p for p in (city, state, _CC_UPPER[m.group(1)]) if p))
+    # SmartRecruiters: ends in a lower-case country code ("bengaluru, in", "Chennai, in").
     parts = [p.strip() for p in loc.split(",") if p.strip()]
-    if len(parts) >= 2 and parts[-1].lower() in _CC and len(parts[-1]) <= 3:
-        parts[-1] = _CC[parts[-1].lower()]
-    return ", ".join(_title(p) for p in parts)
+    if len(parts) >= 2 and parts[-1] in _CC_LOWER:
+        return ", ".join([_cap_words(p) if p.islower() else p for p in parts[:-1]] + [_CC_LOWER[parts[-1]]])
+    # One shouted word or two ("BANGALORE").
+    if re.fullmatch(r"[A-Z ]{4,30}", loc):
+        return _cap_words(loc.lower())
+    return loc
 
 
 def is_india_or_remote(location):
