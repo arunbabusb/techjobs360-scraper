@@ -4019,12 +4019,89 @@ def tidy_locations(args):
         schema_check(args)
 
 
+HOME_LABEL = "Home"
+
+
+def _primary_menu():
+    menus = _get_all("/wp/v2/menus?_fields=id,name,locations")
+    return next((m for m in menus if "primary" in (m.get("locations") or [])), None)
+
+
+def _is_home_item(i, home):
+    return (not i.get("parent")) and (i.get("url") or "").rstrip("/").lower() in (home.rstrip("/").lower(),
+        home.rstrip("/").lower().replace("://www.", "://"))
+
+
+def home_link(args):
+    """Put a plain "Home" link first in the header menu (Arun asked 14 Dec 2026).
+
+    Touches only the menu at the theme's "primary" location (desktop and mobile headers both
+    show it). Every existing item moves down one place so Home comes first; labels, links and
+    nesting stay as they are. The old order is logged and saved to stats/home_link.json.
+    Safe to run twice: does nothing if a top-level Home link is already there. Undo: home-link-off.
+    """
+    home = WP_URL.rstrip("/") + "/"
+    menu = _primary_menu()
+    if not menu:
+        raise SystemExit("No menu at the 'primary' location.")
+    items = _get_all(f"/wp/v2/menu-items?menus={menu['id']}&context=edit")
+    items.sort(key=lambda i: i.get("menu_order") or 0)
+    out = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run),
+           "menu": {"id": menu["id"], "name": menu.get("name")}, "home_url": home,
+           "before": [{"id": i["id"], "order": i.get("menu_order"), "parent": i.get("parent"),
+                       "title": html.unescape((i.get("title") or {}).get("raw") or (i.get("title") or {}).get("rendered") or "")}
+                      for i in items]}
+    log(f"Menu '{menu.get('name')}' (id {menu['id']}), {len(items)} items, before:")
+    for b in out["before"]:
+        log(f"  {b['order']:>3} {'  - ' if b['parent'] else ''}{b['title']} (id {b['id']})")
+    existing = [i for i in items if _is_home_item(i, home)]
+    if existing:
+        out["result"] = f"already there (item {existing[0]['id']})"
+        log(out["result"])
+    else:
+        if not args.dry_run:
+            # Move everything down one place, last first, so no two items share a place mid-way.
+            for i in reversed(items):
+                _req("POST", f"/wp/v2/menu-items/{i['id']}", {"menu_order": (i.get("menu_order") or 0) + 1})
+            new, _ = _req("POST", "/wp/v2/menu-items", {"title": HOME_LABEL, "type": "custom", "url": home,
+                                                         "menus": menu["id"], "parent": 0, "menu_order": 1, "status": "publish"})
+            out["result"] = f"added item {new['id']}"
+        else:
+            out["result"] = f"would add '{HOME_LABEL}' -> {home} first and move {len(items)} items down one place"
+        log(out["result"])
+    after = sorted(_get_all(f"/wp/v2/menu-items?menus={menu['id']}&context=edit"), key=lambda i: i.get("menu_order") or 0)
+    out["after_top_level"] = [html.unescape((i.get("title") or {}).get("raw") or (i.get("title") or {}).get("rendered") or "")
+                              for i in after if not i.get("parent")]
+    log(f"Top level now: {out['after_top_level']}")
+    with open(os.path.join(os.path.dirname(STATS_PATH), "home_link.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+    if not args.dry_run:
+        purge_cache(args)
+
+
+def home_link_off(args):
+    """Undo home-link: remove the top-level Home link from the primary menu and move the rest back up."""
+    home = WP_URL.rstrip("/") + "/"
+    menu = _primary_menu()
+    items = sorted(_get_all(f"/wp/v2/menu-items?menus={menu['id']}&context=edit"), key=lambda i: i.get("menu_order") or 0)
+    gone = [i for i in items if _is_home_item(i, home)]
+    log(f"Home items to remove: {[i['id'] for i in gone]}{' (dry run)' if args.dry_run else ''}")
+    if args.dry_run or not gone:
+        return
+    for i in gone:
+        _req("DELETE", f"/wp/v2/menu-items/{i['id']}?force=true")
+    for i in items:
+        if i not in gone:
+            _req("POST", f"/wp/v2/menu-items/{i['id']}", {"menu_order": max(1, (i.get("menu_order") or 1) - len(gone))})
+    purge_cache(args)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "home-link", "home-link-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -4034,7 +4111,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "home-link": home_link, "home-link-off": home_link_off}[args.task](args)
 
 
 if __name__ == "__main__":
