@@ -108,7 +108,7 @@ jobs:
             sleep 20
           fi
           python contrast_check.py "after-$LABEL" || RC=1
-          mkdir -p /tmp/cr && cp -r stats/contrast /tmp/cr/
+          mkdir -p /tmp/cr && cp -r stats/contrast /tmp/cr/ && rm -rf stats/contrast && git checkout -q -- . 2>/dev/null; git clean -qfd stats/ 2>/dev/null || true
           git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
           git fetch -q origin contrast-results 2>/dev/null && git checkout -q -B contrast-results FETCH_HEAD || git checkout -q --orphan contrast-results
           git rm -rq --cached . >/dev/null 2>&1 || true
