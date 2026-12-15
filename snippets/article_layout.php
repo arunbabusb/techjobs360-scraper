@@ -137,9 +137,9 @@ add_action( 'wp_head', function () {
 		// Specific selectors so the theme's own link rules (which drop the button's background) lose.
 		$b = 'html body .job_description .tj-apply';
 		$css .= $b . '{text-align:center}'
-			. $b . ' a[href]{display:inline-block!important;background:#16a34a!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;'
+			. $b . ' a[href]{display:inline-block!important;background:#15803d!important;background-image:none!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-decoration:none!important;'
 			. 'padding:14px 34px!important;border-radius:10px!important;font-weight:800!important;font-size:17px!important;line-height:1.3!important;border:0!important;box-shadow:none!important;margin:6px 0 2px!important;opacity:1!important}'
-			. $b . ' a[href]:hover,' . $b . ' a[href]:focus{background:#15803d!important;color:#fff!important}'
+			. $b . ' a[href]:hover,' . $b . ' a[href]:focus{background:#166534!important;color:#fff!important}'
 			. 'html body .job_description:has(.tj-apply a[href^="http"])~.job_application{display:none!important}'
 			. '@media(max-width:600px){' . $b . '{padding:22px 16px!important}' . $b . ' a[href]{display:block!important;width:100%!important;box-sizing:border-box!important}}';
 	} elseif ( is_singular( 'post' ) ) {
@@ -173,7 +173,7 @@ function tj360a_apply_box_html( $html ) {
 	if ( ! preg_match( '~<a\s[^>]*>~', $html, $m, PREG_OFFSET_CAPTURE, $i ) || $m[0][1] - $i > 4000 ) { return $html; }
 	$tag = $m[0][0];
 	$new = preg_replace( '~\sstyle=("|\')[^"\']*\1~', '', $tag );
-	$new = preg_replace( '~^<a\s~', '<a class="tj360a-applybtn" style="display:inline-block !important;background:#16a34a !important;background-image:none !important;'
+	$new = preg_replace( '~^<a\s~', '<a class="tj360a-applybtn" style="display:inline-block !important;background:#15803d !important;background-image:none !important;'
 		. 'color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;text-decoration:none !important;padding:14px 30px !important;border-radius:10px !important;'
 		. 'font-weight:800 !important;font-size:17px !important;line-height:1.3 !important;border:0 !important;box-shadow:none !important;max-width:100%;box-sizing:border-box;margin:4px 0" ', $new );
 	$html = substr_replace( $html, $new, $m[0][1], strlen( $tag ) );

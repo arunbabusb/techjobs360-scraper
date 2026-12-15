@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
         default: report
       apify_days:
         description: 'apify-days only: JSON list of scrape days to set'
@@ -17,6 +17,10 @@ on:
       ls_set:
         description: 'ls-conf only: JSON object of LiteSpeed settings to set'
         required: false
+      contrast_stage:
+        description: 'contrast only: install stages 1..N of the contrast fixes (0 = only check)'
+        required: false
+        default: '0'
       dry_run:
         description: 'Report only, change nothing (repairs)'
         type: boolean
@@ -64,6 +68,7 @@ jobs:
         run: |
           TASK="${{ inputs.task || 'report' }}"
           if [ "$TASK" = "analytics" ] || [ "$TASK" = "gsc-coverage" ]; then exit 0; fi   # handled by the next step
+          if [ "${TASK#contrast}" != "$TASK" ]; then exit 0; fi   # handled by the Contrast fixes step
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
@@ -71,6 +76,44 @@ jobs:
           if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ] && [ "$TASK" != "diagnose" ] && [ "$TASK" != "push-check" ] && [ "$TASK" != "push-fix" ] && [ "$TASK" != "ads-check" ] && [ "$TASK" != "new-jobs" ] && [ "$TASK" != "apify-status" ] && [ "$TASK" != "apify-sync" ] && [ "$TASK" != "apify-days" ] && [ "$TASK" != "ls-conf" ] && [ "$TASK" != "purge-cache" ] && [ "$TASK" != "sr-backfill" ] && [ "$TASK" != "draft-no-apply" ] && [ "$TASK" != "ad-slot" ] && [ "${TASK#category-cards}" = "$TASK" ] && [ "${TASK#ad-css}" = "$TASK" ] && [ "${TASK#speed-fixes}" = "$TASK" ] && [ "${TASK#delay-3p}" = "$TASK" ] && [ "$TASK" != "page-dump" ] && [ "$TASK" != "tools-publish" ] && [ "$TASK" != "schema-check" ] && [ "$TASK" != "remote-location-fix" ] && [ "$TASK" != "sitemap-check" ] && [ "$TASK" != "indexing-check" ] && [ "$TASK" != "share-card-probe" ] && [ "${TASK#share-cards}" = "$TASK" ] && [ "$TASK" != "noindex-check" ] && [ "${TASK#sitemap-noindex}" = "$TASK" ] && [ "${TASK#noindex-meta}" = "$TASK" ]; then python site_ops.py report; fi
           # Weekly: keep the Apify importer on the same token as the GitHub secret.
           if [ "${{ github.event_name }}" = "schedule" ]; then python site_ops.py apify-sync || true; fi
+
+      # Arun, 15 Dec 2026: "some colors are not visible in light". Check the live pages,
+      # install the contrast snippet up to the given stage (or switch it off), check again.
+      # Results go to branch contrast-results (stats/contrast/*.json).
+      - name: Contrast fixes
+        if: ${{ startsWith(inputs.task, 'contrast') }}
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          STAGE: ${{ inputs.contrast_stage || '0' }}
+          TASK: ${{ inputs.task }}
+          PYTHONUNBUFFERED: '1'
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium >/dev/null
+          which php || (sudo apt-get update -qq && sudo apt-get install -y -qq php-cli)
+          php -l snippets/contrast_fixes.php
+          (echo '<?php'; cat snippets/article_layout.php) > /tmp/al.php && php -l /tmp/al.php
+          case "$STAGE" in 0|1|2|3|4|5|6) ;; *) echo "bad stage"; exit 1 ;; esac
+          LABEL="stage$STAGE"; [ "$TASK" = "contrast-off" ] && LABEL="off"
+          RC=0
+          if [ "$TASK" = "contrast-off" ] || [ "$STAGE" != "0" ]; then
+            python contrast_check.py "before-$LABEL" || RC=1
+            if [ "$RC" = "1" ] && [ "$TASK" != "contrast-off" ]; then echo "::error::a page was not loading before the change; nothing installed"
+            elif [ "$TASK" = "contrast-off" ]; then python contrast_fixes.py off; else
+              python contrast_fixes.py install "$STAGE"
+              if [ "$STAGE" = "5" ]; then python article_quality.py install; fi
+            fi
+            sleep 20
+          fi
+          python contrast_check.py "after-$LABEL" || RC=1
+          mkdir -p /tmp/cr && cp -r stats/contrast /tmp/cr/ && rm -rf stats/contrast && git checkout -q -- . 2>/dev/null; git clean -qfd stats/ 2>/dev/null || true
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch -q origin contrast-results 2>/dev/null && git checkout -q -B contrast-results FETCH_HEAD || git checkout -q --orphan contrast-results
+          git rm -rq --cached . >/dev/null 2>&1 || true
+          mkdir -p stats && cp -r /tmp/cr/contrast stats/ && git add -f stats/contrast && git commit -qm "contrast check $LABEL [skip ci]" && git push -q origin HEAD:contrast-results || true
+          exit $RC
 
       # Keyless: GitHub's OIDC token is exchanged for a short-lived Google token
       # for tj360-reporter (read-only). Only this repository is allowed.
@@ -98,7 +141,7 @@ jobs:
         run: python analytics_export.py
 
       - name: Commit report
-        if: ${{ always() }}   # a task's result file must be saved even when a later step fails
+        if: ${{ always() && !startsWith(inputs.task, 'contrast') }}   # a task's result file must be saved even when a later step fails
         run: |
           if [ -z "$(git status --porcelain stats/ backups/)" ]; then echo "No change"; exit 0; fi
           git config user.name "techjobs360-bot"
