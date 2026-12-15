@@ -1,0 +1,54 @@
+name: Sample stored job locations (read only)
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      count:
+        default: '40'
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          N: ${{ inputs.count }}
+        run: |
+          python - <<'PY'
+          import os, requests, collections
+          base = os.environ["TECHJOBS_WP_URL"].rstrip("/")
+          auth = (os.environ["TECHJOBS_WP_USERNAME"], os.environ["TECHJOBS_WP_APP_PASSWORD"])
+          n = int(os.environ["N"])
+          r = requests.get(base + "/wp-json/wp/v2/job-listings",
+                           params={"status": "publish", "per_page": 100, "orderby": "date",
+                                   "order": "desc", "_fields": "id,slug,meta"},
+                           auth=auth, timeout=60)
+          r.raise_for_status()
+          items = r.json()
+          print("fetched", len(items), "recent listings\n")
+          shapes = collections.Counter()
+          shown = 0
+          for j in items:
+              m = j.get("meta") or {}
+              loc = str(m.get("_job_location") or "")
+              rem = str(m.get("_remote_position") or "")
+              if loc.strip().lower().startswith("remote"):
+                  shapes["starts with Remote"] += 1
+              if loc.strip().lower() == "remote":
+                  shapes["EXACTLY 'Remote' (country lost)"] += 1
+              if "(" in loc:
+                  shapes["has (brackets)"] += 1
+              if shown < n:
+                  print(f"  remote={rem or '0'}  loc={loc!r}")
+                  print(f"       slug={j.get('slug','')[:80]}")
+                  shown += 1
+          print("\nshape counts:", dict(shapes))
+          PY
