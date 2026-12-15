@@ -1585,7 +1585,7 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
     // The first attempt at this (15 Dec 2026) ran the full eligibility scan,
     // description included, for every card on the page and took the site to a
     // 500; this version only ever looks at the location string and the slug,
-    // both short. Behind ?tjcountry=1 until it has been checked on the live site.
+    // both short. Live since 15 Dec 2026; ?oldlook=1 shows the plain "Remote" again.
     function tj360_country_rx() {
         static $rx = null, $map = null;
         if ( null !== $rx ) { return array( $rx, $map ); }
@@ -1601,7 +1601,7 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         return array( $rx, $map );
     }
     function tj360_remote_country( $loc, $post = null ) {
-        if ( ! isset( $_GET['tjcountry'] ) ) { return ''; }
+        if ( isset( $_GET['oldlook'] ) ) { return ''; }
         list( $rx, $map ) = tj360_country_rx();
         if ( ! $rx ) { return ''; }
         $hay = strtolower( (string) $loc );
@@ -1663,8 +1663,10 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         return isset( $v['minValue'] ) ? $sym . $f( $v['minValue'] ) . "\xE2\x80\x93" . $sym . $f( $v['maxValue'] ) . $u : $sym . $f( $v['value'] ) . $u;
     }
     function tj360_card_extras( $html ) {
-        // The theme adds " (Remote)" after a remote job's place, so "Remote" read "Remote (Remote)".
-        $html = preg_replace( '~\bRemote\s*\(Remote\)~', 'Remote', $html );
+        // The theme adds " (Remote)" after a remote job's place, so "Remote" read
+        // "Remote (Remote)". Since 15 Dec 2026 the place can also carry the
+        // country ("Remote - Mexico only"), so keep whatever came first.
+        $html = preg_replace( '~(\bRemote(?:\s*-\s*[^<(]{1,40}?)?)\s*\(Remote\)~', '$1', $html );
         return preg_replace_callback( '~(<article class="post-(\d+) [^"]*job_listing[^"]*"[^>]*>.*?<div class="entry-meta">)~s', function ( $m ) {
             $post = get_post( (int) $m[2] );
             if ( ! $post ) { return $m[1]; }
