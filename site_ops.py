@@ -852,6 +852,96 @@ add_action( 'wp_head', function () {
     # given a street address, and no pay. This rewrites that block as the page
     # is sent, from the job's own data. #206 itself is not edited; switching
     # this snippet off restores the old block (?oldschema=1 shows it on one page).
+    # "Before you apply" panel on job pages (Arun, 15 Dec 2026). He saw a
+    # LinkedIn job showing "Only hires in Mexico. You're in India." and asked
+    # for the same honesty on TechJobs360, so remote seekers do not waste
+    # applications on roles they cannot take.
+    #
+    # Stage 1 (this snippet) uses only data the job already carries: the
+    # employer's salary line and the posting age. Stages 2-4 add the country
+    # and timezone chips, which need an extraction pass at import time and
+    # client-side matching (the pages are edge-cached, so the visitor's own
+    # country can only be resolved in the browser, via /cdn-cgi/trace).
+    #
+    # The panel never guesses. When the employer did not state something it
+    # says so, rather than implying a match. Undo: ?oldlook=1.
+    "TJ360 - before you apply panel": r"""
+if ( ! function_exists( 'tj360_elig_on' ) ) {
+    function tj360_elig_on() {
+        return is_singular( 'job_listing' ) && ! isset( $_GET['oldlook'] );
+    }
+}
+if ( ! function_exists( 'tj360_elig_chip' ) ) {
+    function tj360_elig_chip( $title, $detail, $label, $tone ) {
+        $tones = array(
+            'ok'   => '#16a34a',
+            'warn' => '#b45309',
+            'bad'  => '#dc2626',
+            'none' => '#94a3b8',
+        );
+        $c = isset( $tones[ $tone ] ) ? $tones[ $tone ] : $tones['none'];
+        return '<div class="tj-elig-item">'
+             . '<div class="tj-elig-txt">'
+             . '<div class="tj-elig-t">' . esc_html( $title ) . '</div>'
+             . '<div class="tj-elig-d">' . esc_html( $detail ) . '</div>'
+             . '</div>'
+             . '<span class="tj-elig-chip"><i style="background:' . esc_attr( $c ) . '"></i>'
+             . esc_html( $label ) . '</span></div>';
+    }
+}
+add_action( 'single_job_listing_start', function () {
+    if ( ! tj360_elig_on() ) { return; }
+    global $post;
+    $out = '';
+
+    $salary = trim( (string) get_post_meta( $post->ID, '_job_salary', true ) );
+    $blank  = array( '', 'not disclosed by employer', 'not disclosed', 'not specified', 'not stated', 'n/a', '-', 'tbd' );
+    if ( in_array( strtolower( $salary ), $blank, true ) ) {
+        $out .= tj360_elig_chip( 'Salary', 'The employer did not state a salary.', 'Not listed', 'none' );
+    } else {
+        $out .= tj360_elig_chip( 'Salary', $salary, 'Listed', 'ok' );
+    }
+
+    $posted = (int) get_post_time( 'U', true, $post );
+    $days   = (int) floor( ( time() - $posted ) / DAY_IN_SECONDS );
+    if ( $days <= 0 ) {
+        $label = 'Listed today'; $detail = 'Added to TechJobs360 today.'; $tone = 'ok';
+    } elseif ( 1 === $days ) {
+        $label = 'Listed'; $detail = 'Added yesterday.'; $tone = 'ok';
+    } elseif ( $days <= 7 ) {
+        $label = 'Listed'; $detail = sprintf( 'Added %d days ago.', $days ); $tone = 'ok';
+    } elseif ( $days <= 30 ) {
+        $label = 'Older post'; $detail = sprintf( 'Added %d days ago.', $days ); $tone = 'warn';
+    } else {
+        $label = 'May have closed';
+        $detail = sprintf( 'Added %d days ago. Check the employer page before applying.', $days );
+        $tone = 'warn';
+    }
+    $out .= tj360_elig_chip( 'Hiring activity', $detail, $label, $tone );
+
+    echo '<section class="tj-elig" id="tj-elig">'
+       . '<h2 class="tj-elig-h">Before you apply</h2>'
+       . '<div class="tj-elig-grid">' . $out . '</div>'
+       . '</section>';
+}, 6 );
+add_action( 'wp_head', function () {
+    if ( ! tj360_elig_on() ) { return; }
+    echo '<style id="tj360-elig">'
+       . '.tj-elig{margin:18px 0 22px;padding:16px 18px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc}'
+       . '.tj-elig-h{font-size:17px!important;font-weight:700!important;color:#0f172a!important;margin:0 0 12px!important;padding:0!important;border:0!important}'
+       . '.tj-elig-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}'
+       . '@media(max-width:782px){.tj-elig-grid{grid-template-columns:1fr}.tj-elig{padding:14px}}'
+       . '.tj-elig-item{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}'
+       . '.tj-elig-t{font-size:14.5px;font-weight:700;color:#1f2937;line-height:1.3}'
+       . '.tj-elig-d{font-size:13.5px;color:#475569;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}'
+       . '.tj-elig-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;'
+       . 'background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:4px 10px;font-size:12.5px;'
+       . 'font-weight:600;color:#334155}'
+       . '.tj-elig-chip i{width:7px;height:7px;border-radius:50%;display:inline-block}'
+       . '</style>';
+}, 99 );
+""",
+
     "TJ360 - accurate JobPosting data": r"""
 if ( ! function_exists( 'tj360_jp_on' ) ) {
     function tj360_jp_on() {
