@@ -1604,18 +1604,31 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         if ( isset( $_GET['oldlook'] ) ) { return ''; }
         list( $rx, $map ) = tj360_country_rx();
         if ( ! $rx ) { return ''; }
-        $hay = strtolower( (string) $loc );
-        if ( $post ) {
-            $slug = is_object( $post ) ? $post->post_name : get_post_field( 'post_name', $post );
-            $hay .= ' ' . strtolower( str_replace( '-', ' ', (string) $slug ) );
-        }
-        $found = array();
-        if ( preg_match_all( $rx, $hay, $m ) ) {
-            foreach ( $m[1] as $name ) {
-                if ( isset( $map[ $name ] ) ) { $found[ $map[ $name ][0] ] = $map[ $name ][1]; }
+        // The stored location is authoritative: a sample of 100 live listings on
+        // 15 Dec 2026 showed every remote job carries its country there
+        // ("Remote (Mexico)", "Remote (United States)"). The slug is only read
+        // when the location names no country, because a country word in a slug
+        // can come from a company or market name and would read as a restriction.
+        $loc  = (string) $loc;
+        $find = function ( $text ) use ( $rx, $map ) {
+            $out = array();
+            if ( preg_match_all( $rx, strtolower( $text ), $m ) ) {
+                foreach ( $m[1] as $name ) {
+                    if ( isset( $map[ $name ] ) ) { $out[ $map[ $name ][0] ] = $map[ $name ][1]; }
+                }
             }
+            return $out;
+        };
+        $found = $find( $loc );
+        if ( ! $found && $post ) {
+            $slug  = is_object( $post ) ? $post->post_name : get_post_field( 'post_name', $post );
+            $found = $find( str_replace( '-', ' ', (string) $slug ) );
         }
         if ( ! $found ) { return ''; }
+        // The feed importer caps the country list, so a capped list must not be
+        // read out as an exact count: "3 countries only" would be a false claim
+        // about a role open to twenty.
+        if ( preg_match( '~\b(and\s+\d+\s+more|\.\.\.|and others)~i', $loc ) ) { return 'limited countries'; }
         $found = array_values( $found );
         if ( count( $found ) > 1 ) { return count( $found ) . ' countries only'; }
         return preg_replace( '~^the\s+~i', '', $found[0] ) . ' only';
