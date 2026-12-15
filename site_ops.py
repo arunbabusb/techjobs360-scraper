@@ -966,7 +966,12 @@ if ( ! function_exists( 'tj360_job_eligibility' ) ) {
             $loc = wp_strip_all_tags( (string) get_the_job_location( $post, false ) );
         }
         if ( '' === trim( $loc ) ) { $loc = (string) get_post_meta( $post->ID, '_job_location', true ); }
-        $strong = strtolower( $loc . ' || ' . get_the_title( $post ) );
+        // The importer sometimes keeps only "Remote" in the location field and
+        // drops the country, but the slug still carries the source title
+        // ("front-end-architect-remote-in-mexico-aguascalientes-mx"), so read
+        // that too. Hyphens become spaces so word boundaries still work.
+        $slug   = str_replace( '-', ' ', (string) $post->post_name );
+        $strong = strtolower( $loc . ' || ' . get_the_title( $post ) . ' || ' . $slug );
         $desc   = strtolower( wp_strip_all_tags( (string) $post->post_content ) );
         if ( strlen( $desc ) > 20000 ) { $desc = substr( $desc, 0, 20000 ); }
 
@@ -977,6 +982,21 @@ if ( ! function_exists( 'tj360_job_eligibility' ) ) {
         foreach ( $table as $name => $meta ) {
             if ( preg_match( '~\b' . preg_quote( $name, '~' ) . '\b~', $strong ) ) {
                 $hits[ $meta[0] ] = $meta[1];
+            }
+        }
+        // A two-letter code at the end of a location or slug ("Aguascalientes, MX")
+        // is a country. Codes are only trusted in that trailing position, never
+        // loose in prose, where "in", "us" and "no" are ordinary words.
+        $tail_codes = array();
+        if ( preg_match( '~[, ]\s*([a-z]{2})\s*$~', strtolower( trim( $loc ) ), $tm ) ) {
+            $tail_codes[] = strtoupper( $tm[1] );
+        }
+        if ( preg_match( '~\s([a-z]{2})$~', strtolower( trim( $slug ) ), $sm ) ) {
+            $tail_codes[] = strtoupper( $sm[1] );
+        }
+        if ( $tail_codes ) {
+            foreach ( $table as $meta ) {
+                if ( in_array( $meta[0], $tail_codes, true ) ) { $hits[ $meta[0] ] = $meta[1]; }
             }
         }
         $phrases = '(?:must be located in|must be based in|must reside in|must live in|must be a resident of'
