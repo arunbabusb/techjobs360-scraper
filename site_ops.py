@@ -1581,10 +1581,52 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         if ( isset( $_GET['oldlook'] ) ) { return false; }
         return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
     }
-    function tj360_short_location( $loc, $remote = false ) {
+    // One compiled country regex per request, not 60 preg_match calls per card.
+    // The first attempt at this (15 Dec 2026) ran the full eligibility scan,
+    // description included, for every card on the page and took the site to a
+    // 500; this version only ever looks at the location string and the slug,
+    // both short. Behind ?tjcountry=1 until it has been checked on the live site.
+    function tj360_country_rx() {
+        static $rx = null, $map = null;
+        if ( null !== $rx ) { return array( $rx, $map ); }
+        $rx = ''; $map = array();
+        if ( function_exists( 'tj360_country_table' ) ) {
+            $alts = array();
+            foreach ( tj360_country_table() as $name => $meta ) {
+                $alts[] = preg_quote( $name, '~' );
+                $map[ $name ] = $meta;
+            }
+            if ( $alts ) { $rx = '~\b(' . implode( '|', $alts ) . ')\b~'; }
+        }
+        return array( $rx, $map );
+    }
+    function tj360_remote_country( $loc, $post = null ) {
+        if ( ! isset( $_GET['tjcountry'] ) ) { return ''; }
+        list( $rx, $map ) = tj360_country_rx();
+        if ( ! $rx ) { return ''; }
+        $hay = strtolower( (string) $loc );
+        if ( $post ) {
+            $slug = is_object( $post ) ? $post->post_name : get_post_field( 'post_name', $post );
+            $hay .= ' ' . strtolower( str_replace( '-', ' ', (string) $slug ) );
+        }
+        $found = array();
+        if ( preg_match_all( $rx, $hay, $m ) ) {
+            foreach ( $m[1] as $name ) {
+                if ( isset( $map[ $name ] ) ) { $found[ $map[ $name ][0] ] = $map[ $name ][1]; }
+            }
+        }
+        if ( ! $found ) { return ''; }
+        $found = array_values( $found );
+        if ( count( $found ) > 1 ) { return count( $found ) . ' countries only'; }
+        return preg_replace( '~^the\s+~i', '', $found[0] ) . ' only';
+    }
+    function tj360_short_location( $loc, $remote = false, $post = null ) {
         $loc = trim( (string) $loc );
         if ( ':' === $loc ) { $loc = ''; }
-        if ( $remote || preg_match( '~^\s*remote\b~i', $loc ) ) { return 'Remote'; }
+        if ( $remote || preg_match( '~^\s*remote\b~i', $loc ) ) {
+            $where = tj360_remote_country( $loc, $post );
+            return $where ? 'Remote - ' . $where : 'Remote';
+        }
         if ( '' === $loc ) { return ''; }
         $country = '';
         $head    = $loc;
@@ -1640,7 +1682,7 @@ add_filter( 'the_job_location', function ( $loc, $post = null ) {
     $post = get_post( $post );
     if ( ! $post ) { return $loc; }
     $raw   = get_post_meta( $post->ID, '_job_location', true );
-    $short = tj360_short_location( $raw ? $raw : $loc, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) );
+    $short = tj360_short_location( $raw ? $raw : $loc, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ), $post );
     return $short ? $short : $loc;
 }, PHP_INT_MAX, 2 );
 add_filter( 'job_manager_get_listings_result', function ( $result ) {
@@ -1856,7 +1898,7 @@ if ( ! function_exists( 'tj360_similar_on' ) ) {
             if ( $company ) { $title = preg_replace( '~\s+at\s+' . preg_quote( $company, '~' ) . '\s*$~i', '', $title ); }
             $logo = '';
             if ( function_exists( 'tj360_real_logo_id' ) && $company ) { $rid = tj360_real_logo_id( $company ); if ( $rid ) { $logo = wp_get_attachment_image_url( $rid, 'thumbnail' ); } }
-            $place = function_exists( 'tj360_short_location' ) ? tj360_short_location( get_post_meta( $id, '_job_location', true ), '1' === (string) get_post_meta( $id, '_remote_position', true ) ) : '';
+            $place = function_exists( 'tj360_short_location' ) ? tj360_short_location( get_post_meta( $id, '_job_location', true ), '1' === (string) get_post_meta( $id, '_remote_position', true ), $id ) : '';
             $bits  = array_filter( array( $company, $place, function_exists( 'tj360_age_label' ) ? tj360_age_label( $p ) : '' ) );
             $o .= '<a class="tj-sim-card" href="' . esc_url( get_permalink( $id ) ) . '">';
             $o .= $logo ? '<img class="tj-sim-logo" src="' . esc_url( $logo ) . '" alt="" width="44" height="44" loading="lazy">'
