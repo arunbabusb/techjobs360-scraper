@@ -1,0 +1,65 @@
+name: Screenshot a job page
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        default: 'job'
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - env:
+          LABEL: ${{ inputs.label }}
+        run: |
+          python - <<'PY'
+          import os, re, random, urllib.request
+          from playwright.sync_api import sync_playwright
+          os.makedirs("stats/screens", exist_ok=True)
+          label = re.sub(r"[^a-z0-9_-]", "", os.environ["LABEL"].lower()) or "job"
+          UA = "Mozilla/5.0 (Linux; Android 14; Pixel 8 Pro) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+          req = urllib.request.Request("https://www.techjobs360.com/jobs/", headers={"User-Agent": UA})
+          html = urllib.request.urlopen(req, timeout=90).read().decode("utf-8", "ignore")
+          urls = re.findall(r'https://www\.techjobs360\.com/job/[a-z0-9\-]+/', html)
+          seen, picks = set(), []
+          for u in urls:
+              if u not in seen:
+                  seen.add(u); picks.append(u)
+          print("found", len(picks), "job urls")
+          picks = picks[:2]
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for n, u in enumerate(picks):
+                  bust = u + "?v=" + str(random.randint(10000, 99999))
+                  ctx = b.new_context(viewport={"width": 412, "height": 915}, user_agent=UA,
+                                      is_mobile=True, has_touch=True, device_scale_factor=2)
+                  pg = ctx.new_page()
+                  print("PAGE", bust)
+                  try:
+                      pg.goto(bust, wait_until="domcontentloaded", timeout=80000)
+                      pg.wait_for_timeout(3500)
+                      el = pg.query_selector("#tj-elig")
+                      print("  panel present:", bool(el))
+                      if el:
+                          el.scroll_into_view_if_needed(); pg.wait_for_timeout(600)
+                          el.screenshot(path=f"stats/screens/{label}-{n}.png")
+                          print("  text:", " | ".join(el.inner_text().split("\n")))
+                      else:
+                          pg.screenshot(path=f"stats/screens/{label}-{n}.png", full_page=True)
+                  except Exception as e:
+                      print("  FAILED", str(e)[:160])
+                  ctx.close()
+              b.close()
+          PY
+      - run: |
+          if [ -z "$(git status --porcelain stats/screens)" ]; then echo "nothing"; exit 0; fi
+          git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
+          git add stats/screens && git commit -m "chore: job page screenshots [skip ci]"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
