@@ -42,7 +42,7 @@ jobs:
                   if m: cnt[m.group(1)] += 1
               print("url prefixes seen:", cnt.most_common(8))
               print("sample hrefs:", [h for h in hrefs if "techjobs360.com/" in h][:12])
-              pref = cnt.most_common(1)[0][0] if cnt else "job"
+              pref = "job" if cnt.get("job") else (cnt.most_common(1)[0][0] if cnt else "job")
               seen, picks = set(), []
               for h in hrefs:
                   m = pat.match(h)
