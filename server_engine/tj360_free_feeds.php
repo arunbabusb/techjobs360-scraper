@@ -23,7 +23,7 @@
  */
 if ( ! defined( 'ABSPATH' ) ) { return; }
 if ( ! defined( 'TJ360FF_VERSION' ) ) {
-define( 'TJ360FF_VERSION', '1.5.0' );
+define( 'TJ360FF_VERSION', '1.5.1' );
 define( 'TJ360FF_TIME_BUDGET', 45 ); // seconds of work per source run, then stop
 define( 'TJ360FF_LOGOS_PER_RUN', 4 );
 define( 'TJ360FF_PER_RUN', 10 );
