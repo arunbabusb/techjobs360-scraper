@@ -1,0 +1,1010 @@
+{
+ "label": "before-stage1",
+ "taken_at": "2026-12-15T17:59:24Z",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Jobs",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "ul > li > a",
+     "text": "151",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "section#block-2.widget.widget_block > form.wp-block-search__button-outside.wp-block-search__text-button > label.wp-block-search__label",
+     "text": "Search",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "form.wp-block-search__button-outside.wp-block-search__text-button > div.wp-block-search__inside-wrapper > button.wp-block-search__button.wp-element-button",
+     "text": "Search",
+     "fg": "#1e293b",
+     "bg": "#16a34a",
+     "ratio": 4.44,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "aside#secondary.google-anno-skip.widget-area > section#nav_menu-5.widget.widget_nav_menu > h2.widget-title",
+     "text": "For Employers",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    }
+   ]
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Jobs",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "ul > li > a",
+     "text": "151",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 15.5,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "section#block-2.widget.widget_block > form.wp-block-search__button-outside.wp-block-search__text-button > label.wp-block-search__label",
+     "text": "Search",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "form.wp-block-search__button-outside.wp-block-search__text-button > div.wp-block-search__inside-wrapper > button.wp-block-search__button.wp-element-button",
+     "text": "Search",
+     "fg": "#1e293b",
+     "bg": "#16a34a",
+     "ratio": 4.44,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "aside#secondary.google-anno-skip.widget-area > section#nav_menu-5.widget.widget_nav_menu > h2.widget-title",
+     "text": "For Employers",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    }
+   ]
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/manager-npd-airside-products-at-carrier/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Manager – NPD, Airside Products at Carri",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj360-human-meta.google-anno-skip > div > span",
+     "text": "Job opening",
+     "fg": "#059669",
+     "bg": "#ffffff",
+     "ratio": 3.77,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa",
+     "text": "WhatsApp",
+     "fg": "#ffffff",
+     "bg": "#25d366",
+     "ratio": 1.98,
+     "size": 14,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-tg",
+     "text": "Telegram",
+     "fg": "#ffffff",
+     "bg": "#0088cc",
+     "ratio": 3.89,
+     "size": 14,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.single_job_listing > div.tj-hero > a.tj-apply-top",
+     "text": "Apply now",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 16,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj-apply.google-anno-skip > p > a.tj360a-applybtn",
+     "text": "Apply on the employer's careers page →",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 17,
+     "weight": 800,
+     "need": 4.5
+    },
+    {
+     "where": "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-tg",
+     "text": "Join Telegram channel",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 14.5,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "aside.tj-av-learn > p > a",
+     "text": "Open the AI for Engineers path →",
+     "fg": "#16a34a",
+     "bg": "#f7faf8",
+     "ratio": 3.14,
+     "size": 16.5,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/manager-npd-airside-products-at-carrier/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Manager – NPD, Airside Products at Carri",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj360-human-meta.google-anno-skip > div > span",
+     "text": "Job opening",
+     "fg": "#059669",
+     "bg": "#ffffff",
+     "ratio": 3.77,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa",
+     "text": "WhatsApp",
+     "fg": "#ffffff",
+     "bg": "#25d366",
+     "ratio": 1.98,
+     "size": 14,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-tg",
+     "text": "Telegram",
+     "fg": "#ffffff",
+     "bg": "#0088cc",
+     "ratio": 3.89,
+     "size": 14,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.single_job_listing > div.tj-hero > a.tj-apply-top",
+     "text": "Apply now",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 17,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj-apply.google-anno-skip > p > a.tj360a-applybtn",
+     "text": "Apply on the employer's careers page →",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 17,
+     "weight": 800,
+     "need": 4.5
+    },
+    {
+     "where": "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-tg",
+     "text": "Join Telegram channel",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 14.5,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "aside.tj-av-learn > p > a",
+     "text": "Open the AI for Engineers path →",
+     "fg": "#16a34a",
+     "bg": "#f7faf8",
+     "ratio": 3.14,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Cloud Engineer Roadmap: From Basics to A",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "article#post-193100.post-193100.post > div.tj-meta > span.chip",
+     "text": "🕑 10 min read",
+     "fg": "#64748b",
+     "bg": "#f1f5f9",
+     "ratio": 4.34,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.tj360a-share > a.tj-btn-share-wa",
+     "text": "WhatsApp",
+     "fg": "#ffffff",
+     "bg": "#25d366",
+     "ratio": 1.98,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.tj360a-share > a.tj-btn-share-tg",
+     "text": "Telegram",
+     "fg": "#ffffff",
+     "bg": "#0088cc",
+     "ratio": 3.89,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "ol > li > a",
+     "text": "Stage 1: Core Systems, Networking, and V",
+     "fg": "#16a34a",
+     "bg": "#f8fafc",
+     "ratio": 3.15,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec1.tj-h > span.n",
+     "text": "01",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec2.tj-h > span.n",
+     "text": "02",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec3.tj-h > span.n",
+     "text": "03",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec4.tj-h > span.n",
+     "text": "04",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec5.tj-h > span.n",
+     "text": "05",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec6.tj-h > span.n",
+     "text": "06",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec7.tj-h > span.n",
+     "text": "07",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj-links > a",
+     "text": "Browse open tech jobs",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 15,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "details > p > a",
+     "text": "/jobs/",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 16.5,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj-note > p > a",
+     "text": "hello@techjobs360.com",
+     "fg": "#16a34a",
+     "bg": "#f8fafc",
+     "ratio": 3.15,
+     "size": 16.5,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.nav-previous.nav-holder > a > span.meta-nav",
+     "text": "Previous Article",
+     "fg": "#999999",
+     "bg": "#ffffff",
+     "ratio": 2.85,
+     "size": 14.0004,
+     "weight": 700,
+     "need": 4.5
+    }
+   ]
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Cloud Engineer Roadmap: From Basics to A",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "article#post-193100.post-193100.post > div.tj-meta > span.chip",
+     "text": "🕑 10 min read",
+     "fg": "#64748b",
+     "bg": "#f1f5f9",
+     "ratio": 4.34,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.tj360a-share > a.tj-btn-share-wa",
+     "text": "WhatsApp",
+     "fg": "#ffffff",
+     "bg": "#25d366",
+     "ratio": 1.98,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj360-share-bar.tj360a-share > a.tj-btn-share-tg",
+     "text": "Telegram",
+     "fg": "#ffffff",
+     "bg": "#0088cc",
+     "ratio": 3.89,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "ol > li > a",
+     "text": "Stage 1: Core Systems, Networking, and V",
+     "fg": "#16a34a",
+     "bg": "#f8fafc",
+     "ratio": 3.15,
+     "size": 15.5,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec1.tj-h > span.n",
+     "text": "01",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec2.tj-h > span.n",
+     "text": "02",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec3.tj-h > span.n",
+     "text": "03",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec4.tj-h > span.n",
+     "text": "04",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec5.tj-h > span.n",
+     "text": "05",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec6.tj-h > span.n",
+     "text": "06",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > h2#sec7.tj-h > span.n",
+     "text": "07",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 13,
+     "weight": 700,
+     "need": 4.5
+    },
+    {
+     "where": "div.entry-content > div.tj-links > a",
+     "text": "Browse open tech jobs",
+     "fg": "#ffffff",
+     "bg": "#16a34a",
+     "ratio": 3.3,
+     "size": 15,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "details > p > a",
+     "text": "/jobs/",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.tj-note > p > a",
+     "text": "hello@techjobs360.com",
+     "fg": "#16a34a",
+     "bg": "#f8fafc",
+     "ratio": 3.15,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    },
+    {
+     "where": "div.nav-previous.nav-holder > a > span.meta-nav",
+     "text": "Previous Article",
+     "fg": "#999999",
+     "bg": "#ffffff",
+     "ratio": 2.85,
+     "size": 14.0004,
+     "weight": 700,
+     "need": 4.5
+    }
+   ]
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "In-Hand Salary Calculator",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#tjc-inhand.tjc.google-anno-skip > p.tjc-links > a",
+     "text": "Salary hike",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 14.5,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "In-Hand Salary Calculator",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#tjc-inhand.tjc.google-anno-skip > p.tjc-links > a",
+     "text": "Salary hike",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 14.5,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Career News: India & World",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": false,
+   "low_contrast": [
+    {
+     "where": "div.site-title-wrap > p.site-title > a",
+     "text": "Techjobs360",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 20.016,
+     "weight": 550,
+     "need": 4.5
+    },
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "span > a > span",
+     "text": "Home",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div#crumbs > span.current > span",
+     "text": "Career News: India & World",
+     "fg": "#64748b",
+     "bg": "#eef2f6",
+     "ratio": 4.23,
+     "size": 14,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  }
+ }
+}
