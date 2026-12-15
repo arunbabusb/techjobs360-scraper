@@ -1,0 +1,1900 @@
+{
+ "label": "2113",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > h1.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div#page.site > div#acc-content > div#banner-section.google-anno-skip.site-banner | bgimage": {
+     "prop": "bgimage",
+     "colours": [
+      "#123a2a",
+      "#14532d"
+     ],
+     "text": "Find your next tech job\n\nNew o"
+    },
+    "div.search_jobs > div.search_submit > input | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.container > div.tjcn-home-head > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All career news →"
+    },
+    "article.tjcn-card > div.tjcn-src > span.tjcn-logo.tjcn-letter | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Y"
+    },
+    "div#acc-content > div.tj-home-more > a | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Browse all jobs →"
+    },
+    "div.container > div.tj-art-top > a.tj-art-all | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All guides →"
+    },
+    "a.tj-art-card > span.tj-art-txt > span.tj-art-cat | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "SKILLS & ROADMAPS"
+    },
+    "div.container > div.tj-tools-list > a.tj-tool | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.container > div.tj-tools-list > a.tj-tool | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tj-tools-list > a.tj-tool > span.tj-tool-ic | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "💰"
+    },
+    "a.tj-tool > span > span.tj-tool-n | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "Salary calculator"
+    },
+    "section#tj-from-avoltium.tj-from-avoltium > div > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All articles →"
+    },
+    "div > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Company News for Engineers: We"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > h1.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div#page.site > div#acc-content > div#banner-section.google-anno-skip.site-banner | bgimage": {
+     "prop": "bgimage",
+     "colours": [
+      "#123a2a",
+      "#14532d"
+     ],
+     "text": "Find your next tech job\n\nNew o"
+    },
+    "div.search_jobs > div.search_submit > input | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.col-md-12 > div.google-anno-skip.job_listings > a.load_more_jobs | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.container > div.tjcn-home-head > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All career news →"
+    },
+    "article.tjcn-card > div.tjcn-src > span.tjcn-logo.tjcn-letter | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Y"
+    },
+    "div#acc-content > div.tj-home-more > a | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Browse all jobs →"
+    },
+    "div.container > div.tj-art-top > a.tj-art-all | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All guides →"
+    },
+    "a.tj-art-card > span.tj-art-txt > span.tj-art-cat | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "SKILLS & ROADMAPS"
+    },
+    "div.container > div.tj-tools-list > a.tj-tool | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.container > div.tj-tools-list > a.tj-tool | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tj-tools-list > a.tj-tool > span.tj-tool-ic | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "💰"
+    },
+    "a.tj-tool > span > span.tj-tool-n | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "Salary calculator"
+    },
+    "section#tj-from-avoltium.tj-from-avoltium > div > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "All articles →"
+    },
+    "div > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Company News for Engineers: We"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.search_jobs > div.search_submit > input | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "ul > li > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "2"
+    },
+    "form.wp-block-search__button-outside.wp-block-search__text-button.wp-block-search > div.wp-block-search__inside-wrapper > button.wp-block-search__button.wp-element-button | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Search"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-403.menu-item.menu-item-type-post_type.menu-item-object-page > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Post a Job — Hire Top Tech Tal"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-417.menu-item.menu-item-type-custom.menu-item-object-custom > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Employer Login"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-444.menu-item.menu-item-type-post_type.menu-item-object-page > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Pricing"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.search_jobs > div.search_submit > input | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.job-title-wrap > div.entry-meta > span.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.full-time | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "FULL TIME"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "div.entry-meta > ul.tj360ps-jt > li.job-type.internship | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "INTERNSHIP"
+    },
+    "ul > li > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "2"
+    },
+    "form.wp-block-search__button-outside.wp-block-search__text-button.wp-block-search > div.wp-block-search__inside-wrapper > button.wp-block-search__button.wp-element-button | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Search"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-403.menu-item.menu-item-type-post_type.menu-item-object-page > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Post a Job — Hire Top Tech Tal"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-417.menu-item.menu-item-type-custom.menu-item-object-custom > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Employer Login"
+    },
+    "ul#menu-footer-employers.menu > li#menu-item-444.menu-item.menu-item-type-post_type.menu-item-object-page > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Pricing"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.tj360-human-meta.google-anno-skip > div > span | color #047857": {
+     "prop": "color",
+     "colour": "#047857",
+     "text": "Job opening"
+    },
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.single_job_listing > div.tj-hero > a.tj-apply-top | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Apply now"
+    },
+    "div.tj-elig-item > span.tj-elig-chip > i | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "JOB OPENING"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "JOB OPENING"
+    },
+    "ol > li > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Job details"
+    },
+    "table.google-anno-skip > tbody > tr | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div.tj360-tools-box.google-anno-skip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div.tj360-tools-box.google-anno-skip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tj360-tools-box.google-anno-skip > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Open the salary calculator →"
+    },
+    "div.tj-apply.google-anno-skip > p > a.tj360a-applybtn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Apply on the employer's career"
+    },
+    "div.entry-content > div.single_job_listing > section.tj-like.google-anno-skip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.entry-content > div.single_job_listing > section.tj-like.google-anno-skip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.single_job_listing > section.tj-like.google-anno-skip > div.tj-like-h | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "Get jobs like this"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-tg | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Join Telegram channel"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "More Mechanical Engineering jo"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | border #86efac": {
+     "prop": "border",
+     "colour": "#86efac",
+     "text": "More Mechanical Engineering jo"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | border-left #86efac": {
+     "prop": "border-left",
+     "colour": "#86efac",
+     "text": "More Mechanical Engineering jo"
+    },
+    "article#post-193309.post-193309.job_listing.type-job_listing > div.entry-content > aside.tj-av-learn | border-left #1f6f4a": {
+     "prop": "border-left",
+     "colour": "#1f6f4a",
+     "text": ""
+    },
+    "aside.tj-av-learn > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Open the Mechanical Engineerin"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.tj360-human-meta.google-anno-skip > div > span | color #047857": {
+     "prop": "color",
+     "colour": "#047857",
+     "text": "Job opening"
+    },
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.single_job_listing > div.tj-hero > a.tj-apply-top | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Apply now"
+    },
+    "div.tj-elig-item > span.tj-elig-chip > i | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "JOB OPENING"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "JOB OPENING"
+    },
+    "ol > li > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Job details"
+    },
+    "table.google-anno-skip > tbody > tr | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div.tj360-tools-box.google-anno-skip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.job_description > div.tj360-pillar-article.google-anno-skip > div.tj360-tools-box.google-anno-skip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tj360-tools-box.google-anno-skip > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Open the salary calculator →"
+    },
+    "div.tj-apply.google-anno-skip > p > a.tj360a-applybtn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Apply on the employer's career"
+    },
+    "div.entry-content > div.single_job_listing > section.tj-like.google-anno-skip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.entry-content > div.single_job_listing > section.tj-like.google-anno-skip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.single_job_listing > section.tj-like.google-anno-skip > div.tj-like-h | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "Get jobs like this"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-tg | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Join Telegram channel"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | color #14532d": {
+     "prop": "color",
+     "colour": "#14532d",
+     "text": "More Mechanical Engineering jo"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | border #86efac": {
+     "prop": "border",
+     "colour": "#86efac",
+     "text": "More Mechanical Engineering jo"
+    },
+    "section.tj-like.google-anno-skip > div.tj-like-btns > a.tj-like-more | border-left #86efac": {
+     "prop": "border-left",
+     "colour": "#86efac",
+     "text": "More Mechanical Engineering jo"
+    },
+    "article#post-193309.post-193309.job_listing.type-job_listing > div.entry-content > aside.tj-av-learn | border-left #1f6f4a": {
+     "prop": "border-left",
+     "colour": "#1f6f4a",
+     "text": ""
+    },
+    "aside.tj-av-learn > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Open the Mechanical Engineerin"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "article#post-193100.post-193100.post.type-post > div.entry-content > div.tj-key | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "article#post-193100.post-193100.post.type-post > div.entry-content > div.tj-key | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.tj-key > ul > li | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "Select either AWS or Azure bas"
+    },
+    "div.entry-content > h2#sec1.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "01"
+    },
+    "div.entry-content > h2#sec2.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "02"
+    },
+    "div.entry-content > h2#sec3.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "03"
+    },
+    "div.entry-content > h2#sec4.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "04"
+    },
+    "div.entry-content > h2#sec5.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "05"
+    },
+    "div.entry-content > h2#sec6.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "06"
+    },
+    "div.entry-content > h2#sec7.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "07"
+    },
+    "div.entry-content > div.tj-links > a | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Browse open tech jobs"
+    },
+    "div.entry-content > div.tj-links > a.alt | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "div.entry-content > div.tj-links > a.alt | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "div.entry-content > div.tj-links > a.alt | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "details > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.tj-note > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.tj360a-more.google-anno-skip > div.tj360a-chips > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "article#post-193100.post-193100.post.type-post > div.tj-actions > button | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Yes"
+    },
+    "article#post-193100.post-193100.post.type-post > div.tj-actions > button | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Yes"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "article#post-193100.post-193100.post.type-post > div.entry-content > div.tj-key | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "article#post-193100.post-193100.post.type-post > div.entry-content > div.tj-key | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.tj-key > ul > li | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "Select either AWS or Azure bas"
+    },
+    "div.entry-content > h2#sec1.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "01"
+    },
+    "div.entry-content > h2#sec2.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "02"
+    },
+    "div.entry-content > h2#sec3.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "03"
+    },
+    "div.entry-content > h2#sec4.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "04"
+    },
+    "div.entry-content > h2#sec5.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "05"
+    },
+    "div.entry-content > h2#sec6.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "06"
+    },
+    "div.entry-content > h2#sec7.tj-h > span.n | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "07"
+    },
+    "div.entry-content > div.tj-links > a | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Browse open tech jobs"
+    },
+    "div.entry-content > div.tj-links > a.alt | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "div.entry-content > div.tj-links > a.alt | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "div.entry-content > div.tj-links > a.alt | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Build your CV"
+    },
+    "details > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.tj-note > p > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "div.tj360a-more.google-anno-skip > div.tj360a-chips > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": ""
+    },
+    "article#post-193100.post-193100.post.type-post > div.tj-actions > button | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Yes"
+    },
+    "article#post-193100.post-193100.post.type-post > div.tj-actions > button | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Yes"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.tjc-grid > div.tjc-card > div.tjc-big | border #a7f3d0": {
+     "prop": "border",
+     "colour": "#a7f3d0",
+     "text": ""
+    },
+    "div.tjc-grid > div.tjc-card > div.tjc-big | border-left #a7f3d0": {
+     "prop": "border-left",
+     "colour": "#a7f3d0",
+     "text": ""
+    },
+    "div.tjc-card > div.tjc-big > div#ih-month.v | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "₹85,388 / month"
+    },
+    "div.tjc-card > p#ih-compare > span.tjc-tag | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New regime saves ₹1,11,728"
+    },
+    "div.tjc-card > p#ih-compare > span.tjc-tag | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New regime saves ₹1,11,728"
+    },
+    "div.tjc-grid > div.tjc-card > div#ih-ctcnote.tjc-note | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": "Inside your CTC but not paid m"
+    },
+    "div.ih-slab > h3 > span.tjc-tag | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Default"
+    },
+    "div.ih-slab > h3 > span.tjc-tag | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "Default"
+    },
+    "div#tjc-inhand.tjc.google-anno-skip > p.tjc-links > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Salary hike"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div.tjc-grid > div.tjc-card > div.tjc-big | border #a7f3d0": {
+     "prop": "border",
+     "colour": "#a7f3d0",
+     "text": ""
+    },
+    "div.tjc-grid > div.tjc-card > div.tjc-big | border-left #a7f3d0": {
+     "prop": "border-left",
+     "colour": "#a7f3d0",
+     "text": ""
+    },
+    "div.tjc-card > div.tjc-big > div#ih-month.v | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "₹85,388 / month"
+    },
+    "div.tjc-card > p#ih-compare > span.tjc-tag | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New regime saves ₹1,11,728"
+    },
+    "div.tjc-card > p#ih-compare > span.tjc-tag | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New regime saves ₹1,11,728"
+    },
+    "div.tjc-grid > div.tjc-card > div#ih-ctcnote.tjc-note | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": "Inside your CTC but not paid m"
+    },
+    "div.ih-slab > h3 > span.tjc-tag | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Default"
+    },
+    "div.ih-slab > h3 > span.tjc-tag | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "Default"
+    },
+    "div#tjc-inhand.tjc.google-anno-skip > p.tjc-links > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Salary hike"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "article.tjcn-card > div.tjcn-src > span.tjcn-logo.tjcn-letter | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Y"
+    },
+    "section#tjcn-india.tjcn-sec > div.tjcn-grid > div.tjcn-hire | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "section#tjcn-india.tjcn-sec > div.tjcn-grid > div.tjcn-hire | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tjcn-hire > div.tjcn-hire-head > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "See all jobs →"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "span > a > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Home"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "div#tjcn.tjcn.tjcn-js > div.tjcn-tabs > a#tjcn-tab-india.tjcn-tab | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "🇮🇳 India"
+    },
+    "article.tjcn-card > div.tjcn-src > span.tjcn-logo.tjcn-letter | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Y"
+    },
+    "section#tjcn-india.tjcn-sec > div.tjcn-grid > div.tjcn-hire | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "section#tjcn-india.tjcn-sec > div.tjcn-grid > div.tjcn-hire | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": ""
+    },
+    "div.tjcn-hire > div.tjcn-hire-head > a | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "See all jobs →"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | border #bbf7d0": {
+     "prop": "border",
+     "colour": "#bbf7d0",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tjcn-grid > article.tjcn-card > a.tjcn-chip | border-left #bbf7d0": {
+     "prop": "border-left",
+     "colour": "#bbf7d0",
+     "text": "💼 3 Elevenlabs jobs"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1"
+   }
+  },
+  "category-desktop": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.menu-wrap > div.btn-wrap > a.btn | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "Post Jobs"
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "section.tj360c-list > article.tj360c-card > a.tj360c-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": "View and apply"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj360c-chip-remote | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Remote"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj360c-chip-remote | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "Remote"
+    },
+    "section.tj360c-list > article.tj360c-card > div.tj360c-tile | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "C"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "aside.tj360c-side > div.tj360c-box > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "All tech jobs"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  },
+  "category-phone": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {
+    "div.site-title-wrap > p.site-title > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "Techjobs360"
+    },
+    "div#page.site > a.skip-link.screen-reader-text | color #16a34a": {
+     "prop": "color",
+     "colour": "#16a34a",
+     "text": "Skip to content (Press Enter)"
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.menu-wrap > nav#site-navigation.main-navigation > button.toggle-btn | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": ""
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | border #16a34a": {
+     "prop": "border",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.google-anno-skip.tj360c > nav.tj360c-filters > a.tj360c-filter.is-current | border-left #16a34a": {
+     "prop": "border-left",
+     "colour": "#16a34a",
+     "text": "Software Engineering"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj-new | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "New"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj-new | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "New"
+    },
+    "section.tj360c-list > article.tj360c-card > a.tj360c-btn | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": "View and apply"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj360c-chip-remote | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "Remote"
+    },
+    "div.tj360c-body > div.tj360c-chips > span.tj360c-chip.tj360c-chip-remote | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "Remote"
+    },
+    "section.tj360c-list > article.tj360c-card > div.tj360c-tile | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "C"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | background #15803d": {
+     "prop": "background",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | border #15803d": {
+     "prop": "border",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "section.tj360c-list > nav.tj360c-pages > span.page-numbers.current | border-left #15803d": {
+     "prop": "border-left",
+     "colour": "#15803d",
+     "text": "1"
+    },
+    "aside.tj360c-side > div.tj360c-box > a | color #15803d": {
+     "prop": "color",
+     "colour": "#15803d",
+     "text": "All tech jobs"
+    },
+    "div.tj360-foot-col.tj360-foot-brand > p > a | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "About us"
+    },
+    "div.tj360-foot-in > div.tj360-foot-col > div.tj360-foot-h | color #4ade80": {
+     "prop": "color",
+     "colour": "#4ade80",
+     "text": "POPULAR JOBS"
+    }
+   },
+   "root_vars": {
+    "--tj-accent": "#16a34a",
+    "--tj-accent-hover": "#15803d",
+    "--tj-success": "#059669",
+    "--primary-color": "#16a34a",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  }
+ }
+}
