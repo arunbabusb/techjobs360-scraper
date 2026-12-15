@@ -18,6 +18,15 @@
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Review",
   "v": 3
  },
+ "al:0906efb3-4828-4236-924d-41357c6efe8f": {
+  "listing": 193350,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Developer (OCaml) \u2013 AI Code & Financial Logic Review",
+  "v": 4
+ },
  "al:0bff0ca7-848c-4e77-a56c-fbf1a3bd6874": {
   "listing": 188581,
   "post": null,
@@ -57,6 +66,15 @@
   "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
+ },
+ "al:16fac03f-f7fc-4ac6-9533-686a7f342db7": {
+  "listing": 193341,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Developer (OCaml) \u2013 AI Code & Financial Logic Review (Remote)",
+  "v": 4
  },
  "al:1955d01f-6a68-4d2f-a95e-d4368d7be1e9": {
   "listing": 192525,
@@ -169,17 +187,28 @@
   "listing": 188606,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-15",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Russian Workspace AI Evaluator \u2013 Gmail & Google Workspace",
   "v": 3
+ },
+ "al:8618ced8-a79c-420b-ad66-68726bbf45d4": {
+  "listing": 193347,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Developer (OCaml) \u2013 AI Financial Code Reviewer",
+  "v": 4
  },
  "al:92f161da-0887-4c52-895f-b43d2bfa79ba": {
   "listing": 188604,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-15",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
   "v": 3
  },
@@ -212,6 +241,15 @@
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
   "v": 3
  },
+ "al:cb69a97d-0974-4571-bdc0-d4931bfe92cf": {
+  "listing": 193344,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Developer (OCaml) \u2013 AI Code Review Specialist",
+  "v": 4
+ },
  "al:cd2e32c8-8636-4bac-b1a7-c47fe7138258": {
   "listing": 188682,
   "post": null,
@@ -235,8 +273,9 @@
   "listing": 188579,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-15",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Data Acquisition Director",
   "v": 3
  },
@@ -357,8 +396,9 @@
   "listing": 189225,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-15",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Implementation Manager",
   "v": 4
  },
@@ -706,8 +746,9 @@
   "listing": 188403,
   "post": 188401,
   "published": "2026-11-21",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Expert Project Manager",
   "v": 4
  },
@@ -831,8 +872,9 @@
   "listing": 187915,
   "post": 187913,
   "published": "2026-11-18",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "LLM Research Scientist (Pre-training & Computer Vision & Adversarial Robustness)",
   "v": 4
  },
@@ -1302,8 +1344,9 @@
   "listing": 190833,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Music Production Expert - German",
   "v": 4
  },
@@ -1971,7 +2014,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Mechanical Engineering Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMj8ATHeyLKYLFJq6Ox": {
   "listing": 188000,
@@ -1980,7 +2023,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical Engineering Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjIsiYWQM6KQFCtp1w": {
   "listing": 187912,
@@ -1989,7 +2032,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Machine Learning Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjUBDgN45J6XxLf7pG": {
   "listing": 188285,
@@ -1998,7 +2041,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Biology Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjXpTwPaIwAcJJarhw": {
   "listing": 188154,
@@ -2007,7 +2050,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Biotechnology Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjbmWSx1ImOhtE4p1n": {
   "listing": 188282,
@@ -2016,7 +2059,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Chemistry Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjfcock4TYWyRHVqJN": {
   "listing": 188003,
@@ -2025,7 +2068,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Materials Science Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjqUMNbxdYam1EnL82": {
   "listing": 188288,
@@ -2034,7 +2077,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Physics Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKMjug1fFXpwuDdIZ6TO": {
   "listing": 188306,
@@ -2043,7 +2086,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Mathematics Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOP0J3agGkWShxFwpQh": {
   "listing": 192191,
@@ -2060,7 +2103,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Software Engineering Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOPMUFnRCU8QMZBH634": {
   "listing": 190835,
@@ -2078,7 +2121,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Business Operations Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOPfaLb80VeraNJDbi1": {
   "listing": 188157,
@@ -2087,7 +2130,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Life, Physical & Social Science Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOPjbVqcleYq1NNjKxo": {
   "listing": 190183,
@@ -2105,7 +2148,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Data Analysis Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOQBVjEtnDVZPFH-Ljn": {
   "listing": 187985,
@@ -2114,7 +2157,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Engineering Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOQUds_uf4uJMtGK64s": {
   "listing": 190581,
@@ -2150,7 +2193,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Finance Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKOQsxXSV5vKwxhGnL5Z": {
   "listing": 192529,
@@ -2901,8 +2944,9 @@
   "listing": 191505,
   "post": null,
   "published": "2026-12-09",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "US Patent Attorney \u2014 Prosecution & Litigation",
   "v": 4
  },
@@ -2919,8 +2963,9 @@
   "listing": 188079,
   "post": 188077,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Civil Engineering Writer",
   "v": 3
  },
@@ -2928,8 +2973,9 @@
   "listing": 188058,
   "post": 188056,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Civil Engineer Reviewer",
   "v": 3
  },
@@ -2937,8 +2983,9 @@
   "listing": 188076,
   "post": 188074,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Electrical Engineering Writer",
   "v": 3
  },
@@ -2946,8 +2993,9 @@
   "listing": 188055,
   "post": 188053,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Electrical Engineer Reviewer",
   "v": 3
  },
@@ -2955,8 +3003,9 @@
   "listing": 188073,
   "post": 188071,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Mechanical Engineering Writer",
   "v": 3
  },
@@ -2964,8 +3013,9 @@
   "listing": 188009,
   "post": 188007,
   "published": "2026-11-18",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Mechanical Engineer Reviewer",
   "v": 3
  },
@@ -3055,8 +3105,9 @@
   "listing": 192189,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Mechanical Engineering & Simulation Expert \u2014 Hephaestus",
   "v": 4
  },
@@ -3064,8 +3115,9 @@
   "listing": 192188,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Electrical Engineering & Simulation Expert \u2014 Hephaestus",
   "v": 4
  },
@@ -3073,8 +3125,9 @@
   "listing": 192187,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Network Engineering & Simulation Expert \u2014 Hephaestus",
   "v": 4
  },
@@ -3082,8 +3135,9 @@
   "listing": 188064,
   "post": 188062,
   "published": "2026-11-19",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Fab Safety and Emergency Response Expert (Japanese)",
   "v": 3
  },
@@ -3680,8 +3734,9 @@
   "listing": 190636,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Game Dev, NFT/AR/VR & Game Art (Must own MacBook)",
   "v": 4
  },
@@ -3762,8 +3817,9 @@
   "listing": 190634,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Product Design & 3D Rendering (Must own MacBook)",
   "v": 4
  },
@@ -4006,8 +4062,9 @@
   "listing": 191854,
   "post": null,
   "published": "2026-12-10",
+  "retired": "2026-12-15",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Product Evaluation Panelist \u2013 Enterprise/B2B Software (Pilot)",
   "v": 4
  },
@@ -4246,9 +4303,46 @@
   "listing": 192524,
   "post": null,
   "published": "2026-12-12",
+  "retired": "2026-12-15",
+  "src": "mercor",
+  "status": "retired",
+  "title": "Clinician (Internal Medicine / Family Medicine)",
+  "v": 4
+ },
+ "list_AAABonn3arUknHlfMNNAebFV": {
+  "listing": 193343,
+  "post": null,
+  "published": "2026-12-15",
   "src": "mercor",
   "status": "live",
-  "title": "Clinician (Internal Medicine / Family Medicine)",
+  "title": "Antitrust Law Experts",
+  "v": 4
+ },
+ "list_AAABonn3qyZ1CvPQ3s1P-4SA": {
+  "listing": 193340,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "mercor",
+  "status": "live",
+  "title": "Commodities Trading Law Experts",
+  "v": 4
+ },
+ "list_AAABonn3zp1AtbZnZplIK5Sz": {
+  "listing": 193346,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "mercor",
+  "status": "live",
+  "title": "Space Law Experts",
+  "v": 4
+ },
+ "list_AAABonn4GM14gbPYcZNNoIeC": {
+  "listing": 193349,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "mercor",
+  "status": "live",
+  "title": "Federal Indian Law Experts",
   "v": 4
  },
  "tr:0WGZd8H5rAiYfN3J": {
@@ -4284,6 +4378,24 @@
   "title": "Finance and Operations Leaders: Interview on Reconciliation Infrastructure",
   "v": 4
  },
+ "tr:5gD2QY_rL0SXJ8mr": {
+  "listing": 193342,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "terac",
+  "status": "live",
+  "title": "Lean 4 Developers: Formal Proof Generation and Evaluation",
+  "v": 4
+ },
+ "tr:95X-UP1N1FFDVnFS": {
+  "listing": 193345,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "terac",
+  "status": "live",
+  "title": "Data Professionals: Interview on Analytics Platforms and Workflows",
+  "v": 4
+ },
  "tr:A5jzhG9N0gNARxQ6": {
   "listing": 192526,
   "post": null,
@@ -4291,6 +4403,15 @@
   "src": "terac",
   "status": "live",
   "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
+  "v": 4
+ },
+ "tr:BZ3xQqyA5tx7yHqb": {
+  "listing": 193351,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "terac",
+  "status": "live",
+  "title": "Paid 30-Minute Interview on Bringing On Skilled Remote Experts",
   "v": 4
  },
  "tr:CHAzZvGgI-nZEhnh": {
@@ -4371,8 +4492,9 @@
   "listing": 192136,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-15",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Product Managers: 1-on-1 Interview on Software Strategy and Roadmaps",
   "v": 4
  },
@@ -4393,6 +4515,12 @@
  },
  "tr:XXdpSQ72H4Bpmvlz": {
   "published": "2026-12-11",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
+ "tr:XpJaDaw48gsLgEnt": {
+  "published": "2026-12-15",
   "src": "terac",
   "status": "skipped",
   "title": ""
@@ -4441,6 +4569,15 @@
   "src": "terac",
   "status": "skipped",
   "title": ""
+ },
+ "tr:aP7kaY04KeislL82": {
+  "listing": 193348,
+  "post": null,
+  "published": "2026-12-15",
+  "src": "terac",
+  "status": "live",
+  "title": "Facility Managers and Buyers: Interview on Maintenance Supply Purchasing",
+  "v": 4
  },
  "tr:dUM9OKskt7CbaqY2": {
   "listing": 192127,
@@ -4603,6 +4740,12 @@
   "status": "live",
   "title": "Technology Decision Makers: Feedback on Workplace Software Designs",
   "v": 4
+ },
+ "tr:rsdVwrB5EtHrFAs9": {
+  "published": "2026-12-15",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:tshSUgiBfiYKdvth": {
   "listing": 192081,
