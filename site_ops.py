@@ -1581,43 +1581,10 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         if ( isset( $_GET['oldlook'] ) ) { return false; }
         return ! ( isset( $_SERVER['HTTP_REFERER'] ) && false !== strpos( $_SERVER['HTTP_REFERER'], 'oldlook=1' ) );
     }
-    // Which country a remote role is restricted to, in a form short enough for
-    // a card. Arun, 15 Dec 2026: a card that just says "Remote" sends people to
-    // a job they cannot take. Falls back to the eligibility detector, because
-    // the importer often stores nothing but "Remote" in the location field.
-    function tj360_remote_country( $loc, $post = null ) {
-        $names = array();
-        $loc    = trim( (string) $loc );
-        if ( false !== strpos( $loc, ',' ) ) {
-            $tail = trim( substr( $loc, strrpos( $loc, ',' ) + 1 ) );
-            if ( function_exists( 'tj360_country_table' ) ) {
-                foreach ( tj360_country_table() as $name => $meta ) {
-                    if ( 0 === strcasecmp( $tail, $name ) || 0 === strcasecmp( $tail, $meta[0] ) ) {
-                        $names[ $meta[0] ] = $meta[1];
-                    }
-                }
-            }
-        }
-        if ( ! $names && $post && function_exists( 'tj360_job_eligibility' ) ) {
-            $p = is_object( $post ) ? $post : get_post( $post );
-            if ( $p ) {
-                $e = tj360_job_eligibility( $p );
-                foreach ( $e['codes'] as $i => $code ) { $names[ $code ] = $e['names'][ $i ]; }
-            }
-        }
-        if ( ! $names ) { return ''; }
-        $names = array_values( $names );
-        if ( count( $names ) > 1 ) { return count( $names ) . ' countries only'; }
-        // "the United States" reads badly on a card; "United States only" does not.
-        return preg_replace( '~^the\s+~i', '', $names[0] ) . ' only';
-    }
-    function tj360_short_location( $loc, $remote = false, $post = null ) {
+    function tj360_short_location( $loc, $remote = false ) {
         $loc = trim( (string) $loc );
         if ( ':' === $loc ) { $loc = ''; }
-        if ( $remote || preg_match( '~^\s*remote\b~i', $loc ) ) {
-            $where = tj360_remote_country( $loc, $post );
-            return $where ? 'Remote · ' . $where : 'Remote';
-        }
+        if ( $remote || preg_match( '~^\s*remote\b~i', $loc ) ) { return 'Remote'; }
         if ( '' === $loc ) { return ''; }
         $country = '';
         $head    = $loc;
@@ -1673,7 +1640,7 @@ add_filter( 'the_job_location', function ( $loc, $post = null ) {
     $post = get_post( $post );
     if ( ! $post ) { return $loc; }
     $raw   = get_post_meta( $post->ID, '_job_location', true );
-    $short = tj360_short_location( $raw ? $raw : $loc, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ), $post );
+    $short = tj360_short_location( $raw ? $raw : $loc, '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) );
     return $short ? $short : $loc;
 }, PHP_INT_MAX, 2 );
 add_filter( 'job_manager_get_listings_result', function ( $result ) {
@@ -1889,7 +1856,7 @@ if ( ! function_exists( 'tj360_similar_on' ) ) {
             if ( $company ) { $title = preg_replace( '~\s+at\s+' . preg_quote( $company, '~' ) . '\s*$~i', '', $title ); }
             $logo = '';
             if ( function_exists( 'tj360_real_logo_id' ) && $company ) { $rid = tj360_real_logo_id( $company ); if ( $rid ) { $logo = wp_get_attachment_image_url( $rid, 'thumbnail' ); } }
-            $place = function_exists( 'tj360_short_location' ) ? tj360_short_location( get_post_meta( $id, '_job_location', true ), '1' === (string) get_post_meta( $id, '_remote_position', true ), $id ) : '';
+            $place = function_exists( 'tj360_short_location' ) ? tj360_short_location( get_post_meta( $id, '_job_location', true ), '1' === (string) get_post_meta( $id, '_remote_position', true ) ) : '';
             $bits  = array_filter( array( $company, $place, function_exists( 'tj360_age_label' ) ? tj360_age_label( $p ) : '' ) );
             $o .= '<a class="tj-sim-card" href="' . esc_url( get_permalink( $id ) ) . '">';
             $o .= $logo ? '<img class="tj-sim-logo" src="' . esc_url( $logo ) . '" alt="" width="44" height="44" loading="lazy">'
