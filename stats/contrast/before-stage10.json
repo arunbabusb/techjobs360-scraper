@@ -1,6 +1,6 @@
 {
  "label": "before-stage10",
- "taken_at": "2026-12-15T21:41:08Z",
+ "taken_at": "2026-12-15T21:50:05Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -24,18 +24,7 @@
    "url": "https://www.techjobs360.com/jobs/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": [
-    {
-     "where": "ul > li > a",
-     "text": "151",
-     "fg": "#15803d",
-     "bg": "#eef2f6",
-     "ratio": 4.46,
-     "size": 15.5,
-     "weight": 600,
-     "need": 4.5
-    }
-   ]
+   "low_contrast": []
   },
   "job-desktop": {
    "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
