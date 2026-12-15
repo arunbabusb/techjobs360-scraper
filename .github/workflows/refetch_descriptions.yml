@@ -2,6 +2,9 @@ name: Refetch employer job descriptions
 permissions:
   contents: read
 on:
+  # Every 4 hours, 30 pages at a time, spaced out so Workday doesn't refuse us.
+  schedule:
+    - cron: '20 */4 * * *'
   workflow_dispatch:
     inputs:
       apply:
@@ -15,6 +18,9 @@ on:
         description: 'Only find out why descriptions cannot be fetched (changes nothing)'
         type: boolean
         default: false
+concurrency:
+  group: refetch-descriptions
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -30,10 +36,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q requests
-      - if: ${{ inputs.probe }}
+      - if: ${{ github.event_name != 'schedule' && inputs.probe }}
         run: python wd_probe.py ${{ inputs.limit }}
-      - if: ${{ !inputs.probe }}
-        run: python refetch_job_descriptions.py ${{ inputs.apply && '--apply' || '' }} --limit ${{ inputs.limit }}
+      - if: ${{ github.event_name == 'schedule' || !inputs.probe }}
+        run: python refetch_job_descriptions.py ${{ (github.event_name == 'schedule' || inputs.apply) && '--apply' || '' }} --limit ${{ inputs.limit || '30' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
