@@ -1,0 +1,48 @@
+name: Print text of elements on a live page
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      path:
+        default: '/jobs/?v=1'
+      selector:
+        default: 'div.job_listings article'
+      count:
+        default: '8'
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+      - env:
+          P: ${{ inputs.path }}
+          SEL: ${{ inputs.selector }}
+          N: ${{ inputs.count }}
+        run: |
+          python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          url = "https://www.techjobs360.com" + os.environ["P"]
+          sel = os.environ["SEL"]; n = int(os.environ["N"])
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              pg = b.new_context(viewport={"width":1280,"height":900}, user_agent=UA).new_page()
+              pg.goto(url, wait_until="domcontentloaded", timeout=90000)
+              for wait in (6000, 6000, 6000):
+                  pg.wait_for_timeout(wait)
+                  if pg.query_selector_all(sel): break
+                  pg.mouse.wheel(0, 2500)
+              els = pg.query_selector_all(sel)
+              print("URL", url)
+              print("matched", len(els), "for", sel)
+              for i, e in enumerate(els[:n]):
+                  t = " | ".join(x.strip() for x in e.inner_text().split("\n") if x.strip())
+                  print(f"  [{i}] {t[:220]}")
+              b.close()
+          PY
