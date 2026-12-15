@@ -249,7 +249,19 @@ function tj360ff_fetch_himalayas() {
 		$d = tj360ff_get_json( 'https://himalayas.app/jobs/api?limit=20&offset=' . $offset );
 		$jobs = isset( $d['jobs'] ) ? (array) $d['jobs'] : array();
 		foreach ( $jobs as $j ) {
-			$loc = ! empty( $j['locationRestrictions'] ) ? implode( ', ', array_slice( (array) $j['locationRestrictions'], 0, 3 ) ) : '';
+			// Himalayas lists every country a remote role will hire in. Keeping
+			// only the first three (to 15 Dec 2026) made a role open to twenty
+			// countries look restricted to three, which is worse than saying
+			// nothing. Keep up to eight and say plainly how many were left out.
+			$lr  = ! empty( $j['locationRestrictions'] ) ? array_values( (array) $j['locationRestrictions'] ) : array();
+			$loc = '';
+			if ( $lr ) {
+				$shown = array_slice( $lr, 0, 8 );
+				$loc   = implode( ', ', $shown );
+				if ( count( $lr ) > count( $shown ) ) {
+					$loc .= ' and ' . ( count( $lr ) - count( $shown ) ) . ' more';
+				}
+			}
 			$url = ! empty( $j['applicationLink'] ) ? $j['applicationLink'] : ( isset( $j['guid'] ) ? $j['guid'] : '' );
 			$out[] = array(
 				'title' => isset( $j['title'] ) ? $j['title'] : '', 'company' => isset( $j['companyName'] ) ? $j['companyName'] : '',
