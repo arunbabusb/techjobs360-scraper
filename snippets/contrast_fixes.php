@@ -50,7 +50,11 @@ add_action( 'wp_head', function () {
 			. 'html body .tj-av-learn a,html body .tj-note a,html body .entry-content details a,html body .tjc-links a{color:#15803d!important}'
 			. 'html body #crumbs a,html body #crumbs a span,html body .widget-area a:not(.wp-element-button),html body .page-numbers{color:#166534!important}'
 			. 'html body #crumbs .current,html body #crumbs .current span,html body .widget-area .widget-title,html body .wp-block-search__label,html body .tj-meta .chip{color:#475569!important}'
-			. 'html body .nav-previous .meta-nav,html body .nav-next .meta-nav{color:#64748b!important}';
+			. 'html body .nav-previous .meta-nav,html body .nav-next .meta-nav{color:#64748b!important}'
+			// Stronger selectors where a theme or snippet 206 rule with an id still won.
+			. 'html body #primary .tj-note a,html body #primary details a,html body #content .tj-note a,html body #content details a{color:#15803d!important}'
+			. 'html body #secondary a:not(.wp-element-button),html body #secondary .widget a{color:#166534!important}'
+			. 'html body #secondary .widget-title,html body #secondary .wp-block-search__label{color:#475569!important}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";
