@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T07:39:43+00:00",
+ "generated_at": "2026-12-15T07:42:22+00:00",
  "totals": {
   "job_listings": 3784,
   "posts": 1155
@@ -251,7 +251,8 @@
   "#392 TJ360 - page speed and accessibility",
   "#393 TJ360 Career News",
   "#394 TJ360 - sidebar tidy: no duplicate or empty widgets",
-  "#395 TJ360 - heading font fix"
+  "#395 TJ360 - heading font fix",
+  "#396 TJ360 - before you apply panel"
  ],
  "job_page_schema": [
   {
