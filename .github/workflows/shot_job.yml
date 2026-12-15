@@ -29,8 +29,9 @@ jobs:
               b = p.chromium.launch()
               c0 = b.new_context(user_agent=UA)
               p0 = c0.new_page()
-              p0.goto("https://www.techjobs360.com/jobs/", wait_until="networkidle", timeout=90000)
-              p0.wait_for_timeout(6000)
+              p0.goto("https://www.techjobs360.com/jobs/", wait_until="domcontentloaded", timeout=90000)
+              p0.wait_for_timeout(9000)
+              p0.mouse.wheel(0, 4000); p0.wait_for_timeout(4000)
               hrefs = p0.evaluate("()=>Array.from(document.querySelectorAll('a[href]')).map(a=>a.href)")
               c0.close()
               import collections
@@ -40,6 +41,7 @@ jobs:
                   m = pat.match(h)
                   if m: cnt[m.group(1)] += 1
               print("url prefixes seen:", cnt.most_common(8))
+              print("sample hrefs:", [h for h in hrefs if "techjobs360.com/" in h][:12])
               pref = cnt.most_common(1)[0][0] if cnt else "job"
               seen, picks = set(), []
               for h in hrefs:
