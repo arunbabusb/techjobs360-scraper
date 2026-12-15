@@ -1472,8 +1472,13 @@ add_action( 'wp_head', function () {
     . $b . ' div.job_listings figure.company-logo{width:52px!important;height:52px!important;flex:0 0 52px!important;margin:0!important;padding:0!important}'
     . $b . ' div.job_listings figure.company-logo img{width:52px!important;height:52px!important;object-fit:contain;border:1px solid #eef0f3;border-radius:10px;background:#fff}'
     . $b . ' div.job_listings .job-title-wrap{flex:1;min-width:0;padding:0!important;margin:0!important;text-align:left!important}'
-    . $b . ' div.job_listings h2.entry-title{font-size:16.5px!important;line-height:1.35!important;margin:0 0 2px!important;font-weight:700!important}'
-    . $b . ' div.job_listings h2.entry-title a{color:#0f172a!important}'
+    // Card titles (Arun, 15 Dec 2026: "why the title font is so thick"). Weight
+    // 700 in near-black made every card shout; 600 in the brand navy with a
+    // slight negative tracking reads as a headline but lets the company name,
+    // location and chips breathe. Green on hover matches the site's accent.
+    . $b . ' div.job_listings h2.entry-title{font-size:17px!important;line-height:1.35!important;margin:0 0 3px!important;font-weight:600!important;letter-spacing:-.012em!important}'
+    . $b . ' div.job_listings h2.entry-title a{color:#15325c!important;text-decoration:none!important;transition:color .15s ease}'
+    . $b . ' div.job_listings h2.entry-title a:hover{color:#16a34a!important}'
     . $b . ' div.job_listings .company-name{font-size:14px!important;color:#475569!important;margin:0!important;padding:0!important;border:0!important}'
     . $b . ' div.job_listings .company-name::before{content:none!important}'
     . $b . ' div.job_listings .entry-meta{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 0!important;padding:0!important;border:0!important;font-size:13px!important;color:#64748b!important}'
