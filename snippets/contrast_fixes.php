@@ -12,7 +12,8 @@
  *   3 site name in the header  #16a34a -> #15803d   (3.3 -> 5.0)
  *   4 share buttons            WhatsApp #25d366 -> #0f7a5a (2.0 -> 5.3), Telegram #0088cc -> #006fa6 (3.9 -> 5.5)
  *   5 green buttons            #16a34a -> #15803d   (3.3 -> 5.0)
- *   6 "In this guide" links    green on grey -> dark text #1e293b
+ *   6 "In this guide" links    green on grey -> dark text #1e293b; other green links #15803d,
+ *     breadcrumbs and sidebar links #166534, grey labels on grey #475569
  * Undo: deactivate this snippet (python contrast_fixes.py off).
  */
 if ( ! defined( 'TJ360_CONTRAST_STAGE' ) ) { define( 'TJ360_CONTRAST_STAGE', 0 ); }
@@ -36,13 +37,19 @@ add_action( 'wp_head', function () {
 		$css .= 'html body .tj-apply-top,html body .tj-home-more a,html body .tj-like-tg,html body .tj-ms-panel button,'
 			. 'html body .tj360-salary-teaser-btn,html body .tj360c .tj360c-filter.is-current,'
 			. 'html body .job_filters .search_submit input,html body .job_filters .search_submit button,'
-			. 'html body .tj-post h2.tj-h .n,html body .tj-step .sn{background:#15803d!important;background-color:#15803d!important}'
+			. 'html body .tj-post h2.tj-h .n,html body .tj-step .sn,html body .entry-content .tj-links a{background:#15803d!important;background-color:#15803d!important}'
+			. 'html body .wp-block-search__button{background:#15803d!important;background-color:#15803d!important;color:#fff!important}'
 			. 'html body .tj360c .tj360c-filter.is-current{border-color:#15803d!important}'
 			. 'html body .tj-post{--tjv:#15803d}';
 	}
 	if ( $s >= 6 ) {
 		$css .= 'html body .tj-post .tj-toc a,html body #tj-sheet .tj-toc a,html body .entry-content .tj-toc a{color:#1e293b!important;text-decoration:none!important}'
-			. 'html body .tj-post .tj-toc a:hover,html body .tj-post .tj-toc li.on a{color:#15803d!important;text-decoration:underline!important}';
+			. 'html body .tj-post .tj-toc a:hover,html body .tj-post .tj-toc li.on a{color:#15803d!important;text-decoration:underline!important}'
+			// Other green links and grey labels found by the live check (contrast_check.py).
+			. 'html body .tj-av-learn a,html body .tj-note a,html body .entry-content details a,html body .tjc-links a{color:#15803d!important}'
+			. 'html body #crumbs a,html body #crumbs a span,html body .widget-area a:not(.wp-element-button),html body .page-numbers{color:#166534!important}'
+			. 'html body #crumbs .current,html body #crumbs .current span,html body .widget-area .widget-title,html body .wp-block-search__label,html body .tj-meta .chip{color:#475569!important}'
+			. 'html body .nav-previous .meta-nav,html body .nav-next .meta-nav{color:#64748b!important}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";
