@@ -6,6 +6,9 @@ on:
     inputs:
       pages:
         default: '3'
+      slug:
+        description: 'Inspect one job in detail'
+        default: ''
 jobs:
   s:
     runs-on: ubuntu-latest
@@ -21,11 +24,35 @@ jobs:
           TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PAGES: ${{ inputs.pages }}
+          SLUG: ${{ inputs.slug }}
         run: |
           python - <<'PY'
           import os, re, requests, collections
           base = os.environ["TECHJOBS_WP_URL"].rstrip("/")
           auth = (os.environ["TECHJOBS_WP_USERNAME"], os.environ["TECHJOBS_WP_APP_PASSWORD"])
+          slug = os.environ.get("SLUG", "").strip()
+          if slug:
+              r = requests.get(base + "/wp-json/wp/v2/job-listings",
+                               params={"slug": slug, "status": "publish", "context": "edit",
+                                       "_fields": "id,slug,title,content,meta"},
+                               auth=auth, timeout=60)
+              js = r.json()
+              if not js:
+                  print("no job with that slug"); raise SystemExit
+              j = js[0]
+              raw = (j.get("content") or {}).get("raw") or (j.get("content") or {}).get("rendered") or ""
+              text = re.sub(r"<[^>]+>", " ", raw); text = re.sub(r"\s+", " ", text).strip()
+              print("id      :", j["id"])
+              print("title   :", (j.get("title") or {}).get("raw") or (j.get("title") or {}).get("rendered"))
+              print("content :", len(text), "chars of text,", len(raw), "chars of html")
+              m = j.get("meta") or {}
+              for k in ("_job_location", "_company_name", "_company_logo", "_application", "_remote_position"):
+                  print(f"  {k:<18} {str(m.get(k))[:110]!r}")
+              print("\n--- first 700 chars of text ---")
+              print(text[:700])
+              print("\n--- last 400 chars of text ---")
+              print(text[-400:])
+              raise SystemExit
           rows = []
           for page in range(1, int(os.environ["PAGES"]) + 1):
               r = requests.get(base + "/wp-json/wp/v2/job-listings",
