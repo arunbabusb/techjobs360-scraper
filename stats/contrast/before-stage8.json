@@ -1,0 +1,250 @@
+{
+ "label": "before-stage8",
+ "taken_at": "2026-12-15T21:25:29Z",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.google-anno-skip.job_listings > a.load_more_jobs > strong",
+     "text": "Load more listings",
+     "fg": "#0f172a",
+     "bg": "#0a66c2",
+     "ratio": 3.14,
+     "size": 15.9984,
+     "weight": 800,
+     "need": 4.5
+    }
+   ]
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "div.google-anno-skip.job_listings > a.load_more_jobs > strong",
+     "text": "Load more listings",
+     "fg": "#0f172a",
+     "bg": "#0a66c2",
+     "ratio": 3.14,
+     "size": 15.9984,
+     "weight": 800,
+     "need": 4.5
+    }
+   ]
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "ul > li > a",
+     "text": "151",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 16,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    },
+    {
+     "where": "ul > li > a",
+     "text": "151",
+     "fg": "#15803d",
+     "bg": "#eef2f6",
+     "ratio": 4.46,
+     "size": 15.5,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": [
+    {
+     "where": "div#page.site > a.skip-link.screen-reader-text",
+     "text": "Skip to content (Press Enter)",
+     "fg": "#16a34a",
+     "bg": "#eef2f6",
+     "ratio": 2.93,
+     "size": 18,
+     "weight": 500,
+     "need": 4.5
+    }
+   ]
+  }
+ }
+}
