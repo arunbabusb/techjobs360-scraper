@@ -73,7 +73,8 @@ add_action( 'wp_head', function () {
 			. 'html body .page-numbers.current,html body .tjcn-logo.tjcn-letter,html body .tj360c-tile,html body .tj360-share-bar .tj-btn-share-li'
 			. '{background:#0a66c2!important;background-color:#0a66c2!important;border-color:#0a66c2!important;color:#fff!important}'
 			. 'html body a.btn:hover,html body .tj-apply-top:hover,html body .tj-home-more a:hover,html body .tj-like-tg:hover,html body .tj360c-btn:hover,html body a.load_more_jobs:hover{background:#004182!important;background-color:#004182!important}'
-			. 'html body #tj-progress{background:#0a66c2!important}';
+			. 'html body #tj-progress{background:#0a66c2!important}'
+			. 'html body a.load_more_jobs strong,html body a.load_more_jobs span{color:#fff!important}';
 	}
 	if ( $s >= 8 ) {
 		$css .= 'html body .site-title,html body .site-title a,html body .site-title a:visited{color:#0a66c2!important}'
