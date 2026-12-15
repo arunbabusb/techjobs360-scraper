@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-15T09:59:31+00:00",
+ "generated_at": "2026-12-15T12:12:01+00:00",
  "totals": {
-  "job_listings": 3785,
+  "job_listings": 3796,
   "posts": 1155
  },
  "jobs_per_day": {
-  "2026-12-01": 180,
+  "2026-12-01": 169,
   "2026-12-02": 99,
   "2026-12-03": 123,
   "2026-12-04": 137,
@@ -19,7 +19,7 @@
   "2026-12-12": 164,
   "2026-12-13": 144,
   "2026-12-14": 189,
-  "2026-12-15": 91
+  "2026-12-15": 102
  },
  "broken_locations": 1,
  "invented_salary_pages": {
@@ -37,7 +37,7 @@
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 38
+   "count": 39
   },
   {
    "id": 779,
@@ -49,7 +49,7 @@
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 13
+   "count": 14
   },
   {
    "id": 812,
@@ -256,25 +256,24 @@
  ],
  "job_page_schema": [
   {
-   "id": 193266,
+   "id": 193277,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 9611,
+     "description_chars": 5309,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -282,25 +281,24 @@
    ]
   },
   {
-   "id": 193243,
+   "id": 193276,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 7006,
+     "description_chars": 5128,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -308,25 +306,24 @@
    ]
   },
   {
-   "id": 193245,
+   "id": 193275,
    "jobposting_blocks": [
     {
      "where": "head",
      "keys": [
       "@context",
       "@type",
-      "applicantLocationRequirements",
       "datePosted",
       "description",
       "directApply",
       "employmentType",
       "hiringOrganization",
-      "jobLocationType",
+      "jobLocation",
       "title",
       "url",
       "validThrough"
      ],
-     "description_chars": 3951,
+     "description_chars": 5204,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
