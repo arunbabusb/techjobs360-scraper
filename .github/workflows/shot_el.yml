@@ -15,6 +15,9 @@ on:
       label:
         description: 'File name prefix'
         default: 'el'
+      width:
+        description: 'Viewport width'
+        default: '412'
 
 jobs:
   shoot:
@@ -30,6 +33,7 @@ jobs:
           PATHS: ${{ inputs.paths }}
           SEL: ${{ inputs.selector }}
           LABEL: ${{ inputs.label }}
+          WIDTH: ${{ inputs.width }}
         run: |
           python - <<'PY'
           import os, re
@@ -42,8 +46,11 @@ jobs:
           with sync_playwright() as p:
               b = p.chromium.launch()
               for n, path in enumerate(os.environ["PATHS"].split()):
-                  ctx = b.new_context(viewport={"width": 412, "height": 915}, user_agent=UA,
-                                      is_mobile=True, has_touch=True, device_scale_factor=2)
+                  W = int(os.environ.get("WIDTH") or 412)
+                  mob = W < 700
+                  ctx = b.new_context(viewport={"width": W, "height": 915},
+                                      user_agent=(UA if mob else "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+                                      is_mobile=mob, has_touch=mob, device_scale_factor=2)
                   pg = ctx.new_page()
                   url = B + path
                   try:
