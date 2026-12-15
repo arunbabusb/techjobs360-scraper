@@ -1,0 +1,82 @@
+name: Contrast fixes (check and step up)
+
+# Arun, 15 Dec 2026: "some colors are not visible in light". Six places fell below
+# the WCAG AA contrast ratio. Each run checks the live pages (contrast_check.py),
+# and with a stage given installs snippets/contrast_fixes.php up to that stage,
+# then checks again: one stage at a time, the site checked after each.
+# Stage 5 also reinstalls the article layout snippet (apply button colour).
+# Undo: run with off ticked (switches the snippet off).
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'Install stages 1..N (0 = only check)'
+        type: choice
+        options: ['0', '1', '2', '3', '4', '5', '6']
+        default: '0'
+      off:
+        description: 'Undo: switch the contrast snippet off'
+        type: boolean
+        default: false
+
+concurrency:
+  group: techjobs360-site-ops
+  cancel-in-progress: false
+
+jobs:
+  contrast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'requirements.txt'
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install playwright==1.48.0 && python -m playwright install --with-deps chromium
+          which php || (sudo apt-get update -qq && sudo apt-get install -y -qq php-cli)
+          php -l snippets/contrast_fixes.php
+          (echo '<?php'; cat snippets/article_layout.php) > /tmp/al.php && php -l /tmp/al.php
+
+      - name: Check before
+        if: inputs.stage != '0' || inputs.off
+        run: python contrast_check.py before-${{ inputs.off && 'off' || inputs.stage }}
+
+      - name: Install stage / undo
+        if: inputs.stage != '0' || inputs.off
+        env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONUNBUFFERED: '1'
+          PYTHONIOENCODING: 'utf-8'
+        run: |
+          if [ "${{ inputs.off }}" = "true" ]; then python contrast_fixes.py off; else
+            python contrast_fixes.py install "${{ inputs.stage }}"
+            if [ "${{ inputs.stage }}" = "5" ]; then python article_quality.py install; fi
+          fi
+          sleep 20
+
+      - name: Check after
+        run: python contrast_check.py after-${{ inputs.off && 'off' || inputs.stage }}
+
+      - name: Commit
+        if: ${{ always() }}
+        run: |
+          if [ -z "$(git status --porcelain stats/)" ]; then echo "No change"; exit 0; fi
+          git config user.name "techjobs360-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/
+          git commit -m "chore: contrast check results [skip ci]"
+          for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin HEAD:main && exit 0; sleep 5; done
