@@ -37,7 +37,8 @@ add_action( 'wp_head', function () {
 		$css .= 'html body .tj-apply-top,html body .tj-home-more a,html body .tj-like-tg,html body .tj-ms-panel button,'
 			. 'html body .tj360-salary-teaser-btn,html body .tj360c .tj360c-filter.is-current,'
 			. 'html body .job_filters .search_submit input,html body .job_filters .search_submit button,'
-			. 'html body .tj-post h2.tj-h .n,html body .tj-step .sn,html body .entry-content .tj-links a{background:#15803d!important;background-color:#15803d!important}'
+			. 'html body .tj-post h2.tj-h .n,html body .tj-step .sn,html body .entry-content .tj-links a:not(.alt){background:#15803d!important;background-color:#15803d!important}'
+			. 'html body .entry-content .tj-links a.alt{color:#15803d!important}'
 			. 'html body .wp-block-search__button{background:#15803d!important;background-color:#15803d!important;color:#fff!important}'
 			. 'html body .tj360c .tj360c-filter.is-current{border-color:#15803d!important}'
 			. 'html body .tj-post{--tjv:#15803d}';
