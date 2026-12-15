@@ -68,6 +68,8 @@ jobs:
           print("examined", len(rows), "recent published jobs\n")
           buckets = collections.Counter()
           thin = []
+          MARK = "posting has the full description"
+          no_desc = []
           for j in rows:
               raw = (j.get("content") or {}).get("rendered") or ""
               text = re.sub(r"<[^>]+>", " ", raw)
@@ -78,11 +80,17 @@ jobs:
               elif n < 3000: b = "c. 1200-3000"
               else: b = "d. over 3000"
               buckets[b] += 1
+              if MARK in text:
+                  no_desc.append(j["slug"][:70])
               if n < 1200:
                   thin.append((n, j["slug"][:70]))
           for k in sorted(buckets): print(f"  {buckets[k]:>4}  {k}")
           pct = 100.0 * sum(v for k, v in buckets.items() if k[0] in "ab") / max(1, len(rows))
           print(f"\n{pct:.0f}% of recent jobs are thin or empty")
+          print(f"\nEMPTY EMPLOYER DESCRIPTION: {len(no_desc)} of {len(rows)} "
+                f"({100.0*len(no_desc)/max(1,len(rows)):.0f}%) carry the placeholder")
+          for sgl in no_desc[:20]:
+              print("   ", sgl)
           print("\nthinnest 25:")
           for n, s in sorted(thin)[:25]:
               print(f"  {n:>6} chars  {s}")
