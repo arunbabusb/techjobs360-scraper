@@ -889,11 +889,157 @@ if ( ! function_exists( 'tj360_elig_chip' ) ) {
              . esc_html( $label ) . '</span></div>';
     }
 }
+// Countries this site's jobs actually come from. Name => ISO code, display name.
+// Two-letter codes are deliberately NOT matched: "in", "us" and "no" appear in
+// ordinary prose and would fire on almost every job.
+if ( ! function_exists( 'tj360_country_table' ) ) {
+    function tj360_country_table() {
+        return array(
+            'united states of america' => array( 'US', 'the United States' ),
+            'united states' => array( 'US', 'the United States' ),
+            'usa'           => array( 'US', 'the United States' ),
+            'canada'        => array( 'CA', 'Canada' ),
+            'mexico'        => array( 'MX', 'Mexico' ),
+            'brazil'        => array( 'BR', 'Brazil' ),
+            'argentina'     => array( 'AR', 'Argentina' ),
+            'colombia'      => array( 'CO', 'Colombia' ),
+            'chile'         => array( 'CL', 'Chile' ),
+            'costa rica'    => array( 'CR', 'Costa Rica' ),
+            'united kingdom'=> array( 'GB', 'the United Kingdom' ),
+            'england'       => array( 'GB', 'the United Kingdom' ),
+            'ireland'       => array( 'IE', 'Ireland' ),
+            'germany'       => array( 'DE', 'Germany' ),
+            'france'        => array( 'FR', 'France' ),
+            'spain'         => array( 'ES', 'Spain' ),
+            'portugal'      => array( 'PT', 'Portugal' ),
+            'netherlands'   => array( 'NL', 'the Netherlands' ),
+            'belgium'       => array( 'BE', 'Belgium' ),
+            'poland'        => array( 'PL', 'Poland' ),
+            'romania'       => array( 'RO', 'Romania' ),
+            'ukraine'       => array( 'UA', 'Ukraine' ),
+            'sweden'        => array( 'SE', 'Sweden' ),
+            'norway'        => array( 'NO', 'Norway' ),
+            'denmark'       => array( 'DK', 'Denmark' ),
+            'finland'       => array( 'FI', 'Finland' ),
+            'italy'         => array( 'IT', 'Italy' ),
+            'switzerland'   => array( 'CH', 'Switzerland' ),
+            'austria'       => array( 'AT', 'Austria' ),
+            'czech republic'=> array( 'CZ', 'the Czech Republic' ),
+            'hungary'       => array( 'HU', 'Hungary' ),
+            'greece'        => array( 'GR', 'Greece' ),
+            'turkey'        => array( 'TR', 'Turkey' ),
+            'israel'        => array( 'IL', 'Israel' ),
+            'united arab emirates' => array( 'AE', 'the United Arab Emirates' ),
+            'saudi arabia'  => array( 'SA', 'Saudi Arabia' ),
+            'qatar'         => array( 'QA', 'Qatar' ),
+            'egypt'         => array( 'EG', 'Egypt' ),
+            'nigeria'       => array( 'NG', 'Nigeria' ),
+            'kenya'         => array( 'KE', 'Kenya' ),
+            'south africa'  => array( 'ZA', 'South Africa' ),
+            'india'         => array( 'IN', 'India' ),
+            'pakistan'      => array( 'PK', 'Pakistan' ),
+            'bangladesh'    => array( 'BD', 'Bangladesh' ),
+            'sri lanka'     => array( 'LK', 'Sri Lanka' ),
+            'singapore'     => array( 'SG', 'Singapore' ),
+            'malaysia'      => array( 'MY', 'Malaysia' ),
+            'indonesia'     => array( 'ID', 'Indonesia' ),
+            'philippines'   => array( 'PH', 'the Philippines' ),
+            'thailand'      => array( 'TH', 'Thailand' ),
+            'vietnam'       => array( 'VN', 'Vietnam' ),
+            'china'         => array( 'CN', 'China' ),
+            'hong kong'     => array( 'HK', 'Hong Kong' ),
+            'japan'         => array( 'JP', 'Japan' ),
+            'south korea'   => array( 'KR', 'South Korea' ),
+            'taiwan'        => array( 'TW', 'Taiwan' ),
+            'australia'     => array( 'AU', 'Australia' ),
+            'new zealand'   => array( 'NZ', 'New Zealand' ),
+        );
+    }
+}
+// Where must the applicant be? Reads the location field and title directly, and
+// the description only where the employer spelled out a requirement. Returns an
+// empty list when nothing is stated, so the page can say so instead of guessing.
+if ( ! function_exists( 'tj360_job_eligibility' ) ) {
+    function tj360_job_eligibility( $post ) {
+        $loc = '';
+        if ( function_exists( 'get_the_job_location' ) ) {
+            $loc = wp_strip_all_tags( (string) get_the_job_location( $post, false ) );
+        }
+        if ( '' === trim( $loc ) ) { $loc = (string) get_post_meta( $post->ID, '_job_location', true ); }
+        $strong = strtolower( $loc . ' || ' . get_the_title( $post ) );
+        $desc   = strtolower( wp_strip_all_tags( (string) $post->post_content ) );
+        if ( strlen( $desc ) > 20000 ) { $desc = substr( $desc, 0, 20000 ); }
+
+        $table = tj360_country_table();
+        $hits  = array();
+        $stated = false;
+
+        foreach ( $table as $name => $meta ) {
+            if ( preg_match( '~\b' . preg_quote( $name, '~' ) . '\b~', $strong ) ) {
+                $hits[ $meta[0] ] = $meta[1];
+            }
+        }
+        $phrases = '(?:must be located in|must be based in|must reside in|must live in|must be a resident of'
+                 . '|only hiring in|only hires in|only open to candidates in|only open to applicants in'
+                 . '|candidates must be located in|candidates must reside in|applicants must reside in'
+                 . '|legally authori[sz]ed to work in|authori[sz]ed to work in|eligible to work in'
+                 . '|work authori[sz]ation in|residents of|open only to|based anywhere in)';
+        if ( preg_match_all( '~' . $phrases . '\s+([a-z .,\x27-]{3,45})~', $desc, $m ) ) {
+            foreach ( $m[1] as $tail ) {
+                foreach ( $table as $name => $meta ) {
+                    if ( preg_match( '~\b' . preg_quote( $name, '~' ) . '\b~', $tail ) ) {
+                        $hits[ $meta[0] ] = $meta[1];
+                        $stated = true;
+                    }
+                }
+            }
+        }
+        $remote = ( '1' === (string) get_post_meta( $post->ID, '_remote_position', true ) )
+                  || (bool) preg_match( '~\bremote\b~', $strong );
+        return array(
+            'codes'  => array_keys( $hits ),
+            'names'  => array_values( $hits ),
+            'remote' => $remote,
+            'stated' => $stated,
+        );
+    }
+}
 add_action( 'single_job_listing_start', function () {
     if ( ! tj360_elig_on() ) { return; }
     global $post;
     $out = '';
 
+    // 1. Where you must be. The reason this panel exists: a remote role that
+    //    quietly hires in one country only wastes an application.
+    $e     = tj360_job_eligibility( $post );
+    $names = $e['names'];
+    if ( empty( $names ) ) {
+        $out .= tj360_elig_chip(
+            'Location and work permits',
+            'The employer did not say which country you must be in. Check the listing before applying.',
+            'Not stated', 'none'
+        );
+    } else {
+        if ( count( $names ) > 3 ) {
+            $list = implode( ', ', array_slice( $names, 0, 3 ) ) . ' and others';
+        } else {
+            $list = implode( ' or ', $names );
+        }
+        if ( $e['remote'] && count( $names ) <= 3 ) {
+            $label  = ( 1 === count( $names ) ) ? $names[0] . ' only' : 'Limited countries';
+            $out   .= tj360_elig_chip(
+                'Location and work permits',
+                'Remote, but this employer only hires in ' . $list . '.',
+                $label, 'warn'
+            );
+        } elseif ( $e['remote'] ) {
+            $out .= tj360_elig_chip( 'Location and work permits', 'Remote within ' . $list . '.', 'Limited countries', 'warn' );
+        } else {
+            $out .= tj360_elig_chip( 'Location and work permits', 'Based in ' . $list . '.', $list, 'none' );
+        }
+    }
+
+    // 2. Salary, as the employer stated it.
     $salary = trim( (string) get_post_meta( $post->ID, '_job_salary', true ) );
     $blank  = array( '', 'not disclosed by employer', 'not disclosed', 'not specified', 'not stated', 'n/a', '-', 'tbd' );
     if ( in_array( strtolower( $salary ), $blank, true ) ) {
@@ -902,6 +1048,7 @@ add_action( 'single_job_listing_start', function () {
         $out .= tj360_elig_chip( 'Salary', $salary, 'Listed', 'ok' );
     }
 
+    // 3. How fresh the posting is.
     $posted = (int) get_post_time( 'U', true, $post );
     $days   = (int) floor( ( time() - $posted ) / DAY_IN_SECONDS );
     if ( $days <= 0 ) {
@@ -919,7 +1066,8 @@ add_action( 'single_job_listing_start', function () {
     }
     $out .= tj360_elig_chip( 'Hiring activity', $detail, $label, $tone );
 
-    echo '<section class="tj-elig" id="tj-elig">'
+    echo '<section class="tj-elig" id="tj-elig" data-countries="' . esc_attr( implode( ',', $e['codes'] ) ) . '"'
+       . ' data-remote="' . ( $e['remote'] ? '1' : '0' ) . '">'
        . '<h2 class="tj-elig-h">Before you apply</h2>'
        . '<div class="tj-elig-grid">' . $out . '</div>'
        . '</section>';
