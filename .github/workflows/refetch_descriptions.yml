@@ -1,0 +1,35 @@
+name: Refetch employer job descriptions
+permissions:
+  contents: read
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Write the repaired pages (off = dry run)'
+        type: boolean
+        default: false
+      limit:
+        description: 'Maximum pages to repair this run'
+        default: '40'
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+      TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+      TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q requests
+      - run: python refetch_job_descriptions.py ${{ inputs.apply && '--apply' || '' }} --limit ${{ inputs.limit }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refetch-report
+          path: stats/refetch_descriptions.json
+          if-no-files-found: ignore
