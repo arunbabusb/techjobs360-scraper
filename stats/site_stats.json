@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T08:27:09+00:00",
+ "generated_at": "2026-12-15T08:31:49+00:00",
  "totals": {
   "job_listings": 3784,
   "posts": 1155
@@ -338,7 +338,7 @@
   "/": 200,
   "/jobs/": 200,
   "/category/mnc-tech-jobs/": 200,
-  "/category/remote-tech-jobs/": 522,
+  "/category/remote-tech-jobs/": 200,
   "/job-category/core-engineering/": 200,
   "/sitemap_index.xml": 200
  }
