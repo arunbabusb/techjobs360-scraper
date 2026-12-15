@@ -1628,9 +1628,12 @@ if ( ! function_exists( 'tj360_cards_plus_on' ) ) {
         // The feed importer caps the country list, so a capped list must not be
         // read out as an exact count: "3 countries only" would be a false claim
         // about a role open to twenty.
-        if ( preg_match( '~\b(and\s+\d+\s+more|\.\.\.|and others)~i', $loc ) ) { return 'limited countries'; }
+        // Never put a number on a multi-country list. Jobs imported before
+        // 15 Dec 2026 had their country list cut to three with no marker, so a
+        // count would claim a role open to twenty is restricted to three. The
+        // job page itself names the countries; the card only has to warn.
         $found = array_values( $found );
-        if ( count( $found ) > 1 ) { return count( $found ) . ' countries only'; }
+        if ( count( $found ) > 1 ) { return 'some countries only'; }
         return preg_replace( '~^the\s+~i', '', $found[0] ) . ' only';
     }
     function tj360_short_location( $loc, $remote = false, $post = null ) {
