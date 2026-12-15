@@ -11,6 +11,10 @@ on:
       limit:
         description: 'Maximum pages to repair this run'
         default: '40'
+      probe:
+        description: 'Only find out why descriptions cannot be fetched (changes nothing)'
+        type: boolean
+        default: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -26,7 +30,10 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -q requests
-      - run: python refetch_job_descriptions.py ${{ inputs.apply && '--apply' || '' }} --limit ${{ inputs.limit }}
+      - if: ${{ inputs.probe }}
+        run: python wd_probe.py ${{ inputs.limit }}
+      - if: ${{ !inputs.probe }}
+        run: python refetch_job_descriptions.py ${{ inputs.apply && '--apply' || '' }} --limit ${{ inputs.limit }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
