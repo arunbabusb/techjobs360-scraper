@@ -1,6 +1,6 @@
 {
  "label": "after-stage6",
- "taken_at": "2026-12-15T18:30:20Z",
+ "taken_at": "2026-12-15T18:37:36Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -60,26 +60,6 @@
      "size": 16,
      "weight": 600,
      "need": 4.5
-    },
-    {
-     "where": "section#block-2.widget.widget_block > form.wp-block-search__button-outside.wp-block-search__text-button > label.wp-block-search__label",
-     "text": "Search",
-     "fg": "#64748b",
-     "bg": "#eef2f6",
-     "ratio": 4.23,
-     "size": 13,
-     "weight": 700,
-     "need": 4.5
-    },
-    {
-     "where": "aside#secondary.google-anno-skip.widget-area > section#nav_menu-5.widget.widget_nav_menu > h2.widget-title",
-     "text": "For Employers",
-     "fg": "#64748b",
-     "bg": "#eef2f6",
-     "ratio": 4.23,
-     "size": 13,
-     "weight": 700,
-     "need": 4.5
     }
    ]
   },
@@ -106,26 +86,6 @@
      "ratio": 4.46,
      "size": 15.5,
      "weight": 600,
-     "need": 4.5
-    },
-    {
-     "where": "section#block-2.widget.widget_block > form.wp-block-search__button-outside.wp-block-search__text-button > label.wp-block-search__label",
-     "text": "Search",
-     "fg": "#64748b",
-     "bg": "#eef2f6",
-     "ratio": 4.23,
-     "size": 13,
-     "weight": 700,
-     "need": 4.5
-    },
-    {
-     "where": "aside#secondary.google-anno-skip.widget-area > section#nav_menu-5.widget.widget_nav_menu > h2.widget-title",
-     "text": "For Employers",
-     "fg": "#64748b",
-     "bg": "#eef2f6",
-     "ratio": 4.23,
-     "size": 13,
-     "weight": 700,
      "need": 4.5
     }
    ]
@@ -178,26 +138,6 @@
      "size": 18,
      "weight": 500,
      "need": 4.5
-    },
-    {
-     "where": "details > p > a",
-     "text": "/jobs/",
-     "fg": "#16a34a",
-     "bg": "#ffffff",
-     "ratio": 3.3,
-     "size": 16.5,
-     "weight": 600,
-     "need": 4.5
-    },
-    {
-     "where": "div.tj-note > p > a",
-     "text": "hello@techjobs360.com",
-     "fg": "#16a34a",
-     "bg": "#f8fafc",
-     "ratio": 3.15,
-     "size": 16.5,
-     "weight": 600,
-     "need": 4.5
     }
    ]
   },
@@ -214,26 +154,6 @@
      "ratio": 2.93,
      "size": 18,
      "weight": 500,
-     "need": 4.5
-    },
-    {
-     "where": "details > p > a",
-     "text": "/jobs/",
-     "fg": "#16a34a",
-     "bg": "#ffffff",
-     "ratio": 3.3,
-     "size": 16,
-     "weight": 600,
-     "need": 4.5
-    },
-    {
-     "where": "div.tj-note > p > a",
-     "text": "hello@techjobs360.com",
-     "fg": "#16a34a",
-     "bg": "#f8fafc",
-     "ratio": 3.15,
-     "size": 16,
-     "weight": 600,
      "need": 4.5
     }
    ]
