@@ -36,7 +36,11 @@ with sync_playwright() as p:
         r = {"url": url}
         try:
             resp = pg.goto(url, wait_until="load", timeout=90000); r["status"] = resp.status if resp else None
-            time.sleep(8)
+            time.sleep(4)
+            # a visitor moves and scrolls, which loads scripts the site delays until then
+            pg.mouse.move(300, 300); pg.mouse.wheel(0, 400); time.sleep(1); pg.mouse.wheel(0, -400)
+            pg.evaluate("() => { window.print = () => {}; }")
+            time.sleep(5)
             pg.screenshot(path=str(OUT / f"{name}-screen.png"), full_page=False)
             pg.evaluate(FAKE)
             pg.evaluate("() => window.dispatchEvent(new Event('beforeprint'))")
