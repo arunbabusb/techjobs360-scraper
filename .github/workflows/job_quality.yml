@@ -12,8 +12,16 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, install-logos, install-gate, fix, shots]
+        options: [report, install-logos, install-gate, fix, shots, company]
         default: report
+      company:
+        description: 'company only: employer name whose jobs to list (and re-file with apply)'
+        required: false
+        default: 'Dover'
+      moves:
+        description: 'company only: one-off moves as id:category-slug, comma-separated'
+        required: false
+        default: ''
       apply:
         description: 'fix only: make the changes (off = dry run)'
         type: boolean
@@ -42,6 +50,9 @@ jobs:
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
           TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
           PYTHONIOENCODING: "utf-8"
+          TJ360_COMPANY: ${{ inputs.company }}
+          TJ360_MOVES: ${{ inputs.moves }}
+          TJ360_SHOW: ${{ inputs.task == 'company' && !inputs.apply && '1' || '' }}
         run: python job_quality.py "${{ inputs.task }}" ${{ inputs.apply && '--apply' || '' }}
       - name: Keep the pictures on branch article-shots
         if: inputs.task == 'shots'
