@@ -119,7 +119,10 @@ DOMAINS.update({
     "burnsmcdonnell": "burnsmcd.com", "blackveatch": "bv.com", "philips": "philips.com",
     "cummins": "cummins.com", "johnsoncontrols": "johnsoncontrols.com", "honeywell": "honeywell.com",
     "carrier": "carrier.com", "danaher": "danaher.com", "thermofisher": "thermofisher.com",
-    "aptiv": "aptiv.com", "magna": "magna.com", "dover": "dover.com", "rockwellautomation": "rockwellautomation.com",
+    "aptiv": "aptiv.com", "magna": "magna.com",
+    # Dover Corporation (pumps, process, climate). Not dover.com: that is Dover, a
+    # recruiting-software startup, whose green "D" showed on every Dover job (Arun, 16 Dec 2026).
+    "dover": "dovercorporation.com", "rockwellautomation": "rockwellautomation.com",
     "3m": "3m.com", "schneiderelectric": "se.com", "parker": "parker.com", "parkerhannifin": "parker.com",
     "ford": "ford.com", "tesla": "tesla.com", "volvogroup": "volvogroup.com", "volvo": "volvogroup.com",
     "linde": "linde.com", "emerson": "emerson.com", "eaton": "eaton.com", "deere": "deere.com",
@@ -598,6 +601,9 @@ def main():
     ap.add_argument("--limit", type=int, default=80, help="Max new logos per run.")
     ap.add_argument("--fix-limit", type=int, default=40,
                     help="Max wordmark logos to swap for a square icon per run.")
+    ap.add_argument("--replace", default="",
+                    help="Comma-separated company keys whose current logo is wrong: set it aside "
+                         "and fetch it again (no logo found = the neutral letter tile).")
     ap.add_argument("--refresh", action="store_true",
                     help="Also re-check companies that already have a logo (no re-upload).")
     args = ap.parse_args()
@@ -612,6 +618,9 @@ def main():
     names = dict(site_companies)
     names.update({k: v[0] for k, v in registry.items()})
     names.update({k: v[0] for k, v in linkedin.items()})
+    if args.replace:
+        replace_logos([k.strip() for k in args.replace.split(",") if k.strip()], names, linkedin, registry, args)
+        return
     have = set() if args.refresh else existing_slugs(names)
     todo = sorted(k for k in names if k and f"tj360-logo-{k}" not in have)
     log(f"{len(names)} companies, {len(names) - len(todo)} already have a logo, {len(todo)} to look up.")
@@ -654,6 +663,28 @@ def existing_logos(keys):
         for m in _req("GET", f"/wp/v2/media?slug={slugs}&per_page=100&_fields=id,slug,source_url") or []:
             out[m["slug"][len("tj360-logo-"):]] = (m["id"], m["source_url"])
     return out
+
+
+def replace_logos(keys, names, linkedin, registry, args):
+    """Swap a wrong logo for the right one, or for the letter tile if none is found.
+
+    The old file is kept, renamed tj360-logo-<key>-wrong, so the cards (which look
+    logos up by exact slug) stop using it at once and it can be restored by hand.
+    """
+    current = existing_logos(keys)
+    for k in keys:
+        company = names.get(k) or k
+        cands = [c for c in candidates_for(k, company, linkedin, registry) if c[0] != "site logo"]
+        png, source = first_logo(cands, company)
+        old = current.get(k)
+        log(f"  {company}: current logo {'media ' + str(old[0]) if old else 'none'}; "
+            f"new logo {'from ' + source if png else 'not found, letter tile'}")
+        if not args.apply:
+            continue
+        if old:
+            _req("POST", f"/wp/v2/media/{old[0]}", {"slug": f"tj360-logo-{k}-wrong"})
+        if png:
+            log(f"  {company}: uploaded media {upload(k, company, png)}")
 
 
 def fix_wordmarks(names, linkedin, registry, args):

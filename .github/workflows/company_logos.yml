@@ -26,6 +26,10 @@ on:
         description: 'Cap how many records are touched (blank = all)'
         type: string
         default: ''
+      replace:
+        description: 'Only replace wrong logos for these company keys, comma-separated (e.g. dover)'
+        type: string
+        default: ''
       regenerate:
         description: 'Re-render every card at the current size, including records that already have one'
         type: boolean
@@ -52,7 +56,21 @@ jobs:
       - name: Install Pillow
         run: pip install --quiet Pillow
 
+      - name: Replace wrong logos
+        if: ${{ inputs.replace != '' && inputs.replace != null }}
+        env:
+          TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+          PYTHONIOENCODING: "utf-8"
+          REPLACE: ${{ inputs.replace }}
+        run: |
+          ARGS="--replace $REPLACE"
+          if [ "${{ inputs.apply }}" = "true" ]; then ARGS="$ARGS --apply"; fi
+          python real_logos.py $ARGS 2>&1 | tee real_logos.log
+
       - name: Fill company logos
+        if: ${{ inputs.replace == '' || inputs.replace == null }}
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
           TECHJOBS_WP_USERNAME:     ${{ secrets.TECHJOBS_WP_USERNAME }}
@@ -73,6 +91,7 @@ jobs:
       # Real employer logos (square, one per company) for job cards. Separate
       # from the tiles above: it uploads images only and edits no post.
       - name: Fetch real employer logos
+        if: ${{ inputs.replace == '' || inputs.replace == null }}
         continue-on-error: true
         env:
           TECHJOBS_WP_URL:          ${{ secrets.TECHJOBS_WP_URL }}
