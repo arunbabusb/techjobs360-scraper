@@ -100,7 +100,9 @@ add_action( 'wp_head', function () {
 			. 'html:not(#tj0):not(#tj1) body .site-footer .tj360-foot a,html:not(#tj0):not(#tj1) body .tj360-foot a,html:not(#tj0):not(#tj1) body .tj360-foot-h,html:not(#tj0):not(#tj1) body .tj360-foot-brand a,html:not(#tj0):not(#tj1) body .tj360-foot a:hover,html:not(#tj0):not(#tj1) body .tj360-legal a:hover,html:not(#tj0):not(#tj1) body .tj360-foot a[href*="about"]{color:#70b5f9!important}';
 	}
 	if ( $s >= 10 ) {
-		$css .= 'html:not(#tj0):not(#tj1) body #banner-section,html:not(#tj0):not(#tj1) body .site-banner{background-image:linear-gradient(135deg,#0f172a 0%,#0a3d73 100%)!important;background-color:#0f172a!important}';
+		$css .= 'html:not(#tj0):not(#tj1) body .job_description p>a[href]:not([class]):not([style*="background"]){color:#0a66c2!important}'
+			. 'html:not(#tj0):not(#tj1) body .job_description a[style*="#166534"],html:not(#tj0):not(#tj1) body .job_description a[style*="#16a34a"]{background:#0a66c2!important;color:#fff!important}'
+			. 'html:not(#tj0):not(#tj1) body #banner-section,html:not(#tj0):not(#tj1) body .site-banner{background-image:linear-gradient(135deg,#0f172a 0%,#0a3d73 100%)!important;background-color:#0f172a!important}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";
