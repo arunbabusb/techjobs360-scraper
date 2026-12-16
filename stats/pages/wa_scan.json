@@ -1,0 +1,120 @@
+{
+ "content": [
+  {
+   "type": "pages",
+   "id": 8,
+   "slug": "post-a-job",
+   "status": "publish",
+   "link": "https://www.techjobs360.com/post-a-job/",
+   "found": [
+    "9488344161",
+    "wa.me/"
+   ]
+  }
+ ],
+ "widgets": [],
+ "menus": [],
+ "snippets": [],
+ "rendered": {
+  "https://www.techjobs360.com//": {
+   "wa_links": [],
+   "number": false,
+   "featured_class": false
+  },
+  "https://www.techjobs360.com//jobs/": {
+   "wa_links": [],
+   "number": false,
+   "featured_class": false
+  },
+  "https://www.techjobs360.com//post-a-job/": {
+   "wa_links": [
+    "https://wa.me/919488344161?text=Hi%20TechJobs360,%20I%20want%20to%20post%20a%20Featured%20Job%20Listing%20(Rs%20999)",
+    "https://wa.me/919488344161?text=Hi%20TechJobs360,%20we%20have%20bulk%20hiring%20requirements"
+   ],
+   "number": true,
+   "featured_class": false
+  },
+  "https://www.techjobs360.com//contact/": {
+   "wa_links": [],
+   "number": false,
+   "featured_class": false
+  },
+  "https://www.techjobs360.com/job/lead-stress-engineer-piping-at-kbr/": {
+   "wa_links": [],
+   "number": false,
+   "featured_class": false
+  }
+ },
+ "order": {
+  "snippets": [
+   {
+    "id": 331,
+    "name": "TJ360 - category job cards",
+    "lines": [
+     "$siblings = get_terms( array( 'taxonomy' => $tax, 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC', 'number' => 8, 'exclude' => array( $term->term_"
+    ]
+   },
+   {
+    "id": 346,
+    "name": "TJ360 - similar jobs cards",
+    "lines": [
+     "'no_found_rows' => true, 'post__not_in' => array( $post->ID ), 'orderby' => 'date', 'order' => 'DESC',"
+    ]
+   },
+   {
+    "id": 354,
+    "name": "TJ360 Free Job Feeds",
+    "lines": [
+     "$u = get_users( array( 'role' => 'administrator', 'number' => 1, 'fields' => 'ID', 'orderby' => 'ID' ) );",
+     "update_post_meta( $id, '_featured', 0 );"
+    ]
+   },
+   {
+    "id": 375,
+    "name": "TJ360 - Google Indexing API catch-up for new jobs",
+    "lines": [
+     "'orderby'        => 'date',"
+    ]
+   },
+   {
+    "id": 377,
+    "name": "TJ360 - Site-wide design language",
+    "lines": [
+     "wp_add_inline_style( 'jobscout', 'html{--tj360_one_green:1}:root{--primary-color:#16a34a;--primary-color-rgb:42, 206, 94;--primary-color:#16a34a}button, input[t"
+    ]
+   },
+   {
+    "id": 386,
+    "name": "TJ360 - category pages add current jobs",
+    "lines": [
+     "'orderby' => 'date', 'order' => 'DESC', 'date_query' => array(array('after' => '3 days ago')),"
+    ]
+   },
+   {
+    "id": 391,
+    "name": "TJ360 Smart Job Search",
+    "lines": [
+     "$query_args['orderby']  = 'post__in';",
+     "$types       = get_terms( array( 'taxonomy' => 'job_listing_type', 'hide_empty' => true, 'orderby' => 'count', 'order' => 'DESC' ) );"
+    ]
+   },
+   {
+    "id": 393,
+    "name": "TJ360 Career News",
+    "lines": [
+     "'orderby' => 'date', 'order' => 'DESC', 'meta_query' => $meta, 'no_found_rows' => true, 'ignore_sticky_posts' => true ) );"
+    ]
+   }
+  ],
+  "jobs_page_shortcodes": [
+   "[jobs per_page=\"25\" orderby=\"date\" order=\"DESC\" show_filters=\"true\" show_pagination=\"true\"]"
+  ],
+  "featured_query_total": "3957"
+ },
+ "contact_page": {
+  "id": 25292,
+  "slug": "contact",
+  "status": "publish",
+  "link": "https://www.techjobs360.com/contact/"
+ }
+}
