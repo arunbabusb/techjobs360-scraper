@@ -3624,6 +3624,106 @@ def page_dump(args):
     log(f"{len(hits)} snippets mention {finds}")
 
 
+def post_a_job(args):
+    """Post a Job page (id 8). Arun picked the Clean cards design with honest wording and asked
+    (16 Dec 2026) that his WhatsApp number not be on the site. HIKE_STEP picks one step:
+      scan - read-only: list every page, post, job, widget, menu link, snippet and rendered page
+             that shows the WhatsApp number or a wa.me link; also report what decides job order
+             (featured first) and whether a contact page exists. Saved to stats/pages/wa_scan.json
+      page - back up page 8 to backups/pages/post-a-job-<date>.html, then replace it with
+             tools_pages/post-a-job.html (undo: paste the backup back)"""
+    step = (os.getenv("HIKE_STEP") or "scan").strip()
+    needles = ["9488344161", "wa.me/"]
+    outdir = os.path.join(os.path.dirname(STATS_PATH), "pages")
+    os.makedirs(outdir, exist_ok=True)
+    if step == "scan":
+        out = {"content": [], "widgets": [], "menus": [], "snippets": [], "rendered": {}, "order": {}}
+        for kind in ("pages", "posts", "job-listings"):
+            for n in needles:
+                try:
+                    rows = _get_all(f"/wp/v2/{kind}?search={urllib.parse.quote(n)}&status=publish,draft,private&context=edit&_fields=id,slug,status,link,content", max_pages=5)
+                except Exception as e:  # noqa: BLE001
+                    out["content"].append({"type": kind, "error": str(e)[:120]})
+                    continue
+                for r in rows:
+                    raw = (r.get("content") or {}).get("raw") or ""
+                    found = [x for x in needles if x in raw]
+                    if found and not any(c.get("id") == r["id"] for c in out["content"]):
+                        out["content"].append({"type": kind, "id": r["id"], "slug": r.get("slug"), "status": r.get("status"), "link": r.get("link"), "found": found})
+        try:
+            for w in _req("GET", "/wp/v2/widgets?context=edit")[0] or []:
+                blob = json.dumps(w)
+                if any(x in blob for x in needles):
+                    out["widgets"].append({"id": w.get("id"), "sidebar": w.get("sidebar")})
+        except Exception as e:  # noqa: BLE001
+            out["widgets"].append({"error": str(e)[:120]})
+        try:
+            for i in _get_all("/wp/v2/menu-items?context=edit"):
+                if any(x in (i.get("url") or "") for x in needles):
+                    out["menus"].append({"id": i["id"], "title": (i.get("title") or {}).get("rendered"), "url": i.get("url")})
+        except Exception as e:  # noqa: BLE001
+            out["menus"].append({"error": str(e)[:120]})
+        snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+        for x in snippets:
+            code = x.get("code") or ""
+            if any(n in code for n in needles):
+                out["snippets"].append({"id": x.get("id"), "name": x.get("name"), "active": x.get("active")})
+            if re.search(r"_featured|job_manager_get_listings_args|orderby", code) and x.get("active"):
+                out["order"].setdefault("snippets", []).append({"id": x.get("id"), "name": x.get("name"),
+                    "lines": [l.strip()[:160] for l in code.splitlines() if re.search(r"_featured|orderby|job_manager_get_listings", l)][:6]})
+        jobs_page, _ = _req("GET", "/wp/v2/pages?slug=jobs&context=edit&_fields=id,content")
+        if jobs_page:
+            out["order"]["jobs_page_shortcodes"] = re.findall(r"\[jobs[^\]]*\]", (jobs_page[0].get("content") or {}).get("raw") or "")
+        try:
+            feat, total = _req("GET", "/wp/v2/job-listings?per_page=1&_fields=id&meta_key=_featured&meta_value=1")
+            out["order"]["featured_query_total"] = total
+        except Exception as e:  # noqa: BLE001
+            out["order"]["featured_query_total"] = str(e)[:80]
+        for slug in ("contact", "contact-us"):
+            rows, _ = _req("GET", f"/wp/v2/pages?slug={slug}&_fields=id,slug,status,link")
+            if rows:
+                out["contact_page"] = rows[0]
+        job = None
+        try:
+            job = (_req("GET", "/wp/v2/job-listings?per_page=1&_fields=link")[0] or [{}])[0].get("link")
+        except Exception:  # noqa: BLE001
+            pass
+        for url in [WP_URL + "/", WP_URL + "/jobs/", WP_URL + "/post-a-job/", WP_URL + "/contact/", job]:
+            if not url:
+                continue
+            try:
+                h = _fetch_page(url)
+                out["rendered"][url] = {"wa_links": sorted(set(re.findall(r"https?://(?:api\.)?wa\.me/[0-9]+[^\"'\s<]*|https?://api\.whatsapp\.com/send\?phone=[0-9]+", h)))[:10],
+                                        "number": "9488344161" in h, "featured_class": "job_position_featured" in h}
+            except Exception as e:  # noqa: BLE001
+                out["rendered"][url] = {"error": str(e)[:120]}
+        with open(os.path.join(outdir, "wa_scan.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        log(json.dumps(out)[:3000])
+        return
+    if step == "page":
+        row, _ = _req("GET", "/wp/v2/pages/8?context=edit&_fields=id,slug,status,content")
+        if row.get("slug") != "post-a-job":
+            log(f"page 8 slug is {row.get('slug')!r}, not post-a-job: stopping")
+            sys.exit(1)
+        new = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools_pages", "post-a-job.html"), encoding="utf-8").read()
+        old = (row.get("content") or {}).get("raw") or ""
+        os.makedirs("backups/pages", exist_ok=True)
+        bpath = f"backups/pages/post-a-job-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.html"
+        if not os.path.exists(bpath):
+            with open(bpath, "w", encoding="utf-8") as f:
+                f.write(old)
+        if args.dry_run:
+            log(f"[DRY RUN] would replace page 8 ({len(old)} -> {len(new)} chars)")
+            return
+        _req("POST", "/wp/v2/pages/8", {"content": new}, timeout=120)
+        log(f"page 8 updated ({len(old)} -> {len(new)} chars), backup {bpath}")
+        purge_cache(args)
+        return
+    log(f"unknown HIKE_STEP {step!r}")
+    sys.exit(1)
+
+
 TOOL_PAGES = {
     "in-hand-salary-calculator": None,   # existing pages keep their titles
     "tech-salary-calculator": None,
@@ -4480,7 +4580,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "tool-page-fix", "hike-fix", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "tool-page-fix", "hike-fix", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off", "post-a-job"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -4490,7 +4590,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "tool-page-fix": tool_page_fix, "hike-fix": hike_fix, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "tool-page-fix": tool_page_fix, "hike-fix": hike_fix, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off, "post-a-job": post_a_job}[args.task](args)
 
 
 if __name__ == "__main__":
