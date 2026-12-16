@@ -1,0 +1,25 @@
+name: One-tap fixes (branch only)
+on:
+  push:
+    branches: [claude/tap-fixes]
+    paths: [tools/tapfix/**, .github/workflows/tap_fixes.yml]
+permissions:
+  contents: read
+concurrency:
+  group: tap-fixes
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests pillow playwright && python -m playwright install --with-deps chromium
+      - env:
+          TECHJOBS_WP_URL: ${{ secrets.TECHJOBS_WP_URL }}
+          TECHJOBS_WP_USERNAME: ${{ secrets.TECHJOBS_WP_USERNAME }}
+          TECHJOBS_WP_APP_PASSWORD: ${{ secrets.TECHJOBS_WP_APP_PASSWORD }}
+        run: python tools/tapfix/run.py preview
