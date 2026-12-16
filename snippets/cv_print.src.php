@@ -67,7 +67,7 @@ CSS
     for(var i=0;i<pgSaved.length;i++){var el=pgSaved[i][0],st=pgSaved[i][1];if(st===null){el.removeAttribute('style');}else{el.setAttribute('style',st);}}
     pgSaved=[];pgKeep=null;
   }
-  var keep=[];
+  var keep=[],paperStyle=null;
   function before(){
     var root=document.documentElement;
     if(root.classList.contains('tjcv-printing')){return;}
@@ -79,6 +79,8 @@ CSS
       var f={border:'0',outline:'0','box-shadow':'none','border-radius':'0',background:'#fff',margin:'0',padding:'0','max-width':'none',width:'auto'};
       for(var k in f){n.style.setProperty(k,f[k],'important');}
     }
+    paperStyle=paper.getAttribute('style');
+    paper.style.setProperty('padding','12mm 14mm','important');paper.style.setProperty('margin','0','important');paper.style.setProperty('border','0','important');paper.style.setProperty('box-shadow','none','important');
     root.classList.add('tjcv-printing');
     pgStart(paper);
   }
@@ -86,6 +88,7 @@ CSS
     var root=document.documentElement;
     if(!root.classList.contains('tjcv-printing')){return;}
     pgStop();
+    if(paperStyle===null){paper.removeAttribute('style');}else{paper.setAttribute('style',paperStyle);}
     for(var j=0;j<keep.length;j++){var m=keep[j][0],st=keep[j][1];m.classList.remove('tjcv-keep');if(st===null){m.removeAttribute('style');}else{m.setAttribute('style',st);}}
     root.classList.remove('tjcv-printing','tjcv-shot');
   }

@@ -52,6 +52,9 @@ with sync_playwright() as p:
             r["state"] = pg.evaluate("""() => ({cls: document.documentElement.className, sheet: !!document.querySelector('#tjp-sheet,#avp-sheet'), printBtn: !!document.querySelector('.tjp-btn,.avp-btn,[data-tjp],[data-avp]'), shown: Array.from(document.body.children).filter(e=>e.getClientRects().length).map(e=>(e.id||e.tagName)+'.'+String(e.className).slice(0,30)).slice(0,8)})""")
             pdf = OUT / f"{name}.pdf"
             pg.pdf(path=str(pdf), format="A4", prefer_css_page_size=True, print_background=True)
+            pg.emulate_media(media="print")
+            r["print_view"] = pg.evaluate("""() => { const s=document.querySelector('#tjp-sheet,#avp-sheet,#tj-a4-document'); const c=s&&getComputedStyle(s); const vis=Array.from(document.querySelectorAll('body *')).filter(e=>{const b=e.getBoundingClientRect();return b.width>300&&b.height>100&&getComputedStyle(e).visibility!=='hidden';}).slice(0,6).map(e=>(e.id||e.tagName)+'.'+String(e.className).slice(0,25)+' '+getComputedStyle(e).display); return {sheet: s?s.id:null, display: c&&c.display, vis: c&&c.visibility, h: s&&Math.round(s.getBoundingClientRect().height), text: s?s.innerText.length:0, color: c&&c.color, big: vis}; }""")
+            pg.emulate_media(media="screen")
             pg.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
             subprocess.run(["pdftoppm", "-png", "-r", "60", str(pdf), str(OUT / name)], check=False)
             txt = subprocess.run(["pdftotext", str(pdf), "-"], capture_output=True, text=True).stdout
