@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T12:36:51+00:00",
+ "generated_at": "2026-12-16T12:40:32+00:00",
  "totals": {
   "job_listings": 3961,
   "posts": 1147
@@ -259,7 +259,8 @@
   "#399 TJ360 - salary tools print sheet",
   "#400 TJ360 - CV builder clean print",
   "#401 TJ360 - employer job submission checks",
-  "#402 TJ360 - one-tap job cards and section links"
+  "#402 TJ360 - one-tap job cards and section links",
+  "#403 TJ360 - Razorpay paid job plans"
  ],
  "job_page_schema": [
   {
