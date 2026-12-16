@@ -10,9 +10,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URLS = sys.argv[1:] or [
-    "https://techjobs360.com/cv-builder/?cvnew=1",
-
-    "https://avoltium.in/lcoh-calculator/",
+    "https://techjobs360.com/cv-builder/",
 ]
 OUT = Path("stats/print_test"); OUT.mkdir(parents=True, exist_ok=True)
 FAKE = """() => {
