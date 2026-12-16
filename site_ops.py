@@ -3798,6 +3798,23 @@ def post_a_job(args):
         if not hits:
             log("no test job found")
         return
+    if step == "policy-drafts":
+        # Unpublished drafts for Arun to review (never published by this step).
+        here = os.path.dirname(os.path.abspath(__file__))
+        for slug, title, fname in (("refund-and-cancellation-policy", "Refund and Cancellation Policy", "refund-policy.html"),
+                                   ("shipping-and-delivery-policy", "Shipping and Delivery Policy", "shipping-policy.html")):
+            content = open(os.path.join(here, "tools_pages", fname), encoding="utf-8").read()
+            rows, _ = _req("GET", f"/wp/v2/pages?slug={slug}&status=publish,draft,private,pending&context=edit&_fields=id,status")
+            if rows and rows[0].get("status") == "publish":
+                log(f"{slug} is already published (page {rows[0]['id']}): left as it is")
+                continue
+            if args.dry_run:
+                log(f"[DRY RUN] would save draft {slug}")
+                continue
+            saved, _ = _req("POST", f"/wp/v2/pages/{rows[0]['id']}" if rows else "/wp/v2/pages",
+                            {"title": title, "slug": slug, "status": "draft", "content": content})
+            log(f"draft page {saved.get('id')} {slug} ({saved.get('status')})")
+        return
     if step == "selfserve-scan":
         # Read-only: what the site already has for employers posting jobs themselves.
         out = {"pages_with_form": [], "plugins": [], "settings": {}}
