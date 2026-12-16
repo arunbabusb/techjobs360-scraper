@@ -79,10 +79,21 @@
     if(no.length){s.appendChild(el('h2',null,(n++)+'. Notes'));var ul=el('ul');no.forEach(function(x){ul.appendChild(el('li',null,x));});s.appendChild(ul);}
     if(ru.length){s.appendChild(el('h2',null,(n++)+'. Rules used'));var ol=el('ol');ru.forEach(function(x){ol.appendChild(el('li',null,x));});s.appendChild(ol);}
     var f=el('div',{'class':'tjp-foot'});f.appendChild(el('span',null,'Estimate only, not tax advice.'));f.appendChild(el('span',null,'techjobs360.com · Free salary tools'));s.appendChild(f);
-    document.body.appendChild(s);document.documentElement.classList.add('tjp-printing');
+    document.body.appendChild(s);hideOthers(s);document.documentElement.classList.add('tjp-printing');
   }
+  // Ads (auto ads, anchor and side-rail ads) often carry inline "display:block !important",
+  // which a stylesheet cannot override, so every other element is hidden inline while printing.
+  var hidden=[];
+  function hideOthers(sheet){
+    showOthers();
+    var lists=[document.body.children,document.documentElement.children];
+    for(var l=0;l<lists.length;l++){for(var i=0;i<lists[l].length;i++){var c=lists[l][i];
+      if(c===sheet||c===document.body||c===document.head||c.tagName==='SCRIPT'||c.tagName==='STYLE'||c.tagName==='LINK'){continue;}
+      hidden.push([c,c.getAttribute('style')]);c.style.setProperty('display','none','important');}}
+  }
+  function showOthers(){for(var i=0;i<hidden.length;i++){var c=hidden[i][0],st=hidden[i][1];if(st===null){c.removeAttribute('style');}else{c.setAttribute('style',st);}}hidden=[];}
   window.addEventListener('beforeprint',build);
-  window.addEventListener('afterprint',function(){document.documentElement.classList.remove('tjp-printing');});
+  window.addEventListener('afterprint',function(){showOthers();document.documentElement.classList.remove('tjp-printing');});
   function ctls(){return qa('input[id],select[id]',root).filter(function(c){return c.type!=='hidden'&&c.type!=='button';});}
   function shareUrl(){var p=[];ctls().forEach(function(c){var v=c.type==='checkbox'?(c.checked?'1':'0'):c.value;if(v!=='')p.push(encodeURIComponent(c.id)+'='+encodeURIComponent(v));});return location.origin+location.pathname+'?'+p.join('&');}
   function restore(){var sp;try{sp=new URLSearchParams(location.search);}catch(e){return;}
