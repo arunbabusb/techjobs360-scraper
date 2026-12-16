@@ -441,7 +441,7 @@
   "id": 192240,
   "company": "Applied Materials",
   "title": "Manufacturing Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/g2i/71b3c435-3520-4eae-b95a-aca9be76739f/application": {
   "id": 192241,
@@ -1071,6 +1071,126 @@
   "id": 193450,
   "company": "Aptiv",
   "title": "Member of Technical Staff - Kernel/BSP",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5079748101": {
+  "id": 193618,
+  "company": "PhysicsX",
+  "title": "Research Scientist - Large Physics Models",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6240752004": {
+  "id": 193619,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader / Senior Research Investigator (Computational Drug Design), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8236458003?gh_jid=8236458003": {
+  "id": 193620,
+  "company": "Tomorrow.io",
+  "title": "Payload Integration System Engineer (Sounders)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/ea9bd394-bbfe-4802-bbe0-ac9ebfbe6ef0/application": {
+  "id": 193621,
+  "company": "CuspAI",
+  "title": "Security Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/2de4c9cf-bb01-4997-b0c9-534e4fd2db7b/application": {
+  "id": 193622,
+  "company": "Chai Discovery",
+  "title": "Antibody Engineering",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/542981f4-1c6b-4e03-bfb9-cea8f0d74485/application": {
+  "id": 193623,
+  "company": "Neural Concept",
+  "title": "AI and CAE Workflows Engineer - UK",
+  "status": "live"
+ },
+ "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Quoteless-Engineer--Product-Cost-Engineer-_R2635310": {
+  "id": 193624,
+  "company": "Applied Materials",
+  "title": "Quoteless Engineer (Product Cost Engineer)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/cc84c5e2-d15f-436a-8ccc-b97d813b77a5/application": {
+  "id": 193625,
+  "company": "G2i",
+  "title": "Staff Software Engineer (AI Evals)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/b153259e-1c23-4822-a768-e14142f4218b/application": {
+  "id": 193626,
+  "company": "Handshake",
+  "title": "Senior Security Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/24bfd138-3d52-4c56-b093-eb9a7db29677/application": {
+  "id": 193627,
+  "company": "Freehand",
+  "title": "Product Designer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/triomics/ab06d34e-b87f-42ae-a6ff-61777c23cd06/application": {
+  "id": 193628,
+  "company": "Triomics",
+  "title": "Research Engineer, Applied ML",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8987122002": {
+  "id": 193629,
+  "company": "Pingidentity",
+  "title": "Contract Support Analyst",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/atomic-financial/7e781781-c559-4dde-a006-32f6da25937f/application": {
+  "id": 193630,
+  "company": "Atomic Financial",
+  "title": "Automation Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/d624eea0-6241-49a5-95d9-c084451ea191/application": {
+  "id": 193631,
+  "company": "Clickhouse",
+  "title": "Product Manager, Growth",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/7986212003?gh_jid=7986212003": {
+  "id": 193632,
+  "company": "Celonis",
+  "title": "Associate Applied (AI) Value Engineer (France) - Orbit Program",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5328232007&gh_jid=5328232007": {
+  "id": 193633,
+  "company": "Harnessinc",
+  "title": "Forward Deployed Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/stockx/jobs/8979078002": {
+  "id": 193634,
+  "company": "Stockx",
+  "title": "Senior Software Engineer, iOS - Discovery, Research & Catalog",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/superapp/jobs/8930209002": {
+  "id": 193635,
+  "company": "Superapp",
+  "title": "Solution Engineer (Early to Mid Level)",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8405790": {
+  "id": 193636,
+  "company": "Vectranetworks",
+  "title": "Staff Software Engineer - Data Plane",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8487716": {
+  "id": 193637,
+  "company": "Okta",
+  "title": "Senior Software Engineer",
   "status": "live"
  }
 }

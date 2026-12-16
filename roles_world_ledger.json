@@ -358,5 +358,125 @@
   "company": "Snowflake",
   "title": "Software Engineering Manager - Storage",
   "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8351641": {
+  "id": 193644,
+  "company": "Okta",
+  "title": "Staff Product Designer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5267223007": {
+  "id": 193645,
+  "company": "Zscaler",
+  "title": "Sr Engineering Manager, API Platform",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8269069": {
+  "id": 193646,
+  "company": "Pinterest",
+  "title": "Engineering Manager II, Database and Indexer Platform",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8932679002": {
+  "id": 193647,
+  "company": "Databricks",
+  "title": "Director of Engineering - Databricks Commercialization & Marketplace",
+  "status": "live"
+ },
+ "https://jci.wd5.myworkdayjobs.com/JCI/job/Bangalore-Karnataka-India/Product-Manager---Selection-Navigator_WD30281742": {
+  "id": 193648,
+  "company": "Johnson Controls",
+  "title": "Product Manager - Selection Navigator",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/9a4c9984-07c7-4b47-982f-371de3f6ff50/application": {
+  "id": 193649,
+  "company": "Supabase",
+  "title": "Product Manager - Auth",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/0740d54e-b852-4f48-88c7-84464d183a6b/application": {
+  "id": 193650,
+  "company": "Tekion",
+  "title": "Lead Product Manager",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8168865": {
+  "id": 193651,
+  "company": "MongoDB",
+  "title": "Senior Engineering Manager, Atlas Agent Engine",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8487231?gh_jid=8487231": {
+  "id": 193652,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Browser Run",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8987324002": {
+  "id": 193653,
+  "company": "GitLab",
+  "title": "Staff Product Manager, Authentication",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8012137003": {
+  "id": 193654,
+  "company": "Fivetran",
+  "title": "Senior Product Designer",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8239039?gh_jid=8239039": {
+  "id": 193655,
+  "company": "Rubrik",
+  "title": "Senior Engineering Manager - Systems Engineering",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/5dca8c71-9993-438f-ad51-da3c7f4be692": {
+  "id": 193656,
+  "company": "Meesho",
+  "title": "Product Manager II",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8414351": {
+  "id": 193657,
+  "company": "Stripe",
+  "title": "Product Manager, Stripe Business Network",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8393928": {
+  "id": 193658,
+  "company": "Twilio",
+  "title": "Staff Product Manager",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8430331": {
+  "id": 193659,
+  "company": "Toast",
+  "title": "Engineering Manager II, International - Americas Growth",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8031207?gh_jid=8031207": {
+  "id": 193660,
+  "company": "Coinbase",
+  "title": "Staff Product Manager, Social Support",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/b829a2ed-e034-4b0a-a9c2-138b1e577f5b/application": {
+  "id": 193661,
+  "company": "Snowflake",
+  "title": "Director of Engineering, Frontier Engineering",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8937279002": {
+  "id": 193662,
+  "company": "Ethoslife",
+  "title": "Senior CX Operations Product Manager",
+  "status": "live"
+ },
+ "https://jobs.lever.co/mindtickle/d22d1e61-9a11-4e19-ae78-2f170efbb0c2": {
+  "id": 193663,
+  "company": "Mindtickle",
+  "title": "Senior Product Designer",
+  "status": "live"
  }
 }

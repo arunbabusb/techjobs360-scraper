@@ -813,7 +813,7 @@
   "id": 193456,
   "company": "Boschgroup",
   "title": "\u3010PS/QMC-JP\u3011Internship at Quality Managment Customer Department",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/scaleai/jobs/4730851005": {
   "id": 193458,
@@ -831,7 +831,7 @@
   "id": 193467,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Quality Management Systems Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/scaleai/jobs/4730836005": {
   "id": 193470,
@@ -849,60 +849,96 @@
   "id": 193473,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Quality Project Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167280109": {
   "id": 193474,
   "company": "Boschgroup",
   "title": "Jr Mechanical Design Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167204014": {
   "id": 193475,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Corporate Research",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167204489": {
   "id": 193476,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich Corporate Research",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167204209": {
   "id": 193477,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Manufacturing",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167204059": {
   "id": 193478,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich Manufacturing",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167201460": {
   "id": 193479,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Information Technology",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167201604": {
   "id": 193480,
   "company": "Boschgroup",
   "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich IT",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167179938": {
   "id": 193481,
   "company": "Boschgroup",
   "title": "Internship IoT, Software & GenAI",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167134564": {
   "id": 193482,
   "company": "Boschgroup",
   "title": "Internship 2027,PS-GH/ENG5-TH Technician R&D Engineering Laboratory (Diploma)",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167467949": {
+  "id": 193638,
+  "company": "Boschgroup",
+  "title": "Graduate Specialist Program (Trainee) - Research & Development mit Schwerpunkt Entwicklung mobiler Arbeitsmaschinen",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8082093?gh_jid=8082093": {
+  "id": 193639,
+  "company": "Samsara",
+  "title": "Software Engineering Internship - London",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Summer-2027-Intern---Software-Engineer_JR337715": {
+  "id": 193640,
+  "company": "Salesforce",
+  "title": "Summer 2027 Intern - Software Engineer",
+  "status": "live"
+ },
+ "https://micron.wd1.myworkdayjobs.com/External/job/Sanand---303A---ATSSDMOD-India/Graduate-Engineering-Technician_JR105377": {
+  "id": 193641,
+  "company": "Micron",
+  "title": "Graduate Engineering Technician",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167369704": {
+  "id": 193642,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP - Internship] Quality Intern - BQMS",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167365129": {
+  "id": 193643,
+  "company": "Boschgroup",
+  "title": "Hardware Internship for High-Performance Computing Platform (3\u20136 Months)",
   "status": "live"
  }
 }
