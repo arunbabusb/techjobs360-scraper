@@ -554,8 +554,9 @@
   "listing": 190635,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-16",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Marketing & Events Coordinator",
   "v": 4
  },
@@ -692,8 +693,9 @@
   "listing": 188673,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-16",
   "src": "emp:snorkelai",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Software Engineer",
   "v": 3
  },
@@ -2958,7 +2960,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Market Research & Insights Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABoa1GFaJczza3I9dJKalo": {
   "listing": 188079,
@@ -3090,7 +3092,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Loan Underwriter / Loan Officer \u2014 Paid Research Survey (US)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoaeNrWp59rmBuyZIepKI": {
   "listing": 189661,
@@ -3149,7 +3151,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Software Engineer (Foundational)",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIgpV2Ws9LcFgtFJ6u9": {
   "listing": 188580,
@@ -3158,7 +3160,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Responsible AI / Security Specialist",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIgpgg_Jh7V5E5AiJx-": {
   "listing": 188582,
@@ -3167,7 +3169,7 @@
   "src": "mercor",
   "status": "live",
   "title": "DevOps / Infrastructure Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIgqB7Hmstj7KhMXJn5": {
   "listing": 188678,
@@ -3176,7 +3178,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Formal Mathematics Specialist (Lean / Coq / Isabelle)",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIgrD0zkDkxtaJDdIMD": {
   "listing": 189658,
@@ -3194,7 +3196,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Mechanical / CAD Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIjT4I9rt3yNzZPmZpw": {
   "listing": 188742,
@@ -3203,7 +3205,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Finance Domain Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIjXAmzfoIQVvRAl5UN": {
   "listing": 188645,
@@ -3212,7 +3214,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Scientific / ML Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABocIjhdfSM-NMTbdByLg8": {
   "listing": 189792,
@@ -3239,7 +3241,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Embedded Systems / Kernel Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABocQXRHSLD4MqX_hGVZVy": {
   "listing": 188791,
@@ -3248,7 +3250,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Individual Tax Professional (CPA / EA)",
-  "v": 3
+  "v": 4
  },
  "list_AAABocYnLzYgfj-BoRdL-rIt": {
   "listing": 189651,
@@ -3275,7 +3277,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Certified Financial Planner (CFP\u00ae / CFA)",
-  "v": 3
+  "v": 4
  },
  "list_AAABocvmQyKqYVaWnhNJlLpY": {
   "listing": 188061,
@@ -3294,7 +3296,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Cyber Engineer (3+ Years Experience)",
-  "v": 3
+  "v": 4
  },
  "list_AAABod-cG2BzHQBcUBVBZ73W": {
   "listing": 189790,
@@ -3330,7 +3332,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Agency Management System Administrator / Technology Lead \u2013 Paid Research Interview",
-  "v": 3
+  "v": 4
  },
  "list_AAABod-dVhq8uhqw5KVE3ZQJ": {
   "listing": 189787,
@@ -3384,6 +3386,24 @@
   "src": "mercor",
   "status": "live",
   "title": "English (New Zealand) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVBMXEveX28Yu9NPbND": {
+  "listing": 193694,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (Chile) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVBO0UraY4oL-5NKKpH": {
+  "listing": 193692,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (Colombia) Linguistic Expert",
   "v": 4
  },
  "list_AAABodVBTumB5opNDqxN8JHI": {
@@ -3692,7 +3712,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Finance Expert (FP&A) \u2013 EMEA",
-  "v": 3
+  "v": 4
  },
  "list_AAABoeb5W6iV0vheSypOfY29": {
   "listing": 188767,
@@ -3701,7 +3721,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Finance Expert (FP&A) \u2013 APAC",
-  "v": 3
+  "v": 4
  },
  "list_AAABoeb5gi0161znu3hD_64v": {
   "listing": 189654,
@@ -4304,6 +4324,15 @@
   "title": "Staff Oracle Fusion Procure-to-Pay & Fixed Assets Lead",
   "v": 4
  },
+ "list_AAABokPO4swzUfNZnbtJBZ7Q": {
+  "listing": 193690,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Weaving Drafts Expert",
+  "v": 4
+ },
  "list_AAABokUrOdeP5HgYNCNHjICh": {
   "listing": 191852,
   "post": null,
@@ -4321,6 +4350,15 @@
   "src": "mercor",
   "status": "retired",
   "title": "Private Credit Investment Professional (Senior Associate / VP)",
+  "v": 4
+ },
+ "list_AAABolIOBRxsjrbK1uFLzqXr": {
+  "listing": 193688,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Encoded UT Weld Data Expert (PAUT / TOFD, Level II / III)",
   "v": 4
  },
  "list_AAABolki41Gt1aMT_bVKI6NK": {
@@ -4403,6 +4441,24 @@
   "src": "mercor",
   "status": "retired",
   "title": "Clinician (Internal Medicine / Family Medicine)",
+  "v": 4
+ },
+ "list_AAABon-5TNXRH2Nu5vpKIp1P": {
+  "listing": 193684,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "National Data Center Policy Lead",
+  "v": 4
+ },
+ "list_AAABon-5bLyUuE5343lPfog1": {
+  "listing": 193686,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Regional Data Center Siting & Permitting Expert",
   "v": 4
  },
  "list_AAABonn38zdOmfyPN-ZOKYLO": {
@@ -4531,6 +4587,15 @@
   "status": "skipped",
   "title": ""
  },
+ "tr:BVUDDmvVaa5ncMQT": {
+  "listing": 193695,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "Business Owners and Finance Leaders: Survey on Payment Solutions",
+  "v": 4
+ },
  "tr:BZ3xQqyA5tx7yHqb": {
   "listing": 193351,
   "post": null,
@@ -4538,6 +4603,24 @@
   "src": "terac",
   "status": "live",
   "title": "Paid 30-Minute Interview on Bringing On Skilled Remote Experts",
+  "v": 4
+ },
+ "tr:Bk0n0IpB40UmAGw4": {
+  "listing": 193693,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "Business Decision Makers: Survey on B2B Payment Solutions",
+  "v": 4
+ },
+ "tr:BxWe4uSQYxGm3Nec": {
+  "listing": 193685,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "LLM and Data Engineers: Interview on AI-Native Development",
   "v": 4
  },
  "tr:CHAzZvGgI-nZEhnh": {
@@ -4614,6 +4697,15 @@
   "title": "Accounting Professionals: Evaluate AI-Generated Financial Work",
   "v": 4
  },
+ "tr:KLAkulrVdxzl7RXc": {
+  "listing": 193691,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "Finance Sales Professionals: Paid Interview for Business Development",
+  "v": 4
+ },
  "tr:Pidfs0Lfl7dQKqFv": {
   "listing": 192136,
   "post": null,
@@ -4637,6 +4729,15 @@
   "src": "terac",
   "status": "live",
   "title": "Speakers: Voice Recording for an Audio Collection Project",
+  "v": 4
+ },
+ "tr:WgE-SaIf7Ole_fcQ": {
+  "listing": 193689,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "Remote Marketers: Vetting Interview for Business Development Role",
   "v": 4
  },
  "tr:XXdpSQ72H4Bpmvlz": {
@@ -4822,6 +4923,12 @@
   "status": "skipped",
   "title": ""
  },
+ "tr:p9m-e3C_6yogu9Rz": {
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
  "tr:pF8SWu5KJg07hgaL": {
   "listing": 192128,
   "post": null,
@@ -4887,6 +4994,15 @@
   "src": "terac",
   "status": "skipped",
   "title": ""
+ },
+ "tr:t_V1O-_15VankBWB": {
+  "listing": 193687,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "All-In-One Marketers: Exploratory Interview on Growth Strategy",
+  "v": 4
  },
  "tr:tshSUgiBfiYKdvth": {
   "listing": 192081,
