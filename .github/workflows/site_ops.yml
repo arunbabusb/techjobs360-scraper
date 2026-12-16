@@ -25,6 +25,14 @@ on:
         description: 'calc-print only: tool page slugs, comma-separated, that get the print sheet'
         required: false
         default: ''
+      pages:
+        description: 'page-dump only: page slugs, comma-separated'
+        required: false
+        default: ''
+      find:
+        description: 'page-dump only: words to find in snippets, comma-separated'
+        required: false
+        default: ''
       hike_step:
         description: 'hike-fix only: dump, menu or page'
         required: false
@@ -74,6 +82,8 @@ jobs:
           TJ360_LS_SET: ${{ inputs.ls_set }}
           PRINT_PAGES: ${{ inputs.print_pages }}
           HIKE_STEP: ${{ inputs.hike_step }}
+          TJ360_PAGES: ${{ inputs.pages }}
+          TJ360_FIND: ${{ inputs.find }}
           PYTHONUNBUFFERED: '1'
         run: |
           TASK="${{ inputs.task || 'report' }}"
