@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-16T12:02:35+00:00",
+ "generated_at": "2026-12-16T12:06:16+00:00",
  "totals": {
-  "job_listings": 3957,
+  "job_listings": 3961,
   "posts": 1147
  },
  "jobs_per_day": {
-  "2026-12-02": 97,
+  "2026-12-02": 93,
   "2026-12-03": 123,
   "2026-12-04": 137,
   "2026-12-05": 108,
@@ -19,7 +19,7 @@
   "2026-12-13": 144,
   "2026-12-14": 193,
   "2026-12-15": 134,
-  "2026-12-16": 148
+  "2026-12-16": 152
  },
  "broken_locations": 1,
  "invented_salary_pages": {
@@ -257,11 +257,12 @@
   "#397 TJ360 - merged duplicate page redirects",
   "#398 TJ360 - contrast fixes",
   "#399 TJ360 - salary tools print sheet",
-  "#400 TJ360 - CV builder clean print"
+  "#400 TJ360 - CV builder clean print",
+  "#401 TJ360 - employer job submission checks"
  ],
  "job_page_schema": [
   {
-   "id": 193577,
+   "id": 193583,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -278,7 +279,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 7222,
+     "description_chars": 11126,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -286,7 +287,7 @@
    ]
   },
   {
-   "id": 193576,
+   "id": 193582,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -303,7 +304,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 8829,
+     "description_chars": 8161,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -311,7 +312,7 @@
    ]
   },
   {
-   "id": 193575,
+   "id": 193581,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -328,7 +329,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 6801,
+     "description_chars": 9295,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
