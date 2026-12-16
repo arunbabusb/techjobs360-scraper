@@ -22,6 +22,7 @@
  *  10 home page banner         green gradient -> navy to blue
  *  11 footer, deep blue         #0a3d73, white headings, pale blue links (Arun picked it, 16 Dec)
  *  12 footer bottom bars        #08325f
+ *  13 job list page numbers     rounded squares (Arun picked A, 16 Dec)
  * Undo: deactivate this snippet (python contrast_fixes.py off).
  */
 if ( ! defined( 'TJ360_CONTRAST_STAGE' ) ) { define( 'TJ360_CONTRAST_STAGE', 0 ); }
@@ -119,6 +120,17 @@ add_action( 'wp_head', function () {
 		$css .= 'html:not(#tj0):not(#tj1) body #colophon .footer-b,html:not(#tj0):not(#tj1) body .tj360-legal{background:#08325f!important;border-top:1px solid #0f4c8a!important;color:#d6e6fb!important}'
 			. 'html:not(#tj0):not(#tj1) body #colophon .footer-b a,html:not(#tj0):not(#tj1) body #colophon .footer-b,html:not(#tj0):not(#tj1) body .tj360-legal a{color:#d6e6fb!important}'
 			. 'html:not(#tj0):not(#tj1) body .tj360-legal a:hover,html:not(#tj0):not(#tj1) body #colophon .footer-b a:hover{color:#ffffff!important}';
+	}
+	if ( $s >= 13 ) {
+		// Page numbers under the job list, rounded squares (Arun picked A from the preview, 16 Dec 2026).
+		$css .= 'html:not(#tj0):not(#tj1) body .job-manager-pagination{margin:28px 0 8px!important;text-align:center!important;border:0!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination ul{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;align-items:center!important;gap:8px!important;margin:0!important;padding:0!important;border:0!important;list-style:none!important;background:transparent!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li{display:block!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;float:none!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li a,html:not(#tj0):not(#tj1) body .job-manager-pagination li span{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-width:44px!important;height:44px!important;padding:0 12px!important;box-sizing:border-box!important;border-radius:10px!important;font-size:17px!important;font-weight:700!important;line-height:1!important;text-decoration:none!important;box-shadow:none!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li a{background:#ffffff!important;color:#0a66c2!important;border:1px solid #b6d4f5!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li a:hover,html:not(#tj0):not(#tj1) body .job-manager-pagination li a:focus{background:#e8f3ff!important;border-color:#0a66c2!important;color:#004182!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li span.current,html:not(#tj0):not(#tj1) body .job-manager-pagination li .current{background:#0a66c2!important;color:#ffffff!important;border:1px solid #0a66c2!important}'
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li span:not(.current){background:transparent!important;border:0!important;color:#475569!important;min-width:28px!important;padding:0 4px!important}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";

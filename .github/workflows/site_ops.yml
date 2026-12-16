@@ -107,7 +107,7 @@ jobs:
           which php || (sudo apt-get update -qq && sudo apt-get install -y -qq php-cli)
           php -l snippets/contrast_fixes.php
           (echo '<?php'; cat snippets/article_layout.php) > /tmp/al.php && php -l /tmp/al.php
-          case "$STAGE" in 0|1|2|3|4|5|6|7|8|9|10|11|12) ;; *) echo "bad stage"; exit 1 ;; esac
+          case "$STAGE" in 0|1|2|3|4|5|6|7|8|9|10|11|12|13) ;; *) echo "bad stage"; exit 1 ;; esac
           LABEL="stage$STAGE"; [ "$TASK" = "contrast-off" ] && LABEL="off"
           RC=0
           if [ "$TASK" = "contrast-off" ] || [ "$STAGE" != "0" ]; then
