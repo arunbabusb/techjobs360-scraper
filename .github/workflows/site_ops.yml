@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, hike-fix, calc-print, calc-print-off, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, hike-fix, calc-print, calc-print-off, cv-print, cv-print-off, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
         default: report
       apify_days:
         description: 'apify-days only: JSON list of scrape days to set'
@@ -29,6 +29,10 @@ on:
         description: 'hike-fix only: dump, menu or page'
         required: false
         default: 'dump'
+      cv_mode:
+        description: 'cv-print only: preview (only /cv-builder/?cvnew=1) or live'
+        required: false
+        default: 'preview'
       dry_run:
         description: 'Report only, change nothing (repairs)'
         type: boolean
@@ -73,6 +77,7 @@ jobs:
           TJ360_APIFY_DAYS: ${{ inputs.apify_days }}
           TJ360_LS_SET: ${{ inputs.ls_set }}
           PRINT_PAGES: ${{ inputs.print_pages }}
+          CV_MODE: ${{ inputs.cv_mode }}
           HIKE_STEP: ${{ inputs.hike_step }}
           PYTHONUNBUFFERED: '1'
         run: |
@@ -81,6 +86,8 @@ jobs:
           if [ "${TASK#contrast}" != "$TASK" ]; then exit 0; fi   # handled by the Contrast fixes step
           if [ "$TASK" = "calc-print" ]; then python calc_print.py build "$PRINT_PAGES" /tmp/cp.php && php -l /tmp/cp.php && python calc_print.py install "$PRINT_PAGES"; exit $?; fi
           if [ "$TASK" = "calc-print-off" ]; then python calc_print.py off; exit $?; fi
+          if [ "$TASK" = "cv-print" ]; then python cv_print.py build "$CV_MODE" /tmp/cv.php && php -l /tmp/cv.php && python cv_print.py install "$CV_MODE"; exit $?; fi
+          if [ "$TASK" = "cv-print-off" ]; then python cv_print.py off; exit $?; fi
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
