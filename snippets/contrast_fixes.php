@@ -20,6 +20,8 @@
  *   8 links, site name, labels green text -> #0a66c2 / #004182
  *   9 badges, borders, footer  green tints -> blue tints; footer headings #70b5f9
  *  10 home page banner         green gradient -> navy to blue
+ *  11 footer, deep blue         #0a3d73, white headings, pale blue links (Arun picked it, 16 Dec)
+ *  12 footer bottom bars        #08325f
  * Undo: deactivate this snippet (python contrast_fixes.py off).
  */
 if ( ! defined( 'TJ360_CONTRAST_STAGE' ) ) { define( 'TJ360_CONTRAST_STAGE', 0 ); }
@@ -103,6 +105,20 @@ add_action( 'wp_head', function () {
 		$css .= 'html:not(#tj0):not(#tj1) body .job_description p>a[href]:not([class]):not([style*="background"]){color:#0a66c2!important}'
 			. 'html:not(#tj0):not(#tj1) body .job_description a[style*="#166534"],html:not(#tj0):not(#tj1) body .job_description a[style*="#16a34a"]{background:#0a66c2!important;color:#fff!important}'
 			. 'html:not(#tj0):not(#tj1) body #banner-section,html:not(#tj0):not(#tj1) body .site-banner{background-image:linear-gradient(135deg,#0f172a 0%,#0a3d73 100%)!important;background-color:#0f172a!important}';
+	}
+	if ( $s >= 11 ) {
+		// Footer in deep blue (Arun picked option 3 from the footer preview, 16 Dec 2026).
+		$css .= 'html:not(#tj0):not(#tj1) body .tj360-foot{background:#0a3d73!important;color:#d6e6fb!important;border-top:0!important}'
+			. 'html:not(#tj0):not(#tj1) body .tj360-foot p{color:#d6e6fb!important}'
+			. 'html:not(#tj0):not(#tj1) body .tj360-foot-name,html:not(#tj0):not(#tj1) body .tj360-foot .tj360-foot-h,html:not(#tj0):not(#tj1) body .tj360-foot-h{color:#ffffff!important}'
+			. 'html:not(#tj0):not(#tj1) body .site-footer .tj360-foot a,html:not(#tj0):not(#tj1) body .tj360-foot a{color:#d6e6fb!important}'
+			. 'html:not(#tj0):not(#tj1) body .tj360-foot .tj360-foot-brand a,html:not(#tj0):not(#tj1) body .tj360-foot-brand a{color:#ffffff!important;font-weight:600}'
+			. 'html:not(#tj0):not(#tj1) body .tj360-foot a:hover,html:not(#tj0):not(#tj1) body .tj360-foot a:focus{color:#ffffff!important;text-decoration:underline!important}';
+	}
+	if ( $s >= 12 ) {
+		$css .= 'html:not(#tj0):not(#tj1) body #colophon .footer-b,html:not(#tj0):not(#tj1) body .tj360-legal{background:#08325f!important;border-top:1px solid #0f4c8a!important;color:#d6e6fb!important}'
+			. 'html:not(#tj0):not(#tj1) body #colophon .footer-b a,html:not(#tj0):not(#tj1) body #colophon .footer-b,html:not(#tj0):not(#tj1) body .tj360-legal a{color:#d6e6fb!important}'
+			. 'html:not(#tj0):not(#tj1) body .tj360-legal a:hover,html:not(#tj0):not(#tj1) body #colophon .footer-b a:hover{color:#ffffff!important}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";
