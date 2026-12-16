@@ -18,7 +18,7 @@ on:
         description: 'ls-conf only: JSON object of LiteSpeed settings to set'
         required: false
       contrast_stage:
-        description: 'contrast only: install stages 1..N of the contrast fixes (0 = only check)'
+        description: 'contrast only: install stages 1..N of the contrast fixes, 7-10 = blue style (0 = only check)'
         required: false
         default: '0'
       dry_run:
@@ -95,7 +95,7 @@ jobs:
           which php || (sudo apt-get update -qq && sudo apt-get install -y -qq php-cli)
           php -l snippets/contrast_fixes.php
           (echo '<?php'; cat snippets/article_layout.php) > /tmp/al.php && php -l /tmp/al.php
-          case "$STAGE" in 0|1|2|3|4|5|6) ;; *) echo "bad stage"; exit 1 ;; esac
+          case "$STAGE" in 0|1|2|3|4|5|6|7|8|9|10) ;; *) echo "bad stage"; exit 1 ;; esac
           LABEL="stage$STAGE"; [ "$TASK" = "contrast-off" ] && LABEL="off"
           RC=0
           if [ "$TASK" = "contrast-off" ] || [ "$STAGE" != "0" ]; then
@@ -103,11 +103,12 @@ jobs:
             if [ "$RC" = "1" ] && [ "$TASK" != "contrast-off" ]; then echo "::error::a page was not loading before the change; nothing installed"
             elif [ "$TASK" = "contrast-off" ]; then python contrast_fixes.py off; else
               python contrast_fixes.py install "$STAGE"
-              if [ "$STAGE" = "5" ]; then python article_quality.py install; fi
+              if [ "$STAGE" = "5" ] || [ "$STAGE" = "7" ]; then python article_quality.py install; fi
             fi
             sleep 20
           fi
           python contrast_check.py "after-$LABEL" || RC=1
+          python green_probe.py "$LABEL-$(date -u +%H%M)" || true
           mkdir -p /tmp/cr && cp -r stats/contrast /tmp/cr/ && rm -rf stats/contrast && git checkout -q -- . 2>/dev/null; git clean -qfd stats/ 2>/dev/null || true
           git config user.name "techjobs360-bot"; git config user.email "actions@users.noreply.github.com"
           git fetch -q origin contrast-results 2>/dev/null && git checkout -q -B contrast-results FETCH_HEAD || git checkout -q --orphan contrast-results

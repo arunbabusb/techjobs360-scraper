@@ -39,11 +39,11 @@ def _existing():
 
 def install(stage):
     stage = int(stage)
-    if not 1 <= stage <= 6:
-        raise SystemExit("stage must be 1-6")
+    if not 1 <= stage <= 10:
+        raise SystemExit("stage must be 1-10")
     ex = _existing()
     body = {"name": NAME, "code": _code(stage), "scope": "front-end", "active": True,
-            "desc": f"Readable colours on white pages (WCAG AA), stages 1-{stage} of 6. Undo: deactivate."}
+            "desc": f"Readable colours on white pages (WCAG AA), stages 1-{stage} of 10. Undo: deactivate."}
     saved, _ = _req("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets", body)
     if not saved.get("active"):
         saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
