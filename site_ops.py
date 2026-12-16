@@ -3640,6 +3640,31 @@ TOOL_MENU = [("Salary Hike Calculator", "tech-salary-calculator"), ("Remote Inco
              ("Hourly to Salary Converter", "hourly-salary-converter")]
 
 
+def tool_page_fix(args):
+    """Undo a duplicate made by tools-publish on 16 Dec 2026: it created a new page at
+    /tech-salary-calculator/ because the old one (id 19881) was no longer published.
+    Reports both pages and the slug's other pages, then moves the new page (193521) to draft."""
+    out = {}
+    for pid in (19881, 193521, 19921):
+        try:
+            row, _ = _req("GET", f"/wp/v2/pages/{pid}?context=edit&_fields=id,slug,status,link,date,modified,title")
+            out[pid] = {k: row.get(k) for k in ("slug", "status", "link", "date", "modified")}
+            out[pid]["title"] = (row.get("title") or {}).get("raw")
+        except Exception as e:  # noqa: BLE001
+            out[pid] = {"error": str(e)[:120]}
+        log(f"page {pid}: {out[pid]}")
+    new = out.get(193521) or {}
+    if new.get("slug") == "tech-salary-calculator" and (new.get("date") or "").startswith("2026-12-16") and new.get("status") == "publish":
+        if args.dry_run:
+            log("[DRY RUN] would move page 193521 to draft")
+        else:
+            _req("POST", "/wp/v2/pages/193521", {"status": "draft"})
+            log("page 193521 moved to draft")
+            purge_cache(args)
+    else:
+        log("page 193521 left as it is")
+
+
 def tools_publish(args):
     """Publish the salary tools built by tools_pages/build.py (Arun asked 24 Nov 2026).
 
@@ -3657,6 +3682,12 @@ def tools_publish(args):
     result = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "dry_run": bool(args.dry_run), "pages": {}}
     for slug, title in TOOL_PAGES.items():
         rows, _ = _req("GET", f"/wp/v2/pages?slug={slug}&context=edit&status=publish,draft&_fields=id,link,status,content")
+        if not rows:
+            hidden, _ = _req("GET", f"/wp/v2/pages?search={slug.replace('-', ' ')}&context=edit&status=private,pending,future,trash&_fields=id,slug,status")
+            if any((h.get("slug") or "").startswith(slug) for h in (hidden or [])):
+                log(f"{slug}: skipped, the page exists but is not published ({[(h['id'], h['status']) for h in hidden]})")
+                result["pages"][slug] = {"action": "skipped", "hidden": hidden}
+                continue
         if rows:
             pid = rows[0]["id"]
             old = (rows[0].get("content") or {}).get("raw") or ""
@@ -4386,7 +4417,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "tool-page-fix", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -4396,7 +4427,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "tool-page-fix": tool_page_fix, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
 
 
 if __name__ == "__main__":
