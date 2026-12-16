@@ -18,6 +18,10 @@ add_action( 'wp_footer', function () {
 #tj-cv-suite .tj-preview-panel{position:static!important}
 #tj-cv-suite .tj-a4-paper-wrapper{padding:24px!important}
 #tj-cv-suite #tj-a4-document{width:210mm!important;max-width:100%!important;min-height:297mm!important;margin:0 auto!important;padding:16mm 15mm!important}
+#tj-cv-suite #tj-a4-document p,#tj-cv-suite #tj-a4-document li{font-size:inherit!important;line-height:1.5!important}
+#tj-cv-suite #tj-a4-document p{margin:0 0 6px!important}
+#tj-cv-suite #tj-a4-document ul{margin:4px 0 8px 18px!important;padding:0!important}
+#tj-cv-suite #tj-a4-document li{margin:0 0 3px!important;padding:0!important}
 @media (max-width:820px){#tj-cv-suite .tj-a4-paper-wrapper{padding:10px!important}#tj-cv-suite #tj-a4-document{min-height:0!important;padding:22px 18px!important}}
 html.tjcv-printing,html.tjcv-printing body{background:#fff!important}
 html.tjcv-printing body{margin:0!important;padding:0!important}
