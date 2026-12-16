@@ -289,9 +289,44 @@ def fix(apply=False):
     if not apply or not ops:
         print("Dry run: nothing changed.")
         return
+    run_ops(ops)
+
+
+def company_jobs(name, apply=False):
+    """List one employer's published jobs with their categories and what the rulebook says.
+    Arun, 16 Dec 2026: Dover's jobs were all filed under Software Engineering, even
+    hardware and simulation roles. With --apply, re-file the core roles of that employer."""
+    cats = all_pages("/wp/v2/job-categories", {"_fields": "id,slug"})
+    slug = {c["id"]: c["slug"] for c in cats}
+    soft = set(RULES["software_categories"])
+    key = norm(name)
+    jobs = all_pages("/wp/v2/job-listings", {"status": "publish", "search": name, "_fields": "id,title,job-categories,meta"})
+    ops = []
+    for j in jobs:
+        title = html.unescape(j["title"]["rendered"])
+        co = (j.get("meta") or {}).get("_company_name") or ""
+        co = co[0] if isinstance(co, list) and co else (co if isinstance(co, str) else "")
+        if key.strip() not in norm(co):
+            continue
+        v, why, core = verdict(title, co)
+        cs = {slug.get(i, str(i)) for i in j.get("job-categories", [])}
+        to = slug.get(core, "") if core else ""
+        mark = ""
+        if v == "keep" and core and core in slug and slug[core] not in cs and cs <= soft:
+            ops.append({"id": j["id"], "do": "cat", "cat": core})
+            mark = f" -> {to}"
+        print(f"  {j['id']} | {title[:80]} | {co[:30]} | {sorted(cs)}{mark}")
+    print(f"{len(ops)} of the listed {name} jobs to re-file.")
+    if not apply or not ops:
+        print("Dry run: nothing changed.")
+        return
+    run_ops(ops)
+
+
+def run_ops(ops):
+    # One request on the server instead of one per job: the host blocks bursts of REST writes.
     if not healthy("before"):
         sys.exit("Site not healthy; nothing changed.")
-    # One request on the server instead of one per job: the host blocks bursts of REST writes.
     from article_quality import FSP_ROUTE
     ex = next((x for x in api("GET", "/code-snippets/v1/snippets").json() if x.get("name") == FSP_ROUTE), None)
     s = api("POST", f"/code-snippets/v1/snippets/{ex['id']}" if ex else "/code-snippets/v1/snippets",
@@ -312,5 +347,7 @@ if __name__ == "__main__":
     task = sys.argv[1] if len(sys.argv) > 1 else "report"
     if task == "fix":
         fix("--apply" in sys.argv)
+    elif task == "company":
+        company_jobs(os.getenv("TJ360_COMPANY") or "Dover", "--apply" in sys.argv)
     else:
         {"report": report, "install-logos": install_logos, "install-gate": install_gate, "shots": shots}[task]()
