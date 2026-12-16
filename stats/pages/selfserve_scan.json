@@ -1,0 +1,91 @@
+{
+ "pages_with_form": [
+  {
+   "shortcode": "job_dashboard",
+   "id": 9,
+   "slug": "job-dashboard",
+   "status": "publish"
+  }
+ ],
+ "plugins": [
+  {
+   "plugin": "ad-inserter/ad-inserter",
+   "name": "Ad Inserter",
+   "status": "active",
+   "version": "2.8.22"
+  },
+  {
+   "plugin": "code-snippets/code-snippets",
+   "name": "Code Snippets",
+   "status": "active",
+   "version": "4.2.0"
+  },
+  {
+   "plugin": "fs-poster/init",
+   "name": "FS Poster",
+   "status": "active",
+   "version": "8.5.1"
+  },
+  {
+   "plugin": "fast-indexing-api/instant-indexing",
+   "name": "Instant Indexing",
+   "status": "active",
+   "version": "1.1.22"
+  },
+  {
+   "plugin": "litespeed-cache/litespeed-cache",
+   "name": "LiteSpeed Cache",
+   "status": "active",
+   "version": "7.9.5"
+  },
+  {
+   "plugin": "mcp-adapter/mcp-adapter",
+   "name": "MCP Adapter",
+   "status": "active",
+   "version": "0.7.3"
+  },
+  {
+   "plugin": "seo-by-rank-math/rank-math",
+   "name": "Rank Math SEO",
+   "status": "active",
+   "version": "1.0.285"
+  },
+  {
+   "plugin": "raratheme-companion/raratheme-companion",
+   "name": "RaraTheme Companion",
+   "status": "active",
+   "version": "1.4.4"
+  },
+  {
+   "plugin": "wp-job-manager-locations/wp-job-manager-locations",
+   "name": "Regions for WP Job Manager",
+   "status": "active",
+   "version": "1.18.4"
+  },
+  {
+   "plugin": "tj360-apify-importer/tj360-apify-importer",
+   "name": "TJ360 Apify Importer",
+   "status": "active",
+   "version": "1.6.2"
+  },
+  {
+   "plugin": "webpushr-web-push-notifications/push",
+   "name": "Webpushr Push Notifications",
+   "status": "active",
+   "version": "4.41.0"
+  },
+  {
+   "plugin": "wpjm-extra-fields/wpjm-extra-fields",
+   "name": "WPJM Extra Fields",
+   "status": "active",
+   "version": "1.3.0"
+  },
+  {
+   "plugin": "wp-job-manager/wp-job-manager",
+   "name": "WP Job Manager",
+   "status": "active",
+   "version": "2.4.13"
+  }
+ ],
+ "settings": {}
+}
