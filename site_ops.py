@@ -3740,13 +3740,15 @@ def post_a_job(args):
         log(f"jobs page {pid}: {frm} -> {to}, backup {bpath}")
         purge_cache(args)
         return
-    if step in ("submit-checks", "submit-checks-off"):
-        name = "TJ360 - employer job submission checks"
-        code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "job_submission.php"), encoding="utf-8").read()
+    if step in ("submit-checks", "submit-checks-off", "razorpay", "razorpay-off"):
+        rzp = step.startswith("razorpay")
+        name = "TJ360 - Razorpay paid job plans" if rzp else "TJ360 - employer job submission checks"
+        fname = "razorpay_jobs.php" if rzp else "job_submission.php"
+        code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", fname), encoding="utf-8").read()
         code = re.sub(r"^<\?php\s*", "", code)
         snippets, _ = _req("GET", "/code-snippets/v1/snippets")
         existing = next((x for x in snippets if (x.get("name") or "") == name), None)
-        if step == "submit-checks-off":
+        if step.endswith("-off"):
             if existing and existing.get("active"):
                 _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
                 log(f"snippet #{existing['id']} switched off")
@@ -3758,7 +3760,8 @@ def post_a_job(args):
             log(f"[DRY RUN] would {'update' if existing else 'create'} '{name}'")
             return
         body = {"name": name, "code": code, "scope": "global", "active": True,
-                "desc": "Self-service job posting: no account needed, every job waits for review, work email + spam guard + quality checks. Auto-publish off unless option tj360_job_autopublish is 1."}
+                "desc": ("Razorpay payment links for Featured / Hiring pack job plans; keys at Settings > TJ360 Razorpay; off until ticked there." if rzp else
+                         "Self-service job posting: no account needed, every job waits for review, work email + spam guard + quality checks. Auto-publish off unless option tj360_job_autopublish is 1.")}
         saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
         if not saved.get("active"):
             saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
