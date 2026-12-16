@@ -63,6 +63,8 @@
     return t;
   }
   function build(){
+    // Chrome can fire beforeprint more than once; read the page with it fully shown again.
+    pgStop();document.documentElement.classList.remove('tjp-printing');
     var old=document.getElementById('tjp-sheet'); if(old)old.parentNode.removeChild(old);
     var s=el('div',{id:'tjp-sheet','aria-hidden':'true'}), n=1, now=new Date();
     var head=el('div',{'class':'tjp-head'}),left=el('div'),right=el('div',{'class':'tjp-meta'});
@@ -79,10 +81,36 @@
     if(no.length){s.appendChild(el('h2',null,(n++)+'. Notes'));var ul=el('ul');no.forEach(function(x){ul.appendChild(el('li',null,x));});s.appendChild(ul);}
     if(ru.length){s.appendChild(el('h2',null,(n++)+'. Rules used'));var ol=el('ol');ru.forEach(function(x){ol.appendChild(el('li',null,x));});s.appendChild(ol);}
     var f=el('div',{'class':'tjp-foot'});f.appendChild(el('span',null,'Estimate only, not tax advice.'));f.appendChild(el('span',null,'techjobs360.com · Free salary tools'));s.appendChild(f);
-    document.body.appendChild(s);document.documentElement.classList.add('tjp-printing');
+    document.body.appendChild(s);document.documentElement.classList.add('tjp-printing');pgStart(s);
+  }
+  // Print guard: while printing, everything except the printed sheet is hidden with an inline
+  // "display:none !important". Ads set their own inline "!important" styles and can come back
+  // when the page is resized for printing, so a watcher re-hides anything that reappears.
+  var pgSaved=[],pgObs=null,pgKeep=null;
+  function pgHide(el){
+    if(!el||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='LINK'||el===document.head||el===document.body){return;}
+    for(var i=0;i<pgSaved.length;i++){if(pgSaved[i][0]===el){if(el.style.getPropertyValue('display')!=='none'||el.style.getPropertyPriority('display')!=='important'){el.style.setProperty('display','none','important');}return;}}
+    pgSaved.push([el,el.getAttribute('style')]);el.style.setProperty('display','none','important');
+  }
+  function pgEnforce(){
+    if(!pgKeep){return;}
+    var chain=[],n=pgKeep;
+    while(n&&n!==document.documentElement){chain.push(n);n=n.parentNode;}
+    for(var c=document.documentElement.firstElementChild;c;c=c.nextElementSibling){if(c!==document.body){pgHide(c);}}
+    for(var k=0;k<chain.length;k++){var p=chain[k].parentNode;if(!p||p===document.documentElement){continue;}
+      for(var s=p.firstElementChild;s;s=s.nextElementSibling){if(s!==chain[k]){pgHide(s);}}}
+  }
+  function pgStart(keep){
+    pgStop();pgKeep=keep;pgEnforce();
+    if(window.MutationObserver){pgObs=new MutationObserver(pgEnforce);pgObs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});}
+  }
+  function pgStop(){
+    if(pgObs){pgObs.disconnect();pgObs=null;}
+    for(var i=0;i<pgSaved.length;i++){var el=pgSaved[i][0],st=pgSaved[i][1];if(st===null){el.removeAttribute('style');}else{el.setAttribute('style',st);}}
+    pgSaved=[];pgKeep=null;
   }
   window.addEventListener('beforeprint',build);
-  window.addEventListener('afterprint',function(){document.documentElement.classList.remove('tjp-printing');});
+  window.addEventListener('afterprint',function(){pgStop();document.documentElement.classList.remove('tjp-printing');});
   function ctls(){return qa('input[id],select[id]',root).filter(function(c){return c.type!=='hidden'&&c.type!=='button';});}
   function shareUrl(){var p=[];ctls().forEach(function(c){var v=c.type==='checkbox'?(c.checked?'1':'0'):c.value;if(v!=='')p.push(encodeURIComponent(c.id)+'='+encodeURIComponent(v));});return location.origin+location.pathname+'?'+p.join('&');}
   function restore(){var sp;try{sp=new URLSearchParams(location.search);}catch(e){return;}

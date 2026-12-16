@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, hike-fix, calc-print, calc-print-off, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, hike-fix, calc-print, calc-print-off, cv-print, cv-print-off, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off, print-test]
         default: report
       apify_days:
         description: 'apify-days only: JSON list of scrape days to set'
@@ -29,6 +29,10 @@ on:
         description: 'hike-fix only: dump, menu or page'
         required: false
         default: 'dump'
+      cv_mode:
+        description: 'cv-print only: preview (only /cv-builder/?cvnew=1) or live'
+        required: false
+        default: 'preview'
       dry_run:
         description: 'Report only, change nothing (repairs)'
         type: boolean
@@ -73,14 +77,18 @@ jobs:
           TJ360_APIFY_DAYS: ${{ inputs.apify_days }}
           TJ360_LS_SET: ${{ inputs.ls_set }}
           PRINT_PAGES: ${{ inputs.print_pages }}
+          CV_MODE: ${{ inputs.cv_mode }}
           HIKE_STEP: ${{ inputs.hike_step }}
           PYTHONUNBUFFERED: '1'
         run: |
           TASK="${{ inputs.task || 'report' }}"
           if [ "$TASK" = "analytics" ] || [ "$TASK" = "gsc-coverage" ]; then exit 0; fi   # handled by the next step
           if [ "${TASK#contrast}" != "$TASK" ]; then exit 0; fi   # handled by the Contrast fixes step
+          if [ "$TASK" = "print-test" ]; then exit 0; fi   # handled by the Print test step
           if [ "$TASK" = "calc-print" ]; then python calc_print.py build "$PRINT_PAGES" /tmp/cp.php && php -l /tmp/cp.php && python calc_print.py install "$PRINT_PAGES"; exit $?; fi
           if [ "$TASK" = "calc-print-off" ]; then python calc_print.py off; exit $?; fi
+          if [ "$TASK" = "cv-print" ]; then python cv_print.py build "$CV_MODE" /tmp/cv.php && php -l /tmp/cv.php && python cv_print.py install "$CV_MODE"; exit $?; fi
+          if [ "$TASK" = "cv-print-off" ]; then python cv_print.py off; exit $?; fi
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
@@ -88,6 +96,18 @@ jobs:
           if [ "$TASK" != "report" ] && [ "$TASK" != "check-secrets" ] && [ "$TASK" != "find-tag" ] && [ "$TASK" != "diagnose" ] && [ "$TASK" != "push-check" ] && [ "$TASK" != "push-fix" ] && [ "$TASK" != "ads-check" ] && [ "$TASK" != "new-jobs" ] && [ "$TASK" != "apify-status" ] && [ "$TASK" != "apify-sync" ] && [ "$TASK" != "apify-days" ] && [ "$TASK" != "ls-conf" ] && [ "$TASK" != "purge-cache" ] && [ "$TASK" != "sr-backfill" ] && [ "$TASK" != "draft-no-apply" ] && [ "$TASK" != "ad-slot" ] && [ "${TASK#category-cards}" = "$TASK" ] && [ "${TASK#ad-css}" = "$TASK" ] && [ "${TASK#speed-fixes}" = "$TASK" ] && [ "${TASK#delay-3p}" = "$TASK" ] && [ "$TASK" != "page-dump" ] && [ "$TASK" != "tools-publish" ] && [ "$TASK" != "tool-page-fix" ] && [ "$TASK" != "hike-fix" ] && [ "$TASK" != "schema-check" ] && [ "$TASK" != "remote-location-fix" ] && [ "$TASK" != "sitemap-check" ] && [ "$TASK" != "indexing-check" ] && [ "$TASK" != "share-card-probe" ] && [ "${TASK#share-cards}" = "$TASK" ] && [ "$TASK" != "noindex-check" ] && [ "${TASK#sitemap-noindex}" = "$TASK" ] && [ "${TASK#noindex-meta}" = "$TASK" ]; then python site_ops.py report; fi
           # Weekly: keep the Apify importer on the same token as the GitHub secret.
           if [ "${{ github.event_name }}" = "schedule" ]; then python site_ops.py apify-sync || true; fi
+
+      # Real Save-as-PDF test of the print sheets; results go to branch print-test-results.
+      - name: Print test
+        if: ${{ inputs.task == 'print-test' }}
+        run: |
+          pip install -q playwright==1.48.0 && python -m playwright install --with-deps chromium >/dev/null
+          sudo apt-get install -y -q poppler-utils >/dev/null
+          python print_test.py || true
+          mkdir -p /tmp/pt && cp -r stats/print_test /tmp/pt/ && rm -rf stats/print_test
+          git config user.name "github-actions[bot]"; git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan print-test-results && git rm -rqf . >/dev/null 2>&1 || true
+          mkdir -p stats && cp -r /tmp/pt/print_test stats/ && git add -f stats/print_test && git commit -qm "print test [skip ci]" && git push -qf origin HEAD:print-test-results || true
 
       # Arun, 15 Dec 2026: "some colors are not visible in light". Check the live pages,
       # install the contrast snippet up to the given stage (or switch it off), check again.
@@ -154,7 +174,7 @@ jobs:
         run: python analytics_export.py
 
       - name: Commit report
-        if: ${{ always() && !startsWith(inputs.task, 'contrast') }}   # a task's result file must be saved even when a later step fails
+        if: ${{ always() && !startsWith(inputs.task, 'contrast') && inputs.task != 'print-test' }}   # a task's result file must be saved even when a later step fails
         run: |
           if [ -z "$(git status --porcelain stats/ backups/)" ]; then echo "No change"; exit 0; fi
           git config user.name "techjobs360-bot"
