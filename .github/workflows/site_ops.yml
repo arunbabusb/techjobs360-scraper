@@ -9,7 +9,7 @@ on:
       task:
         description: 'What to run'
         type: choice
-        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
+        options: [report, analytics, check-secrets, find-tag, fix-locations, parent-core, single-jobposting, fix-salary-claims, draft-off-topic, diagnose, employer-fixes, push-check, push-fix, stale-imports, site-fixes, ads-check, new-jobs, cat-check, apify-status, apify-sync, ad-slot, purge-cache, sr-backfill, draft-no-apply, category-cards-preview, category-cards-live, category-cards-off, ad-css-fix, ad-css-undo, speed-fixes, speed-fixes-off, guest-mode, guest-mode-on, draft-remote-dupes, apify-days, ls-conf, delay-3p, delay-3p-off, page-dump, tools-publish, tool-page-fix, calc-print, calc-print-off, schema-check, remote-location-fix, sitemap-check, indexing-check, gsc-coverage, share-card-probe, share-cards-preview, share-cards-live, share-cards-off, noindex-check, sitemap-noindex-fix, sitemap-noindex-live, noindex-meta, noindex-meta-undo, tidy-locations, contrast, contrast-off]
         default: report
       apify_days:
         description: 'apify-days only: JSON list of scrape days to set'
@@ -21,6 +21,10 @@ on:
         description: 'contrast only: install stages 1..N of the contrast fixes, 7-10 = blue style (0 = only check)'
         required: false
         default: '0'
+      print_pages:
+        description: 'calc-print only: tool page slugs, comma-separated, that get the print sheet'
+        required: false
+        default: ''
       dry_run:
         description: 'Report only, change nothing (repairs)'
         type: boolean
@@ -64,11 +68,14 @@ jobs:
           GOOGLE_SA_JSON: ${{ secrets.GOOGLE_SA_JSON }}
           TJ360_APIFY_DAYS: ${{ inputs.apify_days }}
           TJ360_LS_SET: ${{ inputs.ls_set }}
+          PRINT_PAGES: ${{ inputs.print_pages }}
           PYTHONUNBUFFERED: '1'
         run: |
           TASK="${{ inputs.task || 'report' }}"
           if [ "$TASK" = "analytics" ] || [ "$TASK" = "gsc-coverage" ]; then exit 0; fi   # handled by the next step
           if [ "${TASK#contrast}" != "$TASK" ]; then exit 0; fi   # handled by the Contrast fixes step
+          if [ "$TASK" = "calc-print" ]; then python calc_print.py build "$PRINT_PAGES" /tmp/cp.php && php -l /tmp/cp.php && python calc_print.py install "$PRINT_PAGES"; exit $?; fi
+          if [ "$TASK" = "calc-print-off" ]; then python calc_print.py off; exit $?; fi
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="--dry-run"; fi
           python site_ops.py "$TASK" $ARGS
