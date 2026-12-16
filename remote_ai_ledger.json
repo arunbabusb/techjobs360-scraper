@@ -1569,8 +1569,9 @@
   "listing": 190422,
   "post": null,
   "published": "2026-12-03",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Pediatric Inpatient Nurses (RN)",
   "v": 4
  },
@@ -2211,7 +2212,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Education & Training Expert",
-  "v": 3
+  "v": 4
  },
  "list_AAABoKORCF2dakrez4FCAo_G": {
   "listing": 192527,
@@ -2238,7 +2239,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Brazil Personal & Cross-Border Finance \u2013 Paid Research Study",
-  "v": 3
+  "v": 4
  },
  "list_AAABoN2AhG3DPZYg43dGFICd": {
   "listing": 187997,
@@ -2247,7 +2248,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical & Hardware Engineering Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABoN3On6pC5dA5aDRBErDP": {
   "listing": 187994,
@@ -2256,7 +2257,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Mechanical Engineering Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABoN3XEiwdzQPPxfdGkJ7M": {
   "listing": 187766,
@@ -2265,7 +2266,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Software & Firmware Engineering Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABoN3f7l-LB1Be6AdMFJqm": {
   "listing": 187991,
@@ -2274,7 +2275,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Systems & Integration Engineering Experts",
-  "v": 3
+  "v": 4
  },
  "list_AAABoNEASAHvBkQQfdJC0ar3": {
   "listing": 188792,
@@ -2340,7 +2341,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Behavioral Health Expert, AI Safety and Model Evaluation",
-  "v": 3
+  "v": 4
  },
  "list_AAABoRePE1qiY1-aJqFLRrSi": {
   "listing": 187702,
@@ -2348,7 +2349,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Infrastructure / Site Reliability Engineer (SRE)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoRnCSK6MhF7a8UVK85GA": {
   "listing": 190192,
@@ -2412,7 +2413,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Electrical Engineer",
-  "v": 3
+  "v": 4
  },
  "list_AAABoUX0FsrPqLbZr_lPg4xU": {
   "listing": 190955,
@@ -2509,7 +2510,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Clinical Survey Research & Methodology Expert (Physician / PhD)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWTgIFc6PljFQHhBDpYR": {
   "listing": 190961,
@@ -2557,7 +2558,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "MLOps Engineer, LLM Performance (Kernels, Profiling, Serving)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWVP2LVSRCNBUUlNs4H0": {
   "listing": 188701,
@@ -2566,7 +2567,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Drug Discovery Specialist, Pharmacology & ADME/Tox",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWVP6g3Jos-M1D1GS6Dh": {
   "listing": 188687,
@@ -2575,7 +2576,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Genomics & Cell Biology Specialist",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWVPxZB7iQd_P8tD4aTU": {
   "listing": 188703,
@@ -2584,7 +2585,7 @@
   "src": "mercor",
   "status": "live",
   "title": "Chemistry Specialist, Synthetic & Analytical Chemistry",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWa5lPEq7jlqhxZNLqEJ": {
   "listing": 187684,
@@ -2592,7 +2593,7 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "Software Engineer \u2013 Retail Investing Platforms (Paid Expert Interview)",
-  "v": 3
+  "v": 4
  },
  "list_AAABoWoHfr1BOfMq7LtFPbpS": {
   "listing": 190585,
@@ -3385,6 +3386,78 @@
   "title": "English (New Zealand) Linguistic Expert",
   "v": 4
  },
+ "list_AAABodVBTumB5opNDqxN8JHI": {
+  "listing": 193616,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Mexican Spanish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVBWftxLW3HzllBSKXd": {
+  "listing": 193615,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (Peru) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCZOuKONEDI7JH2aNY": {
+  "listing": 193614,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (United States) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCb2VrsySQqkNIKLpW": {
+  "listing": 193613,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (Venezuela) Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCeXSx1dxnKUJOpZXt": {
+  "listing": 193612,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "European Portuguese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCg8d6cjN1PjFA6o09": {
+  "listing": 193611,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Brazilian Portuguese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCjW1hRgHyHERIxZxS": {
+  "listing": 193610,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Polish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodVCln0c9qn2KKVDmoAr": {
+  "listing": 193609,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish Linguistic Expert",
+  "v": 4
+ },
  "list_AAABodVCn2A5i2_yVKRLW7FI": {
   "listing": 193097,
   "post": null,
@@ -3491,6 +3564,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Swahili Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodda2HesKOKwf2BBqavC": {
+  "listing": 193608,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "HR Expert",
   "v": 4
  },
  "list_AAABodda7rBOuu8-efdMp5zh": {
@@ -3715,8 +3797,9 @@
   "listing": 191326,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Quant Trading & Market Analytics (Must own MacBook)",
   "v": 4
  },
@@ -3744,8 +3827,9 @@
   "listing": 191332,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Finance (Deal Rooms, Accounting, ERP & BI) (Must own MacBook)",
   "v": 4
  },
@@ -3753,8 +3837,9 @@
   "listing": 189227,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Quantum Computing (Algorithms, Error Correction, Circuits & Control) (Must own MacBook)",
   "v": 4
  },
@@ -3762,8 +3847,9 @@
   "listing": 191331,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Creative, UI/UX & 3D Flagships (Must own MacBook)",
   "v": 4
  },
@@ -3771,8 +3857,9 @@
   "listing": 191330,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Recursive Self-Improvement (RSI \u2014 ML / RL Research Eng) (Must own MacBook)",
   "v": 4
  },
@@ -3790,8 +3877,9 @@
   "listing": 189224,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Chip Design (EDA, RTL, Analog & FPGA) (Must own MacBook)",
   "v": 4
  },
@@ -3799,8 +3887,9 @@
   "listing": 191329,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Medical and HealthCare (Must own MacBook)",
   "v": 4
  },
@@ -3808,8 +3897,9 @@
   "listing": 191328,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Biology, Bioinformatics & Medical Imaging (Must own MacBook)",
   "v": 4
  },
@@ -3827,8 +3917,9 @@
   "listing": 191327,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Alignment & Enterprise SaaS Operations (Must own MacBook)",
   "v": 4
  },
@@ -3846,8 +3937,9 @@
   "listing": 189220,
   "post": null,
   "published": "2026-11-29",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Astrophysics, High-Energy Physics & Plasma / Fluids (Must own MacBook)",
   "v": 4
  },
@@ -3855,8 +3947,9 @@
   "listing": 191325,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Legal & Compliance (Must own MacBook)",
   "v": 4
  },
@@ -3864,8 +3957,9 @@
   "listing": 191324,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Software Engineering (Brownfield Repos, CI/CD, Cloud & Infra) (Must own MacBook)",
   "v": 4
  },
@@ -3873,8 +3967,9 @@
   "listing": 191323,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Hardware Design (Mechanical CAD, CAE, BIM & PCB) (Must own MacBook)",
   "v": 4
  },
@@ -3882,8 +3977,9 @@
   "listing": 190632,
   "post": null,
   "published": "2026-12-04",
+  "retired": "2026-12-16",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Architecture, Landscape & Interior / Trade Show Design (Must own MacBook)",
   "v": 4
  },
@@ -4309,6 +4405,15 @@
   "title": "Clinician (Internal Medicine / Family Medicine)",
   "v": 4
  },
+ "list_AAABonn38zdOmfyPN-ZOKYLO": {
+  "listing": 193605,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Ethics Law Experts",
+  "v": 4
+ },
  "list_AAABonn3arUknHlfMNNAebFV": {
   "listing": 193343,
   "post": null,
@@ -4344,6 +4449,21 @@
   "status": "live",
   "title": "Federal Indian Law Experts",
   "v": 4
+ },
+ "list_AAABonn4Op3Yj3saeb9BIZGK": {
+  "listing": 193607,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "mercor",
+  "status": "live",
+  "title": "Sports Law Experts",
+  "v": 4
+ },
+ "tr:-2gCocQlHKuj-ldd": {
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:0WGZd8H5rAiYfN3J": {
   "listing": 192080,
@@ -4404,6 +4524,12 @@
   "status": "live",
   "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
   "v": 4
+ },
+ "tr:Ac4wILhTEPxbMus1": {
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:BZ3xQqyA5tx7yHqb": {
   "listing": 193351,
@@ -4579,6 +4705,12 @@
   "title": "Facility Managers and Buyers: Interview on Maintenance Supply Purchasing",
   "v": 4
  },
+ "tr:bmQN2YcUd7bR4bfA": {
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
+ },
  "tr:dUM9OKskt7CbaqY2": {
   "listing": 192127,
   "post": null,
@@ -4622,6 +4754,15 @@
   "src": "terac",
   "status": "live",
   "title": "Software Engineers: Paid Interview on AI Coding Tools",
+  "v": 4
+ },
+ "tr:iUQY83bvnAj8DRpd": {
+  "listing": 193606,
+  "post": null,
+  "published": "2026-12-16",
+  "src": "terac",
+  "status": "live",
+  "title": "Video Annotators: Paid Task on AI Training Data",
   "v": 4
  },
  "tr:j73ClFMsPlOW6-DX": {
