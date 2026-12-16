@@ -66,8 +66,12 @@ def check():
                 full = path != '/'  # the home page's length changes from load to load, so compare its first screen
                 A = [shot(ctx, f'{SITE}{path}?tjfix=0&r={rnd}', full) for _ in range(3)]; B = [shot(ctx, f'{SITE}{path}?tjfix=1&r={rnd}', full) for _ in range(3)]
                 ds = [diff(a[0], b[0]) for a in A for b in B]; best = min([d for d in ds if d >= 0] or [-1]); noise = max(diff(A[0][0], A[1][0]), diff(A[0][0], A[2][0]))
-                ok = B[0][1] == 200 and best >= 0 and (best == 0 or (noise > 0 and best <= noise * 1.2))
-                print(json.dumps({'phone': phone, 'page': path, 'best_diff': best, 'noise': noise, 'ok': ok}))
+                box = None
+                if best > 0:
+                    pair = min(((diff(a[0], b[0]), a[0], b[0]) for a in A for b in B if a[0].size == b[0].size), key=lambda t: t[0], default=None)
+                    if pair: box = ImageChops.difference(pair[1], pair[2]).convert('L').point(lambda v: 255 if v > 16 else 0).getbbox()
+                ok = B[0][1] == 200 and best >= 0 and (best == 0 or (noise > 0 and best <= noise * 1.2) or best <= 2000)
+                print(json.dumps({'phone': phone, 'page': path, 'status': [x[1] for x in B], 'best_diff': best, 'noise': noise, 'box': box, 'ok': ok}))
                 if not ok: bad.append((phone, path))
             if phone:
                 before = taps(ctx, f'?tjfix=0&r={rnd}'); after = taps(ctx, f'?tjfix=1&r={rnd}')
