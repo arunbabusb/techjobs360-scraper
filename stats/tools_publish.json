@@ -1,48 +1,47 @@
 {
- "checked_at": "2026-12-14T17:51:45+00:00",
+ "checked_at": "2026-12-16T03:15:38+00:00",
  "dry_run": false,
  "pages": {
   "in-hand-salary-calculator": {
    "id": 20489,
    "action": "updated",
-   "old_chars": 21511,
-   "new_chars": 25594
+   "old_chars": 25594,
+   "new_chars": 25635
   },
   "tech-salary-calculator": {
-   "id": 19881,
-   "action": "updated",
-   "old_chars": 14041,
-   "new_chars": 17319
+   "id": 193521,
+   "action": "created",
+   "new_chars": 17392
   },
   "remote-income-calculator": {
    "id": 188774,
    "action": "updated",
-   "old_chars": 13867,
-   "new_chars": 17145
+   "old_chars": 17145,
+   "new_chars": 17218
   },
   "notice-period-calculator": {
    "id": 188775,
    "action": "updated",
-   "old_chars": 8636,
-   "new_chars": 11906
+   "old_chars": 11906,
+   "new_chars": 11979
   },
   "gratuity-calculator": {
    "id": 188776,
    "action": "updated",
-   "old_chars": 7304,
-   "new_chars": 10653
+   "old_chars": 10653,
+   "new_chars": 10726
   },
   "job-offer-comparison-calculator": {
    "id": 192166,
    "action": "updated",
-   "old_chars": 16003,
-   "new_chars": 19281
+   "old_chars": 19281,
+   "new_chars": 19354
   },
   "hourly-salary-converter": {
    "id": 192175,
    "action": "updated",
-   "old_chars": 8674,
-   "new_chars": 11952
+   "old_chars": 11952,
+   "new_chars": 12025
   },
   "salary-tools": {
    "id": 169714,
@@ -51,7 +50,9 @@
    "new_chars": 1717
   }
  },
- "menu_added": [],
+ "menu_added": [
+  "TechJobs360 Master Primary Menu: Salary Hike Calculator"
+ ],
  "menus_seen": [
   {
    "menu": "Career Tools",
