@@ -320,6 +320,14 @@ def company_jobs(name, apply=False):
             body = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", (j.get("content") or {}).get("rendered", ""))))
             i = max(body.lower().find("responsib"), 0)
             print("      " + body[i:i + 600])
+    # One-off moves the rulebook can't infer, as "id:category-slug" pairs (TJ360_MOVES).
+    by_slug = {v: k for k, v in slug.items()}
+    listed = {j["id"] for j in jobs}
+    for pair in filter(None, (os.getenv("TJ360_MOVES") or "").split(",")):
+        jid, to = pair.split(":")
+        if int(jid) in listed and to in by_slug:
+            ops.append({"id": int(jid), "do": "cat", "cat": by_slug[to]})
+            print(f"  move {jid} -> {to}")
     print(f"{len(ops)} of the listed {name} jobs to re-file.")
     if not apply or not ops:
         print("Dry run: nothing changed.")

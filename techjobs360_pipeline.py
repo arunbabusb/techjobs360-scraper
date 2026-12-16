@@ -441,11 +441,11 @@ def attach_featured_card(post_id, company, title):
 CORE_ENGINEERING_CATEGORIES = [
     # (title pattern, job-categories term id)
     (r"\b(civil|structural|geotechnical|construction (engineer|manager)|site engineer|surveyor|facade)\b", 810),  # Civil & Structural
-    (r"\b(electrical|electricals|substation|power systems?|transmission line|instrumentation)\b", 779),             # Electrical & Electronics
+    (r"\b(electrical|electricals|substation|power systems?|transmission line|instrumentation|hardware (design )?engineer)\b", 779),             # Electrical & Electronics
     (r"\b(chemical|process (design |safety )?engineer|piping|manufacturing|production engineer|plant engineer|"
      r"maintenance|welding|metallurg\w*|rotating equipment|static equipment|boiler|qa/qc|qc engineer|quality control)\b", 812),  # Process & Manufacturing
     (r"\b(oil (and|&) gas|refinery|renewable|solar|wind|turbine|hydrogen)\b", 791),                                 # Energy & Renewables
-    (r"\b(mechanical|hvac|mep|tool design|stress engineer|cad engineer|design engineer|automotive|aerospace)\b", 263), # Mechanical Engineering
+    (r"\b(mechanical|hvac|mep|tool design|stress engineer|cad engineer|design engineer|automotive|aerospace|simulation engineer|fea|cae)\b", 263), # Mechanical Engineering
     (r"\b(project engineer|planning engineer|commissioning|procurement engineer|estimation engineer|cost engineer|"
      r"hse|ehs|safety engineer|layout engineer)\b", 403),                                                            # Core Engineering (general)
 ]
@@ -497,7 +497,7 @@ def publish_wp_job_manager_listing(job, post_url, media_id, content):
             cat_id = 80
         elif has(r"\b(front ?end|react|angular|ui/ux|web developer)\b"):
             cat_id = 83
-        elif has(r"\b(qa|sdet|testing|tester|test automation|quality assurance)\b"):
+        elif has(r"\b(qa|qe|sdet|testing|tester|test automation|quality assurance)\b"):
             cat_id = 71
         elif has(r"\b(product manager|product management)\b"):
             cat_id = 809
