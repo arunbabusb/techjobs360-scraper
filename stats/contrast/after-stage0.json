@@ -1,6 +1,6 @@
 {
  "label": "after-stage0",
- "taken_at": "2026-12-16T02:42:51Z",
+ "taken_at": "2026-12-16T09:03:53Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -27,13 +27,13 @@
    "low_contrast": []
   },
   "job-desktop": {
-   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "url": "https://www.techjobs360.com/job/lead-stress-engineer-piping-at-kbr/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
   },
   "job-phone": {
-   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "url": "https://www.techjobs360.com/job/lead-stress-engineer-piping-at-kbr/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
@@ -54,13 +54,35 @@
    "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": []
+   "low_contrast": [
+    {
+     "where": "div.tjp-bar > button.tjp-btn.tjp-main > span",
+     "text": "Save as PDF",
+     "fg": "#1e293b",
+     "bg": "#0a66c2",
+     "ratio": 2.57,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
   },
   "inhand-phone": {
    "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": []
+   "low_contrast": [
+    {
+     "where": "div.tjp-bar > button.tjp-btn.tjp-main > span",
+     "text": "Save as PDF",
+     "fg": "#1e293b",
+     "bg": "#0a66c2",
+     "ratio": 2.57,
+     "size": 14,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
   },
   "news-desktop": {
    "url": "https://www.techjobs360.com/career-news/",
