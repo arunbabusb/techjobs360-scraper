@@ -3720,6 +3720,28 @@ def post_a_job(args):
         log(f"page 8 updated ({len(old)} -> {len(new)} chars), backup {bpath}")
         purge_cache(args)
         return
+    if step == "selfserve-scan":
+        # Read-only: what the site already has for employers posting jobs themselves.
+        out = {"pages_with_form": [], "plugins": [], "settings": {}}
+        for sc in ("submit_job_form", "job_dashboard"):
+            rows = _get_all(f"/wp/v2/pages?search={sc}&status=publish,draft,private&context=edit&_fields=id,slug,status,link,content", max_pages=3)
+            for r in rows:
+                if sc in ((r.get("content") or {}).get("raw") or ""):
+                    out["pages_with_form"].append({"shortcode": sc, "id": r["id"], "slug": r.get("slug"), "status": r.get("status")})
+        try:
+            for pl in _req("GET", "/wp/v2/plugins?_fields=plugin,name,status,version")[0] or []:
+                out["plugins"].append({k: pl.get(k) for k in ("plugin", "name", "status", "version")})
+        except Exception as e:  # noqa: BLE001
+            out["plugins"] = str(e)[:120]
+        try:
+            st, _ = _req("GET", "/wp/v2/settings")
+            out["settings"] = {k: v for k, v in (st or {}).items() if re.search(r"job|regist|default_role|admin_email|users_can", k)}
+        except Exception as e:  # noqa: BLE001
+            out["settings"] = str(e)[:120]
+        with open(os.path.join(outdir, "selfserve_scan.json"), "w", encoding="utf-8") as f:
+            json.dump(out, f, ensure_ascii=False, indent=1)
+        log(json.dumps(out)[:4000])
+        return
     log(f"unknown HIKE_STEP {step!r}")
     sys.exit(1)
 
