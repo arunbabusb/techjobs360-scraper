@@ -48,6 +48,7 @@ with sync_playwright() as p:
             time.sleep(0.5)
             r["visible_fakes"] = pg.evaluate("""() => ['fake-rail','fake-anchor','fake-late'].filter(id=>{const e=document.getElementById(id);return e&&e.getClientRects().length>0&&getComputedStyle(e).display!=='none';})""")
             r["visible_real_ads"] = pg.evaluate("""() => Array.from(document.querySelectorAll('ins.adsbygoogle,iframe[id^=aswift],.google-auto-placed')).filter(e=>!e.id.startsWith('fake')&&e.getClientRects().length>0).length""")
+            r["framed"] = pg.evaluate("""() => { const out=[]; for (const e of document.querySelectorAll('*')) { if(!e.getClientRects().length) continue; for (const ps of [null,'::before','::after']) { const c=getComputedStyle(e,ps); if(ps && c.content==='none') continue; const bw=parseFloat(c.borderTopWidth)||0, ow=c.outlineStyle!=='none'?parseFloat(c.outlineWidth)||0:0; if(bw>0||ow>0||c.boxShadow!=='none') { const b=e.getBoundingClientRect(); if(b.width>400) out.push((e.id?'#'+e.id:e.tagName+'.'+String(e.className).slice(0,40))+(ps||'')+' bw='+bw+' ow='+ow+' sh='+c.boxShadow.slice(0,30)+' r='+c.borderTopLeftRadius+' w='+Math.round(b.width)); } } } return out.slice(0,15); }""")
             pdf = OUT / f"{name}.pdf"
             pg.pdf(path=str(pdf), format="A4", prefer_css_page_size=True, print_background=True)
             pg.evaluate("() => window.dispatchEvent(new Event('afterprint'))")
