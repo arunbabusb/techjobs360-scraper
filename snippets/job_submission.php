@@ -26,6 +26,12 @@ add_filter( 'pre_option_job_manager_submit_job_form_page_id', function ( $v ) {
 	return $p ? (string) $p->ID : $v;
 } );
 
+// The form's Terms link pointed at a page that no longer exists: use the site's Terms of Service.
+add_filter( 'pre_option_job_manager_terms_and_conditions_page_id', function ( $v ) {
+	$p = get_page_by_path( 'terms-of-service' );
+	return $p ? (string) $p->ID : $v;
+} );
+
 // Work email field.
 add_filter( 'submit_job_form_fields', function ( $fields ) {
 	$fields['company']['contact_email'] = array(
