@@ -130,7 +130,8 @@ add_action( 'wp_head', function () {
 			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li a{background:#ffffff!important;color:#0a66c2!important;border:1px solid #b6d4f5!important}'
 			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li a:hover,html:not(#tj0):not(#tj1) body .job-manager-pagination li a:focus{background:#e8f3ff!important;border-color:#0a66c2!important;color:#004182!important}'
 			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li span.current,html:not(#tj0):not(#tj1) body .job-manager-pagination li .current{background:#0a66c2!important;color:#ffffff!important;border:1px solid #0a66c2!important}'
-			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li span:not(.current){background:transparent!important;border:0!important;color:#475569!important;min-width:28px!important;padding:0 4px!important}';
+			. 'html:not(#tj0):not(#tj1) body .job-manager-pagination li span:not(.current){background:transparent!important;border:0!important;color:#475569!important;min-width:28px!important;padding:0 4px!important}'
+			. '@media(max-width:560px){html:not(#tj0):not(#tj1) body .job-manager-pagination ul{gap:6px!important}html:not(#tj0):not(#tj1) body .job-manager-pagination li a,html:not(#tj0):not(#tj1) body .job-manager-pagination li span{min-width:40px!important;height:40px!important;padding:0 8px!important;font-size:16px!important}html:not(#tj0):not(#tj1) body .job-manager-pagination li span:not(.current){min-width:20px!important;padding:0 2px!important}}';
 	}
 	if ( $css ) {
 		echo '<style id="tj360-contrast" data-no-optimize="1">' . $css . '</style>' . "\n";
