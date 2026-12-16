@@ -1,4 +1,4 @@
-.tjc{--g:#15803d;--g2:#16a34a;--gl:#f0fdf4;--b:#e2e8f0;--t:#0f172a;--m:#475569;--bg:#fff;color:var(--t);font-size:16px;line-height:1.55;max-width:960px;margin:0 auto}
+.tjc{--g:#004182;--g2:#0a66c2;--gl:#e8f3ff;--b:#e2e8f0;--t:#0f172a;--m:#475569;--bg:#fff;color:var(--t);font-size:16px;line-height:1.55;max-width:960px;margin:0 auto}
 .tjc *{box-sizing:border-box}
 .tjc .tjc-lead{color:var(--m);margin:0 0 18px}
 .tjc .tjc-grid{display:grid;grid-template-columns:1fr;gap:18px}
@@ -9,11 +9,11 @@
 .tjc label small{font-weight:400;color:var(--m)}
 .tjc input,.tjc select{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--t)}
 .tjc input:focus,.tjc select:focus{outline:2px solid var(--g2);outline-offset:1px;border-color:var(--g2)}
-.tjc .tjc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tjc .tjc-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .tjc .tjc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tjc .tjc-chips button{border:1px solid var(--b);background:#f8fafc;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--t)}
 .tjc .tjc-chips button:hover{border-color:var(--g2);color:var(--g)}
-.tjc .tjc-big{background:var(--gl);border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:14px}
+.tjc .tjc-big{background:var(--gl);border:1px solid #b6d4f5;border-radius:12px;padding:16px;margin-bottom:14px}
 .tjc .tjc-big .k{font-size:13px;color:var(--m);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 .tjc .tjc-big .v{font-size:32px;font-weight:800;color:var(--g);line-height:1.15}
 .tjc .tjc-big .s{font-size:14px;color:var(--m)}
@@ -64,3 +64,4 @@
 .tjc.tjc th.r{white-space:normal!important}
 @media(max-width:480px){.tjc.tjc td,.tjc.tjc th{padding:8px 4px!important}.tjc.tjc td{font-size:14.5px!important}.tjc.tjc th{font-size:12.5px!important}}
 .tjc .tjc-row>div{display:flex;flex-direction:column}.tjc .tjc-row>div>label{flex:1 0 auto}
+.tjc input[type=range]{accent-color:var(--g2)}
