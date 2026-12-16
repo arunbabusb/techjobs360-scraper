@@ -72,7 +72,13 @@ CSS
     var root=document.documentElement;
     if(root.classList.contains('tjcv-printing')){return;}
     keep=[];
-    for(var n=paper.parentNode;n&&n!==document.body;n=n.parentNode){n.classList.add('tjcv-keep');keep.push(n);}
+    // Theme rules tied to the post id (border, shadow, rounded corners) outrank a class,
+    // so the wrappers around the CV are flattened inline and put back afterwards.
+    for(var n=paper.parentNode;n&&n!==document.body;n=n.parentNode){
+      n.classList.add('tjcv-keep');keep.push([n,n.getAttribute('style')]);
+      var f={border:'0',outline:'0','box-shadow':'none','border-radius':'0',background:'#fff',margin:'0',padding:'0','max-width':'none',width:'auto'};
+      for(var k in f){n.style.setProperty(k,f[k],'important');}
+    }
     root.classList.add('tjcv-printing');
     pgStart(paper);
   }
@@ -80,7 +86,7 @@ CSS
     var root=document.documentElement;
     if(!root.classList.contains('tjcv-printing')){return;}
     pgStop();
-    for(var j=0;j<keep.length;j++){keep[j].classList.remove('tjcv-keep');}
+    for(var j=0;j<keep.length;j++){var m=keep[j][0],st=keep[j][1];m.classList.remove('tjcv-keep');if(st===null){m.removeAttribute('style');}else{m.setAttribute('style',st);}}
     root.classList.remove('tjcv-printing','tjcv-shot');
   }
   window.addEventListener('beforeprint',before);
