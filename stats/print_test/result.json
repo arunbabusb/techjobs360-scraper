@@ -1,0 +1,37 @@
+[
+ {
+  "url": "https://techjobs360.com/cv-builder/",
+  "status": 200,
+  "visible_fakes": [],
+  "visible_real_ads": 0,
+  "framed": [],
+  "state": {
+   "cls": "wf-plusjakartasans-n4-active wf-active tjcv-printing",
+   "sheet": false,
+   "printBtn": false,
+   "shown": [
+    "page.site tjcv-keep"
+   ]
+  },
+  "print_view": {
+   "sheet": "tj-a4-document",
+   "display": "block",
+   "vis": "visible",
+   "h": 1123,
+   "text": 2152,
+   "color": "rgb(30, 41, 59)",
+   "big": [
+    "page.site tjcv-keep block",
+    "acc-content.tjcv-keep block",
+    "content.site-content tjcv-keep block",
+    "DIV.container tjcv-keep block",
+    "primary.content-area tjcv-keep block",
+    "main.site-main tjcv-keep block"
+   ]
+  },
+  "pdf_has_fake_text": false,
+  "pdf_pages": "1",
+  "pdf_first_text": "RAHUL SHARMA Software Development Engineer (Backend & Cloud) you@example.com | +91 98765 43210 | Bengaluru, India | linkedin.com/in/rahul-sharma | github.com/rahul-dev PROFESSIONAL SUMMARY Results-driven Software Engineer with proven expertise in designing resilient distributed microservices, low-la",
+  "restored_ok": true
+ }
+]
