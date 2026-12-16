@@ -3665,6 +3665,67 @@ def tool_page_fix(args):
         log("page 193521 left as it is")
 
 
+def hike_fix(args):
+    """Arun said yes (16 Dec 2026) to: remove the extra "Salary Hike Calculator" menu link that
+    tools-publish added today, and bring /salary-calculator/ (page 19921, the CTC Hike Calculator the
+    menu links to) up to this year's tax rules. HIKE_STEP picks one step:
+      dump  - read-only: save page 19921's raw content to stats/pages/salary-calculator.json
+      menu  - delete the one menu link titled "Salary Hike Calculator" to /tech-salary-calculator/
+              under "Salary & Tools" that was created today (only if exactly one matches)
+      page  - back up page 19921's content to backups/pages/salary-calculator-<date>.html, then
+              replace it with tools_pages/salary-calculator.html (undo: paste the backup back)"""
+    step = (os.getenv("HIKE_STEP") or "dump").strip()
+    outdir = os.path.join(os.path.dirname(STATS_PATH), "pages")
+    os.makedirs(outdir, exist_ok=True)
+    row, _ = _req("GET", "/wp/v2/pages/19921?context=edit&_fields=id,slug,status,link,title,content,modified")
+    if row.get("slug") != "salary-calculator":
+        log(f"page 19921 slug is {row.get('slug')!r}, not salary-calculator: stopping")
+        sys.exit(1)
+    if step == "dump":
+        with open(os.path.join(outdir, "salary-calculator.json"), "w", encoding="utf-8") as f:
+            json.dump(row, f, ensure_ascii=False, indent=1)
+        log(f"page 19921 saved, {len((row.get('content') or {}).get('raw') or '')} chars, modified {row.get('modified')}")
+        return
+    if step == "menu":
+        menus, _ = _req("GET", "/wp/v2/menus?per_page=50")
+        hits = []
+        for m in menus or []:
+            items = _get_all(f"/wp/v2/menu-items?menus={m['id']}&context=edit")
+            parents = {i["id"] for i in items if html.unescape((i.get("title") or {}).get("rendered") or "").strip().lower() == "salary & tools"}
+            for i in items:
+                t = html.unescape((i.get("title") or {}).get("rendered") or "").strip()
+                if t == "Salary Hike Calculator" and (i.get("url") or "").rstrip("/").endswith("/tech-salary-calculator") and i.get("parent") in parents:
+                    hits.append((m.get("name"), i["id"], i.get("url")))
+        log(f"matching menu links: {hits}")
+        if len(hits) != 1:
+            log("not exactly one match: nothing removed")
+            sys.exit(1)
+        if args.dry_run:
+            log(f"[DRY RUN] would remove menu link {hits[0][1]}")
+            return
+        _req("DELETE", f"/wp/v2/menu-items/{hits[0][1]}?force=true")
+        log(f"removed menu link {hits[0][1]} from {hits[0][0]}")
+        purge_cache(args)
+        return
+    if step == "page":
+        new = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools_pages", "salary-calculator.html"), encoding="utf-8").read()
+        old = (row.get("content") or {}).get("raw") or ""
+        os.makedirs("backups/pages", exist_ok=True)
+        bpath = f"backups/pages/salary-calculator-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.html"
+        if not os.path.exists(bpath):
+            with open(bpath, "w", encoding="utf-8") as f:
+                f.write(old)
+        if args.dry_run:
+            log(f"[DRY RUN] would replace page 19921 ({len(old)} -> {len(new)} chars)")
+            return
+        _req("POST", "/wp/v2/pages/19921", {"content": new}, timeout=120)
+        log(f"page 19921 updated ({len(old)} -> {len(new)} chars), backup {bpath}")
+        purge_cache(args)
+        return
+    log(f"unknown HIKE_STEP {step!r}")
+    sys.exit(1)
+
+
 def tools_publish(args):
     """Publish the salary tools built by tools_pages/build.py (Arun asked 24 Nov 2026).
 
@@ -3719,6 +3780,8 @@ def tools_publish(args):
             continue
         kids = [i for i in items if i.get("parent") == parent["id"]]
         have = {(i.get("url") or "").rstrip("/").split("/")[-1] for i in kids}
+        if "salary-calculator" in have:   # the CTC Hike Calculator link already covers the hike tool
+            have.add("tech-salary-calculator")
         order = max([i.get("menu_order") or 0 for i in kids] or [0])
         for label, slug in TOOL_MENU:
             if slug in have:
@@ -4417,7 +4480,7 @@ def main():
     ap.add_argument("task", choices=["report", "fix-locations", "parent-core", "single-jobposting", "fix-salary-claims",
                                      "check-secrets", "find-tag", "draft-off-topic", "diagnose", "employer-fixes",
                                      "push-check", "push-fix", "stale-imports", "site-fixes", "ads-check", "new-jobs", "cat-check", "apify-status", "apify-sync", "ad-slot", "purge-cache", "guest-mode", "guest-mode-on", "sr-backfill", "draft-no-apply", "category-cards-preview", "category-cards-live", "category-cards-off",
-                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "tool-page-fix", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
+                                     "ad-css-fix", "ad-css-undo", "speed-fixes", "speed-fixes-off", "draft-remote-dupes", "apify-days", "ls-conf", "delay-3p", "delay-3p-off", "page-dump", "tools-publish", "tool-page-fix", "hike-fix", "schema-check", "remote-location-fix", "sitemap-check", "indexing-check", "share-card-probe", "share-cards-preview", "share-cards-live", "share-cards-off", "noindex-check", "sitemap-noindex-fix", "sitemap-noindex-live", "noindex-meta", "noindex-meta-undo", "tidy-locations", "heading-font", "heading-font-off"])
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     {"report": report, "fix-locations": fix_locations, "parent-core": parent_core,
@@ -4427,7 +4490,7 @@ def main():
      "ads-check": ads_check, "new-jobs": new_jobs, "cat-check": cat_check, "apify-status": apify_status, "apify-sync": apify_sync, "ad-slot": ad_slot, "purge-cache": purge_cache, "guest-mode": guest_mode, "guest-mode-on": guest_mode_on, "sr-backfill": sr_backfill, "draft-no-apply": draft_no_apply, "category-cards-preview": category_cards_preview,
      "category-cards-live": category_cards_live, "category-cards-off": category_cards_off,
      "ad-css-fix": ad_css_fix, "ad-css-undo": ad_css_undo, "speed-fixes": speed_fixes, "speed-fixes-off": speed_fixes_off,
-     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "tool-page-fix": tool_page_fix, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
+     "draft-remote-dupes": draft_remote_dupes, "apify-days": apify_days, "ls-conf": ls_conf, "delay-3p": delay_3p, "delay-3p-off": delay_3p_off, "page-dump": page_dump, "tools-publish": tools_publish, "tool-page-fix": tool_page_fix, "hike-fix": hike_fix, "schema-check": schema_check, "remote-location-fix": remote_location_fix, "sitemap-check": sitemap_check, "indexing-check": indexing_check, "share-card-probe": share_card_probe, "share-cards-preview": share_cards_preview, "share-cards-live": share_cards_live, "share-cards-off": share_cards_off, "noindex-check": noindex_check, "sitemap-noindex-fix": sitemap_noindex_fix, "sitemap-noindex-live": sitemap_noindex_live, "noindex-meta": noindex_meta, "noindex-meta-undo": noindex_meta, "tidy-locations": tidy_locations, "heading-font": heading_font, "heading-font-off": heading_font_off}[args.task](args)
 
 
 if __name__ == "__main__":
