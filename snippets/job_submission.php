@@ -36,6 +36,10 @@ add_filter( 'submit_job_form_fields', function ( $fields ) {
 		'description' => 'Use your company email. We use it only to check the job and to reach you about it.',
 		'priority'    => 0.5,
 	);
+	if ( isset( $fields['company']['company_website'] ) ) {
+		$fields['company']['company_website']['required']    = true;
+		$fields['company']['company_website']['placeholder'] = 'https://yourcompany.com';
+	}
 	return $fields;
 } );
 
