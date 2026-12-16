@@ -3720,6 +3720,61 @@ def post_a_job(args):
         log(f"page 8 updated ({len(old)} -> {len(new)} chars), backup {bpath}")
         purge_cache(args)
         return
+    if step in ("submit-checks", "submit-checks-off"):
+        name = "TJ360 - employer job submission checks"
+        code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "job_submission.php"), encoding="utf-8").read()
+        code = re.sub(r"^<\?php\s*", "", code)
+        snippets, _ = _req("GET", "/code-snippets/v1/snippets")
+        existing = next((x for x in snippets if (x.get("name") or "") == name), None)
+        if step == "submit-checks-off":
+            if existing and existing.get("active"):
+                _req("POST", f"/code-snippets/v1/snippets/{existing['id']}", {"active": False})
+                log(f"snippet #{existing['id']} switched off")
+                purge_cache(args)
+            else:
+                log("snippet not active; nothing to do")
+            return
+        if args.dry_run:
+            log(f"[DRY RUN] would {'update' if existing else 'create'} '{name}'")
+            return
+        body = {"name": name, "code": code, "scope": "global", "active": True,
+                "desc": "Self-service job posting: no account needed, every job waits for review, work email + spam guard + quality checks. Auto-publish off unless option tj360_job_autopublish is 1."}
+        saved, _ = _req("POST", f"/code-snippets/v1/snippets/{existing['id']}" if existing else "/code-snippets/v1/snippets", body)
+        if not saved.get("active"):
+            saved, _ = _req("POST", f"/code-snippets/v1/snippets/{saved.get('id')}", {"active": True})
+        log(f"snippet #{saved.get('id')} saved, active={saved.get('active')}")
+        purge_cache(args)
+        return
+    if step == "submit-page":
+        rows, _ = _req("GET", "/wp/v2/pages?slug=submit-a-job&status=publish,draft,private&_fields=id,status")
+        body = {"title": "Submit a Job", "slug": "submit-a-job", "status": "publish",
+                "content": "<!-- wp:paragraph -->\n<p>Post your tech or engineering job for free. We check every job before it goes live, usually within a day. Please use your company email.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:shortcode -->\n[submit_job_form]\n<!-- /wp:shortcode -->"}
+        if args.dry_run:
+            log(f"[DRY RUN] would {'update' if rows else 'create'} /submit-a-job/")
+            return
+        saved, _ = _req("POST", f"/wp/v2/pages/{rows[0]['id']}" if rows else "/wp/v2/pages", body)
+        log(f"page {saved.get('id')} /submit-a-job/ {saved.get('status')}")
+        purge_cache(args)
+        return
+    if step == "submit-cleanup":
+        # Delete only the test job sent through the form: exact test title, never a published job.
+        title = "TJ360 TEST JOB - please ignore"
+        rows = _get_all("/wp/v2/job-listings?status=pending,draft,preview,private&context=edit&_fields=id,status,title&orderby=date&order=desc", max_pages=1)
+        hits = [r for r in rows if ((r.get("title") or {}).get("raw") or "").strip() == title]
+        log(f"newest non-public jobs: {[(r['id'], r['status'], (r.get('title') or {}).get('raw')) for r in rows[:8]]}")
+        for r in hits:
+            try:
+                m, _ = _req("GET", f"/wp/v2/job-listings/{r['id']}?context=edit&_fields=id,meta")
+            except Exception:  # noqa: BLE001
+                m = {}
+            if args.dry_run:
+                log(f"[DRY RUN] would delete test job {r['id']} ({r['status']})")
+                continue
+            _req("DELETE", f"/wp/v2/job-listings/{r['id']}?force=true")
+            log(f"deleted test job {r['id']} ({r['status']})")
+        if not hits:
+            log("no test job found")
+        return
     if step == "selfserve-scan":
         # Read-only: what the site already has for employers posting jobs themselves.
         out = {"pages_with_form": [], "plugins": [], "settings": {}}
