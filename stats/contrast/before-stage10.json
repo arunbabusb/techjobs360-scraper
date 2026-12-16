@@ -1,6 +1,6 @@
 {
  "label": "before-stage10",
- "taken_at": "2026-12-15T21:50:05Z",
+ "taken_at": "2026-12-16T02:26:25Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -27,25 +27,47 @@
    "low_contrast": []
   },
   "job-desktop": {
-   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": []
+   "low_contrast": [
+    {
+     "where": "div.job_description > p > a",
+     "text": "Apply on Snowflake →",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 17,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
   },
   "job-phone": {
-   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": []
+   "low_contrast": [
+    {
+     "where": "div.job_description > p > a",
+     "text": "Apply on Snowflake →",
+     "fg": "#16a34a",
+     "bg": "#ffffff",
+     "ratio": 3.3,
+     "size": 16.5,
+     "weight": 600,
+     "need": 4.5
+    }
+   ]
   },
   "guide-desktop": {
-   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
   },
   "guide-phone": {
-   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []

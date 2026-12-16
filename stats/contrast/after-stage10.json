@@ -1,6 +1,6 @@
 {
  "label": "after-stage10",
- "taken_at": "2026-12-15T21:51:21Z",
+ "taken_at": "2026-12-16T02:27:40Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -27,25 +27,25 @@
    "low_contrast": []
   },
   "job-desktop": {
-   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
   },
   "job-phone": {
-   "url": "https://www.techjobs360.com/job/digital-design-engineer-at-intel/",
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
   },
   "guide-desktop": {
-   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
   },
   "guide-phone": {
-   "url": "https://www.techjobs360.com/cloud-engineer-roadmap-from-basics-to-aws-or-azure-certification/",
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
    "status": 200,
    "contrast_css": true,
    "low_contrast": []
