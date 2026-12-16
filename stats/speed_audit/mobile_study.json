@@ -1,0 +1,3259 @@
+[
+ {
+  "url": "https://www.techjobs360.com/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 8,
+    "blocked": [
+     {
+      "el": "a",
+      "text": "Product Management Director, AI SRE and Event Inte",
+      "covered_by": "notification_title < notification_body < popup_notification#webpushr-card-notification < popup_notifications_wrapper.theme-Light",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Techjobs360 139x24",
+     "Search jobs 22x40"
+    ],
+    "small_count": 2,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a right=485",
+     "a right=582",
+     "a right=732"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 10,
+    "blocked": [
+     {
+      "el": "a",
+      "text": "Staff Product Designer, Equities & Options",
+      "covered_by": "popup_notification#webpushr-card-notification < popup_notifications_wrapper.theme-Light < div#webpushr-notification-card-wrapper.show-webpushr-notification-card < body.home.wp-singular.page-template-default",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "India 30x16",
+     "Remote 49x16",
+     "QA Engineer 119x23",
+     "Bengaluru, India 102x16",
+     "Bellevue, WA, United States 175x16",
+     "Remote - United States only 175x16"
+    ],
+    "small_count": 6,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a right=485",
+     "a right=582",
+     "a right=732"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [
+     {
+      "el": "a",
+      "text": "Senior Product Manager \u2013 Card Readers",
+      "covered_by": "notification_title < notification_body < popup_notification#webpushr-card-notification < popup_notifications_wrapper.theme-Light",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "QA Engineer 119x23",
+     "Bengaluru, India 102x16",
+     "Bellevue, WA, United States 175x16",
+     "Remote - United States only 175x16",
+     "Bengaluru, Karnataka 135x16",
+     "Dublin, Ireland 90x16",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 7,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a right=485",
+     "a right=582",
+     "a right=732"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 12,
+    "blocked": [
+     {
+      "el": "a.google_map_link",
+      "text": "Bengaluru, Karnataka, India, APAC",
+      "covered_by": "span < div#google-anno-sa < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "absolute",
+      "z": "auto"
+     },
+     {
+      "el": "a",
+      "text": "Staff Product Manager, AI Custom Models",
+      "covered_by": "popup_notification#webpushr-card-notification < popup_notifications_wrapper.theme-Light < div#webpushr-notification-card-wrapper.show-webpushr-notification-card < body.home.wp-singular.page-template-default",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Principal Product Manager 255x23",
+     "Remote 49x16",
+     "Remote 49x16",
+     "Bangalore, Karnataka 135x16",
+     "Remote 49x16",
+     "Engineering Manager 205x23",
+     "Bengaluru, Karnataka, India, A 218x16",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 8,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a right=485",
+     "a right=582",
+     "a right=732"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 9,
+    "blocked": [
+     {
+      "el": "a.google-anno",
+      "text": "Career",
+      "covered_by": "span < span < div#google-anno-sa < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a",
+      "text": "All career news \u2192",
+      "covered_by": "div#webpushr-notification-card-wrapper.show-webpushr-notification-card < body.home.wp-singular.page-template-default < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "fixed",
+      "z": "2147483644"
+     }
+    ],
+    "small": [
+     "M\u00fcnchen, Germany 123x16",
+     "Career 110x25",
+     "All career news \u2192 155x27",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 4,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a right=485",
+     "a right=582",
+     "a right=732"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Search jobs",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Remote jobs",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/remote-tech-jobs/"
+   },
+   {
+    "target": "Software",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/software-engineering/"
+   },
+   {
+    "target": "Data & AI",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/data-science-ai/"
+   },
+   {
+    "target": "Freshers",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/off-campus-drives-2026/"
+   },
+   {
+    "target": "Product Management Director, AI SRE and Event Intelligence",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/"
+   },
+   {
+    "target": "India",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Senior Fullstack Engineer, Growth / AI",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/senior-fullstack-engineer-growth-ai-at-postscript/"
+   },
+   {
+    "target": "Remote",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "QA Engineer",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/qa-engineer-at-wabtec/"
+   },
+   {
+    "target": "Bengaluru, India",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Software Engineering Manager \u2013 Storage",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/"
+   },
+   {
+    "target": "Bellevue, WA, United States",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Staff Product Designer, Equities & Options",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/staff-product-designer-equities-options-at-coinbase/"
+   }
+  ]
+ },
+ {
+  "url": "https://www.techjobs360.com/jobs/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 18,
+    "blocked": [],
+    "small": [
+     "Techjobs360 120x22",
+     "Search jobs 22x40",
+     "Home 37x16",
+     "RSS 37x21"
+    ],
+    "small_count": 4,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [],
+    "small": [
+     "RSS 37x21",
+     "India 30x16",
+     "Remote 49x16",
+     "QA Engineer 117x23",
+     "Bengaluru, India 101x16",
+     "Bellevue, WA, United States 174x16"
+    ],
+    "small_count": 6,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [
+     {
+      "el": "a.google_map_link",
+      "text": "Bengaluru, Karnataka",
+      "covered_by": "span.google-anno-sa-qtx.google-anno-skip < span < div#google-anno-sa < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Remote 49x16",
+     "QA Engineer 117x23",
+     "Bengaluru, India 101x16",
+     "Bellevue, WA, United States 174x16",
+     "Remote - United States only 173x16",
+     "Bengaluru, Karnataka 134x16",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 7,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 12,
+    "blocked": [
+     {
+      "el": "a.google_map_link",
+      "text": "Bengaluru, Karnataka, India, APAC",
+      "covered_by": "span < div#google-anno-sa < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "absolute",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Remote 49x16",
+     "Principal Product Manager 250x23",
+     "Remote 49x16",
+     "Remote 49x16",
+     "Bangalore, Karnataka 134x16",
+     "Remote 49x16",
+     "Engineering Manager 201x23",
+     "Bengaluru, Karnataka, India, A 216x16",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 9,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 15,
+    "blocked": [
+     {
+      "el": "a.google_map_link",
+      "text": "M\u00fcnchen, Germany",
+      "covered_by": "span < div#google-anno-sa < html.tj-ms-on.wf-plusjakartasans-n4-active.wf-active",
+      "pos": "absolute",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "M\u00fcnchen, Germany 122x16",
+     "2 9x17",
+     "3 9x17",
+     "4 9x17",
+     "155 26x17",
+     "156 26x17",
+     "157 26x17",
+     "\u2192 15x17",
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 9,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Search jobs",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "All Regions",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "select2-selection select2-selection--multiple",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "RSS",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/?feed=job_feed&job_types=contract%2Cfreelance%2Cfresher%2Cfull-time%2Cinternship%2Cpart-time%2Cremote%2Ctemporary%2Cwalk-in-drive&search_location&job_categories&search_keywords&author"
+   },
+   {
+    "target": "Product Management Director, AI SRE and Event Intelligence",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "India",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Senior Fullstack Engineer, Growth / AI",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/senior-fullstack-engineer-growth-ai-at-postscript/"
+   },
+   {
+    "target": "Remote",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "QA Engineer",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/qa-engineer-at-wabtec/"
+   },
+   {
+    "target": "Bengaluru, India",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Software Engineering Manager \u2013 Storage",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/"
+   },
+   {
+    "target": "Bellevue, WA, United States",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Staff Product Designer, Equities & Options",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/staff-product-designer-equities-options-at-coinbase/"
+   },
+   {
+    "target": "Remote - United States only",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [],
+    "small": [
+     "Techjobs360 120x22",
+     "Search jobs 22x40",
+     "Home 37x16",
+     "Editorial Standards \u2192 135x16"
+    ],
+    "small_count": 4,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "span.current right=537",
+     "span right=537"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 2,
+    "blocked": [
+     {
+      "el": "a",
+      "text": "Job details",
+      "covered_by": "div.tj360-sticky-title < div.tj360-sticky-info < div#tj360-sticky-apply.tj360-sticky-apply-bar.google-anno-skip.is-visible < div.entry-content",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Job details 86x18"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "span.current right=537",
+     "span right=537"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [],
+    "small": [
+     "Job details 86x18",
+     "Job description from Salesforc 250x18",
+     "Skills that usually matter 193x18",
+     "How to prepare for the intervi 250x18",
+     "Take-home pay example 188x18",
+     "Questions and how to apply 218x18"
+    ],
+    "small_count": 6,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "span.current right=537",
+     "span right=537"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 2,
+    "blocked": [],
+    "small": [
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "span.current right=537",
+     "span right=537"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 2,
+    "blocked": [],
+    "small": [
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "span.current right=537",
+     "span right=537"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     "#job-manager-job-dashboard table tr:focus ul.job-dashboard-actions, #job-manager-job-dashboard table",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Search jobs",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "63",
+    "outcome": "error Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+   },
+   {
+    "target": "Apply now",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Job details",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-specs"
+   },
+   {
+    "target": "Job description from Salesforce",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-description"
+   },
+   {
+    "target": "Skills that usually matter",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-stack"
+   },
+   {
+    "target": "How to prepare for the interview",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-interview"
+   },
+   {
+    "target": "Take-home pay example",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-salary"
+   },
+   {
+    "target": "Questions and how to apply",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/#section-faq"
+   },
+   {
+    "target": "Apply Now \u2192",
+    "outcome": "changed",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 6,
+    "blocked": [],
+    "small": [
+     "Techjobs360 120x22",
+     "Search jobs 22x40",
+     "Home 37x16",
+     "Annual CTC (\u20b9) 314x22"
+    ],
+    "small_count": 4,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 14,
+    "blocked": [],
+    "small": [
+     "Annual CTC (\u20b9) 314x22",
+     "4 L 46x32",
+     "6 L 46x32",
+     "10 L 55x32",
+     "15 L 55x32",
+     "25 L 55x32",
+     "50 L 55x32",
+     "Basic pay % of fixed pay 314x22",
+     "City type for HRA 314x22",
+     "Provident fund (PF) 314x22",
+     "Professional tax \u20b9 a year 314x22",
+     "Tax regime 314x22"
+    ],
+    "small_count": 12,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 9,
+    "blocked": [],
+    "small": [
+     "Basic pay % of fixed pay 314x22",
+     "City type for HRA 314x22",
+     "Provident fund (PF) 314x22",
+     "Professional tax \u20b9 a year 314x22",
+     "Tax regime 314x22"
+    ],
+    "small_count": 5,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 1,
+    "blocked": [],
+    "small": [
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 2,
+    "blocked": [],
+    "small": [
+     "Close shopping anchor 20x20"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".wp-lightbox-container:has(img:hover) button",
+     ".wp-lightbox-container button:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Search jobs",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "4 L",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "6 L",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "10 L",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "15 L",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "25 L",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "50 L",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "\u20b9 INR",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "$ USD",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "\u20ac EUR",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "\u00a3 GBP",
+    "outcome": "changed",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.techjobs360.com/category/software-engineering/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [],
+    "small": [
+     "Techjobs360 120x22",
+     "Search jobs 22x40",
+     "Home 42x15",
+     "Jobs 31x15",
+     "Analytics Engineer II 186x19"
+    ],
+    "small_count": 5,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a.tj360c-filter right=549",
+     "a.tj360c-filter right=688",
+     "a.tj360c-filter right=898"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 8,
+    "blocked": [],
+    "small": [],
+    "small_count": 0,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a.tj360c-filter right=549",
+     "a.tj360c-filter right=688",
+     "a.tj360c-filter right=898"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 9,
+    "blocked": [],
+    "small": [],
+    "small_count": 0,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a.tj360c-filter right=549",
+     "a.tj360c-filter right=688",
+     "a.tj360c-filter right=898"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 6,
+    "blocked": [
+     {
+      "el": "a.tj360c-btn",
+      "text": "View and apply",
+      "covered_by": "a.tj360c-filter.is-current < nav.tj360c-filters < div.google-anno-skip.tj360c.google-anno-skip < div.container",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Staff Engineer, Software 219x19"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a.tj360c-filter right=549",
+     "a.tj360c-filter right=688",
+     "a.tj360c-filter right=898"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 9,
+    "blocked": [
+     {
+      "el": "a.tj360c-btn",
+      "text": "View and apply",
+      "covered_by": "nav.tj360c-filters < div.google-anno-skip.tj360c.google-anno-skip < div.container < div#content.site-content",
+      "pos": "sticky",
+      "z": "40"
+     }
+    ],
+    "small": [],
+    "small_count": 0,
+    "overflow": [
+     "div.nav-top right=824",
+     "div.google-anno-skip.site-branding right=804",
+     "div.site-logo right=482",
+     "a.custom-logo-link right=482",
+     "img.custom-logo.entered right=472",
+     "div.site-title-wrap right=804",
+     "p.site-title right=804",
+     "a right=629",
+     "p.site-description right=804",
+     "a.tj360c-filter right=549",
+     "a.tj360c-filter right=688",
+     "a.tj360c-filter right=898"
+    ],
+    "hover_reveal_rules": [
+     ".entry-content a.tj360-cta-btn:hover, .entry-content a.tj360-btn:hover, .entry-content a.tj-apply-bt",
+     ".post-thumbnail:hover img",
+     "article.post.type-post:hover",
+     ".portfolio-item-inner:hover .portfolio-text-holder",
+     ".owl-carousel .owl-video-play-icon:hover",
+     "form.search-form input.search-submit:hover",
+     ".secondary-nav ul li:hover > .sub-menu, .secondary-nav ul li.hover > .sub-menu",
+     ".main-navigation ul li:focus > ul, .main-navigation ul li:hover > ul, .main-navigation ul li.hover >",
+     ".video-banner #wp-custom-header .wp-custom-header-video-button:hover::before",
+     ".widget_raratheme_client_logo_widget .image-holder:not(.black-wihte) a:hover",
+     ".error404 .error-404 .search-form .search-submit:hover",
+     ".header-t .container .secondary-nav ul li:hover > ul",
+     ".header-t .container .secondary-nav ul ul li:hover > ul",
+     ".wp-block-search__button:hover",
+     "popup_poweredby, popup_poweredby a, popup_poweredby a:hover, popup_poweredby a:active, popup_powered",
+     ".webpushr-subscribed prompticon3:hover, .webpushr-subscribed .promptBellLarge",
+     "prompticon3:hover prompttitle3"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Search jobs",
+    "outcome": "changed",
+    "to": ""
+   },
+   {
+    "target": "Software Engineering",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Remote Tech Jobs",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/remote-tech-jobs/"
+   },
+   {
+    "target": "Bangalore Tech Jobs",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/bangalore-tech-jobs/"
+   },
+   {
+    "target": "MNC Tech Jobs",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/mnc-tech-jobs/"
+   },
+   {
+    "target": "Off-Campus Drives 2026",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/off-campus-drives-2026/"
+   },
+   {
+    "target": "Hyderabad Tech Jobs",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/hyderabad-tech-jobs/"
+   },
+   {
+    "target": "Data Science & AI",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/category/data-science-ai/"
+   },
+   {
+    "target": "Analytics Engineer II",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/analytics-engineer-ii-at-6sense/"
+   },
+   {
+    "target": "View and apply",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/analytics-engineer-ii-at-6sense/"
+   },
+   {
+    "target": "Emb C++ Linux Developer EBH",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/emb_c_linux_-developer_ebh-at-boschgroup/"
+   },
+   {
+    "target": "Full-Stack Automation Developer:",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/full-stack-automation-developer-at-boschgroup/"
+   },
+   {
+    "target": "76",
+    "outcome": "error Page.evaluate: Execution context was destroyed, most likely because of a navigation"
+   },
+   {
+    "target": "Senior Expert/ Senior Developer",
+    "outcome": "navigated",
+    "to": "https://www.techjobs360.com/job/senior-expert-senior-developer-at-boschgroup/"
+   }
+  ]
+ },
+ {
+  "url": "https://www.avoltium.in/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [
+     {
+      "el": "a.btn.btn-volt",
+      "text": "Book a 1-hour expert call",
+      "covered_by": "button#cookieadmin_customize_button.cookieadmin_btn.cookieadmin_customize_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.btn.btn-line",
+      "text": "Read the engineering guides",
+      "covered_by": "div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.home.wp-singular.page-template-default",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 6,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "a.btn.btn-line",
+      "text": "Read the engineering guides",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Go",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "News",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Policy & Markets",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Deals & Investment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Technical Guides",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Electrolyser Technology",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Balance of Plant",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Hydrogen Economics",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Pumps",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Valves",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Water Treatment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Testing & Quality",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Tools & Standards",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Learn",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.avoltium.in/2026/12/11/ai-engineering-basics-lesson-1-what-an-ai-engineer-does/",
+  "js_errors": [
+   "Unexpected token '.'"
+  ],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 14,
+    "blocked": [
+     {
+      "el": "a.tdb-author-photo",
+      "text": "",
+      "covered_by": "p#cookieadmin_notice_title < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.wp-singular.post-template-default.single",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.tdb-author-name",
+      "text": "Arun - Chief Engineer",
+      "covered_by": "p#cookieadmin_notice_title < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.wp-singular.post-template-default.single",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.td-social-sharing-button.td-social-sharing-button-js.td-social-network",
+      "text": "",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.td-social-sharing-button.td-social-sharing-button-js.td-social-network",
+      "text": "",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.td-social-sharing-button.td-social-sharing-button-js.td-social-network",
+      "text": "",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "a.td-social-sharing-button.td-social-sharing-button-js.td-social-network",
+      "text": "",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Home 30x13",
+     "AI for Engineering 93x13",
+     "AI Courses 52x13",
+     "A 26x20",
+     "Arun - Chief Engineer 157x30",
+     "Powered by 348x17"
+    ],
+    "small_count": 6,
+    "overflow": [
+     "thead right=565",
+     "tr right=565",
+     "th right=433",
+     "th right=565",
+     "tbody right=565",
+     "tr right=565",
+     "td right=433",
+     "td right=565",
+     "sup right=501",
+     "tr right=565",
+     "td right=433",
+     "td right=565"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "thead right=565",
+     "tr right=565",
+     "th right=433",
+     "th right=565",
+     "tbody right=565",
+     "tr right=565",
+     "td right=433",
+     "td right=565",
+     "sup right=501",
+     "tr right=565",
+     "td right=433",
+     "td right=565"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 6,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "thead right=565",
+     "tr right=565",
+     "th right=433",
+     "th right=565",
+     "tbody right=565",
+     "tr right=565",
+     "td right=433",
+     "td right=565",
+     "sup right=501",
+     "tr right=565",
+     "td right=433",
+     "td right=565"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "thead right=565",
+     "tr right=565",
+     "th right=433",
+     "th right=565",
+     "tbody right=565",
+     "tr right=565",
+     "td right=433",
+     "td right=565",
+     "sup right=501",
+     "tr right=565",
+     "td right=433",
+     "td right=565"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "thead right=565",
+     "tr right=565",
+     "th right=433",
+     "th right=565",
+     "tbody right=565",
+     "tr right=565",
+     "td right=433",
+     "td right=565",
+     "sup right=501",
+     "tr right=565",
+     "td right=433",
+     "td right=565"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Go",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "News",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Policy & Markets",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Deals & Investment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Technical Guides",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Electrolyser Technology",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Balance of Plant",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Hydrogen Economics",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Pumps",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Valves",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Water Treatment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Testing & Quality",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Tools & Standards",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Learn",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.avoltium.in/pump-power-calculator/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [
+     {
+      "el": "button.avp-btn.avp-main",
+      "text": "Save as PDF",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "button.avp-btn",
+      "text": "Print",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "button.avp-btn",
+      "text": "Copy link with my inputs",
+      "covered_by": "div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.wp-singular.page-template-default.page < html.td-md-is-android.td-md-is-chrome",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Flow rate",
+      "covered_by": "button#cookieadmin_reject_button.cookieadmin_btn.cookieadmin_reject_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Total head",
+      "covered_by": "div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.wp-singular.page-template-default.page < html.td-md-is-android.td-md-is-chrome",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Home 35x17",
+     "Flow rate 294x20",
+     "Total head 294x20",
+     "Powered by 348x17"
+    ],
+    "small_count": 4,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 11,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Motor efficiency (%)",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Motor margin",
+      "covered_by": "button#cookieadmin_customize_button.cookieadmin_btn.cookieadmin_customize_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Operating hours per year",
+      "covered_by": "div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left < body.wp-singular.page-template-default.page < html.td-md-is-android.td-md-is-chrome",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Total head 294x20",
+     "Liquid density (kg/m\u00b3) 294x20",
+     "Pump efficiency (%) 294x20",
+     "Motor efficiency (%) 294x20",
+     "Motor margin 294x20",
+     "Operating hours per year 294x20",
+     "Powered by 348x17"
+    ],
+    "small_count": 7,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 9,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "label",
+      "text": "Operating hours per year",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Operating hours per year 294x20",
+     "Electricity price per kWh 294x20",
+     "Powered by 348x17"
+    ],
+    "small_count": 3,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 5,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Go",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "News",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Policy & Markets",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Deals & Investment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Technical Guides",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Electrolyser Technology",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Balance of Plant",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Hydrogen Economics",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Pumps",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Valves",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Water Treatment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Testing & Quality",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Tools & Standards",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Learn",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   }
+  ]
+ },
+ {
+  "url": "https://www.avoltium.in/free-courses/",
+  "js_errors": [],
+  "positions": [
+   {
+    "y": 0,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 6,
+    "blocked": [],
+    "small": [
+     "Home 35x17",
+     "Powered by 348x17"
+    ],
+    "small_count": 2,
+    "overflow": [
+     "table right=503",
+     "tbody right=502",
+     "tr right=502",
+     "th right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 700,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "a.sc",
+      "text": "60 FREE COURSES\nAerospace\nAerodynamics, flight mec",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "table right=503",
+     "tbody right=502",
+     "tr right=502",
+     "th right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 1500,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 8,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "a.sc",
+      "text": "60 FREE COURSES\nComputer science & IT\nProgramming,",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "table right=503",
+     "tbody right=502",
+     "tr right=502",
+     "th right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 2600,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "a.go",
+      "text": "Open the course \u2192",
+      "covered_by": "button#cookieadmin_accept_button.cookieadmin_btn.cookieadmin_accept_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "table right=503",
+     "tbody right=502",
+     "tr right=502",
+     "th right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   },
+   {
+    "y": 4000,
+    "scrollWidth": 412,
+    "vw": 412,
+    "links_in_view": 7,
+    "blocked": [
+     {
+      "el": "a.tdb-logo-a",
+      "text": "Avoltium home",
+      "covered_by": "div.vc_column.tdi_25.wpb_column < div.vc_row.tdi_19.wpb_row < div#tdi_18.tdc-row < div.tdc_zone.tdi_17.wpb_row",
+      "pos": "relative",
+      "z": "auto"
+     },
+     {
+      "el": "a.go",
+      "text": "Open the course \u2192",
+      "covered_by": "p#cookieadmin_notice < div.cookieadmin_notice_con < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom.cookieadmin_left",
+      "pos": "static",
+      "z": "auto"
+     }
+    ],
+    "small": [
+     "Powered by 348x17"
+    ],
+    "small_count": 1,
+    "overflow": [
+     "table right=503",
+     "tbody right=502",
+     "tr right=502",
+     "th right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502",
+     "tr right=502",
+     "td right=502"
+    ],
+    "hover_reveal_rules": [
+     ".socialfeeds-carousel-btn:hover",
+     ".socialfeeds-dot.active, .socialfeeds-dot:hover",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-a",
+     ".td-affix .tdm-header-menu-btns .tdm-btn-style4:hover .tdm-button-b",
+     ".tds-button1:hover::before",
+     ".tds-button2:hover::after",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-xlg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-lg-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-md-wrap .tdm-button-b",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-a",
+     ".tds-button4:hover.tdm-btn-sm-wrap .tdm-button-b",
+     ".tds-button7:hover::before",
+     ".sf-menu li:hover",
+     ".td-module-thumb:hover .td-admin-edit",
+     ".td-category a:hover",
+     ".tagdiv-small-theme-menu .menu-item-has-children:hover > ul",
+     "#td-mobile-nav .td-register-section .td-login-register-link a:hover::before",
+     ".td-subcat-filter .td-subcat-dropdown:hover ul",
+     ".td-h-effect-up-shadow .td_module_wrap:hover .entry-thumb, .td-h-effect-up-shadow.td_module_wrap:hov",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-empty, .td_module_flex_2 .tdb-favorite:hover ",
+     ".td_module_flex_1 .tdb-favorite:hover .td-favorite-ico-full, .td_module_flex_2 .tdb-favorite:hover .",
+     ".mfp-close:hover, .mfp-close:focus",
+     ".mfp-arrow:hover, .mfp-arrow:focus",
+     ".mfp-content #register-link:hover::before",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-tooltip",
+     ".td-scroll-up[data-style=\"style2\"]:hover .td-scroll-up-progress-circle",
+     ".td-vm-wrap .td-vm-close:hover"
+    ]
+   }
+  ],
+  "taps": [
+   {
+    "target": "Go",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "News",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Policy & Markets",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Deals & Investment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Technical Guides",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Electrolyser Technology",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Balance of Plant",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Hydrogen Economics",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Pumps",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Valves",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Water Treatment",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Testing & Quality",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Tools & Standards",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   },
+   {
+    "target": "Learn",
+    "outcome": "NOTHING on 1st tap; 2nd tap nothing",
+    "to": ""
+   }
+  ]
+ }
+]

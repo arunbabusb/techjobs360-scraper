@@ -1,0 +1,438 @@
+{
+ "lh_avoltium_in_2026_12_11_ai_engineering_basics_lesson_1_what_a_desktop": {
+  "score": 74.5,
+  "fcp": 1.9,
+  "lcp": 2.41,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 2.69,
+  "bytes": 1575.2,
+  "url": "https://www.avoltium.in/2026/12/11/ai-engineering-basics-lesson-1-what-an-ai-engineer-does/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    87
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    303
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    87
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700,300&display=swap&ver=12.7.9",
+    216
+   ]
+  ],
+  "unused_css_kb": 82,
+  "unused_js_kb": 378
+ },
+ "lh_avoltium_in_2026_12_11_ai_engineering_basics_lesson_1_what_a_mobile": {
+  "score": 48.5,
+  "fcp": 6.4,
+  "lcp": 8.88,
+  "tbt": 439.25,
+  "cls": 0.0,
+  "si": 6.94,
+  "bytes": 1544.18,
+  "url": "https://www.avoltium.in/2026/12/11/ai-engineering-basics-lesson-1-what-an-ai-engineer-does/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    1500
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    150
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    450
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/e034deaadbc8bc35ab899706348e0a1a.css?ver=b372c",
+    300
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700,300&display=swap&ver=12.7.9",
+    790
+   ]
+  ],
+  "unused_css_kb": 82,
+  "unused_js_kb": 377
+ },
+ "lh_avoltium_in__desktop": {
+  "score": 77.5,
+  "fcp": 1.95,
+  "lcp": 2.25,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 2.35,
+  "bytes": 608.27,
+  "url": "https://www.avoltium.in/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    80
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700,300&display=swap&ver=12.7.9",
+    238
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=optional",
+    52
+   ]
+  ],
+  "unused_css_kb": 93,
+  "unused_js_kb": 61
+ },
+ "lh_avoltium_in__mobile": {
+  "score": 73.0,
+  "fcp": 3.56,
+  "lcp": 4.97,
+  "tbt": 15.5,
+  "cls": 0.0,
+  "si": 5.15,
+  "bytes": 619.79,
+  "url": "https://www.avoltium.in/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    600
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    150
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/e034deaadbc8bc35ab899706348e0a1a.css?ver=b372c",
+    300
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/71ec8901805292dcde245d1b38e7457e.css?ver=f8fd1",
+    150
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700,300&display=swap&ver=12.7.9",
+    785
+   ],
+   [
+    "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=optional",
+    161
+   ]
+  ],
+  "unused_css_kb": 82,
+  "unused_js_kb": 61
+ },
+ "lh_avoltium_in_free_courses__desktop": {
+  "score": 59.5,
+  "fcp": 1.87,
+  "lcp": 2.73,
+  "tbt": 5.25,
+  "cls": 0.41,
+  "si": 3.29,
+  "bytes": 1290.23,
+  "url": "https://www.avoltium.in/free-courses/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    80
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    280
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    80
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/e034deaadbc8bc35ab899706348e0a1a.css?ver=b372c",
+    80
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700&display=swap&ver=12.7.9",
+    238
+   ]
+  ],
+  "unused_css_kb": 94,
+  "unused_js_kb": 374
+ },
+ "lh_avoltium_in_free_courses__mobile": {
+  "score": 26.0,
+  "fcp": 6.89,
+  "lcp": 9.16,
+  "tbt": 353.25,
+  "cls": 1.0,
+  "si": 6.89,
+  "bytes": 1252.76,
+  "url": "https://www.avoltium.in/free-courses/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    1135
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    378
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    757
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700&display=swap&ver=12.7.9",
+    785
+   ]
+  ],
+  "unused_css_kb": 82,
+  "unused_js_kb": 329
+ },
+ "lh_avoltium_in_pump_power_calculator__desktop": {
+  "score": 66.0,
+  "fcp": 2.61,
+  "lcp": 3.47,
+  "tbt": 0.0,
+  "cls": 0.01,
+  "si": 2.89,
+  "bytes": 1419.45,
+  "url": "https://www.avoltium.in/pump-power-calculator/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    280
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    120
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/e034deaadbc8bc35ab899706348e0a1a.css?ver=b372c",
+    80
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    80
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700&display=swap&ver=12.7.9",
+    241
+   ]
+  ],
+  "unused_css_kb": 93,
+  "unused_js_kb": 327
+ },
+ "lh_avoltium_in_pump_power_calculator__mobile": {
+  "score": 50.0,
+  "fcp": 7.67,
+  "lcp": 11.24,
+  "tbt": 342.0,
+  "cls": 0.03,
+  "si": 7.67,
+  "bytes": 1389.95,
+  "url": "https://www.avoltium.in/pump-power-calculator/",
+  "render_blocking": [
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/da66f631e4f4345d1a6728458e6c1f1d.css?ver=40b6b",
+    150
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/4329c25c30bdb0e7fa5f160511b5433d.css?ver=97e26",
+    2250
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/c80cb54a7b75011c2390cb363f7d7b14.css?ver=ed62b",
+    750
+   ],
+   [
+    "https://www.avoltium.in/wp-content/litespeed/css/e034deaadbc8bc35ab899706348e0a1a.css?ver=b372c",
+    600
+   ],
+   [
+    "https://fonts.googleapis.com/css?family=Merriweather+Sans:400,300,700,900|Open+Sans:400,600,700,300,900|Roboto:400,600,700,300,900|Merriweather%20Sans:400,900,700&display=swap&ver=12.7.9",
+    789
+   ]
+  ],
+  "unused_css_kb": 82,
+  "unused_js_kb": 329
+ },
+ "lh_techjobs360_com__desktop": {
+  "score": 99.0,
+  "fcp": 0.58,
+  "lcp": 0.76,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 0.58,
+  "bytes": 392.2,
+  "url": "https://www.techjobs360.com/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/1dfb1ae5f094030e87b40775f1786d73.css?ver=b618c",
+    58
+   ]
+  ],
+  "unused_css_kb": 59,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com__mobile": {
+  "score": 80.5,
+  "fcp": 3.26,
+  "lcp": 4.07,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 3.29,
+  "bytes": 353.48,
+  "url": "https://www.techjobs360.com/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/1dfb1ae5f094030e87b40775f1786d73.css?ver=b618c",
+    1230
+   ]
+  ],
+  "unused_css_kb": 59,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_in_hand_salary_calculator__desktop": {
+  "score": 98.0,
+  "fcp": 0.66,
+  "lcp": 1.09,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 0.66,
+  "bytes": 336.2,
+  "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/476ca4eb1128468b15c73f303fe4b41a.css?ver=b618c",
+    57
+   ],
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/js/2683db112f283991193b98d53d1f5cdd.js?ver=9cc0b",
+    205
+   ],
+   [
+    "https://www.techjobs360.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    156
+   ]
+  ],
+  "unused_css_kb": 49,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_in_hand_salary_calculator__mobile": {
+  "score": 90.5,
+  "fcp": 2.26,
+  "lcp": 3.05,
+  "tbt": 0.0,
+  "cls": 0.01,
+  "si": 3.29,
+  "bytes": 333.66,
+  "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/476ca4eb1128468b15c73f303fe4b41a.css?ver=b618c",
+    967
+   ],
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/js/2683db112f283991193b98d53d1f5cdd.js?ver=9cc0b",
+    967
+   ],
+   [
+    "https://www.techjobs360.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    487
+   ]
+  ],
+  "unused_css_kb": 39,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_job_product_management_director_ai_sre_and_e_desktop": {
+  "score": 98.0,
+  "fcp": 0.68,
+  "lcp": 1.05,
+  "tbt": 0.0,
+  "cls": 0.0,
+  "si": 0.85,
+  "bytes": 438.45,
+  "url": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-includes/js/dist/hooks.min.js",
+    170
+   ],
+   [
+    "https://www.techjobs360.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    170
+   ],
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/2ec1d6726c1c8d35c5279083241d44ee.css?ver=b618c",
+    65
+   ]
+  ],
+  "unused_css_kb": 49,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_job_product_management_director_ai_sre_and_e_mobile": {
+  "score": 84.0,
+  "fcp": 2.27,
+  "lcp": 4.12,
+  "tbt": 0.0,
+  "cls": 0.01,
+  "si": 2.65,
+  "bytes": 438.72,
+  "url": "https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/2ec1d6726c1c8d35c5279083241d44ee.css?ver=b618c",
+    990
+   ],
+   [
+    "https://www.techjobs360.com/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+    502
+   ],
+   [
+    "https://www.techjobs360.com/wp-includes/js/dist/hooks.min.js",
+    502
+   ]
+  ],
+  "unused_css_kb": 49,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_jobs__desktop": {
+  "score": 97.5,
+  "fcp": 0.65,
+  "lcp": 0.82,
+  "tbt": 0.0,
+  "cls": 0.08,
+  "si": 0.98,
+  "bytes": 428.16,
+  "url": "https://www.techjobs360.com/jobs/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/5b909ec839b2960c851e8324cff2f58d.css?ver=b618c",
+    60
+   ]
+  ],
+  "unused_css_kb": 49,
+  "unused_js_kb": 41
+ },
+ "lh_techjobs360_com_jobs__mobile": {
+  "score": 79.0,
+  "fcp": 1.92,
+  "lcp": 5.1,
+  "tbt": 0.0,
+  "cls": 0.01,
+  "si": 3.02,
+  "bytes": 422.82,
+  "url": "https://www.techjobs360.com/jobs/",
+  "render_blocking": [
+   [
+    "https://www.techjobs360.com/wp-content/litespeed/css/5b909ec839b2960c851e8324cff2f58d.css?ver=b618c",
+    658
+   ]
+  ],
+  "unused_css_kb": 49,
+  "unused_js_kb": 41
+ }
+}
