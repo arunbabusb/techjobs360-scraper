@@ -13,6 +13,8 @@ URLS = sys.argv[1:] or [
     "https://techjobs360.com/cv-builder/?cvnew=1",
     "https://techjobs360.com/in-hand-salary-calculator/",
     "https://avoltium.in/pump-power-calculator/",
+    "https://techjobs360.com/gratuity-calculator/",
+    "https://avoltium.in/lcoh-calculator/",
 ]
 OUT = Path("stats/print_test"); OUT.mkdir(parents=True, exist_ok=True)
 FAKE = """() => {
