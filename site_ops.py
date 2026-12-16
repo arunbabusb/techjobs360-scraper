@@ -3720,6 +3720,26 @@ def post_a_job(args):
         log(f"page 8 updated ({len(old)} -> {len(new)} chars), backup {bpath}")
         purge_cache(args)
         return
+    if step in ("jobs-order", "jobs-order-undo"):
+        # Arun said yes (16 Dec 2026): featured jobs first on the Jobs page, then newest.
+        rows, _ = _req("GET", "/wp/v2/pages?slug=jobs&context=edit&_fields=id,content")
+        pid, raw = rows[0]["id"], (rows[0].get("content") or {}).get("raw") or ""
+        frm, to = ('orderby="date"', 'orderby="featured"') if step == "jobs-order" else ('orderby="featured"', 'orderby="date"')
+        if raw.count("[jobs ") != 1 or frm not in raw:
+            log(f"jobs page {pid}: expected one [jobs] with {frm}; nothing changed")
+            sys.exit(1)
+        os.makedirs("backups/pages", exist_ok=True)
+        bpath = f"backups/pages/jobs-{datetime.now(timezone.utc).strftime('%Y-%m-%d')}.html"
+        if not os.path.exists(bpath):
+            with open(bpath, "w", encoding="utf-8") as f:
+                f.write(raw)
+        if args.dry_run:
+            log(f"[DRY RUN] would set {to} on jobs page {pid}")
+            return
+        _req("POST", f"/wp/v2/pages/{pid}", {"content": raw.replace(frm, to, 1)}, timeout=120)
+        log(f"jobs page {pid}: {frm} -> {to}, backup {bpath}")
+        purge_cache(args)
+        return
     if step in ("submit-checks", "submit-checks-off"):
         name = "TJ360 - employer job submission checks"
         code = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets", "job_submission.php"), encoding="utf-8").read()
