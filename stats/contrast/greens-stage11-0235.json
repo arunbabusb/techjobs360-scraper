@@ -1,0 +1,207 @@
+{
+ "label": "stage11-0235",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.single_job_listing > div.job_application.application > input.application_button.button | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.single_job_listing > div.job_application.application > input.application_button.button | background #16a34a": {
+     "prop": "background",
+     "colour": "#16a34a",
+     "text": ""
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "category-desktop": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  },
+  "category-phone": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  }
+ }
+}

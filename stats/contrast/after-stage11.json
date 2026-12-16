@@ -1,0 +1,78 @@
+{
+ "label": "after-stage11",
+ "taken_at": "2026-12-16T02:34:39Z",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/software-engineering-manager-storage-at-snowflake/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "contrast_css": true,
+   "low_contrast": []
+  }
+ }
+}
