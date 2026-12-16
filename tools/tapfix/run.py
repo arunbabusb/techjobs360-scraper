@@ -27,13 +27,13 @@ def off():
     ex = next((s for s in listing() if s['name'] == S.NAME), None)
     if ex:
         requests.put(f"{CS}/{ex['id']}", auth=AUTH, json={**{k: ex[k] for k in ('name', 'code', 'scope', 'priority')}, 'active': False}, timeout=120, headers=H); print('switched off', ex['id'])
-def shot(ctx, url):
+def shot(ctx, url, full=True):
     pg = ctx.new_page(); pg.route('**/*', lambda r: r.abort() if ADS.search(r.request.url) else r.continue_())
     resp = pg.goto(url, wait_until='load', timeout=120000); pg.wait_for_timeout(2000); pg.add_style_tag(content=FREEZE)
     h = pg.evaluate('document.documentElement.scrollHeight')
     for y in range(0, min(h, 14000), 700): pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(100)
     pg.evaluate('window.scrollTo(0,0)'); pg.wait_for_timeout(1200)
-    img = Image.open(io.BytesIO(pg.screenshot(full_page=True))).convert('RGB'); st = resp.status if resp else 0; pg.close(); return img, st
+    img = Image.open(io.BytesIO(pg.screenshot(full_page=full))).convert('RGB'); st = resp.status if resp else 0; pg.close(); return img, st
 def diff(a, b):
     return -1 if a.size != b.size else sum(1 for v in ImageChops.difference(a, b).convert('L').getdata() if v > 16)
 def taps(ctx, q):
@@ -63,9 +63,10 @@ def check():
         for phone in (False, True):
             ctx = br.new_context(**(dict(p.devices['Pixel 7']) if phone else {'viewport': {'width': 1366, 'height': 900}}), reduced_motion='reduce')
             for path in ('/', '/jobs/', '/category/software-engineering/', '/in-hand-salary-calculator/', '/cv-builder/'):
-                A = [shot(ctx, f'{SITE}{path}?tjfix=0&r={rnd}') for _ in range(2)]; B = [shot(ctx, f'{SITE}{path}?tjfix=1&r={rnd}') for _ in range(2)]
-                best = min(diff(a[0], b[0]) for a in A for b in B); noise = diff(A[0][0], A[1][0])
-                ok = B[0][1] == 200 and (best == 0 or (noise > 0 and best <= noise * 1.2))
+                full = path != '/'  # the home page's length changes from load to load, so compare its first screen
+                A = [shot(ctx, f'{SITE}{path}?tjfix=0&r={rnd}', full) for _ in range(3)]; B = [shot(ctx, f'{SITE}{path}?tjfix=1&r={rnd}', full) for _ in range(3)]
+                ds = [diff(a[0], b[0]) for a in A for b in B]; best = min([d for d in ds if d >= 0] or [-1]); noise = max(diff(A[0][0], A[1][0]), diff(A[0][0], A[2][0]))
+                ok = B[0][1] == 200 and best >= 0 and (best == 0 or (noise > 0 and best <= noise * 1.2))
                 print(json.dumps({'phone': phone, 'page': path, 'best_diff': best, 'noise': noise, 'ok': ok}))
                 if not ok: bad.append((phone, path))
             if phone:
