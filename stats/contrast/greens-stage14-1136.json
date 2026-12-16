@@ -1,0 +1,217 @@
+{
+ "label": "stage14-1136",
+ "pages": {
+  "home-desktop": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "home-phone": {
+   "url": "https://www.techjobs360.com/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-desktop": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "jobs-phone": {
+   "url": "https://www.techjobs360.com/jobs/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-desktop": {
+   "url": "https://www.techjobs360.com/job/lead-stress-engineer-piping-at-kbr/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "JOB OPENING"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "JOB OPENING"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "job-phone": {
+   "url": "https://www.techjobs360.com/job/lead-stress-engineer-piping-at-kbr/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | color #166534": {
+     "prop": "color",
+     "colour": "#166534",
+     "text": "JOB OPENING"
+    },
+    "div.tj360-pillar-article.google-anno-skip > div > span | background #dcfce7": {
+     "prop": "background",
+     "colour": "#dcfce7",
+     "text": "JOB OPENING"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-desktop": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "guide-phone": {
+   "url": "https://www.techjobs360.com/linkedin-profile-tips-that-get-recruiters-to-message-you/",
+   "status": 200,
+   "items": {
+    "div.entry-content > div.tj360-share-bar.tj360a-share.google-anno-skip > a.tj-btn-share-wa | background #0f7a5a": {
+     "prop": "background",
+     "colour": "#0f7a5a",
+     "text": "WhatsApp"
+    }
+   },
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-desktop": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "inhand-phone": {
+   "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-desktop": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "news-phone": {
+   "url": "https://www.techjobs360.com/career-news/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)",
+    "--tj360_one_green": "1"
+   }
+  },
+  "category-desktop": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  },
+  "category-phone": {
+   "url": "https://www.techjobs360.com/category/software-engineering/",
+   "status": 200,
+   "items": {},
+   "root_vars": {
+    "--tj-success": "#059669",
+    "--tj360_one_green": "1",
+    "--wp--preset--color--light-green-cyan": "#7bdcb5",
+    "--wp--preset--color--vivid-green-cyan": "#00d084",
+    "--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan": "linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%)"
+   }
+  }
+ }
+}

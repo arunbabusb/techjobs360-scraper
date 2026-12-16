@@ -1,6 +1,6 @@
 {
  "label": "before-stage14",
- "taken_at": "2026-12-16T09:13:39Z",
+ "taken_at": "2026-12-16T11:34:29Z",
  "pages": {
   "home-desktop": {
    "url": "https://www.techjobs360.com/",
@@ -54,35 +54,13 @@
    "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": [
-    {
-     "where": "div.tjp-bar > button.tjp-btn.tjp-main > span",
-     "text": "Save as PDF",
-     "fg": "#1e293b",
-     "bg": "#0a66c2",
-     "ratio": 2.57,
-     "size": 14,
-     "weight": 600,
-     "need": 4.5
-    }
-   ]
+   "low_contrast": []
   },
   "inhand-phone": {
    "url": "https://www.techjobs360.com/in-hand-salary-calculator/",
    "status": 200,
    "contrast_css": true,
-   "low_contrast": [
-    {
-     "where": "div.tjp-bar > button.tjp-btn.tjp-main > span",
-     "text": "Save as PDF",
-     "fg": "#1e293b",
-     "bg": "#0a66c2",
-     "ratio": 2.57,
-     "size": 14,
-     "weight": 600,
-     "need": 4.5
-    }
-   ]
+   "low_contrast": []
   },
   "news-desktop": {
    "url": "https://www.techjobs360.com/career-news/",
