@@ -1,0 +1,41 @@
+
+## https://www.techjobs360.com/
+ menu button found: 1 <button class="toggle-btn" aria-label="Open menu" data-toggle-target=".main-menu-modal" data-toggle-body-class="showing-main-menu-modal" aria-expanded="false" data-set-focus=".close-main-nav-toggle">
+
+ tap menu button, element under finger: span.toggle-bar < button.toggle-btn < nav#site-navigation.main-navigation < div.menu-wrap
+ menu open after 1 tap: True
+ after scroll: webpushr card shown: False | ad/anno boxes: ['INS -652px h412 pos static', 'INS 1272px h412 pos static', 'INS 5666px h412 pos static']
+ tap first job "Product Management Director, AI SRE and Event Inte": under finger = a < h2.entry-title < div.job-title-wrap < article.post-193508.job_listing; navigated: True -> https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-
+
+## https://www.techjobs360.com/jobs/
+ menu button found: 1 <button class="toggle-btn" aria-label="Open menu" data-toggle-target=".main-menu-modal" data-toggle-body-class="showing-main-menu-modal" aria-expanded="false" data-set-focus=".close-main-nav-toggle">
+
+ tap menu button, element under finger: span.toggle-bar < button.toggle-btn < nav#site-navigation.main-navigation < div.menu-wrap
+ menu open after 1 tap: True
+ after scroll: webpushr card shown: False | ad/anno boxes: ['google-anno-sa 709px h50 pos fixed']
+ tap first job "Product Management Director, AI SRE and Event Inte": under finger = a < h2.entry-title < div.job-title-wrap < article.post-193508.job_listing; navigated: True -> https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-
+
+## job page https://www.techjobs360.com/job/product-management-director-ai-sre-and-event-intelligence-at-salesforce/
+ tap "Apply now": under finger = a.tj-apply-top < div.tj-hero < div.single_job_listing < div.entry-content; url change False; scrolled 0px; new tabs 1 ['https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyder']
+ tap "Job details": under finger = a < li < ol < div; url change True; scrolled 689px; new tabs 1 ['https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyder']
+ tap "Job description": under finger = a < li < ol < div; url change True; scrolled 1885px; new tabs 1 ['https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyder']
+
+## https://www.avoltium.in/
+ cookie banner showing: True
+ cookie banner height px: 345 of 839
+ tap Reject All: under finger button#cookieadmin_reject_button.cookieadmin_btn.cookieadmin_reject_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom | banner gone: True
+ menu button found: 1 <span class="tdb-mobile-menu-button"><span class="tdb-mobile-menu-icon tdb-mobile-menu-icon-svg"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="
+ tap menu button: under finger path < svg < span.tdb-mobile-menu-icon.tdb-mobile-menu-icon-svg < span.tdb-mobile-menu-button
+ menu open after 1 tap: True
+ tap menu link "Learning paths": under finger a < div.av-mm-tiles < div.av-mm-top < div.td-mobile-content; navigated True -> https://www.avoltium.in/learning-paths/
+ sticky logo box after scroll: {'x': 16, 'y': 10, 'width': 380, 'height': 44}
+
+## https://www.avoltium.in/pump-power-calculator/
+ cookie banner showing: True
+ cookie banner height px: 345 of 839
+ tap Reject All: under finger button#cookieadmin_reject_button.cookieadmin_btn.cookieadmin_reject_btn < div.cookieadmin_consent_btns < div.cookieadmin_consent_inside < div.cookieadmin_law_container.cookieadmin_bottom | banner gone: True
+ menu button found: 1 <span class="tdb-mobile-menu-button"><span class="tdb-mobile-menu-icon tdb-mobile-menu-icon-svg"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="
+ tap menu button: under finger path < svg < span.tdb-mobile-menu-icon.tdb-mobile-menu-icon-svg < span.tdb-mobile-menu-button
+ menu open after 1 tap: True
+ tap menu link "Learning paths": under finger a < div.av-mm-tiles < div.av-mm-top < div.td-mobile-content; navigated True -> https://www.avoltium.in/learning-paths/
+ sticky logo box after scroll: {'x': 16, 'y': 10, 'width': 380, 'height': 44}
