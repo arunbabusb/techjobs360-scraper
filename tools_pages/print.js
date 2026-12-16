@@ -63,6 +63,8 @@
     return t;
   }
   function build(){
+    // Chrome can fire beforeprint more than once; read the page with it fully shown again.
+    pgStop();document.documentElement.classList.remove('tjp-printing');
     var old=document.getElementById('tjp-sheet'); if(old)old.parentNode.removeChild(old);
     var s=el('div',{id:'tjp-sheet','aria-hidden':'true'}), n=1, now=new Date();
     var head=el('div',{'class':'tjp-head'}),left=el('div'),right=el('div',{'class':'tjp-meta'});

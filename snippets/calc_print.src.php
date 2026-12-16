@@ -27,6 +27,7 @@ add_action( 'wp_footer', function () {
 @page{size:A4;margin:0}
 html.tjp-printing body>*:not(#tjp-sheet){display:none!important}
 ins.adsbygoogle,.adsbygoogle,.google-auto-placed,.adsbygoogle-noablate,iframe[id^="aswift"],iframe[id^="google_ads"],iframe[src*="googlesyndication"],div[id^="google_ads"],#google_vignette{display:none!important}
+html.tjp-printing{background:#fff!important}
 html.tjp-printing body{background:#fff!important;margin:0!important;padding:0!important}
 html.tjp-printing #tjp-sheet{display:block!important}
 html.tjp-printing #tjp-sheet,html.tjp-printing #tjp-sheet *{visibility:visible!important}
