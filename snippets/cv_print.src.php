@@ -27,37 +27,59 @@ html.tjcv-printing,html.tjcv-printing body{background:#fff!important}
 html.tjcv-printing body{margin:0!important;padding:0!important}
 html.tjcv-printing .tjcv-keep{display:block!important;visibility:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;max-width:none!important;width:auto!important;min-height:0!important;position:static!important;overflow:visible!important;transform:none!important}
 html.tjcv-printing #tj-a4-document,html.tjcv-printing #tj-a4-document *{visibility:visible!important}
-html.tjcv-printing #tj-a4-document{width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html.tjcv-printing #tj-a4-document{width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:12mm 14mm!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:none!important;border:0!important;border-radius:0!important}
 html.tjcv-printing #tj-a4-document *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 html.tjcv-printing #tj-a4-document li,html.tjcv-printing #tj-a4-document p{break-inside:avoid;page-break-inside:avoid}
 html.tjcv-printing #tj-a4-document .a4-section-title{break-after:avoid;page-break-after:avoid}
 html.tjcv-shot #tj-a4-document{width:210mm!important;margin:12mm auto!important;padding:12mm 14mm!important;box-shadow:0 0 0 1px #cbd5e1!important}
-@media print{@page{size:A4 portrait;margin:12mm 14mm}}
+html.tjcv-printing .tjcv-keep::before,html.tjcv-printing .tjcv-keep::after{display:none!important;content:none!important}
+html.tjcv-printing .tjcv-keep{outline:0!important}
+@media print{@page{size:A4 portrait;margin:0}}
 CSS
 	. "</style>\n";
 	echo '<script id="tjcv-js">' . <<<'JS'
 (function(){
   var paper=document.getElementById('tj-a4-document');
   if(!paper){return;}
-  var saved=[],keep=[];
-  function hide(el){saved.push([el,el.getAttribute('style')]);el.style.setProperty('display','none','important');}
+  // Print guard: while printing, everything except the printed sheet is hidden with an inline
+  // "display:none !important". Ads set their own inline "!important" styles and can come back
+  // when the page is resized for printing, so a watcher re-hides anything that reappears.
+  var pgSaved=[],pgObs=null,pgKeep=null;
+  function pgHide(el){
+    if(!el||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='LINK'||el===document.head||el===document.body){return;}
+    for(var i=0;i<pgSaved.length;i++){if(pgSaved[i][0]===el){if(el.style.getPropertyValue('display')!=='none'||el.style.getPropertyPriority('display')!=='important'){el.style.setProperty('display','none','important');}return;}}
+    pgSaved.push([el,el.getAttribute('style')]);el.style.setProperty('display','none','important');
+  }
+  function pgEnforce(){
+    if(!pgKeep){return;}
+    var chain=[],n=pgKeep;
+    while(n&&n!==document.documentElement){chain.push(n);n=n.parentNode;}
+    for(var c=document.documentElement.firstElementChild;c;c=c.nextElementSibling){if(c!==document.body){pgHide(c);}}
+    for(var k=0;k<chain.length;k++){var p=chain[k].parentNode;if(!p||p===document.documentElement){continue;}
+      for(var s=p.firstElementChild;s;s=s.nextElementSibling){if(s!==chain[k]){pgHide(s);}}}
+  }
+  function pgStart(keep){
+    pgStop();pgKeep=keep;pgEnforce();
+    if(window.MutationObserver){pgObs=new MutationObserver(pgEnforce);pgObs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});}
+  }
+  function pgStop(){
+    if(pgObs){pgObs.disconnect();pgObs=null;}
+    for(var i=0;i<pgSaved.length;i++){var el=pgSaved[i][0],st=pgSaved[i][1];if(st===null){el.removeAttribute('style');}else{el.setAttribute('style',st);}}
+    pgSaved=[];pgKeep=null;
+  }
+  var keep=[];
   function before(){
     var root=document.documentElement;
     if(root.classList.contains('tjcv-printing')){return;}
-    saved=[];keep=[];
-    var node=paper;
-    while(node&&node!==document.body){
-      var p=node.parentNode;if(!p){break;}
-      for(var c=p.firstElementChild;c;c=c.nextElementSibling){if(c!==node){hide(c);}}
-      if(node!==paper){node.classList.add('tjcv-keep');keep.push(node);}
-      node=p;
-    }
+    keep=[];
+    for(var n=paper.parentNode;n&&n!==document.body;n=n.parentNode){n.classList.add('tjcv-keep');keep.push(n);}
     root.classList.add('tjcv-printing');
+    pgStart(paper);
   }
   function after(){
     var root=document.documentElement;
     if(!root.classList.contains('tjcv-printing')){return;}
-    for(var i=0;i<saved.length;i++){var el=saved[i][0],st=saved[i][1];if(st===null){el.removeAttribute('style');}else{el.setAttribute('style',st);}}
+    pgStop();
     for(var j=0;j<keep.length;j++){keep[j].classList.remove('tjcv-keep');}
     root.classList.remove('tjcv-printing','tjcv-shot');
   }

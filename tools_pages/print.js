@@ -79,21 +79,36 @@
     if(no.length){s.appendChild(el('h2',null,(n++)+'. Notes'));var ul=el('ul');no.forEach(function(x){ul.appendChild(el('li',null,x));});s.appendChild(ul);}
     if(ru.length){s.appendChild(el('h2',null,(n++)+'. Rules used'));var ol=el('ol');ru.forEach(function(x){ol.appendChild(el('li',null,x));});s.appendChild(ol);}
     var f=el('div',{'class':'tjp-foot'});f.appendChild(el('span',null,'Estimate only, not tax advice.'));f.appendChild(el('span',null,'techjobs360.com · Free salary tools'));s.appendChild(f);
-    document.body.appendChild(s);hideOthers(s);document.documentElement.classList.add('tjp-printing');
+    document.body.appendChild(s);document.documentElement.classList.add('tjp-printing');pgStart(s);
   }
-  // Ads (auto ads, anchor and side-rail ads) often carry inline "display:block !important",
-  // which a stylesheet cannot override, so every other element is hidden inline while printing.
-  var hidden=[];
-  function hideOthers(sheet){
-    showOthers();
-    var lists=[document.body.children,document.documentElement.children];
-    for(var l=0;l<lists.length;l++){for(var i=0;i<lists[l].length;i++){var c=lists[l][i];
-      if(c===sheet||c===document.body||c===document.head||c.tagName==='SCRIPT'||c.tagName==='STYLE'||c.tagName==='LINK'){continue;}
-      hidden.push([c,c.getAttribute('style')]);c.style.setProperty('display','none','important');}}
+  // Print guard: while printing, everything except the printed sheet is hidden with an inline
+  // "display:none !important". Ads set their own inline "!important" styles and can come back
+  // when the page is resized for printing, so a watcher re-hides anything that reappears.
+  var pgSaved=[],pgObs=null,pgKeep=null;
+  function pgHide(el){
+    if(!el||el.tagName==='SCRIPT'||el.tagName==='STYLE'||el.tagName==='LINK'||el===document.head||el===document.body){return;}
+    for(var i=0;i<pgSaved.length;i++){if(pgSaved[i][0]===el){if(el.style.getPropertyValue('display')!=='none'||el.style.getPropertyPriority('display')!=='important'){el.style.setProperty('display','none','important');}return;}}
+    pgSaved.push([el,el.getAttribute('style')]);el.style.setProperty('display','none','important');
   }
-  function showOthers(){for(var i=0;i<hidden.length;i++){var c=hidden[i][0],st=hidden[i][1];if(st===null){c.removeAttribute('style');}else{c.setAttribute('style',st);}}hidden=[];}
+  function pgEnforce(){
+    if(!pgKeep){return;}
+    var chain=[],n=pgKeep;
+    while(n&&n!==document.documentElement){chain.push(n);n=n.parentNode;}
+    for(var c=document.documentElement.firstElementChild;c;c=c.nextElementSibling){if(c!==document.body){pgHide(c);}}
+    for(var k=0;k<chain.length;k++){var p=chain[k].parentNode;if(!p||p===document.documentElement){continue;}
+      for(var s=p.firstElementChild;s;s=s.nextElementSibling){if(s!==chain[k]){pgHide(s);}}}
+  }
+  function pgStart(keep){
+    pgStop();pgKeep=keep;pgEnforce();
+    if(window.MutationObserver){pgObs=new MutationObserver(pgEnforce);pgObs.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});}
+  }
+  function pgStop(){
+    if(pgObs){pgObs.disconnect();pgObs=null;}
+    for(var i=0;i<pgSaved.length;i++){var el=pgSaved[i][0],st=pgSaved[i][1];if(st===null){el.removeAttribute('style');}else{el.setAttribute('style',st);}}
+    pgSaved=[];pgKeep=null;
+  }
   window.addEventListener('beforeprint',build);
-  window.addEventListener('afterprint',function(){showOthers();document.documentElement.classList.remove('tjp-printing');});
+  window.addEventListener('afterprint',function(){pgStop();document.documentElement.classList.remove('tjp-printing');});
   function ctls(){return qa('input[id],select[id]',root).filter(function(c){return c.type!=='hidden'&&c.type!=='button';});}
   function shareUrl(){var p=[];ctls().forEach(function(c){var v=c.type==='checkbox'?(c.checked?'1':'0'):c.value;if(v!=='')p.push(encodeURIComponent(c.id)+'='+encodeURIComponent(v));});return location.origin+location.pathname+'?'+p.join('&');}
   function restore(){var sp;try{sp=new URLSearchParams(location.search);}catch(e){return;}
