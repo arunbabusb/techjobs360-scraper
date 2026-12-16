@@ -26,6 +26,7 @@ import argparse
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -64,14 +65,51 @@ def _listings():
         page += 1
 
 
+# Workday answers HTTP 429 ("too many requests") when a host is asked quickly in
+# a row; the first run sent ~200 requests back to back and got 429 for nearly all
+# of them. Space requests to each host, honour Retry-After, and stop asking a host
+# for the rest of the run once it keeps saying 429. Unfinished pages wait for the
+# next run.
+HOST_GAP = 8          # seconds between two requests to the same host
+MAX_429 = 2           # 429s in a row before a host is left for the next run
+_last_hit = {}
+_strikes = {}
+LAST_STATUS = {}
+
+
 def _get(url, as_json=True):
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=45) as r:
-            raw = r.read().decode("utf-8", "replace")
-        return json.loads(raw) if as_json else raw
-    except Exception:
+    host = urllib.parse.urlparse(url).netloc
+    if _strikes.get(host, 0) >= MAX_429:
+        LAST_STATUS[url] = "host_paused"
         return None
+    for attempt in range(2):
+        wait = HOST_GAP - (time.time() - _last_hit.get(host, 0))
+        if wait > 0:
+            time.sleep(wait)
+        _last_hit[host] = time.time()
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=45) as r:
+                raw = r.read().decode("utf-8", "replace")
+            _strikes[host] = 0
+            LAST_STATUS[url] = 200
+            return json.loads(raw) if as_json else raw
+        except urllib.error.HTTPError as e:
+            LAST_STATUS[url] = e.code
+            if e.code != 429:
+                return None
+            _strikes[host] = _strikes.get(host, 0) + 1
+            if _strikes[host] >= MAX_429:
+                return None
+            try:
+                ra = int(e.headers.get("Retry-After") or 0)
+            except ValueError:
+                ra = 0
+            time.sleep(min(max(ra, 60), 180))
+        except Exception:
+            LAST_STATUS[url] = 0
+            return None
+    return None
 
 
 def _text(html_s):
@@ -149,8 +187,9 @@ def main():
 
     report = {"checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
               "applied": args.apply, "missing_description": 0, "repaired": [],
-              "no_endpoint": [], "fetch_failed": [], "hosts": {}}
+              "no_endpoint": [], "fetch_failed": [], "closed": [], "rate_limited": [], "hosts": {}}
     done = 0
+    tried = 0
     for item in _listings():
         raw = (item.get("content") or {}).get("raw") or ""
         if PLACEHOLDER not in raw:
@@ -161,8 +200,9 @@ def main():
         title = _text((item.get("title") or {}).get("raw") or "")
         host = urllib.parse.urlparse(apply_url).netloc.lower() if apply_url.startswith("http") else "(none)"
         report["hosts"][host] = report["hosts"].get(host, 0) + 1
-        if done >= args.limit:
+        if done >= args.limit or tried >= args.limit * 2:
             continue
+        tried += 1
         eps = detail_endpoints(apply_url)
         if not eps:
             report["no_endpoint"].append({"id": item["id"], "title": title[:70], "host": host})
@@ -173,7 +213,14 @@ def main():
             if desc and len(_text(desc)) > 200:
                 break
         if not desc or len(_text(desc)) <= 200:
-            report["fetch_failed"].append({"id": item["id"], "title": title[:70], "host": host})
+            codes = [LAST_STATUS.get(ep) for ep in eps]
+            row = {"id": item["id"], "title": title[:70], "host": host, "status": codes}
+            if any(c in (404, 410) for c in codes):
+                report["closed"].append(row)          # the employer has taken the job down
+            elif any(c in (429, "host_paused") for c in codes):
+                report["rate_limited"].append(row)    # try again next run
+            else:
+                report["fetch_failed"].append(row)
             continue
         company = str(meta.get("_company_name") or "").strip()
         location = str(meta.get("_job_location") or "").strip() or "India"
@@ -192,6 +239,8 @@ def main():
         json.dump(report, f, ensure_ascii=False, indent=1)
     log(f"Pages missing the employer description: {report['missing_description']}. "
         f"{'Repaired' if args.apply else 'Would repair'} {len(report['repaired'])}; "
+        f"{len(report['closed'])} closed by the employer; "
+        f"{len(report['rate_limited'])} left for the next run (site asked us to slow down); "
         f"{len(report['fetch_failed'])} could not be fetched; "
         f"{len(report['no_endpoint'])} have no known JSON source.")
     log(f"Apply-link hosts: {report['hosts']}")

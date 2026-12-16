@@ -1074,6 +1074,13 @@ def run_pipeline():
                 log(f"  ATS detail body: {len(job_dict['description'])} chars")
             except Exception as e:
                 log(f"  ATS detail body not fetched: {e}")
+            if not (job_dict.get('description') or '').strip():
+                # Workday answers HTTP 429 when asked too often. Publishing anyway
+                # left ~200 pages saying only "The employer's posting has the full
+                # description" (Arun, 15 Dec 2026). Skip it: the job is still on the
+                # board, so the next run picks it up with its description.
+                log("  Skipped for now: the employer's description could not be read; will retry next run")
+                continue
         success = publish_job_post(job_dict, cat_map)
         if success:
             if is_core:

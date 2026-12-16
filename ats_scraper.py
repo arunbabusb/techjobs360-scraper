@@ -65,6 +65,13 @@ def _get_json(url, retries=2):
             # Retrying will not help, so give up immediately and let the caller prune it.
             if e.code in (404, 403, 410):
                 return None
+            if e.code == 429 and attempt < retries:
+                try:
+                    wait = min(int(e.headers.get("Retry-After") or 0), 120)
+                except ValueError:
+                    wait = 0
+                time.sleep(max(wait, 30 * (attempt + 1)))   # the site asked us to slow down
+                continue
             if attempt == retries:
                 log(f"    HTTP {e.code} on {url}")
                 return None
@@ -715,7 +722,7 @@ def fetch_detail_description(job):
         return job["description"]
     wd = job.get("_wd_detail") or ""
     if wd:
-        data = _get_json(wd, retries=1)
+        data = _get_json(wd, retries=2)
         info = (data or {}).get("jobPostingInfo") or {}
         return (info.get("jobDescription") or "").strip()
     url = job.get("_sr_detail") or ""
