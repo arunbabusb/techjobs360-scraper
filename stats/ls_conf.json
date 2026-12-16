@@ -35,9 +35,9 @@
   "cache-vary_group": "{\"administrator\":\"99\",\"anonymous\":\"0\",\"author\":\"0\",\"candidate\":\"0\",\"contributor\":\"0\",\"customer\":\"0\",\"editor\":\"0\",\"employer\":\"0\",\"payer\":\"0\",\"shop_manager\":\"0\",\"subscriber\":\"0\"}",
   "cdn": "",
   "cdn-attr": "[\".src\",\".data-src\",\".href\",\".poster\",\"source.srcset\"]",
-  "cdn-cloudflare": "",
-  "cdn-cloudflare_clear": "",
-  "cdn-cloudflare_name": "",
+  "cdn-cloudflare": "1",
+  "cdn-cloudflare_clear": "1",
+  "cdn-cloudflare_name": "techjobs360.com",
   "cdn-exc": "[]",
   "cdn-mapping": "[{\"url\":\"\",\"inc_img\":\"1\",\"inc_css\":\"1\",\"inc_js\":\"1\",\"filetype\":[\".aac\",\".css\",\".eot\",\".gif\",\".jpeg\",\".jpg\",\".js\",\".less\",\".mp3\",\".mp4\",\".ogg\",\".otf\",\".pdf\",\".png\",\".svg\",\".ttf\",\".webp\",\".woff\",\".woff2\"]}]",
   "cdn-ori": "[]",
@@ -163,5 +163,5 @@
   "purge-upgrade": "1"
  },
  "temp_snippet": "#352 deactivated",
- "checked_at": "2026-12-12T12:00:04+00:00"
+ "checked_at": "2026-12-16T11:22:24+00:00"
 }
