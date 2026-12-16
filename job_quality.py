@@ -300,7 +300,7 @@ def company_jobs(name, apply=False):
     slug = {c["id"]: c["slug"] for c in cats}
     soft = set(RULES["software_categories"])
     key = norm(name)
-    jobs = all_pages("/wp/v2/job-listings", {"status": "publish", "search": name, "_fields": "id,title,job-categories,meta"})
+    jobs = all_pages("/wp/v2/job-listings", {"status": "publish", "search": name, "_fields": "id,title,job-categories,meta,content"})
     ops = []
     for j in jobs:
         title = html.unescape(j["title"]["rendered"])
@@ -316,6 +316,10 @@ def company_jobs(name, apply=False):
             ops.append({"id": j["id"], "do": "cat", "cat": core})
             mark = f" -> {to}"
         print(f"  {j['id']} | {title[:80]} | {co[:30]} | {sorted(cs)}{mark}")
+        if os.getenv("TJ360_SHOW") and cs == {"software-engineering"}:
+            body = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", (j.get("content") or {}).get("rendered", ""))))
+            i = max(body.lower().find("responsib"), 0)
+            print("      " + body[i:i + 600])
     print(f"{len(ops)} of the listed {name} jobs to re-file.")
     if not apply or not ops:
         print("Dry run: nothing changed.")
