@@ -489,7 +489,7 @@
   "id": 192568,
   "company": "Lyft",
   "title": "Data Engineer Intern (Summer 2027)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/illumio/8013747a-938c-41ef-9d5b-7b6188ae0b5c/application": {
   "id": 192569,
@@ -645,7 +645,7 @@
   "id": 192818,
   "company": "Stripe",
   "title": "Integration Reliability Engineer Intern, Technical Operations",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8335898": {
   "id": 192819,
@@ -807,6 +807,102 @@
   "id": 193133,
   "company": "Celonis",
   "title": "Associate Deployment Engineer - Galaxy Graduate Program",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167351149": {
+  "id": 193456,
+  "company": "Boschgroup",
+  "title": "\u3010PS/QMC-JP\u3011Internship at Quality Managment Customer Department",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4730851005": {
+  "id": 193458,
+  "company": "Scaleai",
+  "title": "Software Engineer - New Grad",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8487902": {
+  "id": 193462,
+  "company": "Instacart",
+  "title": "Machine Learning Engineer, PhD Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167345670": {
+  "id": 193467,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP - Internship] Quality Management Systems Intern",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4730836005": {
+  "id": 193470,
+  "company": "Scaleai",
+  "title": "Software Engineer - New Grad",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8487972": {
+  "id": 193472,
+  "company": "Instacart",
+  "title": "Machine Learning PhD Intern, Economics",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167337294": {
+  "id": 193473,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP - Internship] Quality Project Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167280109": {
+  "id": 193474,
+  "company": "Boschgroup",
+  "title": "Jr Mechanical Design Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167204014": {
+  "id": 193475,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Corporate Research",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167204489": {
+  "id": 193476,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich Corporate Research",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167204209": {
+  "id": 193477,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Manufacturing",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167204059": {
+  "id": 193478,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich Manufacturing",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167201460": {
+  "id": 193479,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Start your Leadership Journey in Information Technology",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167201604": {
+  "id": 193480,
+  "company": "Boschgroup",
+  "title": "Junior Managers Program (Trainee) - Starte deine Leadership Journey im Bereich IT",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167179938": {
+  "id": 193481,
+  "company": "Boschgroup",
+  "title": "Internship IoT, Software & GenAI",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167134564": {
+  "id": 193482,
+  "company": "Boschgroup",
+  "title": "Internship 2027,PS-GH/ENG5-TH Technician R&D Engineering Laboratory (Diploma)",
   "status": "live"
  }
 }

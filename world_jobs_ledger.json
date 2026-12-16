@@ -21,7 +21,7 @@
   "id": 191773,
   "company": "CuspAI",
   "title": "Product Designer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/chaidiscovery/c3750df4-1e0d-4c4c-b9a8-ed8359c03087/application": {
   "id": 191775,
@@ -99,7 +99,7 @@
   "id": 191788,
   "company": "PhysicsX",
   "title": "AI Engineer: Evals",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6266465004": {
   "id": 191789,
@@ -447,7 +447,7 @@
   "id": 192241,
   "company": "G2i",
   "title": "Senior FullStack Developer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/handshake/cc0876a4-3f7e-4b3e-ba31-08f1ceb39deb/application": {
   "id": 192242,
@@ -951,6 +951,126 @@
   "id": 193120,
   "company": "Sumo Logic",
   "title": "Technical Support Engineer",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5079155101": {
+  "id": 193412,
+  "company": "PhysicsX",
+  "title": "Head of Engineer Relations",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6293841004": {
+  "id": 193413,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader, Translational Biomarkers (Immunology & Inflammation), London",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8236422003?gh_jid=8236422003": {
+  "id": 193415,
+  "company": "Tomorrow.io",
+  "title": "Payload Integration System Engineer (Radar)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/fe5c3b30-6032-4c42-b0e1-a1e363964378/application": {
+  "id": 193418,
+  "company": "CuspAI",
+  "title": "Technical Program Manager, Singapore",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/e60e0d79-622d-4251-b056-d380484d9dab/application": {
+  "id": 193422,
+  "company": "Chai Discovery",
+  "title": "Forward-Deployed Scientist",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/3846d407-f43c-46e8-b8d4-afaeee1d8b7b/application": {
+  "id": 193427,
+  "company": "Neural Concept",
+  "title": "Forward Deployed Engineer (US, West Coast)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/8f47e057-f4a2-4ae6-8d1b-e9f12b18c432/application": {
+  "id": 193432,
+  "company": "G2i",
+  "title": "Senior FullStack Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/5e0ad7cf-cea6-416d-a40c-64014f40886a/application": {
+  "id": 193433,
+  "company": "Handshake",
+  "title": "Senior Staff Software Engineer, Fellow Experience",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/766c1d5d-832f-48b9-af7e-8f046f69e31a/application": {
+  "id": 193434,
+  "company": "Freehand",
+  "title": "AI Deployment Strategist (India)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/triomics/1f3e01da-3f06-44db-b736-df3ce40aec86/application": {
+  "id": 193435,
+  "company": "Triomics",
+  "title": "MLOps & Data Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8958742002": {
+  "id": 193436,
+  "company": "Pingidentity",
+  "title": "Principal Technical Consultant",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/atomic-financial/d08b62b8-a205-4488-ba74-4853d8b383a9/application": {
+  "id": 193438,
+  "company": "Atomic Financial",
+  "title": "Senior Software Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/93797c26-90bb-42c9-8674-c33529059fe5/application": {
+  "id": 193439,
+  "company": "Clickhouse",
+  "title": "Product Manager, Growth",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8234549003?gh_jid=8234549003": {
+  "id": 193440,
+  "company": "Celonis",
+  "title": "Associate Applied (AI) Value Engineer (Iberia/LatAm) - Orbit Program",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5324142007&gh_jid=5324142007": {
+  "id": 193442,
+  "company": "Harnessinc",
+  "title": "Senior Security Engineer - Cloud & Infrastructure Security",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/stockx/jobs/8980341002": {
+  "id": 193444,
+  "company": "Stockx",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/superapp/jobs/8976663002": {
+  "id": 193446,
+  "company": "Superapp",
+  "title": "Software Engineer - Frontend",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8473454": {
+  "id": 193448,
+  "company": "Vectranetworks",
+  "title": "Principal Software Engineer",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8468181": {
+  "id": 193449,
+  "company": "Okta",
+  "title": "Senior Product Designer, AI",
+  "status": "live"
+ },
+ "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/IND-Bangalore-India-2-SEZ---WR/Member-of-Technical-Staff---Kernel-BSP_J000704217": {
+  "id": 193450,
+  "company": "Aptiv",
+  "title": "Member of Technical Staff - Kernel/BSP",
   "status": "live"
  }
 }

@@ -111,7 +111,7 @@
   "id": 192891,
   "company": "Toast",
   "title": "Senior Product Designer, Kitchen Operations",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.lever.co/paytm/e09a1fc4-47e2-4c49-b17e-6993b958d6ef": {
   "id": 192892,
@@ -237,6 +237,126 @@
   "id": 193153,
   "company": "Coinbase",
   "title": "Senior Product Manager - International",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8351434": {
+  "id": 193483,
+  "company": "Okta",
+  "title": "Senior Product Manager, AI Products (Auth0)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5271542007": {
+  "id": 193484,
+  "company": "Zscaler",
+  "title": "Senior Product Designer, Design System",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8357828": {
+  "id": 193485,
+  "company": "Pinterest",
+  "title": "Staff Product Manager, Privacy",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8940488002": {
+  "id": 193486,
+  "company": "Databricks",
+  "title": "Engineering Manager - Notebook Dataplane",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/85f4d148-4602-4139-802a-962705133892/application": {
+  "id": 193487,
+  "company": "Supabase",
+  "title": "Product Manager - Spark",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/6e23f770-9aff-486e-a8ec-d55ce5685869/application": {
+  "id": 193488,
+  "company": "Tekion",
+  "title": "Manager Engineering",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8462950": {
+  "id": 193489,
+  "company": "MongoDB",
+  "title": "Engineering Manager, Workload Resilience",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8400327?gh_jid=8400327": {
+  "id": 193490,
+  "company": "Cloudflare",
+  "title": "Customer Engineering Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8982284002": {
+  "id": 193491,
+  "company": "GitLab",
+  "title": "Staff Product Manager, AI Custom Models",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8203072003": {
+  "id": 193492,
+  "company": "Fivetran",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8314327?gh_jid=8314327": {
+  "id": 193493,
+  "company": "Rubrik",
+  "title": "Cloud Architect, Product Management",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/97ce9e5a-a8bb-446d-a8db-9078603b106f": {
+  "id": 193494,
+  "company": "Meesho",
+  "title": "Senior Product Manager - Data & Analytics Platform",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8422270": {
+  "id": 193495,
+  "company": "Stripe",
+  "title": "Staff Product Manager, Experimental Projects",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4736304005": {
+  "id": 193496,
+  "company": "Connectwise",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8447758": {
+  "id": 193497,
+  "company": "Twilio",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000161428139": {
+  "id": 193498,
+  "company": "Freshworks",
+  "title": "Staff Product Manager",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8485126": {
+  "id": 193499,
+  "company": "Toast",
+  "title": "Senior Product Manager - Card Readers",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/26a6a342-55db-4262-8e75-648bd8338fd0": {
+  "id": 193500,
+  "company": "Paytm",
+  "title": "Product Management - Data Product | Experience : 5-8 yrs",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8439583?gh_jid=8439583": {
+  "id": 193501,
+  "company": "Coinbase",
+  "title": "Staff Product Designer, Equities & Options",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/ec3a2950-4e2d-4bc5-a4cf-361e44cfc333/application": {
+  "id": 193502,
+  "company": "Snowflake",
+  "title": "Software Engineering Manager - Storage",
   "status": "live"
  }
 }
