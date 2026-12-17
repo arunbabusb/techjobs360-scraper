@@ -680,6 +680,15 @@
   "title": "Analytics Engineer",
   "v": 3
  },
+ "emp:prolific:df739bd678678b9b": {
+  "listing": 193903,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "Embedded User Researcher (6 Month FTC)",
+  "v": 4
+ },
  "emp:prolific:e2e5a601e84f2f53": {
   "listing": 188735,
   "post": null,
@@ -3352,6 +3361,105 @@
   "title": "Insurance Distribution Market Expert \u2013 Paid Research Interview",
   "v": 4
  },
+ "list_AAABodU-1biYNoQyWeFElIoT": {
+  "listing": 193904,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Vietnamese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU-8Ke1nyWj4KxMz5K3": {
+  "listing": 193902,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Turkish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU-t4hVp4a2yJtED511": {
+  "listing": 193905,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Russian Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU725g6W3m1meZGZajk": {
+  "listing": 193911,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Armenian Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU7_yqvwSmNHe5NL53S": {
+  "listing": 193910,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Czech Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU7tQE6GRaVyuVOg43o": {
+  "listing": 193913,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Italian Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU7yrShFAvmm3ZIg6rN": {
+  "listing": 193912,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Japanese Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU8IymE5oUMp2xHPIyW": {
+  "listing": 193909,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Danish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU8NQFNS31S3tlDo75x": {
+  "listing": 193908,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Dutch Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU8SN2oa8G_OfpEuosC": {
+  "listing": 193907,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Finnish Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU8ZHuloRr86KlFd5ib": {
+  "listing": 193906,
+  "post": null,
+  "published": "2026-12-17",
+  "src": "mercor",
+  "status": "live",
+  "title": "Romanian Linguistic Expert",
+  "v": 4
+ },
  "list_AAABodU_Be96xZEg1PVFm7KS": {
   "listing": 193824,
   "post": null,
@@ -4699,8 +4807,9 @@
   "listing": 193351,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-17",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Paid 30-Minute Interview on Bringing On Skilled Remote Experts",
   "v": 4
  },
@@ -5113,10 +5222,17 @@
   "listing": 193687,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-17",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "All-In-One Marketers: Exploratory Interview on Growth Strategy",
   "v": 4
+ },
+ "tr:tauZuQSf7XsPdxnv": {
+  "published": "2026-12-17",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:tshSUgiBfiYKdvth": {
   "listing": 192081,
