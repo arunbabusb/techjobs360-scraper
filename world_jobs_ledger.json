@@ -579,13 +579,13 @@
   "id": 192558,
   "company": "Meesho",
   "title": "Product Manager II - Voice AI",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8477185": {
   "id": 192559,
   "company": "Stripe",
   "title": "Staff Software Engineer, Core Infrastructure",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/connectwise/jobs/4761797005": {
   "id": 192560,
@@ -657,7 +657,7 @@
   "id": 192800,
   "company": "Openai",
   "title": "Cyber Partner Applied AI Architect",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.lever.co/linkedin/6bc701c0-8652-4bd6-8cce-4a8de0031f3f": {
   "id": 192801,
@@ -795,7 +795,7 @@
   "id": 192864,
   "company": "Wavemm1",
   "title": "Product Manager - Internal Tools and AI",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.observe.ai/position?gh_jid=5389451008": {
   "id": 192865,
@@ -909,7 +909,7 @@
   "id": 193113,
   "company": "Boschgroup",
   "title": "Production Supervisor",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8976366002": {
   "id": 193114,
@@ -1191,6 +1191,126 @@
   "id": 193637,
   "company": "Okta",
   "title": "Senior Software Engineer",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5011110101": {
+  "id": 193844,
+  "company": "PhysicsX",
+  "title": "Senior Simulation Engineer - Thermal Process",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6286831004": {
+  "id": 193845,
+  "company": "Isomorphic Labs",
+  "title": "Drug Discovery Process Chemistry Lead, Cambridge, MA",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/10d89a8b-eaa3-449f-babd-26dc3ebb9098/application": {
+  "id": 193846,
+  "company": "CuspAI",
+  "title": "Application Scientist, Singapore",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/49557cff-8121-4a6d-bfa3-83f2fabe080f/application": {
+  "id": 193847,
+  "company": "Chai Discovery",
+  "title": "Software Engineer, Compute Infrastructure",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/8f0ccf2a-9295-48ad-ab3e-295f588927fb/application": {
+  "id": 193848,
+  "company": "Neural Concept",
+  "title": "Platform Deployment Engineer - East Coast",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8223785003": {
+  "id": 193849,
+  "company": "Fivetran",
+  "title": "Developer Experience Program Manager",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8433827?gh_jid=8433827": {
+  "id": 193850,
+  "company": "Rubrik",
+  "title": "Manager, Technical Account Management",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/e184b67a-5aad-4a55-b27d-9d9c1ee4f83b": {
+  "id": 193851,
+  "company": "Meesho",
+  "title": "Product Manager II",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8477558": {
+  "id": 193852,
+  "company": "Stripe",
+  "title": "Engineering Manager, Dashboard Agentic Experiences",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4761747005": {
+  "id": 193853,
+  "company": "Connectwise",
+  "title": "Senior Software Engineer II",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/emergentlabsinc/jobs/4457197009": {
+  "id": 193854,
+  "company": "Emergentlabsinc",
+  "title": "Software Development Engineer in Test (SDET)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8494645": {
+  "id": 193855,
+  "company": "Twilio",
+  "title": "Forward Deployed Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000167468489": {
+  "id": 193856,
+  "company": "Freshworks",
+  "title": "Lead - Business Analyst",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8485314": {
+  "id": 193857,
+  "company": "Toast",
+  "title": "Senior Product Manager, Fintech Reporting",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/4e9fab80-dd1f-42c1-a163-8737291e6004": {
+  "id": 193858,
+  "company": "Paytm",
+  "title": "Financial Analyst - AM - Lending",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/instawork/jobs/4736678006": {
+  "id": 193859,
+  "company": "Instawork",
+  "title": "Forward Deployed Robotics Engineer",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8314303?gh_jid=8314303": {
+  "id": 193860,
+  "company": "Coinbase",
+  "title": "Staff Software Engineer, Native Mobile (iOS/Android)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/598fc9c7-9d2d-4b94-8557-80b3cdfd76d3/application": {
+  "id": 193861,
+  "company": "Snowflake",
+  "title": "Staff Software Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167649028": {
+  "id": 193862,
+  "company": "Boschgroup",
+  "title": "2026/03: HW Developer (PS-DC Projects)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8980529002": {
+  "id": 193863,
+  "company": "Ethoslife",
+  "title": "Senior Software Engineer, Test",
   "status": "live"
  }
 }

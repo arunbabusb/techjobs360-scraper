@@ -129,7 +129,7 @@
   "id": 193135,
   "company": "Zscaler",
   "title": "Principal Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8399949": {
   "id": 193136,
@@ -195,7 +195,7 @@
   "id": 193146,
   "company": "Meesho",
   "title": "Product Manager I",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8464591": {
   "id": 193147,
@@ -297,7 +297,7 @@
   "id": 193492,
   "company": "Fivetran",
   "title": "Engineering Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.rubrik.com/company/careers/departments/job.8314327?gh_jid=8314327": {
   "id": 193493,
@@ -435,7 +435,7 @@
   "id": 193656,
   "company": "Meesho",
   "title": "Product Manager II",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8414351": {
   "id": 193657,
@@ -477,6 +477,126 @@
   "id": 193663,
   "company": "Mindtickle",
   "title": "Senior Product Designer",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8311018": {
+  "id": 193869,
+  "company": "Okta",
+  "title": "Senior Product Designer - Enterprise Security",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5179034007": {
+  "id": 193870,
+  "company": "Zscaler",
+  "title": "Principal Field Product Manager",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8267725": {
+  "id": 193871,
+  "company": "Pinterest",
+  "title": "Engineering Manager II, Performance Ad Formats",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8910850002": {
+  "id": 193872,
+  "company": "Databricks",
+  "title": "Forward Deployed Software Engineering Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/99a80436-89ec-412b-b782-1dd462bd16dc/application": {
+  "id": 193873,
+  "company": "Supabase",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://cat.wd5.myworkdayjobs.com/CaterpillarCareers/job/Thiruvallur-Tamil-Nadu/Engineering-Manager---Off--Highway-Trucks_R0000409644": {
+  "id": 193874,
+  "company": "Caterpillar",
+  "title": "Engineering Manager | Off- Highway Trucks",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/6ac9bed9-e772-48a4-ae8f-dadffc49b7aa/application": {
+  "id": 193875,
+  "company": "Tekion",
+  "title": "Manager, Engineering \u2013 Cloud Infrastructure Automation",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8395643": {
+  "id": 193876,
+  "company": "MongoDB",
+  "title": "Product Manager, Tax and Treasury Systems",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8493747?gh_jid=8493747": {
+  "id": 193877,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Containers",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8965446002": {
+  "id": 193878,
+  "company": "GitLab",
+  "title": "Senior Engineering Manager, GitLab Delivery",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8007245003": {
+  "id": 193879,
+  "company": "Fivetran",
+  "title": "Staff Product Manager, Databases",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8225580?gh_jid=8225580": {
+  "id": 193880,
+  "company": "Rubrik",
+  "title": "Senior Product Manager, Control Plane, RSC-G & Government",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/c428c9f1-d06c-47a3-aa61-7bd445401816": {
+  "id": 193881,
+  "company": "Meesho",
+  "title": "Engineering Manager- Platform",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8407180": {
+  "id": 193882,
+  "company": "Stripe",
+  "title": "Engineering Manager - Developer Tooling",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8386024": {
+  "id": 193883,
+  "company": "Twilio",
+  "title": "Principal, Product Manager ( L5)",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8485098": {
+  "id": 193884,
+  "company": "Toast",
+  "title": "Senior Engineering Manager, Core Segments",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8407169?gh_jid=8407169": {
+  "id": 193885,
+  "company": "Coinbase",
+  "title": "Senior Product Designer, Prediction Markets",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/adcfbd9c-cd74-42a8-93ba-f0109d8b08f9/application": {
+  "id": 193886,
+  "company": "Snowflake",
+  "title": "Software Engineering Manager - Data Lake",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8981177002": {
+  "id": 193887,
+  "company": "Ethoslife",
+  "title": "Senior Product Manager, Cross Sell",
+  "status": "live"
+ },
+ "https://jobs.lever.co/mindtickle/4365dc2a-87b1-4751-bd30-c90c70dea92c": {
+  "id": 193888,
+  "company": "Mindtickle",
+  "title": "Group Product Manager (Manager Effectiveness)",
   "status": "live"
  }
 }

@@ -15,7 +15,7 @@
   "id": 191795,
   "company": "MongoDB",
   "title": "2027 - Software Engineering Intern, AMER",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/cloudflare/jobs/8245197?gh_jid=8245197": {
   "id": 191796,
@@ -27,7 +27,7 @@
   "id": 191797,
   "company": "Rubrik",
   "title": "Software Engineer (UI) - Winter Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8333122": {
   "id": 191798,
@@ -249,7 +249,7 @@
   "id": 192061,
   "company": "Cresta",
   "title": "AI Quality Assurance Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://target.wd5.myworkdayjobs.com/targetcareers/job/L4-Manyata-Embassy-Business-Park-Racenahali--Nagawara-Villages-Outer-Ring-Rd-Bangalore-540065/Apprentice---Technology_R0000483032-1": {
   "id": 192062,
@@ -363,7 +363,7 @@
   "id": 192256,
   "company": "Cresta",
   "title": "Product Design Intern for AI and Human Agents Platform",
-  "status": "live"
+  "status": "retired"
  },
  "https://micron.wd1.myworkdayjobs.com/External/job/Sanand---303A---ATSSDMOD-India/Auotmation-Intern-Engineer_JR107398": {
   "id": 192257,
@@ -435,7 +435,7 @@
   "id": 192268,
   "company": "Cresta",
   "title": "Machine Learning Engineering Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8140169": {
   "id": 192269,
@@ -501,7 +501,7 @@
   "id": 192570,
   "company": "Cresta",
   "title": "Software Engineer Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8138034": {
   "id": 192571,
@@ -639,7 +639,7 @@
   "id": 192817,
   "company": "Lyft",
   "title": "Software Engineer Intern, Backend (Summer 2027 - Toronto)",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8186367": {
   "id": 192818,
@@ -783,7 +783,7 @@
   "id": 193129,
   "company": "Celonis",
   "title": "Associate Technology Consultant - Galaxy Graduate Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/celonis/jobs/8198760003?gh_jid=8198760003": {
   "id": 193130,
@@ -801,13 +801,13 @@
   "id": 193132,
   "company": "Celonis",
   "title": "Associate Deployment Engineer - Galaxy Graduate Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/celonis/jobs/7627681003?gh_jid=7627681003": {
   "id": 193133,
   "company": "Celonis",
   "title": "Associate Deployment Engineer - Galaxy Graduate Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167351149": {
   "id": 193456,
@@ -933,12 +933,42 @@
   "id": 193642,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Quality Intern - BQMS",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167365129": {
   "id": 193643,
   "company": "Boschgroup",
   "title": "Hardware Internship for High-Performance Computing Platform (3\u20136 Months)",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167596321": {
+  "id": 193864,
+  "company": "Boschgroup",
+  "title": "AI-Native Software Engineering Intern",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8488275": {
+  "id": 193865,
+  "company": "Instacart",
+  "title": "Data Science PhD Intern",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774/application": {
+  "id": 193866,
+  "company": "Handshake",
+  "title": "Software Engineer Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167590679": {
+  "id": 193867,
+  "company": "Boschgroup",
+  "title": "\u3010PS-SC/EBY3-JP\u3011Internship: Web applications for vehicle-to-cloud connectivity solutions",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167501224": {
+  "id": 193868,
+  "company": "Boschgroup",
+  "title": "CHASSIS ELETRONICS ENGINEER JR (36597) - BETIM/MG",
   "status": "live"
  }
 }
