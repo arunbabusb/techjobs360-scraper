@@ -487,8 +487,9 @@
   "listing": 188788,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-18",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "AI Red Teamer, CBRNE (Remote)",
   "v": 3
  },
@@ -733,6 +734,15 @@
   "published": "2026-11-17",
   "status": "live",
   "title": "SOC Investigation Specialist Talent Network",
+  "v": 4
+ },
+ "list_AAABmPykXH75hvIzlOVAH5yr": {
+  "listing": 194074,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Customer Success - Operations (LatAm)",
   "v": 4
  },
  "list_AAABn2445JJgOdUpk4dC65kk": {
@@ -1629,6 +1639,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Bilingual Chinese Generalist Expert \u2014 AI Safety",
+  "v": 4
+ },
+ "list_AAABoGol-kkiUPOQvn1CsZFO": {
+  "listing": 194085,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Bilingual Hindi Generalist Expert \u2014 AI Safety",
   "v": 4
  },
  "list_AAABoGolujPeojikHWRLCaH-": {
@@ -2870,6 +2889,15 @@
   "title": "Russian Linguistic Experts",
   "v": 4
  },
+ "list_AAABoXly0nwFAwR_xQRKWZqJ": {
+  "listing": 194082,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Malay Linguistic Experts",
+  "v": 4
+ },
  "list_AAABoXlyK9PwfCExhuBHMY1G": {
   "listing": 192746,
   "post": null,
@@ -2886,6 +2914,24 @@
   "src": "mercor",
   "status": "live",
   "title": "Arabic Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlyYOQK6mM0D4FG05Qu": {
+  "listing": 194084,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Hindi Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlycrggl4K-OZNMvars": {
+  "listing": 194083,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Telugu Linguistic Experts",
   "v": 4
  },
  "list_AAABoXlygrOU-ta0mvZC0qz9": {
@@ -2906,6 +2952,24 @@
   "title": "Japanese Linguistic Experts",
   "v": 4
  },
+ "list_AAABoXlzADizwRyyDutBMpdx": {
+  "listing": 194081,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Indonesian Linguistic Experts",
+  "v": 4
+ },
+ "list_AAABoXlzElsOghL6D6NMkrR1": {
+  "listing": 194080,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Vietnamese Linguistic Experts",
+  "v": 4
+ },
  "list_AAABoXuE96XzQVNYx-VDPpQa": {
   "listing": 190419,
   "post": null,
@@ -2922,6 +2986,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Certified Pharmacy Technician (CPhT)",
+  "v": 4
+ },
+ "list_AAABoYIA_JerHWae4sBExJ8r": {
+  "listing": 194079,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Spanish (Spain) Linguistic Expert",
   "v": 4
  },
  "list_AAABoYOO8zQtYcKO699P24Q1": {
@@ -3404,6 +3477,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Czech Linguistic Expert",
+  "v": 4
+ },
+ "list_AAABodU7lw8bP6UCpLRNx5DM": {
+  "listing": 194078,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "French Linguistic Expert",
   "v": 4
  },
  "list_AAABodU7tQE6GRaVyuVOg43o": {
@@ -4523,6 +4605,15 @@
   "title": "Private Credit Investment Professional (Senior Associate / VP)",
   "v": 4
  },
+ "list_AAABol1knbYf-WV9DVpDEq-u": {
+  "listing": 194076,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "mercor",
+  "status": "live",
+  "title": "Security Researcher",
+  "v": 4
+ },
  "list_AAABolIOBRxsjrbK1uFLzqXr": {
   "listing": 193688,
   "post": null,
@@ -4765,8 +4856,9 @@
   "listing": 193342,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-18",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Lean 4 Developers: Formal Proof Generation and Evaluation",
   "v": 4
  },
@@ -4909,8 +5001,9 @@
   "listing": 193691,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-18",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Finance Sales Professionals: Paid Interview for Business Development",
   "v": 4
  },
@@ -4943,8 +5036,9 @@
   "listing": 193689,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-18",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Remote Marketers: Vetting Interview for Business Development Role",
   "v": 4
  },
@@ -5084,8 +5178,9 @@
   "listing": 193606,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-18",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Video Annotators: Paid Task on AI Training Data",
   "v": 4
  },
@@ -5097,6 +5192,15 @@
   "src": "terac",
   "status": "retired",
   "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
+  "v": 4
+ },
+ "tr:lFgNtzdpdcaZi1HO": {
+  "listing": 194077,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "terac",
+  "status": "live",
+  "title": "Gym Members: 15-20 Minute Interview on Membership Usage",
   "v": 4
  },
  "tr:lHDVRLninDhK74hg": {
@@ -5241,6 +5345,15 @@
   "src": "terac",
   "status": "live",
   "title": "Legal Professionals: Task Writing for AI Training",
+  "v": 4
+ },
+ "tr:uXuMVgkqj2FCuc3D": {
+  "listing": 194075,
+  "post": null,
+  "published": "2026-12-18",
+  "src": "terac",
+  "status": "live",
+  "title": "Professional Researchers: Interview on Evolving Project Responsibilities",
   "v": 4
  },
  "tr:v-5MjHtUqBaQfqdX": {
