@@ -225,7 +225,7 @@
   "id": 192056,
   "company": "Scaleai",
   "title": "Software Engineer, Public Sector - New Grad",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.asana.com/jobs/apply/8443434?gh_jid=8443434": {
   "id": 192058,
@@ -909,7 +909,7 @@
   "id": 193638,
   "company": "Boschgroup",
   "title": "Graduate Specialist Program (Trainee) - Research & Development mit Schwerpunkt Entwicklung mobiler Arbeitsmaschinen",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.samsara.com/company/careers/roles/8082093?gh_jid=8082093": {
   "id": 193639,
@@ -921,7 +921,7 @@
   "id": 193640,
   "company": "Salesforce",
   "title": "Summer 2027 Intern - Software Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://micron.wd1.myworkdayjobs.com/External/job/Sanand---303A---ATSSDMOD-India/Graduate-Engineering-Technician_JR105377": {
   "id": 193641,
@@ -945,7 +945,7 @@
   "id": 193864,
   "company": "Boschgroup",
   "title": "AI-Native Software Engineering Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://instacart.careers/job/?gh_jid=8488275": {
   "id": 193865,
@@ -963,12 +963,48 @@
   "id": 193867,
   "company": "Boschgroup",
   "title": "\u3010PS-SC/EBY3-JP\u3011Internship: Web applications for vehicle-to-cloud connectivity solutions",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167501224": {
   "id": 193868,
   "company": "Boschgroup",
   "title": "CHASSIS ELETRONICS ENGINEER JR (36597) - BETIM/MG",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167857200": {
+  "id": 194114,
+  "company": "Boschgroup",
+  "title": "Extracurricular Internship: Mechanical Design Engineer \u2013 eBike (f/m/div.)",
+  "status": "live"
+ },
+ "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/College-Intern---Technical_3169164-1": {
+  "id": 194115,
+  "company": "HP",
+  "title": "College Intern - Technical",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167843212": {
+  "id": 194116,
+  "company": "Boschgroup",
+  "title": "Extracurricular Internship: Hardware Test Intern (f/m/div.)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167816541": {
+  "id": 194117,
+  "company": "Boschgroup",
+  "title": "[Bosch R&D \u2013 Internship] Mechanical Design Engineering Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167796589": {
+  "id": 194118,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP - Internship] Digitization and Quality Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167727944": {
+  "id": 194119,
+  "company": "Boschgroup",
+  "title": "Jr Mechanical Design Engineer",
   "status": "live"
  }
 }

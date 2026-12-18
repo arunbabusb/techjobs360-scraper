@@ -171,7 +171,7 @@
   "id": 193142,
   "company": "GitLab",
   "title": "Senior Product Manager, Switchboard",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/sarvam/79bb725b-83d4-400c-a207-e2b0a7ccec68/application": {
   "id": 193143,
@@ -519,7 +519,7 @@
   "id": 193875,
   "company": "Tekion",
   "title": "Manager, Engineering \u2013 Cloud Infrastructure Automation",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.mongodb.com/careers/job/?gh_jid=8395643": {
   "id": 193876,
@@ -597,6 +597,126 @@
   "id": 193888,
   "company": "Mindtickle",
   "title": "Group Product Manager (Manager Effectiveness)",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8248427": {
+  "id": 194120,
+  "company": "Okta",
+  "title": "Staff Product Manager - Okta Identity Governance",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5257756007": {
+  "id": 194121,
+  "company": "Zscaler",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://magna.wd3.myworkdayjobs.com/Magna/job/Bhosari-IN/Deputy-Engineering-Manager_R00267012-1": {
+  "id": 194122,
+  "company": "Magna",
+  "title": "Deputy Engineering Manager",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8249279": {
+  "id": 194123,
+  "company": "Pinterest",
+  "title": "Sr. Product Designer - Measurement, Data, & AI",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8811265002": {
+  "id": 194124,
+  "company": "Databricks",
+  "title": "Sr. Product Manager, Lakebase/Lakehouse",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8414731": {
+  "id": 194125,
+  "company": "MongoDB",
+  "title": "Manager, Engineering",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8495615?gh_jid=8495615": {
+  "id": 194126,
+  "company": "Cloudflare",
+  "title": "Customer Engineering Manager, Majors",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8982507002": {
+  "id": 194127,
+  "company": "GitLab",
+  "title": "Staff Product Manager - Continuous Deployment",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8017412003": {
+  "id": 194128,
+  "company": "Fivetran",
+  "title": "Manager Software Engineering",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8130460?gh_jid=8130460": {
+  "id": 194129,
+  "company": "Rubrik",
+  "title": "Senior IT Product Manager, CPQ",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/53005159-4003-4df0-b8ae-9b4455eaf41f": {
+  "id": 194130,
+  "company": "Meesho",
+  "title": "Product Manager I",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8406995": {
+  "id": 194131,
+  "company": "Stripe",
+  "title": "Product Manager, Payment Methods, EMEA",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4765409005": {
+  "id": 194132,
+  "company": "Connectwise",
+  "title": "Senior Manager, Software Engineering",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8316004": {
+  "id": 194133,
+  "company": "Twilio",
+  "title": "Staff Product Designer",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8498938": {
+  "id": 194134,
+  "company": "Toast",
+  "title": "Senior Product Manager, Payments",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/a1579930-8f2d-4046-bc7c-067a97ca8d11": {
+  "id": 194135,
+  "company": "Paytm",
+  "title": "Product Management - AI Product",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8498908?gh_jid=8498908": {
+  "id": 194136,
+  "company": "Coinbase",
+  "title": "Senior Product Manager, Derivatives",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/5b9e3174-088d-4531-b018-09e5e521247d/application": {
+  "id": 194137,
+  "company": "Snowflake",
+  "title": "Senior Engineering Manager",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167818984": {
+  "id": 194138,
+  "company": "Boschgroup",
+  "title": "Product Owner Web Content Management (w/m/div.)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8853171002": {
+  "id": 194139,
+  "company": "Ethoslife",
+  "title": "Principal Product Manager, Consumer",
   "status": "live"
  }
 }
