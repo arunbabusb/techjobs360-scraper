@@ -526,8 +526,9 @@
   "listing": 188784,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-19",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Strategic Insights Manager",
   "v": 3
  },
@@ -3338,8 +3339,9 @@
   "listing": 189651,
   "post": null,
   "published": "2026-11-30",
+  "retired": "2026-12-19",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Marketing Domain Expert",
   "v": 4
  },
@@ -3347,8 +3349,9 @@
   "listing": 189656,
   "post": null,
   "published": "2026-11-30",
+  "retired": "2026-12-19",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Support & Success Domain Expert",
   "v": 4
  },
@@ -4441,8 +4444,9 @@
   "listing": 192190,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-19",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Domain Professional \u2013 Product Evaluation Panel",
   "v": 4
  },
@@ -4956,8 +4960,9 @@
   "listing": 193345,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-19",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Data Professionals: Interview on Analytics Platforms and Workflows",
   "v": 4
  },
@@ -4980,8 +4985,9 @@
   "listing": 193695,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-19",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Business Owners and Finance Leaders: Survey on Payment Solutions",
   "v": 4
  },
@@ -5274,6 +5280,15 @@
   "title": "Video Annotators: Paid Task on AI Training Data",
   "v": 4
  },
+ "tr:itojigdnM4YjIi4x": {
+  "listing": 194293,
+  "post": null,
+  "published": "2026-12-19",
+  "src": "terac",
+  "status": "live",
+  "title": "Amharic Audio Transcription: $25 per Approved Audio Hour",
+  "v": 4
+ },
  "tr:j73ClFMsPlOW6-DX": {
   "listing": 192138,
   "post": null,
@@ -5288,8 +5303,9 @@
   "listing": 194077,
   "post": null,
   "published": "2026-12-18",
+  "retired": "2026-12-19",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Gym Members: 15-20 Minute Interview on Membership Usage",
   "v": 4
  },
@@ -5483,6 +5499,15 @@
   "src": "terac",
   "status": "live",
   "title": "P&C Insurance Experts: AI Training Tasks",
+  "v": 4
+ },
+ "tr:yFlYV8D8TI9KCigH": {
+  "listing": 194292,
+  "post": null,
+  "published": "2026-12-19",
+  "src": "terac",
+  "status": "live",
+  "title": "Medical Billing Professionals: Interview on Payment Posting Workflows",
   "v": 4
  },
  "tr:zR5k_kq52ymzMOLn": {
