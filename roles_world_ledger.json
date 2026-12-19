@@ -123,7 +123,7 @@
   "id": 193134,
   "company": "Okta",
   "title": "Senior Product Designer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/zscaler/jobs/5278545007": {
   "id": 193135,
@@ -717,6 +717,126 @@
   "id": 194139,
   "company": "Ethoslife",
   "title": "Principal Product Manager, Consumer",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8501519": {
+  "id": 194332,
+  "company": "Okta",
+  "title": "Staff Product Manager - Infrastructure (Security Initiatives and Growth Bets)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5242477007": {
+  "id": 194333,
+  "company": "Zscaler",
+  "title": "Engineering Manager - Control Plane + Distributed Systems",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=7770970": {
+  "id": 194334,
+  "company": "Pinterest",
+  "title": "Sr. Product Manager, Ads Quality Delivery",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8913000002": {
+  "id": 194335,
+  "company": "Databricks",
+  "title": "Forward Deployed Product Manager",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8233734": {
+  "id": 194336,
+  "company": "MongoDB",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8487837?gh_jid=8487837": {
+  "id": 194337,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Data Primitives",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8976624002": {
+  "id": 194338,
+  "company": "GitLab",
+  "title": "Engineering Manager, GitLab Ecosystem",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8013527003": {
+  "id": 194339,
+  "company": "Fivetran",
+  "title": "Senior Engineering Manager, dbt Engine",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.7423902?gh_jid=7423902": {
+  "id": 194340,
+  "company": "Rubrik",
+  "title": "Staff Platform Product Manager, Platform & Cloud Security",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/cb16706c-296f-4567-a41f-86206a54ee29": {
+  "id": 194341,
+  "company": "Meesho",
+  "title": "Engineering Manager -Backend",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8432336": {
+  "id": 194342,
+  "company": "Stripe",
+  "title": "Staff Product Designer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8406767": {
+  "id": 194343,
+  "company": "Twilio",
+  "title": "Senior Manager, Software Engineering (L5)",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8397045": {
+  "id": 194344,
+  "company": "Toast",
+  "title": "Senior Product Manager, International Payments",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8396806?gh_jid=8396806": {
+  "id": 194345,
+  "company": "Coinbase",
+  "title": "Product Manager II, Prime Onchain",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/4049ccdb-4052-4cb2-ac6d-5089f9f8d82e/application": {
+  "id": 194346,
+  "company": "Snowflake",
+  "title": "Solution Engineering Manager - Commercial",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167812364": {
+  "id": 194347,
+  "company": "Boschgroup",
+  "title": "[EMN] Electronic Hardware Engineering Manager/ Technical Lead",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8631379002": {
+  "id": 194348,
+  "company": "Ethoslife",
+  "title": "Principal Product Designer",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8439071?gh_jid=8439071": {
+  "id": 194349,
+  "company": "Samsara",
+  "title": "Applied Product Manager, AI Agents",
+  "status": "live"
+ },
+ "https://jobs.lever.co/fampay/b11c81ce-fe5c-4eb6-a3e1-d268dd3ad926": {
+  "id": 194350,
+  "company": "Fampay",
+  "title": "Product Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8410796": {
+  "id": 194351,
+  "company": "Inmobi",
+  "title": "Product Manager \u2013 Ads Data Platform",
   "status": "live"
  }
 }

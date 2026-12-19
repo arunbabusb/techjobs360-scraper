@@ -123,7 +123,7 @@
   "id": 191998,
   "company": "PhysicsX",
   "title": "Platform Security Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6282440004": {
   "id": 192000,
@@ -471,7 +471,7 @@
   "id": 192245,
   "company": "Pingidentity",
   "title": "Senior Staff Site Reliability Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.eu.greenhouse.io/physicsx/jobs/5025659101": {
   "id": 192539,
@@ -1431,6 +1431,126 @@
   "id": 194113,
   "company": "Notion",
   "title": "Customer Security Assurance Analyst",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4989941101": {
+  "id": 194309,
+  "company": "PhysicsX",
+  "title": "Simulation Engineer: FEA & Multi body simulation",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6233140004": {
+  "id": 194310,
+  "company": "Isomorphic Labs",
+  "title": "Senior Research Investigator / Research Leader (Translational Pharmacology), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/66ce863a-312d-4e13-9927-c34f6a03bec6/application": {
+  "id": 194311,
+  "company": "CuspAI",
+  "title": "Ecosystem Manager, AI Materials Foundry",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/bc51bebe-108a-4392-8b1d-91e460e6786c/application": {
+  "id": 194312,
+  "company": "Chai Discovery",
+  "title": "Design Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/2c91cc5e-fff6-4c52-984a-6738eee79c46/application": {
+  "id": 194313,
+  "company": "Neural Concept",
+  "title": "Platform Deployment Engineer (Europe)",
+  "status": "live"
+ },
+ "https://medtronic.wd1.myworkdayjobs.com/MedtronicCareers/job/Nanakramguda-Hyderabad-India/IT-Developer_R68793-2": {
+  "id": 194314,
+  "company": "Medtronic",
+  "title": "IT Developer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/81872f0a-4551-40c6-896b-4821e41d24f8/application": {
+  "id": 194315,
+  "company": "G2i",
+  "title": "DevOps Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/0c8bf209-317f-4c01-ae18-c9a97ab70de9/application": {
+  "id": 194316,
+  "company": "Handshake",
+  "title": "Senior Staff Software Engineer, AI Developer Platform",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/99739dc4-cbbf-4584-a100-1747e5fc3418/application": {
+  "id": 194317,
+  "company": "Freehand",
+  "title": "Backend Engineer (India)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8970050002": {
+  "id": 194318,
+  "company": "Pingidentity",
+  "title": "Staff Site Reliability Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/fd8daa96-8c56-4f15-9817-ce55e97a8964/application": {
+  "id": 194319,
+  "company": "Clickhouse",
+  "title": "Technical Support Engineer - EMEA",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8234226003?gh_jid=8234226003": {
+  "id": 194320,
+  "company": "Celonis",
+  "title": "Accounts Payable Analyst",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5323225007&gh_jid=5323225007": {
+  "id": 194321,
+  "company": "Harnessinc",
+  "title": "Principal Analytics Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/stockx/jobs/8986135002": {
+  "id": 194322,
+  "company": "Stockx",
+  "title": "Team Leader, Verification and Quality Assurance",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/superapp/jobs/8829724002": {
+  "id": 194323,
+  "company": "Superapp",
+  "title": "Software Engineer, Backend Core Services (Mid Level)",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8395553": {
+  "id": 194324,
+  "company": "Vectranetworks",
+  "title": "Software Engineering Manager",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8499496": {
+  "id": 194325,
+  "company": "Okta",
+  "title": "Senior Solutions Engineer, Auth0 (TOLA or Bay Area - Sourcing)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5326564007": {
+  "id": 194326,
+  "company": "Zscaler",
+  "title": "Benefits Analyst - AMS",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8495523": {
+  "id": 194327,
+  "company": "Pinterest",
+  "title": "IT Helpdesk Specialist II",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8980148002": {
+  "id": 194328,
+  "company": "Databricks",
+  "title": "Sr. Forward Deployed Engineer",
   "status": "live"
  }
 }

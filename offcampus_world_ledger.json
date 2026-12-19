@@ -111,7 +111,7 @@
   "id": 191816,
   "company": "Pinterest",
   "title": "Solutions Engineer Intern 2027 (USA)",
-  "status": "live"
+  "status": "retired"
  },
  "https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002": {
   "id": 191817,
@@ -255,7 +255,7 @@
   "id": 192062,
   "company": "Target",
   "title": "Apprentice - Technology",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8214757": {
   "id": 192063,
@@ -279,7 +279,7 @@
   "id": 192066,
   "company": "Coinbase",
   "title": "Software Engineer Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/snowflake/aada80b0-a940-4441-89c0-08d929db38a7/application": {
   "id": 192067,
@@ -999,12 +999,30 @@
   "id": 194118,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] Digitization and Quality Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167727944": {
   "id": 194119,
   "company": "Boschgroup",
   "title": "Jr Mechanical Design Engineer",
+  "status": "retired"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8187334?gh_jid=8187334": {
+  "id": 194329,
+  "company": "Rubrik",
+  "title": "Software Engineering Intern, Summer 2027",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167960469": {
+  "id": 194330,
+  "company": "Boschgroup",
+  "title": "Video Production Intern - Summer 2027 - Diablo Tools",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000167867061": {
+  "id": 194331,
+  "company": "Boschgroup",
+  "title": "Extracurricular Internship: Lab Engineer within Heat Pump development - Operations (f/m/div.)",
   "status": "live"
  }
 }
