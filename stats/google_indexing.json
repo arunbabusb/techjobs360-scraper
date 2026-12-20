@@ -1,10 +1,10 @@
 {
- "ran_at": "2026-12-20T12:37:26+00:00",
- "updated": 106,
+ "ran_at": "2026-12-20T18:36:16+00:00",
+ "updated": 16,
  "deleted": 0,
  "errors": [],
- "skipped_already_sent": 894,
- "sent_earlier_today": 0,
+ "skipped_already_sent": 984,
+ "sent_earlier_today": 106,
  "result": "ok",
- "sent_this_run": 106
+ "sent_this_run": 16
 }
