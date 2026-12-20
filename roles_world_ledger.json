@@ -838,5 +838,125 @@
   "company": "Inmobi",
   "title": "Product Manager \u2013 Ads Data Platform",
   "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8404661": {
+  "id": 194507,
+  "company": "Okta",
+  "title": "Manager, Software Engineering in Test",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5122174007": {
+  "id": 194508,
+  "company": "Zscaler",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8238389": {
+  "id": 194509,
+  "company": "Pinterest",
+  "title": "Sr. Product Manager, Data and Signals Intelligence",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8863326002": {
+  "id": 194510,
+  "company": "Databricks",
+  "title": "Product Manager, New Grad (2027) - Belgrade",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8323296": {
+  "id": 194511,
+  "company": "MongoDB",
+  "title": "Engineering Manager, Customer Tools",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8406966?gh_jid=8406966": {
+  "id": 194512,
+  "company": "Cloudflare",
+  "title": "Product Manager, Self-serve Growth",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8909618002": {
+  "id": 194513,
+  "company": "GitLab",
+  "title": "Staff Product Manager, Agentic Planning",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=7818286003": {
+  "id": 194514,
+  "company": "Fivetran",
+  "title": "Senior Product Manager, Adapters",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8165265": {
+  "id": 194515,
+  "company": "Stripe",
+  "title": "Staff Product Manager, Infrastructure",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8319160": {
+  "id": 194516,
+  "company": "Twilio",
+  "title": "Staff, Product Manager - Identity",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8403418": {
+  "id": 194517,
+  "company": "Toast",
+  "title": "Software Engineering Manager II, Retail",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8415721?gh_jid=8415721": {
+  "id": 194518,
+  "company": "Coinbase",
+  "title": "Senior Product Manager, Workforce Management",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/be406932-652d-4967-aa7d-47e74cf583dd/application": {
+  "id": 194519,
+  "company": "Snowflake",
+  "title": "SENIOR PRODUCT MANAGER, DYNAMIC TABLES",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8462414002": {
+  "id": 194521,
+  "company": "Ethoslife",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8375354?gh_jid=8375354": {
+  "id": 194522,
+  "company": "Samsara",
+  "title": "Senior Manager, Engineering Program Management",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8410724": {
+  "id": 194523,
+  "company": "Inmobi",
+  "title": "Product Manager- Ad Supply Platform",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8444277?gh_jid=8444277": {
+  "id": 194524,
+  "company": "6sense",
+  "title": "Staff Product Manager - Agentic Activation",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/sumologic/jobs/8416329": {
+  "id": 194525,
+  "company": "Sumo Logic",
+  "title": "Manager, Engineering",
+  "status": "live"
+ },
+ "https://www.rightwayhealthcare.com/jobs?gh_jid=8232629003": {
+  "id": 194526,
+  "company": "Rightwayhealthcare",
+  "title": "Senior Product Manager, Advocate",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/glance/jobs/8020136": {
+  "id": 194527,
+  "company": "Glance",
+  "title": "Senior Product Manager \u2013 Tokyo, Japan",
+  "status": "live"
  }
 }

@@ -1305,7 +1305,7 @@
   "id": 193862,
   "company": "Boschgroup",
   "title": "2026/03: HW Developer (PS-DC Projects)",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8980529002": {
   "id": 193863,
@@ -1551,6 +1551,126 @@
   "id": 194328,
   "company": "Databricks",
   "title": "Sr. Forward Deployed Engineer",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4972887101": {
+  "id": 194486,
+  "company": "PhysicsX",
+  "title": "Systems Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6237340004": {
+  "id": 194487,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader / Senior Scientist (DMPK), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/d4a02fb9-ac9c-44ce-997f-b99723a2d743/application": {
+  "id": 194488,
+  "company": "CuspAI",
+  "title": "Ecosystem Manager, AI Materials Foundry",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/chaidiscovery/64fcb54e-d008-4551-858a-5c0f3b48f270/application": {
+  "id": 194489,
+  "company": "Chai Discovery",
+  "title": "Research Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/cbddd5ae-ac41-4b8a-b566-49410734d68d/application": {
+  "id": 194490,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - UK",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/061fcb56-abb0-4d68-a760-69f3cecd9858/application": {
+  "id": 194491,
+  "company": "Tekion",
+  "title": "Software Development Test Engineer - II",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8337432": {
+  "id": 194492,
+  "company": "MongoDB",
+  "title": "Manager, Engineering",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8495455?gh_jid=8495455": {
+  "id": 194493,
+  "company": "Cloudflare",
+  "title": "Data Scientist, Web Security",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8973357002": {
+  "id": 194494,
+  "company": "GitLab",
+  "title": "Intermediate Backend Engineer (Python), AI Platform: Evaluations",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/sarvam/d2d593e6-be5a-4431-b1fa-86f18d1c7edf/application": {
+  "id": 194495,
+  "company": "Sarvam",
+  "title": "Deployment Engineer",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8238650003": {
+  "id": 194496,
+  "company": "Fivetran",
+  "title": "Manager, Cloud Onboarding Architects",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8405589?gh_jid=8405589": {
+  "id": 194497,
+  "company": "Rubrik",
+  "title": "Software Engineer - Enterprise Apps",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/47e8e25f-1cef-44cd-b2fa-ad84ed5685f8": {
+  "id": 194498,
+  "company": "Meesho",
+  "title": "Assistant Program Manager \u2013 Customer Experience & Automation (Kirana Club)",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8477061": {
+  "id": 194499,
+  "company": "Stripe",
+  "title": "Product Lead, Terminal Hardware",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4758635005": {
+  "id": 194500,
+  "company": "Connectwise",
+  "title": "Technical Support Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/emergentlabsinc/jobs/4410842009": {
+  "id": 194501,
+  "company": "Emergentlabsinc",
+  "title": "Senior Software Engineer - Application Security",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8494651": {
+  "id": 194502,
+  "company": "Twilio",
+  "title": "Software Engineer (L2) Supernetwork",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000167289929": {
+  "id": 194503,
+  "company": "Freshworks",
+  "title": "Lead Incident Responder/SOC Analyst (US, FedRAMP and Commercial)",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8494905": {
+  "id": 194504,
+  "company": "Toast",
+  "title": "Product Analyst",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/a05d6a6e-6923-4fae-a1e0-ebe93fe4ec0a": {
+  "id": 194505,
+  "company": "Paytm",
+  "title": "AM / DM | Non IT Purchase",
   "status": "live"
  }
 }
