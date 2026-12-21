@@ -189,7 +189,7 @@
   "id": 193145,
   "company": "Rubrik",
   "title": "Staff Product Manager, Databases",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.lever.co/meesho/1c0052a9-6664-4602-9aad-0e250d9c0980": {
   "id": 193146,
@@ -273,7 +273,7 @@
   "id": 193488,
   "company": "Tekion",
   "title": "Manager Engineering",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.mongodb.com/careers/job/?gh_jid=8462950": {
   "id": 193489,
@@ -711,7 +711,7 @@
   "id": 194138,
   "company": "Boschgroup",
   "title": "Product Owner Web Content Management (w/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8853171002": {
   "id": 194139,
@@ -729,7 +729,7 @@
   "id": 194333,
   "company": "Zscaler",
   "title": "Engineering Manager - Control Plane + Distributed Systems",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=7770970": {
   "id": 194334,
@@ -813,7 +813,7 @@
   "id": 194347,
   "company": "Boschgroup",
   "title": "[EMN] Electronic Hardware Engineering Manager/ Technical Lead",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8631379002": {
   "id": 194348,
@@ -957,6 +957,126 @@
   "id": 194527,
   "company": "Glance",
   "title": "Senior Product Manager \u2013 Tokyo, Japan",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8242296": {
+  "id": 194752,
+  "company": "Okta",
+  "title": "Manager, Engineering - Identity Threat Protection",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=7985302": {
+  "id": 194753,
+  "company": "Pinterest",
+  "title": "Staff Product Manager, Ads Quality Ranking",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8862144002": {
+  "id": 194754,
+  "company": "Databricks",
+  "title": "Sr. Engineering Manager - AI/BI",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8334108": {
+  "id": 194755,
+  "company": "MongoDB",
+  "title": "Senior Manager, Engineering",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8402154?gh_jid=8402154": {
+  "id": 194756,
+  "company": "Cloudflare",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8845483002": {
+  "id": 194757,
+  "company": "GitLab",
+  "title": "Senior Product Manager, Billing Engine & Platforms Monetization",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=7786318003": {
+  "id": 194758,
+  "company": "Fivetran",
+  "title": "Product Manager, Integrations",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8384434": {
+  "id": 194759,
+  "company": "Stripe",
+  "title": "Product Manager, Financial Connections",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8405555": {
+  "id": 194760,
+  "company": "Toast",
+  "title": "Engineering Manager- Team Suite",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8397873?gh_jid=8397873": {
+  "id": 194761,
+  "company": "Coinbase",
+  "title": "Staff Product Designer, Onchain Yield & Investments",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/f06268bb-40d8-4e57-82c5-31ec5844bf92/application": {
+  "id": 194762,
+  "company": "Snowflake",
+  "title": "Solution Engineering Manager (Expansion)",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8374911?gh_jid=8374911": {
+  "id": 194763,
+  "company": "Samsara",
+  "title": "Senior Manager, Software Engineering - AI Developer Productivity (Dev Agents and SRE AI)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8410755": {
+  "id": 194764,
+  "company": "Inmobi",
+  "title": "Senior Product Manager- Ad Experiences Platform",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8352600?gh_jid=8352600": {
+  "id": 194765,
+  "company": "6sense",
+  "title": "Sr. Product Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/sumologic/jobs/8382629": {
+  "id": 194766,
+  "company": "Sumo Logic",
+  "title": "Senior Product Manager I",
+  "status": "live"
+ },
+ "https://www.rightwayhealthcare.com/jobs?gh_jid=7991117003": {
+  "id": 194767,
+  "company": "Rightwayhealthcare",
+  "title": "Senior Product Manager, PBM Platform",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/ffabb49d-c6cd-42c0-829f-d058ff314d47/application": {
+  "id": 194768,
+  "company": "Openai",
+  "title": "Engineering Manager, Infrastructure - Core Experimentation",
+  "status": "live"
+ },
+ "https://jobs.dropbox.com/listing/8469734?gh_jid=8469734": {
+  "id": 194769,
+  "company": "Dropbox",
+  "title": "Principal Product Manager, Tigris Agent Cloud",
+  "status": "live"
+ },
+ "https://www.wave.com/en/careers/job/6147040004?gh_jid=6147040004": {
+  "id": 194770,
+  "company": "Wavemm1",
+  "title": "Technical Product Manager - Developer Experience (DevEx)",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8468827&gh_jid=8468827": {
+  "id": 194771,
+  "company": "Elastic",
+  "title": "Software Engineering Manager - Search Relevance - Elasticsearch",
   "status": "live"
  }
 }

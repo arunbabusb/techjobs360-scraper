@@ -195,7 +195,7 @@
   "id": 192050,
   "company": "Snowflake",
   "title": "Software Engineering Intern \u2013 Developer Platform (Warsaw, Summer 2027)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000166589389": {
   "id": 192051,
@@ -315,7 +315,7 @@
   "id": 192248,
   "company": "Stripe",
   "title": "Software Engineer, New Grad",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/snowflake/418a8f32-1658-47d9-9450-ed3a6e947215/application": {
   "id": 192249,
@@ -369,7 +369,7 @@
   "id": 192257,
   "company": "Micron",
   "title": "Automation Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8138090": {
   "id": 192258,
@@ -447,7 +447,7 @@
   "id": 192270,
   "company": "Databricks",
   "title": "Software Engineering Intern (2027 Start) - Amsterdam",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8140140": {
   "id": 192561,
@@ -519,7 +519,7 @@
   "id": 192573,
   "company": "Stripe",
   "title": "Data Analyst, Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8305482": {
   "id": 192574,
@@ -561,7 +561,7 @@
   "id": 192580,
   "company": "Stripe",
   "title": "Data Analyst, Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8358244": {
   "id": 192581,
@@ -591,7 +591,7 @@
   "id": 192585,
   "company": "Stripe",
   "title": "PhD Data Scientist, Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/agoda/jobs/8355555": {
   "id": 192586,
@@ -927,7 +927,7 @@
   "id": 193641,
   "company": "Micron",
   "title": "Graduate Engineering Technician",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167369704": {
   "id": 193642,
@@ -975,7 +975,7 @@
   "id": 194114,
   "company": "Boschgroup",
   "title": "Extracurricular Internship: Mechanical Design Engineer \u2013 eBike (f/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/College-Intern---Technical_3169164-1": {
   "id": 194115,
@@ -987,13 +987,13 @@
   "id": 194116,
   "company": "Boschgroup",
   "title": "Extracurricular Internship: Hardware Test Intern (f/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167816541": {
   "id": 194117,
   "company": "Boschgroup",
   "title": "[Bosch R&D \u2013 Internship] Mechanical Design Engineering Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167796589": {
   "id": 194118,
@@ -1023,12 +1023,48 @@
   "id": 194331,
   "company": "Boschgroup",
   "title": "Extracurricular Internship: Lab Engineer within Heat Pump development - Operations (f/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site/job/India-Hyderabad-Telangana/Software-Engineer-I_JREQ204719": {
   "id": 194506,
   "company": "Thomson Reuters",
   "title": "Software Engineer I",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4751439005": {
+  "id": 194746,
+  "company": "Connectwise",
+  "title": "Software Engineer I",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168209124": {
+  "id": 194747,
+  "company": "Boschgroup",
+  "title": "Academic Internship in Industrial Engineering/Economics/International Relations (f/m/div.)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168197530": {
+  "id": 194748,
+  "company": "Boschgroup",
+  "title": "Paid Internship in AI Application Team (f/m)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168172389": {
+  "id": 194749,
+  "company": "Boschgroup",
+  "title": "[Bosch R&D - Internship] Product Development Intern (Mechanical)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168134419": {
+  "id": 194750,
+  "company": "Boschgroup",
+  "title": "[Bosch R&D \u2013 Internship] Product Development Engineering Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168058164": {
+  "id": 194751,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP - Internship] AI Deployment & Quality Digitalization Intern",
   "status": "live"
  }
 }

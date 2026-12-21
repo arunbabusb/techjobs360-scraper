@@ -309,7 +309,7 @@
   "id": 192035,
   "company": "HP",
   "title": "AI & Ml Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://micron.wd1.myworkdayjobs.com/External/job/Hyderabad---Phoenix-Aquila-India/ASIC-Device-Technology---Silicon-Yield-Engineering_JR120283": {
   "id": 192036,
@@ -1671,6 +1671,126 @@
   "id": 194505,
   "company": "Paytm",
   "title": "AM / DM | Non IT Purchase",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4971199101": {
+  "id": 194726,
+  "company": "PhysicsX",
+  "title": "CFD Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6235913004": {
+  "id": 194727,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader (Formulation Sciences), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/db0dfa5a-1556-4c60-bc94-ab41a087ab69/application": {
+  "id": 194728,
+  "company": "CuspAI",
+  "title": "Research Engineer (Materials Foundation Models)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/8ff6699d-0ccc-4782-9069-9c2f4c9caec4/application": {
+  "id": 194729,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - US",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8499296": {
+  "id": 194730,
+  "company": "Instacart",
+  "title": "Senior Product Manager - Order Quality",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/0x/2e757d9e-0ecc-4720-a505-c632360fe54f/application": {
+  "id": 194731,
+  "company": "0x",
+  "title": "Senior Smart Contract Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Braintrust/37f450b5-5327-4bb1-9ace-fe29d4dda77c/application": {
+  "id": 194732,
+  "company": "Braintrust",
+  "title": "Director of Engineering, Infrastructure",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/32a9021f-3ec8-4dba-a7c0-41ee6658a66a/application": {
+  "id": 194733,
+  "company": "Illumio",
+  "title": "Member of Technical Staff II - Architecture",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/beaconbiosignals/jobs/4556114009": {
+  "id": 194734,
+  "company": "Beaconbiosignals",
+  "title": "Mobile App Engineer (React Native)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/5397262008": {
+  "id": 194735,
+  "company": "Cresta",
+  "title": "Principal Solutions Engineer, AI Agent",
+  "status": "live"
+ },
+ "https://jobs.lever.co/h1/0755f030-3736-4f74-854b-9e12b7a82e50": {
+  "id": 194736,
+  "company": "H1",
+  "title": "Sr. Product Manager, Medical Affairs & HCP Intelligence",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/114188ad-ce2b-4cbf-afd1-c1ce118dd6b9/application": {
+  "id": 194737,
+  "company": "Baseten",
+  "title": "Engineering Manager, Forward Deployed Engineering (LLM)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/meter/d4d55192-4582-4c8a-9e57-b19636a54849/application": {
+  "id": 194738,
+  "company": "Meter",
+  "title": "Hardware Engineer",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Hyderabad/Software-Engineering-MTS--Salesforce-Developer_JR366273": {
+  "id": 194739,
+  "company": "Salesforce",
+  "title": "Software Engineering MTS",
+  "status": "live"
+ },
+ "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Cloud-Engineer_3170491-1": {
+  "id": 194740,
+  "company": "HP",
+  "title": "Cloud Engineer",
+  "status": "live"
+ },
+ "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Sr-Media-Analyst-Trading_R0000482681": {
+  "id": 194741,
+  "company": "Target",
+  "title": "Sr. Media Analyst Trading",
+  "status": "live"
+ },
+ "https://micron.wd1.myworkdayjobs.com/External/job/Sanand---303A---ATSSDMOD-India/Automation-Intern-Engineer_JR107412": {
+  "id": 194742,
+  "company": "Micron",
+  "title": "Automation Intern/Engineer",
+  "status": "live"
+ },
+ "https://analogdevices.wd1.myworkdayjobs.com/External/job/India-Bangalore-Nova/Embedded-Intern_R269117": {
+  "id": 194743,
+  "company": "Analog Devices",
+  "title": "Embedded Intern",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/eef73fe6-fe5f-4949-a0f7-a21853eb4179/application": {
+  "id": 194744,
+  "company": "G2i",
+  "title": "Senior Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/900c3f02-ea0e-493c-b2c9-51d444003bc1/application": {
+  "id": 194745,
+  "company": "Handshake",
+  "title": "Forward Deployed Engineer, LLM Safety",
   "status": "live"
  }
 }
