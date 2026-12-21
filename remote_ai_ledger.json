@@ -4758,8 +4758,9 @@
   "listing": 194166,
   "post": null,
   "published": "2026-12-18",
+  "retired": "2026-12-21",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Parrhasius \u2013 Creative Professionals Survey",
   "v": 4
  },
@@ -5402,8 +5403,9 @@
   "listing": 192079,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-21",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Designers & Art Directors: Help Detect AI-Generated Design",
   "v": 4
  },
