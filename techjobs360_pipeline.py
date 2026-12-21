@@ -775,10 +775,10 @@ def fetch_direct_scraped_jobs(limit=30):
 # Greenhouse boards, 3 jobs each, so intake fell to ~5 new jobs a day once
 # those boards' India roles were all on the site.
 #
-# The per-run cap keeps intake a steady drip rather than a flood: the
-# autopilot runs every 2 hours plus the scraper's own runs, so 4 a run is at
-# most ~60 a day, spread across the day.
-ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "4"))
+# The per-run cap keeps intake a steady drip rather than a flood. It was 4 until
+# 21 Dec 2026, but every run then had 30-160 India roles waiting that were not on
+# the site yet (Arun: add more India jobs), so 12 a run, India-located roles first.
+ATS_PER_RUN = int(os.getenv("TJ360_ATS_PER_RUN", "12"))
 # Core engineering (mechanical, manufacturing, process, civil, electrical...) has
 # its own quota so software roles can never crowd it out.
 CORE_PER_RUN = int(os.getenv("TJ360_CORE_PER_RUN", "12"))
@@ -846,9 +846,13 @@ def fetch_ats_registry_jobs():
         pass
     out.sort(key=lambda j: j.get("posted_date") or "", reverse=True)
     out.sort(key=lambda j: j.get("domain") not in stale)
+    # Roles located in India go before unscoped remote ones (stable sort keeps the order above).
+    india = lambda j: any(t in (j.get("location") or "").lower() for t in ats_scraper.INDIA_LOCATION_TOKENS)
+    out.sort(key=lambda j: not india(j))
     if stale:
         log(f"Stale categories given priority this run: {', '.join(sorted(stale))}")
-    log(f"Free ATS boards: {len(jobs)} India/remote tech roles, {len(out)} not yet on the site.")
+    log(f"Free ATS boards: {len(jobs)} India/remote tech roles, {len(out)} not yet on the site "
+        f"({sum(1 for j in out if india(j))} located in India).")
     return out
 
 EXISTING_POST_TITLES = set()
