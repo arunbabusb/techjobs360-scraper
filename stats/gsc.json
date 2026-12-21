@@ -3,8 +3,8 @@
  "start": "2026-11-21",
  "end": "2026-12-18",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
   "clicks": 20,
@@ -361,12 +361,11 @@
  "url_inspection": {
   "checked": 20,
   "summary": {
-   "URL is unknown to Google": 18,
-   "Discovered - currently not indexed": 2
+   "URL is unknown to Google": 20
   },
   "pages": [
    {
-    "url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
+    "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -379,7 +378,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
+    "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -392,33 +391,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "indexing": "INDEXING_STATE_UNSPECIFIED",
-    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-    "last_crawl": null,
-    "google_canonical": null,
-    "user_canonical": null,
-    "rich_results": null,
-    "rich_items": []
-   },
-   {
-    "url": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
-    "verdict": "NEUTRAL",
-    "coverage": "Discovered - currently not indexed",
-    "indexing": "INDEXING_STATE_UNSPECIFIED",
-    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
-    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-    "last_crawl": null,
-    "google_canonical": null,
-    "user_canonical": null,
-    "rich_results": null,
-    "rich_items": []
-   },
-   {
-    "url": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -431,7 +404,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -444,7 +417,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/senior-engineer-devops-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -457,7 +430,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/sr-software-engineer-at-paypal/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -470,7 +443,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/junior-software-engineer-backend-and-optimisation/",
+    "url": "https://www.techjobs360.com/job/sr-software-engineer-python-at-paypal/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -483,7 +456,33 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/product-management-ai-payments-at-paytm/",
+    "url": "https://www.techjobs360.com/job/senior-software-engineer-at-paypal/",
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "indexing": "INDEXING_STATE_UNSPECIFIED",
+    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+    "last_crawl": null,
+    "google_canonical": null,
+    "user_canonical": null,
+    "rich_results": null,
+    "rich_items": []
+   },
+   {
+    "url": "https://www.techjobs360.com/job/process-engineer-coating-calendaring-at-agratas-a-tata-enterprise/",
+    "verdict": "NEUTRAL",
+    "coverage": "URL is unknown to Google",
+    "indexing": "INDEXING_STATE_UNSPECIFIED",
+    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED",
+    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+    "last_crawl": null,
+    "google_canonical": null,
+    "user_canonical": null,
+    "rich_results": null,
+    "rich_items": []
+   },
+   {
+    "url": "https://www.techjobs360.com/job/design-engineer-civil-structural-at-larsen-toubro/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
