@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-14T04:01:31+00:00",
+ "checked_at": "2026-12-21T03:27:21+00:00",
  "pages": [
   {
-   "id": 192992,
-   "link": "https://www.techjobs360.com/job/senior-engineer-projects-civil-at-adani-natural-resources/",
-   "date": "2026-12-14T09:26:41",
-   "location": "Odisha, India",
-   "company": "Adani Natural Resources",
+   "id": 194560,
+   "link": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
+   "date": "2026-12-21T05:19:04",
+   "location": "Chennai, India",
+   "company": "Aptiv",
    "job_types": [
     2
    ],
@@ -16,25 +16,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Senior Engineer – Projects (Civil)",
-      "description": "<9282 chars>",
-      "datePosted": "2026-12-14T09:26:41+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Engineering Group Manager",
+      "description": "<12249 chars>",
+      "datePosted": "2026-12-21T05:19:04+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Adani Natural Resources"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Odisha, India",
+        "addressLocality": "Chennai, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-engineer-projects-civil-at-adani-natural-resources/"
+      "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/"
      }
     ],
     "location_ok": true
@@ -45,36 +46,37 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Senior Engineer – Projects (Civil)",
-      "description": "<9282 chars>",
-      "datePosted": "2026-12-14T09:26:41+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Engineering Group Manager",
+      "description": "<12249 chars>",
+      "datePosted": "2026-12-21T05:19:04+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Adani Natural Resources"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Odisha, India",
+        "addressLocality": "Chennai, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-engineer-projects-civil-at-adani-natural-resources/"
+      "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 192990,
-   "link": "https://www.techjobs360.com/job/senior-project-engineer-at-etap-software/",
-   "date": "2026-12-14T09:26:24",
-   "location": "Mumbai Metropolitan Region",
-   "company": "ETAP Software",
+   "id": 194559,
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
+   "date": "2026-12-21T05:17:26",
+   "location": "Bangalore, India",
+   "company": "Aptiv",
    "job_types": [
     2
    ],
@@ -84,25 +86,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Senior Project Engineer",
-      "description": "<12161 chars>",
-      "datePosted": "2026-12-14T09:26:24+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Technical Lead Engineer – Software",
+      "description": "<10462 chars>",
+      "datePosted": "2026-12-21T05:17:26+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "ETAP Software"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Mumbai Metropolitan Region",
+        "addressLocality": "Bangalore, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-project-engineer-at-etap-software/"
+      "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/"
      }
     ],
     "location_ok": true
@@ -113,430 +116,55 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Senior Project Engineer",
-      "description": "<12161 chars>",
-      "datePosted": "2026-12-14T09:26:24+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Technical Lead Engineer – Software",
+      "description": "<10462 chars>",
+      "datePosted": "2026-12-21T05:17:26+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "ETAP Software"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Mumbai Metropolitan Region",
+        "addressLocality": "Bangalore, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-project-engineer-at-etap-software/"
+      "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 192988,
-   "link": "https://www.techjobs360.com/job/project-engineer-secondary-engineering-at-hitachi-energy/",
-   "date": "2026-12-14T09:26:07",
-   "location": "Vadodara, Gujarat, India",
-   "company": "Hitachi Energy",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Project Engineer – Secondary Engineering",
-      "description": "<9824 chars>",
-      "datePosted": "2026-12-14T09:26:07+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Hitachi Energy",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-hitachienergy.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Vadodara, Gujarat, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/project-engineer-secondary-engineering-at-hitachi-energy/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Project Engineer – Secondary Engineering",
-      "description": "<9824 chars>",
-      "datePosted": "2026-12-14T09:26:07+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Hitachi Energy",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-hitachienergy.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Vadodara, Gujarat, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/project-engineer-secondary-engineering-at-hitachi-energy/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192987,
-   "link": "https://www.techjobs360.com/job/electrical-maintenance-engineer-at-zeiss-india/",
-   "date": "2026-12-14T09:25:59",
-   "location": "Bengaluru, Karnataka, India",
-   "company": "ZEISS India",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": null,
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Electrical Maintenance Engineer",
-      "description": "<9115 chars>",
-      "datePosted": "2026-12-14T09:25:59+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "ZEISS India"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/electrical-maintenance-engineer-at-zeiss-india/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Electrical Maintenance Engineer",
-      "description": "<9115 chars>",
-      "datePosted": "2026-12-14T09:25:59+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "ZEISS India"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/electrical-maintenance-engineer-at-zeiss-india/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192985,
-   "link": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/",
-   "date": "2026-12-14T09:25:40",
-   "location": "Bengaluru East, Karnataka, India",
-   "company": "Caterpillar Inc.",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Design Engineer (Engine Rotating Components)",
-      "description": "<9520 chars>",
-      "datePosted": "2026-12-14T09:25:40+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Caterpillar Inc.",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-caterpillarinc.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru East, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Design Engineer (Engine Rotating Components)",
-      "description": "<9520 chars>",
-      "datePosted": "2026-12-14T09:25:40+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Caterpillar Inc.",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-caterpillarinc.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru East, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/design-engineer-engine-rotating-components-at-caterpillar-inc/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192984,
-   "link": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/",
-   "date": "2026-12-14T09:25:31",
-   "location": "Bengaluru, Karnataka, India",
-   "company": "H&MV Engineering",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Lead Electrical Engineer -Power System",
-      "description": "<8584 chars>",
-      "datePosted": "2026-12-14T09:25:31+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "H&MV Engineering"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Lead Electrical Engineer -Power System",
-      "description": "<8584 chars>",
-      "datePosted": "2026-12-14T09:25:31+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "H&MV Engineering"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Bengaluru, Karnataka, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/lead-electrical-engineer-power-system-at-hmv-engineering/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192982,
-   "link": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/",
-   "date": "2026-12-14T09:25:21",
-   "location": "Vadodara, Gujarat, India",
-   "company": "Worley",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Process Engineer",
-      "description": "<10601 chars>",
-      "datePosted": "2026-12-14T09:25:21+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Worley",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-worley.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Vadodara, Gujarat, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Process Engineer",
-      "description": "<10601 chars>",
-      "datePosted": "2026-12-14T09:25:21+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Worley",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-worley.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Vadodara, Gujarat, India",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-process-engineer-at-worley/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192900,
-   "link": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
-   "date": "2026-12-14T05:25:43",
+   "id": 194558,
+   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
+   "date": "2026-12-21T05:09:40",
    "location": "Bangalore",
-   "company": "Cadence",
+   "company": "Adobe",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Lead Design Engineer ( Synthesis/LEC/CLP )",
-      "description": "<8493 chars>",
-      "datePosted": "2026-12-14T05:25:43+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Cadence",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-cadence.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "BANGALORE",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
     "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Lead Design Engineer ( Synthesis/LEC/CLP )",
-      "description": "<8493 chars>",
-      "datePosted": "2026-12-14T05:25:43+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Full Stack Engineer",
+      "description": "<10813 chars>",
+      "datePosted": "2026-12-21T05:09:40+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Cadence",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-cadence.png"
+       "name": "Adobe",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-adobe.png"
       },
       "jobLocation": {
        "@type": "Place",
@@ -547,47 +175,7 @@
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 192899,
-   "link": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
-   "date": "2026-12-14T05:25:33",
-   "location": "Gurugram, Haryana, India",
-   "company": "Baker Hughes",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "hit",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Field Service Engineer – Instrumentation & Controls (Mark VIe/Mark VI/ Mark V)",
-      "description": "<9413 chars>",
-      "datePosted": "2026-12-14T05:25:33+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "Baker Hughes",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-bakerhughes.png"
-      },
-      "jobLocation": {
-       "@type": "Place",
-       "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
-        "addressCountry": "IN"
-       }
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/"
+      "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/"
      }
     ],
     "location_ok": true
@@ -598,66 +186,66 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Field Service Engineer – Instrumentation & Controls (Mark VIe/Mark VI/ Mark V)",
-      "description": "<9413 chars>",
-      "datePosted": "2026-12-14T05:25:33+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Full Stack Engineer",
+      "description": "<10813 chars>",
+      "datePosted": "2026-12-21T05:09:40+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Baker Hughes",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-bakerhughes.png"
+       "name": "Adobe",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-adobe.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Gurugram, Haryana, India",
+        "addressLocality": "Bangalore",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/"
+      "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 192898,
-   "link": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
-   "date": "2026-12-14T05:25:24",
-   "location": "Gurugram, Haryana, India",
-   "company": "Baker Hughes",
+   "id": 194557,
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
+   "date": "2026-12-21T05:07:31",
+   "location": "Chennai, India",
+   "company": "Aptiv",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": "hit",
+    "cache": null,
     "blocks": [
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Field Service Engineer – Heavy Duty Gas Turbine",
-      "description": "<5329 chars>",
-      "datePosted": "2026-12-14T05:25:24+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Technical Lead Engineer – Analog Tuner",
+      "description": "<10317 chars>",
+      "datePosted": "2026-12-21T05:07:31+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Baker Hughes",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-bakerhughes.png"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+        "addressLocality": "Chennai, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/"
+      "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/"
      }
     ],
     "location_ok": true
@@ -668,26 +256,406 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Field Service Engineer – Heavy Duty Gas Turbine",
-      "description": "<5329 chars>",
-      "datePosted": "2026-12-14T05:25:24+05:30",
-      "validThrough": "2027-03-14T00:00:00+00:00",
+      "title": "Technical Lead Engineer – Analog Tuner",
+      "description": "<10317 chars>",
+      "datePosted": "2026-12-21T05:07:31+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Baker Hughes",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-bakerhughes.png"
+       "name": "Aptiv",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Gurugram, Haryana, India",
+        "addressLocality": "Chennai, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/"
+      "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194561,
+   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
+   "date": "2026-12-21T04:35:02",
+   "location": "Remote (Ukraine)",
+   "company": "CommIT",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Full Stack Engineer, Initiative Lead",
+      "description": "<3953 chars>",
+      "datePosted": "2026-12-21T04:35:02+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "CommIT"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Senior Full Stack Engineer, Initiative Lead",
+      "description": "<3953 chars>",
+      "datePosted": "2026-12-21T04:35:02+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "CommIT"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194609,
+   "link": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/",
+   "date": "2026-12-21T04:30:41",
+   "location": "Nuremberg",
+   "company": "viatolea",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
+      "description": "<4490 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "viatolea"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nuremberg",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
+      "description": "<4490 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "viatolea"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nuremberg",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194608,
+   "link": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
+   "date": "2026-12-21T04:30:41",
+   "location": "Berlin (Remote)",
+   "company": "notara GmbH",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "description": "<3939 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "notara GmbH"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "description": "<3939 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "notara GmbH"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194607,
+   "link": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
+   "date": "2026-12-21T04:30:41",
+   "location": "Berlin (Remote)",
+   "company": "notara GmbH",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": null,
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "description": "<4480 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "notara GmbH"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
+      "description": "<4480 chars>",
+      "datePosted": "2026-12-21T04:30:41+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "notara GmbH"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194562,
+   "link": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
+   "date": "2026-12-21T04:21:40",
+   "location": "Remote (Romania)",
+   "company": "Accenture",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": null,
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Remote Services Engineer (L1.5 German)",
+      "description": "<5928 chars>",
+      "datePosted": "2026-12-21T04:21:40+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Accenture",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-accenture.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Remote Services Engineer (L1.5 German)",
+      "description": "<5928 chars>",
+      "datePosted": "2026-12-21T04:21:40+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Accenture",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-accenture.png"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "India"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 194566,
+   "link": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
+   "date": "2026-12-21T04:17:15",
+   "location": "Remote (Brazil)",
+   "company": "NAVA",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": null,
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Desenvolvedor(a) Fullstack (.NET + Angular) Pleno",
+      "description": "<5192 chars>",
+      "datePosted": "2026-12-21T04:17:15+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "NAVA"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
+      "jobLocationType": "TELECOMMUTE"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Desenvolvedor(a) Fullstack (.NET + Angular) Pleno",
+      "description": "<5192 chars>",
+      "datePosted": "2026-12-21T04:17:15+05:30",
+      "validThrough": "2027-03-21T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "NAVA"
+      },
+      "applicantLocationRequirements": {
+       "@type": "Country",
+       "name": "Brazil"
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
+      "jobLocationType": "TELECOMMUTE"
      }
     ],
     "location_ok": true
