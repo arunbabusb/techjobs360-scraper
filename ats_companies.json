@@ -933,5 +933,21 @@
     "_total_jobs": 31,
     "_india_tech_jobs": 4,
     "_source": "vc-board"
+  },
+  {
+    "name": "vClusterLabs",
+    "ats": "ashby",
+    "token": "vClusterLabs",
+    "_total_jobs": 42,
+    "_india_tech_jobs": 3,
+    "_source": "vc-board"
+  },
+  {
+    "name": "scopely",
+    "ats": "greenhouse",
+    "token": "scopely",
+    "_total_jobs": 155,
+    "_india_tech_jobs": 4,
+    "_source": "vc-board"
   }
 ]
