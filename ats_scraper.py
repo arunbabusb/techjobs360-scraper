@@ -37,6 +37,7 @@ import json
 import re
 import time
 import urllib.error
+import random
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
@@ -353,6 +354,7 @@ def _fetch_workday(token):
         host, tenant, site = token.split("/")
     except (AttributeError, ValueError):
         return None
+    time.sleep(2)   # Workday rate-limits bursts; a short gap between tenants costs ~80 s a run
     api = f"https://{host}/wday/cxs/{tenant}/{site}"
     first = _post_json(f"{api}/jobs", {"appliedFacets": {}, "limit": 20, "offset": 0, "searchText": ""})
     if not first or "jobPostings" not in first:
@@ -790,6 +792,11 @@ def scrape_all(registry=None, per_domain_cap=None, total_cap=None):
 
     all_jobs = []
     dead = []
+    # Workday answers HTTP 429 to most tenants in a run (32 of 40 on 21 Dec), and
+    # always to whichever come after it starts. A new order each run spreads the
+    # lucky slots, so every employer is read some runs instead of the same ones never.
+    registry = list(registry)
+    random.shuffle(registry)
     log(f"Scraping {len(registry)} company boards across "
         f"{len(set(e.get('ats') for e in registry))} ATS platforms...")
 
