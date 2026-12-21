@@ -1,65 +1,351 @@
 {
- "checked_at": "2026-12-14T03:27:07+00:00",
+ "checked_at": "2026-12-21T03:29:44+00:00",
  "jobs": [
   {
-   "id": 192900,
-   "date": "2026-12-14T05:25:43",
-   "link": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
-   "title": "Lead Design Engineer ( Synthesis/LEC/CLP ) at Cadence",
-   "company": "Cadence",
-   "location": "BANGALORE",
+   "id": 194560,
+   "date": "2026-12-21T05:19:04",
+   "link": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
+   "title": "Engineering Group Manager at Aptiv",
+   "company": "Aptiv",
+   "location": "Chennai, India",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Mechanical Engineering"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192899,
-   "date": "2026-12-14T05:25:33",
-   "link": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
-   "title": "Field Service Engineer – Instrumentation & Controls (Mark VIe/Mark VI/ Mark V) at Baker Hughes",
-   "company": "Baker Hughes",
-   "location": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "id": 194559,
+   "date": "2026-12-21T05:17:26",
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
+   "title": "Technical Lead Engineer – Software at Aptiv",
+   "company": "Aptiv",
+   "location": "Bangalore, India",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Electrical & Electronics"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192898,
-   "date": "2026-12-14T05:25:24",
-   "link": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
-   "title": "Field Service Engineer – Heavy Duty Gas Turbine at Baker Hughes",
-   "company": "Baker Hughes",
-   "location": "IN-HARYANA-GURUGRAM-10th Floor, Tower 10B, DLF Cyber City, DLF Phase 2, Sec 24",
+   "id": 194558,
+   "date": "2026-12-21T05:09:40",
+   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
+   "title": "Full Stack Engineer at Adobe",
+   "company": "Adobe",
+   "location": "Bangalore",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Energy & Renewables"
+    "Full Stack Development"
    ]
   },
   {
-   "id": 192897,
-   "date": "2026-12-14T05:25:12",
-   "link": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
-   "title": "Control Valves Design Engineer at Baker Hughes",
-   "company": "Baker Hughes",
-   "location": "IN-Tamil Nadu-Coimbatore-SF No 608 Chettipalayam Road, Eachanari Post (Consolidation)",
+   "id": 194557,
+   "date": "2026-12-21T05:07:31",
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
+   "title": "Technical Lead Engineer – Analog Tuner at Aptiv",
+   "company": "Aptiv",
+   "location": "Chennai, India",
    "remote": 0,
    "expires": "",
    "categories": [
-    "Mechanical Engineering"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192896,
-   "date": "2026-12-14T05:24:55",
-   "link": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
-   "title": "Backend Developer (FastAPI, Python, AWS, MongoDB) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bengaluru, in",
+   "id": 194561,
+   "date": "2026-12-21T04:35:02",
+   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
+   "title": "Senior Full Stack Engineer, Initiative Lead",
+   "company": "CommIT",
+   "location": "Remote (Ukraine)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194609,
+   "date": "2026-12-21T04:30:41",
+   "link": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/",
+   "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
+   "company": "viatolea",
+   "location": "Nuremberg",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194608,
+   "date": "2026-12-21T04:30:41",
+   "link": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
+   "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
+   "company": "notara GmbH",
+   "location": "Berlin (Remote)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194607,
+   "date": "2026-12-21T04:30:41",
+   "link": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
+   "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
+   "company": "notara GmbH",
+   "location": "Berlin (Remote)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194562,
+   "date": "2026-12-21T04:21:40",
+   "link": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
+   "title": "Remote Services Engineer (L1.5 German)",
+   "company": "Accenture",
+   "location": "Remote (Romania)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194566,
+   "date": "2026-12-21T04:17:15",
+   "link": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
+   "title": "Desenvolvedor(a) Fullstack (.NET + Angular) Pleno",
+   "company": "NAVA",
+   "location": "Remote (Brazil)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194564,
+   "date": "2026-12-21T04:17:15",
+   "link": "https://www.techjobs360.com/job/full-stack-software-engineer-remoto-sao-paulo-sao-paulo-br-brazil-4711-130/",
+   "title": "Full Stack Software Engineer | Remoto (Sao Paulo, Sao Paulo, BR Brazil, 4711-130",
+   "company": "Cargill",
+   "location": "Remote (Brazil)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194567,
+   "date": "2026-12-21T04:17:03",
+   "link": "https://www.techjobs360.com/job/senior-project-manager-data-center-infrastructure/",
+   "title": "Senior Project Manager – Data Center Infrastructure",
+   "company": "Network Connex",
+   "location": "Remote (United States)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194569,
+   "date": "2026-12-21T04:12:51",
+   "link": "https://www.techjobs360.com/job/graba-videos-pov-desde-casa-freelance-remoto/",
+   "title": "Graba videos POV desde casa – Freelance remoto",
+   "company": "Mindrift",
+   "location": "Remote (Colombia)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194571,
+   "date": "2026-12-21T04:12:42",
+   "link": "https://www.techjobs360.com/job/senior-full-stack-software-engineer-remoto-sao-paulo-sao-paulo-br-brazil-4/",
+   "title": "Senior Full Stack Software Engineer | Remoto (Sao Paulo, Sao Paulo, BR Brazil, 4",
+   "company": "Cargill",
+   "location": "Remote (Brazil)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194572,
+   "date": "2026-12-21T04:10:04",
+   "link": "https://www.techjobs360.com/job/middle-qa-engineer-2/",
+   "title": "Middle+ QA Engineer (2)",
+   "company": "Novacard",
+   "location": "Remote (Russian Federation)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194573,
+   "date": "2026-12-21T04:09:18",
+   "link": "https://www.techjobs360.com/job/engineering-manager-9/",
+   "title": "Engineering Manager",
+   "company": "Bold Penguin",
+   "location": "Remote (United States)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194574,
+   "date": "2026-12-21T04:06:18",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-ruby-on-rails/",
+   "title": "Senior Software Engineer – Ruby on Rails",
+   "company": "Bold Penguin",
+   "location": "Remote (United States)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194612,
+   "date": "2026-12-21T03:10:14",
+   "link": "https://www.techjobs360.com/job/lead-research-engineer-scientist-data-evals/",
+   "title": "Lead Research Engineer / Scientist, Data & Evals",
+   "company": "Harvey",
+   "location": "London",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194611,
+   "date": "2026-12-21T03:10:14",
+   "link": "https://www.techjobs360.com/job/lead-research-engineer-infrastructure/",
+   "title": "Lead Research Engineer, Infrastructure",
+   "company": "Harvey",
+   "location": "London",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194610,
+   "date": "2026-12-21T03:10:14",
+   "link": "https://www.techjobs360.com/job/lead-research-engineer-scientist-reinforcement-learning/",
+   "title": "Lead Research Engineer / Scientist, Reinforcement Learning",
+   "company": "Harvey",
+   "location": "London",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194613,
+   "date": "2026-12-21T03:00:28",
+   "link": "https://www.techjobs360.com/job/ai-engineer-m-w-d-2/",
+   "title": "AI Engineer (m/w/d)",
+   "company": "Presales Unleashed GmbH",
+   "location": "Berlin (Remote)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194616,
+   "date": "2026-12-21T02:37:49",
+   "link": "https://www.techjobs360.com/job/robot-foundation-models-engineer-vla-vlm/",
+   "title": "Robot Foundation Models Engineer (VLA & VLM)",
+   "company": "Gravis Robotics",
+   "location": "Zurich",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194615,
+   "date": "2026-12-21T02:37:49",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-tech-lead-real-time-3d-ui/",
+   "title": "Senior Software Engineer / Tech Lead (Real-time 3D UI)",
+   "company": "Gravis Robotics",
+   "location": "Zurich",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194614,
+   "date": "2026-12-21T02:37:49",
+   "link": "https://www.techjobs360.com/job/vo2-force-developpeurse-ia-ai-engineer/",
+   "title": "[ VO2 FORCE ] – Développeur(se) IA / AI Engineer",
+   "company": "VO2 Group",
+   "location": "Paris, France",
+   "remote": 0,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194556,
+   "date": "2026-12-21T01:41:47",
+   "link": "https://www.techjobs360.com/job/senior-engineer-devops-at-aptiv/",
+   "title": "Senior Engineer – Devops at Aptiv",
+   "company": "Aptiv",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Cloud & DevOps"
+   ]
+  },
+  {
+   "id": 194555,
+   "date": "2026-12-21T01:41:28",
+   "link": "https://www.techjobs360.com/job/sr-software-engineer-at-paypal/",
+   "title": "Sr Software Engineer at PayPal",
+   "company": "PayPal",
+   "location": "Chennai, Tamil Nadu, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194554,
+   "date": "2026-12-21T01:41:19",
+   "link": "https://www.techjobs360.com/job/sr-software-engineer-python-at-paypal/",
+   "title": "Sr Software Engineer, Python at PayPal",
+   "company": "PayPal",
+   "location": "Bangalore, Karnataka, India",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -67,12 +353,246 @@
    ]
   },
   {
-   "id": 192895,
-   "date": "2026-12-14T05:24:41",
-   "link": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
-   "title": "Machine Learning Engineer at Boschgroup",
+   "id": 194553,
+   "date": "2026-12-21T01:41:08",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-at-paypal/",
+   "title": "Senior Software Engineer at PayPal",
+   "company": "PayPal",
+   "location": "Bangalore, Karnataka, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194552,
+   "date": "2026-12-21T01:34:11",
+   "link": "https://www.techjobs360.com/job/process-engineer-coating-calendaring-at-agratas-a-tata-enterprise/",
+   "title": "Process Engineer- Coating & Calendaring at Agratas – A Tata Enterprise",
+   "company": "Agratas – A Tata Enterprise",
+   "location": "Sanand, Gujarat, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 194550,
+   "date": "2026-12-21T01:33:42",
+   "link": "https://www.techjobs360.com/job/design-engineer-civil-structural-at-larsen-toubro/",
+   "title": "Design Engineer -Civil & Structural at Larsen & Toubro",
+   "company": "Larsen & Toubro",
+   "location": "Greater Chennai Area",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Civil & Structural"
+   ]
+  },
+  {
+   "id": 194549,
+   "date": "2026-12-21T01:33:34",
+   "link": "https://www.techjobs360.com/job/structural-engineer-at-andritz-technologies-india/",
+   "title": "Structural Engineer at ANDRITZ Technologies – India",
+   "company": "ANDRITZ Technologies - India",
+   "location": "Chennai, Tamil Nadu, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Civil & Structural"
+   ]
+  },
+  {
+   "id": 194547,
+   "date": "2026-12-20T23:08:21",
+   "link": "https://www.techjobs360.com/job/engineer-1-automation-control-product-design-and-engineering-at-baker-hughes/",
+   "title": "Engineer 1, Automation & Control, Product Design and Engineering at Baker Hughes",
+   "company": "Baker Hughes",
+   "location": "Bangalore, KA, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194546,
+   "date": "2026-12-20T23:05:04",
+   "link": "https://www.techjobs360.com/job/sr-technical-professional-instrumentation-controls-at-kbr/",
+   "title": "Sr Technical Professional – Instrumentation/Controls at KBR",
+   "company": "KBR",
+   "location": "Chennai, Tamil Nadu, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Electrical & Electronics"
+   ]
+  },
+  {
+   "id": 194545,
+   "date": "2026-12-20T23:04:54",
+   "link": "https://www.techjobs360.com/job/sr-application-engineer-ii-at-johnson-controls/",
+   "title": "Sr. Application Engineer II at Johnson Controls",
+   "company": "Johnson Controls",
+   "location": "Bangalore-Karnataka-India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194544,
+   "date": "2026-12-20T23:03:50",
+   "link": "https://www.techjobs360.com/job/industrial-engineer-at-target/",
+   "title": "Industrial Engineer at Target",
+   "company": "Target",
+   "location": "Tower 02, Manyata Embassy Business Park, Racenahali & Nagawara Villages. Outer Ring Rd, Bangalore 540065",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Process & Manufacturing"
+   ]
+  },
+  {
+   "id": 194543,
+   "date": "2026-12-20T23:03:41",
+   "link": "https://www.techjobs360.com/job/senior-thermal-simulation-engineer-at-boschgroup/",
+   "title": "Senior Thermal Simulation Engineer at Boschgroup",
    "company": "Boschgroup",
-   "location": "bengaluru, in",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Mechanical Engineering"
+   ]
+  },
+  {
+   "id": 194542,
+   "date": "2026-12-20T23:03:32",
+   "link": "https://www.techjobs360.com/job/calibration-engineer-adas-application-at-boschgroup/",
+   "title": "Calibration Engineer – ADAS Application at Boschgroup",
+   "company": "Boschgroup",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194588,
+   "date": "2026-12-20T20:29:50",
+   "link": "https://www.techjobs360.com/job/senior-engineering-manager-3/",
+   "title": "Senior Engineering Manager",
+   "company": "FirstPrinciples",
+   "location": "Remote (Anywhere)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194590,
+   "date": "2026-12-20T20:29:29",
+   "link": "https://www.techjobs360.com/job/forward-deployed-engineer-east/",
+   "title": "Forward Deployed Engineer, East",
+   "company": "Ent",
+   "location": "Remote (USA)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194592,
+   "date": "2026-12-20T20:29:23",
+   "link": "https://www.techjobs360.com/job/member-of-technical-staff-engineering/",
+   "title": "Member of Technical Staff, Engineering",
+   "company": "FirstPrinciples",
+   "location": "Remote (Canada)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194593,
+   "date": "2026-12-20T20:29:13",
+   "link": "https://www.techjobs360.com/job/ai-engineer-10/",
+   "title": "AI Engineer",
+   "company": "Ent",
+   "location": "Remote (Canada, USA)",
+   "remote": 1,
+   "expires": "2027-01-20",
+   "categories": [
+    "Worldwide Remote Jobs"
+   ]
+  },
+  {
+   "id": 194538,
+   "date": "2026-12-20T20:22:54",
+   "link": "https://www.techjobs360.com/job/senior-qa-automation-engineer-rpa-application-testing-pl9149/",
+   "title": "Senior QA Automation Engineer – RPA & Application Testing (PL9149)",
+   "company": "Paralucent",
+   "location": "Remote (India)",
+   "remote": 1,
+   "expires": "2027-01-19",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194537,
+   "date": "2026-12-20T20:15:07",
+   "link": "https://www.techjobs360.com/job/advance-software-engineer-at-aptiv/",
+   "title": "Advance Software Engineer at Aptiv",
+   "company": "Aptiv",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194536,
+   "date": "2026-12-20T20:11:57",
+   "link": "https://www.techjobs360.com/job/advanced-software-engineer-autosar-fusa-at-aptiv/",
+   "title": "Advanced Software Engineer – AUTOSAR & FuSa at Aptiv",
+   "company": "Aptiv",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194535,
+   "date": "2026-12-20T20:10:18",
+   "link": "https://www.techjobs360.com/job/senior-software-engineer-c-application-simulation-at-aptiv/",
+   "title": "Senior Software Engineer – C++ Application & Simulation at Aptiv",
+   "company": "Aptiv",
+   "location": "Bangalore, India",
+   "remote": 0,
+   "expires": "",
+   "categories": [
+    "Software Engineering"
+   ]
+  },
+  {
+   "id": 194534,
+   "date": "2026-12-20T20:09:46",
+   "link": "https://www.techjobs360.com/job/associate-engineer-edge-ai-at-aptiv/",
+   "title": "Associate Engineer – Edge AI at Aptiv",
+   "company": "Aptiv",
+   "location": "IND Bangalore, India (2), SEZ - WR",
    "remote": 0,
    "expires": "",
    "categories": [
@@ -80,725 +600,195 @@
    ]
   },
   {
-   "id": 192894,
-   "date": "2026-12-14T05:24:32",
-   "link": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
-   "title": "Power Electronics – Senior Hardware Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Electrical & Electronics"
-   ]
-  },
-  {
-   "id": 192893,
-   "date": "2026-12-14T05:24:20",
-   "link": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
-   "title": "Senior Power electronics engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Electrical & Electronics"
-   ]
-  },
-  {
-   "id": 192947,
-   "date": "2026-12-14T05:17:17",
-   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
-   "title": "Senior Full Stack Engineer (m/w/d)",
-   "company": "SECAIR GmbH",
-   "location": "Berlin",
-   "remote": 0,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192909,
-   "date": "2026-12-14T04:23:38",
-   "link": "https://www.techjobs360.com/job/generator-design-engineer/",
-   "title": "Generator design engineer",
-   "company": "GE Vernova",
-   "location": "Remote (United States)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192910,
-   "date": "2026-12-14T04:22:38",
-   "link": "https://www.techjobs360.com/job/sr-it-analyst-azure-virtual-desktop/",
-   "title": "Sr IT Analyst (Azure Virtual Desktop)",
-   "company": "Honeywell International Inc.",
-   "location": "Remote (Mexico)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192912,
-   "date": "2026-12-14T04:21:04",
-   "link": "https://www.techjobs360.com/job/software-security-engineer/",
-   "title": "Software Security Engineer",
-   "company": "Castelion Corporation",
-   "location": "Remote (United States)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192914,
-   "date": "2026-12-14T04:19:28",
-   "link": "https://www.techjobs360.com/job/senior-react-software-engineer/",
-   "title": "Senior React Software Engineer",
-   "company": "Humand",
-   "location": "Remote (Argentina)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192916,
-   "date": "2026-12-14T04:15:29",
-   "link": "https://www.techjobs360.com/job/junior-software-engineer-backend-and-optimisation/",
-   "title": "Junior Software Engineer – Backend and Optimisation",
-   "company": "Benchmark Construction Technology Corp",
+   "id": 194540,
+   "date": "2026-12-20T20:05:39",
+   "link": "https://www.techjobs360.com/job/senior-software-developer-rpa-power-platform-pl4035/",
+   "title": "Senior Software Developer – RPA & Power Platform (PL4035)",
+   "company": "Paralucent",
    "location": "Remote (India)",
    "remote": 1,
-   "expires": "2027-01-13",
+   "expires": "2027-01-19",
    "categories": [
     "Software Engineering"
    ]
   },
   {
-   "id": 192919,
-   "date": "2026-12-14T04:13:58",
-   "link": "https://www.techjobs360.com/job/devops-engineering-lead/",
-   "title": "DevOps Engineering Lead",
-   "company": "Primordial Labs",
-   "location": "Remote (United States)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192892,
-   "date": "2026-12-14T04:10:23",
-   "link": "https://www.techjobs360.com/job/product-management-ai-payments-at-paytm/",
-   "title": "Product Management – AI Payments at Paytm",
-   "company": "Paytm",
-   "location": "Noida, Uttar Pradesh",
+   "id": 194532,
+   "date": "2026-12-20T18:29:27",
+   "link": "https://www.techjobs360.com/job/senior-proposal-engineer-at-kbr/",
+   "title": "Senior Proposal Engineer at KBR",
+   "company": "KBR",
+   "location": "Chennai, Tamil Nadu, India",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "",
    "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192891,
-   "date": "2026-12-14T04:09:58",
-   "link": "https://www.techjobs360.com/job/senior-product-designer-kitchen-operations-at-toast/",
-   "title": "Senior Product Designer, Kitchen Operations at Toast",
-   "company": "Toast",
-   "location": "Remote, USA",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192890,
-   "date": "2026-12-14T04:09:43",
-   "link": "https://www.techjobs360.com/job/senior-staff-product-manager-at-freshworks/",
-   "title": "Senior Staff Product Manager at Freshworks",
-   "company": "Freshworks",
-   "location": "Chennai, in",
+   "id": 194531,
+   "date": "2026-12-20T18:29:18",
+   "link": "https://www.techjobs360.com/job/chief-technical-engineer-at-kbr/",
+   "title": "Chief Technical Engineer at KBR",
+   "company": "KBR",
+   "location": "Chennai, Tamil Nadu, India",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "",
    "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192889,
-   "date": "2026-12-14T04:09:32",
-   "link": "https://www.techjobs360.com/job/manager-software-engineering-at-twilio/",
-   "title": "Manager, Software Engineering at Twilio",
-   "company": "Twilio",
-   "location": "Remote - US",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192888,
-   "date": "2026-12-14T04:09:21",
-   "link": "https://www.techjobs360.com/job/engineering-manager-at-emergentlabsinc/",
-   "title": "Engineering Manager at Emergentlabsinc",
-   "company": "Emergentlabsinc",
-   "location": "Bengaluru",
+   "id": 194530,
+   "date": "2026-12-20T18:28:59",
+   "link": "https://www.techjobs360.com/job/pipeline-engineer-at-kbr/",
+   "title": "Pipeline Engineer at KBR",
+   "company": "KBR",
+   "location": "Chennai, Tamil Nadu, India",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "",
    "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
+    "Software Engineering"
    ]
   },
   {
-   "id": 192886,
-   "date": "2026-12-14T04:08:49",
-   "link": "https://www.techjobs360.com/job/senior-software-engineering-manager-at-connectwise/",
-   "title": "Senior Software Engineering Manager at Connectwise",
-   "company": "Connectwise",
-   "location": "London, England, United Kingdom",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192885,
-   "date": "2026-12-14T04:08:36",
-   "link": "https://www.techjobs360.com/job/engineering-manager-risk-engineering-at-stripe/",
-   "title": "Engineering Manager – Risk Engineering at Stripe",
-   "company": "Stripe",
-   "location": "Dublin",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192884,
-   "date": "2026-12-14T04:08:25",
-   "link": "https://www.techjobs360.com/job/product-manager-ii-commerce-kirana-club-at-meesho/",
-   "title": "Product Manager II – Commerce (Kirana Club) at Meesho",
-   "company": "Meesho",
-   "location": "Bangalore, Karnataka",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192883,
-   "date": "2026-12-14T04:07:58",
-   "link": "https://www.techjobs360.com/job/senior-product-manager-identity-resilience-at-rubrik/",
-   "title": "Senior Product Manager-Identity Resilience at Rubrik",
-   "company": "Rubrik",
-   "location": "Israel",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192882,
-   "date": "2026-12-14T04:07:41",
-   "link": "https://www.techjobs360.com/job/senior-product-manager-orchestration-at-fivetran/",
-   "title": "Senior Product Manager, Orchestration at Fivetran",
-   "company": "Fivetran",
-   "location": "Oakland, California, United States",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192881,
-   "date": "2026-12-14T04:07:14",
-   "link": "https://www.techjobs360.com/job/product-manager-at-sarvam/",
-   "title": "Product Manager at Sarvam",
-   "company": "Sarvam",
-   "location": "Bengaluru",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192880,
-   "date": "2026-12-14T04:07:02",
-   "link": "https://www.techjobs360.com/job/engineering-manager-architecture-engineering-async-at-gitlab/",
-   "title": "Engineering Manager, Architecture Engineering: Async at GitLab",
-   "company": "GitLab",
-   "location": "Remote, Poland; Remote, United Kingdom",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192879,
-   "date": "2026-12-14T04:06:31",
-   "link": "https://www.techjobs360.com/job/senior-engineering-manager-tagging-web-performance-measurement-at-cloudflare/",
-   "title": "Senior Engineering Manager, Tagging & Web Performance Measurement at Cloudflare",
-   "company": "Cloudflare",
-   "location": "Hybrid",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192878,
-   "date": "2026-12-14T04:06:10",
-   "link": "https://www.techjobs360.com/job/senior-product-manager-analytics-engine-at-mongodb/",
-   "title": "Senior Product Manager, Analytics Engine at MongoDB",
-   "company": "MongoDB",
-   "location": "New York City; United States",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192877,
-   "date": "2026-12-14T04:05:55",
-   "link": "https://www.techjobs360.com/job/product-manager-ii-at-tekion/",
-   "title": "Product Manager II at Tekion",
-   "company": "Tekion",
-   "location": "Bangalore HQ",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192876,
-   "date": "2026-12-14T04:05:35",
-   "link": "https://www.techjobs360.com/job/product-manager-postgres-at-supabase/",
-   "title": "Product Manager – Postgres at Supabase",
-   "company": "Supabase",
-   "location": "Remote, Global",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192875,
-   "date": "2026-12-14T04:05:25",
-   "link": "https://www.techjobs360.com/job/senior-engineering-manager-managed-tables-at-databricks/",
-   "title": "Senior Engineering Manager – Managed Tables at Databricks",
-   "company": "Databricks",
-   "location": "Sunnyvale, California",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192874,
-   "date": "2026-12-14T04:05:13",
-   "link": "https://www.techjobs360.com/job/product-manager-intern-2027-usa-at-pinterest/",
-   "title": "Product Manager Intern 2027 (USA) at Pinterest",
-   "company": "Pinterest",
-   "location": "San Francisco, CA, US",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192873,
-   "date": "2026-12-14T04:05:03",
-   "link": "https://www.techjobs360.com/job/senior-product-manager-ai-security-at-zscaler/",
-   "title": "Senior Product Manager AI Security at Zscaler",
-   "company": "Zscaler",
-   "location": "Zagreb, HRV",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Product Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192920,
-   "date": "2026-12-14T04:04:56",
-   "link": "https://www.techjobs360.com/job/lead-full-stack-software-developer/",
-   "title": "Lead Full Stack Software Developer",
-   "company": "Leidos",
-   "location": "Remote (United States)",
-   "remote": 1,
-   "expires": "2027-01-13",
-   "categories": [
-    "Worldwide Remote Jobs"
-   ]
-  },
-  {
-   "id": 192872,
-   "date": "2026-12-14T04:04:28",
-   "link": "https://www.techjobs360.com/job/senior-data-engineering-manager-at-okta/",
-   "title": "Senior Data Engineering Manager at Okta",
-   "company": "Okta",
-   "location": "Bellevue, WA, United States; Chicago, Illinois, United States; San Francisco, CA, United States",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Engineering Management",
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192870,
-   "date": "2026-12-14T03:52:00",
-   "link": "https://www.techjobs360.com/job/site-reliability-engineer-us-pacific-mountain-time-at-posthog/",
-   "title": "Site Reliability Engineer (US – Pacific/mountain time) at Posthog",
-   "company": "Posthog",
-   "location": "Remote (US)",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192869,
-   "date": "2026-12-14T03:51:49",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-backend-database-at-squarespace/",
-   "title": "Senior Software Engineer Backend, Database at Squarespace",
-   "company": "Squarespace",
-   "location": "Aveiro",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192868,
-   "date": "2026-12-14T03:51:38",
-   "link": "https://www.techjobs360.com/job/senior-developer-advocate-gaming-advertising-at-discord/",
-   "title": "Senior Developer Advocate, Gaming Advertising at Discord",
-   "company": "Discord",
-   "location": "San Francisco Bay Area",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192867,
-   "date": "2026-12-14T03:51:17",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-search-engineering-elasticsearch-at-elastic/",
-   "title": "Senior Software Engineer – Search Engineering – Elasticsearch at Elastic",
-   "company": "Elastic",
-   "location": "Greece; Ireland; Norway; Poland; Portugal; Romania; Spain; Switzerland; United Kingdom",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192866,
-   "date": "2026-12-14T03:51:07",
-   "link": "https://www.techjobs360.com/job/ai-native-builder-architect-at-atlan/",
-   "title": "AI Native Builder/Architect at Atlan",
-   "company": "Atlan",
-   "location": "India",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192865,
-   "date": "2026-12-14T03:50:54",
-   "link": "https://www.techjobs360.com/job/ai-agent-experience-designer-at-observe-ai/",
-   "title": "AI Agent Experience Designer at Observe.AI",
-   "company": "Observe.AI",
-   "location": "Canada",
-   "remote": 0,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192864,
-   "date": "2026-12-14T03:50:45",
-   "link": "https://www.techjobs360.com/job/product-manager-internal-tools-and-ai-at-wavemm1/",
-   "title": "Product Manager – Internal Tools and AI at Wavemm1",
-   "company": "Wavemm1",
-   "location": "Remote",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192863,
-   "date": "2026-12-14T03:50:38",
-   "link": "https://www.techjobs360.com/job/senior-software-engineer-at-skyflow/",
-   "title": "Senior Software Engineer at Skyflow",
-   "company": "Skyflow",
-   "location": "India",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192862,
-   "date": "2026-12-14T03:50:24",
-   "link": "https://www.techjobs360.com/job/fde-ai-platform-engineering-manager-corp-it-at-dropbox-2/",
-   "title": "FDE & AI Platform Engineering Manager, Corp IT at Dropbox",
-   "company": "Dropbox",
-   "location": "Remote - Mexico",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192860,
-   "date": "2026-12-14T03:49:34",
-   "link": "https://www.techjobs360.com/job/technical-investigator-misalignment-at-openai/",
-   "title": "Technical Investigator, Misalignment at Openai",
-   "company": "Openai",
-   "location": "New York City",
-   "remote": 1,
-   "expires": "2027-01-27",
-   "categories": [
-    "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192858,
-   "date": "2026-12-14T03:48:36",
-   "link": "https://www.techjobs360.com/job/applied-scientist-iii-recommendation-systems-at-glance/",
-   "title": "Applied Scientist III – Recommendation Systems at Glance",
+   "id": 194527,
+   "date": "2026-12-20T16:54:43",
+   "link": "https://www.techjobs360.com/job/senior-product-manager-tokyo-japan-at-glance/",
+   "title": "Senior Product Manager – Tokyo, Japan at Glance",
    "company": "Glance",
-   "location": "Bangalore",
+   "location": "Tokyo",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192857,
-   "date": "2026-12-14T03:48:11",
-   "link": "https://www.techjobs360.com/job/data-analyst-iii-pbm-client-success-at-rightwayhealthcare/",
-   "title": "Data Analyst III, PBM Client Success at Rightwayhealthcare",
+   "id": 194526,
+   "date": "2026-12-20T16:54:29",
+   "link": "https://www.techjobs360.com/job/senior-product-manager-advocate-at-rightwayhealthcare/",
+   "title": "Senior Product Manager, Advocate at Rightwayhealthcare",
    "company": "Rightwayhealthcare",
-   "location": "Remote",
+   "location": "New York, NY or Remote",
    "remote": 1,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192856,
-   "date": "2026-12-14T03:48:01",
-   "link": "https://www.techjobs360.com/job/platform-deployment-engineer-west-coast-at-neural-concept/",
-   "title": "Platform Deployment Engineer – West Coast at Neural Concept",
-   "company": "Neural Concept",
-   "location": "West Coast (San Francisco/Bay Area)",
+   "id": 194525,
+   "date": "2026-12-20T16:54:14",
+   "link": "https://www.techjobs360.com/job/manager-engineering-at-sumo-logic/",
+   "title": "Manager, Engineering at Sumo Logic",
+   "company": "Sumo Logic",
+   "location": "Noida , Uttar Pradesh , India",
+   "remote": 0,
+   "expires": "2027-02-03",
+   "categories": [
+    "Engineering Management",
+    "Worldwide Tech Jobs"
+   ]
+  },
+  {
+   "id": 194524,
+   "date": "2026-12-20T16:54:05",
+   "link": "https://www.techjobs360.com/job/staff-product-manager-agentic-activation-at-6sense/",
+   "title": "Staff Product Manager – Agentic Activation at 6sense",
+   "company": "6sense",
+   "location": "United States, Remote",
    "remote": 1,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192855,
-   "date": "2026-12-14T03:47:54",
-   "link": "https://www.techjobs360.com/job/data-ops-at-chai-discovery/",
-   "title": "Data Ops at Chai Discovery",
-   "company": "Chai Discovery",
-   "location": "San Francisco office",
+   "id": 194523,
+   "date": "2026-12-20T16:53:42",
+   "link": "https://www.techjobs360.com/job/product-manager-ad-supply-platform-at-inmobi/",
+   "title": "Product Manager- Ad Supply Platform at Inmobi",
+   "company": "Inmobi",
+   "location": "Bengaluru",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192854,
-   "date": "2026-12-14T03:47:38",
-   "link": "https://www.techjobs360.com/job/performance-engineer-at-cuspai/",
-   "title": "Performance Engineer at CuspAI",
-   "company": "CuspAI",
-   "location": "London, UK",
+   "id": 194522,
+   "date": "2026-12-20T16:53:21",
+   "link": "https://www.techjobs360.com/job/senior-manager-engineering-program-management-at-samsara/",
+   "title": "Senior Manager, Engineering Program Management at Samsara",
+   "company": "Samsara",
+   "location": "San Francisco - SF9",
+   "remote": 0,
+   "expires": "2027-02-03",
+   "categories": [
+    "Engineering Management",
+    "Worldwide Tech Jobs"
+   ]
+  },
+  {
+   "id": 194521,
+   "date": "2026-12-20T16:53:05",
+   "link": "https://www.techjobs360.com/job/principal-product-manager-at-ethoslife/",
+   "title": "Principal Product Manager at Ethoslife",
+   "company": "Ethoslife",
+   "location": "Remote US",
    "remote": 1,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192853,
-   "date": "2026-12-14T03:47:26",
-   "link": "https://www.techjobs360.com/job/gnss-payload-engineer-at-tomorrow-io/",
-   "title": "GNSS Payload Engineer at Tomorrow.io",
-   "company": "Tomorrow.io",
-   "location": "Golden, Colorado, United States",
+   "id": 194519,
+   "date": "2026-12-20T16:52:34",
+   "link": "https://www.techjobs360.com/job/senior-product-manager-dynamic-tables-at-snowflake/",
+   "title": "SENIOR PRODUCT MANAGER, DYNAMIC TABLES at Snowflake",
+   "company": "Snowflake",
+   "location": "DE-Berlin-Trion Building",
    "remote": 0,
-   "expires": "2027-01-27",
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192852,
-   "date": "2026-12-14T03:47:14",
-   "link": "https://www.techjobs360.com/job/research-leader-in-vitro-pharmacology-exploratory-sciences-london-at-isomorphic-labs/",
-   "title": "Research Leader (In-vitro Pharmacology, Exploratory Sciences), London at Isomorphic Labs",
-   "company": "Isomorphic Labs",
-   "location": "London",
-   "remote": 0,
-   "expires": "2027-01-27",
+   "id": 194518,
+   "date": "2026-12-20T16:52:23",
+   "link": "https://www.techjobs360.com/job/senior-product-manager-workforce-management-at-coinbase/",
+   "title": "Senior Product Manager, Workforce Management at Coinbase",
+   "company": "Coinbase",
+   "location": "Remote - USA",
+   "remote": 1,
+   "expires": "2027-02-03",
    "categories": [
+    "Product Management",
     "Worldwide Tech Jobs"
    ]
   },
   {
-   "id": 192851,
-   "date": "2026-12-14T03:47:04",
-   "link": "https://www.techjobs360.com/job/platform-support-engineer-at-physicsx/",
-   "title": "Platform Support Engineer at PhysicsX",
-   "company": "PhysicsX",
-   "location": "Singapore",
-   "remote": 0,
-   "expires": "2027-01-27",
+   "id": 194517,
+   "date": "2026-12-20T16:51:51",
+   "link": "https://www.techjobs360.com/job/software-engineering-manager-ii-retail-at-toast/",
+   "title": "Software Engineering Manager II, Retail at Toast",
+   "company": "Toast",
+   "location": "Remote, US",
+   "remote": 1,
+   "expires": "2027-02-03",
    "categories": [
+    "Engineering Management",
     "Worldwide Tech Jobs"
-   ]
-  },
-  {
-   "id": 192850,
-   "date": "2026-12-14T03:43:55",
-   "link": "https://www.techjobs360.com/job/senior-emc-design-engineer-at-boschgroup/",
-   "title": "Senior EMC design Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 192849,
-   "date": "2026-12-14T03:43:45",
-   "link": "https://www.techjobs360.com/job/senior-emc-design-engineer-ms-enx1-at-boschgroup/",
-   "title": "Senior EMC Design Engineer (MS/ENX1) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 192848,
-   "date": "2026-12-14T03:43:36",
-   "link": "https://www.techjobs360.com/job/senior-emc-design-engineer-ms-enx-at-boschgroup/",
-   "title": "Senior EMC Design Engineer (MS/ENX) at Boschgroup",
-   "company": "Boschgroup",
-   "location": "coimbatore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 192847,
-   "date": "2026-12-14T03:43:28",
-   "link": "https://www.techjobs360.com/job/senior-power-electronics-hardware-design-engineer-at-boschgroup/",
-   "title": "Senior Power Electronics Hardware Design Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 192846,
-   "date": "2026-12-14T03:43:20",
-   "link": "https://www.techjobs360.com/job/senior-power-electronics-design-engineer-at-boschgroup/",
-   "title": "Senior Power electronics design engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Mechanical Engineering"
-   ]
-  },
-  {
-   "id": 192845,
-   "date": "2026-12-14T03:43:12",
-   "link": "https://www.techjobs360.com/job/hardware-safety-engineer-at-boschgroup/",
-   "title": "Hardware Safety Engineer at Boschgroup",
-   "company": "Boschgroup",
-   "location": "bangalore, in",
-   "remote": 0,
-   "expires": "",
-   "categories": [
-    "Core Engineering"
    ]
   }
  ]
