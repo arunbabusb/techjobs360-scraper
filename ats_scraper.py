@@ -50,8 +50,21 @@ def log(msg):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}", flush=True)
 
 
+# Hosts that still answered HTTP 429 after our waits. Each such job cost 90 s of
+# waiting, so four KBR jobs in a row ran the scrape past its 15-minute limit
+# (8 of 22 runs cancelled, 14-20 Dec). Once a host says "too many", leave it
+# alone for the rest of this run; its jobs are picked up next run.
+RATE_LIMITED_HOSTS = set()
+
+
+def _host(url):
+    return urllib.parse.urlsplit(url).netloc.lower()
+
+
 def _get_json(url, retries=2):
     """GET a public JSON endpoint. Returns parsed JSON or None (never raises)."""
+    if _host(url) in RATE_LIMITED_HOSTS:
+        return None
     for attempt in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={
@@ -74,6 +87,9 @@ def _get_json(url, retries=2):
                 continue
             if attempt == retries:
                 log(f"    HTTP {e.code} on {url}")
+                if e.code == 429:
+                    RATE_LIMITED_HOSTS.add(_host(url))
+                    log(f"    {_host(url)} is rate-limiting us: skipping it for the rest of this run")
                 return None
         except Exception as e:
             if attempt == retries:
@@ -86,6 +102,8 @@ def _get_json(url, retries=2):
 
 def _post_json(url, payload, retries=2):
     """POST JSON to a public endpoint. Returns parsed JSON or None (never raises)."""
+    if _host(url) in RATE_LIMITED_HOSTS:
+        return None
     body = json.dumps(payload).encode("utf-8")
     for attempt in range(retries + 1):
         try:
