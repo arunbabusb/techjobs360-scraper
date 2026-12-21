@@ -34,6 +34,8 @@ REPORT = "stats/google_indexing.json"
 MAX = int(os.getenv("INDEXING_MAX", "180"))
 DAILY_CAP = int(os.getenv("INDEXING_DAILY_CAP", "190"))
 QUOTA = "stats/indexing_quota.json"
+SITE = "https://www.techjobs360.com"   # the canonical host of every job page
+MAX_DELETED = int(os.getenv("INDEXING_MAX_DELETED", "60"))   # a run's share for removals, so new jobs still go out
 
 
 def pacific_day():
@@ -72,7 +74,7 @@ def listings(status, after):
     while page <= 10:
         try:
             rows = wp(f"/wp/v2/job-listings?status={status}&per_page=100&page={page}"
-                      f"&modified_after={after}&_fields=id,link,status,modified")
+                      f"&modified_after={after}&_fields=id,link,slug,status,modified")
         except urllib.error.HTTPError as e:
             if e.code == 400:  # past the last page
                 break
@@ -84,6 +86,17 @@ def listings(status, after):
             break
         page += 1
     return out
+
+
+def public_url(job):
+    """The page's public address. WordPress gives a drafted listing a plain
+    ?post_type=job_listing&p=ID link instead of /job/<slug>/, so until 21 Dec 2026
+    no closed job was ever announced as deleted (0 URL_DELETED in every run)."""
+    link = job.get("link") or ""
+    if "/job/" in link or not job.get("slug"):
+        return link
+    slug = job["slug"].split("__trashed")[0]
+    return f"{SITE}/job/{slug}/"
 
 
 def publish(token, url, kind):
@@ -109,12 +122,16 @@ def main():
             report["result"] = "no Google token (keyless sign-in failed)"
             return
         after = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y-%m-%dT%H:%M:%S")
-        todo = [(j["link"], "URL_UPDATED") for j in listings("publish", after)]
+        # Closed jobs first: Google's job-posting rules ask for expired postings to be
+        # removed promptly, and there are only a few a day once the backlog is cleared.
+        gone = []
         for status in ("draft", "expired"):
             try:
-                todo += [(j["link"], "URL_DELETED") for j in listings(status, after)]
+                gone += [(public_url(j), "URL_DELETED") for j in listings(status, after)]
             except urllib.error.HTTPError:
                 pass
+        gone = [g for g in gone if state.get(g[0]) != "URL_DELETED"][:MAX_DELETED]
+        todo = gone + [(j["link"], "URL_UPDATED") for j in listings("publish", after)]
         sent = 0
         already = sent_today()
         limit = max(0, min(MAX, DAILY_CAP - already))
