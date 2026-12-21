@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T03:24:00+00:00",
+ "checked_at": "2026-12-21T03:25:43+00:00",
  "robots_txt": {
   "status": 200,
   "text": "# As a condition of accessing this website, you agree to abide by the following\n# content signals:\n\n# (a)  If a Content-Signal = yes, you may collect content for the corresponding\n#      use.\n# (b)  If a Content-Signal = no, you may not collect content for the\n#      corresponding use.\n# (c)  If the website operator does not include a Content-Signal for a\n#      corresponding use, the website operator neither grants nor restricts\n#      permission via Content-Signal with respect to the corresponding use.\n\n# The content signals and their meanings are:\n\n# search:   building a search index and providing search results (e.g., returning\n#           hyperlinks and short excerpts from your website's contents). Search does not\n#           include providing AI-generated search summaries.\n# ai-input: inputting content into one or more AI models (e.g., retrieval\n#           augmented generation, grounding, or other real-time taking of content for\n#           generative AI search answers).\n# ai-train: training or fine-tuning AI models.\n# use:      how AI systems may consume the content (immediate, reference, or full).\n\n# ANY RESTRICTIONS EXPRESSED VIA CONTENT SIGNALS ARE EXPRESS RESERVATIONS OF\n# RIGHTS UNDER ARTICLE 4 OF THE EUROPEAN UNION DIRECTIVE 2019/790 ON COPYRIGHT\n# AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.\n\n# BEGIN Cloudflare Managed content\n\n\nUser-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n\n# Training crawlers\nUser-agent: Amazonbot\nDisallow: /\n\nUser-agent: Applebot-Extended\nDisallow: /\n\nUser-agent: Bytespider\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: Diffbot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: omgili\nDisallow: /\n\nUser-agent: anthropic-ai\nDisallow: /\n\nUser-agent: Claude-Web\nDisallow: /\n\nUser-agent: cohere-ai\nDisallow: /\n\nUser-agent: MistralAI-Training\nDisallow: /\n\nUser-agent: meta-externalagent\nDisallow: /\n\nUser-agent: GoogleOther\nDisallow: /\n\nUser-agent: Baiduspider\nDisallow: /\n\nUser-agent: PetalBot\nDisallow: /\n\nUser-agent: AwarioSmartBot\nUser-agent: AwarioRssBot\nDisallow: /\n\nUser-agent: Google-CloudVertexBot\nDisallow: /\n\nUser-agent: QualifiedBot\nDisallow: /\n\nUser-agent: Cotoyogi\nDisallow: /\n\nUser-agent: ICC-Crawler\nDisallow: /\n\nUser-agent: atlassian-bot\nDisallow: /\n\nUser-agent: FishBot\nDisallow: /\n\nUser-agent: BorderxBot\nDisallow: /\n\nUser-agent: NavuBot\nDisallow: /\n\nUser-agent: SemrushBot-SWA\nDisallow: /\n\nUser-agent: WARDBot\nDisallow: /\n\nUser-agent: magpie-crawler\nDisallow: /\n\nUser-agent: KimiBot\nDisallow: /\n\nUser-agent: CitibotSiteCrawler\nDisallow: /\n\n# END Cloudflare Managed Content\n\nUser-agent: *\nDisallow: /wp-admin/\nDisallow: /wp-login.php\nDisallow: /wp-includes/\nDisallow: /?s=\nDisallow: /search/\nDisallow: /*?job_types=\nDisallow: /*?search_keywords=\nDisallow: /*?search_location=\nDisallow: /*?post_type=\nDisallow: /*?filter_job_type=\nDisallow: /*?filter_job_category=\nDisallow: /*?filter_company_name=\nD"
@@ -8,17 +8,17 @@
   {
    "sitemap": "https://www.techjobs360.com/post-sitemap.xml",
    "status": 200,
-   "urls": 13,
+   "urls": 16,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/blog/",
-    "https://www.techjobs360.com/system-design-interviews-a-beginner-s-framework-that-works/"
+    "https://www.techjobs360.com/getting-your-first-tech-job-as-a-fresher-without-campus-placement/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/page-sitemap.xml",
    "status": 200,
-   "urls": 55,
+   "urls": 49,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/",
@@ -31,8 +31,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
-    "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/"
+    "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
+    "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/"
    ]
   },
   {
@@ -41,8 +41,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-lead-qa-engineer/",
-    "https://www.techjobs360.com/job/senior-site-reliability-engineer-4/"
+    "https://www.techjobs360.com/job/sr-product-manager-ads-quality-delivery-at-pinterest/",
+    "https://www.techjobs360.com/job/engineering-manager-control-plane-distributed-systems-at-zscaler-2/"
    ]
   },
   {
@@ -51,8 +51,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/digital-banking-sr-analyst-mumbai-at-csb-bank/",
-    "https://www.techjobs360.com/job/systems-adminstrator-wintel-thane-at-csb-bank/"
+    "https://www.techjobs360.com/job/spanish-spain-linguistic-expert-remote-at-mercor/",
+    "https://www.techjobs360.com/job/french-linguistic-expert-remote-at-mercor/"
    ]
   },
   {
@@ -61,8 +61,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/qa-lead-at-instawork/",
-    "https://www.techjobs360.com/job/staff-network-engineer-at-okta/"
+    "https://www.techjobs360.com/job/spanish-argentina-linguistic-expert-remote-at-mercor/",
+    "https://www.techjobs360.com/job/nutrition-dietary-habits-annotator-remote-at-mercor/"
    ]
   },
   {
@@ -71,8 +71,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/principal-software-engineer-at-pearson/",
-    "https://www.techjobs360.com/job/oracle-otm-solution-architect-at-nokia/"
+    "https://www.techjobs360.com/job/senior-software-engineer-at-wabtec/",
+    "https://www.techjobs360.com/job/aws-devops-support-for-bhc-apac-hc-at-boschgroup/"
    ]
   },
   {
@@ -81,8 +81,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/staff-software-engineer-ai-native-engineering-integrations-at-servicenow/",
-    "https://www.techjobs360.com/job/senior-technical-program-manager-infrastructure-at-rubrik/"
+    "https://www.techjobs360.com/job/gtm-engineer-3/",
+    "https://www.techjobs360.com/job/sr-onshore-engineer-civil-structural-at-kbr/"
    ]
   },
   {
@@ -91,8 +91,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/software-development-engineer-3-at-adobe/",
-    "https://www.techjobs360.com/job/software-engineering-pmts-nodejs-javascript-distributed-systems-at-salesforce/"
+    "https://www.techjobs360.com/job/cad-engineer-at-nvidia/",
+    "https://www.techjobs360.com/job/technical-support-engineer-at-sumo-logic/"
    ]
   },
   {
@@ -101,8 +101,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/sr-project-engineer-at-johnson-controls/",
-    "https://www.techjobs360.com/job/manufacturing-equipment-technician-at-thermo-fisher-scientific/"
+    "https://www.techjobs360.com/job/stibo-step-jr-developer-at-boschgroup/",
+    "https://www.techjobs360.com/job/stibo-step-senior-developer-at-boschgroup/"
    ]
   },
   {
@@ -111,8 +111,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/sr-field-service-engineer-at-thermo-fisher-scientific/",
-    "https://www.techjobs360.com/job/senior-data-engineer-at-stryker/"
+    "https://www.techjobs360.com/job/site-reliability-engineer-4/",
+    "https://www.techjobs360.com/job/devops-engineering-lead/"
    ]
   },
   {
@@ -121,8 +121,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/ehs-associate-at-caterpillar/",
-    "https://www.techjobs360.com/job/senior-design-engineer-memory-subsystem-at-nvidia/"
+    "https://www.techjobs360.com/job/professional-services-technical-architect-at-gitlab/",
+    "https://www.techjobs360.com/job/sap-automation-testing-lead-at-3m/"
    ]
   },
   {
@@ -131,8 +131,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/machine-learning-intern-2027-zurich-at-pinterest/",
-    "https://www.techjobs360.com/job/apprentice-technology-at-target/"
+    "https://www.techjobs360.com/job/senior-staff-software-development-engineer-rust-windows-networking-c-c-at-zscaler/",
+    "https://www.techjobs360.com/job/software-development-engineer-java-distributed-systems-at-zscaler/"
    ]
   },
   {
@@ -141,8 +141,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/biotechnology-expert-remote-at-mercor/",
-    "https://www.techjobs360.com/job/life-physical-social-science-expert-remote-at-mercor/"
+    "https://www.techjobs360.com/job/senior-staff-software-development-engineer-at-zscaler/",
+    "https://www.techjobs360.com/job/senior-assigned-support-engineer-designated-premier-support-at-gitlab/"
    ]
   },
   {
@@ -151,8 +151,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/hardware-design-mechanical-cad-cae-bim-pcb-must-own-macbook-remote-at-mercor/",
-    "https://www.techjobs360.com/job/software-engineering-brownfield-repos-ci-cd-cloud-infra-must-own-macbook-remote-at-mercor/"
+    "https://www.techjobs360.com/job/senior-software-development-engineer-at-zscaler/",
+    "https://www.techjobs360.com/job/software-engineering-architect-machine-learning-at-zscaler/"
    ]
   },
   {
@@ -161,8 +161,8 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-civil-engineer-15/",
-    "https://www.techjobs360.com/job/engineering-manager-privileged-access-management-pam-india/"
+    "https://www.techjobs360.com/job/senior-staff-dram-rtl-design-engineer-at-micron/",
+    "https://www.techjobs360.com/job/staff-mechanical-design-engineer-at-stryker/"
    ]
   },
   {
@@ -171,12 +171,62 @@
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/software-engineer-3-database-integration-and-observability/",
-    "https://www.techjobs360.com/job/security-engineer-hw/"
+    "https://www.techjobs360.com/job/product-development-engineer-automotive-aftermarket-at-3m/",
+    "https://www.techjobs360.com/job/process-engineer-at-3m/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing-sitemap16.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/head-of-global-safety-security-at-baseten/",
+    "https://www.techjobs360.com/job/sr-aws-cloud-infrastructure-engineer-at-h1/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap17.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/oncologist-attending-remote-at-mercor/",
+    "https://www.techjobs360.com/job/voice-actor-cx-agent-voice-cloning-southern-usa-remote-at-mercor/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap18.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/regulatory-affairs-expert-remote-at-mercor/",
+    "https://www.techjobs360.com/job/staff-oracle-fusion-procure-to-pay-fixed-assets-lead-remote-at-mercor/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap19.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/process-engineer-22/",
+    "https://www.techjobs360.com/job/assistant-manager-process-engineering/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap20.xml",
+   "status": 200,
+   "urls": 200,
+   "job_urls": 200,
+   "sample": [
+    "https://www.techjobs360.com/job/engineering-manager-devices-india/",
+    "https://www.techjobs360.com/job/senior-staff-engineer-design-systems/"
+   ]
+  },
+  {
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap21.xml",
    "status": 200,
    "urls": 200,
    "job_urls": 200,
@@ -186,168 +236,138 @@
    ]
   },
   {
-   "sitemap": "https://www.techjobs360.com/job_listing-sitemap17.xml",
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap22.xml",
    "status": 200,
    "urls": 200,
    "job_urls": 200,
    "sample": [
-    "https://www.techjobs360.com/job/senior-technical-program-manager-10x-scale-infrastructure-program/",
-    "https://www.techjobs360.com/job/team-lead-of-data-science-analytics-security/"
+    "https://www.techjobs360.com/job/team-lead-of-data-science-analytics-security/",
+    "https://www.techjobs360.com/job/infrastructure-engineering-manager/"
    ]
   },
   {
-   "sitemap": "https://www.techjobs360.com/job_listing-sitemap18.xml",
+   "sitemap": "https://www.techjobs360.com/job_listing-sitemap23.xml",
    "status": 200,
-   "urls": 200,
-   "job_urls": 200,
+   "urls": 168,
+   "job_urls": 168,
    "sample": [
-    "https://www.techjobs360.com/job/software-test-engineer-ii-2/",
-    "https://www.techjobs360.com/job/senior-principal-software-engineer/"
-   ]
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/job_listing-sitemap19.xml",
-   "status": 200,
-   "urls": 7,
-   "job_urls": 7,
-   "sample": [
-    "https://www.techjobs360.com/job/multiple-positions-controls-sciml-data-engineering/",
-    "https://www.techjobs360.com/job/software-engineers/"
+    "https://www.techjobs360.com/job/senior-software-engineer-ii/",
+    "https://www.techjobs360.com/job/principal-software-engineer-3/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/category-sitemap.xml",
    "status": 200,
-   "urls": 36,
+   "urls": 35,
    "job_urls": 0,
    "sample": [
-    "https://www.techjobs360.com/category/uncategorized/",
-    "https://www.techjobs360.com/category/career-guide/"
-   ]
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/job_listing_region-sitemap.xml",
-   "status": 200,
-   "urls": 50,
-   "job_urls": 0,
-   "sample": [
-    "https://www.techjobs360.com/?job_listing_region=india",
-    "https://www.techjobs360.com/?job_listing_region=united-kingdom"
+    "https://www.techjobs360.com/category/career-guide/",
+    "https://www.techjobs360.com/category/amazon-jobs/"
    ]
   },
   {
    "sitemap": "https://www.techjobs360.com/job_listing_category-sitemap.xml",
    "status": 200,
-   "urls": 24,
+   "urls": 26,
    "job_urls": 0,
    "sample": [
     "https://www.techjobs360.com/job-category/software-engineering/",
     "https://www.techjobs360.com/job-category/software-engineering/qa-testing/"
    ]
-  },
-  {
-   "sitemap": "https://www.techjobs360.com/job_listing_type-sitemap.xml",
-   "status": 200,
-   "urls": 7,
-   "job_urls": 0,
-   "sample": [
-    "https://www.techjobs360.com/?job_listing_type=full-time",
-    "https://www.techjobs360.com/?job_listing_type=temporary"
-   ]
   }
  ],
- "total_urls": 3792,
- "job_urls": 3607,
+ "total_urls": 4694,
+ "job_urls": 4568,
  "newest": [
   {
-   "link": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
+   "link": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/",
+   "final_url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/lead-design-engineer-synthesis-lec-clp-at-cadence/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/",
+   "final_url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/field-service-engineer-instrumentation-controls-mark-vie-mark-vi-mark-v-at-baker-hughes/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
+   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/",
+   "final_url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/field-service-engineer-heavy-duty-gas-turbine-at-baker-hughes/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/full-stack-engineer-at-adobe/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
+   "link": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/",
+   "final_url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/control-valves-design-engineer-at-baker-hughes/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
+   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/",
+   "final_url": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/backend-developer-fastapi-python-aws-mongodb-at-boschgroup/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
+   "link": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/",
+   "final_url": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/machine-learning-engineer-at-boschgroup/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
+   "link": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/",
+   "final_url": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/power-electronics-senior-hardware-engineer-at-boschgroup/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
+   "link": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/",
+   "final_url": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/senior-power-electronics-engineer-at-boschgroup/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
+   "link": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/",
+   "final_url": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/senior-full-stack-engineer-m-w-d/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/\" />"
   },
   {
-   "link": "https://www.techjobs360.com/job/generator-design-engineer/",
+   "link": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
    "in_sitemap": true,
    "status": 200,
-   "final_url": "https://www.techjobs360.com/job/generator-design-engineer/",
+   "final_url": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
    "x_robots": null,
    "robots_meta": "<meta name=\"robots\" content=\"follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large\"/>",
-   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/generator-design-engineer/\" />"
+   "canonical": "<link rel=\"canonical\" href=\"https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/\" />"
   }
  ]
 }
