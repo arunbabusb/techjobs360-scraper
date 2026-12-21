@@ -3,8 +3,8 @@
  "start": "2026-11-21",
  "end": "2026-12-18",
  "permissions": {
-  "sc-domain:techjobs360.com": "siteOwner",
-  "https://www.techjobs360.com/": "siteOwner"
+  "https://www.techjobs360.com/": "siteOwner",
+  "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
   "clicks": 20,
@@ -351,7 +351,7 @@
   },
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-12-20T03:24:03.054Z",
+   "last_downloaded": "2026-12-21T04:25:59.175Z",
    "errors": "0",
    "warnings": "0",
    "submitted": 5565,
@@ -495,7 +495,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/in_bosch-rexroth-india_engineer-executive-design-bangalore-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/software-engineer-ai-tooling-at-supabase/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -508,7 +508,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/test-engineer-specialist-automation-at-wabtec/",
+    "url": "https://www.techjobs360.com/job/senior-azure-devops-engineer_ecf3-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -521,7 +521,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/ect2_test-automation-for-mobile-app_cob-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/lead-solution-engineer-at-freshworks/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -534,7 +534,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/product-owner-servicenow-development-and-test-automation-atf-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/engineering-manager-security-platform-authentication-at-gitlab/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -547,7 +547,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/applications-dev-engineer-at-servicenow/",
+    "url": "https://www.techjobs360.com/job/python_fullstack_and_cloud_developer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -560,7 +560,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-software-engineer-data-infrastructure-at-sarvam/",
+    "url": "https://www.techjobs360.com/job/devops-mlops-specialist-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -573,7 +573,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/data-analyst-at-fampay/",
+    "url": "https://www.techjobs360.com/job/sr-data-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -586,7 +586,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/staff-software-engineer-security-platform-authentication-at-gitlab/",
+    "url": "https://www.techjobs360.com/job/full-stack-engineer-at-boschgroup/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -599,7 +599,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-automation-qa-engineer-at-tekion/",
+    "url": "https://www.techjobs360.com/job/senior-site-reliability-engineer-at-xero/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -612,7 +612,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-software-engineer-full-stack-developer-at-okta/",
+    "url": "https://www.techjobs360.com/job/senior-staff-forward-deployed-engineer-mobile-at-spruceid/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",

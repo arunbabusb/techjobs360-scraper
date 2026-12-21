@@ -1,13 +1,12 @@
 {
- "generated_at": "2026-12-21T03:19:33+00:00",
+ "generated_at": "2026-12-21T08:49:06+00:00",
  "totals": {
-  "job_listings": 4568,
+  "job_listings": 4624,
   "posts": 1148
  },
  "jobs_per_day": {
-  "2026-12-07": 17,
-  "2026-12-08": 71,
-  "2026-12-09": 149,
+  "2026-12-08": 40,
+  "2026-12-09": 150,
   "2026-12-10": 142,
   "2026-12-11": 159,
   "2026-12-12": 158,
@@ -19,7 +18,7 @@
   "2026-12-18": 170,
   "2026-12-19": 148,
   "2026-12-20": 112,
-  "2026-12-21": 31
+  "2026-12-21": 78
  },
  "broken_locations": 2,
  "invented_salary_pages": {
@@ -31,7 +30,7 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 57
+   "count": 59
   },
   {
    "id": 403,
@@ -49,13 +48,13 @@
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 13
+   "count": 14
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 147
+   "count": 154
   }
  ],
  "active_plugins": [
@@ -264,7 +263,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 194560,
+   "id": 194699,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -281,7 +280,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 12249,
+     "description_chars": 10235,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -289,7 +288,7 @@
    ]
   },
   {
-   "id": 194559,
+   "id": 194698,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -306,7 +305,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 10462,
+     "description_chars": 11559,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -314,7 +313,7 @@
    ]
   },
   {
-   "id": 194558,
+   "id": 194697,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -331,7 +330,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 10813,
+     "description_chars": 9312,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
