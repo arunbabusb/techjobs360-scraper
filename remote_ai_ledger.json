@@ -3401,6 +3401,15 @@
   "title": "Insurance Agency Operations & Finance Leader \u2013 Paid Research Interview",
   "v": 4
  },
+ "list_AAABod-ca4v5KkTthCZGF5LM": {
+  "listing": 194804,
+  "post": null,
+  "published": "2026-12-21",
+  "src": "mercor",
+  "status": "live",
+  "title": "Insurance Agency Service / Account Management Lead \u2013 Paid Research Interview",
+  "v": 4
+ },
  "list_AAABod-cr6QtycCt_RVO8K85": {
   "listing": 189659,
   "post": null,
@@ -5024,8 +5033,9 @@
   "listing": 193693,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-21",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Business Decision Makers: Survey on B2B Payment Solutions",
   "v": 4
  },
@@ -5033,8 +5043,9 @@
   "listing": 193685,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-21",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "LLM and Data Engineers: Interview on AI-Native Development",
   "v": 4
  },
@@ -5064,6 +5075,15 @@
   "src": "terac",
   "status": "retired",
   "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+  "v": 4
+ },
+ "tr:EgBMf-ldK1B1tUWi": {
+  "listing": 194805,
+  "post": null,
+  "published": "2026-12-21",
+  "src": "terac",
+  "status": "live",
+  "title": "Network Engineers: Usability Test on Technical Documentation",
   "v": 4
  },
  "tr:IKlT94RivS5EQwt-": {
@@ -5218,8 +5238,9 @@
   "listing": 193348,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-21",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Facility Managers and Buyers: Interview on Maintenance Supply Purchasing",
   "v": 4
  },
@@ -5275,8 +5296,9 @@
   "listing": 193814,
   "post": null,
   "published": "2026-12-17",
+  "retired": "2026-12-21",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Outbound Sales Specialists: Interview on Pipeline Building",
   "v": 4
  },
