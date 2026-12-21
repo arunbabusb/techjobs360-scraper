@@ -259,7 +259,12 @@ def check(body):
     pct = re.findall(r"\b\d{1,3}(?:\.\d+)?\s?%", re.sub(r"<[^>]+>", " ", body))
     if len(pct) > 3:   # a hike example is fine; a page of percentages is invented data
         problems.append(f"{len(pct)} percentages (possible invented statistics)")
-    if re.search(r"as an ai|language model", body, re.I):
+    # Only the writer talking about itself ("As an AI language model, I...").
+    # Articles about AI careers name "large language models" and "AI engineers"
+    # legitimately; the old pattern refused every prompt-engineering draft (17-20 Dec).
+    if re.search(r"\bas an ai(?: language)? (?:model|assistant)\b|\bas a (?:large )?language model\b"
+                 r"|\bi(?:'|\u2019)?m an ai\b|\bi am an ai\b|\bi am a (?:large )?language model\b",
+                 re.sub(r"<[^>]+>", " ", body), re.I):
         problems.append("mentions being an AI")
     return words, problems
 
