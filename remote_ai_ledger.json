@@ -4953,8 +4953,9 @@
   "listing": 192080,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-22",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Board-Certified Dermatologists: Clinical Case Review for AI Evaluation",
   "v": 4
  },
@@ -4990,6 +4991,15 @@
   "src": "terac",
   "status": "retired",
   "title": "Lean 4 Developers: Formal Proof Generation and Evaluation",
+  "v": 4
+ },
+ "tr:7OzsBL_PD4EXzr9V": {
+  "listing": 195007,
+  "post": null,
+  "published": "2026-12-22",
+  "src": "terac",
+  "status": "live",
+  "title": "Power Grid Operators: Review a Fictional Texas Grid Scenario",
   "v": 4
  },
  "tr:95X-UP1N1FFDVnFS": {
@@ -5166,6 +5176,15 @@
   "src": "terac",
   "status": "skipped",
   "title": ""
+ },
+ "tr:TPRHdy0vrDx2F9LQ": {
+  "listing": 195008,
+  "post": null,
+  "published": "2026-12-22",
+  "src": "terac",
+  "status": "live",
+  "title": "Compliance Professionals: Survey on Misconduct Reporting Tools",
+  "v": 4
  },
  "tr:U39GfmzPU65EF-AH": {
   "listing": 192139,
