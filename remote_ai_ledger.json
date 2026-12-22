@@ -1928,8 +1928,9 @@
   "listing": 190763,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 English (US)",
   "v": 4
  },
@@ -1937,8 +1938,9 @@
   "listing": 190766,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 Dutch",
   "v": 4
  },
@@ -1946,8 +1948,9 @@
   "listing": 190771,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 Spanish (US)",
   "v": 4
  },
@@ -1955,8 +1958,9 @@
   "listing": 190770,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 French",
   "v": 4
  },
@@ -1964,8 +1968,9 @@
   "listing": 190769,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 German",
   "v": 4
  },
@@ -1973,8 +1978,9 @@
   "listing": 190768,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 Portuguese (Brazil)",
   "v": 4
  },
@@ -1982,8 +1988,9 @@
   "listing": 190767,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 Portuguese (Portugal)",
   "v": 4
  },
@@ -1991,8 +1998,9 @@
   "listing": 190765,
   "post": null,
   "published": "2026-12-05",
+  "retired": "2026-12-22",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Audiobook QA Expert \u2014 Italian",
   "v": 4
  },
@@ -5062,8 +5070,9 @@
   "listing": 192743,
   "post": null,
   "published": "2026-12-13",
+  "retired": "2026-12-22",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "US-Based CPAs: Paid AI Training for Accounting Tasks",
   "v": 4
  },
@@ -5338,6 +5347,15 @@
   "src": "terac",
   "status": "retired",
   "title": "Marketing Professionals: Feedback on Creative and Production Workflows",
+  "v": 4
+ },
+ "tr:jp5pI3H8RlX0-vQv": {
+  "listing": 194924,
+  "post": null,
+  "published": "2026-12-22",
+  "src": "terac",
+  "status": "live",
+  "title": "Telecom Industry Expert Call",
   "v": 4
  },
  "tr:lFgNtzdpdcaZi1HO": {
