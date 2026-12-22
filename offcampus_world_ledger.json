@@ -147,7 +147,7 @@
   "id": 191822,
   "company": "Coinbase",
   "title": "Analytics Engineer Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8244922": {
   "id": 192043,
@@ -1017,7 +1017,7 @@
   "id": 194330,
   "company": "Boschgroup",
   "title": "Video Production Intern - Summer 2027 - Diablo Tools",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167867061": {
   "id": 194331,
@@ -1041,30 +1041,54 @@
   "id": 194747,
   "company": "Boschgroup",
   "title": "Academic Internship in Industrial Engineering/Economics/International Relations (f/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168197530": {
   "id": 194748,
   "company": "Boschgroup",
   "title": "Paid Internship in AI Application Team (f/m)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168172389": {
   "id": 194749,
   "company": "Boschgroup",
   "title": "[Bosch R&D - Internship] Product Development Intern (Mechanical)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168134419": {
   "id": 194750,
   "company": "Boschgroup",
   "title": "[Bosch R&D \u2013 Internship] Product Development Engineering Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168058164": {
   "id": 194751,
   "company": "Boschgroup",
   "title": "[Bosch HcP - Internship] AI Deployment & Quality Digitalization Intern",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168457169": {
+  "id": 194949,
+  "company": "Boschgroup",
+  "title": "[EMN] Hardware Internship for High-Performance Computing Platform (3\u20136 Months)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168450649": {
+  "id": 194950,
+  "company": "Boschgroup",
+  "title": "[SX/BSV-VN] Android Engineer Intern (Embedded/Automotive domain)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168328399": {
+  "id": 194951,
+  "company": "Boschgroup",
+  "title": "AI/ML: Foundation Models - Intern",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168250950": {
+  "id": 194952,
+  "company": "Boschgroup",
+  "title": "AI-Native Software Engineering Intern",
   "status": "live"
  }
 }

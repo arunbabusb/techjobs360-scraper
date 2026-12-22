@@ -357,7 +357,7 @@
   "id": 192226,
   "company": "PhysicsX",
   "title": "Research Program Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6288982004": {
   "id": 192227,
@@ -375,7 +375,7 @@
   "id": 192229,
   "company": "CuspAI",
   "title": "Scientific Software Engineer (Lab Integration)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/chaidiscovery/ad8dd3de-8139-4385-8c5a-566a359e9be0/application": {
   "id": 192230,
@@ -519,7 +519,7 @@
   "id": 192548,
   "company": "Tekion",
   "title": "Senior Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.mongodb.com/careers/job/?gh_jid=8416855": {
   "id": 192549,
@@ -615,7 +615,7 @@
   "id": 192793,
   "company": "CuspAI",
   "title": "Platform Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/chaidiscovery/9cc94a28-cac9-48a4-a44c-685a870b6288/application": {
   "id": 192794,
@@ -1065,7 +1065,7 @@
   "id": 193449,
   "company": "Okta",
   "title": "Senior Product Designer, AI",
-  "status": "live"
+  "status": "retired"
  },
  "https://aptiv.wd5.myworkdayjobs.com/APTIV_CAREERS/job/IND-Bangalore-India-2-SEZ---WR/Member-of-Technical-Staff---Kernel-BSP_J000704217": {
   "id": 193450,
@@ -1557,7 +1557,7 @@
   "id": 194486,
   "company": "PhysicsX",
   "title": "Systems Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6237340004": {
   "id": 194487,
@@ -1791,6 +1791,126 @@
   "id": 194745,
   "company": "Handshake",
   "title": "Forward Deployed Engineer, LLM Safety",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4952597101": {
+  "id": 194928,
+  "company": "PhysicsX",
+  "title": "Senior Simulation Engineer - Electromagnetics Specialist",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6231897004": {
+  "id": 194929,
+  "company": "Isomorphic Labs",
+  "title": "Senior Research Investigator (Biologics Computational Science), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/df31da23-6e4c-4df7-918e-f4df4cb1db09/application": {
+  "id": 194930,
+  "company": "CuspAI",
+  "title": "ML Researcher - Digital Twin",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/967b27c1-4502-4129-b00a-7a96d0222037/application": {
+  "id": 194931,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - US, West Coast",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/f6b9608e-6f42-4d0a-8a90-2cf7cc669e9b/application": {
+  "id": 194932,
+  "company": "Clickhouse",
+  "title": "Sr. Commission Analyst",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8240746003?gh_jid=8240746003": {
+  "id": 194933,
+  "company": "Celonis",
+  "title": "Senior Digital Transformation & Process Optimisation Consultant - Public Sector",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5324184007&gh_jid=5324184007": {
+  "id": 194934,
+  "company": "Harnessinc",
+  "title": "Staff Product Manager \u2013 Runtime Protection",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/stockx/jobs/8942720002": {
+  "id": 194935,
+  "company": "Stockx",
+  "title": "Software Engineer (Front End)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/superapp/jobs/8859685002": {
+  "id": 194936,
+  "company": "Superapp",
+  "title": "Software Engineer, Backend (Early Careers)",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8506134": {
+  "id": 194937,
+  "company": "Vectranetworks",
+  "title": "Sr. Security Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/vClusterLabs/9d088963-9d1d-4e83-a55f-4ed89fac524f/application": {
+  "id": 194939,
+  "company": "Vclusterlabs",
+  "title": "Customer Support Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scopely/jobs/5501988008?gh_jid=5501988008": {
+  "id": 194940,
+  "company": "Scopely",
+  "title": "Software Engineer (Backend) - WWE Champions",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8501105": {
+  "id": 194941,
+  "company": "Okta",
+  "title": "Manager, Engineering",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5291918007": {
+  "id": 194942,
+  "company": "Zscaler",
+  "title": "Staff Inference Engineer",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8470510": {
+  "id": 194943,
+  "company": "Pinterest",
+  "title": "Distinguished Engineer, Pinner Journeys",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8994844002": {
+  "id": 194944,
+  "company": "Databricks",
+  "title": "Technical Program Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/5fba74d3-460a-49e5-86cf-d566599bc631/application": {
+  "id": 194945,
+  "company": "Supabase",
+  "title": "Senior Product Designer",
+  "status": "live"
+ },
+ "https://thermofisher.wd5.myworkdayjobs.com/ThermoFisherCareers/job/Bangalore-India/System-Analyst-II---Oracle-Cloud-PLM_R-01379641": {
+  "id": 194946,
+  "company": "Thermo Fisher Scientific",
+  "title": "System Analyst II - Oracle Cloud PLM",
+  "status": "live"
+ },
+ "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Pune-Maharashtra-India/Custom-Upgrade-Engineer_R1323739": {
+  "id": 194947,
+  "company": "Danaher",
+  "title": "Custom Upgrade Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/8a5694f4-046a-4855-9cd1-6c0742bb4e57/application": {
+  "id": 194948,
+  "company": "Tekion",
+  "title": "Customer Support Engineer 1",
   "status": "live"
  }
 }
