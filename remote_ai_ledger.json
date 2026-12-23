@@ -124,6 +124,15 @@
   "title": "Russian-Speaking Workspace AI Evaluator \u2013 Gmail & Google Workspace",
   "v": 3
  },
+ "al:45d8ad83-a245-4631-9415-4bdcd3f10310": {
+  "listing": 195184,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Chemist, PhD",
+  "v": 4
+ },
  "al:4bdf97e0-67d9-484a-b8a3-660e5eb826c3": {
   "listing": 188642,
   "post": null,
@@ -133,6 +142,15 @@
   "status": "retired",
   "title": "Portuguese (Portugal) Google Workspace AI Reviewer",
   "v": 3
+ },
+ "al:4d4019a5-754b-4240-8e77-24fb99887195": {
+  "listing": 195176,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Finance Expert: AI Trading and Derivatives Review (P3)",
+  "v": 4
  },
  "al:558ca50f-363d-4eac-af0f-5f9223ebeb08": {
   "listing": 191846,
@@ -163,6 +181,15 @@
   "status": "retired",
   "title": "German-Speaking Workspace AI Evaluator \u2013 Zurich",
   "v": 3
+ },
+ "al:62193d91-d7fc-465c-b333-356ce6caf5b9": {
+  "listing": 195180,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Cybersecurity Defense Expert",
+  "v": 4
  },
  "al:66eb9815-1e16-4a5e-b8d3-0a2f6ecba359": {
   "listing": 188614,
@@ -202,6 +229,15 @@
   "title": "Quantitative Developer (OCaml) \u2013 AI Financial Code Reviewer",
   "v": 4
  },
+ "al:8c741e83-c62c-4395-b3f2-53ef12573152": {
+  "listing": 195181,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Cybersecurity Penetration Testing Expert",
+  "v": 4
+ },
  "al:92f161da-0887-4c52-895f-b43d2bfa79ba": {
   "listing": 188604,
   "post": null,
@@ -222,6 +258,15 @@
   "title": "German Language AI Evaluator \u2013 Google Workspace (Remote, NYC)",
   "v": 3
  },
+ "al:a0433ae5-c68a-41a5-9493-bb490c445c2e": {
+  "listing": 195182,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Electrical Engineer",
+  "v": 4
+ },
  "al:b506a15a-6f6c-4268-8a48-3b298fb7f65b": {
   "listing": 188646,
   "post": null,
@@ -231,6 +276,15 @@
   "status": "retired",
   "title": "Spanish Workspace Evaluator \u2013 Gmail & Google AI Reviewer",
   "v": 3
+ },
+ "al:b5156444-c517-4437-ae91-bd6f0c337618": {
+  "listing": 195177,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "DevOps / IaC Engineer",
+  "v": 4
  },
  "al:b7877943-3d5d-4baa-9abb-600ede66c92f": {
   "listing": 188688,
@@ -259,6 +313,24 @@
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (New York)",
   "v": 3
  },
+ "al:d1ae0750-affc-443d-9365-ba0976499ab9": {
+  "listing": 195185,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Quantitative Finance Forecasting Analyst",
+  "v": 4
+ },
+ "al:d4e72406-684b-452b-ab70-e98e2b2bafb5": {
+  "listing": 195179,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer - Backend",
+  "v": 4
+ },
  "al:d6db9586-9bfa-4533-83cc-7c5daa8b8903": {
   "listing": 188672,
   "post": null,
@@ -268,6 +340,15 @@
   "status": "retired",
   "title": "German Workspace AI Reviewer \u2013 Vienna",
   "v": 3
+ },
+ "al:d8736bf0-e287-4122-af7a-1431994c290a": {
+  "listing": 195174,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Chip Design Engineer",
+  "v": 4
  },
  "al:d8f63140-c532-48a6-8b2a-f6894bc36a86": {
   "listing": 188579,
@@ -297,6 +378,24 @@
   "src": "alignerr",
   "status": "retired",
   "title": "Legal Expert: AI Legal Reasoning Review",
+  "v": 4
+ },
+ "al:e3cd2b88-e79c-4175-bb5f-3b85f50cba4d": {
+  "listing": 195183,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Mechanical Engineer",
+  "v": 4
+ },
+ "al:ed4dd323-2d54-4fc5-90c3-9a196bb5dc2e": {
+  "listing": 195178,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer - Machine Learning",
   "v": 4
  },
  "al:ee0e4b0a-eab3-4c80-a74a-6e68d11fb982": {
@@ -406,8 +505,9 @@
   "listing": 188765,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-23",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Customer Success Manager",
   "v": 3
  },
@@ -460,8 +560,9 @@
   "listing": 190420,
   "post": null,
   "published": "2026-12-03",
+  "retired": "2026-12-23",
   "src": "emp:handshake",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Customer Success Manager",
   "v": 4
  },
@@ -3918,8 +4019,9 @@
   "listing": 191286,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Regulatory Affairs Expert",
   "v": 4
  },
@@ -3927,8 +4029,9 @@
   "listing": 191285,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Clinical Development & Operations Expert",
   "v": 4
  },
@@ -3936,8 +4039,9 @@
   "listing": 191284,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Pharmacovigilance & Medical Safety Expert",
   "v": 4
  },
@@ -3945,8 +4049,9 @@
   "listing": 191283,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "CMC, Manufacturing & Quality Expert",
   "v": 4
  },
@@ -3954,8 +4059,9 @@
   "listing": 191282,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Medical Affairs & Commercial Expert",
   "v": 4
  },
@@ -3963,8 +4069,9 @@
   "listing": 191281,
   "post": null,
   "published": "2026-12-08",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Drug Discovery & Translational Science Expert",
   "v": 4
  },
@@ -5094,6 +5201,15 @@
   "src": "terac",
   "status": "retired",
   "title": "Software Engineers & Data Scientists: AI Slide Deck Evaluation",
+  "v": 4
+ },
+ "tr:DjcaRKjTA3saKBFP": {
+  "listing": 195175,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "terac",
+  "status": "live",
+  "title": "School Librarians: Survey on Digital Content Management",
   "v": 4
  },
  "tr:EgBMf-ldK1B1tUWi": {
