@@ -3,7 +3,7 @@
   "id": 192872,
   "company": "Okta",
   "title": "Senior Data Engineering Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/zscaler/jobs/5267169007": {
   "id": 192873,
@@ -327,7 +327,7 @@
   "id": 193497,
   "company": "Twilio",
   "title": "Principal Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/freshworks/744000161428139": {
   "id": 193498,
@@ -1089,7 +1089,7 @@
   "id": 194954,
   "company": "Pinterest",
   "title": "Sr. Staff Product Manager, Ads Quality Ranking",
-  "status": "live"
+  "status": "retired"
  },
  "https://databricks.com/company/careers/open-positions/job?gh_jid=8854693002": {
   "id": 194955,
@@ -1161,7 +1161,7 @@
   "id": 194966,
   "company": "Boschgroup",
   "title": "Service Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.samsara.com/company/careers/roles/8358687?gh_jid=8358687": {
   "id": 194967,
@@ -1197,6 +1197,126 @@
   "id": 194972,
   "company": "Dropbox",
   "title": "Senior Product Manager, Web Experience",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8213755": {
+  "id": 195226,
+  "company": "Okta",
+  "title": "Senior Product Manager - Okta Identity Governance",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8831555002": {
+  "id": 195227,
+  "company": "Databricks",
+  "title": "Staff Product Manager, US Public Sector",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8274029": {
+  "id": 195228,
+  "company": "MongoDB",
+  "title": "Staff Product Manager, Atlas Infinite",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8365223?gh_jid=8365223": {
+  "id": 195229,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, New Database Product",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8995512002": {
+  "id": 195230,
+  "company": "GitLab",
+  "title": "Staff Product Designer, AI Automations and Events",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/9205b29b-1f94-46b9-93b9-585cb0aebcd9": {
+  "id": 195231,
+  "company": "Meesho",
+  "title": "Product Manager II - Ranking",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8386610": {
+  "id": 195232,
+  "company": "Stripe",
+  "title": "Engineering Manager, Core Infrastructure",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8383535": {
+  "id": 195233,
+  "company": "Toast",
+  "title": "Principal Product Manager - Catering & Events",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8507347?gh_jid=8507347": {
+  "id": 195234,
+  "company": "Coinbase",
+  "title": "Senior Engineering Manager, Coinbase Business",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/b67291f8-f05d-4c29-ac08-55b831f2861d/application": {
+  "id": 195235,
+  "company": "Snowflake",
+  "title": "Senior Engineering Manager - Control Plane & Regulatory and Sovereign Cloud",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8358690?gh_jid=8358690": {
+  "id": 195236,
+  "company": "Samsara",
+  "title": "Staff Product Designer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8421333": {
+  "id": 195237,
+  "company": "Inmobi",
+  "title": "Group Product Manager, CTV & Web",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8188445?gh_jid=8188445": {
+  "id": 195238,
+  "company": "6sense",
+  "title": "Sr. Product Manager, Specialized Modeling & Verticals",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/cac51f7d-d5d8-482b-96c0-beb3aabf5ff5/application": {
+  "id": 195239,
+  "company": "Openai",
+  "title": "Engineering Manager, AI for Law",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8494462&gh_jid=8494462": {
+  "id": 195240,
+  "company": "Elastic",
+  "title": "Senior Product Manager (Product Operations and Analytics) - Security Solutions",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/discord/jobs/8649856002": {
+  "id": 195241,
+  "company": "Discord",
+  "title": "Engineering Manager, Platform Security",
+  "status": "live"
+ },
+ "http://www.squarespace.com/about/careers?gh_jid=8507518": {
+  "id": 195242,
+  "company": "Squarespace",
+  "title": "Principal Product Manager, Infrastructure",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8436654": {
+  "id": 195243,
+  "company": "Agoda",
+  "title": "[TPM] Senior Technical Product Manager, CI Platform (Bangkok-based, relocation provided)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/newrelic/jobs/5396630008": {
+  "id": 195244,
+  "company": "Newrelic",
+  "title": "Principal Product Designer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/polymarket/3f60e757-3ae3-4b1a-b075-4e2e458103c9/application": {
+  "id": 195245,
+  "company": "Polymarket",
+  "title": "Director of Engineering, Clearing, Payments & Risk",
   "status": "live"
  }
 }

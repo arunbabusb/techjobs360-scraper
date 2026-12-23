@@ -777,7 +777,7 @@
   "id": 193128,
   "company": "Celonis",
   "title": "Associate Technology Consultant - Galaxy Graduate Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/celonis/jobs/8202446003?gh_jid=8202446003": {
   "id": 193129,
@@ -981,7 +981,7 @@
   "id": 194115,
   "company": "HP",
   "title": "College Intern - Technical",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000167843212": {
   "id": 194116,
@@ -1071,24 +1071,48 @@
   "id": 194949,
   "company": "Boschgroup",
   "title": "[EMN] Hardware Internship for High-Performance Computing Platform (3\u20136 Months)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168450649": {
   "id": 194950,
   "company": "Boschgroup",
   "title": "[SX/BSV-VN] Android Engineer Intern (Embedded/Automotive domain)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168328399": {
   "id": 194951,
   "company": "Boschgroup",
   "title": "AI/ML: Foundation Models - Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168250950": {
   "id": 194952,
   "company": "Boschgroup",
   "title": "AI-Native Software Engineering Intern",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168589749": {
+  "id": 195222,
+  "company": "Boschgroup",
+  "title": "IT APPLICATION TECHNICAL SUPPORT INTERN (PASANTIA 6 MESES)",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Summer-2027-Intern--Technical-Support_JR369932": {
+  "id": 195223,
+  "company": "Salesforce",
+  "title": "Summer 2027 Intern- Technical Support",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168543134": {
+  "id": 195224,
+  "company": "Boschgroup",
+  "title": "Extracurricular Internship: Test Management (f/m/div.)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168532854": {
+  "id": 195225,
+  "company": "Boschgroup",
+  "title": "Software Engineering Intern \u2013 Agentic AI Platform",
   "status": "live"
  }
 }

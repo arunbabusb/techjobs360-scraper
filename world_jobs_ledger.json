@@ -237,7 +237,7 @@
   "id": 192023,
   "company": "PhysicsX",
   "title": "Senior Product Designer, Client-Facing",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6263988004": {
   "id": 192024,
@@ -489,7 +489,7 @@
   "id": 192541,
   "company": "Tomorrow.io",
   "title": "AI First DevOps Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/cuspai/bf41aa7b-0f08-439f-8985-4baecbcee3bb/application": {
   "id": 192542,
@@ -1359,7 +1359,7 @@
   "id": 194099,
   "company": "Squarespace",
   "title": "Senior Product Manager, Email & Partner Products",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/PostHog/3c592b84-8b34-4ae4-ae23-cadce8f2212d/application": {
   "id": 194100,
@@ -1371,7 +1371,7 @@
   "id": 194101,
   "company": "Agoda",
   "title": "Backend-Heavy Full Stack Engineer Manager (Bangkok based, Relocation provided)",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/newrelic/jobs/5506207008": {
   "id": 194102,
@@ -1383,7 +1383,7 @@
   "id": 194103,
   "company": "Wabtec",
   "title": "Junior Service Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/polymarket/23eeab02-5a3f-4392-adb0-6826609d4a39/application": {
   "id": 194104,
@@ -1911,6 +1911,126 @@
   "id": 194948,
   "company": "Tekion",
   "title": "Customer Support Engineer 1",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/5079181101": {
+  "id": 195202,
+  "company": "PhysicsX",
+  "title": "Domain Product Manager - Agentic",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6293075004": {
+  "id": 195203,
+  "company": "Isomorphic Labs",
+  "title": "Associate Director, Quality Assurance (Global Regulatory Affairs & Strategy), Cambridge, MA",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/c6d91e58-e335-492d-bcc7-4c30b56ab6c9/application": {
+  "id": 195204,
+  "company": "CuspAI",
+  "title": "Scientific Developer Relations Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/291e4eb7-9c61-4a67-8dfc-5b55c6c2d9ea/application": {
+  "id": 195205,
+  "company": "Neural Concept",
+  "title": "Product Quality Engineer & Test Automation - India",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/instawork/jobs/4717006006": {
+  "id": 195206,
+  "company": "Instawork",
+  "title": "Hardware Technician Lead || Night Shift",
+  "status": "live"
+ },
+ "https://dover.wd103.myworkdayjobs.com/Dover/job/Austin-Texas-USA/Software-Quality-Manager_JR104060": {
+  "id": 195207,
+  "company": "Dover",
+  "title": "Software Quality Manager",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8507335?gh_jid=8507335": {
+  "id": 195208,
+  "company": "Coinbase",
+  "title": "Engineering Manager, TRUST & Travel Rule",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/4ffb5b40-44ea-4a69-80c9-bf015d61c8b9/application": {
+  "id": 195209,
+  "company": "Snowflake",
+  "title": "Principal Solution Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168729320": {
+  "id": 195210,
+  "company": "Boschgroup",
+  "title": "Pflichtpraktikum IT-Migration im Engineering",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8992201002": {
+  "id": 195211,
+  "company": "Ethoslife",
+  "title": "Software Engineer, Test",
+  "status": "live"
+ },
+ "https://jobs.lever.co/mindtickle/da0c54e2-5dca-4fb5-b236-57080dbf8648": {
+  "id": 195212,
+  "company": "Mindtickle",
+  "title": "Specialist, Information Security and Privacy",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8438515?gh_jid=8438515": {
+  "id": 195213,
+  "company": "Samsara",
+  "title": "Product Support Engineer III",
+  "status": "live"
+ },
+ "https://jobs.lever.co/fampay/d092c2d9-334c-454d-a11e-131369b9446e": {
+  "id": 195214,
+  "company": "Fampay",
+  "title": "GRC Analyst",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/7270099": {
+  "id": 195215,
+  "company": "Inmobi",
+  "title": "SDE IV - Engineering",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8473291?gh_jid=8473291": {
+  "id": 195216,
+  "company": "6sense",
+  "title": "Full-Stack Engineer III",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/sumologic/jobs/8510603": {
+  "id": 195217,
+  "company": "Sumo Logic",
+  "title": "Senior Solutions Engineer",
+  "status": "live"
+ },
+ "https://www.rightwayhealthcare.com/jobs?gh_jid=8015784003": {
+  "id": 195218,
+  "company": "Rightwayhealthcare",
+  "title": "Security GRC Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/glance/jobs/7528898": {
+  "id": 195219,
+  "company": "Glance",
+  "title": "Applied Scientist II - Recommendation",
+  "status": "live"
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/8814777002/?gh_jid=8814777002": {
+  "id": 195220,
+  "company": "Druva",
+  "title": "Senior Staff Engineer, Product Security",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/a419f833-613c-4530-9c34-bcd578cd27c3/application": {
+  "id": 195221,
+  "company": "Openai",
+  "title": "Head of AI Transformation, APAC",
   "status": "live"
  }
 }
