@@ -3,8 +3,9 @@
   "listing": 188587,
   "post": null,
   "published": "2026-11-22",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
@@ -22,8 +23,9 @@
   "listing": 193350,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Quantitative Developer (OCaml) \u2013 AI Code & Financial Logic Review",
   "v": 4
  },
@@ -80,9 +82,19 @@
   "listing": 192525,
   "post": null,
   "published": "2026-12-12",
+  "retired": "2026-12-23",
+  "src": "alignerr",
+  "status": "retired",
+  "title": "Technical Project Builder \u2013 AI-Assisted Development",
+  "v": 4
+ },
+ "al:1f724bda-f784-40ff-ac3b-7af97fb93e58": {
+  "listing": 195266,
+  "post": null,
+  "published": "2026-12-23",
   "src": "alignerr",
   "status": "live",
-  "title": "Technical Project Builder \u2013 AI-Assisted Development",
+  "title": "Full Stack Engineer",
   "v": 4
  },
  "al:24e6621a-6a08-4f09-9365-47aba224f445": {
@@ -109,8 +121,9 @@
   "listing": 188679,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Chicago)",
   "v": 3
  },
@@ -152,6 +165,15 @@
   "title": "Quantitative Finance Expert: AI Trading and Derivatives Review (P3)",
   "v": 4
  },
+ "al:4f5fbcc9-e00f-40c2-9439-06a64bb8946b": {
+  "listing": 195270,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Chemistry Specialist (Masters/PhDs)",
+  "v": 4
+ },
  "al:558ca50f-363d-4eac-af0f-5f9223ebeb08": {
   "listing": 191846,
   "post": null,
@@ -171,6 +193,15 @@
   "status": "retired",
   "title": "French Workspace Evaluator \u2013 Gmail & Google AI Review",
   "v": 3
+ },
+ "al:568ee49c-18fd-48bc-b518-1e1f7069e666": {
+  "listing": 195261,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Finance Expert \u2014 AI Model Reviewer",
+  "v": 4
  },
  "al:5f712a08-7577-45e4-8e53-bd0f926a61bd": {
   "listing": 188668,
@@ -205,8 +236,9 @@
   "listing": 188685,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Miami)",
   "v": 3
  },
@@ -224,8 +256,9 @@
   "listing": 193347,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Quantitative Developer (OCaml) \u2013 AI Financial Code Reviewer",
   "v": 4
  },
@@ -238,6 +271,15 @@
   "title": "Cybersecurity Penetration Testing Expert",
   "v": 4
  },
+ "al:90dba2dd-e87c-4d15-bab6-c53b77677e95": {
+  "listing": 195262,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Commodities Finance Expert: AI Markets and Trading Review (P4)",
+  "v": 4
+ },
  "al:92f161da-0887-4c52-895f-b43d2bfa79ba": {
   "listing": 188604,
   "post": null,
@@ -247,6 +289,24 @@
   "status": "retired",
   "title": "Russian-Speaking Gmail & Google Workspace AI Evaluator",
   "v": 3
+ },
+ "al:952ca34f-ddf2-4cbf-8ac2-bdc3750f628c": {
+  "listing": 195260,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Senior Software Engineer \u2014 AI Evaluation & Benchmarks",
+  "v": 4
+ },
+ "al:98051bef-ff6b-4bf9-b32b-008413fa34b6": {
+  "listing": 195268,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Material Science Expert (Masters/PhDs)",
+  "v": 4
  },
  "al:9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd": {
   "listing": 188664,
@@ -258,6 +318,24 @@
   "title": "German Language AI Evaluator \u2013 Google Workspace (Remote, NYC)",
   "v": 3
  },
+ "al:9fab29cf-f3f9-4b6d-bdb1-eb0a02b48fe6": {
+  "listing": 195265,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Rust Engineer",
+  "v": 4
+ },
+ "al:a03f908c-b797-4008-bac7-e2598a2ebbef": {
+  "listing": 195263,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Frontend JavaScript Engineer",
+  "v": 4
+ },
  "al:a0433ae5-c68a-41a5-9493-bb490c445c2e": {
   "listing": 195182,
   "post": null,
@@ -265,6 +343,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Electrical Engineer",
+  "v": 4
+ },
+ "al:b028f20a-9991-436d-9507-b5d578e7f233": {
+  "listing": 195264,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Python Engineer",
   "v": 4
  },
  "al:b506a15a-6f6c-4268-8a48-3b298fb7f65b": {
@@ -290,8 +377,9 @@
   "listing": 188688,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
   "v": 3
  },
@@ -299,8 +387,9 @@
   "listing": 193344,
   "post": null,
   "published": "2026-12-15",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Quantitative Developer (OCaml) \u2013 AI Code Review Specialist",
   "v": 4
  },
@@ -308,10 +397,20 @@
   "listing": 188682,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (New York)",
   "v": 3
+ },
+ "al:cd7f6540-02a7-4074-8951-435e11772626": {
+  "listing": 195267,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "STEM Domain Expert: AI Scientific Reasoning Review",
+  "v": 4
  },
  "al:d1ae0750-affc-443d-9365-ba0976499ab9": {
   "listing": 195185,
@@ -370,6 +469,15 @@
   "title": "Russian Language Evaluator \u2013 Gmail & Google Workspace AI",
   "v": 3
  },
+ "al:df2a7761-4957-44c2-bbb0-4e59f31ad305": {
+  "listing": 195269,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Semiconductor Material Science (Masters/PhDs)",
+  "v": 4
+ },
  "al:e38d559c-e061-4fdd-b777-ba46bab07ccd": {
   "listing": 192183,
   "post": null,
@@ -402,8 +510,9 @@
   "listing": 188675,
   "post": null,
   "published": "2026-11-23",
+  "retired": "2026-12-23",
   "src": "alignerr",
-  "status": "live",
+  "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Dallas)",
   "v": 3
  },
@@ -760,8 +869,9 @@
   "listing": 188733,
   "post": null,
   "published": "2026-11-24",
+  "retired": "2026-12-23",
   "src": "emp:prolific",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Product Engineer II",
   "v": 3
  },
@@ -5000,8 +5110,9 @@
   "listing": 194353,
   "post": null,
   "published": "2026-12-19",
+  "retired": "2026-12-23",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Finance, Tax, Audit & Consulting Professionals: AI Question Writing",
   "v": 4
  },
@@ -5050,6 +5161,15 @@
   "title": "Environment Engineer: AI Agent Evaluation",
   "v": 4
  },
+ "list_AAABoqLxX8GZrDM_g49LGYLN": {
+  "listing": 195259,
+  "post": null,
+  "published": "2026-12-23",
+  "src": "mercor",
+  "status": "live",
+  "title": "Economics Research Consultant, Empirical Economics",
+  "v": 4
+ },
  "tr:-2gCocQlHKuj-ldd": {
   "published": "2026-12-16",
   "src": "terac",
@@ -5070,8 +5190,9 @@
   "listing": 192151,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-23",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines",
   "v": 4
  },
@@ -5104,8 +5225,9 @@
   "listing": 195007,
   "post": null,
   "published": "2026-12-22",
+  "retired": "2026-12-23",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Power Grid Operators: Review a Fictional Texas Grid Scenario",
   "v": 4
  },
@@ -5234,8 +5356,9 @@
   "listing": 192088,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-23",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Enterprise Data Architects: Interview on Analytics Platforms",
   "v": 4
  },
@@ -5276,6 +5399,12 @@
   "status": "retired",
   "title": "Finance Sales Professionals: Paid Interview for Business Development",
   "v": 4
+ },
+ "tr:OmKjpcxpXY3xlTHY": {
+  "published": "2026-12-23",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:Pidfs0Lfl7dQKqFv": {
   "listing": 192136,
@@ -5431,8 +5560,9 @@
   "listing": 192150,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-23",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Brand Evaluators: Image Evaluation Task",
   "v": 4
  },
