@@ -1,4 +1,13 @@
 {
+ "al:00aeba1d-0b8b-42a6-8e88-cca08802d340": {
+  "listing": 195420,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Financial Crime and AML Expert: AI Compliance Review (P1)",
+  "v": 4
+ },
  "al:0538ab2a-cfba-4ac1-bc06-0070fa323424": {
   "listing": 188587,
   "post": null,
@@ -8,6 +17,15 @@
   "status": "retired",
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
+ },
+ "al:06a5ce20-0a01-49a1-a939-e4c30b701ce5": {
+  "listing": 195418,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Physicist, PhD",
+  "v": 4
  },
  "al:07b72634-528f-43a6-8b46-f76c9a335232": {
   "listing": 188644,
@@ -97,6 +115,15 @@
   "title": "Full Stack Engineer",
   "v": 4
  },
+ "al:2028dbeb-a553-4da2-8d14-c1af0cf49cea": {
+  "listing": 195413,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Lead Backend Engineer - AI Tooling",
+  "v": 4
+ },
  "al:24e6621a-6a08-4f09-9365-47aba224f445": {
   "listing": 188608,
   "post": null,
@@ -126,6 +153,24 @@
   "status": "retired",
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Chicago)",
   "v": 3
+ },
+ "al:33a47a38-3dcb-4185-a3a3-ba1ded2f933d": {
+  "listing": 195417,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Biologist, PhD",
+  "v": 4
+ },
+ "al:33b46ea9-d0a1-4f4f-ae73-c5100b6bc054": {
+  "listing": 195421,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "General Postdoctoral Researcher (Masters/PhDs)",
+  "v": 4
  },
  "al:4234d923-f878-49fa-91c9-7890c4a2d531": {
   "listing": 188610,
@@ -213,6 +258,15 @@
   "title": "German-Speaking Workspace AI Evaluator \u2013 Zurich",
   "v": 3
  },
+ "al:60ab4744-d4d1-4127-9537-2c21e3428d8f": {
+  "listing": 195414,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Systems Software Engineer - Machine Learning Ops",
+  "v": 4
+ },
  "al:62193d91-d7fc-465c-b333-356ce6caf5b9": {
   "listing": 195180,
   "post": null,
@@ -220,6 +274,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Cybersecurity Defense Expert",
+  "v": 4
+ },
+ "al:65b70e9d-d4ea-441e-9ed9-3c617a04a9d1": {
+  "listing": 195411,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Precision Medicine Data Lead",
   "v": 4
  },
  "al:66eb9815-1e16-4a5e-b8d3-0a2f6ecba359": {
@@ -308,6 +371,24 @@
   "title": "Material Science Expert (Masters/PhDs)",
   "v": 4
  },
+ "al:99529e4e-28fa-470d-b498-9a3f97ceb6a9": {
+  "listing": 195412,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "C# Infrastructure Engineer - Data Pipelines",
+  "v": 4
+ },
+ "al:9bf488f2-363c-4858-a48c-5f17faeedf50": {
+  "listing": 195419,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Investment Strategy Analyst",
+  "v": 4
+ },
  "al:9f497d5c-ece8-4ebd-8e6f-eda82aeb88cd": {
   "listing": 188664,
   "post": null,
@@ -343,6 +424,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Electrical Engineer",
+  "v": 4
+ },
+ "al:a7e2255d-7442-48ca-bc2c-0bce294d54eb": {
+  "listing": 195416,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Rust Software Engineer - Distributed Systems",
   "v": 4
  },
  "al:b028f20a-9991-436d-9507-b5d578e7f233": {
@@ -476,6 +566,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Semiconductor Material Science (Masters/PhDs)",
+  "v": 4
+ },
+ "al:df6afca4-494d-4878-b663-19de053eb4b1": {
+  "listing": 195415,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "C++ Engineer - High Performance Computing (HPC)",
   "v": 4
  },
  "al:e38d559c-e061-4fdd-b777-ba46bab07ccd": {
@@ -5733,8 +5832,9 @@
   "listing": 192133,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-24",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Computational Biologists (Wet Lab): Building Research Tasks for AI Training",
   "v": 4
  },
