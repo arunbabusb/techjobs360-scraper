@@ -57,6 +57,15 @@
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
+ "al:0fc367ac-b65e-4fd6-b003-d7edb15e1942": {
+  "listing": 195496,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Clinical Trial Research Scientist",
+  "v": 4
+ },
  "al:112540e6-2da4-423f-9cae-e8eabe058c11": {
   "listing": 188585,
   "post": null,
@@ -170,6 +179,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "General Postdoctoral Researcher (Masters/PhDs)",
+  "v": 4
+ },
+ "al:3b0d3662-8ba1-4177-ae0b-61b7181ff0cf": {
+  "listing": 195490,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Atmospheric Science Expert (Masters/PhDs)",
   "v": 4
  },
  "al:4234d923-f878-49fa-91c9-7890c4a2d531": {
@@ -305,6 +323,15 @@
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Miami)",
   "v": 3
  },
+ "al:826d1eb3-240d-41d9-9e54-6abbce5f1358": {
+  "listing": 195497,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Senior Epidemiologist",
+  "v": 4
+ },
  "al:8288fca1-a99a-4ff2-8fe3-2ab6f3656b40": {
   "listing": 188606,
   "post": null,
@@ -315,6 +342,24 @@
   "title": "Russian Workspace AI Evaluator \u2013 Gmail & Google Workspace",
   "v": 3
  },
+ "al:856c64bc-fc17-4e79-93e7-2cf4bc986704": {
+  "listing": 195494,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Oncology Clinical Researcher",
+  "v": 4
+ },
+ "al:85c725c7-9fe1-4479-8602-9d1a4e6d2886": {
+  "listing": 195491,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Biology Researcher (Masters/PhDs)",
+  "v": 4
+ },
  "al:8618ced8-a79c-420b-ad66-68726bbf45d4": {
   "listing": 193347,
   "post": null,
@@ -323,6 +368,15 @@
   "src": "alignerr",
   "status": "retired",
   "title": "Quantitative Developer (OCaml) \u2013 AI Financial Code Reviewer",
+  "v": 4
+ },
+ "al:88b270eb-20c6-4e3a-936d-297203ca4b75": {
+  "listing": 195492,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Masters or PhD Researcher",
   "v": 4
  },
  "al:8c741e83-c62c-4395-b3f2-53ef12573152": {
@@ -433,6 +487,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Rust Software Engineer - Distributed Systems",
+  "v": 4
+ },
+ "al:aa32c0ee-2f2a-41cd-b3ee-96ebccce8ff1": {
+  "listing": 195493,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Health Domain Expert: AI Clinical Evaluation (US)",
   "v": 4
  },
  "al:b028f20a-9991-436d-9507-b5d578e7f233": {
@@ -625,6 +688,15 @@
   "title": "Customer Support & Success Expert: AI Workflow Review",
   "v": 3
  },
+ "al:fa462b49-dc8d-4511-8a49-f4d5e8925ccf": {
+  "listing": 195498,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Legal Expert: AI Legal Reasoning Review",
+  "v": 4
+ },
  "al:fd47d84e-2bdb-4f9d-808b-d539a718249f": {
   "listing": 191844,
   "post": null,
@@ -633,6 +705,15 @@
   "src": "alignerr",
   "status": "retired",
   "title": "Software Engineer - Project Creation",
+  "v": 4
+ },
+ "al:fd66a23d-612f-40e7-807e-5d54aafbfbf2": {
+  "listing": 195495,
+  "post": null,
+  "published": "2026-12-24",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Principal Clinical Scientist",
   "v": 4
  },
  "emp:afterquery:3ad4bf8c26747a14": {
@@ -5897,8 +5978,9 @@
   "listing": 192083,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-24",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Software Engineers: Interview on Product Development Workflows",
   "v": 4
  },
