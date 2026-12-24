@@ -1095,7 +1095,7 @@
   "id": 195222,
   "company": "Boschgroup",
   "title": "IT APPLICATION TECHNICAL SUPPORT INTERN (PASANTIA 6 MESES)",
-  "status": "live"
+  "status": "retired"
  },
  "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Summer-2027-Intern--Technical-Support_JR369932": {
   "id": 195223,
@@ -1107,12 +1107,36 @@
   "id": 195224,
   "company": "Boschgroup",
   "title": "Extracurricular Internship: Test Management (f/m/div.)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168532854": {
   "id": 195225,
   "company": "Boschgroup",
   "title": "Software Engineering Intern \u2013 Agentic AI Platform",
+  "status": "retired"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8975456002": {
+  "id": 195446,
+  "company": "Databricks",
+  "title": "AI FDE (Forward Deployed Engineer), Master\u2019s/PhD New Grad (2027)",
+  "status": "live"
+ },
+ "https://jci.wd5.myworkdayjobs.com/JCI/job/Pune-Maharashtra-India/IT-Intern_WD30286370": {
+  "id": 195447,
+  "company": "Johnson Controls",
+  "title": "IT Intern",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/896c7fd4-7eb4-4d61-95f5-4b9d07502f52/application": {
+  "id": 195448,
+  "company": "Snowflake",
+  "title": "Software Engineer Intern - Warsaw Security",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168869530": {
+  "id": 195449,
+  "company": "Boschgroup",
+  "title": "Supplier Quality Assurance Intern",
   "status": "live"
  }
 }

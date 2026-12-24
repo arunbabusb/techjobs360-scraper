@@ -1413,7 +1413,7 @@
   "id": 194108,
   "company": "Swiggy",
   "title": "Applied Scientist II",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/unacademy/743999710953763": {
   "id": 194110,
@@ -1755,7 +1755,7 @@
   "id": 194739,
   "company": "Salesforce",
   "title": "Software Engineering MTS",
-  "status": "live"
+  "status": "retired"
  },
  "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Bengaluru-Karnataka-India/Cloud-Engineer_3170491-1": {
   "id": 194740,
@@ -2031,6 +2031,126 @@
   "id": 195221,
   "company": "Openai",
   "title": "Head of AI Transformation, APAC",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4948904101": {
+  "id": 195425,
+  "company": "PhysicsX",
+  "title": "CFD Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6230745004": {
+  "id": 195426,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader (Toxicology), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/5cad2ab9-7d21-456d-bb15-0fa35ed69d45/application": {
+  "id": 195427,
+  "company": "CuspAI",
+  "title": "Scientific Developer Relations Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/534580d2-7848-431e-9a42-b0d53187f4f5/application": {
+  "id": 195428,
+  "company": "Neural Concept",
+  "title": "Forward Deployed Engineer - Switzerland",
+  "status": "live"
+ },
+ "https://ecolab.wd1.myworkdayjobs.com/Ecolab_External/job/USA---Indiana---Huntington/Chemical-Mixer_R00313630": {
+  "id": 195429,
+  "company": "Ecolab",
+  "title": "Chemical Mixer",
+  "status": "live"
+ },
+ "https://woodward.wd5.myworkdayjobs.com/Woodward/job/India---Remote/Supplier-Development-Engineer_JR113370-1": {
+  "id": 195430,
+  "company": "Woodward",
+  "title": "Supplier Development Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/swiggy/6000000001672415": {
+  "id": 195431,
+  "company": "Swiggy",
+  "title": "Manager - Applied AI",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/unacademy/743999672726735": {
+  "id": 195432,
+  "company": "Unacademy",
+  "title": "Software Engineer, Backend",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/f1c9385c-3be2-4f91-afdf-dadf302b5fe5/application": {
+  "id": 195433,
+  "company": "Notion",
+  "title": "Applied AI Architect, Enterprise",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4764342005": {
+  "id": 195434,
+  "company": "Scaleai",
+  "title": "Senior Full-Stack Software Engineer (Defense), GPS",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/parker/d66365a5-5e06-4091-9e9b-ccc5d83955df/application": {
+  "id": 195436,
+  "company": "Parker",
+  "title": "Data Analyst I",
+  "status": "live"
+ },
+ "https://www.asana.com/jobs/apply/7895699?gh_jid=7895699": {
+  "id": 195437,
+  "company": "Asana",
+  "title": "Staff Software Engineer, APIs",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8995808002?gh_jid=8995808002": {
+  "id": 195438,
+  "company": "Lyft",
+  "title": "Data Scientist, Causal Inference - Lyft Go",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8509125": {
+  "id": 195439,
+  "company": "Instacart",
+  "title": "Senior Product Manager - Agentic Commerce",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/0x/8422810e-c792-4828-8af4-083078d0911d/application": {
+  "id": 195440,
+  "company": "0x",
+  "title": "Senior Software Engineer, API Products",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Braintrust/6f10c118-8268-49ec-8ba6-80dc5adaa4f8/application": {
+  "id": 195441,
+  "company": "Braintrust",
+  "title": "Software Engineer, Client Infrastructure",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/5497c162-eb3c-4d72-ab36-bc7df6678faf/application": {
+  "id": 195442,
+  "company": "Illumio",
+  "title": "Staff Security Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/beaconbiosignals/jobs/4560336009": {
+  "id": 195443,
+  "company": "Beaconbiosignals",
+  "title": "Biosignal Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/5366971008": {
+  "id": 195444,
+  "company": "Cresta",
+  "title": "AI Deployment Manager",
+  "status": "live"
+ },
+ "https://jobs.lever.co/h1/812a0b29-ce83-405d-9438-3073f969936f": {
+  "id": 195445,
+  "company": "H1",
+  "title": "Staff Data Engineer - Emerald",
   "status": "live"
  }
 }

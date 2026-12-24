@@ -147,7 +147,7 @@
   "id": 193138,
   "company": "Supabase",
   "title": "Product Manager - Administration & Governance",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/Tekion/d9c3c0a0-30c0-423c-9b9f-04f72fe748a4/application": {
   "id": 193139,
@@ -405,7 +405,7 @@
   "id": 193651,
   "company": "MongoDB",
   "title": "Senior Engineering Manager, Atlas Agent Engine",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/cloudflare/jobs/8487231?gh_jid=8487231": {
   "id": 193652,
@@ -477,7 +477,7 @@
   "id": 193663,
   "company": "Mindtickle",
   "title": "Senior Product Designer",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.okta.com/company/careers/job-listing/?gh_jid=8311018": {
   "id": 193869,
@@ -1083,7 +1083,7 @@
   "id": 194953,
   "company": "Okta",
   "title": "Staff Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=7986197": {
   "id": 194954,
@@ -1317,6 +1317,126 @@
   "id": 195245,
   "company": "Polymarket",
   "title": "Director of Engineering, Clearing, Payments & Risk",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8237524": {
+  "id": 195456,
+  "company": "Okta",
+  "title": "Engineering Manager, Governance Intelligence",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8403647": {
+  "id": 195459,
+  "company": "Pinterest",
+  "title": "Senior Manager, Engineering, Business Integrity",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=7987657002": {
+  "id": 195460,
+  "company": "Databricks",
+  "title": "Senior Engineering Manager for Self-Serve (Learning)",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8177034": {
+  "id": 195461,
+  "company": "MongoDB",
+  "title": "Staff Product Manager",
+  "status": "live"
+ },
+ "https://bakerhughes.wd5.myworkdayjobs.com/BakerHughes/job/IN-MH-MUMBAI-HIRANANDANI-BUSINESS-PARK-POWAI/XMLNAME--Digital-Technology-Senior-Specialist---Technical-Product-Management_R175140": {
+  "id": 195462,
+  "company": "Baker Hughes",
+  "title": "Digital Technology Senior Specialist - Technical Product Management",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8312215?gh_jid=8312215": {
+  "id": 195463,
+  "company": "Cloudflare",
+  "title": "Engineering Manager, Bots & Fraud",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8976312002": {
+  "id": 195464,
+  "company": "GitLab",
+  "title": "Engineering Manager, Trigger and Catalogue",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/e7f700a1-9d17-4cd5-ba42-1a6c3a8dbe3a": {
+  "id": 195465,
+  "company": "Meesho",
+  "title": "Product Manager II - Mall",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8383460": {
+  "id": 195466,
+  "company": "Stripe",
+  "title": "Engineering Manager, Tax Filing and Remittance",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8236862": {
+  "id": 195467,
+  "company": "Twilio",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8349440": {
+  "id": 195468,
+  "company": "Toast",
+  "title": "Senior Manager, Software Engineering (Android) - POS Payments Experience",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/54bf71dc-4496-4d3d-a6db-24d7e71f54b9": {
+  "id": 195469,
+  "company": "Paytm",
+  "title": "Product Management - Product Manager | Experience :2 - 5 yrs",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8360386?gh_jid=8360386": {
+  "id": 195470,
+  "company": "Coinbase",
+  "title": "Senior Product Manager, Payments & TRUST Network",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/44a8bfd1-593c-4024-8745-a01cca587cb6/application": {
+  "id": 195471,
+  "company": "Snowflake",
+  "title": "Enterprise Product Manager \u2013 Order-to-Cash & Agentic AI",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168856219": {
+  "id": 195472,
+  "company": "Boschgroup",
+  "title": "\u4ea7\u54c1\u7ecf\u7406/Product Manager for Hand Tools_PT",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8315122?gh_jid=8315122": {
+  "id": 195473,
+  "company": "Samsara",
+  "title": "Lead Product Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/inmobi/jobs/8349134": {
+  "id": 195474,
+  "company": "Inmobi",
+  "title": "Product Manager",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/6sense/jobs/8191811?gh_jid=8191811": {
+  "id": 195475,
+  "company": "6sense",
+  "title": "Manager, Engineering",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/d6870f09-938d-4fc8-bdbe-7f557b3c659c/application": {
+  "id": 195476,
+  "company": "Openai",
+  "title": "Product Manager, ChatGPT Sites",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8203528&gh_jid=8203528": {
+  "id": 195477,
+  "company": "Elastic",
+  "title": "Senior Product Manager - Self service cloud",
   "status": "live"
  }
 }
