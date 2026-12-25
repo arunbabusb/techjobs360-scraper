@@ -2862,8 +2862,9 @@
   "listing": 190962,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2026-12-25",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Film & Video Craft Expert (Camera, VFX, Editing & Performance)",
   "v": 4
  },
@@ -5350,6 +5351,15 @@
   "title": "Economics Research Consultant, Empirical Economics",
   "v": 4
  },
+ "list_AAABoqpMaj8YSZYDowNGQ6Fy": {
+  "listing": 195652,
+  "post": null,
+  "published": "2026-12-25",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Expert - Antitrust and Competition",
+  "v": 4
+ },
  "tr:-2gCocQlHKuj-ldd": {
   "published": "2026-12-16",
   "src": "terac",
@@ -5556,8 +5566,9 @@
   "listing": 192086,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-25",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Game Developers: Paid Interview on Cross-Platform Porting Workflows",
   "v": 4
  },
