@@ -1047,7 +1047,7 @@
   "id": 194766,
   "company": "Sumo Logic",
   "title": "Senior Product Manager I",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.rightwayhealthcare.com/jobs?gh_jid=7991117003": {
   "id": 194767,
@@ -1407,7 +1407,7 @@
   "id": 195472,
   "company": "Boschgroup",
   "title": "\u4ea7\u54c1\u7ecf\u7406/Product Manager for Hand Tools_PT",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.samsara.com/company/careers/roles/8315122?gh_jid=8315122": {
   "id": 195473,
@@ -1437,6 +1437,126 @@
   "id": 195477,
   "company": "Elastic",
   "title": "Senior Product Manager - Self service cloud",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8164066": {
+  "id": 195680,
+  "company": "Okta",
+  "title": "Staff Product Manager, Product Platform",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8709386002": {
+  "id": 195681,
+  "company": "Databricks",
+  "title": "Engineering Manager, CustomerLake Profile Agents",
+  "status": "live"
+ },
+ "https://jci.wd5.myworkdayjobs.com/JCI/job/Bengaluru-Karnataka-India/Product-Manager--Air-Handling-Units_WD30286986-1": {
+  "id": 195682,
+  "company": "Johnson Controls",
+  "title": "Product Manager, Air Handling Units",
+  "status": "live"
+ },
+ "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/Maharashtra-India/Product-Manager---Housings--Systems---Digital-Solutions_R1322646": {
+  "id": 195683,
+  "company": "Danaher",
+  "title": "Product Manager \u2013 Housings, Systems & Digital Solutions, Pune",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8127995": {
+  "id": 195684,
+  "company": "MongoDB",
+  "title": "Senior Staff Product Manager, Atlas Clusters",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8336559?gh_jid=8336559": {
+  "id": 195685,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Agentic Search",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8995507002": {
+  "id": 195686,
+  "company": "GitLab",
+  "title": "Staff Product Designer, AI Models",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8199593": {
+  "id": 195687,
+  "company": "Stripe",
+  "title": "Product Manager, Card Networks",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8267171": {
+  "id": 195688,
+  "company": "Toast",
+  "title": "Senior Engineering Manager - AI Foundations Team",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8351165?gh_jid=8351165": {
+  "id": 195689,
+  "company": "Coinbase",
+  "title": "Group Product Manager, AI Foundations",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/ba140960-361c-4357-8a8e-e4825f0d200b/application": {
+  "id": 195690,
+  "company": "Snowflake",
+  "title": "Senior Product Manager: Extensible Compute",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8315136?gh_jid=8315136": {
+  "id": 195691,
+  "company": "Samsara",
+  "title": "Principal Product Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/c33c271c-bb15-4b26-b63c-180a23e1d0f1/application": {
+  "id": 195692,
+  "company": "Openai",
+  "title": "Product Manager, Agent Safety",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8316745&gh_jid=8316745": {
+  "id": 195693,
+  "company": "Elastic",
+  "title": "Principal Product Manager, Security Pricing and Packaging (Serverless) - Security Solutions",
+  "status": "live"
+ },
+ "http://www.squarespace.com/about/careers?gh_jid=8507626": {
+  "id": 195694,
+  "company": "Squarespace",
+  "title": "Staff Product Manager & Software Engineer, Infrastructure Efficiency",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8434518": {
+  "id": 195695,
+  "company": "Agoda",
+  "title": "Senior Product Manager, White Label Loyalty Partners (Booking Partner Division)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/spruceid/4fd92fe1-2818-46da-90a1-66e8f5ed66f4/application": {
+  "id": 195696,
+  "company": "Spruceid",
+  "title": "Forward Deployed Product Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/xero/c7c5da55-ee3c-4c9f-b11d-a62240762107/application": {
+  "id": 195697,
+  "company": "Xero",
+  "title": "Senior Product Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/notion/be6e1a35-d467-48e6-96bf-62afc4ad0126/application": {
+  "id": 195698,
+  "company": "Notion",
+  "title": "Product Manager, Connections",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4764248005": {
+  "id": 195699,
+  "company": "Scaleai",
+  "title": "Senior Engineering Manager, Security Foundations",
   "status": "live"
  }
 }

@@ -1125,7 +1125,7 @@
   "id": 195447,
   "company": "Johnson Controls",
   "title": "IT Intern",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/snowflake/896c7fd4-7eb4-4d61-95f5-4b9d07502f52/application": {
   "id": 195448,
@@ -1137,6 +1137,24 @@
   "id": 195449,
   "company": "Boschgroup",
   "title": "Supplier Quality Assurance Intern",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000168963039": {
+  "id": 195677,
+  "company": "Boschgroup",
+  "title": "[QMM] Quality Assurance Admin Intern (Power BI)",
+  "status": "live"
+ },
+ "https://paypal.wd1.myworkdayjobs.com/jobs/job/Bangalore-Karnataka-India/Cybersecurity-Intern---Product---AI-Security_R0139912": {
+  "id": 195678,
+  "company": "PayPal",
+  "title": "Cyber Security Engineer \u2013 Intern",
+  "status": "live"
+ },
+ "https://paypal.wd1.myworkdayjobs.com/jobs/job/Chennai-Tamil-Nadu-India/Data-Science-Intern_R0139639": {
+  "id": 195679,
+  "company": "PayPal",
+  "title": "Data Science Intern",
   "status": "live"
  }
 }

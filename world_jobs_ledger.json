@@ -549,7 +549,7 @@
   "id": 192553,
   "company": "3M",
   "title": "SAP Automation Testing Lead",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/gitlab/jobs/8967026002": {
   "id": 192554,
@@ -1539,7 +1539,7 @@
   "id": 194326,
   "company": "Zscaler",
   "title": "Benefits Analyst - AMS",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=8495523": {
   "id": 194327,
@@ -2151,6 +2151,126 @@
   "id": 195445,
   "company": "H1",
   "title": "Staff Data Engineer - Emerald",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4941922101": {
+  "id": 195657,
+  "company": "PhysicsX",
+  "title": "Research Scientist - Large Geometry Models",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6217963004": {
+  "id": 195658,
+  "company": "Isomorphic Labs",
+  "title": "Staff Software Engineer (Compute Efficiency), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/cuspai/916e1489-6624-4a87-90e6-218dc7ebb6fb/application": {
+  "id": 195659,
+  "company": "CuspAI",
+  "title": "Research Engineer (Agents)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/6afbc27e-4c87-4671-9ec7-60a118c125f6/application": {
+  "id": 195660,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - Korea",
+  "status": "live"
+ },
+ "https://amat.wd1.myworkdayjobs.com/External/job/BangaloreIND/Technical-Product-Support--TPS--Engineer-III----E3-_R2635520": {
+  "id": 195661,
+  "company": "Applied Materials",
+  "title": "Technical Product Support (TPS) Engineer III \u2013 (E3)",
+  "status": "live"
+ },
+ "https://cadence.wd1.myworkdayjobs.com/External_Careers/job/BANGALORE/Lead-Product-Engineer_R57513": {
+  "id": 195662,
+  "company": "Cadence",
+  "title": "Lead Product Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/458f6905-c3bf-470a-a463-0f5337079db4/application": {
+  "id": 195663,
+  "company": "G2i",
+  "title": "Software Engineer, Physics (AI Task Creation)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/eb3b47f7-7277-41e2-a73f-bddcd14fbbaf/application": {
+  "id": 195664,
+  "company": "Handshake",
+  "title": "Senior Analytics Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/freehand/fe8baee3-b6c4-42a7-849d-467cbd72bad7/application": {
+  "id": 195665,
+  "company": "Freehand",
+  "title": "AI Deployment Strategist",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8990958002": {
+  "id": 195666,
+  "company": "Pingidentity",
+  "title": "Software Quality Assurance Engineer II",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/ee15d669-2eda-4484-a87b-b5ab172fd283/application": {
+  "id": 195667,
+  "company": "Clickhouse",
+  "title": "Staff Product Manager, Compliance",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/7627660003?gh_jid=7627660003": {
+  "id": 195668,
+  "company": "Celonis",
+  "title": "Associate Applied (AI) Value Engineer (Nordics) - Orbit Program",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5336506007&gh_jid=5336506007": {
+  "id": 195669,
+  "company": "Harnessinc",
+  "title": "AI Applied Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/stockx/jobs/8990435002": {
+  "id": 195670,
+  "company": "Stockx",
+  "title": "Team Lead, Verification and Quality Assurance",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/superapp/jobs/8829824002": {
+  "id": 195671,
+  "company": "Superapp",
+  "title": "Software Engineer, Full-Stack (Early Careers)",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8512915": {
+  "id": 195672,
+  "company": "Vectranetworks",
+  "title": "Director of Engineering \u2014 Multi-Cloud Observability",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/vClusterLabs/8d72bf1f-fb5f-46ab-980e-c6df2d83dc6d/application": {
+  "id": 195673,
+  "company": "Vclusterlabs",
+  "title": "Senior Technical Project Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scopely/jobs/5513782008?gh_jid=5513782008": {
+  "id": 195674,
+  "company": "Scopely",
+  "title": "Accessibility Program Lead - (F2P Mobile, Live Ops & Events)",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8511390": {
+  "id": 195675,
+  "company": "Okta",
+  "title": "Senior Solutions Engineer, Okta",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5298621007": {
+  "id": 195676,
+  "company": "Zscaler",
+  "title": "Principal DevOps Engineer",
   "status": "live"
  }
 }
