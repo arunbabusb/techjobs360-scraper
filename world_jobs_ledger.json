@@ -591,7 +591,7 @@
   "id": 192560,
   "company": "Connectwise",
   "title": "Software Support Specialist I-1",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.eu.greenhouse.io/physicsx/jobs/5026120101": {
   "id": 192790,
@@ -1965,7 +1965,7 @@
   "id": 195210,
   "company": "Boschgroup",
   "title": "Pflichtpraktikum IT-Migration im Engineering",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8992201002": {
   "id": 195211,
@@ -2271,6 +2271,126 @@
   "id": 195676,
   "company": "Zscaler",
   "title": "Principal DevOps Engineer",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4932720101": {
+  "id": 195846,
+  "company": "PhysicsX",
+  "title": "Forward Deployed Software Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6184829004": {
+  "id": 195847,
+  "company": "Isomorphic Labs",
+  "title": "Research Engineer (LLM Performance), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/a0c8a5b7-8778-4d94-adaa-e027d2d71bc0/application": {
+  "id": 195848,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - Germany",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8237447003": {
+  "id": 195849,
+  "company": "Fivetran",
+  "title": "Senior Systems Engineer",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8506566?gh_jid=8506566": {
+  "id": 195850,
+  "company": "Rubrik",
+  "title": "Analyst Relations Manager",
+  "status": "live"
+ },
+ "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/India-New-Delhi-Noida/Application-Engineer---Mulesoft_R26-9154": {
+  "id": 195851,
+  "company": "Rockwell Automation",
+  "title": "Application Engineer \u2013 Mulesoft",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/ccbd7b1c-35e5-4eee-a7cb-5704eed09897": {
+  "id": 195852,
+  "company": "Meesho",
+  "title": "Cluster Head - Security & Investigation",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8470904": {
+  "id": 195853,
+  "company": "Stripe",
+  "title": "Staff Software Engineer, Network Primitives",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4760336005": {
+  "id": 195854,
+  "company": "Connectwise",
+  "title": "Software Support Specialist II",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/emergentlabsinc/jobs/4403175009": {
+  "id": 195855,
+  "company": "Emergentlabsinc",
+  "title": "Staff Engineer - Security",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8495226": {
+  "id": 195856,
+  "company": "Twilio",
+  "title": "AV & Event Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000168700409": {
+  "id": 195857,
+  "company": "Freshworks",
+  "title": "Senior SOC Analyst",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8508589": {
+  "id": 195858,
+  "company": "Toast",
+  "title": "Principal Technical Risk Analyst",
+  "status": "live"
+ },
+ "https://jobs.lever.co/paytm/8c290eb7-2f7a-40e3-9fae-f4e9b752dd85": {
+  "id": 195859,
+  "company": "Paytm",
+  "title": "Area Collection Manager - Manager - Lending Collections ( Frontend)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/instawork/jobs/4714446006": {
+  "id": 195860,
+  "company": "Instawork",
+  "title": "QA Lead",
+  "status": "live"
+ },
+ "https://dover.wd103.myworkdayjobs.com/Dover/job/Skelmersdale-Lancashire-UK/Engineering--Operations-Associate_JR103747": {
+  "id": 195861,
+  "company": "Dover",
+  "title": "Engineering, Operations Associate",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8509053?gh_jid=8509053": {
+  "id": 195862,
+  "company": "Coinbase",
+  "title": "Senior Software Engineer, Native Mobile",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/6e9ec91b-2502-432a-a9e5-8949b5fbc374/application": {
+  "id": 195863,
+  "company": "Snowflake",
+  "title": "AI Product Support Specialist, SW Region",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169003219": {
+  "id": 195864,
+  "company": "Boschgroup",
+  "title": "JMP-System Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/ethoslife/jobs/8976354002": {
+  "id": 195865,
+  "company": "Ethoslife",
+  "title": "Senior Data Engineer",
   "status": "live"
  }
 }
