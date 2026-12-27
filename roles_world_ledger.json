@@ -1347,7 +1347,7 @@
   "id": 195462,
   "company": "Baker Hughes",
   "title": "Digital Technology Senior Specialist - Technical Product Management",
-  "status": "live"
+  "status": "retired"
  },
  "https://boards.greenhouse.io/cloudflare/jobs/8312215?gh_jid=8312215": {
   "id": 195463,
@@ -1461,7 +1461,7 @@
   "id": 195683,
   "company": "Danaher",
   "title": "Product Manager \u2013 Housings, Systems & Digital Solutions, Pune",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.mongodb.com/careers/job/?gh_jid=8127995": {
   "id": 195684,
@@ -1557,6 +1557,126 @@
   "id": 195699,
   "company": "Scaleai",
   "title": "Senior Engineering Manager, Security Foundations",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=7905576": {
+  "id": 196037,
+  "company": "Okta",
+  "title": "Senior Product Manager, Auth0 AI and Identity Products (Auth0)",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8677627002": {
+  "id": 196038,
+  "company": "Databricks",
+  "title": "Field Engineering Manager, Specialist Solutions Architects - Nordics",
+  "status": "live"
+ },
+ "https://jci.wd5.myworkdayjobs.com/JCI/job/Pune-Maharashtra-India/Engineering-Manager-I--SQA_WD30284642-3": {
+  "id": 196039,
+  "company": "Johnson Controls",
+  "title": "Engineering Manager I- SQA ( Embedded Product Testing )",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=7975695": {
+  "id": 196040,
+  "company": "MongoDB",
+  "title": "Senior Product Manager, Technical Services Engineering",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8346327?gh_jid=8346327": {
+  "id": 196041,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager - Zero-Day Protection",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8993229002": {
+  "id": 196042,
+  "company": "GitLab",
+  "title": "Staff Product Manager, Secrets Manager",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8384438": {
+  "id": 196043,
+  "company": "Stripe",
+  "title": "Product Manager, Consumer Bank Network",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8258222": {
+  "id": 196044,
+  "company": "Toast",
+  "title": "Senior Product Manager, Team Management",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8356838?gh_jid=8356838": {
+  "id": 196045,
+  "company": "Coinbase",
+  "title": "Payments Infrastructure Product Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/3c806286-0ec6-47a8-a2fa-2df841c96709/application": {
+  "id": 196046,
+  "company": "Snowflake",
+  "title": "Senior Engineering Manager - AIM Virtualization",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169002539": {
+  "id": 196047,
+  "company": "Boschgroup",
+  "title": "JMP-Generative AI & Agent Innovation Product Manager",
+  "status": "live"
+ },
+ "https://www.samsara.com/company/careers/roles/8221852?gh_jid=8221852": {
+  "id": 196048,
+  "company": "Samsara",
+  "title": "Senior Manager, Software Engineering, Infrastructure",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/sumologic/jobs/8382639": {
+  "id": 196049,
+  "company": "Sumo Logic",
+  "title": "Senior Product Manager I",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/43d75302-2eef-46b6-b991-611e705f9fb1/application": {
+  "id": 196050,
+  "company": "Openai",
+  "title": "Product Manager, Native Learning and Credentials",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8301334&gh_jid=8301334": {
+  "id": 196051,
+  "company": "Elastic",
+  "title": "Software Engineering Manager - Global UX - Applications - Platform",
+  "status": "live"
+ },
+ "http://www.squarespace.com/about/careers?gh_jid=8413807": {
+  "id": 196052,
+  "company": "Squarespace",
+  "title": "Principal Product Manager, Internal Developer Experience",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8358225": {
+  "id": 196053,
+  "company": "Agoda",
+  "title": "Senior Product Manager, Product Systems (Booking Partner Division)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/xero/7dbc9ed4-9911-4f22-a8ed-c5203ab34dc5/application": {
+  "id": 196054,
+  "company": "Xero",
+  "title": "Engineering Manager - Xeroforce",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4753437005": {
+  "id": 196055,
+  "company": "Scaleai",
+  "title": "Senior Engineering Manager, Kuwait",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/parker/b988366c-9ce8-4d0a-830a-6f9ef501f806/application": {
+  "id": 196056,
+  "company": "Parker",
+  "title": "Senior Product Manager",
   "status": "live"
  }
 }
