@@ -5118,8 +5118,9 @@
   "listing": 193816,
   "post": null,
   "published": "2026-12-17",
+  "retired": "2026-12-27",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Health Coach Annotator",
   "v": 4
  },
@@ -5771,8 +5772,9 @@
   "listing": 192087,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-27",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Software Engineers: Paid Interview on AI Coding Tools",
   "v": 4
  },
