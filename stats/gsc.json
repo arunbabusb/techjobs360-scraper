@@ -1,66 +1,17 @@
 {
  "site": "sc-domain:techjobs360.com",
- "start": "2026-11-21",
- "end": "2026-12-18",
+ "start": "2026-11-28",
+ "end": "2026-12-25",
  "permissions": {
   "https://www.techjobs360.com/": "siteOwner",
   "sc-domain:techjobs360.com": "siteOwner"
  },
  "totals": {
-  "clicks": 20,
-  "impressions": 57,
-  "ctr": 0.3509
+  "clicks": 13,
+  "impressions": 51,
+  "ctr": 0.2549
  },
  "daily": [
-  {
-   "date": "2026-11-21",
-   "clicks": 2,
-   "impressions": 3,
-   "ctr": 0.6667,
-   "position": 27.7
-  },
-  {
-   "date": "2026-11-22",
-   "clicks": 2,
-   "impressions": 4,
-   "ctr": 0.5,
-   "position": 1
-  },
-  {
-   "date": "2026-11-23",
-   "clicks": 2,
-   "impressions": 2,
-   "ctr": 1,
-   "position": 1
-  },
-  {
-   "date": "2026-11-24",
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 66.5
-  },
-  {
-   "date": "2026-11-25",
-   "clicks": 1,
-   "impressions": 2,
-   "ctr": 0.5,
-   "position": 31
-  },
-  {
-   "date": "2026-11-26",
-   "clicks": 0,
-   "impressions": 1,
-   "ctr": 0,
-   "position": 1
-  },
-  {
-   "date": "2026-11-27",
-   "clicks": 0,
-   "impressions": 0,
-   "ctr": 0,
-   "position": 0
-  },
   {
    "date": "2026-11-28",
    "clicks": 1,
@@ -207,16 +158,58 @@
    "impressions": 0,
    "ctr": 0,
    "position": 0
+  },
+  {
+   "date": "2026-12-19",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 71
+  },
+  {
+   "date": "2026-12-20",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 69
+  },
+  {
+   "date": "2026-12-21",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-22",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
+  },
+  {
+   "date": "2026-12-23",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 76.3
+  },
+  {
+   "date": "2026-12-24",
+   "clicks": 0,
+   "impressions": 3,
+   "ctr": 0,
+   "position": 42.3
+  },
+  {
+   "date": "2026-12-25",
+   "clicks": 0,
+   "impressions": 0,
+   "ctr": 0,
+   "position": 0
   }
  ],
  "top_queries": [
-  {
-   "query": "360 jobs",
-   "clicks": 0,
-   "impressions": 2,
-   "ctr": 0,
-   "position": 66.5
-  },
   {
    "query": "tech career",
    "clicks": 0,
@@ -227,16 +220,23 @@
   {
    "query": "tech careers",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
-   "position": 59
+   "position": 57
   },
   {
    "query": "tech job com",
    "clicks": 0,
+   "impressions": 2,
+   "ctr": 0,
+   "position": 72.5
+  },
+  {
+   "query": "tech job solution",
+   "clicks": 0,
    "impressions": 1,
    "ctr": 0,
-   "position": 74
+   "position": 69
   },
   {
    "query": "tech job solutions",
@@ -262,9 +262,16 @@
   {
    "query": "techjobs com",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
-   "position": 82.5
+   "position": 84
+  },
+  {
+   "query": "techmojo careers",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 81
   },
   {
    "query": "technojobs",
@@ -272,15 +279,29 @@
    "impressions": 4,
    "ctr": 0,
    "position": 42.2
+  },
+  {
+   "query": "tekjobs",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 59
+  },
+  {
+   "query": "tgh software solutions careers",
+   "clicks": 0,
+   "impressions": 1,
+   "ctr": 0,
+   "position": 89
   }
  ],
  "top_pages": [
   {
    "page": "https://www.techjobs360.com/",
-   "clicks": 20,
-   "impressions": 56,
-   "ctr": 0.3571,
-   "position": 25.6
+   "clicks": 13,
+   "impressions": 50,
+   "ctr": 0.26,
+   "position": 32.9
   },
   {
    "page": "https://techjobs360.com/",
@@ -292,51 +313,51 @@
   {
    "page": "https://www.techjobs360.com/about-us/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 3,
    "ctr": 0,
-   "position": 2.8
+   "position": 4
   },
   {
    "page": "https://www.techjobs360.com/contact-us/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 3,
    "ctr": 0,
-   "position": 2.8
+   "position": 4
   },
   {
    "page": "https://www.techjobs360.com/cookie-policy/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
    "position": 1
   },
   {
    "page": "https://www.techjobs360.com/copyright-policy/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
    "position": 1
   },
   {
    "page": "https://www.techjobs360.com/disclaimer/",
    "clicks": 0,
-   "impressions": 2,
+   "impressions": 1,
    "ctr": 0,
    "position": 1
   },
   {
    "page": "https://www.techjobs360.com/privacy-policy/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 3,
    "ctr": 0,
-   "position": 2.8
+   "position": 4
   },
   {
    "page": "https://www.techjobs360.com/terms-and-conditions/",
    "clicks": 0,
-   "impressions": 5,
+   "impressions": 3,
    "ctr": 0,
-   "position": 2.8
+   "position": 4
   }
  ],
  "search_appearance": [],
@@ -351,10 +372,10 @@
   },
   {
    "path": "https://www.techjobs360.com/sitemap_index.xml",
-   "last_downloaded": "2026-12-21T04:25:59.175Z",
+   "last_downloaded": "2026-12-27T23:53:05.311Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 5565,
+   "submitted": 7360,
    "indexed": 0
   }
  ],
@@ -495,7 +516,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/software-engineer-ai-tooling-at-supabase/",
+    "url": "https://www.techjobs360.com/job/soc-rtl-lead-design-engineer-at-intel/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -508,7 +529,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-azure-devops-engineer_ecf3-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/product-quality-and-reliability-engineer-at-intel/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -521,7 +542,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/lead-solution-engineer-at-freshworks/",
+    "url": "https://www.techjobs360.com/job/emib-design-engineer-at-intel/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -534,7 +555,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/engineering-manager-security-platform-authentication-at-gitlab/",
+    "url": "https://www.techjobs360.com/job/senior-software-engineer-ai-i-at-thomson-reuters/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -547,7 +568,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/python_fullstack_and_cloud_developer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/ai-model-optimization-engineer-at-intel/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -560,7 +581,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/devops-mlops-specialist-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/senior-data-migration-engineer-windchill-at-rockwell-automation/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -573,7 +594,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/sr-data-engineer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/vice-president-site-reliability-engineer-at-mastercard/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -586,7 +607,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/full-stack-engineer-at-boschgroup/",
+    "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-android-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -599,7 +620,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-site-reliability-engineer-at-xero/",
+    "url": "https://www.techjobs360.com/job/system-architect-automotive-infotainment-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -612,7 +633,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-staff-forward-deployed-engineer-mobile-at-spruceid/",
+    "url": "https://www.techjobs360.com/job/fusa-sw-developer-or-product-owner-at-aptiv/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",

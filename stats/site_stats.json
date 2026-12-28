@@ -1,24 +1,25 @@
 {
- "generated_at": "2026-12-21T08:49:06+00:00",
+ "generated_at": "2026-12-28T03:19:53+00:00",
  "totals": {
-  "job_listings": 4624,
-  "posts": 1148
+  "job_listings": 5549,
+  "posts": 1154
  },
  "jobs_per_day": {
-  "2026-12-08": 40,
-  "2026-12-09": 150,
-  "2026-12-10": 142,
-  "2026-12-11": 159,
-  "2026-12-12": 158,
-  "2026-12-13": 141,
-  "2026-12-14": 196,
-  "2026-12-15": 128,
-  "2026-12-16": 217,
-  "2026-12-17": 161,
-  "2026-12-18": 170,
-  "2026-12-19": 148,
-  "2026-12-20": 112,
-  "2026-12-21": 78
+  "2026-12-14": 22,
+  "2026-12-15": 129,
+  "2026-12-16": 214,
+  "2026-12-17": 159,
+  "2026-12-18": 167,
+  "2026-12-19": 149,
+  "2026-12-20": 110,
+  "2026-12-21": 164,
+  "2026-12-22": 134,
+  "2026-12-23": 171,
+  "2026-12-24": 147,
+  "2026-12-25": 150,
+  "2026-12-26": 118,
+  "2026-12-27": 113,
+  "2026-12-28": 53
  },
  "broken_locations": 2,
  "invented_salary_pages": {
@@ -30,31 +31,31 @@
    "id": 810,
    "name": "Civil & Structural",
    "parent": 403,
-   "count": 59
+   "count": 60
   },
   {
    "id": 403,
    "name": "Core Engineering",
    "parent": 0,
-   "count": 40
+   "count": 47
   },
   {
    "id": 779,
    "name": "Electrical & Electronics",
    "parent": 403,
-   "count": 99
+   "count": 106
   },
   {
    "id": 791,
    "name": "Energy & Renewables",
    "parent": 403,
-   "count": 14
+   "count": 13
   },
   {
    "id": 812,
    "name": "Process & Manufacturing",
    "parent": 403,
-   "count": 154
+   "count": 161
   }
  ],
  "active_plugins": [
@@ -263,7 +264,7 @@
  ],
  "job_page_schema": [
   {
-   "id": 194699,
+   "id": 196078,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -280,7 +281,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 10235,
+     "description_chars": 10388,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -288,7 +289,7 @@
    ]
   },
   {
-   "id": 194698,
+   "id": 196077,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -305,7 +306,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 11559,
+     "description_chars": 9412,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
@@ -313,7 +314,7 @@
    ]
   },
   {
-   "id": 194697,
+   "id": 196076,
    "jobposting_blocks": [
     {
      "where": "head",
@@ -330,7 +331,7 @@
       "url",
       "validThrough"
      ],
-     "description_chars": 9312,
+     "description_chars": 10226,
      "has_validThrough": true,
      "has_identifier": false,
      "has_baseSalary": false
