@@ -855,6 +855,15 @@
   "title": "Enterprise Customer Success Manager",
   "v": 4
  },
+ "emp:handshake:8e2ba6eaca79c71f": {
+  "listing": 196282,
+  "post": null,
+  "published": "2026-12-28",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Software Engineer (Platform)",
+  "v": 4
+ },
  "emp:handshake:90b17355f3de5fdb": {
   "listing": 189789,
   "post": null,
@@ -5361,6 +5370,24 @@
   "title": "Legal Expert - Antitrust and Competition",
   "v": 4
  },
+ "list_AAABor46AYRjYpZRLsxDz6ly": {
+  "listing": 196280,
+  "post": null,
+  "published": "2026-12-28",
+  "src": "mercor",
+  "status": "live",
+  "title": "Physicians: Healthcare Data Review",
+  "v": 4
+ },
+ "list_AAABor46Zn0PcUotLWtBr5Qx": {
+  "listing": 196283,
+  "post": null,
+  "published": "2026-12-28",
+  "src": "mercor",
+  "status": "live",
+  "title": "Nursing & Allied Health: Healthcare Data Review",
+  "v": 4
+ },
  "tr:-2gCocQlHKuj-ldd": {
   "published": "2026-12-16",
   "src": "terac",
@@ -5592,6 +5619,15 @@
   "title": "Finance Sales Professionals: Paid Interview for Business Development",
   "v": 4
  },
+ "tr:Ok1YmD1uT3AfOeB3": {
+  "listing": 196281,
+  "post": null,
+  "published": "2026-12-28",
+  "src": "terac",
+  "status": "live",
+  "title": "Workplace Safety Managers: Survey on Equipment and Services",
+  "v": 4
+ },
  "tr:OmKjpcxpXY3xlTHY": {
   "published": "2026-12-23",
   "src": "terac",
@@ -5618,8 +5654,9 @@
   "listing": 195008,
   "post": null,
   "published": "2026-12-22",
+  "retired": "2026-12-28",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Compliance Professionals: Survey on Misconduct Reporting Tools",
   "v": 4
  },
@@ -5893,8 +5930,9 @@
   "listing": 192142,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-28",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Residential Mortgage Processors: Interview on Loan Workflows",
   "v": 4
  },
