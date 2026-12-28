@@ -176,7 +176,12 @@ def titles_on_site(days=60):
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%S")
     found = set()
     for page in range(1, 61):
-        rows = _req("GET", f"/wp/v2/job-listings?per_page=100&page={page}&after={since}&_fields=title") or []
+        try:
+            rows = _req("GET", f"/wp/v2/job-listings?per_page=100&page={page}&after={since}&_fields=title") or []
+        except urllib.error.HTTPError as e:
+            if e.code == 400:   # page past the end: the count was an exact multiple of 100
+                break
+            raise
         found.update(norm_title(r["title"]["rendered"]) for r in rows)
         if len(rows) < 100:
             break
