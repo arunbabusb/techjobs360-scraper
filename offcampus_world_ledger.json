@@ -351,7 +351,7 @@
   "id": 192254,
   "company": "Lyft",
   "title": "Applied Scientist Intern, PhD (Summer 2027)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/illumio/37c87203-d74b-40f9-8ce6-30559f1594af/application": {
   "id": 192255,
@@ -1155,6 +1155,30 @@
   "id": 195679,
   "company": "PayPal",
   "title": "Data Science Intern",
+  "status": "live"
+ },
+ "https://rockwellautomation.wd1.myworkdayjobs.com/External_Rockwell_Automation/job/Chennai-India/Production-Trainee--FTE-_R26-3976": {
+  "id": 196232,
+  "company": "Rockwell Automation",
+  "title": "Production Trainee (FTE)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169109629": {
+  "id": 196233,
+  "company": "Boschgroup",
+  "title": "Extracurricular Internship: AI & Automation Developer, Procurement Quality (m/f/div)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/wabtec/3743990017626646": {
+  "id": 196234,
+  "company": "Wabtec",
+  "title": "Junior Service Engineer",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169084239": {
+  "id": 196235,
+  "company": "Boschgroup",
+  "title": "[Bosch HcP \u2013 Internship] Production Intern",
   "status": "live"
  }
 }
