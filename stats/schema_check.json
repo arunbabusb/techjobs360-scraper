@@ -1,12 +1,12 @@
 {
- "checked_at": "2026-12-21T03:27:21+00:00",
+ "checked_at": "2026-12-28T03:26:00+00:00",
  "pages": [
   {
-   "id": 194560,
-   "link": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
-   "date": "2026-12-21T05:19:04",
-   "location": "Chennai, India",
-   "company": "Aptiv",
+   "id": 196078,
+   "link": "https://www.techjobs360.com/job/assoc-it-developer-at-medtronic/",
+   "date": "2026-12-28T05:33:00",
+   "location": "Nanakramguda, Hyderabad, India",
+   "company": "Medtronic",
    "job_types": [
     2
    ],
@@ -16,26 +16,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Engineering Group Manager",
-      "description": "<12249 chars>",
-      "datePosted": "2026-12-21T05:19:04+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Assoc IT Developer",
+      "description": "<10388 chars>",
+      "datePosted": "2026-12-28T05:33:00+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Medtronic",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-medtronic.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Chennai, India",
+        "addressLocality": "Nanakramguda, Hyderabad, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/assoc-it-developer-at-medtronic/"
      }
     ],
     "location_ok": true
@@ -46,37 +46,37 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Engineering Group Manager",
-      "description": "<12249 chars>",
-      "datePosted": "2026-12-21T05:19:04+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Assoc IT Developer",
+      "description": "<10388 chars>",
+      "datePosted": "2026-12-28T05:33:00+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Medtronic",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-medtronic.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Chennai, India",
+        "addressLocality": "Nanakramguda, Hyderabad, India",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/assoc-it-developer-at-medtronic/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194559,
-   "link": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
-   "date": "2026-12-21T05:17:26",
-   "location": "Bangalore, India",
-   "company": "Aptiv",
+   "id": 196077,
+   "link": "https://www.techjobs360.com/job/senior-sw-engineer-at-analog-devices/",
+   "date": "2026-12-28T05:30:47",
+   "location": "India, Bangalore, Brigade Triumph",
+   "company": "Analog Devices",
    "job_types": [
     2
    ],
@@ -86,26 +86,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Technical Lead Engineer – Software",
-      "description": "<10462 chars>",
-      "datePosted": "2026-12-21T05:17:26+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Senior SW engineer",
+      "description": "<9412 chars>",
+      "datePosted": "2026-12-28T05:30:47+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Analog Devices",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-analogdevices.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Bangalore, India",
+        "addressLocality": "India, Bangalore, Brigade Triumph",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/senior-sw-engineer-at-analog-devices/"
      }
     ],
     "location_ok": true
@@ -116,37 +116,177 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Technical Lead Engineer – Software",
-      "description": "<10462 chars>",
-      "datePosted": "2026-12-21T05:17:26+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Senior SW engineer",
+      "description": "<9412 chars>",
+      "datePosted": "2026-12-28T05:30:47+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Analog Devices",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-analogdevices.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Bangalore, India",
+        "addressLocality": "India, Bangalore, Brigade Triumph",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/senior-sw-engineer-at-analog-devices/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194558,
-   "link": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
-   "date": "2026-12-21T05:09:40",
+   "id": 196076,
+   "link": "https://www.techjobs360.com/job/system-engineer-uem_mdm-at-magna/",
+   "date": "2026-12-28T05:29:02",
+   "location": "Bangalore, IN",
+   "company": "Magna",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "System Engineer UEM MDM",
+      "description": "<10226 chars>",
+      "datePosted": "2026-12-28T05:29:02+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bangalore, IN",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/system-engineer-uem_mdm-at-magna/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "System Engineer UEM MDM",
+      "description": "<10226 chars>",
+      "datePosted": "2026-12-28T05:29:02+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bangalore, IN",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/system-engineer-uem_mdm-at-magna/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 196075,
+   "link": "https://www.techjobs360.com/job/engineer-quality-assurance-at-magna/",
+   "date": "2026-12-28T05:28:50",
+   "location": "Bengaluru, IN",
+   "company": "Magna",
+   "job_types": [
+    2
+   ],
+   "as_served": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Engineer Quality Assurance",
+      "description": "<10287 chars>",
+      "datePosted": "2026-12-28T05:28:50+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, IN",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/engineer-quality-assurance-at-magna/"
+     }
+    ],
+    "location_ok": true
+   },
+   "uncached": {
+    "cache": "miss",
+    "blocks": [
+     {
+      "@context": "https://schema.org/",
+      "@type": "JobPosting",
+      "title": "Engineer Quality Assurance",
+      "description": "<10287 chars>",
+      "datePosted": "2026-12-28T05:28:50+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
+      "employmentType": "FULL_TIME",
+      "hiringOrganization": {
+       "@type": "Organization",
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
+      },
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, IN",
+        "addressCountry": "IN"
+       }
+      },
+      "directApply": false,
+      "url": "https://www.techjobs360.com/job/engineer-quality-assurance-at-magna/"
+     }
+    ],
+    "location_ok": true
+   }
+  },
+  {
+   "id": 196074,
+   "link": "https://www.techjobs360.com/job/supply-chain-ai-solutions-engineer-at-philips/",
+   "date": "2026-12-28T05:28:41",
    "location": "Bangalore",
-   "company": "Adobe",
+   "company": "Philips",
    "job_types": [
     2
    ],
@@ -156,15 +296,15 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Full Stack Engineer",
-      "description": "<10813 chars>",
-      "datePosted": "2026-12-21T05:09:40+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Supply Chain AI Solutions Engineer",
+      "description": "<11310 chars>",
+      "datePosted": "2026-12-28T05:28:41+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Adobe",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-adobe.png"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
       "jobLocation": {
        "@type": "Place",
@@ -175,7 +315,7 @@
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/"
+      "url": "https://www.techjobs360.com/job/supply-chain-ai-solutions-engineer-at-philips/"
      }
     ],
     "location_ok": true
@@ -186,15 +326,15 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Full Stack Engineer",
-      "description": "<10813 chars>",
-      "datePosted": "2026-12-21T05:09:40+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Supply Chain AI Solutions Engineer",
+      "description": "<11310 chars>",
+      "datePosted": "2026-12-28T05:28:41+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Adobe",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-adobe.png"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
       "jobLocation": {
        "@type": "Place",
@@ -205,47 +345,47 @@
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/"
+      "url": "https://www.techjobs360.com/job/supply-chain-ai-solutions-engineer-at-philips/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194557,
-   "link": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
-   "date": "2026-12-21T05:07:31",
-   "location": "Chennai, India",
-   "company": "Aptiv",
+   "id": 196073,
+   "link": "https://www.techjobs360.com/job/specialist-mechatronics-at-magna/",
+   "date": "2026-12-28T05:28:10",
+   "location": "Bengaluru, IN",
+   "company": "Magna",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": null,
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Technical Lead Engineer – Analog Tuner",
-      "description": "<10317 chars>",
-      "datePosted": "2026-12-21T05:07:31+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Specialist Mechatronics",
+      "description": "<10619 chars>",
+      "datePosted": "2026-12-28T05:28:10+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Chennai, India",
+        "addressLocality": "Bengaluru, IN",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/specialist-mechatronics-at-magna/"
      }
     ],
     "location_ok": true
@@ -256,37 +396,37 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Technical Lead Engineer – Analog Tuner",
-      "description": "<10317 chars>",
-      "datePosted": "2026-12-21T05:07:31+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Specialist Mechatronics",
+      "description": "<10619 chars>",
+      "datePosted": "2026-12-28T05:28:10+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Aptiv",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-aptiv.png"
+       "name": "Magna",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-magna-1.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Chennai, India",
+        "addressLocality": "Bengaluru, IN",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/"
+      "url": "https://www.techjobs360.com/job/specialist-mechatronics-at-magna/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194561,
-   "link": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
-   "date": "2026-12-21T04:35:02",
-   "location": "Remote (Ukraine)",
-   "company": "CommIT",
+   "id": 196072,
+   "link": "https://www.techjobs360.com/job/supplier-quality-engineer-at-philips/",
+   "date": "2026-12-28T05:27:57",
+   "location": "Pune",
+   "company": "Philips",
    "job_types": [
     2
    ],
@@ -296,87 +436,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Senior Full Stack Engineer, Initiative Lead",
-      "description": "<3953 chars>",
-      "datePosted": "2026-12-21T04:35:02+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Supplier Quality Engineer",
+      "description": "<8738 chars>",
+      "datePosted": "2026-12-28T05:27:57+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "CommIT"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Senior Full Stack Engineer, Initiative Lead",
-      "description": "<3953 chars>",
-      "datePosted": "2026-12-21T04:35:02+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "CommIT"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/senior-full-stack-engineer-initiative-lead/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 194609,
-   "link": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/",
-   "date": "2026-12-21T04:30:41",
-   "location": "Nuremberg",
-   "company": "viatolea",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
-      "description": "<4490 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "viatolea"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Nuremberg",
+        "addressLocality": "Pune",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/"
+      "url": "https://www.techjobs360.com/job/supplier-quality-engineer-at-philips/"
      }
     ],
     "location_ok": true
@@ -387,36 +466,37 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Full-Stack Entwickler (m/w/d) – Flutter & Java | KI-getriebene Softwareentwicklung",
-      "description": "<4490 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Supplier Quality Engineer",
+      "description": "<8738 chars>",
+      "datePosted": "2026-12-28T05:27:57+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "viatolea"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
       "jobLocation": {
        "@type": "Place",
        "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Nuremberg",
+        "addressLocality": "Pune",
         "addressCountry": "IN"
        }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/full-stack-entwickler-m-w-d-flutter-java-ki-getriebene-softwareentwicklung/"
+      "url": "https://www.techjobs360.com/job/supplier-quality-engineer-at-philips/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194608,
-   "link": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
-   "date": "2026-12-21T04:30:41",
-   "location": "Berlin (Remote)",
-   "company": "notara GmbH",
+   "id": 196071,
+   "link": "https://www.techjobs360.com/job/electrical-designer-pcba-stet-at-philips/",
+   "date": "2026-12-28T05:27:44",
+   "location": "Pune",
+   "company": "Philips",
    "job_types": [
     2
    ],
@@ -426,22 +506,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
-      "description": "<3939 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Electrical Designer- PCBA- STET",
+      "description": "<11562 chars>",
+      "datePosted": "2026-12-28T05:27:44+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "notara GmbH"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/electrical-designer-pcba-stet-at-philips/"
      }
     ],
     "location_ok": true
@@ -452,58 +536,66 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Junior Product Engineer (m/w/d) TS, React, Next.js & AI 100% Remote",
-      "description": "<3939 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Electrical Designer- PCBA- STET",
+      "description": "<11562 chars>",
+      "datePosted": "2026-12-28T05:27:44+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "notara GmbH"
+       "name": "Philips",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-philips.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/junior-product-engineer-m-w-d-ts-react-next-js-ai-100-remote/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/electrical-designer-pcba-stet-at-philips/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194607,
-   "link": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
-   "date": "2026-12-21T04:30:41",
-   "location": "Berlin (Remote)",
-   "company": "notara GmbH",
+   "id": 196070,
+   "link": "https://www.techjobs360.com/job/advanced-mechanical-package-design-engr-at-honeywell-technologies/",
+   "date": "2026-12-28T05:21:14",
+   "location": "Pune Division, Maharashtra, India",
+   "company": "Honeywell Technologies",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": null,
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
-      "description": "<4480 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Advanced Mechanical Package (Design) Engr",
+      "description": "<8763 chars>",
+      "datePosted": "2026-12-28T05:21:14+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "notara GmbH"
+       "name": "Honeywell Technologies",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-honeywelltechnologies.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune Division, Maharashtra, India",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/advanced-mechanical-package-design-engr-at-honeywell-technologies/"
      }
     ],
     "location_ok": true
@@ -514,59 +606,66 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Engineering Lead (m/w/d) TS, React, Next.js & AI 100% Remote",
-      "description": "<4480 chars>",
-      "datePosted": "2026-12-21T04:30:41+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Advanced Mechanical Package (Design) Engr",
+      "description": "<8763 chars>",
+      "datePosted": "2026-12-28T05:21:14+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "notara GmbH"
+       "name": "Honeywell Technologies",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-honeywelltechnologies.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Pune Division, Maharashtra, India",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/engineering-lead-m-w-d-ts-react-next-js-ai-100-remote/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/advanced-mechanical-package-design-engr-at-honeywell-technologies/"
      }
     ],
     "location_ok": true
    }
   },
   {
-   "id": 194562,
-   "link": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
-   "date": "2026-12-21T04:21:40",
-   "location": "Remote (Romania)",
-   "company": "Accenture",
+   "id": 196068,
+   "link": "https://www.techjobs360.com/job/mechanical-design-engineer-at-sj-group/",
+   "date": "2026-12-28T05:20:50",
+   "location": "Bengaluru, Karnataka, India",
+   "company": "SJ Group",
    "job_types": [
     2
    ],
    "as_served": {
-    "cache": null,
+    "cache": "miss",
     "blocks": [
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Remote Services Engineer (L1.5 German)",
-      "description": "<5928 chars>",
-      "datePosted": "2026-12-21T04:21:40+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Mechanical Design Engineer",
+      "description": "<10358 chars>",
+      "datePosted": "2026-12-28T05:20:50+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Accenture",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-accenture.png"
+       "name": "SJ Group",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-sjgroup.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, Karnataka, India",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/mechanical-design-engineer-at-sj-group/"
      }
     ],
     "location_ok": true
@@ -577,85 +676,26 @@
      {
       "@context": "https://schema.org/",
       "@type": "JobPosting",
-      "title": "Remote Services Engineer (L1.5 German)",
-      "description": "<5928 chars>",
-      "datePosted": "2026-12-21T04:21:40+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
+      "title": "Mechanical Design Engineer",
+      "description": "<10358 chars>",
+      "datePosted": "2026-12-28T05:20:50+05:30",
+      "validThrough": "2027-03-28T00:00:00+00:00",
       "employmentType": "FULL_TIME",
       "hiringOrganization": {
        "@type": "Organization",
-       "name": "Accenture",
-       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/12/tj360-logo-accenture.png"
+       "name": "SJ Group",
+       "logo": "https://www.techjobs360.com/wp-content/uploads/2026/11/tj360-logo-sjgroup.png"
       },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "India"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/remote-services-engineer-l1-5-german/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   }
-  },
-  {
-   "id": 194566,
-   "link": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
-   "date": "2026-12-21T04:17:15",
-   "location": "Remote (Brazil)",
-   "company": "NAVA",
-   "job_types": [
-    2
-   ],
-   "as_served": {
-    "cache": null,
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Desenvolvedor(a) Fullstack (.NET + Angular) Pleno",
-      "description": "<5192 chars>",
-      "datePosted": "2026-12-21T04:17:15+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "NAVA"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "Brazil"
+      "jobLocation": {
+       "@type": "Place",
+       "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Bengaluru, Karnataka, India",
+        "addressCountry": "IN"
+       }
       },
       "directApply": false,
-      "url": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
-      "jobLocationType": "TELECOMMUTE"
-     }
-    ],
-    "location_ok": true
-   },
-   "uncached": {
-    "cache": "miss",
-    "blocks": [
-     {
-      "@context": "https://schema.org/",
-      "@type": "JobPosting",
-      "title": "Desenvolvedor(a) Fullstack (.NET + Angular) Pleno",
-      "description": "<5192 chars>",
-      "datePosted": "2026-12-21T04:17:15+05:30",
-      "validThrough": "2027-03-21T00:00:00+00:00",
-      "employmentType": "FULL_TIME",
-      "hiringOrganization": {
-       "@type": "Organization",
-       "name": "NAVA"
-      },
-      "applicantLocationRequirements": {
-       "@type": "Country",
-       "name": "Brazil"
-      },
-      "directApply": false,
-      "url": "https://www.techjobs360.com/job/desenvolvedora-fullstack-net-angular-pleno/",
-      "jobLocationType": "TELECOMMUTE"
+      "url": "https://www.techjobs360.com/job/mechanical-design-engineer-at-sj-group/"
      }
     ],
     "location_ok": true
