@@ -3,8 +3,8 @@
  "start": "2026-11-28",
  "end": "2026-12-25",
  "permissions": {
-  "https://www.techjobs360.com/": "siteOwner",
-  "sc-domain:techjobs360.com": "siteOwner"
+  "sc-domain:techjobs360.com": "siteOwner",
+  "https://www.techjobs360.com/": "siteOwner"
  },
  "totals": {
   "clicks": 13,
@@ -375,7 +375,7 @@
    "last_downloaded": "2026-12-27T23:53:05.311Z",
    "errors": "0",
    "warnings": "0",
-   "submitted": 7360,
+   "submitted": 7362,
    "indexed": 0
   }
  ],
@@ -386,7 +386,7 @@
   },
   "pages": [
    {
-    "url": "https://www.techjobs360.com/job/engineering-group-manager-at-aptiv/",
+    "url": "https://www.techjobs360.com/job/assoc-it-developer-at-medtronic/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -399,7 +399,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/technical-lead-engineer-software-at-aptiv/",
+    "url": "https://www.techjobs360.com/job/senior-sw-engineer-at-analog-devices/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -412,7 +412,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/full-stack-engineer-at-adobe/",
+    "url": "https://www.techjobs360.com/job/system-engineer-uem_mdm-at-magna/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -425,7 +425,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/technical-lead-engineer-analog-tuner-at-aptiv/",
+    "url": "https://www.techjobs360.com/job/engineer-quality-assurance-at-magna/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -438,7 +438,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-engineer-devops-at-aptiv/",
+    "url": "https://www.techjobs360.com/job/supply-chain-ai-solutions-engineer-at-philips/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -451,7 +451,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/sr-software-engineer-at-paypal/",
+    "url": "https://www.techjobs360.com/job/specialist-mechatronics-at-magna/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -464,7 +464,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/sr-software-engineer-python-at-paypal/",
+    "url": "https://www.techjobs360.com/job/supplier-quality-engineer-at-philips/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -477,7 +477,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/senior-software-engineer-at-paypal/",
+    "url": "https://www.techjobs360.com/job/electrical-designer-pcba-stet-at-philips/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -490,7 +490,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/process-engineer-coating-calendaring-at-agratas-a-tata-enterprise/",
+    "url": "https://www.techjobs360.com/job/advanced-mechanical-package-design-engr-at-honeywell-technologies/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",
@@ -503,7 +503,7 @@
     "rich_items": []
    },
    {
-    "url": "https://www.techjobs360.com/job/design-engineer-civil-structural-at-larsen-toubro/",
+    "url": "https://www.techjobs360.com/job/mechanical-design-engineer-at-sj-group/",
     "verdict": "NEUTRAL",
     "coverage": "URL is unknown to Google",
     "indexing": "INDEXING_STATE_UNSPECIFIED",

@@ -166,34 +166,34 @@
   {
    "date": "20261227",
    "activeUsers": 1751.0,
-   "sessions": 1755.0,
+   "sessions": 1757.0,
    "screenPageViews": 1780.0
   }
  ],
  "channels": [
   {
    "sessionDefaultChannelGroup": "Direct",
-   "sessions": 28712.0
+   "sessions": 28379.0
   },
   {
    "sessionDefaultChannelGroup": "Organic Social",
-   "sessions": 5947.0
+   "sessions": 5934.0
   },
   {
    "sessionDefaultChannelGroup": "Referral",
-   "sessions": 590.0
+   "sessions": 591.0
   },
   {
    "sessionDefaultChannelGroup": "AI Assistant",
    "sessions": 105.0
   },
   {
-   "sessionDefaultChannelGroup": "Unassigned",
-   "sessions": 91.0
-  },
-  {
    "sessionDefaultChannelGroup": "Organic Search",
    "sessions": 77.0
+  },
+  {
+   "sessionDefaultChannelGroup": "Unassigned",
+   "sessions": 23.0
   },
   {
    "sessionDefaultChannelGroup": "Mobile Push Notifications",
@@ -204,14 +204,14 @@
   "country": [
    {
     "country": "United States",
-    "sessions": 3586.0,
-    "engagedSessions": 617.0,
-    "averageSessionDuration": 7.0,
+    "sessions": 3606.0,
+    "engagedSessions": 619.0,
+    "averageSessionDuration": 7.5,
     "screenPageViews": 3692.0
    },
    {
     "country": "Singapore",
-    "sessions": 3481.0,
+    "sessions": 3521.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 3498.0
@@ -219,13 +219,13 @@
    {
     "country": "India",
     "sessions": 568.0,
-    "engagedSessions": 259.0,
-    "averageSessionDuration": 224.4,
+    "engagedSessions": 264.0,
+    "averageSessionDuration": 227.2,
     "screenPageViews": 645.0
    },
    {
     "country": "Brazil",
-    "sessions": 503.0,
+    "sessions": 502.0,
     "engagedSessions": 16.0,
     "averageSessionDuration": 7.4,
     "screenPageViews": 502.0
@@ -234,7 +234,7 @@
     "country": "Ireland",
     "sessions": 190.0,
     "engagedSessions": 3.0,
-    "averageSessionDuration": 0.5,
+    "averageSessionDuration": 0.6,
     "screenPageViews": 192.0
    },
    {
@@ -262,7 +262,7 @@
     "country": "Pakistan",
     "sessions": 103.0,
     "engagedSessions": 14.0,
-    "averageSessionDuration": 31.0,
+    "averageSessionDuration": 28.1,
     "screenPageViews": 106.0
    },
    {
@@ -296,8 +296,8 @@
    {
     "country": "United Kingdom",
     "sessions": 62.0,
-    "engagedSessions": 3.0,
-    "averageSessionDuration": 5.9,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 6.1,
     "screenPageViews": 63.0
    },
    {
@@ -312,7 +312,7 @@
    {
     "country": "Singapore",
     "city": "Singapore",
-    "sessions": 3454.0,
+    "sessions": 3491.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 3470.0
@@ -320,23 +320,23 @@
    {
     "country": "United States",
     "city": "(not set)",
-    "sessions": 1049.0,
-    "engagedSessions": 164.0,
-    "averageSessionDuration": 5.6,
-    "screenPageViews": 1074.0
+    "sessions": 1233.0,
+    "engagedSessions": 183.0,
+    "averageSessionDuration": 5.3,
+    "screenPageViews": 1258.0
    },
    {
     "country": "United States",
     "city": "Flint Hill",
-    "sessions": 529.0,
-    "engagedSessions": 299.0,
-    "averageSessionDuration": 17.9,
+    "sessions": 528.0,
+    "engagedSessions": 303.0,
+    "averageSessionDuration": 18.2,
     "screenPageViews": 563.0
    },
    {
     "country": "United States",
     "city": "Des Moines",
-    "sessions": 428.0,
+    "sessions": 429.0,
     "engagedSessions": 96.0,
     "averageSessionDuration": 7.3,
     "screenPageViews": 449.0
@@ -362,16 +362,8 @@
     "city": "Dublin",
     "sessions": 190.0,
     "engagedSessions": 3.0,
-    "averageSessionDuration": 0.5,
+    "averageSessionDuration": 0.6,
     "screenPageViews": 192.0
-   },
-   {
-    "country": "United States",
-    "city": "",
-    "sessions": 183.0,
-    "engagedSessions": 20.0,
-    "averageSessionDuration": 3.3,
-    "screenPageViews": 184.0
    },
    {
     "country": "Sweden",
@@ -410,7 +402,7 @@
     "city": "Bengaluru",
     "sessions": 91.0,
     "engagedSessions": 50.0,
-    "averageSessionDuration": 103.8,
+    "averageSessionDuration": 101.6,
     "screenPageViews": 114.0
    },
    {
@@ -426,8 +418,16 @@
     "city": "Hyderabad",
     "sessions": 56.0,
     "engagedSessions": 31.0,
-    "averageSessionDuration": 180.9,
+    "averageSessionDuration": 175.6,
     "screenPageViews": 69.0
+   },
+   {
+    "country": "United States",
+    "city": "Altoona",
+    "sessions": 49.0,
+    "engagedSessions": 1.0,
+    "averageSessionDuration": 0.0,
+    "screenPageViews": 49.0
    }
   ],
   "device": [
@@ -435,9 +435,9 @@
     "deviceCategory": "desktop",
     "operatingSystem": "Windows",
     "browser": "Chrome",
-    "sessions": 9211.0,
-    "engagedSessions": 715.0,
-    "averageSessionDuration": 13.4,
+    "sessions": 8999.0,
+    "engagedSessions": 721.0,
+    "averageSessionDuration": 14.1,
     "screenPageViews": 9116.0
    },
    {
@@ -446,7 +446,7 @@
     "browser": "Chrome",
     "sessions": 726.0,
     "engagedSessions": 112.0,
-    "averageSessionDuration": 26.4,
+    "averageSessionDuration": 26.2,
     "screenPageViews": 756.0
    },
    {
@@ -463,8 +463,8 @@
     "operatingSystem": "iOS",
     "browser": "Safari (in-app)",
     "sessions": 101.0,
-    "engagedSessions": 32.0,
-    "averageSessionDuration": 24.9,
+    "engagedSessions": 33.0,
+    "averageSessionDuration": 23.3,
     "screenPageViews": 110.0
    },
    {
@@ -473,7 +473,7 @@
     "browser": "Chrome",
     "sessions": 68.0,
     "engagedSessions": 41.0,
-    "averageSessionDuration": 115.6,
+    "averageSessionDuration": 115.3,
     "screenPageViews": 77.0
    },
    {
@@ -490,8 +490,8 @@
     "operatingSystem": "Windows",
     "browser": "Edge",
     "sessions": 40.0,
-    "engagedSessions": 16.0,
-    "averageSessionDuration": 162.3,
+    "engagedSessions": 17.0,
+    "averageSessionDuration": 170.3,
     "screenPageViews": 45.0
    },
    {
@@ -499,8 +499,8 @@
     "operatingSystem": "Linux",
     "browser": "Chrome",
     "sessions": 27.0,
-    "engagedSessions": 16.0,
-    "averageSessionDuration": 237.7,
+    "engagedSessions": 17.0,
+    "averageSessionDuration": 237.8,
     "screenPageViews": 45.0
    },
    {
@@ -509,7 +509,7 @@
     "browser": "Samsung Internet",
     "sessions": 16.0,
     "engagedSessions": 8.0,
-    "averageSessionDuration": 50.6,
+    "averageSessionDuration": 51.1,
     "screenPageViews": 17.0
    },
    {
@@ -571,10 +571,10 @@
    {
     "sessionSource": "(direct)",
     "sessionMedium": "(none)",
-    "sessions": 8606.0,
-    "engagedSessions": 723.0,
-    "averageSessionDuration": 5.4,
-    "screenPageViews": 8578.0
+    "sessions": 8472.0,
+    "engagedSessions": 725.0,
+    "averageSessionDuration": 5.8,
+    "screenPageViews": 8581.0
    },
    {
     "sessionSource": "m.facebook.com",
@@ -587,7 +587,7 @@
    {
     "sessionSource": "facebook.com",
     "sessionMedium": "referral",
-    "sessions": 619.0,
+    "sessions": 620.0,
     "engagedSessions": 5.0,
     "averageSessionDuration": 0.4,
     "screenPageViews": 622.0
@@ -596,25 +596,17 @@
     "sessionSource": "linkedin.com",
     "sessionMedium": "referral",
     "sessions": 330.0,
-    "engagedSessions": 177.0,
-    "averageSessionDuration": 324.8,
-    "screenPageViews": 371.0
+    "engagedSessions": 183.0,
+    "averageSessionDuration": 334.4,
+    "screenPageViews": 372.0
    },
    {
     "sessionSource": "l.threads.com",
     "sessionMedium": "referral",
     "sessions": 84.0,
-    "engagedSessions": 41.0,
-    "averageSessionDuration": 48.5,
+    "engagedSessions": 42.0,
+    "averageSessionDuration": 48.9,
     "screenPageViews": 100.0
-   },
-   {
-    "sessionSource": "(not set)",
-    "sessionMedium": "(not set)",
-    "sessions": 75.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 26.5,
-    "screenPageViews": 9.0
    },
    {
     "sessionSource": "lnkd.in",
@@ -631,6 +623,14 @@
     "engagedSessions": 16.0,
     "averageSessionDuration": 99.3,
     "screenPageViews": 37.0
+   },
+   {
+    "sessionSource": "(not set)",
+    "sessionMedium": "(not set)",
+    "sessions": 7.0,
+    "engagedSessions": 0.0,
+    "averageSessionDuration": 5.4,
+    "screenPageViews": 5.0
    },
    {
     "sessionSource": "google",
@@ -693,23 +693,16 @@
    {
     "landingPagePlusQueryString": "/editorial-standards/",
     "sessions": 113.0,
-    "engagedSessions": 51.0,
-    "averageSessionDuration": 13.6,
+    "engagedSessions": 52.0,
+    "averageSessionDuration": 13.9,
     "screenPageViews": 113.0
    },
    {
     "landingPagePlusQueryString": "/category/career-guide/",
-    "sessions": 87.0,
-    "engagedSessions": 63.0,
-    "averageSessionDuration": 22.5,
+    "sessions": 86.0,
+    "engagedSessions": 62.0,
+    "averageSessionDuration": 22.8,
     "screenPageViews": 131.0
-   },
-   {
-    "landingPagePlusQueryString": "",
-    "sessions": 68.0,
-    "engagedSessions": 0.0,
-    "averageSessionDuration": 16.1,
-    "screenPageViews": 0.0
    },
    {
     "landingPagePlusQueryString": "/salary-tools/",
@@ -720,7 +713,7 @@
    },
    {
     "landingPagePlusQueryString": "(not set)",
-    "sessions": 23.0,
+    "sessions": 25.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 0.0
@@ -799,7 +792,7 @@
     "landingPagePlusQueryString": "/job/freelance-drupal-developers-m-f-d-remote-multilingual-website-for-an-interna/",
     "sessions": 10.0,
     "engagedSessions": 3.0,
-    "averageSessionDuration": 5.1,
+    "averageSessionDuration": 5.6,
     "screenPageViews": 10.0
    },
    {
@@ -813,7 +806,7 @@
     "landingPagePlusQueryString": "/job/ruby-on-rails-engineer/",
     "sessions": 10.0,
     "engagedSessions": 5.0,
-    "averageSessionDuration": 72.4,
+    "averageSessionDuration": 72.6,
     "screenPageViews": 10.0
    },
    {
@@ -826,8 +819,15 @@
    {
     "landingPagePlusQueryString": "/job/senior-software-engineer-ruby-on-rails/",
     "sessions": 9.0,
-    "engagedSessions": 3.0,
-    "averageSessionDuration": 166.5,
+    "engagedSessions": 4.0,
+    "averageSessionDuration": 183.4,
+    "screenPageViews": 9.0
+   },
+   {
+    "landingPagePlusQueryString": "/job/silicon-firmware-development-engineer-at-intel/",
+    "sessions": 9.0,
+    "engagedSessions": 5.0,
+    "averageSessionDuration": 168.4,
     "screenPageViews": 9.0
    }
   ],
@@ -835,7 +835,7 @@
    {
     "date": "20261227",
     "country": "Singapore",
-    "sessions": 634.0,
+    "sessions": 635.0,
     "engagedSessions": 0.0,
     "averageSessionDuration": 0.0,
     "screenPageViews": 633.0
@@ -884,8 +884,8 @@
     "date": "20261227",
     "country": "United States",
     "sessions": 502.0,
-    "engagedSessions": 74.0,
-    "averageSessionDuration": 7.3,
+    "engagedSessions": 79.0,
+    "averageSessionDuration": 11.3,
     "screenPageViews": 519.0
    },
    {
@@ -1036,8 +1036,8 @@
     "date": "20261227",
     "country": "India",
     "sessions": 47.0,
-    "engagedSessions": 15.0,
-    "averageSessionDuration": 69.7,
+    "engagedSessions": 20.0,
+    "averageSessionDuration": 103.8,
     "screenPageViews": 51.0
    },
    {
@@ -1093,7 +1093,7 @@
     "country": "Ireland",
     "sessions": 30.0,
     "engagedSessions": 0.0,
-    "averageSessionDuration": 0.0,
+    "averageSessionDuration": 0.3,
     "screenPageViews": 30.0
    },
    {
@@ -1141,7 +1141,7 @@
     "country": "Pakistan",
     "sessions": 26.0,
     "engagedSessions": 2.0,
-    "averageSessionDuration": 46.2,
+    "averageSessionDuration": 34.5,
     "screenPageViews": 27.0
    },
    {
