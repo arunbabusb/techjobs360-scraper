@@ -5918,8 +5918,9 @@
   "listing": 192085,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2026-12-28",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Game Developers: 30-Minute Interview on Platform Selection",
   "v": 4
  },
