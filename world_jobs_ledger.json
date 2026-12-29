@@ -1659,7 +1659,7 @@
   "id": 194503,
   "company": "Freshworks",
   "title": "Lead Incident Responder/SOC Analyst (US, FedRAMP and Commercial)",
-  "status": "live"
+  "status": "retired"
  },
  "https://careers.toasttab.com/jobs?gh_jid=8494905": {
   "id": 194504,
@@ -2001,7 +2001,7 @@
   "id": 195216,
   "company": "6sense",
   "title": "Full-Stack Engineer III",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/sumologic/jobs/8510603": {
   "id": 195217,
@@ -2313,7 +2313,7 @@
   "id": 195852,
   "company": "Meesho",
   "title": "Cluster Head - Security & Investigation",
-  "status": "live"
+  "status": "retired"
  },
  "https://stripe.com/jobs/search?gh_jid=8470904": {
   "id": 195853,
@@ -2355,7 +2355,7 @@
   "id": 195859,
   "company": "Paytm",
   "title": "Area Collection Manager - Manager - Lending Collections ( Frontend)",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/instawork/jobs/4714446006": {
   "id": 195860,
@@ -2385,7 +2385,7 @@
   "id": 195864,
   "company": "Boschgroup",
   "title": "JMP-System Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.greenhouse.io/ethoslife/jobs/8976354002": {
   "id": 195865,
@@ -2631,6 +2631,126 @@
   "id": 196231,
   "company": "Zscaler",
   "title": "Senior Technical Success Manager",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4922467101": {
+  "id": 196412,
+  "company": "PhysicsX",
+  "title": "Senior Applied Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6140839004": {
+  "id": 196413,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader / Senior Scientist (Medicinal Drug Design), Cambridge, MA",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/76aa9c5c-61f8-41db-9c42-0006a8a063ef/application": {
+  "id": 196414,
+  "company": "Neural Concept",
+  "title": "Forward Deployed Engineer - Japan",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/620bcab3-787c-4ffe-bd37-5d45e209925e/application": {
+  "id": 196415,
+  "company": "Supabase",
+  "title": "API Engineer",
+  "status": "live"
+ },
+ "https://danaher.wd1.myworkdayjobs.com/DanaherJobs/job/IND---Pune---Cytiva/Supplier-Quality-Engineer_R1319242": {
+  "id": 196416,
+  "company": "Danaher",
+  "title": "Supplier Quality Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/92b0016e-c358-4ddf-93f5-a02270a229e9/application": {
+  "id": 196417,
+  "company": "Tekion",
+  "title": "Senior Performance Engineer",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8358109": {
+  "id": 196418,
+  "company": "MongoDB",
+  "title": "Software Engineer 3, Enterprise Advanced",
+  "status": "live"
+ },
+ "https://bakerhughes.wd5.myworkdayjobs.com/BakerHughes/job/IN-TG-HYDERABAD-SKYVIEW-BUILDING/Lead-Engineer--Customer-Order-Engineering---Automation---Control_R171100": {
+  "id": 196419,
+  "company": "Baker Hughes",
+  "title": "Lead Engineer, Customer Order Engineering - Automation & Control",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8518255?gh_jid=8518255": {
+  "id": 196420,
+  "company": "Cloudflare",
+  "title": "Principal Data Center Design Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8998998002": {
+  "id": 196421,
+  "company": "GitLab",
+  "title": "Engineering & Product Enablement Partner",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/sarvam/c2e2e658-aa79-4805-a5ca-b33b9092b75b/application": {
+  "id": 196422,
+  "company": "Sarvam",
+  "title": "Senior iOS Engineer, Kivi",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8241085003": {
+  "id": 196423,
+  "company": "Fivetran",
+  "title": "Senior Technical Paid Media Manager",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8429777?gh_jid=8429777": {
+  "id": 196424,
+  "company": "Rubrik",
+  "title": "Staff AI Engineer, Enterprise Agentic Systems",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/9b5a5436-cdc3-4bcd-8e5e-b7294af185d5": {
+  "id": 196425,
+  "company": "Meesho",
+  "title": "Security Engineer III - Infra Security",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8506653": {
+  "id": 196426,
+  "company": "Stripe",
+  "title": "Forward-Deployed AI Accelerator (FDA)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/connectwise/jobs/4760334005": {
+  "id": 196427,
+  "company": "Connectwise",
+  "title": "Senior Software Test Engineer I",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/emergentlabsinc/jobs/4373373009": {
+  "id": 196428,
+  "company": "Emergentlabsinc",
+  "title": "Analytics & Data Science Leader",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/twilio/jobs/8476928": {
+  "id": 196429,
+  "company": "Twilio",
+  "title": "Software Engineer (L3)",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000169163329": {
+  "id": 196430,
+  "company": "Freshworks",
+  "title": "Lead Software Engineer - Site Reliability",
+  "status": "live"
+ },
+ "https://careers.toasttab.com/jobs?gh_jid=8395672": {
+  "id": 196431,
+  "company": "Toast",
+  "title": "Software Engineer II, Backend",
   "status": "live"
  }
 }

@@ -1101,7 +1101,7 @@
   "id": 195223,
   "company": "Salesforce",
   "title": "Summer 2027 Intern- Technical Support",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/boschgroup/744000168543134": {
   "id": 195224,
@@ -1179,6 +1179,12 @@
   "id": 196235,
   "company": "Boschgroup",
   "title": "[Bosch HcP \u2013 Internship] Production Intern",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169183594": {
+  "id": 196432,
+  "company": "Boschgroup",
+  "title": "\u8bbe\u5907\u7ef4\u62a4\u5de5\u7a0b\u5e08\uff08\u7535\u6c14/\u81ea\u52a8\u5316\u65b9\u5411\uff09/Junior Maintenance Engineer_PT",
   "status": "live"
  }
 }
