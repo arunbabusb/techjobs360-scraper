@@ -5147,8 +5147,9 @@
   "listing": 193817,
   "post": null,
   "published": "2026-12-17",
+  "retired": "2026-12-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Nutrition & Dietary Habits Annotator",
   "v": 4
  },
