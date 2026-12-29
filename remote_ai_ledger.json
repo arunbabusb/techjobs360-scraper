@@ -5055,8 +5055,9 @@
   "listing": 193688,
   "post": null,
   "published": "2026-12-16",
+  "retired": "2026-12-29",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Encoded UT Weld Data Expert (PAUT / TOFD, Level II / III)",
   "v": 4
  },
@@ -5386,6 +5387,15 @@
   "src": "mercor",
   "status": "live",
   "title": "Nursing & Allied Health: Healthcare Data Review",
+  "v": 4
+ },
+ "list_AAABor4PByZWsafMgIBNf4Cs": {
+  "listing": 196392,
+  "post": null,
+  "published": "2026-12-29",
+  "src": "mercor",
+  "status": "live",
+  "title": "Legal Expert - White Collar and Government Enforcement",
   "v": 4
  },
  "tr:-2gCocQlHKuj-ldd": {
