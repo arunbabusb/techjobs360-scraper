@@ -133,6 +133,15 @@
   "title": "Lead Backend Engineer - AI Tooling",
   "v": 4
  },
+ "al:20fade01-b2a9-40b4-8432-6d9f5fb9a8d7": {
+  "listing": 196595,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer \u2013 AI-Assisted Coding Project (Remote Contract)",
+  "v": 4
+ },
  "al:24e6621a-6a08-4f09-9365-47aba224f445": {
   "listing": 188608,
   "post": null,
@@ -235,6 +244,15 @@
   "src": "alignerr",
   "status": "live",
   "title": "Chemistry Specialist (Masters/PhDs)",
+  "v": 4
+ },
+ "al:514bf38d-90f5-45e4-89f0-7b8f61775b21": {
+  "listing": 196598,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer \u2013 AI-Assisted Coding (Remote Freelance Contract)",
   "v": 4
  },
  "al:558ca50f-363d-4eac-af0f-5f9223ebeb08": {
@@ -536,6 +554,24 @@
   "title": "Native Spanish Speaker: Healthcare AI Voice Conversations (Houston)",
   "v": 3
  },
+ "al:c10e2db5-c2d1-4cf7-b609-e1e4dcc86474": {
+  "listing": 196597,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer \u2013 AI Coding Project (Remote Contract)",
+  "v": 4
+ },
+ "al:ca05349f-5528-49c4-b39d-71cdb87057df": {
+  "listing": 196596,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer \u2013 AI-Assisted Development (Contrato Remoto)",
+  "v": 4
+ },
  "al:cb69a97d-0974-4571-bdc0-d4931bfe92cf": {
   "listing": 193344,
   "post": null,
@@ -611,6 +647,15 @@
   "status": "retired",
   "title": "Data Acquisition Director",
   "v": 3
+ },
+ "al:dbc93d4e-9d80-4f84-a834-9a5dcb47f0c2": {
+  "listing": 196599,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "alignerr",
+  "status": "live",
+  "title": "Software Engineer \u2013 AI-Assisted Development (Remote Contract)",
+  "v": 4
  },
  "al:df274557-6ec4-41db-a8dd-4a8971cf654c": {
   "listing": 188612,
@@ -978,6 +1023,15 @@
   "status": "live",
   "title": "Applied Science Manager, Marketplace Optimisation",
   "v": 3
+ },
+ "emp:prolific:16d57a94a7f3a41a": {
+  "listing": 196594,
+  "post": null,
+  "published": "2026-12-30",
+  "src": "emp:prolific",
+  "status": "live",
+  "title": "DevEx Engineering Manager",
+  "v": 4
  },
  "emp:prolific:20bf4a4a2f9122e3": {
   "listing": 192181,
@@ -5679,6 +5733,12 @@
   "status": "live",
   "title": "Speakers: Voice Recording for an Audio Collection Project",
   "v": 4
+ },
+ "tr:Wa9WO2XEUwE9eCay": {
+  "published": "2026-12-30",
+  "src": "terac",
+  "status": "skipped",
+  "title": ""
  },
  "tr:WgE-SaIf7Ole_fcQ": {
   "listing": 193689,
