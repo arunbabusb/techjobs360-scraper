@@ -1395,7 +1395,7 @@
   "id": 194105,
   "company": "Postscript",
   "title": "Senior Fullstack Engineer, Customer Context",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/spruceid/8d4119fe-8b6e-43ed-95b4-ff1d60b06a7a/application": {
   "id": 194106,
@@ -2073,7 +2073,7 @@
   "id": 195431,
   "company": "Swiggy",
   "title": "Manager - Applied AI",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/unacademy/743999672726735": {
   "id": 195432,
@@ -2121,7 +2121,7 @@
   "id": 195440,
   "company": "0x",
   "title": "Senior Software Engineer, API Products",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/Braintrust/6f10c118-8268-49ec-8ba6-80dc5adaa4f8/application": {
   "id": 195441,
@@ -2751,6 +2751,126 @@
   "id": 196431,
   "company": "Toast",
   "title": "Software Engineer II, Backend",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4860241101": {
+  "id": 196612,
+  "company": "PhysicsX",
+  "title": "Forward Deployed Software Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6132115004": {
+  "id": 196613,
+  "company": "Isomorphic Labs",
+  "title": "Research Leader / Senior Scientist (In vivo Pharmacology & Translational Sciences), Cambridge, MA",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/tomorrow/jobs/8244875003?gh_jid=8244875003": {
+  "id": 196614,
+  "company": "Tomorrow.io",
+  "title": "Verification & Validation Senior Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/79650913-2216-4133-9092-4868c71b10ee/application": {
+  "id": 196615,
+  "company": "Neural Concept",
+  "title": "Forward Deployed Engineer - Korea",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/glance/jobs/8300089": {
+  "id": 196616,
+  "company": "Glance",
+  "title": "Staff Engineer \u2013 Ad Monetization",
+  "status": "live"
+ },
+ "https://www.druva.com/why-druva/explore/careers/jobs/8958152002/?gh_jid=8958152002": {
+  "id": 196617,
+  "company": "Druva",
+  "title": "Director, Information Security",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/b01db220-69a4-4185-ada3-43a86acda6c6/application": {
+  "id": 196618,
+  "company": "Openai",
+  "title": "Cloud Marketplace Deal Ops Lead",
+  "status": "live"
+ },
+ "https://jobs.lever.co/linkedin/b6404bd8-ae9c-4902-b3bb-4c317463411e": {
+  "id": 196619,
+  "company": "Linkedin",
+  "title": "Cloud Support Engineer - Raghav",
+  "status": "live"
+ },
+ "https://jobs.dropbox.com/listing/7172905?gh_jid=7172905": {
+  "id": 196621,
+  "company": "Dropbox",
+  "title": "Senior Full Stack Product Software Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/skyflow/2a996c6c-f3c0-44a9-8aac-14cc77b33fc4/application": {
+  "id": 196622,
+  "company": "Skyflow",
+  "title": "Senior Machine Learning Engineer",
+  "status": "live"
+ },
+ "https://www.wave.com/en/careers/job/6207291004?gh_jid=6207291004": {
+  "id": 196623,
+  "company": "Wavemm1",
+  "title": "Payroll Systems Analyst",
+  "status": "live"
+ },
+ "https://boeing.wd1.myworkdayjobs.com/EXTERNAL_CAREERS/job/IND---Bangalore-India/Lead-Software-Architect_JR2026528296-1": {
+  "id": 196624,
+  "company": "Boeing",
+  "title": "Lead Software Architect",
+  "status": "live"
+ },
+ "https://www.observe.ai/position?gh_jid=5254531008": {
+  "id": 196625,
+  "company": "Observe.AI",
+  "title": "AI Agent Engineer, Client Facing",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/atlan/20fe5046-b287-40f6-990f-842ad75526e5/application": {
+  "id": 196626,
+  "company": "Atlan",
+  "title": "Staff Software Engineer - Infrastructure",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8486320&gh_jid=8486320": {
+  "id": 196627,
+  "company": "Elastic",
+  "title": "Senior Platform Engineer, RevTech Engineering",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/discord/jobs/8942144002": {
+  "id": 196628,
+  "company": "Discord",
+  "title": "Data Engineer",
+  "status": "live"
+ },
+ "http://www.squarespace.com/about/careers?gh_jid=8507436": {
+  "id": 196629,
+  "company": "Squarespace",
+  "title": "Principal Software Engineer, Cloud Infrastructure",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/8484563": {
+  "id": 196630,
+  "company": "Agoda",
+  "title": "Global Technical Support Engineer (Manchester, UK based)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/newrelic/jobs/5517834008": {
+  "id": 196631,
+  "company": "Newrelic",
+  "title": "Senior Technical Success Manager",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/wabtec/3743990017652326": {
+  "id": 196632,
+  "company": "Wabtec",
+  "title": "Quality Technical Advisor - Prep to Ship and Paint",
   "status": "live"
  }
 }

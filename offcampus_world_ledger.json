@@ -915,7 +915,7 @@
   "id": 193639,
   "company": "Samsara",
   "title": "Software Engineering Internship - London",
-  "status": "live"
+  "status": "retired"
  },
  "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/Summer-2027-Intern---Software-Engineer_JR337715": {
   "id": 193640,
@@ -1167,7 +1167,7 @@
   "id": 196233,
   "company": "Boschgroup",
   "title": "Extracurricular Internship: AI & Automation Developer, Procurement Quality (m/f/div)",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.smartrecruiters.com/wabtec/3743990017626646": {
   "id": 196234,
@@ -1185,6 +1185,12 @@
   "id": 196432,
   "company": "Boschgroup",
   "title": "\u8bbe\u5907\u7ef4\u62a4\u5de5\u7a0b\u5e08\uff08\u7535\u6c14/\u81ea\u52a8\u5316\u65b9\u5411\uff09/Junior Maintenance Engineer_PT",
+  "status": "retired"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169357939": {
+  "id": 196634,
+  "company": "Boschgroup",
+  "title": "[SX/EIT-MM] Data & AI / AI Agent Engineer Intern",
   "status": "live"
  }
 }

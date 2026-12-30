@@ -963,7 +963,7 @@
   "id": 194752,
   "company": "Okta",
   "title": "Manager, Engineering - Identity Threat Protection",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.pinterestcareers.com/jobs/?gh_jid=7985302": {
   "id": 194753,
@@ -1743,7 +1743,7 @@
   "id": 196246,
   "company": "Boschgroup",
   "title": "Motor Product Manager \u2013 Humanoid Robot_RBCN",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/openai/70cfa7de-bf97-41e3-9784-8e123439a1d8/application": {
   "id": 196247,
@@ -1797,6 +1797,126 @@
   "id": 196255,
   "company": "Lyft",
   "title": "Senior Product Manager - Invoicing and Partner Payouts (m/f/d)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5336490007": {
+  "id": 196635,
+  "company": "Zscaler",
+  "title": "Staff Product Manager",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8560772002": {
+  "id": 196636,
+  "company": "Databricks",
+  "title": "Staff Product Manager, Agentic AI Applications",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8332008?gh_jid=8332008": {
+  "id": 196637,
+  "company": "Cloudflare",
+  "title": "Product Manager Intern (2027) - Lisbon, PT",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8586632002": {
+  "id": 196638,
+  "company": "GitLab",
+  "title": "Engineering Manager, Switchboard",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8350430": {
+  "id": 196639,
+  "company": "Stripe",
+  "title": "Engineering Manager, Adaptive Pricing",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/freshworks/744000163994059": {
+  "id": 196640,
+  "company": "Freshworks",
+  "title": "Senior Engineering Manager - Billing Platform",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8348406?gh_jid=8348406": {
+  "id": 196641,
+  "company": "Coinbase",
+  "title": "Senior Product Manager, Risk",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/819f71d8-ee5f-429b-948d-46669a760edb/application": {
+  "id": 196642,
+  "company": "Snowflake",
+  "title": "Engineering Manager/Tech Lead Manager - Runtime Engineering",
+  "status": "live"
+ },
+ "https://jobs.smartrecruiters.com/boschgroup/744000169288339": {
+  "id": 196643,
+  "company": "Boschgroup",
+  "title": "Technical Product Manager, ADAS Data & Evaluation",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/efae0a22-24d6-4562-834c-1110c5e7677b/application": {
+  "id": 196644,
+  "company": "Openai",
+  "title": "Product Manager, Frontier Risks Safety",
+  "status": "live"
+ },
+ "https://jobs.elastic.co/jobs?gh_jid=8188365&gh_jid=8188365": {
+  "id": 196645,
+  "company": "Elastic",
+  "title": "Principal Product Manager - US Public Sector",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/7767925": {
+  "id": 196646,
+  "company": "Agoda",
+  "title": "Technical Product Manager, LLM/ML Domain",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/xero/a199a2f7-6800-429f-86dd-3e904cd565e9/application": {
+  "id": 196647,
+  "company": "Xero",
+  "title": "Product Manager, Tax",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4747506005": {
+  "id": 196648,
+  "company": "Scaleai",
+  "title": "Frontier Agent Engineering Manager, Enterprise",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/parker/f651cf62-e845-43ee-9eb4-ea37a1326c2d/application": {
+  "id": 196649,
+  "company": "Parker",
+  "title": "Product Designer",
+  "status": "live"
+ },
+ "https://www.asana.com/jobs/apply/8369137?gh_jid=8369137": {
+  "id": 196650,
+  "company": "Asana",
+  "title": "Staff Product Designer",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8982324002?gh_jid=8982324002": {
+  "id": 196651,
+  "company": "Lyft",
+  "title": "Product Manager, Rider App",
+  "status": "live"
+ },
+ "https://instacart.careers/job/?gh_jid=8506345": {
+  "id": 196652,
+  "company": "Instacart",
+  "title": "Senior/Principal Product Manager - Consumer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/0x/c6510c38-a082-4d6b-8872-4645071543f3/application": {
+  "id": 196653,
+  "company": "0x",
+  "title": "Senior Product Manager, Trading",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/1dbbc51c-ede6-4067-98df-9e4d9d06f6d3/application": {
+  "id": 196654,
+  "company": "Illumio",
+  "title": "Product Manager Intern",
   "status": "live"
  }
 }
