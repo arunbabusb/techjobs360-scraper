@@ -849,7 +849,7 @@
   "id": 193103,
   "company": "Tomorrow.io",
   "title": "Radar Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/cuspai/b167f5b8-3366-4182-bddf-516c196e4f01/application": {
   "id": 193104,
@@ -1035,7 +1035,7 @@
   "id": 193440,
   "company": "Celonis",
   "title": "Associate Applied (AI) Value Engineer (Iberia/LatAm) - Orbit Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.harness.io/company/jobs/apply?gh_jid=5324142007&gh_jid=5324142007": {
   "id": 193442,
@@ -1161,7 +1161,7 @@
   "id": 193632,
   "company": "Celonis",
   "title": "Associate Applied (AI) Value Engineer (France) - Orbit Program",
-  "status": "live"
+  "status": "retired"
  },
  "https://www.harness.io/company/jobs/apply?gh_jid=5328232007&gh_jid=5328232007": {
   "id": 193633,
@@ -1761,7 +1761,7 @@
   "id": 194740,
   "company": "HP",
   "title": "Cloud Engineer",
-  "status": "live"
+  "status": "retired"
  },
  "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Sr-Media-Analyst-Trading_R0000482681": {
   "id": 194741,
@@ -2871,6 +2871,126 @@
   "id": 196632,
   "company": "Wabtec",
   "title": "Quality Technical Advisor - Prep to Ship and Paint",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4851193101": {
+  "id": 196814,
+  "company": "PhysicsX",
+  "title": "Senior Research Scientist",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/6100340004": {
+  "id": 196815,
+  "company": "Isomorphic Labs",
+  "title": "Senior Security Engineer (AI Safety), London, Lausanne",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/1017533c-71f0-4ecd-8c80-f8a95b258a7f/application": {
+  "id": 196816,
+  "company": "Neural Concept",
+  "title": "Forward Deployed Engineer - Germany",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/beaconbiosignals/jobs/4556683009": {
+  "id": 196817,
+  "company": "Beaconbiosignals",
+  "title": "Sensor Algorithm Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/cresta/jobs/5288477008": {
+  "id": 196818,
+  "company": "Cresta",
+  "title": "Senior Product Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/7c9d2bb0-ac03-4a3c-86c3-cf720cd314e8/application": {
+  "id": 196819,
+  "company": "Baseten",
+  "title": "Base Labs Research Scientist",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/meter/3883b996-d880-4205-87a9-7e3dce3c23fb/application": {
+  "id": 196820,
+  "company": "Meter",
+  "title": "Firmware Engineer, Data Centers",
+  "status": "live"
+ },
+ "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/India---Bangalore/LMTS---Lead-AI-ML-Engineer--LLM-Post-Training-_JR368314": {
+  "id": 196821,
+  "company": "Salesforce",
+  "title": "LMTS - Lead AI/ML Engineer (LLM Post-Training)",
+  "status": "live"
+ },
+ "https://mastercard.wd1.myworkdayjobs.com/CorporateCareers/job/Pune-India/Lead-Database-Architect----SQL-Server-Architecture--SQL-Server-performance--security--storage--backup-and-recovery-architecture--including-RPO-RTO--encryption-and-Transparent-Data-Encryption--TDE-_R-296205": {
+  "id": 196822,
+  "company": "Mastercard",
+  "title": "Lead Database Architect - (SQL Server Architecture, SQL Server performance, security, storage, backup and recovery architecture, including RPO/RTO, encryption and Transparent Data Encryption (TDE)",
+  "status": "live"
+ },
+ "https://hp.wd5.myworkdayjobs.com/ExternalCareerSite/job/Chennai-Tamil-Nadu-India/Principal-Supply-Chain-Planning-Process-Design_3165158": {
+  "id": 196823,
+  "company": "HP",
+  "title": "Supply Chain Planning Process Architect",
+  "status": "live"
+ },
+ "https://target.wd5.myworkdayjobs.com/targetcareers/job/BangaloreIndia/Sr-Engineer_R0000477032": {
+  "id": 196824,
+  "company": "Target",
+  "title": "Sr Engineer",
+  "status": "live"
+ },
+ "https://kla.wd1.myworkdayjobs.com/Search/job/Chennai-India/Engineer--Software---Systems_2644973-1": {
+  "id": 196825,
+  "company": "KLA",
+  "title": "Engineer, Software & Systems",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/g2i/61d8b22f-fad2-4522-89de-62f5097cc825/application": {
+  "id": 196826,
+  "company": "G2i",
+  "title": "Mechanical Design Engineer, CAD (AI Task Creation)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/handshake/92561f85-28c8-40d6-afe6-a0e43bc0aec5/application": {
+  "id": 196827,
+  "company": "Handshake",
+  "title": "Principal Founding Engineer, LLM Safety",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/pingidentity/jobs/8980022002": {
+  "id": 196828,
+  "company": "Pingidentity",
+  "title": "Staff Software Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/34f9f534-67af-46ff-89a9-b3e0dece6a85/application": {
+  "id": 196829,
+  "company": "Clickhouse",
+  "title": "Senior Forward-Deployed Engineer - EMEA (France)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8243582003?gh_jid=8243582003": {
+  "id": 196830,
+  "company": "Celonis",
+  "title": "Senior Digital Transformation & Process Optimisation Consultant - Polizei / Bundeswehr",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5338764007&gh_jid=5338764007": {
+  "id": 196831,
+  "company": "Harnessinc",
+  "title": "Forward Deployed Engineer (Implementation Engineering)",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4839390101": {
+  "id": 196832,
+  "company": "PhysicsX",
+  "title": "Senior Forward Deployed Software Engineer",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/5990644004": {
+  "id": 196833,
+  "company": "Isomorphic Labs",
+  "title": "Senior Technical Program Manager (InfoSec), London or Lausanne",
   "status": "live"
  }
 }
