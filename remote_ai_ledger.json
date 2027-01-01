@@ -881,6 +881,15 @@
   "title": "Software Engineer",
   "v": 4
  },
+ "emp:handshake:6a414e2e062a22d4": {
+  "listing": 197050,
+  "post": null,
+  "published": "2027-01-01",
+  "src": "emp:handshake",
+  "status": "live",
+  "title": "Sr Manager, GTM Engineering",
+  "v": 4
+ },
  "emp:handshake:6d9e530a8a411d89": {
   "listing": 188759,
   "post": null,
@@ -5488,6 +5497,15 @@
   "title": "Photography Evaluators: Paid Task on Image Quality and Brand Guidelines",
   "v": 4
  },
+ "tr:2pRgMkvQ2ETqqg9S": {
+  "listing": 197052,
+  "post": null,
+  "published": "2027-01-01",
+  "src": "terac",
+  "status": "live",
+  "title": "Audit Professionals: Paid Review of Financial Controls",
+  "v": 4
+ },
  "tr:3gq4mTBQHQvq718f": {
   "published": "2026-12-11",
   "src": "terac",
@@ -5537,8 +5555,9 @@
   "listing": 192526,
   "post": null,
   "published": "2026-12-12",
+  "retired": "2027-01-01",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "SMB Hiring Managers: Evaluating AI Agents for Junior Roles",
   "v": 4
  },
@@ -5592,8 +5611,9 @@
   "listing": 192130,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2027-01-01",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Product Managers: Paid Assessment for AI Training",
   "v": 4
  },
@@ -5693,6 +5713,15 @@
   "title": "Finance Sales Professionals: Paid Interview for Business Development",
   "v": 4
  },
+ "tr:Nj9enrh5m6FPvEdn": {
+  "listing": 197051,
+  "post": null,
+  "published": "2027-01-01",
+  "src": "terac",
+  "status": "live",
+  "title": "Sourcing Professionals: Evaluate Category Management Scenarios",
+  "v": 4
+ },
  "tr:Ok1YmD1uT3AfOeB3": {
   "listing": 196281,
   "post": null,
@@ -5772,6 +5801,15 @@
   "status": "skipped",
   "title": ""
  },
+ "tr:Y1U-eq8hs54d9vxC": {
+  "listing": 197049,
+  "post": null,
+  "published": "2027-01-01",
+  "src": "terac",
+  "status": "live",
+  "title": "Accounts Payable Professionals: Review Realistic Invoice Scenarios",
+  "v": 4
+ },
  "tr:YvFCdUzzNEav5SWq": {
   "published": "2026-12-11",
   "src": "terac",
@@ -5838,8 +5876,9 @@
   "listing": 192127,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2027-01-01",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Government and Public Policy Professionals: AI Training Tasks",
   "v": 4
  },
@@ -5868,6 +5907,15 @@
   "src": "terac",
   "status": "live",
   "title": "Economists: Economic Analysis for AI Training",
+  "v": 4
+ },
+ "tr:eg3TTVludGBT94u7": {
+  "listing": 197053,
+  "post": null,
+  "published": "2027-01-01",
+  "src": "terac",
+  "status": "live",
+  "title": "Manufacturing Procurement Professionals: Feedback on Purchasing Scenarios",
   "v": 4
  },
  "tr:fmUVnxzDfvC90IJM": {
