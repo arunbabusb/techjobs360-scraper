@@ -5738,8 +5738,9 @@
   "listing": 192139,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2027-01-01",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Speakers: Voice Recording for an Audio Collection Project",
   "v": 4
  },
@@ -5796,8 +5797,9 @@
   "listing": 192089,
   "post": null,
   "published": "2026-12-11",
+  "retired": "2027-01-01",
   "src": "terac",
-  "status": "live",
+  "status": "retired",
   "title": "Voice Contributors: Short Audio Collection via Phone",
   "v": 4
  },
