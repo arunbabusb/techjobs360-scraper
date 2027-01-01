@@ -609,7 +609,7 @@
   "id": 194121,
   "company": "Zscaler",
   "title": "Principal Product Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://magna.wd3.myworkdayjobs.com/Magna/job/Bhosari-IN/Deputy-Engineering-Manager_R00267012-1": {
   "id": 194122,
@@ -1647,7 +1647,7 @@
   "id": 196051,
   "company": "Elastic",
   "title": "Software Engineering Manager - Global UX - Applications - Platform",
-  "status": "live"
+  "status": "retired"
  },
  "http://www.squarespace.com/about/careers?gh_jid=8413807": {
   "id": 196052,
@@ -2037,6 +2037,126 @@
   "id": 196853,
   "company": "Salesforce",
   "title": "Security Solution Product Manager, Office of the CISO",
+  "status": "retired"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8510921002": {
+  "id": 197006,
+  "company": "Databricks",
+  "title": "Sr. Engineering Manager - Agentic Service Platform",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8293647?gh_jid=8293647": {
+  "id": 197007,
+  "company": "Cloudflare",
+  "title": "Engineering Manager, Data Center Operations",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8381041": {
+  "id": 197008,
+  "company": "Stripe",
+  "title": "Staff Product Manager, Foundation Pillar",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8301285?gh_jid=8301285": {
+  "id": 197009,
+  "company": "Coinbase",
+  "title": "Senior Product Designer, Developer Foundations",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/11e316e5-7c4b-48f0-8dbc-7d42f2b4e7d6/application": {
+  "id": 197010,
+  "company": "Snowflake",
+  "title": "Senior Product Manager - Horizontal UI Experiences",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/919b3666-14c2-4c70-b28c-7a49fedc418e/application": {
+  "id": 197011,
+  "company": "Openai",
+  "title": "Product Designer, Advertiser Experiences",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/3855570": {
+  "id": 197012,
+  "company": "Agoda",
+  "title": "Senior Product Manager (Bangkok-based)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/xero/ad759cb7-dde3-40d9-b5e7-fb73c907a668/application": {
+  "id": 197013,
+  "company": "Xero",
+  "title": "Engineering Manager - AI Workflows",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4733702005": {
+  "id": 197014,
+  "company": "Scaleai",
+  "title": "Engineering Manager, Customer Platform (GenAI)",
+  "status": "live"
+ },
+ "https://www.asana.com/jobs/apply/8318702?gh_jid=8318702": {
+  "id": 197015,
+  "company": "Asana",
+  "title": "Product Manager, Reporting",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8985681002?gh_jid=8985681002": {
+  "id": 197016,
+  "company": "Lyft",
+  "title": "Senior Product Manager, Rider Products & Experience",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/3601677b-3f0c-4576-b449-b99e13093571/application": {
+  "id": 197017,
+  "company": "Illumio",
+  "title": "Sr. Engineering Manager, Core Products",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/9b71cb02-d82c-421c-b73b-4b783076409e/application": {
+  "id": 197018,
+  "company": "Baseten",
+  "title": "Product Manager, Grid",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/bb889838-df22-41da-a66c-40b070ba598b/application": {
+  "id": 197019,
+  "company": "Clickhouse",
+  "title": "Engineering Manager - ClickPipes Platform",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/celonis/jobs/8207126003?gh_jid=8207126003": {
+  "id": 197020,
+  "company": "Celonis",
+  "title": "Associate Principal Product Manager, Process Management",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5278997007&gh_jid=5278997007": {
+  "id": 197021,
+  "company": "Harnessinc",
+  "title": "Staff Product Manager \u2013 Agentic Application Security Testing",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8383679": {
+  "id": 197022,
+  "company": "Vectranetworks",
+  "title": "Senior Product Manager, Platform",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/vClusterLabs/d9b72ad9-39fe-4220-bd67-9677c300586f/application": {
+  "id": 197023,
+  "company": "Vclusterlabs",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scopely/jobs/5477733008?gh_jid=5477733008": {
+  "id": 197024,
+  "company": "Scopely",
+  "title": "Senior Technical Product Manager",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8472398002": {
+  "id": 197025,
+  "company": "Databricks",
+  "title": "Engineering Manager - Databricks SQL Control Plane",
   "status": "live"
  }
 }

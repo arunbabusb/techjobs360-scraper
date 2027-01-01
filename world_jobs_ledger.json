@@ -2631,7 +2631,7 @@
   "id": 196231,
   "company": "Zscaler",
   "title": "Senior Technical Success Manager",
-  "status": "live"
+  "status": "retired"
  },
  "https://job-boards.eu.greenhouse.io/physicsx/jobs/4922467101": {
   "id": 196412,
@@ -2991,6 +2991,126 @@
   "id": 196833,
   "company": "Isomorphic Labs",
   "title": "Senior Technical Program Manager (InfoSec), London or Lausanne",
+  "status": "live"
+ },
+ "https://job-boards.eu.greenhouse.io/physicsx/jobs/4789202101": {
+  "id": 196986,
+  "company": "PhysicsX",
+  "title": "Senior Research Machine Learning Engineer - Large Physics Models",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/isomorphiclabs/jobs/5837899004": {
+  "id": 196987,
+  "company": "Isomorphic Labs",
+  "title": "Staff Software Engineer (Inference Platform), London",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/neuralconcept/6db28544-759a-4761-970d-d49f8b0ec0ef/application": {
+  "id": 196988,
+  "company": "Neural Concept",
+  "title": "Solutions Engineer - Paris",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8337330": {
+  "id": 196989,
+  "company": "Vectranetworks",
+  "title": "Technical Customer Support Engineer",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/vClusterLabs/77ef3ab5-f97f-4a30-8c6d-b7dfe4e75d12/application": {
+  "id": 196990,
+  "company": "Vclusterlabs",
+  "title": "Director of Engineering (vMetal)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scopely/jobs/5501990008?gh_jid=5501990008": {
+  "id": 196991,
+  "company": "Scopely",
+  "title": "QA Manager - WWE Champions",
+  "status": "live"
+ },
+ "https://www.okta.com/company/careers/job-listing/?gh_jid=8508640": {
+  "id": 196992,
+  "company": "Okta",
+  "title": "Staff Technical Program Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/zscaler/jobs/5324362007": {
+  "id": 196993,
+  "company": "Zscaler",
+  "title": "Sr. Staff Software Development Engineer - API & Cloud Platform",
+  "status": "live"
+ },
+ "https://www.pinterestcareers.com/jobs/?gh_jid=8499452": {
+  "id": 196994,
+  "company": "Pinterest",
+  "title": "Sr. Staff Technical Program Manager, Monetization",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=9004186002": {
+  "id": 196995,
+  "company": "Databricks",
+  "title": "Manager - FDE (Forward Deployed Engineering)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/supabase/92ed13d7-60f9-47e4-b952-bceae9f74230/application": {
+  "id": 196996,
+  "company": "Supabase",
+  "title": "SecOps Engineer (New Zealand/Australia/Japan)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/Tekion/fc8b32fd-7fa6-4a41-a7b8-85bcae2624bd/application": {
+  "id": 196997,
+  "company": "Tekion",
+  "title": "Lead Software Engineer - Backend",
+  "status": "live"
+ },
+ "https://www.mongodb.com/careers/job/?gh_jid=8474124": {
+  "id": 196998,
+  "company": "MongoDB",
+  "title": "Associate Technical Services Engineer",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8508389?gh_jid=8508389": {
+  "id": 196999,
+  "company": "Cloudflare",
+  "title": "Senior Customer Engineer, Enterprise - South Carolina",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/gitlab/jobs/8995871002": {
+  "id": 197000,
+  "company": "GitLab",
+  "title": "Manager, Support Engineering (EMEA)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/sarvam/3311324f-d48a-44f1-9993-d26d837d43f8/application": {
+  "id": 197001,
+  "company": "Sarvam",
+  "title": "Software Development Engineer 3, Enterprise Platform",
+  "status": "live"
+ },
+ "https://www.fivetran.com/careers/job?gh_jid=8241083003": {
+  "id": 197002,
+  "company": "Fivetran",
+  "title": "Senior Technical Paid Media Manager",
+  "status": "live"
+ },
+ "https://www.rubrik.com/company/careers/departments/job.8318071?gh_jid=8318071": {
+  "id": 197003,
+  "company": "Rubrik",
+  "title": "Senior AI Engineer - Enterprise Agentic Systems",
+  "status": "live"
+ },
+ "https://jobs.lever.co/meesho/e76198e4-cf6f-44c4-94bc-5cddca50ecf2": {
+  "id": 197004,
+  "company": "Meesho",
+  "title": "Automation Lead Engineer",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8318745": {
+  "id": 197005,
+  "company": "Stripe",
+  "title": "Backend Engineer, Datalake",
   "status": "live"
  }
 }
