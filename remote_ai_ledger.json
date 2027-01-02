@@ -4778,8 +4778,9 @@
   "listing": 190957,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2027-01-02",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Senior 3D Creative Technologist (Real-time 3D and Web)",
   "v": 4
  },
@@ -4787,8 +4788,9 @@
   "listing": 190956,
   "post": null,
   "published": "2026-12-06",
+  "retired": "2027-01-02",
   "src": "mercor",
-  "status": "live",
+  "status": "retired",
   "title": "Senior Game Designer (AI Prototyping)",
   "v": 4
  },
