@@ -513,7 +513,7 @@
   "id": 193874,
   "company": "Caterpillar",
   "title": "Engineering Manager | Off- Highway Trucks",
-  "status": "live"
+  "status": "retired"
  },
  "https://jobs.ashbyhq.com/Tekion/6ac9bed9-e772-48a4-ae8f-dadffc49b7aa/application": {
   "id": 193875,
@@ -2157,6 +2157,126 @@
   "id": 197025,
   "company": "Databricks",
   "title": "Engineering Manager - Databricks SQL Control Plane",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8467083002": {
+  "id": 197219,
+  "company": "Databricks",
+  "title": "Sr. Engineering Manager - Pipelines Engine",
+  "status": "live"
+ },
+ "https://boards.greenhouse.io/cloudflare/jobs/8166601?gh_jid=8166601": {
+  "id": 197220,
+  "company": "Cloudflare",
+  "title": "Senior Product Manager, Cloudflare Workers",
+  "status": "live"
+ },
+ "https://stripe.com/jobs/search?gh_jid=8352150": {
+  "id": 197221,
+  "company": "Stripe",
+  "title": "Engineering Manager - Internal Systems Automations Platform",
+  "status": "live"
+ },
+ "https://www.coinbase.com/careers/positions/8280149?gh_jid=8280149": {
+  "id": 197222,
+  "company": "Coinbase",
+  "title": "Senior Product Designer, Platform",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/snowflake/2c1ede0e-02c9-4f74-b084-fc1f5ccd83e2/application": {
+  "id": 197223,
+  "company": "Snowflake",
+  "title": "Director, Product Management - Data Transformation (Frontier Engineering)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/openai/2893060b-3795-4780-b538-48bb7d52254b/application": {
+  "id": 197224,
+  "company": "Openai",
+  "title": "Technical Product Manager, GRC Systems",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/agoda/jobs/3317368": {
+  "id": 197225,
+  "company": "Agoda",
+  "title": "Senior Product Manager (Japanese Speaking, Tokyo or Bangkok based)",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/xero/48e709f4-44e4-46e6-bc9f-3b7578f6477e/application": {
+  "id": 197226,
+  "company": "Xero",
+  "title": "Engineering Manager",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scaleai/jobs/4732365005": {
+  "id": 197227,
+  "company": "Scaleai",
+  "title": "Engineering Manager, Frontier AI Infrastructure - Public Sector",
+  "status": "live"
+ },
+ "https://www.asana.com/jobs/apply/8318739?gh_jid=8318739": {
+  "id": 197228,
+  "company": "Asana",
+  "title": "Product Manager",
+  "status": "live"
+ },
+ "https://app.careerpuck.com/job-board/lyft/job/8971781002?gh_jid=8971781002": {
+  "id": 197229,
+  "company": "Lyft",
+  "title": "Senior Product Manager, New Driver Experience",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/illumio/dddfb92d-ad05-4845-b6fa-87650b9166f3/application": {
+  "id": 197230,
+  "company": "Illumio",
+  "title": "Sr. Engineering Manager, Analytics and Applied AI",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/baseten/bed53da9-5d16-482a-94ed-12992dfe0cfe/application": {
+  "id": 197231,
+  "company": "Baseten",
+  "title": "Product Manager, Pricing & Monetization",
+  "status": "live"
+ },
+ "https://intel.wd1.myworkdayjobs.com/External/job/India-Bangalore/RTL-Design-and-Verification-Engineering-Manager_JR0289220": {
+  "id": 197232,
+  "company": "Intel",
+  "title": "RTL Design and Verification Engineering Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/clickhouse/a4efab7c-64d1-43d8-a194-02c5d89d2b56/application": {
+  "id": 197233,
+  "company": "Clickhouse",
+  "title": "Staff Product Manager, Connectors",
+  "status": "live"
+ },
+ "https://www.harness.io/company/jobs/apply?gh_jid=5249776007&gh_jid=5249776007": {
+  "id": 197234,
+  "company": "Harnessinc",
+  "title": "Senior Outbound Product Manager",
+  "status": "live"
+ },
+ "https://www.vectra.ai/about/jobs?gh_jid=8104513": {
+  "id": 197235,
+  "company": "Vectranetworks",
+  "title": "Senior Software Engineering Manager",
+  "status": "live"
+ },
+ "https://jobs.ashbyhq.com/vClusterLabs/3233c152-6b3a-473c-b836-c3e9cbf3f8dd/application": {
+  "id": 197236,
+  "company": "Vclusterlabs",
+  "title": "Staff Product Manager (AI Workloads)",
+  "status": "live"
+ },
+ "https://job-boards.greenhouse.io/scopely/jobs/5428783008?gh_jid=5428783008": {
+  "id": 197237,
+  "company": "Scopely",
+  "title": "Senior Product Manager (Roadmap) - Star Trek Fleet Command",
+  "status": "live"
+ },
+ "https://databricks.com/company/careers/open-positions/job?gh_jid=8427954002": {
+  "id": 197238,
+  "company": "Databricks",
+  "title": "Staff Product Manager, Serverless Workspaces",
   "status": "live"
  }
 }
